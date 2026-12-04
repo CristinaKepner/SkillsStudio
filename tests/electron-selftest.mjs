@@ -142,6 +142,8 @@ async function phaseMedia(ctx) {
   const { store, stepAnalyze } = ctx;
   const src = process.env.SELFTEST_VIDEO;
   assert(src && fs.existsSync(src), 'SELFTEST_VIDEO missing');
+  // Pin a specific ffmpeg (the bundled one, in CI) instead of whatever is on the machine.
+  if (process.env.SELFTEST_FFMPEG) ctx.settings.set({ ffmpegPath: process.env.SELFTEST_FFMPEG });
   const { candidate } = store.upsert({ file: src, source_label: path.basename(src), user_note: 'selftest: how is the plush texture and city-hopping structure made?' }, { origin: 'file' });
   const m = await importLocalFile(src, store.candDir(candidate.id));
   store.update(candidate.id, (x) => ({ ...x, media: { file: path.basename(m.file), method: 'local' }, status: 'downloaded' }));
@@ -150,7 +152,7 @@ async function phaseMedia(ctx) {
   const a = store.readJson(candidate.id, 'analysis.json');
   assert(a.shot_count >= 1 && a.frames.length >= 1, 'analysis');
   ctx.candId = candidate.id;
-  return { id: candidate.id, ms: Date.now() - t0, duration: a.duration, shots: a.shot_count, frames: a.frames.length, aspect: a.aspect, audio: a.audio };
+  return { ffmpeg: ctx.tools().ffmpeg, id: candidate.id, ms: Date.now() - t0, duration: a.duration, shots: a.shot_count, frames: a.frames.length, aspect: a.aspect, audio: a.audio };
 }
 
 async function phaseLlm(ctx) {

@@ -27,7 +27,29 @@ function bundledFfmpeg() {
     let p = require('ffmpeg-static');
     if (!p) return null;
     p = p.replace('app.asar' + path.sep, 'app.asar.unpacked' + path.sep);
-    return fs.existsSync(p) ? p : null;
+    if (!fs.existsSync(p)) return null;
+    // Packaging or an install without lifecycle scripts can drop the executable bit.
+    try {
+      fs.accessSync(p, fs.constants.X_OK);
+    } catch {
+      try {
+        fs.chmodSync(p, 0o755);
+        fs.accessSync(p, fs.constants.X_OK);
+      } catch {
+        return null;
+      }
+    }
+    return p;
+  } catch {
+    return null;
+  }
+}
+
+function runnable(p) {
+  if (!p) return null;
+  try {
+    fs.accessSync(p, fs.constants.X_OK);
+    return p;
   } catch {
     return null;
   }
@@ -37,7 +59,7 @@ let cache = null;
 export function findTools(overrides = {}) {
   if (cache && !overrides.refresh) return cache;
   cache = {
-    ffmpeg: overrides.ffmpeg || which('ffmpeg') || bundledFfmpeg(),
+    ffmpeg: runnable(overrides.ffmpeg) || which('ffmpeg') || bundledFfmpeg(),
     ytdlp: overrides.ytdlp || which('yt-dlp'),
   };
   return cache;

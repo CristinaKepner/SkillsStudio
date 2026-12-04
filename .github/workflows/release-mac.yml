@@ -10,6 +10,10 @@ permissions:
 
 jobs:
   build:
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x64]
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
@@ -18,29 +22,92 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm test
-      # Unsigned build: users run `xattr -dr com.apple.quarantine` once, as the README explains.
-      # Set APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID / CSC_LINK / CSC_KEY_PASSWORD
-      # as repository secrets to get a signed and notarised build instead.
+
+      # ffmpeg-static downloads a binary for the machine running npm. Fetch the one that
+      # matches the target, or the Intel build would ship an arm64 ffmpeg.
+      - name: ffmpeg for ${{ matrix.arch }}
+        run: |
+          rm -f node_modules/ffmpeg-static/ffmpeg
+          npm_config_arch=${{ matrix.arch }} node node_modules/ffmpeg-static/install.js
+          FF=node_modules/ffmpeg-static/ffmpeg
+          lipo -archs "$FF"
+          # A truncated download still looks like a binary and crashes later; check the size,
+          # and run it when it is native to the runner.
+          size=$(stat -f%z "$FF"); echo "ffmpeg is $size bytes"
+          [ "$size" -gt 30000000 ] || { echo "::error::ffmpeg download looks truncated"; exit 1; }
+          chmod 755 "$FF"
+          if [ "${{ matrix.arch }}" = arm64 ]; then "$FF" -hide_banner -version | head -1; fi
+
+      # Unsigned by default: ad-hoc signed so Apple Silicon will run it, and users clear the
+      # quarantine flag once, as the README explains. Add CSC_LINK / CSC_KEY_PASSWORD /
+      # APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID as repository secrets to get a
+      # Developer ID signed and notarised build instead.
       - name: Build
         env:
-          CSC_IDENTITY_AUTO_DISCOVERY: ${{ secrets.CSC_LINK && 'true' || 'false' }}
           CSC_LINK: ${{ secrets.CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-        run: npx electron-builder --mac --publish never
+        run: |
+          if [ -n "$CSC_LINK" ]; then
+            npx electron-builder --mac dmg zip --${{ matrix.arch }} --publish never
+          else
+            CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac dmg zip --${{ matrix.arch }} --publish never -c.mac.identity=-
+          fi
+
+      - name: Inspect the bundle
+        run: |
+          APP=$(ls -d dist/mac*/"SkillsLab Studio.app" | head -1)
+          echo "APP=$APP" >> "$GITHUB_ENV"
+          want=$([ "${{ matrix.arch }}" = x64 ] && echo x86_64 || echo arm64)
+          for bin in "$APP/Contents/MacOS/SkillsLab Studio" "$APP/Contents/Resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg"; do
+            got=$(lipo -archs "$bin"); echo "$bin: $got"
+            [ "$got" = "$want" ] || { echo "::error::$bin is $got, expected $want"; exit 1; }
+          done
+          codesign -dv "$APP" 2>&1 | head -5 || true
+          ls -la dist/*.dmg dist/*.zip
+
+      # Launch the packaged app and run the self test against it: the scout driver on a local
+      # fixture page (gates included) and the media pipeline with the bundled ffmpeg.
+      - name: Self test the packaged app
+        if: matrix.arch == 'arm64'
+        timeout-minutes: 6
+        run: |
+          FF="$APP/Contents/Resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg"
+          "$FF" -hide_banner -loglevel error -f lavfi -i testsrc=duration=4:size=640x360:rate=25 -f lavfi -i testsrc2=duration=4:size=640x360:rate=25 -filter_complex "[0:v][1:v]concat=n=2:v=1[v]" -map "[v]" -pix_fmt yuv420p /tmp/clip.mp4
+          SKILLSLAB_SELFTEST="$PWD/tests/electron-selftest.mjs" \
+          SELFTEST_PHASES=driver,media SELFTEST_OUT=/tmp/selftest SELFTEST_VIDEO=/tmp/clip.mp4 SELFTEST_FFMPEG="$FF" \
+          SKILLSLAB_USER_DATA=/tmp/sslab-ud PATH=/usr/bin:/bin \
+          "$APP/Contents/MacOS/SkillsLab Studio" 2>&1 | grep -E "PHASE|SELFTEST" | tee /tmp/selftest.log
+          grep -q "SELFTEST OK" /tmp/selftest.log
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selftest-${{ matrix.arch }}
+          path: /tmp/selftest
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
-          name: skillslab-studio-mac
+          name: mac-${{ matrix.arch }}
           path: |
             dist/*.dmg
             dist/*.zip
-      - name: Attach to the release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          files: |
-            dist/*.dmg
-            dist/*.zip
+          pattern: mac-*
+          path: out
+          merge-multiple: true
+      - run: ls -la out
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
           body_path: docs/RELEASE_NOTES_TEMPLATE.md
