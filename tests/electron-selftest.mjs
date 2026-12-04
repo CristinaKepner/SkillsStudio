@@ -262,10 +262,45 @@ async function phaseShots(ctx) {
   return out;
 }
 
+// The add-a-link path: candidate -> download -> analyse, driven through the same IPC the UI uses.
+async function phaseAddUrl(ctx) {
+  const { win, settings } = ctx;
+  settings.set({ autoReverse: false });
+  const http = await import('node:http');
+  const file = process.env.SELFTEST_VIDEO;
+  assert(file && fs.existsSync(file), 'SELFTEST_VIDEO missing');
+  const server = http.createServer((req, res) => {
+    const st = fs.statSync(file);
+    res.writeHead(200, { 'content-type': 'video/mp4', 'content-length': st.size });
+    fs.createReadStream(file).pipe(res);
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const url = `http://127.0.0.1:${server.address().port}/clip.mp4`;
+  try {
+    const call = (name, arg) => win.webContents.executeJavaScript(`window.sslab[${JSON.stringify(name)}](${JSON.stringify(arg)}).then(JSON.stringify, (e) => 'ERR ' + e.message)`);
+    const added = JSON.parse(await call('cand:addUrl', { url, note: 'selftest add-url' }));
+    const id = added.id;
+    let c = null;
+    for (let i = 0; i < 60; i++) {
+      await sleep(1000);
+      c = JSON.parse(await call('cand:get', id));
+      if (['analyzed', 'error'].includes(c.status) && !c.busy) break;
+    }
+    assert(c && c.status === 'analyzed', `status ${c && c.status}: ${c && c.error}`);
+    assert(c.media && c.media.method === 'http', 'downloaded over http');
+    assert(c.analysisData.frames.length > 3, 'frames');
+    const list = JSON.parse(await call('cand:list', undefined));
+    assert(list.some((x) => x.id === id), 'listed');
+    return { id, status: c.status, method: c.media.method, shots: c.analysisData.shot_count, frames: c.analysisData.frames.length };
+  } finally {
+    server.close();
+  }
+}
+
 export async function selftest(ctx) {
   fs.mkdirSync(OUT, { recursive: true });
   await sleep(1500);
-  const map = { shots: phaseShots, driver: phaseDriver, ui: phaseUi, media: phaseMedia, llm: phaseLlm, scout: phaseScout, live: phaseLive };
+  const map = { addurl: phaseAddUrl, shots: phaseShots, driver: phaseDriver, ui: phaseUi, media: phaseMedia, llm: phaseLlm, scout: phaseScout, live: phaseLive };
   let ok = true;
   for (const p of PHASES) {
     const t0 = Date.now();
