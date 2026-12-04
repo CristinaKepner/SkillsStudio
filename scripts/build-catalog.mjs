@@ -13,7 +13,9 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(HERE, '..', 'resources');
-const JZ = process.env.SSLAB_SOURCE_ROOT || '/inspire/ssd/project/video-generation/public/jzhu';
+// The research workspace that holds the source skill folders. Set SSLAB_SOURCE_ROOT to
+// point at yours; the default assumes it is the directory holding this checkout.
+const JZ = process.env.SSLAB_SOURCE_ROOT || path.resolve(HERE, '..', '..');
 
 const SOURCES = [
   { pack: 'craft', title: { zh: '工艺技能（构图 / 镜头 / 光照 / 材质 / 运动 / 时序 / 转场）', en: 'Craft skills (composition, camera, light, material, motion, timing, transitions)' }, dir: `${JZ}/libtv_batch4_analysis/skills/craft`, only: /^craft-/ },

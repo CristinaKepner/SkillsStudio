@@ -15,5 +15,7 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
       - run: npm test
+      - name: Check nothing private is in the tree
+        run: node scripts/check-public.mjs
       - name: Check the bundled catalog parses
         run: node -e "const c=require('./resources/catalog.json');if(!c.skills.length)throw new Error('empty catalog');console.log(c.skills.length+' skills')"
