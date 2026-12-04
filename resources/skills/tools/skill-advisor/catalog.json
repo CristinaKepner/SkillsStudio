@@ -1,0 +1,670 @@
+{
+ "schema": "skill_catalog/v1",
+ "built": "2026-11-19",
+ "skills": [
+  {
+   "id": "craft-composition",
+   "dim": "composition",
+   "dim_zh": "构图",
+   "title": "构图：分层定场与多机位覆盖",
+   "summary": "把“好看”拆成可检查的构图决定：景别、机位角度、构图法、前中后三层、主体所在九宫格区域、留白方向；并在同一空间里出一组不越轴的机位图，供后续镜头当首帧。",
+   "triggers": [
+    "构图",
+    "定场",
+    "景别",
+    "机位",
+    "三分法",
+    "对称",
+    "对角线",
+    "留白",
+    "前景",
+    "纵深",
+    "层次",
+    "站位",
+    "九宫格",
+    "多机位",
+    "正反打",
+    "俯拍",
+    "仰拍",
+    "鸟瞰",
+    "composition",
+    "framing"
+   ],
+   "tasks": [
+    {
+     "id": "comp.layered-establishing",
+     "title": "分层定场关键帧",
+     "when": "新场景的第一张图；后续镜头要以它为首帧或空间参考时。",
+     "test": {
+      "auto_passed": 1,
+      "auto_graded": 2,
+      "cost": 0.3,
+      "run": "skill_runs/craft/fox-bookstore/comp.layered-establishing"
+     }
+    },
+    {
+     "id": "comp.multi-angle-coverage",
+     "title": "同空间多机位覆盖（不越轴）",
+     "when": "一场戏需要正反打、俯仰、过肩等多个机位，且要和定场图是同一个空间。",
+     "test": null
+    }
+   ],
+   "n_exemplars": 16,
+   "finding": "赛事画布里写出构图法（三分法 / 对称 / 对角线 / 留白 / 框架）的作品，在生成次数同档内点赞分位高 0.072；只写景别（特写 / 全景）没有差别（−0.012）。差别在于“构图决定”而不是“景别名词”。",
+   "requires": [
+    "craft-kit"
+   ],
+   "version": "0.1.0",
+   "path": "skills/craft/craft-composition",
+   "kind": "craft",
+   "status": "executable",
+   "sha": "fe4c1fd520392359",
+   "cost_note": "执行需 Ark 密钥（Seedream / Seedance 2.0 Fast）；不执行时只读规则与范例，免费"
+  },
+  {
+   "id": "craft-camera",
+   "dim": "camera",
+   "dim_zh": "镜头",
+   "title": "镜头：单一运镜与一镜到底",
+   "summary": "一个镜头只做一种主运镜，起止景别写清；需要空间连续时用一镜到底，用摄影机移动而不是剪辑改变景别。运镜放在 ctl.camera，提示词只写主体与动作。",
+   "triggers": [
+    "运镜",
+    "推镜",
+    "拉镜",
+    "摇镜",
+    "跟拍",
+    "环绕",
+    "升降",
+    "航拍",
+    "一镜到底",
+    "长镜头",
+    "手持",
+    "固定镜头",
+    "焦段",
+    "景深",
+    "甩镜",
+    "镜头运动",
+    "camera move",
+    "dolly",
+    "orbit",
+    "long take"
+   ],
+   "tasks": [
+    {
+     "id": "cam.single-move",
+     "title": "单一运镜镜头",
+     "when": "一个 4–6 秒的镜头需要明确的推 / 拉 / 摇 / 移 / 跟 / 环绕 / 升降。",
+     "test": {
+      "auto_passed": 3,
+      "auto_graded": 3,
+      "cost": 4.03,
+      "run": "skill_runs/craft/fox-bookstore/cam.single-move"
+     }
+    },
+    {
+     "id": "cam.previs-reference-video",
+     "title": "参考视频控镜（three.js 灰模 → Seedance）",
+     "when": "运镜必须精确（环绕角度、升降、甩镜、切点落帧），或提示词写运镜总是被模型忽略时；外部镜头库 137 个模板可直接选用。",
+     "test": {
+      "auto_passed": 2,
+      "auto_graded": 3,
+      "cost": 7.66,
+      "run": "skill_runs/craft/fox-bookstore/cam.previs-reference-video"
+     }
+    },
+    {
+     "id": "cam.oner",
+     "title": "一镜到底长镜头",
+     "when": "要表现空间连续、跟随角色穿过多个区域，或者用摄影机移动完成景别变化（8–15 秒）。",
+     "test": null
+    }
+   ],
+   "n_exemplars": 18,
+   "finding": "同档对比：写焦段与景深 +0.073、一镜到底 +0.063、环绕升降 +0.054（复核后真正写环绕运镜的步骤较少）；单写“推镜 / 手持”没有差别。",
+   "requires": [
+    "craft-kit"
+   ],
+   "version": "0.1.0",
+   "path": "skills/craft/craft-camera",
+   "kind": "craft",
+   "status": "executable",
+   "sha": "789e041fde41b596",
+   "cost_note": "执行需 Ark 密钥（Seedream / Seedance 2.0 Fast）；不执行时只读规则与范例，免费"
+  },
+  {
+   "id": "craft-lighting",
+   "dim": "lighting",
+   "dim_zh": "光照",
+   "title": "光照：同底图改光与有出处的动态光",
+   "summary": "改光时只动“时间与光线”一个变量，结构、机位、构图以底图为准；布光写主光方位 / 色温 / 补光 / 轮廓光；画面里的光源（火、灯、屏幕、闪电）要真正照亮主体，并随光源变化同步明暗。",
+   "triggers": [
+    "光线",
+    "打光",
+    "布光",
+    "逆光",
+    "侧光",
+    "轮廓光",
+    "体积光",
+    "丁达尔",
+    "黄金时刻",
+    "夜景",
+    "改成夜晚",
+    "改光",
+    "色温",
+    "冷暖",
+    "霓虹",
+    "烛光",
+    "火光",
+    "阴影",
+    "lighting",
+    "relight"
+   ],
+   "tasks": [
+    {
+     "id": "light.relight",
+     "title": "同底图改光（只改时间与光线）",
+     "when": "同一场景要出日 / 夜 / 黄昏多个版本，或者光线不满意但构图要保留。",
+     "test": {
+      "auto_passed": 2,
+      "auto_graded": 3,
+      "cost": 0.3,
+      "run": "skill_runs/craft/fox-bookstore/light.relight"
+     }
+    },
+    {
+     "id": "light.motivated-dynamic",
+     "title": "有出处的动态光",
+     "when": "镜头里有会变化的光源（火、闪电、屏幕、手电、灯被打开），需要它真实照亮主体。",
+     "test": null
+    }
+   ],
+   "n_exemplars": 24,
+   "finding": "光效（体积光 / 光晕）+0.036、影调与色温 +0.030、光位 +0.021，幅度都不大；改光（图生图只改光）只有 22 个画布用过，但它是数据里最干净的“只改一个变量”做法，适合当技能教。",
+   "requires": [
+    "craft-kit"
+   ],
+   "version": "0.1.0",
+   "path": "skills/craft/craft-lighting",
+   "kind": "craft",
+   "status": "executable",
+   "sha": "dbc445c13039b2af",
+   "cost_note": "执行需 Ark 密钥（Seedream / Seedance 2.0 Fast）；不执行时只读规则与范例，免费"
+  },
+  {
+   "id": "craft-material",
+   "dim": "material",
+   "dim_zh": "材质",
+   "title": "材质：保形换材与运动中的材质",
+   "summary": "材质替换保留轮廓与结构，只换表面；材质用看得见的微观特征来写（毛绒的纤维与毛茬、黏土的指纹与泥条、金属的划痕与反光），并写清它在运动和受力时的反应。",
+   "triggers": [
+    "材质",
+    "质感",
+    "毛绒",
+    "毛毡",
+    "黏土",
+    "粘土",
+    "陶瓷",
+    "玻璃",
+    "金属",
+    "木质",
+    "皮革",
+    "丝绸",
+    "针织",
+    "材质替换",
+    "换成",
+    "定格动画",
+    "手办",
+    "纹理",
+    "material",
+    "texture",
+    "plush",
+    "clay"
+   ],
+   "tasks": [
+    {
+     "id": "mat.swap",
+     "title": "保形换材",
+     "when": "把已有角色 / 道具 / 场景换成另一种材质（毛绒化、黏土化、金属化、石雕化），轮廓要保持。",
+     "test": {
+      "auto_passed": 3,
+      "auto_graded": 3,
+      "cost": 0.6,
+      "run": "skill_runs/craft/fox-bookstore/mat.swap"
+     }
+    },
+    {
+     "id": "mat.in-motion",
+     "title": "运动中的材质保持",
+     "when": "换材之后要动起来：毛绒不能变塑料、黏土要有定格感、布料要有垂坠。",
+     "test": null
+    }
+   ],
+   "n_exemplars": 16,
+   "finding": "材质替换（把已有物体换成毛绒 / 金属 / 石雕等）的 44 个赛事画布，同档高 0.12 分位，是七个维度里差值最大的技法（样本小，且集中在双十一毛茸茸节）；流体与粒子 +0.049、织物与表面 +0.039。",
+   "requires": [
+    "craft-kit"
+   ],
+   "version": "0.1.0",
+   "path": "skills/craft/craft-material",
+   "kind": "craft",
+   "status": "executable",
+   "sha": "9e4fffbc21b95223",
+   "cost_note": "执行需 Ark 密钥（Seedream / Seedance 2.0 Fast）；不执行时只读规则与范例，免费"
+  },
+  {
+   "id": "craft-motion",
+   "dim": "motion",
+   "dim_zh": "运动",
+   "title": "运动：有重量的动作与次级运动",
+   "summary": "动作按“准备—蓄力—发力—命中/到位—受力—收势”分相写，每相一句；写重量、惯性和受力传导；主动作之外补一到两个滞后半拍的次级运动（衣摆、发梢、尾巴、环境）。",
+   "triggers": [
+    "动作",
+    "打斗",
+    "跳",
+    "奔跑",
+    "转身",
+    "物理",
+    "重量",
+    "惯性",
+    "受力",
+    "慢动作",
+    "飘动",
+    "衣摆",
+    "发丝",
+    "次级运动",
+    "表演",
+    "动作自然",
+    "motion",
+    "action",
+    "physics"
+   ],
+   "tasks": [
+    {
+     "id": "motion.weighted-action",
+     "title": "有重量的完整动作",
+     "when": "跳、扑、挥、击打、搬重物等动作要“演完整”，并且有重量感。",
+     "test": {
+      "auto_passed": 2,
+      "auto_graded": 3,
+      "cost": 4.33,
+      "run": "skill_runs/craft/fox-bookstore/motion.weighted-action"
+     }
+    },
+    {
+     "id": "motion.secondary",
+     "title": "次级运动与环境动势",
+     "when": "主动作简单（走、站、说话），需要用发丝、衣料、环境让画面“活”起来。",
+     "test": null
+    }
+   ],
+   "n_exemplars": 12,
+   "finding": "写物理与表演约束（重量 / 惯性 / 动作阶段 / 体型固定）的作品同档高 0.086，是镜头语言之外最强的单项；只罗列主体动作反而略低（−0.047）。旅行 vlog 实测里“细小动作只演一半”也是最大问题。",
+   "requires": [
+    "craft-kit"
+   ],
+   "version": "0.1.0",
+   "path": "skills/craft/craft-motion",
+   "kind": "craft",
+   "status": "executable",
+   "sha": "6d53ffb129a9c5b7",
+   "cost_note": "执行需 Ark 密钥（Seedream / Seedance 2.0 Fast）；不执行时只读规则与范例，免费"
+  },
+  {
+   "id": "craft-timing",
+   "dim": "timing",
+   "dim_zh": "时序编排",
+   "title": "时序编排：时间码多镜头与续写接力",
+   "summary": "一次生成里放多个镜头时，先写总时长，再按“【时间】起—止｜时长”逐镜写景别、运镜、动作和声音；每镜一个动作、不短于 1.5 秒。超过单次上限时用尾帧续写，并写明续镜锚点。",
+   "triggers": [
+    "分镜",
+    "时间码",
+    "镜头1",
+    "多镜头",
+    "时长",
+    "节奏",
+    "卡点",
+    "续写",
+    "延长",
+    "接着",
+    "15秒",
+    "30秒",
+    "镜头顺序",
+    "timing",
+    "shot list",
+    "timecode"
+   ],
+   "tasks": [
+    {
+     "id": "timing.timecoded-multishot",
+     "title": "时间码多镜头段",
+     "when": "一次生成 10–15 秒、包含 3–5 个镜头的段落（多参考视频）。",
+     "test": {
+      "auto_passed": 2,
+      "auto_graded": 3,
+      "cost": 8.03,
+      "run": "skill_runs/craft/fox-bookstore/timing.timecoded-multishot"
+     }
+    },
+    {
+     "id": "timing.extend",
+     "title": "尾帧续写接力",
+     "when": "段落超过单次生成上限，或要在已有视频后面接着拍。",
+     "test": null
+    }
+   ],
+   "n_exemplars": 16,
+   "finding": "写总时长 / 单镜时长的作品同档高 0.084，时间码分镜 +0.034；节拍卡点（−0.032）和“然后 / 随后”的先后描述（−0.036）没有帮助。关键是给每镜明确的时间预算。",
+   "requires": [
+    "craft-kit"
+   ],
+   "version": "0.1.0",
+   "path": "skills/craft/craft-timing",
+   "kind": "craft",
+   "status": "executable",
+   "sha": "65827f9f177eabbc",
+   "cost_note": "执行需 Ark 密钥（Seedream / Seedance 2.0 Fast）；不执行时只读规则与范例，免费"
+  },
+  {
+   "id": "craft-transition",
+   "dim": "transition",
+   "dim_zh": "转场",
+   "title": "转场：首尾帧转场与匹配剪辑",
+   "summary": "转场要有“载体”：遮挡物、光、形态相似的物体、穿入画面。可控做法是首尾帧生成（图1严格首帧、图2严格尾帧、一镜到底）和匹配剪辑（切点两侧景别、主体位置、运动方向一致）。",
+   "triggers": [
+    "转场",
+    "过渡",
+    "衔接",
+    "首尾帧",
+    "匹配剪辑",
+    "遮挡转场",
+    "变身",
+    "变形",
+    "穿越",
+    "无缝",
+    "叠化",
+    "transition",
+    "match cut",
+    "morph"
+   ],
+   "tasks": [
+    {
+     "id": "trans.first-last",
+     "title": "首尾帧转场",
+     "when": "从场景 A 到场景 B 要一个可控的连续过渡（穿入画面、遮挡、变形、光吞没）。",
+     "test": {
+      "auto_passed": 3,
+      "auto_graded": 3,
+      "cost": 4.65,
+      "run": "skill_runs/craft/fox-bookstore/trans.first-last"
+     }
+    },
+    {
+     "id": "trans.match-cut",
+     "title": "匹配剪辑对",
+     "when": "两个不同时空的镜头靠相同动作 / 形状 / 位置衔接（掀兜帽 → 掀车帘）。",
+     "test": null
+    }
+   ],
+   "n_exemplars": 15,
+   "finding": "数据里转场大多在剪辑时硬切完成：用首尾帧生成的赛事画布只有 80 个（+0.016，不显著），复核后真正写匹配剪辑的步骤只有 3 条。这个技能以少量高质量范例加成熟剪辑方法为主，数据证据最弱，需要实测来补。",
+   "requires": [
+    "craft-kit"
+   ],
+   "version": "0.1.0",
+   "path": "skills/craft/craft-transition",
+   "kind": "craft",
+   "status": "executable",
+   "sha": "fa6cb5a8b17a7424",
+   "cost_note": "执行需 Ark 密钥（Seedream / Seedance 2.0 Fast）；不执行时只读规则与范例，免费"
+  },
+  {
+   "id": "craft-kit",
+   "kind": "engine",
+   "status": "executable",
+   "title": "工艺技能执行与验收引擎",
+   "dim": null,
+   "summary": "按任务卡生成（Seedream / Seedance 2.0 Fast）并跑自动验收；每次运行写 craft_trace/v1 轨迹，供数据飞轮导出 SFT / 偏好数据。",
+   "triggers": [],
+   "requires": [],
+   "version": "0.1.0",
+   "sha": "46c52a13bcf7d8a3"
+  },
+  {
+   "id": "travel-vlog",
+   "kind": "genre",
+   "status": "executable",
+   "title": "travel-vlog",
+   "summary": "生成“角色去真实城市打卡”的旅行 vlog（萌宠 / IP 吉祥物 / 真人，15–60 秒），节点工作流复刻 LibTV Batch4 赛事数据里的旅行 vlog 聚类：角色设定图 → 场景图 → 角色入景关键帧 → 15 秒时间码多参考视频 → 拼接。可切换画风（写实旅拍、毛绒微缩、手绘水彩、3D 动画、复古胶片、日系动画）。用户要做旅行 / 城市漫游 / 一日游 / 探店 vlog、文旅宣传短片，或想要“像 LibTV 上那种小猫游城市”的视频时使用。",
+   "triggers": [
+    "旅行",
+    "vlog",
+    "打卡",
+    "一日游",
+    "探店",
+    "城市漫游",
+    "文旅"
+   ],
+   "requires": [],
+   "version": "0.2.0",
+   "sha": "2de435f01c478405"
+  },
+  {
+   "id": "music-video",
+   "kind": "genre",
+   "status": "executable",
+   "title": "music-video",
+   "summary": "生成 30 秒（或多段）的 MV / 致敬短片：人物设定图 → 场景图 → 人物入景关键帧 → 单段 30 秒多参考视频（画面与无人声配乐同时生成，镜头切点卡在节拍上，可多候选自动选优）→ 后期叠加片名。节点流程蒸馏自 LibTV Batch4 的 MV 聚类（63 个画布，赛事分位 0.66，全题材最高）。以真实人物为原型时，内置剪影 / 背影 / 手部呈现、不写真名、不出 Logo、不涉及私生活的约束。用户要做 MV、致敬片、纪念短片、品牌情绪片时使用。",
+   "triggers": [
+    "MV",
+    "音乐",
+    "致敬",
+    "纪念短片",
+    "歌曲",
+    "配乐"
+   ],
+   "requires": [],
+   "version": "0.2.0",
+   "sha": "7b48aa1092b4bc69"
+  },
+  {
+   "id": "action-fight",
+   "kind": "genre",
+   "status": "draft",
+   "title": "action-fight",
+   "summary": "（草稿）动作/战斗类短片的生成技能，蒸馏自 LibTV Batch4 中 124 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+   "triggers": [
+    "动作",
+    "打斗",
+    "战斗",
+    "武侠"
+   ],
+   "requires": [],
+   "version": "0.1.0-draft",
+   "sha": "5307a26feb126734"
+  },
+  {
+   "id": "brand-tvc",
+   "kind": "genre",
+   "status": "draft",
+   "title": "brand-tvc",
+   "summary": "（草稿）品牌广告/TVC类短片的生成技能，蒸馏自 LibTV Batch4 中 131 个同题材画布；主流工作流为「资产精修：image2image 反复改图 → 多参考视频」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+   "triggers": [
+    "广告",
+    "TVC",
+    "品牌",
+    "产品",
+    "电商"
+   ],
+   "requires": [],
+   "version": "0.1.0-draft",
+   "sha": "e40796c378458f89"
+  },
+  {
+   "id": "comedy-sketch",
+   "kind": "genre",
+   "status": "draft",
+   "title": "comedy-sketch",
+   "summary": "（草稿）喜剧/段子类短片的生成技能，蒸馏自 LibTV Batch4 中 103 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+   "triggers": [
+    "喜剧",
+    "搞笑",
+    "段子"
+   ],
+   "requires": [],
+   "version": "0.1.0-draft",
+   "sha": "06e53d68ad34aa79"
+  },
+  {
+   "id": "drama-short",
+   "kind": "genre",
+   "status": "draft",
+   "title": "drama-short",
+   "summary": "（草稿）剧情短片类短片的生成技能，蒸馏自 LibTV Batch4 中 265 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+   "triggers": [
+    "剧情",
+    "短片",
+    "故事"
+   ],
+   "requires": [],
+   "version": "0.1.0-draft",
+   "sha": "47073a6e0235f75b"
+  },
+  {
+   "id": "emotional-art",
+   "kind": "genre",
+   "status": "draft",
+   "title": "emotional-art",
+   "summary": "（草稿）情感/文艺类短片的生成技能，蒸馏自 LibTV Batch4 中 94 个同题材画布；主流工作流为「资产精修：image2image 反复改图 → 多参考视频」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+   "triggers": [
+    "情感",
+    "文艺",
+    "治愈",
+    "诗意"
+   ],
+   "requires": [],
+   "version": "0.1.0-draft",
+   "sha": "142646d4aadba432"
+  },
+  {
+   "id": "fantasy-adventure",
+   "kind": "genre",
+   "status": "draft",
+   "title": "fantasy-adventure",
+   "summary": "（草稿）奇幻冒险类短片的生成技能，蒸馏自 LibTV Batch4 中 257 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+   "triggers": [
+    "奇幻",
+    "冒险",
+    "魔法"
+   ],
+   "requires": [],
+   "version": "0.1.0-draft",
+   "sha": "0503a007b93f66f8"
+  },
+  {
+   "id": "game-fanfic",
+   "kind": "genre",
+   "status": "draft",
+   "title": "game-fanfic",
+   "summary": "（草稿）游戏同人类短片的生成技能，蒸馏自 LibTV Batch4 中 266 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+   "triggers": [
+    "游戏",
+    "同人",
+    "王者荣耀",
+    "英雄"
+   ],
+   "requires": [],
+   "version": "0.1.0-draft",
+   "sha": "d5c7c71757d83ffa"
+  },
+  {
+   "id": "guofeng-history",
+   "kind": "genre",
+   "status": "draft",
+   "title": "guofeng-history",
+   "summary": "（草稿）历史文化/国风类短片的生成技能，蒸馏自 LibTV Batch4 中 139 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+   "triggers": [
+    "国风",
+    "历史",
+    "古风",
+    "唐朝",
+    "宋"
+   ],
+   "requires": [],
+   "version": "0.1.0-draft",
+   "sha": "46300210c4aa3e91"
+  },
+  {
+   "id": "ip-mascot-promo",
+   "kind": "genre",
+   "status": "draft",
+   "title": "ip-mascot-promo",
+   "summary": "（草稿）IP角色/吉祥物宣传类短片的生成技能，蒸馏自 LibTV Batch4 中 193 个同题材画布；主流工作流为「资产精修：image2image 反复改图 → 多参考视频」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+   "triggers": [
+    "吉祥物",
+    "IP",
+    "雪王",
+    "宣传"
+   ],
+   "requires": [],
+   "version": "0.1.0-draft",
+   "sha": "ff786c2fb47c304f"
+  },
+  {
+   "id": "scifi",
+   "kind": "genre",
+   "status": "draft",
+   "title": "scifi",
+   "summary": "（草稿）科幻类短片的生成技能，蒸馏自 LibTV Batch4 中 122 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+   "triggers": [
+    "科幻",
+    "未来",
+    "太空",
+    "赛博"
+   ],
+   "requires": [],
+   "version": "0.1.0-draft",
+   "sha": "bbfb4612f2ba1e12"
+  },
+  {
+   "id": "series-drama",
+   "kind": "genre",
+   "status": "draft",
+   "title": "series-drama",
+   "summary": "（草稿）系列短剧类短片的生成技能，蒸馏自 LibTV Batch4 中 143 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+   "triggers": [
+    "短剧",
+    "系列",
+    "剧集",
+    "第一集"
+   ],
+   "requires": [],
+   "version": "0.1.0-draft",
+   "sha": "3410bbf4cc0b7b69"
+  },
+  {
+   "id": "suspense-horror",
+   "kind": "genre",
+   "status": "draft",
+   "title": "suspense-horror",
+   "summary": "（草稿）悬疑/恐怖/惊悚类短片的生成技能，蒸馏自 LibTV Batch4 中 152 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+   "triggers": [
+    "悬疑",
+    "恐怖",
+    "惊悚"
+   ],
+   "requires": [],
+   "version": "0.1.0-draft",
+   "sha": "3d82e1875e664f68"
+  }
+ ],
+ "external": [
+  {
+   "id": "ext-camera-control-seedance",
+   "title": "AI filmmaking camera control（Seedance + three.js 灰模）",
+   "source": "https://github.com/sirioberati/ai-filmmaking-camera-control-seedance-2-5",
+   "license": "MIT（代码、提示词、灰模视频）；rig CC0（Quaternius）；渲染依赖 Remotion（大公司商用需单独授权），见仓库 NOTICE.md",
+   "n_templates": 137,
+   "bundled_in": "craft-camera（camera_library.json + 任务卡 cam.previs-reference-video）"
+  }
+ ]
+}

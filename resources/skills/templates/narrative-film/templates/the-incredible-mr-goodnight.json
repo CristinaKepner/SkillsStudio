@@ -1,0 +1,419 @@
+{
+ "logline": "一套看似温馨的儿童节目将主持人困在童话演播室中，并通过老式电视机侵入城郊家庭，童年观看变成无法逃离的恐怖陷阱。",
+ "theme": "童年媒介的创伤、家庭日常下的隐秘威胁、电视影像对现实的吞噬",
+ "pov": "限制性第三人称，在成年男性、儿童与节目主持人之间切换，用家庭视角逐步揭示电视中的邪恶",
+ "structure": [
+  {
+   "act": "日常引入",
+   "t0": 0,
+   "t1": 38.3,
+   "beat": "年轻夫妻在厨房交谈，建立安全的城郊家庭生活，并因异常动静转向悬念。",
+   "emotion": "温馨、日常、轻微疑惑"
+  },
+  {
+   "act": "时空转场",
+   "t0": 38.3,
+   "t1": 112.8,
+   "beat": "黄昏独栋住宅的长外景完成时间与空间过渡，将现实家庭引向童年记忆。",
+   "emotion": "安静、怀旧、不安"
+  },
+  {
+   "act": "童话节目登场",
+   "t0": 112.8,
+   "t1": 132.9,
+   "beat": "古德奈先生身处色彩鲜艳的童话演播室，被玩笑惊吓后听见敲门声。",
+   "emotion": "错愕、滑稽、紧张"
+  },
+  {
+   "act": "送信与囚禁真相",
+   "t0": 132.9,
+   "t1": 155.9,
+   "beat": "邮差送来信件，古德奈先震惊后落泪，恳求回到家人身边，显露节目世界是牢笼。",
+   "emotion": "惊喜、感动、绝望"
+  },
+  {
+   "act": "童年观看记忆",
+   "t0": 155.9,
+   "t1": 166.6,
+   "beat": "夜晚客厅里，成年男子陪伴男孩观看并启动老式电视，现实线与节目世界相连。",
+   "emotion": "严肃、专注、压抑"
+  },
+  {
+   "act": "电视启动与诅咒显现",
+   "t0": 166.6,
+   "t1": 210.2,
+   "beat": "设备按键、空白屏幕、等待的孩子和男子的微笑交错，节目声音逐渐变成威胁。",
+   "emotion": "期待、悬疑、恐惧"
+  },
+  {
+   "act": "悬念收束",
+   "t0": 210.2,
+   "t1": 233.6,
+   "beat": "男子露出意味深长的表情，孩子仍凝视关闭的电视，邪恶尚未现身却已侵入家庭。",
+   "emotion": "阴沉、眩晕、危机悬置"
+  }
+ ],
+ "motifs": [
+  "老式电视机：童年记忆与邪灵媒介，连接现实和节目世界",
+  "白色信封：自由与家庭的希望，也确认主持人被囚禁的事实",
+  "明黄色童话空间：伪装成童趣的精神牢笼",
+  "关闭的灰冷屏幕：未知恐惧，威胁在影像开始前已存在",
+  "红蓝冷暖光：家庭温暖与电视超自然威胁的对抗",
+  "西装与领带：成人秩序、节目主持人身份及被规训的身体"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "年轻妻子/母亲式女性",
+   "look": "young woman, light blue blouse, floral apron, shoulder-length hair, soft 1990s suburban housewife look"
+  },
+  {
+   "id": "c2",
+   "role": "年轻丈夫/现实线成年男子",
+   "look": "young man in dark suit, crisp white shirt, bright red tie, neat short hair, serious but gentle expression"
+  },
+  {
+   "id": "c3",
+   "role": "古德奈先生/被困儿童节目的主持人",
+   "look": "bearded man with black-rimmed glasses, bright blue three-piece suit, white shirt, red tie, white pocket square, theatrical children's show host"
+  },
+  {
+   "id": "c4",
+   "role": "邮差/节目中的诡异送信人",
+   "look": "middle-aged mailman in blue postal uniform, large badge cap, brown leather satchel, exaggerated smile shifting to tears"
+  },
+  {
+   "id": "c5",
+   "role": "红发男孩",
+   "look": "small red-haired boy in blue shirt, seen mostly from behind, sitting cross-legged close to an old television"
+  },
+  {
+   "id": "c6",
+   "role": "金发神秘男子/威胁性成人形象",
+   "look": "blonde man in black suit and white shirt, subtle confident smile, warm blurred background, sinister calm"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "1990年代城郊家庭厨房，复古木质橱柜、冰箱、窗户、暖黄室内光"
+  },
+  {
+   "id": "l2",
+   "desc": "带门廊和车库的两层独栋住宅，大片草坪、高大树木、黄昏街道"
+  },
+  {
+   "id": "l3",
+   "desc": "色彩鲜艳的童话演播室，明黄色墙面、拱门、蘑菇和巨型木质道具"
+  },
+  {
+   "id": "l4",
+   "desc": "演播室黄色门框与深色门内空间，高饱和色彩与暗背景形成反差"
+  },
+  {
+   "id": "l5",
+   "desc": "夜晚居家客厅，厚窗帘、台灯、扶手椅、木质电视柜和老式CRT电视"
+  },
+  {
+   "id": "l6",
+   "desc": "极暗的录像设备近旁，黑色播放器、红色指示灯和微弱蓝色反光"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，接近16:9低清DV画幅",
+  "medium": "写实实拍感，带有90年代家庭录像与电视电影质感",
+  "lighting": "前半段暖黄柔光与黄昏金色自然光；后半段台灯暖光混合电视冷蓝光，暗部压重",
+  "palette": "厨房与住宅以暖棕、奶油色、橙色为主；童话演播室使用明黄、亮蓝、薄荷绿；恐怖段落转向黑、灰、冷蓝与红点光",
+  "lens": "以中景固定镜头为主，少量近景、特写和高角度俯拍；浅景深用于面部情绪，远景景深清晰",
+  "texture": "轻微标清压缩、柔和胶片颗粒、CRT屏幕辉光、90年代家用录像质感"
+ },
+ "editing": {
+  "avg_shot_s": 14.6,
+  "rhythm": "前段用超长固定镜头制造日常与等待，演播室段落加快切近景，后段以插入特写和静止镜头累积恐惧",
+  "transitions": "硬切为主；以厨房到黄昏住宅的远景完成时空跳转，现实客厅与童话演播室交叉剪辑"
+ },
+ "sound": {
+  "narration": "无独立客观旁白，故事由角色对白、电视节目声和画外威胁声推进",
+  "music": "开场为轻快钢琴与带喜剧色彩的管弦乐，随后转为悬疑惊悚管弦乐，后半段戏剧性增强",
+  "sfx": "倒水、放杯、敲门、脚步、开关门、汽车、鸟鸣狗叫、电视底噪、设备按键、呼吸、尖叫与撞击声"
+ },
+ "production_guess": "Nano Banana Pro承担超过半数的关键帧、角色一致性与场景定调；GPT Image 2.0辅助生成部分关键画面；Seedance 2.5负责约四分之一的图生视频与镜头运动；Cinematic Studio Soul Cast和Soul Location用于角色脸、服装及90年代城郊空间统一；Cinematic Studio 3.0 Image Edit用于局部修脸、道具替换、字幕标识和屏幕状态调整。",
+ "craft_lessons": [
+  "用超长日常镜头降低戒备，再让异常声画侵入",
+  "高饱和童趣空间越明亮，囚禁真相越显诡异",
+  "信件先给希望再揭示绝望，形成情绪反转",
+  "电视只保留冷光和底噪，恐惧来自想象",
+  "现实与演播室交叉剪辑，制造媒介诅咒闭环",
+  "用关闭屏幕的等待替代怪物直给，延长悬念"
+ ],
+ "replicate_shots": [
+  {
+   "k": 3,
+   "why": "超长黄昏外景可验证年代住宅、暖金光和时空转场能力。"
+  },
+  {
+   "k": 4,
+   "why": "高饱和童话演播室与错愕主持人是全片视觉反差核心。"
+  },
+  {
+   "k": 8,
+   "why": "极近面部泪痕能验证表情从夸张笑容到悲伤的细微转变。"
+  },
+  {
+   "k": 10,
+   "why": "冷暖混合光下的父子与电视，是现实恐怖线的关键构图。"
+  },
+  {
+   "k": 13,
+   "why": "黑暗中红指示灯按键适合测试低照度插入镜头和动作生成。"
+  },
+  {
+   "k": 16,
+   "why": "俯拍孩子凝视灰冷屏幕，能验证无怪物情况下的悬念营造。"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "1990s live-action cinematic still, [CHARACTER], [WARDROBE], in [LOCATION], [ACTION/EXPRESSION], warm tungsten practical light or cold CRT glow, soft film grain, subtle SD video compression, vintage suburban horror atmosphere, eye-level or [ANGLE], [FRAMING], shallow/deep depth of field, muted nostalgic color grade, no modern objects",
+  "video": "Slow [STATIC/TRACKING-IN/PAN] shot, 1990s filmized live action, [CHARACTER] performs [SUBTLE ACTION], consistent face and wardrobe, [LIGHTING CHANGE], restrained camera movement, natural micro-expressions, faint film grain, CRT flicker when applicable, suspenseful suburban horror tone, preserve period props and set design",
+  "negative": "modern smartphones, contemporary cars, plastic CGI look, glossy modern lighting, anime, cartoon, distorted hands, extra fingers, unstable face, changing wardrobe, text errors, watermark, oversaturated HDR, sharp digital noise, anachronistic furniture"
+ },
+ "_id": "the-incredible-mr-goodnight",
+ "_kind": "films",
+ "_source": {
+  "title": "The Incredible Mr. Goodnight",
+  "title_zh": null,
+  "description": "\"The Incredible Mr. Goodnight\" — a 1990s suburban horror short film about a new children's show that hides something sinister within it.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 233.6s, 16 镜, 平均 14.6s/镜, 3.9 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 26.421,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿浅蓝衬衫和碎花围裙的年轻女子，穿深色西装、白衬衫、红领带的年轻男子",
+   "action": "两人在厨房台面前对视交流，女子伸手递出白色马克杯，男子低头微笑接过",
+   "setting": "复古木质橱柜的家庭厨房，白天，室内",
+   "lighting": "暖黄色柔和室内光，从画面左侧窗户方向照入，整体偏暖调",
+   "palette": "暖木棕、浅蓝、米白、暗红色",
+   "role": "开场建立人物关系与日常家庭场景，铺垫故事背景"
+  },
+  {
+   "k": 2,
+   "t0": 26.421,
+   "t1": 38.254,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "同一位穿围裙的年轻女子，同一位手持白马克杯的西装男子",
+   "action": "男子转头看向画面左侧，神情惊讶开口说话，女子侧头望向男子，专注倾听",
+   "setting": "同一家庭厨房，背景可见冰箱与通往客厅的门洞，白天",
+   "lighting": "暖调柔和室内自然光，光线均匀",
+   "palette": "暖木棕、白色、浅蓝、暗红色",
+   "role": "延续对话，制造情节悬念，引出后续内容"
+  },
+  {
+   "k": 3,
+   "t0": 38.254,
+   "t1": 112.804,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "一栋带门廊和车库的两层独栋住宅，屋前有大片草坪与高大树木",
+   "action": "房屋门廊处有微小的人物身影，整体呈现黄昏时的住宅外观",
+   "setting": "城郊居民区街道，黄昏时分，天空呈暖橙色，天气晴好",
+   "lighting": "黄昏暖金色低角度自然光，光线柔和，给房屋和树木镀上暖边",
+   "palette": "暖橙、深绿、灰蓝、草绿",
+   "role": "转场镜头，从室内家庭场景切换到房屋外景，完成时空过渡"
+  },
+  {
+   "k": 4,
+   "t0": 112.804,
+   "t1": 131.488,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴黑框眼镜、留胡须，穿亮蓝色三件套西装、白衬衫、红领带、白色口袋巾的男子",
+   "action": "男子站在色彩鲜艳的童话风格房间内，面向画面左侧，神情错愕、微张着嘴",
+   "setting": "明黄色墙面、带有巨型木质道具和童话装饰的室内演播室风格空间，白天",
+   "lighting": "明亮均匀的暖黄色人工布光，光线柔和无硬阴影",
+   "palette": "宝蓝、正红、明黄、木棕",
+   "role": "引入新核心人物与奇幻新场景，开启故事的超现实段落"
+  },
+  {
+   "k": 5,
+   "t0": 131.488,
+   "t1": 132.854,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "同一位穿蓝色西装戴眼镜的胡须男子",
+   "action": "男子侧身面向画面右侧，攥起拳头，迈步向前，神情紧绷，看向黄色拱门方向",
+   "setting": "同一童话风格室内空间，可见黄色拱门、蘑菇造型装饰，顶部有演播室灯光",
+   "lighting": "明亮的多机位演播室人工光，整体暖黄，光线均匀",
+   "palette": "宝蓝、明黄、木棕、红色",
+   "role": "推进情节，表现人物的紧张感，引导视线向门的方向，为来客登场做铺垫"
+  },
+  {
+   "k": 6,
+   "t0": 132.854,
+   "t1": 141.771,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿蓝色邮递员制服、戴带徽章大檐帽、斜挎棕色邮包的中年男子",
+   "action": "男子站在黄色门框内，睁大眼睛、张大嘴露出夸张惊喜的笑容，右手举着一个白色信封",
+   "setting": "黄色门框的门口处，背景为深色室内，白天",
+   "lighting": "正面暖调人工光，照亮人物面部，背景偏暗形成对比",
+   "palette": "浅蓝、藏蓝、明黄、白色、棕色",
+   "role": "引入邮递员角色与信件道具，制造戏剧冲突与情绪反差"
+  },
+  {
+   "k": 7,
+   "t0": 141.771,
+   "t1": 146.321,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿蓝色西装戴眼镜的胡须男子",
+   "action": "男子双手拿着白色信封，眼睛瞪大、嘴巴张开，露出惊讶激动的神情看向镜头方向",
+   "setting": "童话风格的明黄色室内空间，背景可见黄色拱门，白天",
+   "lighting": "明亮柔和的正面暖光，均匀打亮人物面部",
+   "palette": "宝蓝、正红、明黄、白色",
+   "role": "强化信件带来的冲击感，放大人物的意外情绪"
+  },
+  {
+   "k": 8,
+   "t0": 146.321,
+   "t1": 150.521,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "穿邮递员制服的中年男子面部",
+   "action": "男子脸上的笑容消失，左眼流下一滴眼泪，神情动容、嘴唇微颤",
+   "setting": "门口处，深色背景，白天",
+   "lighting": "柔和的正面暖光，重点刻画面部泪痕与神情，背景压暗",
+   "palette": "藏蓝、浅蓝、肤色、深棕",
+   "role": "情绪转折镜头，从狂喜转为感动，渲染信件的情感重量"
+  },
+  {
+   "k": 9,
+   "t0": 150.521,
+   "t1": 155.904,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿蓝色西装戴眼镜的胡须男子",
+   "action": "男子闭着双眼，抿紧嘴唇，神情凝重、若有所思，胸口仍别着白色口袋巾",
+   "setting": "童话风格明黄色室内空间，背景虚化，白天",
+   "lighting": "柔和暖调正面光，面部光线均匀，背景虚化突出人物",
+   "palette": "宝蓝、正红、明黄、白色",
+   "role": "情绪沉淀镜头，表现人物收到信件后的复杂内心活动"
+  },
+  {
+   "k": 10,
+   "t0": 155.904,
+   "t1": 159.438,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿深色西装、红领带的年轻男子，和坐在地上穿蓝色上衣的小男孩",
+   "action": "西装男子站在画面左侧，神情严肃地看向右侧；小男孩盘腿坐在老式电视机前，专注盯着发光的电视屏幕",
+   "setting": "夜晚的居家客厅，背景有大窗户、厚窗帘、台灯和扶手椅，室外漆黑有树影",
+   "lighting": "昏暗的室内混合光，台灯发出暖光，电视屏幕发出冷蓝色光映在人物身上，整体偏暗",
+   "palette": "黑色、暗红、暖黄、冷蓝",
+   "role": "切回现实家庭线，补充人物过往，串联奇幻情节与人物童年记忆，完成叙事呼应"
+  },
+  {
+   "k": 11,
+   "t0": 159.438,
+   "t1": 161.238,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿蓝色西装、戴黑框眼镜的深色头发胡须男子，与站在拱形门口的灰蓝制服帽徽邮差",
+   "action": "西装男侧对镜头面向邮差，邮差站在门口看向他，二人处于对话/递送情境",
+   "setting": "色彩鲜艳的室内门厅，黄墙配薄荷绿墙裙、拱形门洞与木质装饰，白天",
+   "lighting": "暖黄色人工柔光，整体明亮，色彩饱和",
+   "palette": "明黄、宝蓝、灰蓝、木棕",
+   "role": "转场/情节推进：访客或邮差到来，开启新场景信息"
+  },
+  {
+   "k": 12,
+   "t0": 161.238,
+   "t1": 166.571,
+   "shot_size": "中景",
+   "angle": "平视略俯",
+   "camera_guess": "固定",
+   "subject": "穿黑色西装、白衬衫、红领带的男子，以及坐在地上的红发蓝衣小孩",
+   "action": "男子俯身靠近老式电视机，伸手操作电视或录像设备，小孩坐在他身后地面",
+   "setting": "夜晚居家客厅，窗边有浅色窗帘，室内台灯与木质电视柜",
+   "lighting": "昏暗暖光，电视屏幕发出冷蓝光，形成冷暖对比",
+   "palette": "黑色、深蓝、暖棕、冷蓝",
+   "role": "情节推进：男子为孩子开启电视/录像，建立观看行为"
+  },
+  {
+   "k": 13,
+   "t0": 166.571,
+   "t1": 196.871,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑暗中操作设备的一只手，旁边有模糊的蓝色衣袖",
+   "action": "手指按下或拨动带红色指示灯的黑色设备按键",
+   "setting": "极暗的室内设备近旁，时间延续夜晚",
+   "lighting": "低照度暗调，仅有微弱红色指示灯和少量蓝彩色反光",
+   "palette": "黑色、暗红、幽蓝",
+   "role": "细节强调/插入镜头：突出启动设备的关键动作"
+  },
+  {
+   "k": 14,
+   "t0": 196.871,
+   "t1": 210.188,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑西装红领带男子与背对镜头、盘腿坐在电视前的红发蓝衣小孩",
+   "action": "小孩安静面对关闭的老式电视机，男子在左侧低头看手表或整理手部",
+   "setting": "温暖的居家客厅，木质电视柜、挂画、木椅、花架，白天或暖调室内光",
+   "lighting": "柔和暖黄色侧光，在墙面和地面形成明显阴影",
+   "palette": "暖棕、米白、浅紫、黑色",
+   "role": "情绪/等待：孩子面对空白电视，男子确认时间，制造期待感"
+  },
+  {
+   "k": 15,
+   "t0": 210.188,
+   "t1": 215.021,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿黑西装白衬衫的金发男子面部特写",
+   "action": "男子嘴角轻微上扬，带着含蓄、自信或若有所思的表情看向前方",
+   "setting": "室内暖棕背景，空间被虚化",
+   "lighting": "柔和暖光正面偏侧照明，面部立体，背景虚化",
+   "palette": "肤色暖橙、黑色、白色、深棕",
+   "role": "情绪强调：以男子微妙表情暗示其计划、期待或秘密"
+  },
+  {
+   "k": 16,
+   "t0": 215.021,
+   "t1": 233.622,
+   "shot_size": "中景",
+   "angle": "高角度俯拍",
+   "camera_guess": "固定",
+   "subject": "红发蓝衣小孩背对镜头，靠近木质柜式老式电视机",
+   "action": "小孩抬头/俯身注视关闭的灰色电视屏幕，保持专注等待状态",
+   "setting": "居家客厅，电视柜、木椅和花架在周围，暖调室内",
+   "lighting": "温暖柔和的室内光，电视屏幕呈灰冷色",
+   "palette": "红棕、浅紫、灰色、木色",
+   "role": "悬念/情绪延续：孩子专注于未播放的电视，强化即将发生事件前的等待"
+  }
+ ],
+ "_outro_removed": null
+}

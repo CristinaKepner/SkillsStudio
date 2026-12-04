@@ -1,0 +1,420 @@
+{
+ "logline": "二战奥尔托纳废墟中，19岁加拿大士兵隔着墙与垂死德军伞兵对峙，却在敌意、谎言与求生信息中完成一次短暂的人性交换。",
+ "theme": "战争中的敌我边界、年轻士兵的道德成长，以及死亡面前的人性微光。",
+ "pov": "以年轻加拿大士兵Thomas的限制性第三人称视角为主，穿插受伤德国士兵Brandt的主观模糊镜头。",
+ "structure": [
+  {
+   "act": "片头/战场危机",
+   "t0": 0,
+   "t1": 64,
+   "beat": "片名出现后，Thomas所在小队遭遇狙击手和巷战威胁，混乱中有人中弹。",
+   "emotion": "惊恐、压迫、混乱"
+  },
+  {
+   "act": "隔墙对峙",
+   "t1": 114.9,
+   "t0": 64,
+   "beat": "Thomas与墙另一侧的受伤德军Brandt互相试探，双方从威胁转向对话。",
+   "emotion": "紧张、戒备、迟疑"
+  },
+  {
+   "act": "孩子与创伤",
+   "t0": 114.9,
+   "t1": 176.4,
+   "beat": "Brandt说出“Children.”，暴露战争对年轻士兵的消耗，Thomas产生道德动摇。",
+   "emotion": "痛苦、怜悯、克制"
+  },
+  {
+   "act": "失血与选择",
+   "t0": 176.4,
+   "t1": 235.4,
+   "beat": "主观失焦、染血双手和武器特写强调Brandt垂死；德军搜寻靠近，Thomas继续警戒。",
+   "emotion": "虚弱、挣扎、悬念"
+  },
+  {
+   "act": "情报交换",
+   "t0": 235.4,
+   "t1": 315.5,
+   "beat": "Brandt透露盲眼狙击手的位置，并承认是自己把他布置在那里，给Thomas最后一分钟求生机会。",
+   "emotion": "惊惧、信任、压迫"
+  },
+  {
+   "act": "余波/人性沉淀",
+   "t0": 315.5,
+   "t1": 490,
+   "beat": "Thomas回到战友间，水壶、姓名与圣诞问候延续两人的短暂联结，情绪从战场转入沉默沉淀。",
+   "emotion": "哀伤、温暖、余韵"
+  }
+ ],
+ "motifs": [
+  "破损墙体：物理阻隔与敌我边界，也暗示被战争撕裂的人性",
+  "染血双手：创伤、死亡压力与无法回避的道德选择",
+  "步枪：杀伤权力与戒备，武器近于手却迟迟未被使用",
+  "模糊主观视野：失血、濒死体验和视角共情",
+  "冷绿阴影：战争环境的冷酷、压抑与死亡感",
+  "军用水壶：敌我之间交换过的人性温度与记忆凭证",
+  "含泪眼部特写：年轻士兵的恐惧、怜悯和良知"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "Thomas / Tommy，19岁加拿大士兵",
+   "look": "young 19-year-old Canadian WWII soldier, British-style steel helmet, olive drab uniform, boyish face, tense eyes, dirty skin, holding vintage bolt-action rifle"
+  },
+  {
+   "id": "c2",
+   "role": "Kurt Brandt，受伤垂死的德国伞兵",
+   "look": "wounded German paratrooper in worn dark green uniform, short hair and stubble, blood on hands and abdomen, pale sweaty skin, red tearful eyes, weak posture against wall"
+  },
+  {
+   "id": "c3",
+   "role": "加拿大战友群像",
+   "look": "Allied soldiers in khaki and olive uniforms, helmets, canteens and rifles, gathered in dim tent or staging area, exhausted but talkative"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "二战意大利奥尔托纳破损建筑内部：露砖墙面、敞开的门洞、冷绿暗光、灰尘与废墟"
+  },
+  {
+   "id": "l2",
+   "desc": "分隔两名士兵的墙两侧：狭窄、昏暗、声音可穿透，形成心理对峙空间"
+  },
+  {
+   "id": "l3",
+   "desc": "废墟地面与墙根：受伤士兵倚靠处，血迹、步枪、金属部件和军装局部清晰可见"
+  },
+  {
+   "id": "l4",
+   "desc": "夜间军营帐篷或集结空间：士兵聚集休整，暖色微弱侧光，背景深暗"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，接近16:9低清画幅",
+  "medium": "写实实拍感二战剧情短片，暗场、手持与固定镜头混合",
+  "lighting": "极低调照明；硬侧光切割面部，冷绿/青色主调，局部暖色点缀，血迹用微弱高光突出",
+  "palette": "暗绿、青灰、军橄榄绿、卡其、黑褐，少量暗红血色与金色电影节标识",
+  "lens": "中近景和特写为主，少量全景；偏长焦压缩空间，浅景深虚化废墟背景，主观镜头失焦",
+  "texture": "低照度胶片颗粒、暗角、低饱和、轻微手持晃动与年代质感"
+ },
+ "editing": {
+  "avg_shot_s": 28.82,
+  "rhythm": "前段以长镜头和缓慢凝视制造压迫，动作信息多由声音补足；后段用特写反复叠加心理张力，整体慢节奏、低切率",
+  "transitions": "黑场片头、固定镜头间硬切、失焦主观镜头作为情绪转场，局部特写连接人物反应"
+ },
+ "sound": {
+  "narration": "无传统旁白，依靠跨墙对白、战场呼喊和字幕推进叙事",
+  "music": "低沉悬疑管弦乐与弦乐氛围为主，随战斗和倒计时升温，结尾转向温暖感伤",
+  "sfx": "枪声、子弹击中、脚步、喘息、弹壳滚动、枪械上膛、爆炸、咳嗽、金属碰撞、人群环境声；多语种对白强化真实战场感"
+ },
+ "production_guess": "Seedance 2.5 likely generated primary cinematic video clips and subtle character motion; Nano Banana 2 and Nano Banana Pro produced high-consistency keyframes/posters; Soul Cinematic、Cinematic Studio Soul Location and Soul Cinema Studio shaped war-drama look and ruined interiors; GPT Image 2.0 assisted concept or keyframe exploration; Seedream variants handled supporting image generation; Higgsfield Soul V2 may have been used for performance/action motion transfer; Cinematic Video Editor assembled clips, while MiniMax/Gemini/Angles played small auxiliary roles in media, text or shot variation.",
+ "craft_lessons": [
+  "用一堵墙把敌人变成看不见的对话者",
+  "以手部、眼睛和武器特写替代直白暴力",
+  "关键情报放在濒死者口中，同时完成救赎",
+  "冷绿战争色调中保留水壶等暖色情感物",
+  "用弹壳声、呼吸声补足画外空间",
+  "长停顿让观众进入士兵的道德犹豫",
+  "多语种喊叫低成本建立真实战场环境",
+  "片尾不反转类型，只做情绪沉淀和余波"
+ ],
+ "replicate_shots": [
+  {
+   "k": 3,
+   "why": "经典靠墙警戒中景，能验证角色一致性、废墟空间和冷光氛围。"
+  },
+  {
+   "k": 6,
+   "why": "受伤士兵全景清楚呈现姿态、血迹、服装与低照度环境。"
+  },
+  {
+   "k": 8,
+   "why": "染血双手与武器的近景是低成本高张力的道德选择镜头。"
+  },
+  {
+   "k": 12,
+   "why": "据枪警戒动作适合验证视频生成中的枪械、手部和缓慢运动稳定性。"
+  },
+  {
+   "k": 13,
+   "why": "压血伤口大特写承担战争后果，适合测试血迹、布料和局部光效。"
+  },
+  {
+   "k": 15,
+   "why": "濒死人物近景可验证面部表演、虚弱语气对应的视觉情绪。"
+  },
+  {
+   "k": 17,
+   "why": "群像收束镜头可测试主角与多人场景、暖冷光转换和结尾氛围。"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "Photorealistic WWII drama keyframe, [CHARACTER], [ACTION], ruined Ortona interior, broken brick wall, dust, muted olive green and cyan palette, extreme low-key lighting, hard side light, deep shadows, shallow depth of field, 35mm film grain, vignette, emotional cinematic composition, 16:9",
+  "video": "Photorealistic handheld cinematic shot, [CHARACTER] performing [SUBTLE ACTION], slow restrained movement, flickering low-key war light, dust particles in air, natural micro-expressions, realistic fabric and weapon details, subtle camera drift, tense silence, 35mm film grain, muted cold green grade, no modern objects",
+  "negative": "modern clothing, modern weapons, clean environment, bright comedy lighting, cartoon, anime, CGI look, plastic skin, extra fingers, malformed hands, distorted rifle, floating text except subtitles, watermark, logo, anachronistic vehicles, over-saturated colors"
+ },
+ "_id": "the-breach",
+ "_kind": "films",
+ "_source": {
+  "title": "The Breach",
+  "title_zh": null,
+  "description": "WWII short about two soldiers, a 19-year-old Canadian and a dying German paratroop, separated by a wall. Based on true events: Ortona, Italy",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 490.0s, 17 镜, 平均 28.82s/镜, 2.0 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 114.895,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑色背景上的影片标题",
+   "action": "标题文字居中呈现，背景隐约可见暗调人物轮廓",
+   "setting": "战争题材短片片头，室内暗场，时间不明",
+   "lighting": "极低调照明，暗绿黑背景，中央白色标题高反差",
+   "palette": "黑色、暗绿色、白色",
+   "role": "钩子/片名引入"
+  },
+  {
+   "k": 2,
+   "t0": 114.895,
+   "t1": 117.228,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "短发胡茬士兵，脸部一侧处于阴影中，眼周泛红",
+   "action": "侧头看向画面左侧，嘴角微收，神情警觉又克制",
+   "setting": "破损室内墙边，战时空旷建筑内，时间不明",
+   "lighting": "硬侧光切割面部，冷绿色调，阴影浓重",
+   "palette": "灰绿色、肤色、黑色",
+   "role": "情绪/人物状态建立"
+  },
+  {
+   "k": 3,
+   "t0": 117.228,
+   "t1": 121.103,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴英式钢盔、穿橄榄绿军装的年轻士兵，持步枪靠墙警戒",
+   "action": "单腿弯曲、身体贴墙，紧张地看向左侧门口方向",
+   "setting": "墙面破损露砖的室内，旁边有敞开的门，战时对峙场景",
+   "lighting": "冷青色环境光，室内柔光，人物与破损墙面清晰",
+   "palette": "军绿色、青绿色、灰米色",
+   "role": "悬念/威胁临近"
+  },
+  {
+   "k": 4,
+   "t0": 121.103,
+   "t1": 123.853,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "短发胡茬士兵，双眼泛红含泪",
+   "action": "闭眼或半闭眼，嘴唇微张说话，神情痛苦",
+   "setting": "破损室内墙边，紧张对峙间隙",
+   "lighting": "柔和冷绿侧光，面部阴影明显，低饱和",
+   "palette": "灰绿色、肤色、暗红色",
+   "role": "情绪/关键台词揭示"
+  },
+  {
+   "k": 5,
+   "t0": 123.853,
+   "t1": 125.395,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴钢盔的年轻士兵靠墙坐低，手持步枪",
+   "action": "神情紧张地看向左侧，身体蜷缩，似乎听到台词后迟疑",
+   "setting": "破损青绿色墙面和敞开的门旁，战时室内",
+   "lighting": "冷青色平柔光，整体低照度",
+   "palette": "军绿色、青绿色、灰米色",
+   "role": "情绪反应/道德冲突"
+  },
+  {
+   "k": 6,
+   "t0": 125.395,
+   "t1": 176.353,
+   "shot_size": "全景",
+   "angle": "略俯",
+   "camera_guess": "固定",
+   "subject": "受伤士兵坐在地上，身穿深绿旧军装，双手染血",
+   "action": "仰头靠墙，双手放在腿或腹部附近，姿态虚弱",
+   "setting": "昏暗破损室内，地面与墙面模糊，战时休战瞬间",
+   "lighting": "暖冷混合的低照度光线，正面偏上柔光，背景虚化",
+   "palette": "暗绿色、褐色、血红色",
+   "role": "情绪/处境展示"
+  },
+  {
+   "k": 7,
+   "t0": 176.353,
+   "t1": 189.52,
+   "shot_size": "大特写",
+   "angle": "主观",
+   "camera_guess": "手持",
+   "subject": "模糊的灰绿色视野，疑似主观视角或遮挡镜头",
+   "action": "画面失焦晃动，呈现视线模糊、意识涣散或窥视感",
+   "setting": "昏暗室内，具体空间被虚化",
+   "lighting": "低照度漫射光，冷绿色，画面边缘暗角明显",
+   "palette": "灰绿色、黑色",
+   "role": "转场/主观情绪强化"
+  },
+  {
+   "k": 8,
+   "t0": 189.52,
+   "t1": 192.52,
+   "shot_size": "特写",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "两只沾血的手与步枪/金属部件，军装袖口入画",
+   "action": "一只手握住另一只染血的手或武器，动作迟疑、挣扎",
+   "setting": "受伤士兵身旁，昏暗室内近距离接触",
+   "lighting": "暗调局部光，冷绿色环境中血色突出，光质较硬",
+   "palette": "深绿色、血红色、黑色、肤色",
+   "role": "冲突/选择的动作细节"
+  },
+  {
+   "k": 9,
+   "t0": 192.52,
+   "t1": 201.562,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "短发胡茬士兵，眼周泛红，脸上有泪痕与污渍",
+   "action": "低头看向下方，神情凝重、悲伤而压抑",
+   "setting": "破损室内墙边，战后或对峙关键时刻",
+   "lighting": "冷绿侧光，背景虚化，面部明暗对比强",
+   "palette": "灰绿色、肤色、黑色",
+   "role": "情绪/内心挣扎"
+  },
+  {
+   "k": 10,
+   "t0": 201.562,
+   "t1": 205.103,
+   "shot_size": "特写",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "受伤士兵染血的双手和步枪部件",
+   "action": "双手缓慢松开或交叠在武器旁，血迹明显，动作无力",
+   "setting": "士兵腿上/身体局部，昏暗战时室内",
+   "lighting": "低调局部照明，冷绿色环境光与暗红血色形成对比",
+   "palette": "深绿色、暗红色、灰黑色",
+   "role": "结尾情绪/动作收束"
+  },
+  {
+   "k": 11,
+   "t0": 205.103,
+   "t1": 209.937,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "失焦的浅色墙面与黑暗边缘",
+   "action": "画面保持模糊，仅有微弱明暗变化",
+   "setting": "昏暗室内，时间不明",
+   "lighting": "低照度柔和散射光，冷绿色调",
+   "palette": "暗绿、灰绿、黑色",
+   "role": "转场/悬念铺垫"
+  },
+  {
+   "k": 12,
+   "t0": 209.937,
+   "t1": 235.395,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "戴英式钢盔、穿军绿色制服的年轻士兵，手持老式步枪",
+   "action": "士兵据枪瞄准，神情紧张，缓慢向前或保持警戒",
+   "setting": "破损建筑室内，冷暗环境",
+   "lighting": "侧前方弱光，硬暗部，冷绿色温",
+   "palette": "军绿、深褐、灰绿、黑色",
+   "role": "紧张情境建立"
+  },
+  {
+   "k": 13,
+   "t0": 235.395,
+   "t1": 286.27,
+   "shot_size": "大特写",
+   "angle": "俯拍/近距俯视",
+   "camera_guess": "手持",
+   "subject": "一双沾满鲜血的手与军装腹部区域",
+   "action": "双手按压或捂住流血伤口，血液沾满手指和衣物",
+   "setting": "昏暗战场或建筑内部",
+   "lighting": "低调弱光，局部高光落在血迹上，冷色环境",
+   "palette": "暗红、军绿、黑色、肤色",
+   "role": "冲突后果/情绪冲击"
+  },
+  {
+   "k": 14,
+   "t0": 286.27,
+   "t1": 287.145,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴钢盔的年轻士兵半张脸，右侧是破损墙面",
+   "action": "士兵眼神惊惧，屏息凝视前方",
+   "setting": "破损建筑室内，昏暗冷调",
+   "lighting": "侧光切割面部，阴影重，冷绿色温",
+   "palette": "灰绿、黑色、肤色",
+   "role": "情绪反应/悬念强化"
+  },
+  {
+   "k": 15,
+   "t0": 287.145,
+   "t1": 295.103,
+   "shot_size": "近景",
+   "angle": "仰拍",
+   "camera_guess": "固定",
+   "subject": "留短须、穿军装的受伤男子躺靠在墙边",
+   "action": "男子眼眶泛红、嘴唇微张，虚弱地询问",
+   "setting": "昏暗室内墙边",
+   "lighting": "正面偏侧柔光，面部阴影明显，冷绿色温",
+   "palette": "灰绿、肤色、暗红、黑色",
+   "role": "关键对白/剧情信息"
+  },
+  {
+   "k": 16,
+   "t0": 295.103,
+   "t1": 315.478,
+   "shot_size": "近景",
+   "angle": "仰拍",
+   "camera_guess": "固定",
+   "subject": "留短须、穿军装的受伤男子",
+   "action": "男子眼神涣散又带着执念，继续说话",
+   "setting": "昏暗室内墙边",
+   "lighting": "正面偏侧弱光，冷绿色调，眼周泛红",
+   "palette": "灰绿、肤色、暗红、黑色",
+   "role": "关键对白/心理压迫"
+  },
+  {
+   "k": 17,
+   "t0": 315.478,
+   "t1": 489.978,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿卡其色军装衬衫的年轻士兵坐在人群中，前景有蓝色军用水壶",
+   "action": "士兵低眉沉默，周围士兵聚集交谈或休整",
+   "setting": "军营帐篷或昏暗集结空间，夜间或室内",
+   "lighting": "暖色微弱侧光，背景沉入深暗阴影",
+   "palette": "卡其绿、深褐、蓝色、黑色",
+   "role": "情绪沉淀/战前群像"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   18
+  ],
+  "t0": 489.978,
+  "dist": [
+   142,
+   150,
+   22
+  ]
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "format": "真人口播+生活方式B-roll+大字关键词字幕+洋红/白色图形转场卡 的第一人称独白式故事短片",
+ "archetype": "voiceover_story",
+ "structure_pattern": "钩子（我差点没去做）→痛点共鸣（等别人/拖延）→具体决定（一个时间+一个地点+少量计划）→行动与不适（出发、第一晚孤独）→转折变好（独处的具体快乐）→收获总结（照片/记忆/可再来）→向观众提问CTA。可替换槽位：{topic}、{周末/时间}、{城市/地点}、{4件想做的事}、{困难瞬间}、{3个享受瞬间}、{收获物}、{结尾问题}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用一句脆弱自白立刻抓住注意力",
+   "script_rule": "第一人称短句：I almost didn't go / I almost didn't {action}",
+   "visual_rule": "角色手持麦克风近景直视镜头，配关键词字幕"
+  },
+  {
+   "name": "痛点共鸣",
+   "purpose": "描述观众熟悉的拖延/等待状态，建立认同",
+   "script_rule": "点出陷阱：等别人日历、收藏地点、'下个月再说'、下个月被填满",
+   "visual_rule": "口播+洋红/白色文字卡+代码雨/手机界面图形+看手机B-roll，黑白滤镜表现停滞"
+  },
+  {
+   "name": "具体决定",
+   "purpose": "展示可复制的小行动，把抽象愿望落到动作",
+   "script_rule": "明确数字与清单：挑一个周末、一个城市、四件想做的事；查路线、订住处、留白",
+   "visual_rule": "俯拍手写清单、纸质地图、目的地空镜、收拾行李"
+  },
+  {
+   "name": "行动与不适",
+   "purpose": "承认最难的部分和第一晚的孤独，保持真实",
+   "script_rule": "写身体动作+情绪：登机、第一晚strange、独坐无人可说、反复看手机等回复",
+   "visual_rule": "机场跟拍背影、飞机舷窗图形画框、STRANGE文字卡、夜晚餐厅烛光侧影、室内口播"
+  },
+  {
+   "name": "转折变好",
+   "purpose": "用具体感官瞬间呈现独处的快乐",
+   "script_rule": "'But then it got good'后接3个并列短句：更长的散步、慢慢喝咖啡、不催任何人地准备晚餐",
+   "visual_rule": "海边灯塔背影跟拍、阳光下咖啡座、镜前戴耳环，暖调golden hour"
+  },
+  {
+   "name": "收获与情绪升华",
+   "purpose": "把经历提炼为身份转变：独处是选择而非问题",
+   "script_rule": "一个人举杯+金句：felt like a choice instead of a problem；回家带回照片、记忆、'我能再来'的感觉",
+   "visual_rule": "夜晚露台举杯、室内口播、拍立得拼贴、日落沙滩大笑"
+  },
+  {
+   "name": "结尾CTA",
+   "purpose": "直接向观众提问，把行动权交还给观众",
+   "script_rule": "我已经在看下一次；提问'你会先带自己去哪里？'；回扣口号：one weekend, one city, nobody's calendar but yours",
+   "visual_rule": "口播直视镜头+YOURSELF洋红文字卡收束"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称口语独白，像对朋友讲一个真实周末，句子短（多为8-18词），多用逗号串联的并列动作",
+  "必须包含具体数字/清单：一个周末、一个城市、四件事；结尾口号回扣这些数字",
+  "情绪弧线固定：犹豫→共鸣痛点→小决定→行动不适→转折→享受→收获→提问",
+  "使用'trap/honestly/right?'等口语词增强真实感；金句采用对比结构'a choice instead of a problem'",
+  "结尾必须是向观众的直接提问+可复制的一句话口号CTA",
+  "英文文案，留白（leave the plan blank）是核心主题，不要把行程排满"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 62,
+ "editing": {
+  "avg_shot_s": 2.29,
+  "cut_rule": "口播句与B-roll按语义短句高频切换，约2.3秒一镜；关键词出现时切到文字卡或对应动作空镜，情绪点用稍长镜头（3-4秒）",
+  "transitions": "高饱和洋红/白色全屏粗体文字卡硬切；手机样机、舷窗式画框、代码雨等图形插入；黑白滤镜段落作为情绪分界"
+ },
+ "camera": {
+  "camera": "口播以中近景/近景、平视、手持轻微晃动为主；B-roll用固定中景/全景、背影跟拍、俯拍桌面特写；空镜用远景和航拍/固定建立场景；运镜整体平稳，仅口播保留手持呼吸感"
+ },
+ "character_usage": "角色约占70%镜头：约1/3为手持麦克风对镜头口播（同一现代室内休闲空间、同一套服装作为叙事锚点），2/3为剧情B-roll（看手机、写清单、机场、餐厅、海边、咖啡、镜前、露台、沙滩），换装随场景变化但保持蓝绿上衣+米色/驼色针织衫的统一色系；其余为图形卡、空镜和物品特写",
+ "settings": [
+  "现代木质吊顶室内休息区/大堂（口播主场景，绿植+沙发）",
+  "夜晚居家客厅（看手机，黑白）",
+  "书桌/木桌（清单、地图俯拍）",
+  "机场登机廊桥与飞机舷窗",
+  "海滨小镇码头、灯塔、沙滩",
+  "欧洲小镇街边咖啡座",
+  "夜晚户外餐厅与城市高空露台",
+  "简洁卧室/镜前"
+ ],
+ "lighting_palette": "主色调为暖黄+洋红（品红）+白色；口播场景暖色调嵌入式顶光柔和均匀；回忆/停滞段用黑白高反差或暗底荧光绿；旅行段用golden hour暖金逆光、烛光弱光、海边粉橙夕阳；图形卡为高饱和洋红/纯白平光",
+ "medium": "混合（真人实拍+2D动态图形文字卡+手机界面/拼贴等混合元素）",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线字体，无描边无底板；关键词用超大粗体（如trap/month/route/blank/coming/rushing/alone/home/photos），其余为常规小字上下排布；图形卡上用洋红或白色超大粗体大写；位置多在画面中下部居中",
+  "density": "每屏3-6个词，仅放大1-2个关键词，不使用emoji，无逐词高亮（整句静态呈现）"
+ },
+ "graphics": {
+  "present": true,
+  "style": "全屏洋红/白色纯色背景+居中超大粗体文字卡（COME/SOMEONE/STRANGE/PLACES/YOURSELF）；绿色代码雨/日历数据流；洋红背景上的手机样机界面配超大背景字；飞机舷窗形状圆角画中画配亮粉底板；白色背景拍立得照片拼贴；均为扁平2D风格，用于转场、关键词强调和抽象概念具象化"
+ },
+ "audio": {
+  "voice": "年轻成年女性，英语，平静、反思、带鼓励感的第一人称旁白/独白，语速适中（约135wpm），单人",
+  "music": "轻柔、氛围感、略带轻快的励志器乐背景乐，音量压低不压人声",
+  "sfx": "无明显音效，主要靠音乐和人声"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up of {character}, holding a small DJI microphone close to mouth, looking directly into camera with an engaged sincere expression, in a modern cozy indoor lounge with wooden slat ceiling, beige sofa and large green plants, warm embedded ceiling lights, soft even facial lighting, vertical 9:16 frame, photorealistic lifestyle content",
+  "video": "{character} {action} in {setting}, {line} subtext mood, medium shot / eye-level / subtle handheld, natural warm golden-hour lighting, candid realistic performance, shallow depth of field, vertical 9:16, photorealistic, smooth gentle motion",
+  "negative": "cartoon, 3D render, distorted face, extra fingers, deformed hands, unreadable text, watermark, logo, low resolution, oversaturated skin, harsh flash, multiple people, subtitle baked in, letterbox bars, blurry face"
+ },
+ "higgsfield_transfer": "保留女性口播+B-roll+大字关键词字幕+洋红/白色图形卡+暖调生活方式视觉与62秒结构；话题从财富励志改为独自周末游，场景换成旅行叙事，字幕随新文案。",
+ "difficulty": "medium — 难点在角色一致性（同一卷发女性跨十余个场景与换装）、手持麦克风口播的自然口型、洋红文字卡与拍立得/舷窗图形合成，以及golden hour旅行空镜的统一色调",
+ "_id": "your-first-solo-weekend",
+ "_kind": "presets",
+ "_source": {
+  "title": "Your First Solo Weekend",
+  "title_zh": "你的第一次独自周末游",
+  "description": "Stop waiting for someone else’s calendar and take yourself on a weekend trip.",
+  "views": 2613222,
+  "likes": 264181,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x338, 64.8s, 26 镜, 平均 2.49s/镜, 23.1 切/分",
+  "generated": "600x1066, 62.0s, 27 镜, 平均 2.29s/镜, 25.2 切/分"
+ },
+ "_preset": {
+  "title": "Your First Solo Weekend",
+  "title_zh": "你的第一次独自周末游",
+  "description": "Stop waiting for someone else’s calendar and take yourself on a weekend trip.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 2613222,
+  "likes": 264181,
+  "recreates": 1,
+  "duration_seconds": 61.958984,
+  "has_script": true
+ }
+}

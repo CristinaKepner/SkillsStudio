@@ -1,0 +1,185 @@
+{
+ "logline": "战后废墟山谷被暴徒占据、商路断绝，骑士受教团派遣孤身突入，以一场长镜头战斗清剿匪患并重开贸易线。",
+ "theme": "秩序重建、孤胆使命与以武力恢复民生",
+ "pov": "第一人称骑士旁白，冷峻回忆式叙述",
+ "structure": [
+  {
+   "act": "开场/背景",
+   "t0": 0,
+   "t1": 24.7,
+   "beat": "旁白交代战后废墟山谷被匪徒控制、商路断绝、民生困苦，骑士受教团派遣前来。",
+   "emotion": "压抑、凝重、使命将启"
+  },
+  {
+   "act": "主体/长镜头行动",
+   "t0": 24.7,
+   "t1": 177.9,
+   "beat": "骑士进入废墟与占据者交战，画面以极少切换延续突入与清剿过程。",
+   "emotion": "紧张、激烈、持续推进"
+  },
+  {
+   "act": "收束/任务宣言",
+   "t0": 178,
+   "t1": 190.4,
+   "beat": "战斗结束或接近尾声，骑士以旁白明确任务：入谷、清除暴徒、重开商路。",
+   "emotion": "坚定、冷峻、胜利余韵"
+  },
+  {
+   "act": "片尾平台图形",
+   "t0": 190.4,
+   "t1": 201.5,
+   "beat": "黑底金色活动标题卡出现，属于平台追加包装，不承担剧情类型转折。",
+   "emotion": "仪式感、宣传感"
+  }
+ ],
+ "motifs": [
+  "蓝金铠甲与星形纹饰：骑士身份、秩序与使命的视觉锚点",
+  "废墟石墙与残垣：战争遗留创伤和失序空间",
+  "少量绿植：文明复苏与商路重开的潜在希望",
+  "红色织物/头巾：敌方或被击倒者的色彩标记，强化战斗结果",
+  "强烈日光与明暗切割：正义行动与危险环境并存",
+  "黑底金字标题：平台荣誉包装，非叙事母题"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "骑士/主角/旁白者",
+   "look": "成年男性战士，束发，穿蓝色与金色铠甲，肩背有金色星形纹饰，背影挺拔，装备具中世纪奇幻骑士感"
+  },
+  {
+   "id": "c2",
+   "role": "山谷暴徒/武装占据者",
+   "look": "多名盘踞废墟高处的武装人员，粗粝战斗装束，携带武器，姿态威胁性强"
+  },
+  {
+   "id": "c3",
+   "role": "被击倒的敌人或低位人物",
+   "look": "披白色头巾与红色织物，身体倒地或处于低位，红色布料垂落，局部入镜"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "白天的废墟山谷与被摧毁石质城镇：残垣断壁、破损石墙、高处据点、少量绿植、蓝天与树影"
+  },
+  {
+   "id": "l2",
+   "desc": "纯黑背景的平台金色标题图形空间，不属于故事现实场景"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，横向16:9",
+  "medium": "3D动画，游戏过场式奇幻动作短片质感",
+  "lighting": "白天强烈直射日光与明亮自然光混合，暖调，硬阴影，局部柔和树影",
+  "palette": "石质灰褐、铠甲蓝金、日光暖黄、红色织物点缀，片尾黑底金属金",
+  "lens": "以固定中景、过肩、平视特写和插入镜头为主；长镜头概念强，景深浅或中等，主体清晰",
+  "texture": "数字3D渲染，轻微电影化颗粒，金属与石材质感明显"
+ },
+ "editing": {
+  "avg_shot_s": 67.16,
+  "rhythm": "极少剪辑，前段固定建立情境，中段以超长镜头承载动作，结尾用静态图形收束",
+  "transitions": "场景内直接切换；末段由叙事画面切至黑底金字标题卡"
+ },
+ "sound": {
+  "narration": "成熟低沉男性单人旁白，语速缓慢沉稳，第一人称回忆式讲述，首尾形成背景与任务闭环",
+  "music": "宏大史诗管弦乐与预告片式配乐，情绪由压抑推进到激烈高潮，片尾可转向现代电子节拍",
+  "sfx": "拳击、兵器挥砍、破风、撞击、闷哼、脚步与金属摩擦等密集动作音效"
+ },
+ "production_guess": "推测以3D生成或游戏引擎式工作流制作：先用文本生成骑士背影、废墟据点、倒地红巾人物等关键帧并锁定角色外观；再用图生视频驱动长镜头战斗动作；动作迁移主要用于骑士挥武器、近身格斗和敌人受击倒地；旁白、管弦乐与打斗音效后期叠加。",
+ "craft_lessons": [
+  "用首句旁白迅速补足战后世界与危机",
+  "固定背影镜头低成本建立孤胆主角与敌阵",
+  "第一人称任务宣言让动作目标清晰有力",
+  "单一废墟空间减少场景切换并增强沉浸感",
+  "红巾等色彩标记帮助观众识别敌方",
+  "音效密度弥补画面剪辑少带来的动作变化",
+  "首尾旁白闭环：从苦难原因到清剿使命",
+  "平台片尾单独标注，避免误判剧情类型"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "最适合验证角色一致性、废墟氛围、敌阵站位与钩子叙事"
+  },
+  {
+   "k": 2,
+   "why": "超长动作镜头核心，可验证战斗调度、局部特写与声音叙事结合"
+  },
+  {
+   "k": 3,
+   "why": "仅适合复刻平台包装风格，不应作为剧情镜头模板核心"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "cinematic 3D fantasy keyframe, a lone knight in blue and gold armor with tied hair and golden star emblem on shoulder, seen from behind, standing in ruined stone town, broken walls, sparse green plants, armed outlaws on higher ruins, harsh warm daylight, strong chiaroscuro, epic medieval atmosphere, detailed metal armor, volumetric sunlight, 16:9",
+  "video": "one continuous cinematic shot, armored knight moving through a ruined valley, intense close-quarters combat with ruthless outlaws, weapon swings, punches, impacts, enemies falling, fixed or subtly tracking camera, epic orchestral action mood, warm daylight, dusty stone ruins, realistic motion blur, coherent blue-gold knight costume, immersive long take",
+  "negative": "modern buildings, sci-fi weapons, cartoon style, low detail, deformed armor, extra limbs, blurry face, flickering costume, random text, watermark, oversaturated colors, broken geometry, abrupt scene change"
+ },
+ "_id": "17fd38fc",
+ "_kind": "films",
+ "_source": {
+  "title": "The Valley of Ruins",
+  "title_zh": null,
+  "description": "A single shot oner following a Knight sent to reclaim a valley occupied by ruthless outlaws.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 201.5s, 3 镜, 平均 67.16s/镜, 0.6 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 36.853,
+   "shot_size": "中景",
+   "angle": "过肩",
+   "camera_guess": "固定",
+   "subject": "蓝金铠甲战士的背影，束发，肩背有金色星形纹饰",
+   "action": "背对镜头站立，望向废墟高处的多名武装人员",
+   "setting": "白天，被摧毁的石质城镇废墟，残垣断壁，有少量绿植",
+   "lighting": "强烈直射日光，暖调，明暗对比明显",
+   "palette": "蓝色、金色、土黄、米白",
+   "role": "钩子"
+  },
+  {
+   "k": 2,
+   "t0": 36.853,
+   "t1": 190.437,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "披白色头巾、红色织物的人物局部，左侧露出蓝金铠甲战士的部分身体",
+   "action": "人物处于倒地或低位状态，红色织物垂落，蓝甲人物在旁侧",
+   "setting": "白天，废墟石墙旁，可见蓝天与树影",
+   "lighting": "明亮自然光，暖调，柔和阴影",
+   "palette": "红色、白色、蓝色、金色、浅灰蓝",
+   "role": "情绪"
+  },
+  {
+   "k": 3,
+   "t0": 190.437,
+   "t1": 201.478,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑色背景上的金色活动标题文字",
+   "action": "无人物动作，标题文字静态展示",
+   "setting": "纯黑背景，无具体场景时间",
+   "lighting": "金属质感文字自带高光，暗背景",
+   "palette": "黑色、金色、米白色",
+   "role": "转场"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   4
+  ],
+  "t0": 201.478,
+  "dist": [
+   137,
+   123,
+   21
+  ]
+ }
+}

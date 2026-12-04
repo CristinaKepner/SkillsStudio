@@ -1,0 +1,726 @@
+{
+ "logline": "中世纪荒村，一名绝望男子在信仰、圣物交易与死亡疑云间铤而走险，试图以极端方式求生。",
+ "theme": "信仰被生存欲望利用，圣性、腐败与贫困在死亡边缘互相吞噬。",
+ "pov": "第三人称限制性视角，以主角/村民群像交替观察，早期用牧羊人旁观制造悬念。",
+ "structure": [
+  {
+   "act": "序幕：悬崖悬念",
+   "t0": 0,
+   "t1": 34.7,
+   "beat": "赤脚者走向悬崖边缘，牧羊人发现并呼喊，黑场截断其命运。",
+   "emotion": "危险、迟疑、悬念"
+  },
+  {
+   "act": "世界观与圣物背景",
+   "t0": 34.7,
+   "t1": 188.6,
+   "beat": "山崖洞穴与标题引出Himil世界，字幕说明中世纪圣物价值，人物在烛光下交易密谋。",
+   "emotion": "神秘、压抑、贪婪"
+  },
+  {
+   "act": "墓地死亡事件",
+   "t0": 188.6,
+   "t1": 241.8,
+   "beat": "道路、墓地、遗体与村民聚集，寡妇控诉墓地充满凶手盗贼，权威者与修士形成对峙。",
+   "emotion": "悲痛、愤怒、压迫"
+  },
+  {
+   "act": "黑夜与审判/奇迹",
+   "t0": 241.8,
+   "t1": 508.2,
+   "beat": "夜晚火焰、人群、锁链与宗教场所反应逐步升级，最终以“不朽之身”等呼喊和黑场收束。",
+   "emotion": "恐惧、狂热、震惊"
+  }
+ ],
+ "motifs": [
+  "赤脚临崖：朝圣、献祭、走投无路",
+  "黑斗篷与兜帽：宗教权威、死亡阴影、审判",
+  "羊群与牧羊人：旁观者、愚昧社群与拯救隐喻",
+  "墓地、遗体与血布：死亡污染及圣性转化的临界点",
+  "狗：本能警觉，也指向隐秘威胁",
+  "蜡烛与夜火：微弱信仰、黑暗中的真相",
+  "锁链：罪、控制与被展示的身体",
+  "黑场：省略关键暴力，制造章节断裂和悬念"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "悬崖上的赤脚男子/疑似核心求生者",
+   "look": "black hair, olive-green tunic, barefoot, gaunt medieval peasant, weathered skin"
+  },
+  {
+   "id": "c2",
+   "role": "山下牧羊人",
+   "look": "two dark-cloaked shepherds with wooden staffs, rough wool cloaks, weathered faces"
+  },
+  {
+   "id": "c3",
+   "role": "圣物交易者/光头修士",
+   "look": "bald tonsured monk-like man, dark robe, small relic box, candlelit face"
+  },
+  {
+   "id": "c4",
+   "role": "冷峻关键男子",
+   "look": "long-faced black-haired man, dark decorated collar, stern expression, stone arch behind"
+  },
+  {
+   "id": "c5",
+   "role": "丧夫女子",
+   "look": "black headscarf, grief-stricken middle-aged peasant woman, hands on blood-stained cloth"
+  },
+  {
+   "id": "c6",
+   "role": "黑衣链饰权威人物",
+   "look": "thin hooded man in black cloak, chain pendant, two hooded attendants beside him"
+  },
+  {
+   "id": "c7",
+   "role": "胖修士/村民中有地位者",
+   "look": "heavy monk-like man, coarse dark robe, round face, silent and watchful"
+  },
+  {
+   "id": "c8",
+   "role": "大胡子壮汉",
+   "look": "bearded muscular peasant, thick dark clothing, tense protective posture"
+  },
+  {
+   "id": "c9",
+   "role": "被锁链控制或示众的男子",
+   "look": "medieval man with shaved sides and top knot, dark clothes, gripping metal chain, white breath"
+  },
+  {
+   "id": "c10",
+   "role": "黑狗",
+   "look": "large black dog tied near tree, tense body, barking or growling"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "阴天荒野湿地，浅滩、草埂、低矮灌木与积水"
+  },
+  {
+   "id": "l2",
+   "desc": "湿滑高山悬崖，深谷、层叠山岩、阴冷天空"
+  },
+  {
+   "id": "l3",
+   "desc": "山坡牧场，羊群、岩壁、牧羊人和渺小山顶人影"
+  },
+  {
+   "id": "l4",
+   "desc": "山崖洞穴外景，巨大灰色岩壁与黑色洞口"
+  },
+  {
+   "id": "l5",
+   "desc": "昏暗中世纪木屋，木墙、蜡烛、金属器具与圣物盒"
+  },
+  {
+   "id": "l6",
+   "desc": "乡村墓地土路，十字架、潮湿草地、驮兽和枯树"
+  },
+  {
+   "id": "l7",
+   "desc": "石墙村口与雾蒙蒙郊外道路"
+  },
+  {
+   "id": "l8",
+   "desc": "夜晚野外，漆黑环境中只有一小簇火焰"
+  },
+  {
+   "id": "l9",
+   "desc": "拥挤昏暗的中世纪公共室内，后窗冷光与人群"
+  },
+  {
+   "id": "l10",
+   "desc": "石砌拱顶宗教建筑，尘雾、侧后暖光、体积光束"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，16:9宽幅",
+  "medium": "整体实拍感中世纪历史影像，含少量3D火焰镜头",
+  "lighting": "以阴天冷灰散射光、烛光暖暗点光、夜间火焰硬光和宗教建筑体积光为主",
+  "palette": "冷灰、深褐、黑色、泥色；烛光与火焰提供橙暖色对比，血布提供低饱和暗红",
+  "lens": "中长焦特写与远景交替，浅景深突出手脚、面孔和器物；群像使用标准焦段",
+  "texture": "低清晰度复古胶片感、暗部颗粒、潮湿反光、粗布与岩石纹理"
+ },
+ "editing": {
+  "avg_shot_s": 14.52,
+  "rhythm": "前段以长镜头和重复特写延宕悬念，墓地段短切加快冲突，后段用超长镜头制造仪式性停顿",
+  "transitions": "黑场章节式转场、悬崖动作截断、空镜洞穴转场、道路跟拍顺接、末镜黑场收束"
+ },
+ "sound": {
+  "narration": "少量字幕卡承担历史说明，后期出现低沉中文吟唱式旁白；主体依靠方言对白推进",
+  "music": "低沉宗教氛围乐、拨弦民俗乐器、紧张弦乐与打击乐、后段交响及中东异域节奏",
+  "sfx": "羊叫、牛铃、脚步、木门、马蹄、狗吠、人群嘈杂、金属碰撞、喘息、风声与火焰声"
+ },
+ "production_guess": "GPT Image 2.0/2.5与Nano Banana Pro承担大部分角色、场景和关键帧生成；Seedance 2.5负责主要图生视频与镜头运动；Higgsfield Soul V2、Soul Cinematic用于人物表情、行走跟拍和电影化动作迁移；Nano Banana 2辅助修图与一致性校正。",
+ "craft_lessons": [
+  "用脚、手、狗等局部特写替代直接展示暴力",
+  "黑场切断关键动作，把结果交给观众想象",
+  "冷灰环境与单点暖光建立中世纪宗教压迫感",
+  "重复同一危险动作可延长悬念并强化仪式感",
+  "群像反应比事件本身更能放大恐惧与狂热",
+  "方言、拉丁语和字幕卡增强历史异质感",
+  "权威人物用对称站位与仰拍制造压迫",
+  "道路跟拍可低成本完成场景与时间转换"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "赤脚涉水特写能快速建立质感、类型与朝圣/危险氛围"
+  },
+  {
+   "k": 4,
+   "why": "脚趾抵住崖边是低成本高张力的纯细节悬念镜头"
+  },
+  {
+   "k": 6,
+   "why": "过肩俯拍明确观看关系，适合复刻主观权力结构"
+  },
+  {
+   "k": 13,
+   "why": "烛光多人交易镜头可验证暗部、角色一致性与道具叙事"
+  },
+  {
+   "k": 16,
+   "why": "墓地、驮兽与可疑袋子同时交代时代、死亡和悬念"
+  },
+  {
+   "k": 24,
+   "why": "手部叠放与血布以极小动作传达关系和悲痛"
+  },
+  {
+   "k": 26,
+   "why": "黑狗低吼适合作为威胁插入镜头，制作简单且有效"
+  },
+  {
+   "k": 31,
+   "why": "黑暗单火光源适合测试3D/视频火焰与氛围光"
+  },
+  {
+   "k": 34,
+   "why": "拱顶体积光与集体仰望可验证宗教奇迹场面"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "grim medieval pulp film still, [SUBJECT], [ACTION], [LOCATION], overcast cold gray sky or warm candlelight, rough wool and leather textures, damp stone, mud, deep shadows, cinematic composition, historically grounded, 16:9, film grain, muted desaturated palette, subtle golden festival laurel watermark in upper right",
+  "video": "slow cinematic camera [MOVE: tracking/push-in/static], [SUBJECT] performing [SUBTLE ACTION], realistic body motion, natural fabric movement, damp atmospheric haze, low-key medieval lighting, shallow depth of field, restrained acting, no modern objects, stable composition, film grain, 16:9",
+  "negative": "modern clothing, cars, electricity, plastic, bright saturated colors, clean studio look, anime, cartoon, CGI gloss, distorted hands, extra limbs, unstable face, floating objects, anachronistic props, watermark other than upper-right laurel, text artifacts"
+ },
+ "_id": "diodatus-and-the-odor-of-sanctity",
+ "_kind": "films",
+ "_source": {
+  "title": "DIODATUS and The Odor of Sanctity",
+  "title_zh": null,
+  "description": "Diodatus is a dark medieval pulp: faith, ingenuity, and desperation drive an ordinary man toward extreme survival solutions.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 508.2s, 35 镜, 平均 14.52s/镜, 4.0 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 19.437,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "一名赤脚者的脚与小腿，画面仅露出右侧进入的腿部",
+   "action": "赤脚踩过潮湿积水的浅滩，脚尖点水向前行走",
+   "setting": "荒野湿地，阴天，地面有积水、草埂与低矮灌木",
+   "lighting": "阴天散射光，柔和偏冷，阴影弱",
+   "palette": "灰蓝、枯褐、暗绿",
+   "role": "钩子：以赤脚涉水建立危险、朝圣或献祭式氛围"
+  },
+  {
+   "k": 2,
+   "t0": 19.437,
+   "t1": 21.895,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "赤脚者的双脚与深色衣摆",
+   "action": "一只脚踩在湿滑悬崖边缘，另一只脚向前试探落下",
+   "setting": "高山悬崖边，阴天，岩石湿亮，右侧为深谷",
+   "lighting": "柔和阴天漫射光，冷灰色调，岩石有湿润反光",
+   "palette": "灰青、肤色、深褐",
+   "role": "情绪：把行走推进到悬崖边缘，强化坠落风险"
+  },
+  {
+   "k": 3,
+   "t0": 21.895,
+   "t1": 23.853,
+   "shot_size": "大远景",
+   "angle": "仰",
+   "camera_guess": "固定",
+   "subject": "两名披深色斗篷的牧羊人与羊群，山顶还有一个渺小人物",
+   "action": null,
+   "setting": "岩壁高耸的山地牧场，阴天，前景羊群吃草",
+   "lighting": "阴天漫射光，整体低反差、冷暗",
+   "palette": "石灰灰、深绿、枯黄色",
+   "role": "论点/叙事：展示山下牧羊人与山顶人物的空间关系"
+  },
+  {
+   "k": 4,
+   "t0": 23.853,
+   "t1": 26.395,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "赤脚者的双脚和小腿",
+   "action": "双脚缓慢挪到悬崖最边缘，脚趾抵住岩边，身体似在犹豫或准备跳下",
+   "setting": "湿滑悬崖边缘，阴天，背景是模糊深谷",
+   "lighting": "柔和冷调散射光，脚部受光均匀，背景压暗",
+   "palette": "灰青、肤色、深灰",
+   "role": "情绪：用脚尖临边的细节制造悬念"
+  },
+  {
+   "k": 5,
+   "t0": 26.395,
+   "t1": 28.312,
+   "shot_size": "中景",
+   "angle": "仰",
+   "camera_guess": "固定",
+   "subject": "两名穿深色斗篷、持牧羊杖的牧羊人，周围有绵羊",
+   "action": "一人抬手拢嘴向山顶呼喊，另一人仰头张望；字幕显示他们在询问对方做什么",
+   "setting": "山坡牧场，阴天，羊群围绕",
+   "lighting": "阴天柔和顶散射光，面部偏暗，斗篷呈深褐色",
+   "palette": "灰绿、深褐、米白羊毛色",
+   "role": "对白/冲突触发：牧羊人发现异常并向悬崖上的人喊话"
+  },
+  {
+   "k": 6,
+   "t0": 28.312,
+   "t1": 30.395,
+   "shot_size": "远景",
+   "angle": "俯",
+   "camera_guess": "过肩",
+   "subject": "黑发、穿橄榄绿上衣者的背影；山下是两名牧羊人和散布的羊群",
+   "action": "人物站在崖顶俯视山下牧羊人与羊群，保持静止",
+   "setting": "从悬崖高处俯瞰山坡牧场，阴天，前景有岩石",
+   "lighting": "阴天散射光，人物呈剪影感，山坡灰暗",
+   "palette": "暗橄榄绿、灰绿、米白",
+   "role": "视角转换：明确山顶人物正被山下牧羊人注视"
+  },
+  {
+   "k": 7,
+   "t0": 30.395,
+   "t1": 33.353,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "赤脚者的双脚",
+   "action": "双脚站在悬崖外沿，脚跟悬空或半悬空，身体轻微前倾试探",
+   "setting": "陡峭悬崖边，远处可见层叠山谷，阴天",
+   "lighting": "冷调自然光，柔和但阴沉，岩石纹理清晰",
+   "palette": "石灰白、灰蓝、肤色",
+   "role": "情绪高潮前停顿：进一步强调一步即坠的危险"
+  },
+  {
+   "k": 8,
+   "t0": 33.353,
+   "t1": 34.728,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "全黑画面，仅右上角有电影节标识",
+   "action": "无人物动作，画面短暂黑场",
+   "setting": "黑场转场，时间与地点不可见",
+   "lighting": "无",
+   "palette": "黑色、暗金色",
+   "role": "转场：黑场隔断悬崖动作，暗示坠落或时间切换"
+  },
+  {
+   "k": 9,
+   "t0": 34.728,
+   "t1": 38.395,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "摇",
+   "subject": "巨大的灰色岩壁与山壁上的黑洞，无人物",
+   "action": "无人，镜头呈现空旷陡峭的山崖和洞穴入口",
+   "setting": "山地悬崖外景，阴天，远处有连绵山丘",
+   "lighting": "阴天冷白漫射光，岩壁明暗柔和",
+   "palette": "石灰灰、暗绿、灰蓝",
+   "role": "转场/悬念：黑场后展示山崖洞穴，将事件引向未知空间"
+  },
+  {
+   "k": 10,
+   "t0": 38.395,
+   "t1": 41.52,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑底中央文字",
+   "action": "无人物动作，显示世界观标题",
+   "setting": "黑场片尾/章节式标题画面",
+   "lighting": "无",
+   "palette": "黑色、灰白色、暗金色",
+   "role": "结尾CTA/世界观提示：以标题引出“Himil”相关故事世界"
+  },
+  {
+   "k": 11,
+   "t0": 41.52,
+   "t1": 47.145,
+   "shot_size": "近景",
+   "angle": "仰拍/主观",
+   "camera_guess": "固定",
+   "subject": "两名戴兜帽的年长男子，左侧人物持木棍",
+   "action": "低头俯视镜头，右侧男子歪头凑近，神情审视",
+   "setting": "户外树下，阴天，枝叶在画面边缘",
+   "lighting": "阴天散射光，柔和低反差，冷灰色调",
+   "palette": "灰绿、深褐、暗黑色",
+   "role": "情绪/悬念：以被俯视视角制造威胁与审判感"
+  },
+  {
+   "k": 12,
+   "t0": 47.145,
+   "t1": 59.978,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑底背景上的说明文字",
+   "action": "无人物动作，字幕陈述中世纪圣物背景",
+   "setting": "黑场字幕，时间不明",
+   "lighting": "无场景光，文字自发光",
+   "palette": "黑色、米白色、金色",
+   "role": "论点：交代历史背景与圣物的重要性"
+  },
+  {
+   "k": 13,
+   "t0": 59.978,
+   "t1": 183.145,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "室内桌前两名男子交谈，后方还有一名站立男子，右侧为光头修士样人物",
+   "action": "光头男子手扶小盒，与左侧男子交易或商谈；烛光照亮桌面器物",
+   "setting": "昏暗中世纪室内，木墙、蜡烛、金属器具",
+   "lighting": "烛光为主，暖暗弱光，硬光点与深阴影",
+   "palette": "深棕、黑色、暖橙",
+   "role": "举例/叙事：展示圣物相关交易或密谋"
+  },
+  {
+   "k": 14,
+   "t0": 183.145,
+   "t1": 186.103,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "一只张开五指、布满青筋的男性手",
+   "action": "手掌向前张开，似阻止、展示或发誓",
+   "setting": "人物近旁，虚化暖褐色背景",
+   "lighting": "柔和侧光，暖色，皮肤纹理明显",
+   "palette": "肤色、深灰、暖褐",
+   "role": "情绪/象征：强调誓言、阻止或权力姿态"
+  },
+  {
+   "k": 15,
+   "t0": 186.103,
+   "t1": 188.562,
+   "shot_size": "近景",
+   "angle": "仰拍",
+   "camera_guess": "固定",
+   "subject": "黑发长脸男子，穿带纹饰衣领的深色外衣",
+   "action": "神情严肃地望向前方，站在石拱门前",
+   "setting": "户外石拱门前，阴天",
+   "lighting": "阴天漫射光，正面偏平，冷灰色温",
+   "palette": "灰黑、肤色、暗红棕",
+   "role": "人物建立：突出关键男子的冷峻与决断"
+  },
+  {
+   "k": 16,
+   "t0": 188.562,
+   "t1": 194.937,
+   "shot_size": "全景",
+   "angle": "平视/轻微高角度",
+   "camera_guess": "跟拍/移拍",
+   "subject": "前景驴或马的背部，路边一名女子扛着人形大袋，墓地十字架散布",
+   "action": "驮兽沿土路前行，女子费力扛着袋子从墓地旁走过",
+   "setting": "乡村墓地土路，阴天，草地潮湿，远处有房屋和行人",
+   "lighting": "阴天散射光，灰暗柔和，低饱和",
+   "palette": "灰绿、土褐、黑色",
+   "role": "叙事/悬念：以墓地和可疑尸袋暗示死亡或盗尸"
+  },
+  {
+   "k": 17,
+   "t0": 194.937,
+   "t1": 196.27,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟拍/移拍",
+   "subject": "一匹马拉着带篷马车，路边三名黑衣妇女行走",
+   "action": "马车从画面左侧经过，妇女们提物沿路前行",
+   "setting": "乡村石墙入口旁土路，阴天，树木光秃",
+   "lighting": "自然散射光，柔和无明显阴影，冷灰调",
+   "palette": "土黄、灰褐、黑色",
+   "role": "转场：沿道路移动，将叙事带向事件现场"
+  },
+  {
+   "k": 18,
+   "t0": 196.27,
+   "t1": 211.812,
+   "shot_size": "中景",
+   "angle": "平视/背后视角",
+   "camera_guess": "跟拍",
+   "subject": "前景一名黑兜帽人物背影，前方两名披斗篷者沿土路走",
+   "action": "三人朝乡野深处行进，其中一人斜挎布包",
+   "setting": "郊外土路，树木稀疏，阴天雾蒙蒙",
+   "lighting": "阴天漫射光，灰暗柔和",
+   "palette": "黑色、灰褐、土黄、暗绿",
+   "role": "叙事/跟随：人物前往目的地，增强旅程感"
+  },
+  {
+   "k": 19,
+   "t0": 211.812,
+   "t1": 215.145,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "手持/轻微晃动",
+   "subject": "黑头巾女子俯身，双手按在裹布物体上",
+   "action": "神情痛苦紧张，低头查看或抚摸尸体/伤者，旁边有人站立",
+   "setting": "户外葬礼或事故现场，阴天，光秃树枝",
+   "lighting": "柔和冷调散射光，面部偏暗",
+   "palette": "黑色、灰白、肤色",
+   "role": "情绪：表现悲痛、死亡与现场冲击"
+  },
+  {
+   "k": 20,
+   "t0": 215.145,
+   "t1": 217.27,
+   "shot_size": "中近景",
+   "angle": "仰拍",
+   "camera_guess": "固定",
+   "subject": "一名穿深色厚衣的壮硕金发男子站在树前",
+   "action": "低头沉默注视前景中的人体或裹布，表情凝重",
+   "setting": "户外枯树下，阴天，周围有其他人局部身影",
+   "lighting": "阴天散射光，背景灰白，人物呈深色剪影感",
+   "palette": "深灰、黑色、灰白",
+   "role": "情绪/反应：以旁观者凝重神情强化死亡事件的沉重"
+  },
+  {
+   "k": 21,
+   "t0": 217.27,
+   "t1": 218.145,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "裹黑色头巾的女子，身旁有持械者，前景是盖着布的遗体",
+   "action": "女子侧脸朝右激动说话，手放在遗体上",
+   "setting": "户外墓地/乡野，阴天，背景光秃树枝",
+   "lighting": "阴天散射柔光，冷灰调，低反差",
+   "palette": "黑、灰、暗褐、米白",
+   "role": "情绪/冲突建立"
+  },
+  {
+   "k": 22,
+   "t0": 218.145,
+   "t1": 219.478,
+   "shot_size": "中近景",
+   "angle": "仰拍",
+   "camera_guess": "固定",
+   "subject": "身披黑色兜帽长袍的中年人物，前景有另一人的模糊头顶",
+   "action": "人物闭眼、抿嘴，神情凝重，沉默俯视",
+   "setting": "户外墓地，阴天，光秃树枝为背景",
+   "lighting": "阴天柔和顶光，面部阴影柔和，冷调",
+   "palette": "黑、深褐、灰白",
+   "role": "反应/权力压迫"
+  },
+  {
+   "k": 23,
+   "t0": 219.478,
+   "t1": 221.27,
+   "shot_size": "近景",
+   "angle": "微仰",
+   "camera_guess": "固定",
+   "subject": "裹黑色头巾的女子，背景有模糊持械男子",
+   "action": "女子抬头怒视上方，张口呐喊，神情愤怒",
+   "setting": "户外墓地/乡野，阴天",
+   "lighting": "阴天散射光，面部偏冷，眼神光明显",
+   "palette": "黑、灰、肤色、暗褐",
+   "role": "情绪爆发/控诉"
+  },
+  {
+   "k": 24,
+   "t0": 221.27,
+   "t1": 222.937,
+   "shot_size": "特写",
+   "angle": "俯拍",
+   "camera_guess": "固定",
+   "subject": "女子的手叠放在遗体灰黑的手上，盖着带血迹的浅色织物",
+   "action": "手轻压遗体手部，呈现挽留与悲痛",
+   "setting": "户外墓地，阴天",
+   "lighting": "柔和漫射光，低反差，冷灰中带米色暖点",
+   "palette": "米白、暗红、灰黑、肤色",
+   "role": "情绪细节/关系确认"
+  },
+  {
+   "k": 25,
+   "t0": 222.937,
+   "t1": 229.562,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "胖修士模样的男子、几名粗布衣裳村民、黑狗，前景是围在遗体旁的人",
+   "action": "众人低头注视遗体，黑狗在远处树旁停留",
+   "setting": "乡间土路旁、树下与田野边，阴天，远山树林",
+   "lighting": "阴天自然光，柔和无明显投影，冷灰调",
+   "palette": "深褐、土黄、灰绿、黑",
+   "role": "环境交代/群像反应"
+  },
+  {
+   "k": 26,
+   "t0": 229.562,
+   "t1": 230.853,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "被拴在树干旁的黑色大型犬",
+   "action": "黑狗面朝镜头方向低吼或戒备，身体紧绷",
+   "setting": "乡间土路旁，远山树林，阴天",
+   "lighting": "自然漫射光，狗身偏暗，背景灰黄柔和",
+   "palette": "黑、土黄、灰绿、暗褐",
+   "role": "悬念/威胁感插入"
+  },
+  {
+   "k": 27,
+   "t0": 230.853,
+   "t1": 232.145,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "裹黑色头巾的女子，身后有模糊持械男子",
+   "action": "女子停止呐喊，转头看向一侧，神情震惊、警觉",
+   "setting": "户外墓地/乡野，阴天",
+   "lighting": "阴天柔光，面部冷调，背景虚化",
+   "palette": "黑、灰、肤色、土褐",
+   "role": "情绪转折/注意力引导"
+  },
+  {
+   "k": 28,
+   "t0": 232.145,
+   "t1": 234.02,
+   "shot_size": "中景",
+   "angle": "微仰",
+   "camera_guess": "固定",
+   "subject": "穿黑色兜帽斗篷、佩戴链饰的瘦削男子，两侧是兜帽随从",
+   "action": "男子抬头看向前方并开口，两侧随从静立",
+   "setting": "户外墓地，阴天，光秃树枝背景",
+   "lighting": "阴天散射光，面部受光均匀，冷灰调",
+   "palette": "黑、深褐、灰绿、白",
+   "role": "权威人物登场/对话推进"
+  },
+  {
+   "k": 29,
+   "t0": 234.02,
+   "t1": 236.145,
+   "shot_size": "全景",
+   "angle": "微仰",
+   "camera_guess": "固定",
+   "subject": "胖修士、数名村民、带血白布覆盖的遗体、远处黑狗",
+   "action": "村民抬起或拉开带血白布，胖修士沉默注视，黑狗在树旁",
+   "setting": "乡间树下墓地，阴天，远山树林",
+   "lighting": "阴天柔和自然光，白布反射较亮，整体冷灰",
+   "palette": "米白、暗红、深褐、黑、灰绿",
+   "role": "揭示遗体/推进冲突"
+  },
+  {
+   "k": 30,
+   "t0": 236.145,
+   "t1": 241.77,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑斗篷链饰男子居中，左右两名裹兜帽的年长随从",
+   "action": "三人神情严肃地注视前方，形成压迫性对峙",
+   "setting": "户外墓地，阴天，光秃树枝背景",
+   "lighting": "阴天柔光，冷灰色温，面部阴影柔和",
+   "palette": "黑、灰绿、深褐、灰白",
+   "role": "对峙强化/段落收束"
+  },
+  {
+   "k": 31,
+   "t0": 241.77,
+   "t1": 364.353,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑暗中一小簇明亮火焰与旁边斜伸的细枝",
+   "action": "火焰在黑暗中持续燃烧，火光映红下方地面",
+   "setting": "夜晚野外，环境漆黑",
+   "lighting": "火焰作为主光源，暖橙色硬光，周围大面积黑暗",
+   "palette": "黑色、橙红色、暖白色",
+   "role": "情绪/氛围铺垫"
+  },
+  {
+   "k": 32,
+   "t0": 364.353,
+   "t1": 386.187,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "留黑色中长发、穿深色外衣配浅色衬衣的清瘦男子，身旁有大胡子壮汉，身后是人群",
+   "action": "男子神情紧张，目光看向画面右侧，嘴唇微张",
+   "setting": "白天阴沉的户外，背景有树林和聚集人群",
+   "lighting": "阴天柔和散射光，冷灰调，低反差",
+   "palette": "灰绿色、黑色、肤色暗调",
+   "role": "情绪/人物反应"
+  },
+  {
+   "k": 33,
+   "t0": 386.187,
+   "t1": 396.187,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "两侧剃短、头顶留发的男子，身着深色衣服，手攥金属锁链，周围是穿粗布旧衣的人群",
+   "action": "男子低头，手握锁链向前行进，嘴边呼出白气",
+   "setting": "白天昏暗的室内公共空间，光线从后方窗口照入，人群拥挤",
+   "lighting": null,
+   "palette": "深褐色、炭黑色、灰米色",
+   "role": "叙事推进"
+  },
+  {
+   "k": 34,
+   "t0": 396.187,
+   "t1": 448.478,
+   "shot_size": "中近景",
+   "angle": "略仰",
+   "camera_guess": "固定",
+   "subject": "戴兜帽的瘦长男子双手交握，身旁是灰发胡须男子，周围还有其他民众",
+   "action": "兜帽男子抬头仰望，神情凝重肃穆，身旁男子也同向看去",
+   "setting": "白天室内石砌拱顶建筑，光线昏暗，有尘雾",
+   "lighting": "侧后方暖光，柔和且有体积光，明暗对比明显",
+   "palette": "暗棕色、黑色、暖褐色",
+   "role": "情绪/集体反应"
+  },
+  {
+   "k": 35,
+   "t0": 448.478,
+   "t1": 508.187,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "几乎全黑的画面，仅右上角有标识",
+   "action": "无可见主体动作，画面完全暗下",
+   "setting": "黑暗空间，时间不明",
+   "lighting": "无有效光源，整体纯黑",
+   "palette": "纯黑色、暗金色",
+   "role": "转场/黑场过渡"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   36
+  ],
+  "t0": 508.187,
+  "dist": [
+   108,
+   93,
+   21
+  ]
+ }
+}

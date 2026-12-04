@@ -1,0 +1,81 @@
+{
+ "format": "真人口播导演椅访谈+关键词大字标题+黑白/道具强调镜 的观点说服短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识钩子→延迟后果说明→道具/正反例对比→代价转折→品牌解决方案→金句收束+CTA；槽位：{反常识论断}、{时间延迟}、{好/坏对比物}、{额外成本}、{品牌服务动作}、{价值金句}",
+ "beats": [
+  {
+   "name": "反常识钩子",
+   "purpose": "用一句违背直觉的判断立刻建立观点",
+   "script_rule": "直接抛出“便宜的X反而更贵”式短句，第二句补充不是立刻发生，而是未来暴露",
+   "visual_rule": "角色坐导演椅正面看镜头，全景或中景，双手在胸前做解释手势，纯色渐变棚拍背景"
+  },
+  {
+   "name": "举例/好方案展示",
+   "purpose": "拿出具体对象或案例，让抽象观点可视化",
+   "script_rule": "用“Regardez…”引导，短句列举好方案的3个具体好处：贴合、能用、不伤",
+   "visual_rule": "中近景轻推近，角色向镜头展示道具或模拟对象，字幕压在下半部，重点词放大"
+  },
+  {
+   "name": "坏方案与代价转折",
+   "purpose": "通过黑白画面和红色字幕制造警示，讲清隐性成本",
+   "script_rule": "连续短句描述坏方案症状，再列出用户要付的返工、紧急处理、重做等成本，最后用金句总结“折扣付两次”",
+   "visual_rule": "切黑白全景，角色跷腿、握拳或强调手势；红色半透明粗体字幕横跨身体，保留黑白滤镜"
+  },
+  {
+   "name": "解决方案",
+   "purpose": "从恐吓转向可信品牌/方法，说明服务流程",
+   "script_rule": "用第一人称复数或品牌口吻，连续动词说明“我们制作、调整、复查直到满意”，可嵌入地点/品牌名",
+   "visual_rule": "恢复暖色，中近景固定，角色双手做塑形、调整、合拢等专业手势，白色短字幕置于侧下方"
+  },
+  {
+   "name": "价值收束与CTA",
+   "purpose": "把消费定义为长期投资，并给出行动指令",
+   "script_rule": "一句价值判断金句+极简行动号召，如“这是投资”“来见我们”",
+   "visual_rule": "近景固定，角色靠近镜头、手臂搭扶手，认真直视镜头，中央偏下放大号关键词字幕"
+  }
+ ],
+ "script_rules": [
+  "口播必须是第一人称或直接对“你/你们”说话，像专业人士坐在对面解释",
+  "每句尽量短，8–16个词以内；多用逗号切成可强调的口语片段",
+  "开头必须是反常识判断，3秒内出现核心矛盾",
+  "中段用具体好/坏对比，避免抽象形容词堆叠",
+  "代价段要列出可感知的具体损失：返工、紧急预约、重新购买、身体损伤等",
+  "解决方案段使用连续动作动词，体现流程和负责到底",
+  "结尾必须有可复用金句和明确CTA",
+  "允许轻微口语化连接词，但不要复杂从句或书面长句"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 35,
+ "editing": {
+  "avg_shot_s": 6.93,
+  "cut_rule": "按论点功能切镜：钩子、道具举例、黑白代价、解决方案、近景收束各成一段；句末或语义转折处切",
+  "transitions": "硬切为主；通过黑白去色、恢复暖色、景别推近和字幕样式变化形成视觉转折，无复杂特效"
+ },
+ "camera": "以平视固定镜头为主；开场全景建立导演椅场景，举例段中近景轻推，解决方案中近景固定，结尾近景压缩距离增强说服；机位始终保持眼平正面或微侧",
+ "_id": "community-2de145ee",
+ "_kind": "presets",
+ "_source": {
+  "title": "Director Interview",
+  "title_zh": "导演访谈",
+  "description": "A person speaks directly to the camera while seated in a director chair in a studio setting.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "1080x1920, 90.7s, 6 镜, 平均 15.11s/镜, 3.3 切/分",
+  "generated": "600x1066, 34.6s, 5 镜, 平均 6.93s/镜, 6.9 切/分"
+ },
+ "_preset": {
+  "title": "Director Interview",
+  "title_zh": "导演访谈",
+  "description": "A person speaks directly to the camera while seated in a director chair in a studio setting.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 30,
+  "has_script": true
+ }
+}

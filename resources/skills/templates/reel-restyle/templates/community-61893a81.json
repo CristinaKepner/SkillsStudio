@@ -1,0 +1,126 @@
+{
+ "format": "真人口播为主＋主题化B-roll插入镜头＋极简排版字幕/图形卡片的暗调说服式短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识金句钩子→本地/现实约束→问题拖延的代价升级→隐性成本放大→简单解决方案→早期vs紧急对比→个人选择金句＋追问CTA；槽位为{topic}、{核心代价}、{现实限制}、{小问题}、{恶化结果1/2/3}、{隐性成本}、{低成本行动}、{结尾追问}",
+ "beats": [
+  {
+   "name": "反常识钩子",
+   "purpose": "用一句违背直觉但容易理解的判断抓住注意力",
+   "script_rule": "直接给结论：『你以为免费，其实只是延后付款』；句子短，口语化，可带金钱隐喻。",
+   "visual_rule": "角色中景对镜头说话，叠加飘落钞票等与『代价』相关的图形特效。"
+  },
+  {
+   "name": "现实约束",
+   "purpose": "交代外部规则或环境限制，让问题成立",
+   "script_rule": "用本地/具体制度/场景说明为什么不能靠别人兜底；保留口语连接词。",
+   "visual_rule": "角色继续口播，可换棚拍背景或工作室机位，字幕压在画面中下部。"
+  },
+  {
+   "name": "拖延代价升级",
+   "purpose": "把同一个小问题随时间恶化成多个高成本结果",
+   "script_rule": "按『小问题→两年后→治疗/修复/替换』递进，列出3个具体后果，成本逐级升高。",
+   "visual_rule": "先用白底金句卡片承接，再连续插入3张主题B-roll照片卡：根管器械、牙冠、种植体。"
+  },
+  {
+   "name": "紧急情境与隐性成本",
+   "purpose": "说明代价不只是钱，还包括疼痛、时间、睡眠和心理压力",
+   "script_rule": "用『不只是……还有……』句式列举非金钱损失，用具象比喻缩小问题起点。",
+   "visual_rule": "回到角色解释，插入蓝色文字卡、黑白钞票、空办公室、牙齿微距、针尖微距等B-roll。"
+  },
+  {
+   "name": "简单解决方案",
+   "purpose": "给出低门槛、可执行、反复杂的建议",
+   "script_rule": "用『真正划算的是……』引出1-2个无聊但有效的动作；建议必须具体、频率明确。",
+   "visual_rule": "角色中近景对镜头讲，顶部可出现红色编号标题，字幕保持短句。"
+  },
+  {
+   "name": "对比论点",
+   "purpose": "把早期处理和紧急处理压缩成清晰二选一",
+   "script_rule": "采用『早处理：有选择；紧急时：只剩最贵』的对照句。",
+   "visual_rule": "蓝色纯背景文字卡，两行编号对比，后半句可淡化形成逐段强调。"
+  },
+  {
+   "name": "金句收束与追问CTA",
+   "purpose": "用个人偏好强化立场，再把问题抛给观众促发评论/自省",
+   "script_rule": "先说『我宁愿……也不要……』，最后用一句短追问结束，不硬广、不按钮式CTA。",
+   "visual_rule": "回到角色固定中近景，对镜头平静说话，字幕只显示关键词组。"
+  }
+ ],
+ "script_rules": [
+  "总时长约45-55秒，按16-19个短镜头组织，口播句子必须短。",
+  "使用第二人称『你/tes/tu』直接对观众说话，语气像朋友给建议，不像医生训话。",
+  "开头必须是反常识金句，3秒内出现核心矛盾。",
+  "全篇围绕一个核心隐喻：拖延不是省钱，而是延期付款加利息。",
+  "论证路径要具象：小问题→恶化结果→金钱成本→隐性成本→简单行动。",
+  "清单最多3项，名词要可视化，便于用B-roll逐张展示。",
+  "多用口语连接词和本地口音表达，如『faque』『pis』，但每屏字幕只保留关键词。",
+  "结尾用个人选择金句＋一个直接追问，不使用『关注点赞』式显性CTA。",
+  "避免专业解释过长；每个专业词只作为画面例子出现。"
+ ],
+ "words_per_minute": 125,
+ "target_duration_s": 49,
+ "editing": {
+  "avg_shot_s": 2.58,
+  "cut_rule": "口播每0.3-4秒按语义短语切镜；列举项用独立B-roll卡片逐项切；抽象论点用纯色文字卡打断节奏；角色镜头与插入镜头交替。",
+  "transitions": "硬切为主，配合黑白滤镜、钞票图形、蓝色章节卡、照片卡片式包装和屏幕录制/图形动画作视觉转场；少用花哨滑转。"
+ },
+ "camera": "角色以中景、中近景为主，平视固定镜头；B-roll多用特写、微距、俯拍和静态产品照；偶有轻微推近。整体不依赖复杂运镜，靠景别和素材类型变化制造节奏。",
+ "character_usage": "角色约占55%-65%，主要为中景/中近景、正面平视、直接对镜头说话；可在同一工作室与深灰棚拍背景间切换，服装基本保持黑色外套/连帽衫以维持一致性。角色承担观点和情绪，B-roll承担证据与隐喻。",
+ "settings": [
+  "暗色个人工作室，电脑显示器、台灯、方形补光灯",
+  "深灰色摄影棚/采访背景",
+  "极简白底图形卡场景",
+  "纯蓝色文字卡背景",
+  "主题相关微距或产品静物场景",
+  "黑白概念化空场景，如办公室、金钱、器械"
+ ],
+ "lighting_palette": "整体低照度暗调，角色使用柔和右侧主光/轮廓光，正面弱补光；背景可见红绿屏幕冷光与暖色台灯混合。B-roll可使用高调微距柔光、硬金属高光或黑白高反差。主色为黑、深灰、白，点缀荧光/红色标题、紫色波形、蓝色卡片。",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线粗体为主，关键词偶尔使用白色或红色斜体衬线；标题可用红色斜体。字号大，常压在画面下方、胸口或中部；无明显描边和emoji。",
+  "density": "每屏通常2-5个词或一个短词组；图形卡可承载1-2整句。"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简2D图形、纯色蓝底文字卡、白底音频波形、照片白边框与投影卡片、黑白滤镜、飘落钞票特效；通常在转场、列举、金句和抽象概念时出现。"
+ },
+ "audio": {
+  "voice": "成年男性，平静、亲切、有说服力，语速中等，可带魁北克法语口音；以旁白/独白感呈现，但角色画面需对口型。",
+  "music": "轻柔氛围或轻电子背景音乐，节奏不抢口播；原片更轻快，成片更缓慢沉思。",
+  "sfx": "可保留少量转场音效；Higgsfield成片几乎无突出音效，重点是干净口播和低存在感音乐。"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 cinematic talking-head portrait of {character} in a dark creator studio, {setting}, sitting on an office chair, black layered outfit, facing the camera, relaxed hands, soft rectangular key light from the right, subtle green and red monitor glow in the background, shallow depth of field, realistic skin texture, moody warm low-key lighting, high-detail photo",
+  "video": "Vertical 9:16 locked-off medium shot of {character} speaking directly to camera, delivering the line: {line}. Subtle natural hand gestures, confident calm expression, dark studio with computer monitors and softbox, right-side soft key light, faint warm rim light and cool screen glow, minimal camera movement, realistic cinematic video, synchronized speech, social media short-form style",
+  "negative": "cartoon, anime, overexposed lighting, busy background, wide distorted face, extra fingers, unnatural hands, unreadable expression, aggressive camera shake, fast zoom, watermark, logo, subtitles burned in by model, multiple people, costume changes within shot, low-resolution texture"
+ },
+ "higgsfield_transfer": "保留暗调口播、快切、钞票隐喻、图形卡、照片式B-roll和关键词字幕；替换角色、语言、话题及牙科素材，音乐更平和。",
+ "difficulty": "medium — 角色一致性与对口型是主要难点；B-roll和图形卡较易生成，整体可通过固定角色模板、静物图和硬切降低难度。",
+ "_id": "community-61893a81",
+ "_kind": "presets",
+ "_source": {
+  "title": "Talking Head Cutaway",
+  "title_zh": "口播插入镜头",
+  "description": "Combine talking head footage with dynamic b-roll cutaways and stylized typographic text overlays.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 52.8s, 22 镜, 平均 2.4s/镜, 23.9 切/分",
+  "generated": "600x1066, 49.0s, 19 镜, 平均 2.58s/镜, 22.0 切/分"
+ },
+ "_preset": {
+  "title": "Talking Head Cutaway",
+  "title_zh": "口播插入镜头",
+  "description": "Combine talking head footage with dynamic b-roll cutaways and stylized typographic text overlays.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 52,
+  "has_script": true
+ }
+}

@@ -1,0 +1,822 @@
+{
+ "logline": "七岁失去双亲的男孩在林间空地遭遇漫天坠落的信件，并收到一封来自亡父母的爱之信，成年后仍相信有些信会找到注定的收信人。",
+ "theme": "童年丧亲、未说出口的爱、记忆与哀悼、代际慰藉、信念与奇迹",
+ "pov": "第一人称成年男性回忆，主观童年视角贯穿，结尾回到成年当下",
+ "structure": [
+  {
+   "act": "片头与创伤建立",
+   "t0": 0,
+   "t1": 21.5,
+   "beat": "航空信封作为片名出现，随后展示雨中双棺葬礼，七岁男孩独自撑伞面对父母离世。",
+   "emotion": "压抑、孤独、悲恸"
+  },
+  {
+   "act": "日常与任务出发",
+   "t0": 21.5,
+   "t1": 61.2,
+   "beat": "男孩在沉默的厨房中被姑姑托付去买牛奶，接过硬币，沿乡间小路取奶。",
+   "emotion": "迟钝、沉重、疏离"
+  },
+  {
+   "act": "误入未知路径",
+   "t0": 61.2,
+   "t1": 78.4,
+   "beat": "男孩第一次走进幽暗林间，被树后未知的开阔地吸引。",
+   "emotion": "紧张、好奇、悬念"
+  },
+  {
+   "act": "信件奇迹初现",
+   "t0": 78.4,
+   "t1": 98.2,
+   "beat": "他发现草地上的航空信封，随后数百封信在身边飘浮坠落，男孩震惊仰望。",
+   "emotion": "惊奇、震撼、神秘"
+  },
+  {
+   "act": "带姑姑见证",
+   "t0": 98.2,
+   "t1": 157.8,
+   "beat": "男孩跑回厨房拉姑姑来到空地；姑姑从震惊到温柔安抚，让他明天再继续寻找。",
+   "emotion": "急切、困惑、被安抚"
+  },
+  {
+   "act": "夜间执念与再赴空地",
+   "t0": 157.8,
+   "t1": 195.8,
+   "beat": "男孩整夜想着是否有自己的信，次日冲出房子，穿过森林回到信雨之中。",
+   "emotion": "渴望、迫切、孤注一掷"
+  },
+  {
+   "act": "信找到收信人",
+   "t0": 195.8,
+   "t1": 263.1,
+   "beat": "一封信落到他脚边，他读到父母的告别与陪伴，流泪后躺在草地上沉淀悲伤。",
+   "emotion": "悲伤、释放、温柔"
+  },
+  {
+   "act": "成年回望与收束",
+   "t0": 263.1,
+   "t1": 307.1,
+   "beat": "成年男子讲述信件后来消失，夜晚看向三口之家合影，相信爱会抵达该抵达的人。",
+   "emotion": "怀念、释然、余韵"
+  }
+ ],
+ "motifs": [
+  "航空信封：亡者未竟之言与爱的抵达",
+  "黑伞与雨：童年创伤、孤立和葬礼记忆",
+  "牛奶与硬币：沉重现实中的微小日常任务",
+  "林间小路：从现实进入记忆与潜意识的边界",
+  "红绳：童年身份与脆弱感的连续性",
+  "棕色外套：主角跨场景的视觉锚点",
+  "厨房暖光：姑姑提供的家庭庇护",
+  "飘落信件：悲伤记忆的具象化与释放",
+  "家庭合影：失去的完整家庭和永恒记忆"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "七岁男孩 Will / Willie",
+   "look": "dark curly hair, freckles, young boy, brown corduroy jacket, red shirt, rolled jeans, brown lace-up boots, white cloth shoulder bag, thin red string bracelet, solemn and vulnerable expression"
+  },
+  {
+   "id": "c2",
+   "role": "成年 Will / 叙述者",
+   "look": "adult man in his 30s, short black hair, short beard, dark navy cable-knit sweater, grey trousers, moist eyes, calm mournful recalling expression"
+  },
+  {
+   "id": "c3",
+   "role": "Aunt Betsy 姑姑",
+   "look": "middle-aged or older woman, grey hair in a bun, olive green cardigan, dark top, brown skirt, apron in earlier farmhouse-like scene, gold ring, gentle but grieving face"
+  },
+  {
+   "id": "c4",
+   "role": "老年农妇",
+   "look": "elderly farmer woman, grey hair, grey work clothes, apron, weathered face, standing by a wooden pasture fence"
+  },
+  {
+   "id": "c5",
+   "role": "亡父母",
+   "look": "only seen in a golden framed family photograph, young mother and father beside seven-year-old Will, warm vintage family portrait"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "muddy graveyard with twin coffins, tombstones, bare trees, cold rain, white chapel nearby"
+  },
+  {
+   "id": "l2",
+   "desc": "vintage family kitchen and dining room, round table, oatmeal bowl, sink, window light, fireplace, wooden cabinets, warm nostalgic interior"
+  },
+  {
+   "id": "l3",
+   "desc": "narrow countryside lane between tall green hedges, muddy grass, overcast sky"
+  },
+  {
+   "id": "l4",
+   "desc": "wooden pasture fence and farm gate, wet grass, distant woods"
+  },
+  {
+   "id": "l5",
+   "desc": "dark dense forest path, tall trunks, mottled daylight, cold green shadows"
+  },
+  {
+   "id": "l6",
+   "desc": "hidden clearing bordered by deep woods, open grass covered with hundreds of airmail envelopes, soft overcast light"
+  },
+  {
+   "id": "l7",
+   "desc": "wood-paneled child bedroom, wooden bed, old brown boots, warm curtains, space shuttle and racing car posters"
+  },
+  {
+   "id": "l8",
+   "desc": "white wooden house porch and doorway with black shutters, bright exterior and dark interior"
+  },
+  {
+   "id": "l9",
+   "desc": "winding wet gravel road through forest and grassland, viewed as if through a doorway"
+  },
+  {
+   "id": "l10",
+   "desc": "quiet residential hallway at night, open wooden door, landscape pictures, warm yellow light"
+  },
+  {
+   "id": "l11",
+   "desc": "beige interior wall with ornate golden family portrait frame, warm night lamplight"
+  }
+ ],
+ "visual_style": {
+  "aspect": "3360x1440 ultra-wide 2.33:1",
+  "medium": "photorealistic live-action feel, grounded childhood drama with subtle magical realism",
+  "lighting": "soft natural overcast light outdoors; warm tungsten and window light indoors; high-contrast warm key against cool blue in adult night scenes",
+  "palette": "muted cold grey and forest green for trauma and journey; warm amber, brown and olive for memory and home; white, red and blue for envelopes",
+  "lens": "mostly fixed camera with normal to mild telephoto lenses, shallow depth of view for envelope and eye inserts, occasional high-angle and wide establishing shots",
+  "texture": "subtle filmic grain, soft contrast, nostalgic photoreal texture, restrained handheld movement in selected walking scenes"
+ },
+ "editing": {
+  "avg_shot_s": 7.68,
+  "rhythm": "前半以固定长镜头缓慢建立创伤与日常；信雨出现后切镜略加快；读信段落拉长停留，结尾回归静止凝视。",
+  "transitions": "以视线匹配、物件插入和场景并置转场为主；牛奶瓶切回厨房，皮靴与卧室衔接童年时间，夜晚室内切成年视角。"
+ },
+ "sound": {
+  "narration": "成年男性第一人称低沉缓慢旁白，穿插姑姑现场对白与母亲读信声",
+  "music": "低沉氛围感弦乐和管弦配乐，由忧伤怀旧转向神秘惊奇，读信时极简催泪",
+  "sfx": "雨声、脚步声、泥泞与碎石路声、呼吸声、纸张飞落和翻动声、门声、厨房环境音、抽泣声"
+ },
+ "production_guess": "Seedance 2.5 likely generated the majority of cinematic video clips; Nano Banana 2 and Nano Banana Pro probably produced or refined consistent keyframes and character/envelope close-ups; GPT Image 2.0/2.5 and Seedream 5.0 Pro may have supplied alternate concept stills; Higgsfield Genjutsu likely transferred walking and running motion to the child; Cinematic Video Editor handled assembly, pacing and finishing; Cinema Studio 4.0 may have created stylized scene renders; Topaz provided upscaling or detail enhancement.",
+ "craft_lessons": [
+  "用一个可触摸物件承载抽象悲伤",
+  "以儿童日常任务自然引向超自然事件",
+  "奇幻规则保持简单，情绪反应保持真实",
+  "固定镜头让观众停留在人物伤痛里",
+  "旁白只补充内心，不重复画面信息",
+  "颜色区分现实冷感与记忆暖意",
+  "关键道具从片头贯穿到主题收束",
+  "先建立失去，再让奇迹具有情感重量",
+  "用一封具体来信完成普遍哀悼表达",
+  "成年回望让童年奇迹获得时间厚度"
+ ],
+ "replicate_shots": [
+  {
+   "k": 2,
+   "why": "一场雨葬迅速建立父母双亡、孩子孤立的核心前提"
+  },
+  {
+   "k": 7,
+   "why": "硬币与红绳特写锁定角色细节并推动买奶任务"
+  },
+  {
+   "k": 10,
+   "why": "幽暗森林路径验证现实到潜意识边界的氛围转场"
+  },
+  {
+   "k": 12,
+   "why": "航空信封前景虚化人物，是关键物件首次落地"
+  },
+  {
+   "k": 14,
+   "why": "顶拍男孩与漫天信件，最能验证奇幻核心视觉"
+  },
+  {
+   "k": 18,
+   "why": "男孩拉姑姑离开厨房，连接现实人物与奇迹现场"
+  },
+  {
+   "k": 21,
+   "why": "成人与孩子在悬浮信件中对话，考验角色一致性"
+  },
+  {
+   "k": 24,
+   "why": "铺满信件的草地和安抚动作体现温柔情感关系"
+  },
+  {
+   "k": 29,
+   "why": "门框构图中的奔跑远影强化逃离与奔赴"
+  },
+  {
+   "k": 34,
+   "why": "长时间读信是情绪高潮，适合检验表演与节奏"
+  },
+  {
+   "k": 35,
+   "why": "双眼流泪大特写是全片最直接的情感爆点"
+  },
+  {
+   "k": 37,
+   "why": "仰躺草地形成悲伤沉淀和时间过渡"
+  },
+  {
+   "k": 40,
+   "why": "金色家庭合影完成亡父母线索与主题收束"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "Photorealistic cinematic keyframe, [scene description], seven-year-old boy with dark curly hair and freckles wearing brown corduroy jacket, red shirt, grey rolled jeans, brown boots, red string bracelet, [supporting character if needed], vintage rural 1980s atmosphere, soft overcast daylight or warm tungsten interior, muted grey-green and amber palette, shallow depth of field, subtle film grain, emotional magical realism, ultra-wide 2.33:1 composition, high detail, natural skin texture",
+  "video": "Slow cinematic live-action shot, [camera: static / handheld follow / slow push / top-down], [character action and emotional reaction], [environment and floating envelope behavior], restrained natural movement, realistic cloth and hair motion, soft volumetric light, gentle paper drifting in wind, no exaggerated fantasy effects, subtle film grain, emotional pacing, 24fps photorealistic look, ultra-wide 2.33:1",
+  "negative": "cartoon, anime, CGI look, plastic skin, oversaturated colors, modern objects, smartphones, distorted hands, extra fingers, inconsistent face, wrong age, duplicated child, chaotic camera motion, fast editing, flashy effects, subtitles burned in, watermark, logo except festival laurels, low resolution, blurry subject"
+ },
+ "_id": "where-letters-fall",
+ "_kind": "films",
+ "_source": {
+  "title": "Where Letters Fall",
+  "title_zh": null,
+  "description": "A story about grief, memory, love, and the words we never got to hear. The film explores grief through the subjective perspective of a child",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "3360x1440, 307.1s, 40 镜, 平均 7.68s/镜, 7.6 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 6.75,
+   "shot_size": "插入",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "一封红白蓝航空边纹的旧信封，手写字与邮戳清晰",
+   "action": "信封静止悬浮在草地背景前，作为片名标题载体",
+   "setting": "户外草地，白天，背景虚化",
+   "lighting": "柔和自然光，暖色调",
+   "palette": "米白、暗红、蓝色、草绿",
+   "role": "钩子/片头标题"
+  },
+  {
+   "k": 2,
+   "t0": 6.75,
+   "t1": 10.208,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "七名左右黑衣送葬者围着双棺，中央是一个撑黑伞的黑衣小男孩背影",
+   "action": "众人雨中静默站立，男孩独自面对棺材",
+   "setting": "泥泞墓地，阴雨天，远处有墓碑和枯树",
+   "lighting": "阴天散射冷光，整体灰暗",
+   "palette": "黑色、深灰、冷蓝、泥褐",
+   "role": "背景交代/情绪建立"
+  },
+  {
+   "k": 3,
+   "t0": 10.208,
+   "t1": 21.458,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑衣小男孩双手握伞，站在白色小教堂前",
+   "action": "男孩神情凝重，向前走或停步，伞柄挡在身前",
+   "setting": "教堂旁墓地，白天，阴冷雨后",
+   "lighting": "阴天柔光，低饱和冷色",
+   "palette": "黑色、白色、灰绿",
+   "role": "情绪延续/人物聚焦"
+  },
+  {
+   "k": 4,
+   "t0": 21.458,
+   "t1": 27.458,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿棕色外套和红内搭的男孩坐在餐桌前，面前是一碗燕麦粥",
+   "action": "男孩握勺停在碗中，另一只手放在桌边，神情低落",
+   "setting": "复古家庭厨房，室内，暖暗光线",
+   "lighting": "暖黄侧光，光线柔和，阴影较深",
+   "palette": "棕色、米色、暗红、暖黄",
+   "role": "生活场景转入/情绪铺垫"
+  },
+  {
+   "k": 5,
+   "t0": 27.458,
+   "t1": 31.125,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "男孩坐在圆桌前吃饭，一位穿绿色开衫的中年女性在厨房水槽边",
+   "action": "男孩低头吃饭，女性转身或忙碌，屋内安静压抑",
+   "setting": "复古厨房兼餐厅，白天，窗外柔光",
+   "lighting": "窗光与暖黄吊灯混合，柔和暖调",
+   "palette": "墨绿、深棕、米黄、暖白",
+   "role": "叙事说明/家庭日常"
+  },
+  {
+   "k": 6,
+   "t0": 31.125,
+   "t1": 38.875,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "男孩坐在餐桌前吃粥，绿衣女性站在窗边台面旁回头",
+   "action": "男孩低头舀粥，女性手扶台面回头说话",
+   "setting": "复古厨房，白天，窗外漫射光",
+   "lighting": "窗侧柔光配室内暖光，明暗温和",
+   "palette": "深棕、绿色、米色、白色",
+   "role": "情节触发/任务交代"
+  },
+  {
+   "k": 7,
+   "t0": 38.875,
+   "t1": 41.5,
+   "shot_size": "特写",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "男孩摊开的手掌，掌心放着两枚硬币，手腕系红绳，旁边是粥碗",
+   "action": "男孩伸手接钱，成人的手在背景中模糊可见",
+   "setting": "厨房餐桌旁，室内暖光",
+   "lighting": "暖色近景柔光，突出手掌和硬币",
+   "palette": "肤色、金属银、棕色、米白",
+   "role": "细节强调/行动动机"
+  },
+  {
+   "k": 8,
+   "t0": 41.5,
+   "t1": 53.167,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "男孩穿棕色外套、红内搭、牛仔裤，挎白色布袋，从树篱小径走来",
+   "action": "男孩独自向前走，表情严肃茫然",
+   "setting": "浓密绿篱夹道的乡间小路，白天，阴沉天气",
+   "lighting": "阴天散射光，绿色环境偏暗",
+   "palette": "深绿、棕色、红色、灰白",
+   "role": "旅程开始/内心叙述"
+  },
+  {
+   "k": 9,
+   "t0": 53.167,
+   "t1": 61.167,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "男孩挎布袋、手拿玻璃奶瓶，站在木栅栏旁；灰发老年农妇穿灰衣和围裙",
+   "action": "农妇开门或递奶，男孩低头接过奶瓶，双方短暂交流",
+   "setting": "牧场围栏边，阴天，草地泥泞，远处树林",
+   "lighting": "阴天自然柔光，冷灰环境色",
+   "palette": "灰色、棕色、草绿、白色",
+   "role": "举例/路途遭遇"
+  },
+  {
+   "k": 10,
+   "t0": 61.167,
+   "t1": 74.333,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "男孩挎着白色布袋，独自走在幽暗林间小路",
+   "action": "男孩侧对镜头向前行走并张望，神情紧张或好奇",
+   "setting": "茂密森林小径，白天，光线昏暗",
+   "lighting": "林间斑驳自然光，暗部浓重，冷绿色调",
+   "palette": "深绿、黑褐、棕色、灰白",
+   "role": "转场/悬念推进"
+  },
+  {
+   "k": 11,
+   "t0": 74.333,
+   "t1": 78.417,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿棕色外套、挎浅色布袋的男孩背影",
+   "action": "背对镜头站在两棵树之间，望向远处草地与树林",
+   "setting": "林间草地入口，白天，阴天",
+   "lighting": "柔和漫射自然光，低反差，偏暖褐色调",
+   "palette": "棕褐色、暗绿、米色",
+   "role": "情绪/悬念铺垫"
+  },
+  {
+   "k": 12,
+   "t0": 78.417,
+   "t1": 82.958,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "草地上的航空信封，远处男孩虚化",
+   "action": "信封静止在前景草丛中，男孩从树林边走向它",
+   "setting": "开阔草地，白天，阴天",
+   "lighting": "柔和自然光，前景清晰、背景虚化",
+   "palette": "草绿、白色、红蓝边、棕色",
+   "role": "关键物件引入"
+  },
+  {
+   "k": 13,
+   "t0": 82.958,
+   "t1": 87.667,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿棕色外套、红内搭、挎布袋的男孩",
+   "action": "男孩侧身站立，低头看向地面，神情专注",
+   "setting": "草地与树篱前，白天，阴天",
+   "lighting": "柔和漫射光，肤色偏暖",
+   "palette": "棕色、绿色、灰白色",
+   "role": "发现与反应"
+  },
+  {
+   "k": 14,
+   "t0": 87.667,
+   "t1": 92.667,
+   "shot_size": "全景",
+   "angle": "顶拍",
+   "camera_guess": "固定",
+   "subject": "站在草地上的男孩与周围飘浮的信封",
+   "action": "男孩抬头仰望，多封信函在身旁空中飞散，脚边有一封信",
+   "setting": "草地高空视角，白天，阴天",
+   "lighting": "均匀柔和自然光",
+   "palette": "暗绿、棕色、白色",
+   "role": "奇幻事件升级"
+  },
+  {
+   "k": 15,
+   "t0": 92.667,
+   "t1": 98.167,
+   "shot_size": "近景",
+   "angle": "仰拍",
+   "camera_guess": "固定",
+   "subject": "男孩面部",
+   "action": "男孩抬头凝望，嘴巴微张，露出惊讶与震撼神情；信封在周围飞落",
+   "setting": "草地树林前，白天，阴天",
+   "lighting": "柔和正面自然光，面部清晰",
+   "palette": "肤色、深棕、绿色、白色",
+   "role": "情绪强调"
+  },
+  {
+   "k": 16,
+   "t0": 98.167,
+   "t1": 99.083,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "桌上装满牛奶的玻璃瓶和男孩的手",
+   "action": "一只小手伸向瓶盖，似乎准备触碰或拿起瓶子",
+   "setting": "室内餐桌旁，白天",
+   "lighting": "室内暖光，柔和侧光",
+   "palette": "米白、乳白、棕色",
+   "role": "转场/家庭场景切入"
+  },
+  {
+   "k": 17,
+   "t0": 99.083,
+   "t1": 102.083,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿棕色外套和红内搭的男孩",
+   "action": "男孩站在厨房餐桌旁，张嘴说话，神情急切",
+   "setting": "复古厨房，白天，室内",
+   "lighting": "暖色调室内光，柔和均匀",
+   "palette": "棕色、红色、绿色、米白",
+   "role": "对白推动情节"
+  },
+  {
+   "k": 18,
+   "t0": 102.083,
+   "t1": 108.917,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "男孩与穿深绿开衫、棕色裙子的成年女性",
+   "action": "男孩拉着女人的手，试图带她离开；女人低头看向男孩，厨房空间完整呈现",
+   "setting": "复古厨房兼餐厅，壁炉、餐桌和橱柜可见，白天",
+   "lighting": "暖黄吊灯与窗光混合，柔和怀旧",
+   "palette": "深绿、棕色、米黄、砖红",
+   "role": "关系与行动推动"
+  },
+  {
+   "k": 19,
+   "t0": 108.917,
+   "t1": 117.042,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "穿棕色外套的男孩",
+   "action": "男孩在遍布信封的草地上转身奔跑/环顾，空中仍有信封飘落",
+   "setting": "开阔草地与茂密树篱前，白天，阴天",
+   "lighting": "柔和漫射自然光",
+   "palette": "绿色、棕色、白色",
+   "role": "奇幻场面展示/节奏推进"
+  },
+  {
+   "k": 20,
+   "t0": 117.042,
+   "t1": 123.083,
+   "shot_size": "近景",
+   "angle": "仰拍",
+   "camera_guess": "固定",
+   "subject": "灰发盘起、穿深绿开衫的成年女性",
+   "action": "女人抬头望向上方，眼神震惊，嘴唇微开",
+   "setting": "树林边，白天，阴天",
+   "lighting": "柔和自然光，面部偏暖，背景深绿虚化",
+   "palette": "深绿、灰白、肤色",
+   "role": "情绪确认/叙事揭示"
+  },
+  {
+   "k": 21,
+   "t0": 123.083,
+   "t1": 135.917,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "灰发盘发、穿橄榄绿针织开衫和棕裙的年长女性，与深色卷发、穿棕色外套的小男孩面对面；空中有信封",
+   "action": "女性弯腰前倾，神情严肃地对男孩说话；男孩静止直视她，信封悬浮在男孩身侧",
+   "setting": "户外草地与茂密树林前，白天，阴天柔光",
+   "lighting": "柔和漫射自然光，低对比，偏暖绿色调",
+   "palette": "橄榄绿、棕色、深绿",
+   "role": "情绪/冲突铺垫"
+  },
+  {
+   "k": 22,
+   "t0": 135.917,
+   "t1": 139.292,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "灰发年长女性的面部和戴金戒指的手",
+   "action": "女性低头，抬手擦眼或掩面，神情悲伤克制",
+   "setting": "户外虚化绿色树林背景，白天",
+   "lighting": "柔和自然光，面部明暗细腻",
+   "palette": "肤色、橄榄绿、暗绿",
+   "role": "情绪"
+  },
+  {
+   "k": 23,
+   "t0": 139.292,
+   "t1": 141.5,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "深色卷发小男孩手持牛皮纸航空信封，遮住半张脸",
+   "action": "男孩坐着举信，只露出一只眼睛看向信封外侧，神情专注",
+   "setting": "户外树林旁，白天，背景有明亮天空",
+   "lighting": "明亮柔和自然光，浅色高光，暖调",
+   "palette": "牛皮纸棕、红色内搭、棕色、绿色",
+   "role": "线索/悬念"
+  },
+  {
+   "k": 24,
+   "t0": 141.5,
+   "t1": 157.833,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "年长女性与小男孩蹲在铺满信封的草地上",
+   "action": "男孩低头触碰地上的信件，女性蹲在旁边，一手搭在男孩肩上，低头安抚；信封散落在周围，左侧有信封飞起",
+   "setting": "开阔草地，背景密林，白天",
+   "lighting": "柔和漫射日光，整体温暖怀旧",
+   "palette": "草地绿、棕色、橄榄绿、白色",
+   "role": "叙事推进/情感安抚"
+  },
+  {
+   "k": 25,
+   "t0": 157.833,
+   "t1": 159.917,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿红色T恤和卷边牛仔裤的小男孩趴在木床上，床下摆着棕色旧皮靴",
+   "action": "男孩俯身伸手向床面或床边，像刚醒来或寻找东西；皮靴位于画面下方",
+   "setting": "木质墙面的卧室内，暖色窗帘透入日光，清晨或傍晚",
+   "lighting": "窗外暖光斜射，柔和且有明显暖黄色区域",
+   "palette": "木棕、暗红、米色、暖黄",
+   "role": "转场/内心疑问"
+  },
+  {
+   "k": 26,
+   "t0": 159.917,
+   "t1": 166.667,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "穿红色T恤、灰绿牛仔裤的小男孩在卧室里快步移动",
+   "action": "男孩背对镜头，手扶椅背上的棕色外套，朝窗边或桌前移动，床上被褥凌乱",
+   "setting": "木质卧室，房门上贴航天飞机和赛车海报，白天，暖光从窗帘照入",
+   "lighting": "暖色窗光，室内阴影柔和",
+   "palette": "木棕、暗红、灰绿、米白",
+   "role": "行动推进"
+  },
+  {
+   "k": 27,
+   "t0": 166.667,
+   "t1": 169.833,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿棕色外套、红色内搭的小男孩站在白色房屋门廊前",
+   "action": "男孩面向镜头，手臂摆动，像突然停下或开始奔跑，表情惊讶急切",
+   "setting": "乡村白色木屋门廊，黑色百叶窗，白天，阴天",
+   "lighting": "均匀柔和自然光，无强阴影",
+   "palette": "白色、黑色、棕色、暗红",
+   "role": "行动转折"
+  },
+  {
+   "k": 28,
+   "t0": 169.833,
+   "t1": 173.75,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "灰发年长女性站在门口，穿橄榄绿开衫和深色内搭",
+   "action": "女性面向门外大声呼喊，眉头紧锁、嘴巴张开，神情焦急",
+   "setting": "房屋门口，室内昏暗、门框明亮，白天",
+   "lighting": "门外自然光勾边，室内偏暗，形成明暗对比",
+   "palette": "橄榄绿、黑色、灰白、深棕",
+   "role": "情绪高点/呼唤"
+  },
+  {
+   "k": 29,
+   "t0": 173.75,
+   "t1": 178.417,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "小男孩的小小身影在弯曲的碎石路上奔跑，画面像从门窗内向外看",
+   "action": "男孩背对房屋沿林间弯路跑远，两侧是草地和密林",
+   "setting": "乡村林间碎石路，刚下过雨或路面潮湿，阴天，两侧有黑色门框遮挡",
+   "lighting": "阴天漫射光，潮湿路面反光，光线清冷",
+   "palette": "灰绿、湿灰、深绿、棕色小点",
+   "role": "离别/逃离的情绪推进"
+  },
+  {
+   "k": 30,
+   "t0": 178.417,
+   "t1": 183.792,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "深色卷发、穿棕色外套的小男孩背影",
+   "action": "男孩站在树林中面向密林深处，静止观望或准备继续前行",
+   "setting": "高大树干组成的森林里，白天，林间有微弱天光",
+   "lighting": "柔和散射林间光，人物呈剪影感，背景偏冷绿",
+   "palette": "深绿、棕黑、灰绿",
+   "role": "悬念/段落收束"
+  },
+  {
+   "k": 31,
+   "t0": 183.792,
+   "t1": 195.833,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "深色卷发小男孩，穿红色T恤、棕色灯芯绒外套、灰色牛仔裤",
+   "action": "站在铺满信封的草地上抬头仰望，几封信在空中飘浮",
+   "setting": "林间开阔草地，白天，阴沉柔和天气",
+   "lighting": "柔和漫射自然光，低反差，偏暖绿色调",
+   "palette": "深绿、草绿、棕色、白色",
+   "role": "情绪/悬念建立"
+  },
+  {
+   "k": 32,
+   "t0": 195.833,
+   "t1": 199,
+   "shot_size": "插入",
+   "angle": "主观",
+   "camera_guess": "固定",
+   "subject": "一只带红色邮票图案的白色信封",
+   "action": "信封在空中旋转飘落",
+   "setting": "虚化深绿树林背景，白天",
+   "lighting": "柔和自然光，背景压暗",
+   "palette": "白色、红色、深绿",
+   "role": "转场/叙事推进"
+  },
+  {
+   "k": 33,
+   "t0": 199,
+   "t1": 200.875,
+   "shot_size": "特写",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "男孩棕色系带皮靴、白袜和卷边牛仔裤，以及落在脚边的白色信封",
+   "action": "信封飘落到靴子旁，男孩蹲在地上",
+   "setting": "铺满信封的草地，白天",
+   "lighting": "柔和自然光，浅景深",
+   "palette": "棕色、白色、草绿",
+   "role": "叙事推进"
+  },
+  {
+   "k": 34,
+   "t0": 200.875,
+   "t1": 224.292,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "深色卷发小男孩，穿棕色外套、红色内搭、灰色牛仔裤",
+   "action": "蹲坐地上双手展开信纸阅读，神情专注低落",
+   "setting": "林间草地，周围散落大量信封，白天",
+   "lighting": "柔和漫射自然光，面部均匀受光",
+   "palette": "棕色、红色、草绿、白色",
+   "role": "叙事/情绪铺垫"
+  },
+  {
+   "k": 35,
+   "t0": 224.292,
+   "t1": 229.833,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "男孩带雀斑的双眼和鼻梁",
+   "action": "低头阅读，双眼流下泪水",
+   "setting": "虚化暗背景，白天或室内衔接",
+   "lighting": "柔和暖调光，突出皮肤和泪光",
+   "palette": "肤色、暖棕、暗红",
+   "role": "情绪高潮"
+  },
+  {
+   "k": 36,
+   "t0": 229.833,
+   "t1": 244.542,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "深色卷发小男孩，穿棕色外套、红色内搭",
+   "action": "继续低头捧读信纸，神情悲伤克制",
+   "setting": "林间铺满信封的草地，白天",
+   "lighting": "柔和漫射自然光",
+   "palette": "棕色、草绿、白色、红色",
+   "role": "情绪延续"
+  },
+  {
+   "k": 37,
+   "t0": 244.542,
+   "t1": 263.083,
+   "shot_size": "中景",
+   "angle": "高角度俯拍",
+   "camera_guess": "固定",
+   "subject": "小男孩穿棕色外套、红色T恤、灰色牛仔裤、棕色皮靴，手腕系红绳",
+   "action": "仰面躺在草地上，双手叠放胸前，闭眼或神情疲惫",
+   "setting": "草地，白天，氛围安静",
+   "lighting": "柔和自然光，暖调低反差",
+   "palette": "草绿、棕色、红色、灰色",
+   "role": "情绪沉淀/时间过渡"
+  },
+  {
+   "k": 38,
+   "t0": 263.083,
+   "t1": 281.667,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "成年男子，短黑发和胡须，穿深色针织衫",
+   "action": "在暗光中说话，眼神湿润，情绪激动",
+   "setting": "室内，夜晚，冷色暗背景",
+   "lighting": "暖色侧光打亮面部，背景冷蓝，强明暗对比",
+   "palette": "深蓝、暖橙、黑色、肤色",
+   "role": "成年视角揭示/叙事转折"
+  },
+  {
+   "k": 39,
+   "t0": 281.667,
+   "t1": 286.542,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "同一名成年男子，穿深蓝色绞花针织毛衣、灰色裤子",
+   "action": "从打开的木门走入走廊，神情凝重地看向一侧",
+   "setting": "住宅走廊，夜晚，墙上挂有风景画",
+   "lighting": "室内暖黄光，走廊深处偏暗",
+   "palette": "米色、木色、深蓝、暖黄",
+   "role": "转场/探索推进"
+  },
+  {
+   "k": 40,
+   "t0": 286.542,
+   "t1": 307.125,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "墙上雕花金色相框里的三口之家合影：成年男女和小男孩",
+   "action": "镜头静止呈现家庭照片",
+   "setting": "住宅米色墙面，夜晚室内",
+   "lighting": "暖黄室内光，均匀柔和",
+   "palette": "米色、金色、深绿、暗红",
+   "role": "线索揭示/情感收束"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   41
+  ],
+  "t0": 307.125,
+  "dist": [
+   134,
+   149,
+   0
+  ]
+ }
+}

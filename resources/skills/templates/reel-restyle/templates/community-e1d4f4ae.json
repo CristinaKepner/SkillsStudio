@@ -1,0 +1,113 @@
+{
+ "format": "街头手持自拍口播 + 鱼眼暗角 + 装备/物件特写插入 + 白色粗体逐词字幕的高能都市随拍短片",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识/悬念钩子开场 → 角色边走边讲核心论点 → 插入手持物件特写作为例证或节奏点 → 继续街头口播展开理由 → 结尾给结论/行动指引；槽位：{开场钩子}、{核心主张}、{3个左右论据或例证物件}、{个人推荐}、{CTA/网址}",
+ "beats": [
+  {
+   "name": "钩子开场",
+   "purpose": "用一句反常识问题或强判断抓住注意力",
+   "script_rule": "第一句必须短，直接抛出矛盾、疑问或利益点，例如“X免费，那为什么还有人付费？”",
+   "visual_rule": "角色在城市街边中近景手持自拍，平视镜头，轻微手持晃动，带鱼眼暗角"
+  },
+  {
+   "name": "核心论点展开",
+   "purpose": "快速说明背景、免费方案和主要限制，建立信息密度",
+   "script_rule": "用第一人称或直接对观众说话，每句只讲一个事实；数字必须口语化、清楚",
+   "visual_rule": "角色在红砖建筑、牌坊、潮湿街道等城市背景中走动或站立，对镜头持续说话"
+  },
+  {
+   "name": "物件/证据特写插入",
+   "purpose": "用产品、屏幕、票据、手机页面等近景承托论据，形成节奏切换",
+   "script_rule": "用“首先/但是/最后”等提示词引出具体证据；每个特写只对应一个信息点",
+   "visual_rule": "手部持物正面展示，浅景深虚化城市背景；画面上方放白色超大粗体物件名或关键词"
+  },
+  {
+   "name": "论据强化与转折",
+   "purpose": "补足限制、对比方案和个人选择，让观点更可信",
+   "script_rule": "用对比句呈现免费与付费差异，明确受众，例如“对普通个人创作者，我会选…”",
+   "visual_rule": "高机位俯拍、倾斜构图或近景自拍交替，保持鱼眼暗角和街头流动感"
+  },
+  {
+   "name": "结论/CTA",
+   "purpose": "给出明确推荐、价格、下一步或外链",
+   "script_rule": "结尾一句话收束，包含价格、方案名或网址；语气自信，不拖尾",
+   "visual_rule": "低角度仰拍或倾斜手持自拍，角色向镜头比划，强化情绪和记忆点"
+  }
+ ],
+ "script_rules": [
+  "英文口播，句子短，口语化，像朋友在街头直接解释",
+  "第一人称观点优先，允许使用“I’d pick / here’s why / but / last thing”等自然连接词",
+  "开场3秒内必须出现强钩子或反常识问题",
+  "数字、价格、时间、额度要读得具体且顺口，如 $19.99、50 credits a day、2 to 5 PM UTC",
+  "一条视频只服务一个明确判断，避免复杂从句",
+  "清单控制在2-4个要点，每个要点配一个街头口播段或物件特写",
+  "结尾可放网址、订阅、查看完整计算等轻CTA",
+  "整体语气轻松自信、快节奏，但不要夸张叫卖"
+ ],
+ "words_per_minute": 150,
+ "target_duration_s": 32,
+ "editing": {
+  "avg_shot_s": 3.27,
+  "cut_rule": "按口播语义点快切，角色自拍段与手持物件特写交替；约16.5切/分钟",
+  "transitions": "硬切为主，依靠场景变化、景别跳跃、鱼眼暗角和关键词字幕制造节奏；不依赖花哨转场"
+ },
+ "camera": "以中近景手持自拍为主，穿插固定平视的手部物件特写；常用平视、高角度俯拍、低角度仰拍和轻微倾斜构图；保持真实手持晃动感，特写使用浅景深",
+ "character_usage": "角色约占70%-80%画面，主要为中近景/中景，始终对镜头说话；可在长椅、街边、牌坊、鹅卵石坡路等多个城市场景间切换，不换装也可保持同一套街头造型；物件特写只出现手部，占约20%-30%",
+ "settings": [
+  "阴天潮湿的城市街道",
+  "红砖建筑旁人行道或长椅",
+  "唐人街牌坊附近",
+  "狭窄鹅卵石坡路",
+  "老旧高楼外墙",
+  "虚化的户外城市背景"
+ ],
+ "lighting_palette": "阴天柔和散射自然光，冷灰色调；潮湿地面有轻微反光；物件特写可用浅景深和偏暖虚化背景，整体低对比、真实街头感",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线字幕，常放在画面中部、胸前、人物左侧或嘴部旁边；关键词可用超大标题、手写斜体或运动模糊；无明显描边也需保持高对比",
+  "density": "每屏1-3个词，跟随口播关键词出现，不使用emoji"
+ },
+ "graphics": {
+  "present": true,
+  "style": "持续鱼眼暗角覆盖角色街头镜头；物件特写不加暗角，改用上方白色超大粗体产品名/关键词；字幕偶尔带手写斜体、动态模糊或局部遮挡"
+ },
+ "audio": {
+  "voice": "年轻男性单人英语口播，轻松自信，语速中等偏快，发音直接自然",
+  "music": "轻快电子背景音乐，音量低于人声",
+  "sfx": "基本无额外音效，可保留轻微环境声"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical realistic reference frame of {character} speaking to camera in a gritty urban street, {setting}, overcast soft daylight, cold gray color palette, wet pavement reflections, candid handheld selfie composition, fisheye lens look, dark vignette, street documentary photography, high detail",
+  "video": "Handheld vertical street selfie, medium close-up, {character} facing the camera and delivering the line: {line}, natural confident expression, subtle walking motion, {setting}, overcast diffused daylight, cold urban tones, fisheye distortion, dark vignette, realistic documentary style, shallow ambient motion, no dance, no exaggerated acting",
+  "negative": "cartoon, anime, CGI look, studio lighting, clean corporate background, static tripod feel, smooth gimbal motion, bright saturated colors, heavy filters, unreadable subtitles, distorted hands, extra fingers, duplicated face, multiple people speaking, widescreen black bars"
+ },
+ "higgsfield_transfer": "保留男声、轻快电子乐和英文疑问钩子；未复刻街头自拍、鱼眼暗角、物件特写、字幕与10镜快切，信息也严重截断。",
+ "difficulty": "hard — 主要难点是稳定角色一致性、真实手持鱼眼质感、10镜快节奏、手部物件特写与完整口播对齐。",
+ "_id": "community-e1d4f4ae",
+ "_kind": "presets",
+ "_source": {
+  "title": "Street Vignette Flow",
+  "title_zh": "街头短片随拍",
+  "description": "Create a high-energy urban monologue featuring rapid transitions, fisheye vignettes, and hand-held item close-ups.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 32.7s, 10 镜, 平均 3.27s/镜, 16.5 切/分",
+  "generated": "600x1066, 26.4s, 2 镜, 平均 13.22s/镜, 2.3 切/分"
+ },
+ "_preset": {
+  "title": "Street Vignette Flow",
+  "title_zh": "街头短片随拍",
+  "description": "Create a high-energy urban monologue featuring rapid transitions, fisheye vignettes, and hand-held item close-ups.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 30,
+  "has_script": true
+ }
+}

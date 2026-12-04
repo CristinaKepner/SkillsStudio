@@ -1,0 +1,98 @@
+{
+ "format": "真人口播+三层优先级图文拼贴叠加 的分级清单式教育短视频",
+ "archetype": "listicle",
+ "structure_pattern": "用3个镜头重复同一套「Very important / Kinda important / Not important」三级排序框架，每个镜头围绕主题给出一组3项优先级；槽位为{topic}、每组的{高优先级事项}{中优先级事项}{低优先级/否定事项}，最后一镜加入关注CTA与心态总结。",
+ "beats": [
+  {
+   "name": "第一组优先级",
+   "purpose": "立刻建立排序框架，抛出主题下最核心做法与应排除做法",
+   "script_rule": "只念三句标签：Very important. / Kinda important. / Not important.；图文分别填入主题的3个具体事项，第一项必须是最关键行动",
+   "visual_rule": "同一角色中近景正对镜头讲解，双手在头部两侧摊平比划；叠加三层分类信息图和方形画中画，按高/中/低排列"
+  },
+  {
+   "name": "第二组优先级",
+   "purpose": "补充第二组方法或心态，形成可执行清单",
+   "script_rule": "重复三句标签；图文换成同主题另一组3项，高优先级放核心习惯，低优先级放误区",
+   "visual_rule": "保持同机位同场景，角色可有轻微服装/帽子变化；叠加新的三层信息图与相关照片、图标、截图"
+  },
+  {
+   "name": "第三组优先级与CTA",
+   "purpose": "升华态度、否定消极或无效行为，并引导关注",
+   "script_rule": "仍念三句标签；高优先级可放follow me/长期态度，中优先级放反馈耐心类，低优先级用大写NOT否定恐惧、借口或消极自言自语",
+   "visual_rule": "同机位继续讲解，表情更强调；叠加主页截图、反馈/耐心/焦虑类画中画，NOT与关键词大写突出"
+  }
+ ],
+ "script_rules": [
+  "全片旁白仅循环三句：Very important. / Kinda important. / Not important.，每镜各一组",
+  "信息密度主要放在后期图文标签，口播极简",
+  "英文表达，使用第二人称指导性语气，但旁白不展开解释",
+  "每个镜头必须是3层清单，层级名称固定",
+  "高优先级写具体可执行动作，中优先级写辅助习惯，低优先级写应避免的误区",
+  "最后一组加入follow me等关注CTA，并用NOT大写强化否定",
+  "句长极短，每句1-3个词，不使用复杂从句",
+  "无逐词口播长句，无故事化铺垫"
+ ],
+ "words_per_minute": 40,
+ "target_duration_s": 13.5,
+ "editing": {
+  "avg_shot_s": 4.49,
+  "cut_rule": "3个固定镜头，按一组三级清单切换一次；每组内依靠图文替换呈现三项，不跟门口播快速硬切",
+  "transitions": "直接切，配合整屏拼贴图文刷新，无复杂转场"
+ },
+ "camera": "中近景、平视、固定机位；角色始终居中或略居中正对镜头，无明显运镜",
+ "character_usage": "角色全程出镜，约占画面主体但面部/上身常被图文部分遮挡；每镜均对镜头说话并做双手抬至头侧的比划；可通过墨镜、背心、连帽衫、帽子等做轻微造型变化，但不换场景",
+ "settings": [
+  "白天室内居家房间",
+  "木质门框或壁炉框背景",
+  "百叶窗/百叶帘背景"
+ ],
+ "lighting_palette": "柔和暖色室内正面光，色温偏暖，明暗反差低，脸部均匀受光，背景略暗",
+ "medium": "混合（真人实拍/生成角色口播 + 后期信息图与照片画中画拼贴）",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线大字，黑色描边或轻微阴影；标题居中分层，最大字号；图片下方用较小白色说明文字；无逐词高亮，少用或不用emoji",
+  "density": "每屏1个层级标题加3组短标签，约8-15个英文词"
+ },
+ "graphics": {
+  "present": true,
+  "style": "三层优先级信息图覆盖画面；每层配方形照片、截图、书籍/物品图或简笔画图标，形成分栏拼贴；标题固定为Very important / Kinda important / Not important，末镜可用大写NOT强调；随镜头整组刷新"
+ },
+ "audio": {
+  "voice": "成年男性英语旁白，清晰、指导性、语气平稳，语速缓慢到适中；成片比原版更清楚但仍保持机械列举感",
+  "music": "轻柔低沉的背景音乐或氛围嗡鸣声，不压人声",
+  "sfx": "无明显音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up, eye-level front view of {character} talking directly to camera, both hands raised beside the head with open palms gesturing, face and upper body partially covered by layered bold infographic collages, cozy indoor {setting} with wooden frame and blinds, warm soft frontal lighting, realistic video frame with graphic overlay, vertical 9:16",
+  "video": "Static medium close-up shot, eye-level frontal angle, {character} speaking to camera and gesturing with both hands near the sides of the head while layered three-tier priority infographics appear over the scene. The character calmly explains the ranked list, subtle lip sync and facial expression, no camera movement, warm soft indoor light, cozy home background. Voice line: {line}",
+  "negative": "no moving camera, no wide shot, no location change, no dramatic acting, no complex cinematic transition, no small unreadable text, no neon color palette, no crowded unstructured layout, no distorted hands, no extra fingers, no face fully hidden, no vertical-text captions"
+ },
+ "higgsfield_transfer": "保留三镜固定口播、三级排序、拼贴信息图、暖色居家场景与极简旁白；替换为英语学习内容、红色篮球背心角色，并让语气更清晰、末镜强化犯错与关注。",
+ "difficulty": "medium — 难点在多层图文拼贴的版式还原、文字准确可读、画中画素材一致性，以及角色被遮挡时仍保持稳定口型、手势和身份一致。",
+ "_id": "new-27-10-109-english-that-matters",
+ "_kind": "presets",
+ "_source": {
+  "title": "English That Matters",
+  "title_zh": "真正实用的英语",
+  "description": "A ranked guide to useful English learning habits.",
+  "views": 344959,
+  "likes": 11944,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 12.6s, 3 镜, 平均 4.21s/镜, 9.5 切/分",
+  "generated": "600x1066, 13.5s, 3 镜, 平均 4.49s/镜, 8.9 切/分"
+ },
+ "_preset": {
+  "title": "English That Matters",
+  "title_zh": "真正实用的英语",
+  "description": "A ranked guide to useful English learning habits.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 344959,
+  "likes": 11944,
+  "recreates": 0,
+  "duration_seconds": 13.459,
+  "has_script": false
+ }
+}

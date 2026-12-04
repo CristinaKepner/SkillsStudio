@@ -1,0 +1,145 @@
+{
+ "format": "真人口播旁白+逐词大字字幕+快速蒙太奇+产品/概念图形插入 的高能量宣言式挑战短视频",
+ "archetype": "voiceover_story",
+ "structure_pattern": "反常识/群体共识钩子→痛点数据冲击→明确停止指令→核心行动主张→个人转变证据→具体方法/规则→身份转变金句→评论关键词CTA；可替换槽位：{坏习惯}、{代价}、{核心动作}、{挑战时长}、{计时规则}、{理想身份}、{评论暗号}",
+ "beats": [
+  {
+   "name": "共识钩子",
+   "purpose": "用大家都在说的放松借口切入，让观众立刻代入",
+   "script_rule": "用“Everyone says…”引出常见错误安慰，短句、口语化、带一点质疑",
+   "visual_rule": "黑白高反差人群/社会场景开场，迅速切到角色在舒适环境中沉溺的画面"
+  },
+  {
+   "name": "痛点与数据冲击",
+   "purpose": "展示时间被偷走的具体证据，制造惊醒感",
+   "script_rule": "用屏幕时间、时长或损失数字说明问题，数字必须具体醒目",
+   "visual_rule": "手机屏幕、数据组件、无意识姿势特写，冷暖光对比，数字图形叠加"
+  },
+  {
+   "name": "惊醒转折",
+   "purpose": "把隐性焦虑说破，完成从放松到醒悟的情绪转折",
+   "script_rule": "用“But what if…”反问，指出观众已经失去了某样宝贵资源",
+   "visual_rule": "角色突然睁眼、停手、表情震惊，近景或大特写推近"
+  },
+  {
+   "name": "停止指令",
+   "purpose": "给出强而简单的否定式命令",
+   "script_rule": "“Stop + 坏习惯/别人的生活”，一句话不超过8个词",
+   "visual_rule": "手按住设备或终止动作的特写，配合超大粗体字幕"
+  },
+  {
+   "name": "核心主张",
+   "purpose": "把停止行为翻转成建设行为，立住视频主题",
+   "script_rule": "“Start + 你该做的事”，与上一句形成 Stop/Start 对仗",
+   "visual_rule": "角色站起、前倾、直视镜头劝诫，客厅/工作室中景，人物更有力量"
+  },
+  {
+   "name": "原则论述",
+   "purpose": "把个人挑战上升为通用原则",
+   "script_rule": "用第二人称说明每单位时间必须服务于你，而不是算法/他人",
+   "visual_rule": "播客桌、麦克风、创作者场景，角色对镜头解释，辅以坚定脸部特写"
+  },
+  {
+   "name": "转变证据",
+   "purpose": "用个人经历证明方法有效",
+   "script_rule": "“Look what + 时间周期 + 戒除动作 + did”，强调前后变化",
+   "visual_rule": "收起诱惑物、黑白纪实感抽屉/手部动作，随后进入挑战蒙太奇"
+  },
+  {
+   "name": "方法蒙太奇",
+   "purpose": "用连续短镜展示挑战如何执行，让方法可模仿",
+   "script_rule": "用三步清单式旁白：隔离诱惑物→启动计时→开始行动；每步对应画面",
+   "visual_rule": "计时器大数字、阅读、健身、计划/工作等快速切换，穿插60分钟界面图形"
+  },
+  {
+   "name": "时间跳转与成果身份",
+   "purpose": "展示长期坚持后的状态升级和身份转变",
+   "script_rule": "用“一段时间 later”转场，再用金句宣布观众成为主角/掌控者",
+   "visual_rule": "屋顶逆光行走、城市天际线、平静自信侧脸和正面全景"
+  },
+  {
+   "name": "结尾CTA",
+   "purpose": "驱动评论关键词并承诺交付资料/教程",
+   "script_rule": "“Comment + 关键词，I’ll send you + 资料名”，暗号必须短且唯一",
+   "visual_rule": "纯白或极简背景上的纯文字标题卡，巨大压缩粗体字居中落版"
+  }
+ ],
+ "script_rules": [
+  "全片约9-10句旁白，每句通常5-12个英文词，信息密度高但句子短",
+  "整体用第二人称you直接对观众说话，语气年轻、高压、有说服力、像朋友在叫醒你",
+  "前半段必须有反问和命令：Everyone says… / But what if… / Stop… / Start…",
+  "必须包含一个具体数字：如7h41m、one month、60:00、one hour a day",
+  "中段用三步方法句，动作动词开头，便于配蒙太奇画面",
+  "结尾必须有评论关键词CTA，格式为Comment「关键词」+ 我发你 schedule/tutorial/routine",
+  "避免解释过多背景，不做复杂教学，只给宣言、证据和一个可执行动作",
+  "金句要具备身份转换：从给算法/别人打工，变成自己人生的main character"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 46,
+ "editing": {
+  "avg_shot_s": 1.71,
+  "cut_rule": "高频快切，平均1.5-2.1秒一镜；反应、数据、动作和图形镜头更短，口播句尾可卡在重音上切镜；蒙太奇阶段最快约0.7-1秒",
+  "transitions": "硬切为主，配合推近、图形界面聚焦、黑白转彩色、时间文字卡、whoosh和提示音转场；少用花哨溶解"
+ },
+ "camera": "以中景、近景、大特写为主，穿插全景展示状态；平视居多，关键宣言用轻微仰拍，数据和动作使用俯拍/顶拍插入；运镜多为固定、缓慢推近、短手持和低角度跟随",
+ "character_usage": "角色出镜约75%-85%，贯穿全片；主要以近景/中景表演情绪、对镜头讲话或旁白式讲述；会在沙发、播客桌、健身房、书桌、屋顶等多场景切换，服装可保持标志性单品并通过短袖/外套变化区分状态；少量手部、道具、界面和概念空镜承担节奏",
+ "settings": [
+  "暖色复古客厅与绿色沙发",
+  "播客/创作者桌，带麦克风和电脑",
+  "手机屏幕、抽屉、地毯等近距离行为场景",
+  "健身房或单杠训练空间",
+  "夜间书桌/计划界面",
+  "城市屋顶与天际线",
+  "极简白灰产品图形空间",
+  "黑白抽象时间意象空间：沙漏、齿轮、表盘"
+ ],
+ "lighting_palette": "开场和问题段使用高反差黑白、手机冷光与暖色环境光对撞；现实口播以暖色粉橙、青绿轮廓光和柔和面光混合；方法蒙太奇偏黑白纪实硬光；成果段使用金色逆光和城市天际线；图形段为高调均匀白灰数字光",
+ "medium": "混合，以真人实拍为主，辅以2D界面动画、平面设计、静物微距和少量概念素材",
+ "captions": {
+  "present": true,
+  "style": "白色或黑色无衬线粗体，关键词超大号、压缩/斜体，大小层级强烈；常分行或错落排布，少量蓝色强调；无明显描边，依靠高对比背景；位置随人物左右、上方或居中变化",
+  "density": "每屏2-6个词，关键词可单独占屏；基本跟随台词逐词或逐短语出现"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简现代UI与粗体排版：屏幕时间组件、60:00专注块、粉色时钟图标、同心圆角矩形、米白纸片打字机数据、黑白分镜板、纯文字CTA；通常在数据、方法、转场和结尾时出现"
+ },
+ "audio": {
+  "voice": "年轻男性，高能量、快语速、强说服力，旁白驱动，发音直接有促销感但不过度喊叫",
+  "music": "节奏感强的现代电子乐，带紧迫感和推进感，重音支撑快切",
+  "sfx": "手机滑动、点击、提示音、计时器滴答、whooshes、冲击音、转场音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "High-energy vertical social video portrait of {character} in {setting}, {action}, bold minimalist composition, realistic skin texture, cinematic mixed warm and cool lighting, shallow depth of field, modern creator documentary style, large negative space for bold kinetic typography, 4:5 aspect ratio",
+  "video": "{character} speaking to camera with intense persuasive energy while {action}, {setting}, medium close-up, eye-level or slight low angle, slow push-in or subtle handheld movement, expressive reaction matching the line: \"{line}\", cinematic warm practical light with cool rim light, fast-paced social documentary look, realistic motion, 4:5 vertical frame",
+  "negative": "cartoonish look, stiff pose, blank stare, over-smoothed skin, distorted hands, extra fingers, unreadable text, long static shot, sitcom lighting, cluttered frame, watermark, logo artifacts, slow pacing, actors mouthing unrelated dialogue"
+ },
+ "higgsfield_transfer": "保留快切口播、粗体逐词字幕、数据/UI插入、黑白冲击、道具隐喻和评论CTA；将武士刀产品叙事改为手机隔离与一小时专注挑战。",
+ "difficulty": "medium — 难点在角色一致性、27镜高频快切、多场景换装、真实手机/计时界面与口播节奏匹配。",
+ "_id": "new-27-10-107-one-hour-of-focus",
+ "_kind": "presets",
+ "_source": {
+  "title": "One Hour of Focus",
+  "title_zh": "专注一小时",
+  "description": "A phone-free focus challenge with a bold countdown motif.",
+  "views": 79323,
+  "likes": 6662,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x450, 51.1s, 24 镜, 平均 2.13s/镜, 27.0 切/分",
+  "generated": "600x450, 46.2s, 27 镜, 平均 1.71s/镜, 33.8 切/分"
+ },
+ "_preset": {
+  "title": "One Hour of Focus",
+  "title_zh": "专注一小时",
+  "description": "A phone-free focus challenge with a bold countdown motif.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 79323,
+  "likes": 6662,
+  "recreates": 10,
+  "duration_seconds": 46.167,
+  "has_script": false
+ }
+}

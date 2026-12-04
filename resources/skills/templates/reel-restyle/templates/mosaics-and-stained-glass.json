@@ -1,0 +1,115 @@
+{
+ "format": "真人口播讲解+例证素材交替+逐词高亮字幕 的二元对比式知识短片",
+ "archetype": "talking_head",
+ "structure_pattern": "钩子抛出A/B对比→定义A并举例→定义B并举例→给出核心概念命名→总结两者差异→个人偏好金句收尾；槽位：A事物、B事物、统一对比维度、A例证、B例证、核心术语、结尾偏好",
+ "beats": [
+  {
+   "name": "钩子对比",
+   "purpose": "一句话点明两个由碎片构成的事物，差异全在光",
+   "script_rule": "用Two…/The whole difference is…句式，直接抛出A与B",
+   "visual_rule": "角色口播开场，紧接A、B各一个标志性空镜，顶部保留钩子标题"
+  },
+  {
+   "name": "A项展开",
+   "purpose": "解释A的物理机制与观看体验",
+   "script_rule": "Look at this A→机制解释→近看/退后两种观看感受→一句标签结论（A reflects）",
+   "visual_rule": "角色讲解与A的特写、全景、材质微距素材交替，关键词用画中画强调"
+  },
+  {
+   "name": "B项展开",
+   "purpose": "转向B，强调相反方向与光的运动",
+   "script_rule": "Now the B→Same pieces, opposite direction→机制→效果延伸到空间并随时间变化",
+   "visual_rule": "B的仰拍全景、局部特写、光在环境中的投影，穿插角色口播"
+  },
+  {
+   "name": "概念命名",
+   "purpose": "给核心现象下定义并配标题卡",
+   "script_rule": "That's X, light passing through…用同位语解释术语",
+   "visual_rule": "角色口播后接上下分屏图文定义卡，术语大字+副标题"
+  },
+  {
+   "name": "对比总结",
+   "purpose": "重申A与B的本质差异",
+   "script_rule": "One keeps…The other lets…用对仗句收束",
+   "visual_rule": "角色讲解与B的空间大景、载体特写交替"
+  },
+  {
+   "name": "偏好收尾",
+   "purpose": "以诚实个人选择和变化之美金句结束",
+   "script_rule": "Honestly, I'd…+The picture keeps changing with…留情绪余韵，无CTA",
+   "visual_rule": "角色口播接B最具氛围感的光影空镜结束"
+  }
+ ],
+ "script_rules": [
+  "全英文旁白，句子短，多为简单句或逗号连接的并列句，单句通常5-14词",
+  "第二人称you与第一人称I结合，语气平静、解释性、像朋友讲知识",
+  "核心结构必须是二元对比，反复用same/opposite、one…the other…对仗",
+  "每个抽象论点后立刻跟Look at…引出的具体例证",
+  "中段用That's X给现象命名一次",
+  "结尾用Honestly表达个人偏好，不要提问互动、不要点赞订阅CTA",
+  "避免专业术语堆砌，用日常物理因果词（so/and）串联"
+ ],
+ "words_per_minute": 130,
+ "target_duration_s": 50,
+ "editing": {
+  "avg_shot_s": 1.78,
+  "cut_rule": "口播句与例证空镜高频交替，约每1.5-2秒硬切；关键词出现时切对应特写",
+  "transitions": "以硬切为主，靠画中画插入和上下分屏标题卡做段落转场，无花哨转场特效"
+ },
+ "camera": "角色镜头固定中近景/平视；例证素材以固定或缓慢推/移为主，大量俯拍（地面/平面物）、仰拍（高耸物）、微距特写和空间大远景，形成材质与尺度对比",
+ "character_usage": "角色约占35%-40%时长，均为同一现代客厅坐姿口播，中近景平视对镜头讲话，手持小麦克风，有自然手势；全片不换装、不换场景；其余为主题例证空镜",
+ "settings": [
+  "现代客厅沙发（固定口播位，墙面油画+壁灯）",
+  "与A相关的历史遗址/材质现场（马赛克地面、柱廊、别墅）",
+  "与B相关的高耸空间（哥特式教堂内部、彩窗、地面光影）"
+ ],
+ "lighting_palette": "口播位为柔和暖调自然光、均匀漫射、低对比；例证光线服务主题：A用斜射硬光表现表面反射与边缘阴影，中性偏暖；B用强逆光透射、暗环境衬托高饱和彩色光与体积光束",
+ "medium": "混合（真人口播实拍为主，辅以实拍素材、3D空间重建与少量2D绘画质感图像）",
+ "captions": {
+  "present": true,
+  "style": "粗体无衬线，白色为主，关键词用黄色或淡粉色高亮，常带深色描边/投影；钩子期顶部两行标题，其余时间底部居中",
+  "density": "每屏2-5个词，随旁白逐词/逐短语切换"
+ },
+ "graphics": {
+  "present": true,
+  "style": "矩形带边框画中画用于材质特写叠加；上下分屏图文标题卡用于核心术语定义（大衬线术语+大写副标题+浅米色底板）；仅在解释关键概念时出现"
+ },
+ "audio": {
+  "voice": "成年女性，平静、从容、解释性，语速适中，旁白感",
+  "music": "轻柔、氛围感、沉思优雅的背景音乐（原片为古筝类传统乐器，成片改为通用氛围乐）",
+  "sfx": "无明显音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up of {character}, sitting on a sofa holding a small lavalier microphone, {action}, speaking directly to camera, modern living room with large portrait painting and wall sconce, soft warm natural daylight, even diffused lighting, shot on camera, vertical 9:16",
+  "video": "{line} as voiceover. Medium close-up, eye-level, static camera, {character} seated on sofa holding microphone, gesturing naturally while explaining calmly to camera, soft warm natural side-front light, modern living room background, realistic live-action, vertical 9:16",
+  "negative": "卡通脸, 变形手部, 多余手指, 夸张表情, 快速运镜, 花哨转场, 密集文字, emoji, 字幕遮挡面部, 换装, 多角色"
+ },
+ "higgsfield_transfer": "保留口播+例证交替、二元对比结构、逐词高亮字幕、画中画与术语卡；角色、场景、音乐及例证全部换成马赛克与彩窗主题。",
+ "difficulty": "medium — 难点在大量高质量主题空镜（彩窗透射光、地面彩色光斑）的光线真实感，及口播与素材的高频节奏匹配",
+ "_id": "mosaics-and-stained-glass",
+ "_kind": "presets",
+ "_source": {
+  "title": "Mosaics and Stained Glass",
+  "title_zh": "马赛克与彩色玻璃",
+  "description": "Two pictures made from pieces, transformed by the way they interact with light.",
+  "views": 188845,
+  "likes": 17523,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 47.9s, 31 镜, 平均 1.54s/镜, 37.6 切/分",
+  "generated": "600x1066, 51.6s, 29 镜, 平均 1.78s/镜, 32.5 切/分"
+ },
+ "_preset": {
+  "title": "Mosaics and Stained Glass",
+  "title_zh": "马赛克与彩色玻璃",
+  "description": "Two pictures made from pieces, transformed by the way they interact with light.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 188845,
+  "likes": 17523,
+  "recreates": 3,
+  "duration_seconds": 51.625651,
+  "has_script": true
+ }
+}

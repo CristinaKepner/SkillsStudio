@@ -1,0 +1,276 @@
+// End-to-end self test inside the real Electron app. Not shipped in the package.
+// Run: SKILLSLAB_SELFTEST=$PWD/tests/electron-selftest.mjs SELFTEST_OUT=<dir> SELFTEST_PHASES=driver,ui,media,llm,scout electron .
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { app } from 'electron';
+import { runScout } from '../src/main/scout/agent.mjs';
+import { distillSkill, writeSkillFolder, zipDir } from '../src/main/distill/distill.mjs';
+import { importLocalFile } from '../src/main/media/fetch.mjs';
+import { Store } from '../src/main/store.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const OUT = process.env.SELFTEST_OUT || path.join(HERE, '..', '.selftest');
+const PHASES = (process.env.SELFTEST_PHASES || 'driver,ui').split(',');
+const report = { started: new Date().toISOString(), phases: {} };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function assert(cond, msg) {
+  if (!cond) throw new Error('assert: ' + msg);
+}
+function textOf(content) {
+  return (Array.isArray(content) ? content : [{ type: 'text', text: content }]).filter((b) => b.type === 'text').map((b) => b.text).join('\n');
+}
+function jpegSize(b64) {
+  const b = Buffer.from(b64, 'base64');
+  for (let i = 2; i < b.length - 9; ) {
+    if (b[i] !== 0xff) return null;
+    const m = b[i + 1];
+    const len = b.readUInt16BE(i + 2);
+    if (m >= 0xc0 && m <= 0xc3) return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+    i += 2 + len;
+  }
+  return null;
+}
+
+async function phaseDriver(ctx) {
+  const { browser } = ctx;
+  const asked = [];
+  browser.confirm = async (q) => {
+    asked.push(q);
+    return false;
+  };
+  const tab = browser.openTab(null);
+  await tab.wc.loadFile(path.join(HERE, 'fixtures', 'xlike.html'));
+  await sleep(500);
+  const r = {};
+  const ex = async (name, input) => {
+    const res = await browser.exec(name, input);
+    r[name] = r[name] || [];
+    r[name].push({ is_error: res.is_error, text: textOf(res.content).slice(0, 300) });
+    return res;
+  };
+  let res = await ex('read_page', { filter: 'interactive' });
+  const tree = textOf(res.content);
+  const searchRef = (tree.match(/searchbox "Search query" \[(ref_\d+)\]/) || [])[1];
+  const likeRef = (tree.match(/button "380 Likes\. Like" \[(ref_\d+)\]/) || [])[1];
+  assert(searchRef && likeRef, 'refs found in tree:\n' + tree);
+  res = await ex('left_click', { target: { type: 'ref', ref: searchRef } });
+  assert(!res.is_error, 'click search');
+  await ex('type', { text: 'seedance 一镜到底' });
+  await ex('key', { text: 'Enter' });
+  res = await ex('get_page_text', {});
+  assert(textOf(res.content).includes('enter: seedance 一镜到底'), 'typed + Enter reached the page');
+  res = await ex('screenshot', {});
+  const img = res.content.find((b) => b.type === 'image');
+  const size = jpegSize(img.source.data);
+  assert(size && size.w === 1280 && size.h === 800, 'screenshot 1280x800, got ' + JSON.stringify(size));
+  r.screenshotBytes = Buffer.from(img.source.data, 'base64').length;
+  fs.writeFileSync(path.join(OUT, 'driver-screenshot.jpg'), Buffer.from(img.source.data, 'base64'));
+  res = await ex('zoom', { region: [0, 0, 320, 200] });
+  assert(!res.is_error && res.content[0].type === 'image', 'zoom image');
+  res = await ex('find', { query: 'bottom of the page' });
+  const bottomText = textOf(res.content);
+  res = await ex('scroll', { target: { type: 'coordinate', x: 640, y: 400 }, scroll_direction: 'down', scroll_amount: 5 });
+  assert(!res.is_error, 'scroll');
+  // risky click must be gated and declined
+  res = await ex('left_click', { target: { type: 'ref', ref: likeRef } });
+  assert(res.is_error && asked.length === 1, 'like click gated');
+  assert(tab.wc.getTitle() !== 'LIKED', 'like did not happen');
+  // coordinate click on the like button also gated
+  const pt = await browser.page(tab, 'resolve', { ref: likeRef });
+  res = await ex('left_click', { target: { type: 'coordinate', x: pt.x, y: pt.y } });
+  assert(res.is_error && asked.length === 2, 'coordinate like gated');
+  res = await ex('navigate', { url: 'javascript:alert(1)' });
+  assert(res.is_error, 'js scheme refused');
+  res = await ex('navigate', { url: 'https://evil.example.com/' });
+  assert(res.is_error, 'off-allowlist refused');
+  res = await ex('left_click', { target: { type: 'ref', ref: 'ref_9999' } });
+  assert(res.is_error && /stale or not found/.test(textOf(res.content)), 'stale ref error');
+  res = await ex('left_click', { target: { type: 'coordinate', x: 5000, y: 10 } });
+  assert(res.is_error, 'out of viewport refused');
+  const posts = await browser.xPosts(5);
+  assert(posts[0] && posts[0].handle === 'maker_ai' && posts[0].has_video && /status\/1890000000000000001$/.test(posts[0].url), 'x_posts parsed: ' + JSON.stringify(posts));
+  // tabs
+  res = await ex('new_tab', {});
+  const st = res.content[0];
+  assert(res.content.length === 1 && st.type === 'browser_state' && st.state_changes[0].type === 'tab_opened', 'new_tab state');
+  res = await ex('list_tabs', {});
+  assert(res.content[0].tabs.length === 2, 'two tabs');
+  res = await ex('switch_tab', { tab_id: tab.id });
+  assert(res.content[0].tabs.find((x) => x.active).tab_id === tab.id, 'switch');
+  res = await ex('close_tab', { tab_id: st.state_changes[0].tab_id });
+  assert(res.content[0].tabs.length === 1, 'close');
+  r.asked = asked;
+  r.find = bottomText;
+  r.posts = posts;
+  return r;
+}
+
+async function phaseUi(ctx) {
+  const { win } = ctx;
+  const shots = [];
+  for (const page of ['scout', 'cands', 'skills', 'library', 'settings']) {
+    await win.webContents.executeJavaScript(`document.querySelector('[data-page="${page}"]').click()`);
+    await sleep(900);
+    if (page === 'library') {
+      await win.webContents.executeJavaScript(`(document.querySelector('.libitem')||{click(){}}).click()`);
+      await sleep(700);
+    }
+    if (page === 'cands') {
+      await win.webContents.executeJavaScript(`(document.querySelector('.item')||{click(){}}).click()`);
+      await sleep(1500);
+    }
+    const img = await win.webContents.capturePage();
+    const f = path.join(OUT, `ui-${page}.png`);
+    fs.writeFileSync(f, img.toPNG());
+    const errs = await win.webContents.executeJavaScript(`document.getElementById('toast').className`);
+    shots.push({ page, file: f, toast: errs });
+  }
+  return shots;
+}
+
+async function phaseMedia(ctx) {
+  const { store, stepAnalyze } = ctx;
+  const src = process.env.SELFTEST_VIDEO;
+  assert(src && fs.existsSync(src), 'SELFTEST_VIDEO missing');
+  const { candidate } = store.upsert({ file: src, source_label: path.basename(src), user_note: 'selftest: how is the plush texture and city-hopping structure made?' }, { origin: 'file' });
+  const m = await importLocalFile(src, store.candDir(candidate.id));
+  store.update(candidate.id, (x) => ({ ...x, media: { file: path.basename(m.file), method: 'local' }, status: 'downloaded' }));
+  const t0 = Date.now();
+  await stepAnalyze(candidate.id);
+  const a = store.readJson(candidate.id, 'analysis.json');
+  assert(a.shot_count >= 1 && a.frames.length >= 1, 'analysis');
+  ctx.candId = candidate.id;
+  return { id: candidate.id, ms: Date.now() - t0, duration: a.duration, shots: a.shot_count, frames: a.frames.length, aspect: a.aspect, audio: a.audio };
+}
+
+async function phaseLlm(ctx) {
+  const { store, stepReverse, client, settings } = ctx;
+  const id = ctx.candId;
+  assert(id, 'media phase first');
+  const t0 = Date.now();
+  await stepReverse(id, {});
+  const c = store.read(id);
+  const card = store.readJson(id, c.cards[0].file);
+  assert(card.shots.length >= 1 && card.skill_draft.name, 'card');
+  const t1 = Date.now();
+  store.update(id, (x) => ({ ...x, review: { rating: 4, approved: true, notes: '重点学毛绒材质的提示词写法和城市切换的转场' } }));
+  const cards = [{ card, source: c.source, review: store.read(id).review }];
+  const { skill, model } = await distillSkill({ client: client(), model: settings.get('model'), cards, userNote: '做成一个可复用的「毛绒质感城市漫游」技能', language: 'Chinese', effort: 'medium' });
+  const dir = writeSkillFolder({ root: store.skillsRoot(), skill, cards, model });
+  const zip = zipDir(dir, path.join(OUT, `${skill.name}.zip`));
+  return { reverse_ms: t1 - t0, distill_ms: Date.now() - t1, card_title: card.title, techniques: card.techniques.map((x) => x.name), skill: skill.name, files: fs.readdirSync(dir), zip, usage: c.cards[0].usage };
+}
+
+async function phaseScout(ctx) {
+  const { browser, client, settings, store } = ctx;
+  browser.confirm = async () => false;
+  const events = [];
+  const saved = [];
+  const r = await runScout({
+    client: client(),
+    browser,
+    brief: process.env.SELFTEST_BRIEF || 'AI video one-take camera transitions made with Seedance or Kling',
+    model: settings.get('model'),
+    effort: 'low',
+    maxCandidates: 1,
+    maxTurns: Number(process.env.SELFTEST_TURNS || 8),
+    language: 'Chinese',
+    onCandidate: async (c) => {
+      saved.push(c);
+      store.upsert({ ...c }, { origin: 'scout-selftest' });
+      return 'Saved.';
+    },
+    askUser: async (q) => {
+      events.push({ ask: q });
+      return 'I cannot log in right now. Stop browsing and write the summary of what you saw.';
+    },
+    emit: (e) => {
+      if (e.type !== 'usage') events.push(e);
+    },
+  });
+  const shot = await browser.tab().wc.capturePage();
+  fs.writeFileSync(path.join(OUT, 'scout-final.png'), shot.toPNG());
+  return { saved, usage: r.usage, events: events.map((e) => ({ type: e.type, name: e.name, text: (e.text || e.input || e.ask || '').toString().slice(0, 400) })) };
+}
+
+async function phaseLive(ctx) {
+  const { browser } = ctx;
+  browser.confirm = async () => false;
+  const out = {};
+  const nav = await browser.exec('navigate', { url: process.env.SELFTEST_LIVE_URL || 'https://x.com/explore' });
+  out.navigate = { is_error: nav.is_error, text: textOf(nav.content).slice(0, 300) };
+  const shot = await browser.exec('screenshot', {});
+  const im = shot.content.find((b) => b.type === 'image');
+  if (im) fs.writeFileSync(path.join(OUT, 'live.jpg'), Buffer.from(im.source.data, 'base64'));
+  const tree = await browser.exec('read_page', { filter: 'interactive' });
+  out.tree = textOf(tree.content).slice(0, 2500);
+  out.treeLines = textOf(tree.content).split('\n').length;
+  const text = await browser.exec('get_page_text', {});
+  out.pageText = textOf(text.content).slice(0, 800);
+  out.posts = await browser.xPosts(5).catch((e) => String(e));
+  out.ua = await browser.tab().wc.executeJavaScriptInIsolatedWorld(1999, [{ code: 'navigator.userAgent' }]);
+  if (nav.is_error) throw Object.assign(new Error('navigate: ' + out.navigate.text), { partial: out });
+  if (out.treeLines <= 5) throw Object.assign(new Error('accessibility tree empty'), { partial: out });
+  return out;
+}
+
+// Screenshots for the README, taken from a workspace that already holds real data.
+async function phaseShots(ctx) {
+  const { win } = ctx;
+  const out = [];
+  win.setBounds({ x: 0, y: 0, width: 1440, height: 920 });
+  await sleep(600);
+  const shot = async (name) => {
+    await sleep(900);
+    const img = await win.webContents.capturePage();
+    const f = path.join(OUT, `${name}.png`);
+    fs.writeFileSync(f, img.toPNG());
+    out.push(f);
+  };
+  const click = (sel) => win.webContents.executeJavaScript(`(document.querySelector(${JSON.stringify(sel)})||{click(){}}).click()`);
+  const scroll = (sel, y) => win.webContents.executeJavaScript(`(document.querySelector(${JSON.stringify(sel)})||{}).scrollTop=${y}`);
+  await click('[data-page="cands"]');
+  await sleep(600);
+  await click('.item');
+  await sleep(2500);
+  await shot('candidate');
+  for (const [y, name] of [[900, 'frames'], [2200, 'card'], [3200, 'shottable']]) {
+    await scroll('.detail', y);
+    await shot(name);
+  }
+  await click('[data-page="skills"]');
+  await sleep(900);
+  await click('.skill details summary');
+  await shot('skill');
+  await click('[data-page="library"]');
+  await sleep(600);
+  await click('.libitem');
+  await sleep(900);
+  await shot('library');
+  await click('[data-page="scout"]');
+  await shot('scout');
+  return out;
+}
+
+export async function selftest(ctx) {
+  fs.mkdirSync(OUT, { recursive: true });
+  await sleep(1500);
+  const map = { shots: phaseShots, driver: phaseDriver, ui: phaseUi, media: phaseMedia, llm: phaseLlm, scout: phaseScout, live: phaseLive };
+  let ok = true;
+  for (const p of PHASES) {
+    const t0 = Date.now();
+    try {
+      report.phases[p] = { ok: true, result: await map[p](ctx), ms: Date.now() - t0 };
+      console.log(`PHASE ${p} OK (${Date.now() - t0} ms)`);
+    } catch (e) {
+      ok = false;
+      report.phases[p] = { ok: false, error: String(e.stack || e), partial: e.partial || null, ms: Date.now() - t0 };
+      console.log(`PHASE ${p} FAILED: ${e.stack || e}`);
+    }
+    fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 2));
+  }
+  console.log(ok ? 'SELFTEST OK' : 'SELFTEST FAILED');
+  app.exit(ok ? 0 : 1);
+}

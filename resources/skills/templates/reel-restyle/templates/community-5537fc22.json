@@ -1,0 +1,107 @@
+{
+ "format": "真人口播开场+逐词字幕+纯色粗体文字卡强化金句 的观点型社媒短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识/争议钩子→补充关键事实或数字→转折抛出核心判断→以提问CTA收尾；槽位：{争议主题}、{关键数字/代价}、{反转结论}、{向观众提问}",
+ "beats": [
+  {
+   "name": "钩子开场",
+   "purpose": "用角色对镜口播直接抛出反常识判断，建立专业、冷静、可信的叙事姿态",
+   "script_rule": "一句话给出反常识观点，结构为“{现象}可能因{被忽视原因}而崩塌，而不是因{大众以为的原因}”，葡萄牙语约10-14词",
+   "visual_rule": "角色中近景坐在桌前对镜头讲话，暗调室内，桌面有笔记本电脑，双手做轻微表达手势，胸口位置叠加1个关键词字幕"
+  },
+  {
+   "name": "事实/代价补充",
+   "purpose": "用数字或商业现实加重问题严重性，为后续反转蓄势",
+   "script_rule": "短句陈述投入与回报错位，优先使用金额、时间、规模等具体数字；葡萄牙语约5-8词",
+   "visual_rule": "可切角色继续口播，或切屏幕、数据、工作台等b-roll；字幕只保留核心名词/数字，画面保持暗调"
+  },
+  {
+   "name": "核心金句强化",
+   "purpose": "完成观点反转，把问题从“行业死亡”重新定义为“劣质玩家出局”",
+   "script_rule": "使用“Mas isso não mata X: derruba quem…”的转折句式，制造可截图、可引用的判断；葡萄牙语约12-16词",
+   "visual_rule": "切全屏深酒红/纯色文字卡，米白或奶油色超粗无衬线大写文字，多行居中，无描边无底板；可逐行跳出形成节奏"
+  },
+  {
+   "name": "提问CTA",
+   "purpose": "把单向观点转为评论区互动，提升参与度",
+   "script_rule": "直接问观众立场，句式“E você, qual sua opinião?”或“Você concorda?”，不做冗长总结",
+   "visual_rule": "回到角色口播或保留文字卡结尾；字幕简短居中，最后停0.3-0.6秒便于评论转化"
+  }
+ ],
+ "script_rules": [
+  "总时长控制在12-18秒，文案3-5句，适合竖屏社媒快节奏传播",
+  "开头必须是反常识或强判断，避免铺垫和自我介绍",
+  "每句只表达一个观点，优先短句；葡萄牙语单句建议5-16词",
+  "至少包含一个具体数字、金额、时间或规模词，增强商业分析质感",
+  "使用“não… mas / Mas isso não mata… derruba…”形成认知反转",
+  "语气冷静、分析性、笃定，不像喊麦式营销；像专业创作者在分享判断",
+  "结尾必须用直接提问引导评论，不使用‘关注点赞’式生硬CTA",
+  "字幕按语义关键词逐词或逐短语出现，不把整段话堆满屏幕"
+ ],
+ "words_per_minute": 150,
+ "target_duration_s": 13,
+ "editing": {
+  "avg_shot_s": 6.4,
+  "cut_rule": "口播段承担开场与观点，纯色文字卡只在核心金句处切入；按语义段落硬切，不做花哨特效",
+  "transitions": "硬切为主；可用纯色文字卡作为节奏性转场和观点停顿，文字可局部裁切或多行跳出"
+ },
+ "camera": "角色镜头以中近景、近景为主，平视机位、固定镜头；b-roll可使用桌面、屏幕、工作台的固定特写或轻微推进；整体保持稳定、克制、专业",
+ "character_usage": "角色约占35%-55%时长，主要在开场和结尾以中近景对镜说话；可不换装或仅一套深色上衣；中段用文字卡、屏幕、数据或工作台b-roll承担论证。若复刻原长版，可扩展为多场景、多服装，但核心模板仍以同一角色建立信任",
+ "settings": [
+  "昏暗居家办公室或个人工作室",
+  "桌面有笔记本电脑、纸张、麦克风的创作工作台",
+  "墙面带黑框装饰画的简洁室内",
+  "电脑屏幕、数据页、课程页、视频会议界面",
+  "可扩展为讲座、户外行走、摄影棚等职业成长b-roll"
+ ],
+ "lighting_palette": "角色段采用低调柔光，侧前方主光，暗背景压暗，肤色保留暖中性色；文字卡使用深酒红、橙色、米白等纯色高对比方案；整体冷暖对比弱，质感专业、电影感、低照度",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "白色或奶油色粗体无衬线，无描边、无半透明底板；通常居中叠加在人物胸口至画面中下部；文字卡使用米白/奶油色超粗大写；不用emoji",
+  "density": "每屏1-4个词，优先单个关键词、数字或短语；核心金句卡可3-5行，每行1-3个词"
+ },
+ "graphics": {
+  "present": true,
+  "style": "全屏纯色粗体文字卡是核心图形语言，常见深酒红底配米白大写、橙色底配深红数字、米白底配黑字；用于数字递进、转场词和核心金句；图形极简，无插画、无贴纸、无复杂动效",
+  "audio": {
+   "voice": "成年角色本人声线，语气严肃、分析性、自然反思，语速中等；葡萄牙语口播，发音清晰，避免夸张播音腔",
+   "music": "可使用低音量lo-fi hip hop或柔和氛围节拍，保持克制；成片也可无音乐，让人声和观点成为主导",
+   "sfx": "无强制音效；文字卡出现时可加极轻的低频冲击或节奏点，但不应盖过人声"
+  },
+  "prompt_snippets": {
+   "keyframe": "Vertical 9:16 cinematic talking-head portrait of {character} in a {setting}, sitting at a desk with a laptop and papers, looking directly into camera, dark moody home office, framed artwork on wall, soft warm key light from front-side, deep shadows, neutral warm skin tones, black top, realistic photography, shallow depth of field, professional social media reel style",
+   "video": "Medium close-up, eye-level, locked-off tripod shot of {character} speaking directly to camera in a dim home office, subtle hand gestures while explaining the line: {line}. Laptop on desk, framed picture in blurred background, soft warm frontal-side lighting, cinematic low-key contrast, realistic vertical video, natural facial expression, calm analytical delivery, no camera shake",
+   "negative": "cartoon, anime, exaggerated facial expression, glossy commercial look, bright neon lighting, cluttered graphics, colorful stickers, emoji, decorative serif fonts, distorted hands, extra fingers, unreadable text, long paragraphs on screen, fast zoom, shaky camera, watermark, logo, low resolution"
+  },
+  "higgsfield_transfer": "保留暗调对镜口播、关键词字幕、酒红粗体文字卡和冷静分析语气；替换角色、语言、话题，删减大量b-roll与清单结构，压缩为单观点短片。",
+  "difficulty": "medium — 角色口播与暗调质感较易生成；难点是葡语同步口型、粗体文字卡拼写准确，以及让文字卡转场保持原片节奏。"
+ },
+ "},": "},",
+ "_id": "community-5537fc22",
+ "_kind": "presets",
+ "_source": {
+  "title": "Expert Narrative Flow",
+  "title_zh": "专业叙事流",
+  "description": "Recreate a professional social media reel that pairs your speech with bold text overlays and cinematic b-roll transitions.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 76.8s, 34 镜, 平均 2.26s/镜, 25.8 切/分",
+  "generated": "600x1066, 12.8s, 2 镜, 平均 6.4s/镜, 4.7 切/分"
+ },
+ "_preset": {
+  "title": "Expert Narrative Flow",
+  "title_zh": "专业叙事流",
+  "description": "Recreate a professional social media reel that pairs your speech with bold text overlays and cinematic b-roll transitions.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 15,
+  "has_script": true
+ }
+}

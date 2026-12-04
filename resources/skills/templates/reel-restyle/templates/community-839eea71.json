@@ -1,0 +1,117 @@
+{
+ "format": "真人主讲+产品UI演示+动态文字/信息浮层叠加 的企业SaaS痛点开场式竖屏广告",
+ "archetype": "talking_head",
+ "structure_pattern": "连续痛点追问钩子→品牌一句话定位→快速上手承诺→核心功能利益点逐条展开→理念金句→行动号召；槽位为{痛点1/2/3}、{品牌名}、{设置对象}、{功能1-4}、{使用终端}、{CTA}",
+ "beats": [
+  {
+   "name": "痛点钩子",
+   "purpose": "用熟悉、琐碎、带情绪的管理难题迅速抓住目标用户",
+   "script_rule": "连续3个短促问句，随后一句判断句承认现状；第二人称或泛指，口语化",
+   "visual_rule": "深绿散景动画铺垫，无人物，仅虚化光斑和少量标题/图形，制造广告开场"
+  },
+  {
+   "name": "品牌定位",
+   "purpose": "引出产品并给出一句话价值主张",
+   "script_rule": "“Bu {品牌名}.”+“{品类} tek ekranda.”，两句短而直接",
+   "visual_rule": "可切手机样机或品牌化深绿背景，保持UI与散景视觉"
+  },
+  {
+   "name": "快速启动",
+   "purpose": "消除部署麻烦、学习成本高的顾虑",
+   "script_rule": "说明添加{对象/账户}后数分钟内开始，明确否定漫长安装/等待",
+   "visual_rule": "展示应用设置、列表或添加流程的手机UI，可叠加通知浮层"
+  },
+  {
+   "name": "核心功能利益点",
+   "purpose": "用2-4个高频场景证明产品把分散信息集中管理",
+   "script_rule": "每点一句功能+一句用户收益；多使用“aynı yerde/tek bakışta/kayıtta/belli”等确定性表达",
+   "visual_rule": "主讲人与大型手机UI交替；UI展示收款、欠款、收支、请求状态、账户等页面，配白色圆角浮层和绿色图标"
+  },
+  {
+   "name": "理念金句",
+   "purpose": "把旧方式与新方式对立，形成记忆点",
+   "script_rule": "“Artık {旧载体} değil, {新终端}.”式对照金句",
+   "visual_rule": "回到主讲人中近景或人物+前景设备，强化产品就在手机上"
+  },
+  {
+   "name": "行动号召",
+   "purpose": "推动立即试用并绑定下一个业务节点",
+   "script_rule": "“{品牌}'i hemen dene”+为下一周期/场景做好准备；祈使、直接",
+   "visual_rule": "主讲人微笑看镜头，前景多部手机并列展示核心界面，叠加粗体CTA字幕"
+  }
+ ],
+ "script_rules": [
+  "土耳其语口播；总词数约75-85词，短句为主，单句尽量4-12词",
+  "开场必须是3个连续具体痛点问句，问题要来自目标用户真实工作流",
+  "全程第二人称“ekliyorsun/görüyorsun”或直接对“sen”说话，避免正式长句",
+  "品牌名只在定位段和CTA重点出现，功能段讲收益而非堆参数",
+  "每个功能点按“场景/对象+结果”写：有什么、在哪里、用户一眼看到什么",
+  "多用“tek ekranda、aynı yerde、tek bakışta、kayıtta、belli、yok”等简洁确定词",
+  "结尾必须有立即试用CTA，并关联一个即将到来的使用周期或事件",
+  "语气年轻、有能量、可信但不过度夸张；像懂业务的人快速讲解"
+ ],
+ "words_per_minute": 125,
+ "target_duration_s": 39.6,
+ "editing": {
+  "avg_shot_s": 7.92,
+  "cut_rule": "按功能段落和口播语义切镜；抽象开场可稍长，人物与UI演示在功能点之间交替，CTA前回到人物+多设备",
+  "transitions": "硬切为主，深绿散景作为统一视觉缓冲；UI浮层和标题可轻微弹出，不使用复杂花哨转场"
+ },
+ "camera": "竖屏9:16；固定机位、平视；人物以中近景和中景为主，产品UI使用插入镜头；无明显手持运动，靠画面内UI动效和浮层制造节奏",
+ "character_usage": "角色约占45%-55%，主要在功能解释、金句和CTA段出镜；中近景面对镜头自然讲话，中景与大型手机样机同框讲解；不换装，场景在绿色办公室/棚拍与深绿虚拟广告背景间切换",
+ "settings": [
+  "绿色墙面的现代办公室或会客空间",
+  "带软木板、文件等轻办公元素的室内背景",
+  "深绿色虚拟散景广告背景",
+  "人物与巨型手机UI合成的产品宣传场景"
+ ],
+ "lighting_palette": "柔和均匀正面棚拍光，人物肤色偏暖；背景以深绿、暗冷绿和虚化圆形光斑为主，橙金色用于重点词，白色浮层和明亮手机屏形成高对比中心",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线字幕，带深色描边，通常位于底部；标题为白色粗体加橙金色粗体下划线重点词；UI内沿用产品原生黑/白/绿/红状态色；不使用emoji",
+  "density": "每屏约4-8个词，跟随短句或意群出现；功能标题可压成2行"
+ },
+ "graphics": {
+  "present": true,
+  "style": "白色圆角悬浮信息框、绿色勾选/钱包/感叹号/扳手等线性或扁平图标、手机样机、应用通知浮层、半透明深绿散景圆斑；主要在功能展示和CTA时出现，动效轻量弹出/淡入"
+ },
+ "audio": {
+  "voice": "年轻成年女性，能量高、语速偏快，专业但亲切的土耳其语旁白/口播",
+  "music": "现代、积极、轻节奏的企业广告背景音乐，音量低于人声",
+  "sfx": "无突出音效，可保留轻微UI弹出声但不依赖"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 corporate SaaS ad keyframe, {character} in smart business-casual outfit, standing in front of a deep green office wall or bokeh studio backdrop, {action}, confident friendly expression, soft even frontal lighting, warm skin tone, large smartphone UI mockup beside her, clean white floating notification cards, green icons, modern professional commercial look, high detail",
+  "video": "Vertical medium close-up, locked-off eye-level camera, {character} speaking directly to camera while delivering the line: {line}. Natural lip movement, energetic but professional expression, subtle hand gesture, modern green office or deep green bokeh advertising background, soft frontal studio lighting, clean corporate SaaS commercial style, stable shot, realistic skin and fabric",
+  "negative": "horizontal frame, shaky camera, extreme wide shot, dark unreadable face, distorted hands, extra fingers, unreadable fake UI, chaotic graphics, cartoon character, heavy makeup glamour, dramatic horror lighting, fast zoom, subtitles with spelling errors, cluttered background, low resolution, watermark"
+ },
+ "higgsfield_transfer": "保留深绿散景、手机UI、白浮层、橙金重点字和Kentix功能叙事；改为女性主讲、多镜头、痛点追问、更快语速与CTA。",
+ "difficulty": "medium — 难点是稳定的土耳其语唇形、人物与手机UI的透视合成、可读界面及多镜头风格一致性。",
+ "_id": "community-839eea71",
+ "_kind": "presets",
+ "_source": {
+  "title": "Corporate Office Presenter",
+  "title_zh": "企业办公主讲人",
+  "description": "A professional woman delivers a presentation against a green wall with animated text and data graphics overlaid on the scene.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "1080x1920, 37.6s, 1 镜, 平均 37.57s/镜, 0.0 切/分",
+  "generated": "600x1066, 39.6s, 5 镜, 平均 7.92s/镜, 6.1 切/分"
+ },
+ "_preset": {
+  "title": "Corporate Office Presenter",
+  "title_zh": "企业办公主讲人",
+  "description": "A professional woman delivers a presentation against a green wall with animated text and data graphics overlaid on the scene.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 15,
+  "has_script": true
+ }
+}

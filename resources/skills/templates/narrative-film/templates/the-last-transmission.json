@@ -1,0 +1,269 @@
+{
+ "logline": "距地球十一光分的孤独空间站工程师，在与妻子的日常延迟通讯中收到自己从未发出的回复，被迫面对记忆、死亡与信号背后的未知回声。",
+ "theme": "距离与延迟造成的爱、孤独、记忆失真，以及人类在宇宙中对熟悉声音的执念。",
+ "pov": "第三人称限制视角，主要跟随空间站工程师 Orlov 的当下观察与通讯体验。",
+ "structure": [
+  {
+   "act": "建立",
+   "t0": 0,
+   "t1": 81.6,
+   "beat": "以空间站日志和夫妻延迟通讯建立孤独环境、十一光分距离与花园记忆。",
+   "emotion": "冷静、压抑、孤独"
+  },
+  {
+   "act": "线索",
+   "t0": 81.6,
+   "t1": 88.7,
+   "beat": "墙上旧照片滑过，提示妻子、家园与不可追回的过去。",
+   "emotion": "怀旧、柔软、不安"
+  },
+  {
+   "act": "升级",
+   "t0": 88.7,
+   "t1": 204.3,
+   "beat": "Orlov 发现妻子逐字重复旧内容，并收到自己73天未发送期间的讯息，身份与时间秩序崩塌。",
+   "emotion": "疑惑、恐惧、悲痛"
+  },
+  {
+   "act": "抉择",
+   "t0": 204.3,
+   "t1": 216.1,
+   "beat": "黑场停顿后，他的手悬在操纵杆上，在逃离、回应或继续追问之间犹豫。",
+   "emotion": "紧张、沉重、悬置"
+  },
+  {
+   "act": "情感回落",
+   "t0": 216.1,
+   "t1": 279,
+   "beat": "他请求妻子讲述花园，熟悉的家庭独白在黑场中延续，最终以重复和失真留下开放恐惧。",
+   "emotion": "温柔、哀伤、虚无"
+  }
+ ],
+ "motifs": [
+  "橙色屏幕：遥远地球、通讯窗口与危险信号的暖色诱惑",
+  "冷色金属舱壁：孤立、理性和太空环境的压迫",
+  "黑场：信息中断、死亡感与未知存在的入口",
+  "旧照片：被冻结的地球记忆和家庭身份",
+  "雪花屏与无线电噪音：信号失真、时间延迟和身份污染",
+  "花园、玫瑰、番茄与椅子：地球家庭生活，也是维持理智的情感锚点"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "Orlov / Alyosha，空间站工程师、丈夫",
+   "look": "middle-aged man, short graying hair, short beard, tired weathered face, dark thick knit sweater, restrained melancholy expression"
+  },
+  {
+   "id": "c2",
+   "role": "Vera，地球上的妻子，主要以通讯声音存在",
+   "look": "unseen middle-aged woman, calm weary gentle voice, warm domestic presence, associated with garden and old photographs"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "狭长复古飞船舱道，冷色金属壁、微弱暖色灯带，尽头是控制台和橙色显示屏"
+  },
+  {
+   "id": "l2",
+   "desc": "飞船驾驶/通讯舱，密集仪表、方形窗、通话麦克风、盘式录音机和雪花屏"
+  },
+  {
+   "id": "l3",
+   "desc": "贴有旧照片的舱内墙面，作为地球家庭记忆的小型神龛"
+  },
+  {
+   "id": "l4",
+   "desc": "黑场与声音空间，无可见环境，仅保留字幕、无线电声音和心理留白"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，16:9 横画幅",
+  "medium": "实拍感科幻短片，复古太空舱内景，低预算但高度统一",
+  "lighting": "低照度冷色环境光搭配橙色屏幕硬光，常用冷暖分割和半脸照明",
+  "palette": "深青灰、铁蓝、黑色为主，橙色、琥珀金和白色字幕作为视觉焦点",
+  "lens": "中长焦与固定机位为主，浅景深虚化舱壁，插入镜头使用近景特写",
+  "texture": "低清晰度数字视频质感，暗部颗粒、屏幕反光、轻微压缩噪点和复古硬件质感"
+ },
+ "editing": {
+  "avg_shot_s": 34.88,
+  "rhythm": "极慢节奏、长镜头固定观察，仅在照片线索处轻微移动，黑场制造心理停顿",
+  "transitions": "以固定镜头间硬切为主，使用纯黑场完成节奏断裂和情绪沉淀"
+ },
+ "sound": {
+  "narration": "机械男声播报空间站日志，人物对白通过无线电和录音延迟呈现",
+  "music": "低沉持续嗡鸣、极简环境氛围音，偶有空灵人声吟唱，后半段短暂出现强烈电子节奏",
+  "sfx": "机械运转、键盘敲击、电子提示音、电流杂音、沉重呼吸、金属碰撞、火车行驶般的环境底噪"
+ },
+ "production_guess": "全片由 Seedance 2.5 生成；先用固定构图文本生成关键帧锁定舱室、人物面部和控制台，再用图生视频生成微动作；长镜头依赖静态姿态、灯光和声音推进，动作迁移主要用于手部靠近操纵杆、横向滑过照片和轻微呼吸表演。",
+ "craft_lessons": [
+  "用通讯延迟把对白天然变成悬念装置",
+  "固定长镜头可让微小表情承担巨大压力",
+  "冷暖光分割直接外化孤独与地球依恋",
+  "黑场不转场时，可成为恐惧的延长线",
+  "重复台词比解释设定更能制造异常感",
+  "抽象危机前先给观众一个具体情感锚点",
+  "道具只拍局部，也能建立完整婚姻史",
+  "低切频率配合长镜头形成仪式化压迫"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "一镜建立世界观、空间纵深、色彩系统和硬科幻钩子"
+  },
+  {
+   "k": 4,
+   "why": "用半脸硬光、字幕和静止表演验证悬念升级能力"
+  },
+  {
+   "k": 6,
+   "why": "极简手部动作承载关键抉择，适合测试微动作生成"
+  },
+  {
+   "k": 8,
+   "why": "黑场字幕与声音叙事可低成本验证情绪留白和恐怖余韵"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "retro spacecraft interior, narrow metallic corridor, cold teal ambient light, warm orange monitor glow at far end, lonely isolated atmosphere, cinematic static wide shot, 16:9, realistic film still, subtle grain, dark shadows, analog control panels, gold festival laurels not included",
+  "video": "slow static camera, minimal character movement, flickering orange screen, faint dust in low light, restrained performance, cold metallic spacecraft ambience, subtle handheld breathing, realistic sci-fi film texture, continuous tension, no camera shake, no fast action",
+  "negative": "cartoon, anime, fantasy spaceship, neon cyberpunk, modern glossy interior, oversaturated color, fast editing, shaky cam, extra characters, distorted hands, unreadable text, watermark, logo, subtitles burned in, festival laurels"
+ },
+ "_id": "the-last-transmission",
+ "_kind": "films",
+ "_source": {
+  "title": "THE LAST TRANSMISSION",
+  "title_zh": null,
+  "description": "Eleven light-minutes from Earth, a station engineer talks to his wife every day — until she answers things he never sent.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 279.0s, 8 镜, 平均 34.88s/镜, 1.5 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 47.645,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "狭长复古飞船舱道，尽头是控制台与橙色显示屏",
+   "action": "舱道静止呈现，屏幕发出橙色微光，字幕交代飞船状态",
+   "setting": "宇宙飞船内部舱道，时间不明，封闭室内",
+   "lighting": "低照度冷色环境光，尽头屏幕发出暖橙色硬光，两侧有微弱暖色灯带",
+   "palette": "深蓝黑、暗灰、暖橙",
+   "role": "钩子/世界观交代"
+  },
+  {
+   "k": 2,
+   "t0": 47.645,
+   "t1": 81.603,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "灰白发、留短胡须的中年男性，穿深色针织上衣",
+   "action": "正面凝视镜头，神情凝重、压抑，几乎没有动作",
+   "setting": "飞船室内，背景为深青绿色模糊舱壁与椅背",
+   "lighting": "正面偏暖柔光，背景冷暗，冷暖对比明显",
+   "palette": "青蓝、肤色暖棕、深灰",
+   "role": "情绪/人物建立"
+  },
+  {
+   "k": 3,
+   "t0": 81.603,
+   "t1": 88.687,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "移",
+   "subject": "墙上四张旧照片：新娘、行人背影、两座带庭院的房子",
+   "action": "镜头横向滑过被磁钉固定的照片，展示记忆线索",
+   "setting": "飞船舱内墙面，冷色金属壁，时间不明",
+   "lighting": "上方柔和冷暖渐变光，照片边缘有轻微反光",
+   "palette": "蓝灰、旧照片米黄、黑白灰",
+   "role": "记忆线索/情感铺垫"
+  },
+  {
+   "k": 4,
+   "t0": 88.687,
+   "t1": 204.312,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "短发、留胡须的中年男性，身穿深色粗针织毛衣，面前有通话麦克风",
+   "action": "坐在控制台前，半张脸被暖光照亮，专注倾听或对话",
+   "setting": "飞船驾驶/通讯舱，周围是密集仪表与方形窗",
+   "lighting": "右后方暖橙色轮廓光，正面冷暗，硬光切割面部",
+   "palette": "深蓝黑、暖橙、灰棕",
+   "role": "冲突/悬念升级"
+  },
+  {
+   "k": 5,
+   "t0": 204.312,
+   "t1": 206.312,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "纯黑画面，仅右上角有电影节标识",
+   "action": "画面完全暗下，形成短暂黑场",
+   "setting": "无具体场景，黑场转场",
+   "lighting": "无",
+   "palette": "黑色、暗金",
+   "role": "转场/节奏停顿"
+  },
+  {
+   "k": 6,
+   "t0": 206.312,
+   "t1": 216.145,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "男性的手伸向飞船控制面板的操纵杆，旁边是发出暖光的窗口",
+   "action": "手悬停并靠近操纵杆，呈现犹豫或准备操作",
+   "setting": "飞船控制台前，室内低光环境",
+   "lighting": "左侧窗口暖橙色柔光，控制面板整体冷蓝，手部边缘被暖光勾勒",
+   "palette": "冷蓝灰、暖橙、肤色",
+   "role": "动作悬念/关键选择"
+  },
+  {
+   "k": 7,
+   "t0": 216.145,
+   "t1": 223.978,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "短发胡须男性穿针织毛衣，侧身坐在通讯设备前，手持麦克风",
+   "action": "面对雪花屏，手持麦克风请求对方讲述花园，神情疲惫专注",
+   "setting": "复古飞船通讯舱，周围是仪表、旋钮和盘式录音机",
+   "lighting": "冷蓝环境光为主，屏幕发出微弱冷白光，人物正面偏暗",
+   "palette": "蓝灰、暗肤色、旧金属色",
+   "role": "叙事推进/情感诉求"
+  },
+  {
+   "k": 8,
+   "t0": 223.978,
+   "t1": 279.02,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑底字幕画面",
+   "action": "黑暗中只出现关于玫瑰的台词，延续声音记忆",
+   "setting": "无具体场景，黑场/声音画面",
+   "lighting": "无",
+   "palette": "黑色、白色、暗金",
+   "role": "情绪留白/转场"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   9
+  ],
+  "t0": 279.02,
+  "dist": [
+   116,
+   85,
+   21
+  ]
+ }
+}

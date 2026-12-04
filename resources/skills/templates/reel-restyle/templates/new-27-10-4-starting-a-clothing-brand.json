@@ -1,0 +1,125 @@
+{
+ "format": "真人口播+逐词大字字幕+纯色文字卡+幕后B-roll 的三点清单式创业复盘短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反差数字钩子（投入vs利润）→痛点标题→3条血泪教训（先做内容/受众信任、首版很烂但快速迭代、耐心与时间复利）→个人成果回顾→差点放弃的情绪转折→信任过程金句CTA。槽位：{投入金额}{利润数字}{业务类型}{3条教训}{产品迭代案例}{时间跨度}{成果数字}{结尾行动词}",
+ "beats": [
+  {
+   "name": "数字钩子",
+   "purpose": "用投入远大于利润的反差制造冲击与好奇",
+   "script_rule": "第一人称直述：I put/invested ${大金额} into my {业务} and made a total profit of ${小金额}. 紧接'Ouch.'",
+   "visual_rule": "角色对镜口播开场，中间插入3-5张纯色背景金额递增文字卡（灰→橙→红→黑），数字逐位累加"
+  },
+  {
+   "name": "标题引入",
+   "purpose": "点题并承诺干货清单",
+   "script_rule": "Here's what nobody tells you / Here are N things I learned the hard way about {topic}.",
+   "visual_rule": "酒红/深色底超粗大写标题卡（WHAT NOBODY…），随后切相关工作场景空镜"
+  },
+  {
+   "name": "教训一：先做内容、积累受众与信任",
+   "purpose": "讲发布前就要展示过程、建立受众和信任",
+   "script_rule": "Number one, {动作} before you {发布}. 用个人数据佐证（今年才开始发，已卖出/获得100+…）。再用'need an audience / they need to trust you'递进",
+   "visual_rule": "口播+实际操作B-roll（裁剪布料/对镜自拍/电脑打字）+社交媒体数据卡片+产品拍摄/细节特写"
+  },
+  {
+   "name": "教训二：首版很烂，用反馈迭代",
+   "purpose": "降低完美主义，强调首单是数据/反馈，快速改进",
+   "script_rule": "Number two, your first {样品/版本} will be bad (really bad). That's fine. The first {orders/sales} are just {feedback/data}. Use {退货/DMs} to {改进}… 配一个具体迭代案例（换更厚面料→更高级、更自信）",
+   "visual_rule": "口播为主，穿插设计草图墙、布料色卡、平板图表、伏案改纸样、工作室全景等幕后镜头"
+  },
+  {
+   "name": "教训三：势头需要更久",
+   "purpose": "管理预期，破除一夜成名幻想",
+   "script_rule": "And last, momentum takes longer than you might think. Everyone expects their first {drop/launch} to {sell out/blow up} in an hour, right? But those successes are usually {N} years in the making.",
+   "visual_rule": "口播+浅米/黑底极简单词转场卡（longer / think.），再切户外行走、衣架旁站立等意象镜头"
+  },
+  {
+   "name": "成果回顾+情绪转折",
+   "purpose": "用时间跨度和累计成果证明坚持，制造'差点放弃'共鸣",
+   "script_rule": "Fast forward to now, {N} years since I {起点动作}, we've {累计成果数字}. And the crazy part is I almost quit before any of that happened.",
+   "visual_rule": "快剪蒙太奇：棚拍、草图、发货打包、订单/消息手机界面、录音、工作台空镜，黑白与暖色调交替"
+  },
+  {
+   "name": "金句CTA",
+   "purpose": "收束并给出可执行的鼓励",
+   "script_rule": "So trust the process and keep {shipping/building}.（与业务相关的行动词）",
+   "visual_rule": "回到主口播位，角色认真看镜头，画面中央叠加核心词trust"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称口语，像朋友坦白，坦诚、反思、略带自嘲，结尾转为坚定鼓励",
+  "必须包含具体真实感数字：投入额、利润额、销量、粉丝数、年限、订单数",
+  "三点清单显式编号：Number one / Number two / And last (but not least)",
+  "每条教训结构=观点句+个人证据+一句升华或反问",
+  "多用短句和口语插入语：you know、right?、which is wild/crazy、Ouch.",
+  "结尾固定金句句式：trust the process and keep + 动词-ing",
+  "总词数控制在约150-170词（英语），适配65-77秒"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 67,
+ "editing": {
+  "avg_shot_s": 1.64,
+  "cut_rule": "高频快切（约36切/分），口播句与B-roll、文字卡交替；每个关键词或节拍点切镜，长口播段也用角度/景别变化打断",
+  "transitions": "纯色背景文字卡硬切作为节拍转场（灰/橙/红/黑/米色），金额逐位累加；实拍镜头之间直接硬切，黑白与彩色片段交替"
+ },
+ "camera": "以中近景平视固定口播为主；B-roll覆盖近景俯拍（手部操作）、全景（工作室/工作台）、过肩、跟拍行走、顶拍；运镜多为固定或轻微手持/推镜，节奏靠剪辑而非复杂运镜",
+ "character_usage": "角色约占60-70%镜头，核心口播位固定（坐于桌前、手持麦克风/录音设备对镜说话），贯穿全片；B-roll中同一角色换装（连帽卫衣、衬衫、外套）出现在工作室、镜前、户外、棚拍等场景，承担'真实创业者'身份；少量空镜与屏幕界面无人出镜",
+ "settings": [
+  "蓝墙居家办公/口播房间（挂画、壁灯、木桌、笔记本）",
+  "服装/设计工作室（工作台、布料、纸样、缝纫机、人体模型、衣架）",
+  "产品摄影棚（柔光伞、无缝背景、三脚架相机）",
+  "衣帽间/卧室镜前",
+  "户外步道/红砖建筑",
+  "发货区（纸箱、牛皮纸包裹）"
+ ],
+ "lighting_palette": "口播位为冷暖混合柔光（暖壁灯+冷环境光），背景压暗；B-roll在明亮柔和日光/棚拍柔光与黑白高反差之间交替；户外用暖色硬光逆光；整体暗调暖肤色+局部黑白片段，质感真实",
+ "medium": "实拍为主，混合2D纯色文字卡与屏幕录制/界面合成",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线粗体（关键词用超粗大写字重），无描边或极轻投影，居中偏下；关键词可放大至超大号；金额卡用黑/红/白字配纯色底",
+  "density": "每屏1-3个词，基本逐词/逐短语跟随口播出现"
+ },
+ "graphics": {
+  "present": true,
+  "style": "纯色背景粗体文字卡（灰、橙、酒红、黑、米色）用于金额递增和单词重音；社交媒体资料卡（圆角白卡、圆形头像、数据与占位条）；偶尔大号半透明数字叠加；无手绘涂鸦，图形极简平面化",
+  "audio": {
+   "voice": "青年单人声，诚恳反思、语速中等偏快的口播/旁白，结尾坚定鼓励",
+   "music": "轻松的Lo-fi嘻哈/电子或柔和ambient背景音乐，积极不抢戏",
+   "sfx": "基本无额外音效，靠文字卡硬切形成节奏"
+  },
+  "prompt_snippets": {
+   "keyframe": "Vertical 9:16 realistic selfie-style portrait of {character}, sitting at a wooden desk in a dim room with blue wall, framed art and warm wall lamp, holding a small microphone near the mouth, speaking to camera, candid founder energy, mixed warm and cool soft light, shallow depth of field, photorealistic",
+   "video": "Medium close-up, eye-level, static or slight handheld, {character} talking directly to camera while saying '{line}', natural hand gestures, cozy dim room with warm lamp glow and cool ambient light, candid honest expression, soft cinematic lighting, vertical 9:16, photorealistic",
+   "negative": "cartoon, 3D render, over-saturated colors, distorted hands, extra fingers, warped text, watermark, subtitle gibberish, stiff posed look, wide landscape framing, heavy filters"
+  },
+  "higgsfield_transfer": "保留三点清单结构、金额反差钩子、纯色文字卡、逐词大字、口播+B-roll节奏与trust金句；替换为男性服装品牌题材、金额、面料迭代案例与shipping行动词，切镜更快。",
+  "difficulty": "medium — 角色与口播位一致性、大量真实幕后B-roll（布料/纸样/发货）、金额递增文字卡节奏及逐词字幕对齐是主要难点。"
+ },
+ "difficulty": "medium",
+ "_id": "new-27-10-4-starting-a-clothing-brand",
+ "_kind": "presets",
+ "_source": {
+  "title": "Starting a Clothing Brand",
+  "title_zh": "创立一个服装品牌",
+  "description": "An honest clothing brand startup story with bold captions and graphic overlays.",
+  "views": 201289,
+  "likes": 7040,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 76.8s, 34 镜, 平均 2.26s/镜, 25.8 切/分",
+  "generated": "600x1066, 67.2s, 41 镜, 平均 1.64s/镜, 35.7 切/分"
+ },
+ "_preset": {
+  "title": "Starting a Clothing Brand",
+  "title_zh": "创立一个服装品牌",
+  "description": "An honest clothing brand startup story with bold captions and graphic overlays.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 201289,
+  "likes": 7040,
+  "recreates": 53,
+  "duration_seconds": 67.21,
+  "has_script": false
+ }
+}

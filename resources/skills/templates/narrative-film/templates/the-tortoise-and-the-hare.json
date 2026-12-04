@@ -1,0 +1,741 @@
+{
+ "logline": "一支拟人兔子远征军闯入禁忌古墓寻找金龟，却在把对手当作已知敌人时，发现金龟可能就藏在自己人之中。",
+ "theme": "傲慢与误判：自以为了解敌人，往往是最大的失败；战争叙事下的身份反转与历史重写。",
+ "pov": "以兔子远征队为主的限制性第三人称视角，跟随小队探索、备战与遭遇反转。",
+ "structure": [
+  {
+   "act": "开场建立/任务召唤",
+   "t0": 0,
+   "t1": 20.4,
+   "beat": "云雾峡谷与兔战士登场，队伍确认金龟目标，借助龟甲机关穿越悬崖并进入洞穴。",
+   "emotion": "悬疑、戒备、史诗感"
+  },
+  {
+   "act": "线索铺陈/失踪与禁忌之门",
+   "t0": 20.4,
+   "t1": 44.6,
+   "beat": "先遣队失踪的消息传来，黑场中传来寻找金龟的喊话，兔群抵达巨大木门。",
+   "emotion": "不安、执念、压迫"
+  },
+  {
+   "act": "目标幻象/历史仇恨与行动升级",
+   "t0": 44.6,
+   "t1": 115.2,
+   "beat": "金色风景画成为目标线索，队员喊出改写战败历史与知己知彼，冲锋小队逼近并推开巨门。",
+   "emotion": "庄严、激昂、战前紧张"
+  },
+  {
+   "act": "门后接触/喂食巨龟与战斗爆发",
+   "t0": 115.2,
+   "t1": 61.9,
+   "beat": "胡萝卜被当作战术道具，浅色兔兵近距离面对巨龟；画面随后切入夜间战场、骑乘与废墟缠斗。",
+   "emotion": "惊险、混乱、爆发"
+  },
+  {
+   "act": "高潮门阵/金门前的总攻",
+   "t0": 161.9,
+   "t1": 200.8,
+   "beat": "兔战士被怪物围困，金色光缝如门刃般分隔众人，队伍在宣言与冲锋中投入最终战斗。",
+   "emotion": "恐惧、决绝、狂热"
+  },
+  {
+   "act": "反转揭示/敌人即自身",
+   "t0": 200.8,
+   "t1": 232,
+   "beat": "被围的肥胖“兔战士”显露为龟类战士，蓝衣兔兵紧张啃胡萝卜，金龟伪装与误判主题落地。",
+   "emotion": "荒诞、震惊、冷峻"
+  },
+  {
+   "act": "后期宣传转场（非剧情类型突变）",
+   "t0": 232,
+   "t1": 242.5,
+   "beat": "金属环形图形与平台宣传语出现，属于追加片尾/包装转场。",
+   "emotion": "抽离、广告感"
+  }
+ ],
+ "motifs": [
+  "金色光缝/金门：禁忌真相、历史纪念碑与最终审判",
+  "龟甲符号与古老机关：远古禁忌、谜题和金龟身份线索",
+  "胡萝卜：兔族武器、弹药与战术诱饵，也制造黑色幽默",
+  "云雾峡谷与深渊：未知风险和远征的脆弱性",
+  "剪影与逆光：个体被战争叙事吞没，身份被遮蔽",
+  "面具/头盔：敌我身份的可替换性与伪装",
+  "巨门与门缝：进入真相前后的边界",
+  "金色风景画：被想象、神化的目标与历史幻象"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "蓝衣灰兔主角/核心战士",
+   "look": "anthropomorphic gray rabbit soldier, blue worn tunic or jacket, small chin tuft, long rabbit ears, leather straps, determined focused expression, sometimes holding rifle or polearm"
+  },
+  {
+   "id": "c2",
+   "role": "绿衣胖兔/后段揭示为肥胖龟族伪装者",
+   "look": "plump anthropomorphic warrior in green outfit and scarf, round face, chest bandolier loaded with carrots, tired unreadable eyes; later revealed as golden-brown tortoise with textured skin"
+  },
+  {
+   "id": "c3",
+   "role": "褐衣瘦兔战士",
+   "look": "thin brown rabbit soldier in brown clothes, old musket, carrot-shaped ammunition hanging on chest, cautious side-glancing expression"
+  },
+  {
+   "id": "c4",
+   "role": "浅色粉白披挂兔战士",
+   "look": "light-colored white rabbit fighter with pale pink or white cloth armor, carrot at waist, bayonet rifle, fast leaping motion, tense face"
+  },
+  {
+   "id": "c5",
+   "role": "深色蓝围巾侦察兔",
+   "look": "dark-furred anthropomorphic rabbit scout, blue scarf, long ears, serious shadowed face, carrot visible near shoulder"
+  },
+  {
+   "id": "c6",
+   "role": "金属半脸头盔白兔战士",
+   "look": "white rabbit soldier with ornate metallic half-face helmet, gray-green scarf, leather armor, slight confident smile while aiming a firearm"
+  },
+  {
+   "id": "c7",
+   "role": "黑色兔形面具战士",
+   "look": "anthropomorphic rabbit fighter wearing a black rabbit-shaped mask, tactical dark clothing, ceremonial and mysterious presence"
+  },
+  {
+   "id": "c8",
+   "role": "苍白类蛙怪物群",
+   "look": "pale frog-like monsters, wet skin, hunched bodies, glowing in fog, swarming through ruined battlefield"
+  },
+  {
+   "id": "c9",
+   "role": "巨型陆行坐骑",
+   "look": "large beige plains mount, bulky quadruped, fast galloping stride, ridden by blue rabbit soldier in dark battlefield"
+  },
+  {
+   "id": "c10",
+   "role": "金龟/禁忌古墓核心存在",
+   "look": "massive ancient tortoise, carved patterned shell with archaic symbols, dark gold-brown skin, monumental and slow but threatening"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "云雾笼罩的高山峡谷、裸露崖壁与深渊，冷灰晨光或昏沉天色"
+  },
+  {
+   "id": "l2",
+   "desc": "悬崖边海岸高地与军队集结地，夕阳低照，远处可见水面和建筑"
+  },
+  {
+   "id": "l3",
+   "desc": "横跨深渊的细长绳索桥，强风、浓雾、岩壁狭窄"
+  },
+  {
+   "id": "l4",
+   "desc": "黑暗古墓/遗迹内部，刻纹龟甲、机关、低照度暖光与尘雾"
+  },
+  {
+   "id": "l5",
+   "desc": "洞穴尽头的高亮缺口，人物以黑色剪影走向强光"
+  },
+  {
+   "id": "l6",
+   "desc": "巨大雕纹木门与竖直金色门缝，尘土弥漫，仪式感强烈"
+  },
+  {
+   "id": "l7",
+   "desc": "残破室内的金色风景画，画中阳光道路与兔群剪影形成幻象"
+  },
+  {
+   "id": "l8",
+   "desc": "夜间泥土地战场，土坡扬尘，兔战士持刺刀冲锋"
+  },
+  {
+   "id": "l9",
+   "desc": "坍塌船舱式废墟，破碎倾斜金属木结构、烟尘和碎片"
+  },
+  {
+   "id": "l10",
+   "desc": "雾气弥漫的废墟战场，中央竖直暖金光，苍白怪物包围兔兵"
+  },
+  {
+   "id": "l11",
+   "desc": "黑色抽象宣传图形空间，金属环形标志与模糊平台文字"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，16:9 横画幅",
+  "medium": "3D 动画感，拟人动物角色，战争史诗短片质感，带游戏过场与AI生成影像特征",
+  "lighting": "以低照度戏剧光为主；冷灰环境光建立外景，暖金逆光、门缝硬光和侧逆轮廓光贯穿古墓与战场，近景常用聚光压暗背景。",
+  "palette": "冷灰、岩褐、暗绿、土黄为主，关键节点使用高饱和金色；夜间场景偏黑褐与冷蓝边缘光。",
+  "lens": "混合焦段：大远景广角建立峡谷尺度，中景标准镜头跟拍行动，近景/特写使用浅景深突出表情和道具；俯拍、顶拍、侧面跟拍与手持镜头交替。",
+  "texture": "数字3D渲染质感，毛发与衣物有轻微体积感；暗部、尘雾、运动拖影和AI生成细节共同形成粗粝战争氛围，无明显胶片颗粒。"
+ },
+ "editing": {
+  "avg_shot_s": 7.13,
+  "rhythm": "前中段以长镜头和缓慢推镜制造悬疑，多个异常长镜头承担线索凝视；门后战斗切换加快，特写、全景、手持动作镜头交替，结尾用近景停顿完成反转。",
+  "transitions": "黑场悬念转场、洞口强光剪影过渡、金色门缝视觉串联、动作模糊转场、抽象金属图形片尾包装；整体依赖光影和道具匹配而非复杂特效。"
+ },
+ "sound": {
+  "narration": "无独立第三人称旁白，剧情主要靠角色对白、喊话、笑声与合唱式口号推进。",
+  "music": "史诗管弦乐与合唱贯穿，神秘、宏大、紧张；后段加入电子节拍和强节奏动作片音乐，支撑战斗与反转。",
+  "sfx": "枪声、爆炸声、脚步、衣物摩擦、金属撞击、武器挥舞、战斗呐喊、轰鸣、破碎、撞击、呼吸与怪物逼近声，形成密集战争声场。"
+ },
+ "production_guess": "Seedream 5.0 Pro 与 GPT Image 2.0 大概率用于角色关键帧、场景概念图和一致性造型；Seedance 2.5 占比最高，承担主要图生视频与镜头运动；少量 Seedance 2.0 用于补充简单动态镜头。Higgsfield Genjutsu Object Swap 用于把肥胖兔战士局部替换/揭示为龟族，或替换胡萝卜、武器、龟甲等物件；Motion Transfer 用于骑乘冲刺、飞扑和战斗动作迁移；Higgsfield Soul V2 可能用于少量角色表情或表演强化。Nano Banana Pro/Lite 用于低成本修图、道具修正或片尾图形。",
+ "craft_lessons": [
+  "用一个反复道具同时承担幽默、武器和反转线索",
+  "用金色门缝做场景串联，低成本制造仪式感",
+  "先让角色说出误判，再用视觉反转证明其错误",
+  "大远景给尺度，特写给怀疑，张弛更清晰",
+  "把信息藏在画中画和机关符号里，减少解释",
+  "黑暗背景加单束暖光可快速统一AI镜头",
+  "异常长凝视镜头可强化目标诱惑与悬念",
+  "片尾平台包装需与正片反转区分，不纳入类型判断"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "用固定大远景和云雾快速建立史诗环境，适合验证场景基础模型与氛围。"
+  },
+  {
+   "k": 6,
+   "why": "龟甲、蛋形物和强明暗聚光集中体现核心机关，适合测试道具一致性。"
+  },
+  {
+   "k": 10,
+   "why": "洞口强逆光剪影易于复刻，也能作为低成本段落钩子。"
+  },
+  {
+   "k": 15,
+   "why": "暗室与金色风景画形成画中画，适合验证嵌套场景和光影对比。"
+  },
+  {
+   "k": 17,
+   "why": "巨门、金光、推门剪影是全片关键视觉母题，复刻价值高。"
+  },
+  {
+   "k": 20,
+   "why": "近距离喂食巨龟兼具动作、危险和荒诞感，适合测试角色与生物交互。"
+  },
+  {
+   "k": 25,
+   "why": "怪物包围与中央光束能验证群像、雾效和危机调度。"
+  },
+  {
+   "k": 26,
+   "why": "极简构图用金色光刃分隔两名角色，适合复刻高反差仪式镜头。"
+  },
+  {
+   "k": 31,
+   "why": "群体包围中央角色的构图承担反转前误导，适合测试群像一致性。"
+  },
+  {
+   "k": 32,
+   "why": "肥胖龟族战士正面近景是身份揭示核心，适合验证Object Swap效果。"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "cinematic 3D animated keyframe, [CHARACTER(S)] in [LOCATION], [ACTION/POSE], [KEY PROPS], dramatic low-key lighting, [warm golden rim light / cold diffuse fog light], shallow or deep depth as specified, volumetric dust, detailed fur and worn fabric, dark fantasy war epic tone, color palette of charcoal gray, earthy brown and antique gold, 16:9, high detail, no modern UI, no watermark",
+  "video": "[CAMERA: slow push-in / lateral tracking / handheld shake / static wide / top-down] cinematic 3D animation, [CHARACTER] performs [CONTINUOUS ACTION], subtle cloth and fur motion, volumetric fog drifting, dust particles in light, realistic weight, restrained facial performance, dramatic golden backlight, dark ruined battlefield or ancient tomb, epic orchestral mood, stable subject consistency, smooth motion, 24fps cinematic feel, no text, no logo, no morphing",
+  "negative": "extra limbs, malformed hands, broken face, duplicated characters, inconsistent costume, wrong species, flickering identity, floating weapons, distorted carrots, unreadable symbols, modern buildings, cartoonish flat lighting, overexposed highlights, heavy blur, text artifacts, subtitles, watermark, frame jitter, scene melting, extra ears, extra eyes"
+ },
+ "_id": "the-tortoise-and-the-hare",
+ "_kind": "films",
+ "_source": {
+  "title": "The Tortoise and the Hare",
+  "title_zh": null,
+  "description": "A rabbit expedition enters a forbidden tomb in search of the Golden Tortoise. Believing they know their enemy may be their greatest mistake.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 242.5s, 34 镜, 平均 7.13s/镜, 8.2 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 2.065,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "云雾笼罩的山地与崖壁",
+   "action": "云雾在山谷间缓慢翻涌，远处地貌若隐若现",
+   "setting": "高山峡谷，清晨或黄昏，阴沉多雾",
+   "lighting": "柔和漫射光，冷灰色调，低对比",
+   "palette": "灰蓝、暗青、土褐",
+   "role": "开场环境建立，营造史诗与悬念氛围"
+  },
+  {
+   "k": 2,
+   "t0": 2.065,
+   "t1": 3.191,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "两只拟人化兔子战士，一只戴黑色兔形面具，一只灰毛穿蓝衣",
+   "action": "共同握持带环长杆，将一枚鸡蛋状物体伸向镜头，神情专注戒备",
+   "setting": "战场旷野，背景有模糊士兵列队，阴沉天色",
+   "lighting": "柔和自然光，偏冷，主体面部有微弱暖反光",
+   "palette": "深灰、蓝黑、肤色暖橙",
+   "role": "引入主角与关键道具，强化任务感"
+  },
+  {
+   "k": 3,
+   "t0": 3.191,
+   "t1": 4.692,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "两只持老式火枪的拟人兔子，绿衣胖兔与褐衣瘦兔，胸前挂胡萝卜弹药",
+   "action": "持枪警戒并对话，神情严肃，右侧兔子侧头看向同伴",
+   "setting": "悬崖边的海岸或高地，黄昏暖光，远处水面与建筑",
+   "lighting": "低角度夕阳暖光从右侧照来，柔和偏暖",
+   "palette": "灰绿、土褐、粉橙",
+   "role": "提供剧情信息，点明寻找金龟的目标"
+  },
+  {
+   "k": 4,
+   "t0": 4.692,
+   "t1": 6.694,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "绿衣灰毛胖兔战士，面部有伤痕和短须",
+   "action": "眯起一只眼，手托下巴，露出怀疑或思索的表情",
+   "setting": "战场队列前，黄昏，背景士兵与兵器虚化",
+   "lighting": "暖调侧逆光，毛发边缘有光，面部较柔",
+   "palette": "灰绿、暖棕、暗金",
+   "role": "情绪反应镜头，增强幽默与角色性格"
+  },
+  {
+   "k": 5,
+   "t0": 6.694,
+   "t1": 7.278,
+   "shot_size": "中景",
+   "angle": "平视偏主观",
+   "camera_guess": "手持",
+   "subject": "蓝衣兔子战士的背影与对面悬崖洞口的神秘物体",
+   "action": "蓝衣兔举枪瞄准，洞口有物体伸出或移动",
+   "setting": "陡峭岩壁峡谷，夕阳从左侧照入，空气中有尘雾",
+   "lighting": "强烈暖色逆光，岩壁受光，人物呈半剪影",
+   "palette": "深蓝、土黄、金橙",
+   "role": "制造对峙与危险，推动动作场面"
+  },
+  {
+   "k": 6,
+   "t0": 7.278,
+   "t1": 8.238,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "刻满古老符号的龟甲，以及被绳索绑在长杆上的鸡蛋和小草",
+   "action": "长杆横过画面，将蛋状物体嵌入龟甲中央的孔洞附近",
+   "setting": "黑暗洞穴或遗迹内部，仅龟甲被局部照亮",
+   "lighting": "聚光式暖光，明暗对比强烈，背景近黑",
+   "palette": "石褐、暗灰、蛋橙色",
+   "role": "插入关键机关与神秘物件，推进解谜情节"
+  },
+  {
+   "k": 7,
+   "t0": 8.238,
+   "t1": 9.697,
+   "shot_size": "大远景",
+   "angle": "俯",
+   "camera_guess": "拉",
+   "subject": "横跨两座悬崖之间的细长绳索",
+   "action": "绳索在云雾深渊上方绷紧，隐约有细小身影沿绳移动",
+   "setting": "高空峡谷，浓云密布，两侧裸露岩壁",
+   "lighting": "阴天漫射光，局部岩壁有微弱暖光",
+   "palette": "灰蓝、暗灰、土金",
+   "role": "转场并展示险境，扩大史诗尺度"
+  },
+  {
+   "k": 8,
+   "t0": 9.697,
+   "t1": 11.241,
+   "shot_size": "中景",
+   "angle": "侧面平视",
+   "camera_guess": "跟",
+   "subject": "蓝衣灰兔战士持长杆，腰间和背囊装满胡萝卜",
+   "action": "沿悬崖边快速前进或滑行，神情坚定，长杆前伸",
+   "setting": "高空崖壁边缘，夕阳暖光，云雾弥漫",
+   "lighting": "强逆光勾边，暖金色轮廓，正面偏暗",
+   "palette": "深蓝、金橙、灰褐",
+   "role": "动作镜头，表现主角勇敢推进任务"
+  },
+  {
+   "k": 9,
+   "t0": 11.241,
+   "t1": 19.666,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "绿衣胖兔手持一根带泥的大胡萝卜，背景有蓝衣兔和刻纹龟甲",
+   "action": "胖兔审视或举起胡萝卜，像检查武器；蓝衣兔在后方走向龟甲",
+   "setting": "昏暗洞穴或遗迹内，入口光线微弱",
+   "lighting": "低照度暖光从侧面打来，背景暗，强明暗对比",
+   "palette": "暗绿、土橙、石褐",
+   "role": "角色准备与道具幽默化，延续探险节奏"
+  },
+  {
+   "k": 10,
+   "t0": 19.666,
+   "t1": 20.375,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "一群拟人兔子战士的剪影，中央蓝衣兔带队",
+   "action": "众人背对镜头走向洞穴尽头的明亮缺口，持武器谨慎前进",
+   "setting": "黑暗洞穴内部，尽头有斑驳强光，环境阴森",
+   "lighting": "强烈正面逆光，人物全部呈黑色剪影，洞口高亮",
+   "palette": "黑、灰白、冷暗绿",
+   "role": "段落结尾钩子，引导观众期待洞外发现"
+  },
+  {
+   "k": 11,
+   "t0": 20.375,
+   "t1": 22.293,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "深色拟人兔战士，长耳、蓝围巾，肩侧露出胡萝卜",
+   "action": "神情凝重地注视前方，汇报先遣队未归",
+   "setting": "黄昏户外军队阵前，背景有模糊兔群与兵器",
+   "lighting": "低角度逆光，柔和暖光从身后照来，面部偏暗",
+   "palette": "暗灰蓝、暖白、土褐色",
+   "role": "情绪/信息铺垫"
+  },
+  {
+   "k": 12,
+   "t0": 22.293,
+   "t1": 39.394,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "几乎全黑的转场画面",
+   "action": "黑暗中出现关于金龟的台词，制造悬念",
+   "setting": "黑场/极暗空间",
+   "lighting": "无明显光源，整体近黑",
+   "palette": "黑色、暗金",
+   "role": "转场/悬念钩子"
+  },
+  {
+   "k": 13,
+   "t0": 39.394,
+   "t1": 42.438,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "胖灰兔战士穿绿色衣装和围巾，胸前挂满胡萝卜；右侧是蓝围巾兔战士",
+   "action": "胖兔仰头张嘴，震惊地念出金龟；蓝围巾兔侧头看向一旁",
+   "setting": "昏暗室内或营帐，背景有其他兔战士和兵器剪影",
+   "lighting": "暖褐色侧光，明暗对比明显",
+   "palette": "军绿、灰褐、蓝灰、橙色",
+   "role": "情绪反应/揭示目标"
+  },
+  {
+   "k": 14,
+   "t0": 42.438,
+   "t1": 44.566,
+   "shot_size": "大远景",
+   "angle": "顶拍",
+   "camera_guess": "固定",
+   "subject": "成群拟人兔战士列队走向巨大木门，前景有胖兔和蓝围巾兔",
+   "action": "队伍沿地面向门前推进，影子被拉长",
+   "setting": "昏暗石木建筑入口，地面有碎石，门前光束微弱",
+   "lighting": "顶部偏前方硬光投射长阴影，整体暖暗",
+   "palette": "土棕、深灰、黑色",
+   "role": "转场/行动推进"
+  },
+  {
+   "k": 15,
+   "t0": 44.566,
+   "t1": 88.317,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "两名兔战士站在残破室内仰望墙上的金色风景画，左侧还有持械兔影",
+   "action": "静止凝视画中明亮景象",
+   "setting": "昏暗废墟般室内，墙面破损，画中呈现阳光道路和兔群剪影",
+   "lighting": "画框内发出强烈暖金光，室内环境冷暗，形成明暗对比",
+   "palette": "黑灰、暗绿、金色",
+   "role": "举例/目标线索展示"
+  },
+  {
+   "k": 16,
+   "t0": 88.317,
+   "t1": 115.219,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "三名拟人兔战士组成冲锋小队，分别穿深蓝、浅色粉白披挂、绿色衣装，均持带刺刀长枪",
+   "action": "低姿向前冲锋，后方有兔战士挥手或指挥",
+   "setting": "昏暗泥土地战场，周围土坡扬尘",
+   "lighting": "低调暖光，背景黑暗，地面有微弱反光",
+   "palette": "土棕、深蓝、军绿、灰白",
+   "role": "行动升级/战斗推进"
+  },
+  {
+   "k": 17,
+   "t0": 115.219,
+   "t1": 116.971,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "数名兔战士在巨大雕纹木门前合力推门，两侧有持械守卫身影",
+   "action": "身体顶住门缝，巨门中央透出竖直金光，地上放着锤子",
+   "setting": "厚重古门内部，尘土弥漫",
+   "lighting": "门缝强烈金色逆光，环境为暗褐色弱光",
+   "palette": "暗棕、金色、黑色",
+   "role": "高潮推进/开门悬念"
+  },
+  {
+   "k": 18,
+   "t0": 116.971,
+   "t1": 118.139,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "胖灰兔战士穿绿色衣装，胸前挂满胡萝卜，手持长枪",
+   "action": "伸手抛出一根胡萝卜，表情专注，左侧可见大型龟类物体边缘",
+   "setting": "昏暗门内战场，空气朦胧",
+   "lighting": "正面偏暖弱光，背景深暗",
+   "palette": "军绿、灰褐、橙色、黑色",
+   "role": "动作转折/战术行动"
+  },
+  {
+   "k": 19,
+   "t0": 118.139,
+   "t1": 120.016,
+   "shot_size": "中景",
+   "angle": "侧面平视",
+   "camera_guess": "跟",
+   "subject": "浅色兔战士粉白披挂、腰间挂胡萝卜，持枪高速移动",
+   "action": "身体横向飞扑/掠过，手持胡萝卜向前伸出，动作模糊",
+   "setting": "黑暗石墙边缘，门洞附近",
+   "lighting": "低照度侧光，运动拖影明显",
+   "palette": "灰粉、暗绿、橙色、黑色",
+   "role": "动作高潮/快速转场"
+  },
+  {
+   "k": 20,
+   "t0": 120.016,
+   "t1": 121.267,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "浅色兔战士被巨大龟类生物逼近，手中横举一根大胡萝卜",
+   "action": "兔战士将胡萝卜伸向张开的龟嘴，像在喂食或阻止攻击",
+   "setting": "极暗室内近距对峙场景",
+   "lighting": "近距离暖弱光照亮兔脸、胡萝卜和龟嘴，背景隐没",
+   "palette": "橙色、灰白、深褐、黑色",
+   "role": "高潮/角色互动"
+  },
+  {
+   "k": 21,
+   "t0": 121.267,
+   "t1": 125.396,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴毛皮兜帽、穿深色厚衣的类兔角色背影，肩甲与绑带局部可见",
+   "action": "背对镜头静止或轻微前倾，似在观察前方",
+   "setting": "昏暗战场或营地，夜间，空气朦胧",
+   "lighting": "低照度侧逆光，冷褐色硬光勾出毛发边缘",
+   "palette": "深灰、暗褐、军绿",
+   "role": "氛围铺垫/悬念"
+  },
+  {
+   "k": 22,
+   "t0": 125.396,
+   "t1": 127.774,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "戴雕花金属半脸头盔的白兔战士，灰绿围巾、皮甲，手持枪械",
+   "action": "眯起双眼、抿嘴瞄准，神情沉稳带一丝笑意",
+   "setting": "昏暗战场，背景有模糊士兵和暖光光源，夜间",
+   "lighting": "右侧暖黄硬光，正面弱补光，金属头盔有高光",
+   "palette": "暖棕、灰绿、米白",
+   "role": "角色建立/行动准备"
+  },
+  {
+   "k": 23,
+   "t0": 127.774,
+   "t1": 132.779,
+   "shot_size": "全景",
+   "angle": "侧平视",
+   "camera_guess": "跟",
+   "subject": "蓝衣兔战士骑在大型浅褐色陆行坐骑上，手持短刃",
+   "action": "骑乘冲刺，身体大幅倾斜，一手前伸扶坐骑，另一手挥刃",
+   "setting": "黑暗开阔战场，夜间",
+   "lighting": "低调暗部，少量冷色边缘光，主体较暗",
+   "palette": "深蓝、黑灰、浅褐",
+   "role": "动作推进"
+  },
+  {
+   "k": 24,
+   "t0": 132.779,
+   "t1": 144.415,
+   "shot_size": "全景",
+   "angle": "俯",
+   "camera_guess": "手持",
+   "subject": "类兔战士在破碎倾斜的金属或木质结构间与敌人缠斗",
+   "action": "身体失衡又稳住，伸手抓握结构，周围碎片飞散",
+   "setting": "坍塌的船舱或废墟内部，烟尘弥漫，夜间",
+   "lighting": "顶部微弱暖光穿透烟尘，明暗反差强",
+   "palette": "黑褐、暗金、灰绿",
+   "role": "冲突升级/动作场面"
+  },
+  {
+   "k": 25,
+   "t0": 144.415,
+   "t1": 161.933,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "蓝衣兔战士护卫倒地同伴，周围数只苍白类蛙怪物逼近",
+   "action": "站立者持武器戒备，俯身护住地上的人，怪物从两侧扑来",
+   "setting": "雾气弥漫的废墟战场，夜间",
+   "lighting": "背景中央一道竖直暖金光，环境昏暗，尘雾散射",
+   "palette": "灰褐、暗蓝、苍白肤色",
+   "role": "危机压迫/团队困境"
+  },
+  {
+   "k": 26,
+   "t0": 161.933,
+   "t1": 172.61,
+   "shot_size": "大特写",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "两名兔战士的耳朵与头顶，被中央竖直金色光刃或门缝分开",
+   "action": "静止对峙或等待，头部位于画面下方，光缝占据中心",
+   "setting": "金色巨门前或能量屏障前，昏暗空间",
+   "lighting": "极强中央竖直暖金光，边缘迅速衰减，硬光高反差",
+   "palette": "深灰、金色、浅棕",
+   "role": "转折悬念/仪式感"
+  },
+  {
+   "k": 27,
+   "t0": 172.61,
+   "t1": 175.613,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "未戴头盔的灰毛兔战士，穿蓝色衣物，下巴有一小撮毛",
+   "action": "神情严肃地看向侧方，眼神专注",
+   "setting": "金色粗糙石墙或金属墙前，室内",
+   "lighting": "暖金色正面柔光，面部细节清晰",
+   "palette": "暖棕、灰褐、蓝色",
+   "role": "情绪刻画/决心"
+  },
+  {
+   "k": 28,
+   "t0": 175.613,
+   "t1": 178.741,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "两名兔战士带爪的赤脚与下半身，左侧穿蓝色长衣和皮靴绑带，右侧披浅色衣料",
+   "action": "双脚稳稳踏在石地上，呈戒备站姿",
+   "setting": "金色墙面前的石质地坪，室内",
+   "lighting": "暖黄柔光均匀照亮脚部和墙面",
+   "palette": "土黄、灰蓝、灰褐色",
+   "role": "细节强调/战前停顿"
+  },
+  {
+   "k": 29,
+   "t0": 178.741,
+   "t1": 186.165,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "两名兔战士站在金色光缝两侧，左侧蓝衣持枪，右侧穿战术装束配弹药带",
+   "action": "正面站立戒备，强光从中间扩散，像准备迎接门开启",
+   "setting": "巨大金色门前，室内，金色雾气弥漫",
+   "lighting": "中央暖金强光形成逆光与光晕，整体高饱和金色",
+   "palette": "金色、暗黄、蓝灰",
+   "role": "宣言/目标揭示"
+  },
+  {
+   "k": 30,
+   "t0": 186.165,
+   "t1": 200.763,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "多名兔战士在金色光门前冲锋，前景蓝衣战士持械奔出，其余持刀剑跟进",
+   "action": "群体奔跑冲锋，挥臂保持平衡，投入战斗",
+   "setting": "尘土地面的宏大战场入口，背景金色光缝，夜间",
+   "lighting": "背景暖金逆光，前景偏暗，尘粒在光束中可见",
+   "palette": "金棕、深蓝、黑灰",
+   "role": "高潮推进/战斗动员"
+  },
+  {
+   "k": 31,
+   "t0": 200.763,
+   "t1": 213.276,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "中央是穿绿色装束、斜挎胡萝卜的肥胖拟人鼠类战士，周围环绕多名持械、带兔耳或长尾特征的拟人动物战士，前景为两名战士的背影",
+   "action": "中央鼠类战士向前行走，周围战士呈包围或列队姿态，底部字幕显示其喊话",
+   "setting": "昏暗的室内泥土地空间，背景有高柱与逆光烟雾，时间不明",
+   "lighting": "中央后方强逆光形成尘雾光束，环境偏暗，暖褐色侧逆光勾勒角色轮廓",
+   "palette": "暗褐、灰绿、土黄、黑色",
+   "role": "情绪"
+  },
+  {
+   "k": 32,
+   "t0": 213.276,
+   "t1": 224.078,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "肥胖拟人龟类战士的面部与上半身，金褐色皮肤，穿绿色衣物和围巾，胸前挂着一排胡萝卜",
+   "action": "龟类战士面无表情、眼神倦怠地直视前方，双手扶着胸前胡萝卜",
+   "setting": "昏暗室内，背景几乎全黑",
+   "lighting": "正面偏柔光照明突出面部纹理，周围压暗，暖金色调",
+   "palette": "金褐、灰绿、黑色",
+   "role": "情绪"
+  },
+  {
+   "k": 33,
+   "t0": 224.078,
+   "t1": 232.003,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "穿蓝色做旧皮衣、肩甲带徽章的灰毛拟人兔战士侧脸，手中拿着胡萝卜",
+   "action": "兔战士张口咬向胡萝卜绿叶，神情紧张或愤怒，似在边吃边注视目标",
+   "setting": "昏暗粗糙的室内墙边，背景有金属杆和潮湿墙面",
+   "lighting": "低照度侧光，局部暖光照亮兔脸、手部和胡萝卜，暗部浓重",
+   "palette": "灰蓝、灰褐、橙色、黑色",
+   "role": "情绪"
+  },
+  {
+   "k": 34,
+   "t0": 232.003,
+   "t1": 242.472,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "黑色背景上巨大的金属质感环形数字/字母局部，中央有模糊的小号宣传文字",
+   "action": "无角色动作，金属图形占据画面并形成强烈转场",
+   "setting": "抽象黑色图形空间",
+   "lighting": "金属边缘高光，中央暗，冷暖混合反光",
+   "palette": "金色、银白、黑色、少量粉色与黄色",
+   "role": "转场"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   35
+  ],
+  "t0": 242.472,
+  "dist": [
+   111,
+   127,
+   21
+  ]
+ }
+}

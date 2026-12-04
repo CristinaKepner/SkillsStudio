@@ -1,0 +1,119 @@
+{
+ "format": "真人口播+逐词关键词字幕+屏幕录制/参考图卡片+快速B-roll穿插的竖屏知识教学短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识/利益钩子→核心论点→编号步骤1/2/3逐条展开（每条：口播论点+屏幕/案例B-roll佐证）→金句总结；槽位为{开场结论}、{步骤编号}、{每个步骤的做法与反例}、{收尾判断}",
+ "beats": [
+  {
+   "name": "钩子开场",
+   "purpose": "用一句反常识或高价值结论抓住注意力",
+   "script_rule": "第一句直接给结论或新能力，口语化、可被引用",
+   "visual_rule": "主角中景对镜头讲话，暗调工作室，叠加1个关键词字幕"
+  },
+  {
+   "name": "论点展开与承诺",
+   "purpose": "说明主题和可获得的结果，建立可信度",
+   "script_rule": "用第二人称you，短句并列，重复same/every等词强化记忆点",
+   "visual_rule": "主角口播与空镜工作站交替，关键词逐句出现"
+  },
+  {
+   "name": "步骤1：锁定角色/基础原则",
+   "purpose": "给出第一条可执行方法，并用参考图/界面证明",
+   "script_rule": "先否定常见误区，再给出明确动作；用one clean/same image等具体词",
+   "visual_rule": "编号标题卡→主角前倾讲解→参考头像、全身照、多视角照片卡片"
+  },
+  {
+   "name": "步骤2：环境变化与动作指令",
+   "purpose": "展示如何保持角色一致、替换世界，并用具体动作替代情绪",
+   "script_rule": "用错误说法vs正确指令对比；动作必须可物理执行，包含身体部位、方向、顺序",
+   "visual_rule": "同一角色快速出现在沙漠、雨夜街头、雪地等场景；可插入配角演示动作；配波形/文字卡"
+  },
+  {
+   "name": "步骤3：转场规则",
+   "purpose": "讲解剪辑/生成节奏的关键技巧",
+   "script_rule": "用instead of建立对比，再给连续动作指令：结束镜头如何、下一镜头如何接",
+   "visual_rule": "编号卡→主角口播→运动型B-roll（如车辆前进、推镜）承接动作转场"
+  },
+  {
+   "name": "总结收束",
+   "purpose": "用简短判断强化观点，留下可传播金句",
+   "script_rule": "语气坦诚，短句收尾，不强行CTA；强调真正差异在准备/执行",
+   "visual_rule": "回到主角中近景对镜头讲话，背景保留创作工作站，单关键词落版"
+  }
+ ],
+ "script_rules": [
+  "英语口播，句子短，平均每句8-16个词，适合中等语速",
+  "大量使用第二人称you和祈使句，直接告诉观众怎么做",
+  "先给反常识判断，再用the trick / first / second / third或编号组织内容",
+  "每个抽象概念都要落到具体物件、身体动作或镜头动作",
+  "避免空泛形容词；情绪要改写成可执行动作，如shift weight、glance、push in",
+  "可用错误示范与正确示范对照，错误说法加引号",
+  "结尾用坦诚判断或金句，不设置明显销售CTA",
+  "关键词必须适合被拆成屏幕大字，每句只挑1-3个词"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 46.6,
+ "editing": {
+  "avg_shot_s": 2.33,
+  "cut_rule": "每2-3秒切一次；口播词落在关键词时切到对应B-roll或图形；在推镜、转头、车辆前进等运动中切镜",
+  "transitions": "硬切为主，辅以whoosh感的快速运动匹配、编号标题卡、照片卡片和界面插入；不依赖复杂特效转场"
+ },
+ "camera": "以中景、中近景、平视固定镜头为主体；偶尔轻微推镜增强强调；B-roll使用俯拍桌面、顶拍设备、大远景和侧面跟拍；整体保持竖屏构图",
+ "character_usage": "主角约占60%-70%，主要为中景/中近景对镜头讲话；同一身份、脸型、发型、服装需跨镜头稳定；可在不同场景中保持角色不变，仅替换背景；允许少量配角或手部/道具B-roll，但核心叙事由同一主角完成",
+ "settings": [
+  "昏暗剪辑工作室",
+  "双屏电脑工作站",
+  "棚拍纯色背景参考图场景",
+  "高层城市窗边办公桌",
+  "沙漠、雨夜霓虹街头、雪地等电影化B-roll场景",
+  "荒漠公路或其他运动转场场景"
+ ],
+ "lighting_palette": "主片为暗调、低饱和或黑白去色工作室风格，右侧柔光箱主光，屏幕冷色轮廓光；图形页使用白底、蓝紫标题或纯蓝背景；电影B-roll使用高反差霓虹、冷蓝雪地、黄昏暖橙等风格化光线",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线为主，关键词居中压在胸口或下方；少量衬线/手写斜体；重点词可用红色或蓝紫色；无描边或极轻描边，常带模糊发光；不使用emoji",
+  "density": "每屏通常1-4个词，长标题不超过1行半；不是完整逐字字幕，而是关键词式字幕"
+ },
+ "graphics": {
+  "present": true,
+  "style": "编号标题卡、蓝紫/纯白排版页、音频波形、带阴影圆角照片卡片、屏幕录制界面、黑色画框；在章节切换、举例和抽象概念解释时出现"
+ },
+ "audio": {
+  "voice": "青年男性，英语，平稳自信，中等语速，旁白式但像直接对观众解释",
+  "music": "轻柔现代电子氛围或轻电子背景音乐，低音量铺底",
+  "sfx": "可少量使用whoosh转场音效；Higgsfield成片也可弱化到几乎无音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 cinematic reference keyframe of {character}, consistent face and body identity, wearing the defined outfit, {action}, in {setting}, realistic skin texture, neutral or cinematic lighting, shallow depth of field, premium documentary color grade, centered composition, high detail",
+  "video": "Vertical 9:16 realistic talking-head or cinematic b-roll shot of {character}, same face, hairstyle and outfit as the reference image, performing this precise action: {line}. Shot size: medium close-up / wide b-roll as needed, eye-level, subtle push-in or locked camera, natural gestures with clear body direction, {setting}, soft key light with dark background and screen rim light, cinematic documentary style, stable motion, no identity drift",
+  "negative": "different face, age change, hairstyle change, body shape change, inconsistent outfit, extra fingers, distorted hands, warped face, floating limbs, uncanny expression, exaggerated acting, random camera shake, text artifacts, subtitles baked in, watermark, logo, low resolution, over-smoothed skin, plastic skin, cartoon style"
+ },
+ "higgsfield_transfer": "保留暗调口播、快切、关键词字幕、编号卡、屏幕/照片插入与工作流教学结构；替换主角、话题、案例场景和具体步骤内容。",
+ "difficulty": "medium — 主要难点是同一角色跨多场景脸部与服装稳定、精确身体动作生成、运动匹配转场，以及口型与英语短句自然同步。",
+ "_id": "community-6f245012",
+ "_kind": "presets",
+ "_source": {
+  "title": "Cinematic Character Flow",
+  "title_zh": "电影级角色流转",
+  "description": "Maintain a consistent character identity while swapping cinematic backgrounds and outfits across diverse settings using a single reference image.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 52.8s, 22 镜, 平均 2.4s/镜, 23.9 切/分",
+  "generated": "600x1066, 46.6s, 20 镜, 平均 2.33s/镜, 24.5 切/分"
+ },
+ "_preset": {
+  "title": "Cinematic Character Flow",
+  "title_zh": "电影级角色流转",
+  "description": "Maintain a consistent character identity while swapping cinematic backgrounds and outfits across diverse settings using a single reference image.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 30,
+  "has_script": true
+ }
+}

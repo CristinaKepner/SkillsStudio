@@ -1,0 +1,109 @@
+{
+ "format": "真人口播独白 + 关键词大字标题 + 屏幕录制/道具插入 的竖屏观点短片",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识/挑衅钩子→展开矛盾与陷阱→提出核心判断→具象化论据→个人立场金句收束；槽位为 topic 的核心论点、数字例证、具象名词、个人结论",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用一句强判断抓住注意力",
+   "script_rule": "第一句必须是短而锋利的对比句，直接抛出反常识观点",
+   "visual_rule": "角色中景对镜说话，工作室场景，关键词以大字叠加，核心词用亮黄色高亮"
+  },
+  {
+   "name": "矛盾展开",
+   "purpose": "解释问题表象与隐藏代价",
+   "script_rule": "用具体数字/场景描述现象，再点出陷阱，句子短，口语化",
+   "visual_rule": "口播镜头与手机/电脑操作插入镜头交替，关键词逐句大字叠加"
+  },
+  {
+   "name": "证据/举例",
+   "purpose": "用屏幕界面或动作给出可视化证据",
+   "script_rule": "用具象数字和清单（如20个里19个平庸）支撑论点",
+   "visual_rule": "深色模式UI屏幕录制或道具特写，配合口播反应镜头"
+  },
+  {
+   "name": "核心论点",
+   "purpose": "升华判断，给出观点框架",
+   "script_rule": "用排比和具象名词（人、情绪、特定时间）表达，避免抽象术语",
+   "visual_rule": "角色多景别对镜讲述，坐姿/站姿切换，关键词分行叠加，可加录制取景框图形"
+  },
+  {
+   "name": "立场收束",
+   "purpose": "以个人表态金句结尾",
+   "script_rule": "用'My take'或第一人称引出结论，最后两句形成对仗式金句，无CTA",
+   "visual_rule": "回到录制场景，三脚架/手机入画形成元叙事，角色对镜认真陈述，末句关键词大字定格"
+  }
+ ],
+ "script_rules": [
+  "全片约80-95个英文单词，拆成12-15个短句，每句对应1-2个镜头",
+  "第一人称与第二人称混用，像对着朋友冷静表达观点",
+  "必须包含至少一个具体数字（如20、19）和至少一个具象名词短语（a grudge, a specific Tuesday）",
+  "语气冷静、反思、略带严肃，不用感叹号和网络梗",
+  "结尾用对仗金句收束，不加'关注/评论'类CTA",
+  "每句可提取1个关键词作为屏幕大字标题"
+ ],
+ "words_per_minute": 155,
+ "target_duration_s": 35,
+ "editing": {
+  "avg_shot_s": 2.51,
+  "cut_rule": "按句子和短语节奏切镜，每1-3秒一切，口播与插入镜头交替，平均约22切/分",
+  "transitions": "硬切为主，依靠景别/场景跳跃和关键词字幕衔接；可用手机竖屏画框做形式转场"
+ },
+ "camera": "以中景、中近景、近景为主，穿插俯拍全景、顶拍特写和过肩镜头；机位固定为主，少量手持微晃和缓慢推近；模拟环绕影棚的多机位素材感",
+ "character_usage": "角色出镜约80%，以对镜口播为核心，配合看手机、打字、书写、盘腿坐地等动作；同一场景内换装少（深灰/黑色上衣），通过站姿/坐姿/景别变化制造多样性；其余20%为屏幕录制和道具特写",
+ "settings": [
+  "创作者工作室/家庭办公空间",
+  "木格栅或棕色墙面配几何投影",
+  "柔光箱、三脚架、飞镖盘、红色/橙色单椅、白色书桌、绿植、地毯",
+  "深色模式软件/聊天界面"
+ ],
+ "lighting_palette": "暖调柔和主光（大型柔光箱），背景压暗并保留几何投影；屏幕镜头靠冷色自发光，形成暖环境+冷屏幕对比；整体低饱和、电影感、肤色温暖",
+ "medium": "混合（实拍真人为主，约80%；屏幕录制/UI插入约20%）",
+ "captions": {
+  "present": true,
+  "style": "白色超大粗体无衬线字，核心强调词用亮黄色；左对齐或居中，无描边；偶尔半透明黑色底板或双层重复字效果；无emoji",
+  "density": "每屏1-3个词，通常只显示当前句的关键词而非全句"
+ },
+ "graphics": {
+  "present": true,
+  "style": "白色录制取景框四角括号、右上角竖排REC红点、HD/电量等半透明拍摄参数，出现在'创作中'段落；深色UI卡片、绿色圆角按钮出现在屏幕录制段；双层重复关键词字做情绪强调"
+ },
+ "audio": {
+  "voice": "青年至中年男性，冷静、反思、略带严肃，语速适中，旁白/独白式",
+  "music": "Lo-fi hip hop，氛围感、轻松的背景乐，低音量铺底",
+  "sfx": "无明显音效（可保留极轻的过渡音）"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 cinematic still of {character} in {setting}, {action}, warm soft key light from large softbox, geometric light projection on dark wall, shallow depth of field, realistic skin texture, creator studio aesthetic, film grain",
+  "video": "Vertical 9:16 talking-head shot, {character} speaking directly to camera with subtle hand gesture, medium close-up, eye-level, locked-off camera with slight handheld drift, warm soft lighting, blurred studio background with geometric projection, calm serious expression delivering the line: \"{line}\", photorealistic, natural lip sync",
+  "negative": "cartoon, distorted face, extra fingers, warped text, garbled captions, oversaturated colors, harsh flash, watermark, logo, subtitle gibberish, multiple people"
+ },
+ "higgsfield_transfer": "保留14镜节奏、工作室场景、大字关键词、录制UI图形和口播+插入结构；主题由教程改为观点独白，配乐改Lo-fi，去掉快门音效与评论CTA，屏幕录制换成AI聊天界面。",
+ "difficulty": "medium — 难点在角色跨镜头一致性、自然口型同步、大字字幕排版与屏幕UI细节，以及多景别多动作的连贯表演",
+ "_id": "community-c685d8ca",
+ "_kind": "presets",
+ "_source": {
+  "title": "Orbit Studio Reel",
+  "title_zh": "环绕影棚短片",
+  "description": "Combine multi-shot footage with an orbital camera arc and smooth zoom transitions to create dynamic talking-head videos.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 38.4s, 14 镜, 平均 2.74s/镜, 20.3 切/分",
+  "generated": "600x1066, 35.2s, 14 镜, 平均 2.51s/镜, 22.2 切/分"
+ },
+ "_preset": {
+  "title": "Orbit Studio Reel",
+  "title_zh": "环绕影棚短片",
+  "description": "Combine multi-shot footage with an orbital camera arc and smooth zoom transitions to create dynamic talking-head videos.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 38,
+  "has_script": true
+ }
+}

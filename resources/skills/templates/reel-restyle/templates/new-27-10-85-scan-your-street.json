@@ -1,0 +1,130 @@
+{
+ "format": "真人口播演示+AI界面录屏+动态粗体字幕 的教程式产品能力展示短视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "反常识钩子（无需传统工具即可完成效果）→三项能力并列展示（主效果/时间变化/物体移除）→工具身份揭示→操作三步法（丢入素材/给参考/自动生成）→效率金句→引导评论CTA；槽位：核心任务、时间变换、移除对象、AI工具名、宿主软件、参考风格",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用'无需X即可Y'制造反常识冲击，直接展示成果",
+   "script_rule": "You can now {核心任务} like this, without {传统麻烦手段} a single {单位}.",
+   "visual_rule": "角色在真实场景中面向镜头行走或站立，手持跟拍中近景，直接展示最终效果画面"
+  },
+  {
+   "name": "能力扩展1：时间变换",
+   "purpose": "展示第二项能力，画面同步做白天到夜晚的变化",
+   "script_rule": "But I can also {改变时间/环境属性},",
+   "visual_rule": "同机位同角色，场景光线从白天硬光切到蓝调时刻冷光，路灯亮起"
+  },
+  {
+   "name": "能力扩展2：物体移除",
+   "purpose": "展示第三项能力，画面中指定物体消失",
+   "script_rule": "or I can simply {移除动作} the {对象} from {场景}.",
+   "visual_rule": "同机位，背景中指定物体消失，配UI删除提示音"
+  },
+  {
+   "name": "工具揭示",
+   "purpose": "点明AI工具及其运行位置",
+   "script_rule": "This is {AI助手} inside my {宿主软件}.",
+   "visual_rule": "切入暗色软件界面录屏，AI聊天窗口居中，应用图标点缀"
+  },
+  {
+   "name": "操作三步法",
+   "purpose": "用三个短句讲清极简工作流，建立可复制感",
+   "script_rule": "I drop in my {素材}, show it the {参考风格} I like, and it builds everything. 随后列举自动生成的内容：The {元素1}, the {元素2}, the {元素3}, real editable {产物}.",
+   "visual_rule": "软件时间线/图层界面录屏，展示关键帧、轨道自动生成；可切回真人与输入框混合画面"
+  },
+  {
+   "name": "效果回扣",
+   "purpose": "重申场景级编辑同样零手动",
+   "script_rule": "Same with the {对象} itself: {状态A} to {状态B}, {对象} gone, no masks, no keyframes.",
+   "visual_rule": "白天/夜晚画面对照或同角色站在变换后场景中，底部叠加AI提示词输入框"
+  },
+  {
+   "name": "效率金句",
+   "purpose": "用时间对比强化价值",
+   "script_rule": "That's an hour of work in about a minute.",
+   "visual_rule": "角色在夜间室内烛光环境操作笔记本，动态文字环绕"
+  },
+  {
+   "name": "态度金句+CTA",
+   "purpose": "表达创作者主权，引导评论获取指南",
+   "script_rule": "It does the grunt work, I make mine. If you want my full guide, comment {关键词} and I will send it over.",
+   "visual_rule": "角色低头工作，环绕式动态粗体字幕弧形分散在头部周围，氛围温暖"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称I，年轻男性旁白，语气兴奋、语速快、口语化",
+  "句子短促，多为简单句，每句5-12个词，大量用and/but/or连接的并列短句",
+  "钩子必须用'You can now… without… a single…'句式",
+  "中段能力用'But I can also…, or I can simply…'排比",
+  "操作流程用'I drop in…, show it…, and it builds everything.'三连动词",
+  "必须出现否定排比'no masks, no keyframes'类短语",
+  "必须有时间对比金句：'That's an hour of work in about a minute.'",
+  "结尾固定态度句'It does the grunt work, I make mine.'",
+  "CTA固定为评论关键词领取完整指南：comment cook（可换词）"
+ ],
+ "words_per_minute": 150,
+ "target_duration_s": 36,
+ "editing": {
+  "avg_shot_s": 4.5,
+  "cut_rule": "原片按口播语句切镜，日/夜场景硬切形成对比，界面录屏作为插入镜头；成片可压缩为3个长镜头承载多段文案",
+  "transitions": "硬切为主，日夜变化用匹配剪辑（同机位光线突变），界面与真人之间直接切入"
+ },
+ "camera": "开场中近景仰拍手持跟拍；其余口播为中景平视固定机位；界面插入镜头为平视固定屏幕录制；结尾中景平视固定",
+ "character_usage": "角色出镜约60%-70%，以中景/中近景为主，面向镜头说话（对镜口播或旁白配合摊手手势）；同一场景需拍白天与蓝调时刻两版；结尾换装白色短袖坐于室内笔记本前；可搭配角色参考图保持形象一致",
+ "settings": [
+  "城市住宅街道（白天晴朗）",
+  "城市住宅街道（蓝调时刻/夜晚，路灯）",
+  "暗色电脑屏幕软件界面",
+  "室内书桌（夜晚，蜡烛、窗帘窗户背景）"
+ ],
+ "lighting_palette": "室外白天：强烈暖调自然硬光、明亮天空；蓝调时刻：冷蓝环境光混合暖黄路灯光，侧前方照明；界面：屏幕自发光、冷色暗背景；结尾室内：蜡烛暖光与冷色弱光混合，低照度氛围光",
+ "medium": "实拍+屏幕录制+混合（真人与AI输入框叠加）",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线大字，关键词用红色半透明粗体；位置随句子变化（左下/上方/右上/底部输入框内）；结尾为环绕头部弧形动态排版；无描边、无emoji",
+  "density": "每屏3-6个词，短句分行排版，局部文字重叠"
+ },
+ "graphics": {
+  "present": true,
+  "style": "橙红色星形应用图标；深色半透明AI提示词输入框+橙红色发送按钮+Higgsfield标识，在举例段叠加于画面底部；剪辑时间线、图层轨道、关键帧点以屏幕录制形式出现；结尾环绕式动态排版文字"
+ },
+ "audio": {
+  "voice": "年轻成年男性，兴奋、快节奏，旁白配音，英语",
+  "music": "轻快/上扬的电子背景音乐",
+  "sfx": "UI音效、轻微点击声、切换与删除提示音"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium shot of {character} standing on a residential city street, {action}, facing camera, relaxed posture with open hands, bright warm daylight, clear blue sky, iron fence and houses in background, cinematic realistic footage, vertical composition",
+  "video": "Medium close-up, {character} {action} while speaking to camera, handheld tracking shot, calm confident expression, {line}, strong warm hard sunlight in daytime / cool blue ambient mixed with warm streetlamp at dusk, realistic urban street, shallow depth, energetic tutorial vibe",
+  "negative": "无人机航拍画面、卡通风格、模糊失焦、多余肢体、文字乱码、过曝、变形面部、静态摆拍感、水印"
+ },
+ "higgsfield_transfer": "保留钩子句式、三项能力排比、AI工具揭示、三步操作法、效率金句与评论CTA及快节奏电子配乐；话题从字幕/后期编辑改为街道扫描3D化，8镜压缩为3长镜，竖屏9:16。",
+ "difficulty": "medium — 难点在同一街道日/夜两版的角色与机位一致性、3D电影感扫描效果、以及界面录屏与真人混合叠加的真实感。",
+ "_id": "new-27-10-85-scan-your-street",
+ "_kind": "presets",
+ "_source": {
+  "title": "Scan Your Street",
+  "title_zh": "扫描你的街道",
+  "description": "A street scanning tutorial that turns real footage into a 3D cinematic scene.",
+  "views": 329738,
+  "likes": 15416,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x450, 36.3s, 8 镜, 平均 4.54s/镜, 11.6 切/分",
+  "generated": "600x1066, 36.0s, 3 镜, 平均 11.99s/镜, 3.3 切/分"
+ },
+ "_preset": {
+  "title": "Scan Your Street",
+  "title_zh": "扫描你的街道",
+  "description": "A street scanning tutorial that turns real footage into a 3D cinematic scene.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 329738,
+  "likes": 15416,
+  "recreates": 7,
+  "duration_seconds": 35.959,
+  "has_script": false
+ }
+}

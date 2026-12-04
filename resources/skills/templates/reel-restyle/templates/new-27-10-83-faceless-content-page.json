@@ -1,0 +1,100 @@
+{
+ "format": "真人口播主播+悬浮竖版画中画+手机界面录屏指引的短教程式教育视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "病毒/收益钩子→承诺简单可复制→3步手机操作演示→轻量收尾→评论关键词领取完整指南；槽位：{爆款对象/收益数字}、{工具入口}、{模板名}、{替换素材}、{CTA关键词}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用正在观看的页面/视频的传播或收益制造好奇，并强调到处都是翻拍",
+   "script_rule": "第一句直接指向画面中的对象，加入具体金额或传播结果；第二句说同类页面/版本随处可见；第三句强调复制很简单",
+   "visual_rule": "角色中近景对镜头口播，上方悬浮2-3张圆角竖版卡片或收益/案例缩略图，形成上下分屏拼贴"
+  },
+  {
+   "name": "操作演示",
+   "purpose": "用手机界面证明操作路径，降低行动门槛",
+   "script_rule": "压缩成3-4个祈使短句：点入口、选模板、替换素材、导出/生成；每句对应一个界面动作",
+   "visual_rule": "插入黑色手机UI或模板播放页，使用红色手绘箭头指向荧光绿按钮；可只保留一个核心模板界面"
+  },
+  {
+   "name": "结果与CTA",
+   "purpose": "展示复刻结果或相关竖版画面，并引导评论领取资料",
+   "script_rule": "先用短句确认完成，再问是否需要完整分步指南，最后明确评论指定关键词并承诺发送PDF/workflow",
+   "visual_rule": "回到角色口播，上方悬浮生成结果或主题相关竖版画中画；画面中央叠加大号评论CTA文字"
+  }
+ ],
+ "script_rules": [
+  "总句数控制在9-11句，每句通常4-10个词，信息密度高",
+  "第一句必须以“This page/video you're looking at right now…”或同构句式直接指向画面",
+  "钩子必须包含具体数字、收益、传播量或时间成本",
+  "操作段全部用祈使句：Tap/Choose/Swap/Press/Export/Generate",
+  "固定口头禅保留“That's literally it.”",
+  "人称以第一人称I和第二人称you为主，语气像朋友分享捷径",
+  "结尾CTA必须是“Comment {关键词} and I'll send you the PDF/workflow.”",
+  "英文口播，避免复杂从句和专业术语，单句尽量一屏可读"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 27.8,
+ "editing": {
+  "avg_shot_s": 9.25,
+  "cut_rule": "口播段保持长镜头稳定，操作说明处切入手机界面，结尾切回角色；画面可通过悬浮卡片变化制造节奏而非频繁换镜",
+  "transitions": "硬切为主，配合界面点击声、切换声效；画中画卡片直接叠入/退出"
+ },
+ "camera": "角色使用中近景、平视、固定机位；手机界面为插入式正面平视录屏或样机展示；无复杂运镜",
+ "character_usage": "角色约占全片70%，均为中近景对镜头说话，不换装、不换主场景；通过上方画中画承载主题素材；角色需做摊手、指向、OK手势等解释性动作",
+ "settings": [
+  "夜间室内直播间/书房",
+  "深色墙面、置物架、木质窗帘、电竞椅、桌面麦克风",
+  "紫色氛围灯环境",
+  "手机应用黑色界面",
+  "白色或浅灰纹理背景上的手机样机展示"
+ ],
+ "lighting_palette": "人物以正面柔光保证面部清晰，搭配紫色或粉紫色霓虹侧逆光/轮廓光；手机界面为高对比自发光，外部展示用柔和棚拍白光；整体暗背景、紫粉氛围色、荧光绿UI点缀",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线大字，常配黑色圆角半透明底板或深色阴影；金额和CTA居中，界面标签沿用APP字体；未见逐词高亮或emoji",
+  "density": "口播重点句约4-10个词一屏；界面内仅保留短标签和按钮文字"
+ },
+ "graphics": {
+  "present": true,
+  "style": "圆角竖版缩略图、黑色半透明收益卡、上下分屏/画中画、红色粗手绘箭头、荧光绿高亮按钮；主要在钩子、操作指引和结尾CTA出现"
+ },
+ "audio": {
+  "voice": "年轻男性，英语，兴奋、自信、可信，语速较快，单人旁白或口播",
+  "music": "轻快、有节奏感的电子背景音乐，音量低于人声",
+  "sfx": "手机点击声、界面切换声、提示音、轻微转场音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical medium close-up of {character}, speaking directly to camera with an open-hand gesture, sitting at a desk with a microphone in {setting}, dark room with purple neon rim light and soft frontal fill, floating rounded vertical video cards and UI cards above, realistic social media tutorial style, sharp focus",
+  "video": "Medium close-up, static eye-level shot of {character} talking confidently to camera while {action}, subtle hand gestures and natural lip movement, indoor studio with soft frontal key light and purple neon side-backlight, floating rounded picture-in-picture clips above, realistic vertical tutorial footage. Voiceover line: {line}",
+  "negative": "cartoon, distorted face, extra fingers, unstable microphone, unreadable text, messy subtitles, harsh overexposure, shaky camera, wide landscape framing, low-resolution UI, watermark"
+ },
+ "higgsfield_transfer": "保留口播主播、悬浮画中画、三步手机操作、短句节奏和评论领PDF；改为无脸页面主题，弱化录屏步骤，强化收益钩子与模板CTA。",
+ "difficulty": "medium — 角色口播和紫调直播间较易复刻，难点是手机UI、手绘箭头、收益卡与画中画的清晰合成及口型同步。",
+ "_id": "new-27-10-83-faceless-content-page",
+ "_kind": "presets",
+ "_source": {
+  "title": "Faceless Content Page",
+  "title_zh": "无脸出镜内容页",
+  "description": "An AI content tutorial about creating and growing a faceless page.",
+  "views": 89714,
+  "likes": 804,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 26.9s, 5 镜, 平均 5.39s/镜, 8.9 切/分",
+  "generated": "600x1066, 27.8s, 3 镜, 平均 9.25s/镜, 4.3 切/分"
+ },
+ "_preset": {
+  "title": "Faceless Content Page",
+  "title_zh": "无脸出镜内容页",
+  "description": "An AI content tutorial about creating and growing a faceless page.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 89714,
+  "likes": 804,
+  "recreates": 7,
+  "duration_seconds": 27.752,
+  "has_script": false
+ }
+}

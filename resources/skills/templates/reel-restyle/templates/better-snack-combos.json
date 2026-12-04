@@ -1,0 +1,95 @@
+{
+ "format": "真人口播+大标题花字+装饰贴纸 的三点升级清单短视频",
+ "archetype": "listicle",
+ "structure_pattern": "钩子开场→3组「熟悉搭配+1个升级配料」逐条展开→强化肯定句→关注CTA；槽位：{搭配1基底}{升级配料1}{感受1}、{搭配2基底}{升级配料2}{感受2}、{搭配3基底}{升级配料3}{感受3}、{账号领域}",
+ "beats": [
+  {
+   "name": "开场钩子+第1组",
+   "purpose": "用熟悉组合建立共鸣，抛出第一个升级方案留住观众",
+   "script_rule": "先念「{基底1}」，再用反问/肯定承认它本来就好，最后「Add {配料1} + 感官化结果」",
+   "visual_rule": "角色趴卧床上中近景正对镜头口播，配大号主题标题字与装饰贴纸"
+  },
+  {
+   "name": "第2、3组升级",
+   "purpose": "连续给出剩余搭配，节奏加快形成清单感",
+   "script_rule": "每组三拍：报基底→承认本来不错/cute/classic→加1种配料+一句场景化感受（summer/vacation类比喻）",
+   "visual_rule": "保持同机位口播，可换手势或插入拼贴背景做视觉变化，标题随主题换色换字"
+  },
+  {
+   "name": "结尾CTA",
+   "purpose": "引导关注",
+   "script_rule": "短句肯定（Even better）+「Don't forget to follow for more {领域}」",
+   "visual_rule": "角色微笑看镜头，居中粉色泡泡体Follow字，四周鸡蛋花/小花贴纸"
+  }
+ ],
+ "script_rules": [
+  "总3个条目，每条=熟悉配对+1个简单升级配料",
+  "每条三句话结构：点出配对→承认它本来就好→加入配料后变成更高级/场景化体验",
+  "句子短，5-12词为主，口语化，第二人称对话感",
+  "用right?/Honestly/Already a classic等口头语制造亲切节奏",
+  "升级结果用感官或场景比喻：tastes expensive / summer on a plate / like a vacation",
+  "结尾固定CTA：Don't forget to follow for more + 主题名词",
+  "英语旁白，无人称代词堆砌，轻快热情"
+ ],
+ "words_per_minute": 155,
+ "target_duration_s": 22,
+ "editing": {
+  "avg_shot_s": 7.3,
+  "cut_rule": "按清单条目切镜，约每6-7秒一镜；条目内不切，靠花字变化区分",
+  "transitions": "硬切为主，可配合背景拼贴/花字弹出做视觉切换"
+ },
+ "camera": "中近景、平视、固定机位，人物趴卧或靠坐在床上正对镜头",
+ "character_usage": "角色全程出镜（约100%），同一人、同一服装、同一场景；中近景，对镜头说话；不换装，仅姿势/手势变化，结尾可坐起微笑",
+ "settings": [
+  "卧室床铺，软包床头、暖棕墙面、壁灯、花束，居家温馨氛围"
+ ],
+ "lighting_palette": "柔和暖调散射光，正面补光、阴影弱，色温偏暖；可局部用明亮冷调拼贴背景制造对比",
+ "medium": "混合（实拍人物为主，可叠加静态背景合成）",
+ "captions": {
+  "present": true,
+  "style": "底部白色无衬线字幕居中；上方大号主题词用粗衬线/粗无衬线立体字+手写花体副标题，随条目换色（米白红阴影/橙色/粉色泡泡体）",
+  "density": "每屏3-6词，跟随口播分句出现"
+ },
+ "graphics": {
+  "present": true,
+  "style": "角落固定小字栏目标签；标题旁叠加发光小花、鸡蛋花、蕾丝纸垫蝴蝶结、蓝天白云拼贴等甜美贴纸，条目切换和CTA时出现"
+ },
+ "audio": {
+  "voice": "年轻女声，轻快热情、语速较快，旁白感、自然口语",
+  "music": "轻快活泼的Lo-fi/流行背景音乐，低音量垫底",
+  "sfx": "无或极轻"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up of {character} lying prone on a cozy bed, facing camera, {action}, soft warm bedroom with upholstered headboard and flowers, warm diffused lighting, vertical 9:16, realistic lifestyle photo",
+  "video": "Locked-off medium close-up, eye-level, {character} lying on bed talking directly to camera, lipsyncing line '{line}', gentle hand gesture, warm soft frontal lighting, cozy bedroom, natural lively expression, static camera, vertical",
+  "negative": "换脸, 多人, 夸张运镜, 冷硬强光, 复杂背景, 字幕乱码, 肢体变形, 卡通渲染"
+ },
+ "higgsfield_transfer": "保留：固定中近景口播、三点升级结构、大花字+贴纸、Follow CTA与Lo-fi女声。改动：角色场景换为橄榄绿毛衣夜间卧室，条目重排并加拼贴背景，语速更快。",
+ "difficulty": "medium — 固定机位口播易实现，难点在花字/贴纸风格还原、长段唇形同步与三处条目节奏一致",
+ "_id": "better-snack-combos",
+ "_kind": "presets",
+ "_source": {
+  "title": "Better Snack Combos",
+  "title_zh": "更棒的零食搭配",
+  "description": "Three familiar snack pairings upgraded with one simple ingredient.",
+  "views": 854159,
+  "likes": 40876,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 23.3s, 2 镜, 平均 11.63s/镜, 2.6 切/分",
+  "generated": "600x1066, 21.8s, 3 镜, 平均 7.27s/镜, 5.5 切/分"
+ },
+ "_preset": {
+  "title": "Better Snack Combos",
+  "title_zh": "更棒的零食搭配",
+  "description": "Three familiar snack pairings upgraded with one simple ingredient.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 854159,
+  "likes": 40876,
+  "recreates": 20,
+  "duration_seconds": 21.801693,
+  "has_script": true
+ }
+}

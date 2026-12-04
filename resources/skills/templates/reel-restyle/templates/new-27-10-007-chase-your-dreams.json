@@ -1,0 +1,100 @@
+{
+ "format": "真人口播单镜头+极简白色关键词字幕 的短句励志独白短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "对仗式两句钩子→核心行动号召长句（含最高级形容词）→鼓励式收尾金句；槽位：{主题名词}、{对立行动}、{最高级目标}、{每日行动}、{结尾鼓励}",
+ "beats": [
+  {
+   "name": "钩子句1",
+   "purpose": "用短促判断句抛出主题中的负面/对立面，抓住注意",
+   "script_rule": "4词以内短句，'X is Y'结构，点出topic中的障碍（如doubt）",
+   "visual_rule": "固定中近景，角色面向镜头，弱光，神情专注开始说话"
+  },
+  {
+   "name": "钩子句2",
+   "purpose": "与句1对仗，引出正面行动，建立张力",
+   "script_rule": "4词以内短句，与句1同构（X is louder比较级），点出topic中的解法（如work）",
+   "visual_rule": "同一机位同一景别，角色持续对镜说话，可有轻微手势"
+  },
+  {
+   "name": "核心论点",
+   "purpose": "给出全片最具体的行动指令，是主题的完整表达",
+   "script_rule": "10-14词的并列祈使长句，含最高级（biggest）+两个行动（chase...and give...），覆盖topic全部要点",
+   "visual_rule": "角色做强调手势（竖拇指/指向上），字幕在画面左侧随词出现"
+  },
+  {
+   "name": "收尾金句",
+   "purpose": "以第二人称直接鼓励，留下情绪落点",
+   "script_rule": "3-4词，'You can + 动词'式直接鼓励（You can win / You can do this）",
+   "visual_rule": "角色坚定注视镜头，手势收住，情绪定格；末尾留约1秒静默黑感"
+  }
+ ],
+ "script_rules": [
+  "全片仅4句，总词数约20-24词",
+  "前两句必须是3-4词的极短对仗句，用一般现在时判断句",
+  "第三句为全片最长句，必须含一个最高级形容词（biggest）和并列祈使结构",
+  "结尾必须是第二人称'You can...'鼓励句，无外部CTA、无关注引导",
+  "全程第二人称/祈使语气，坚定激励，不讲故事不举例子",
+  "英语；句子之间留0.8-1.2秒停顿制造节奏"
+ ],
+ "words_per_minute": 95,
+ "target_duration_s": 14,
+ "editing": {
+  "avg_shot_s": 14.3,
+  "cut_rule": "全片零切镜，单镜头到底，仅靠句间停顿和字幕节奏分段",
+  "transitions": "无转场"
+ },
+ "camera": "中近景（胸部以上）、平视机位、完全固定，人物居中偏右、面向镜头",
+ "character_usage": "角色100%出镜，单一中近景，全程直视镜头说话，不换装不换场景；可有一只手做简单强调手势（指天、竖拇指）",
+ "settings": [
+  "夜间昏暗的室内居家空间：素色墙面、深色沙发、低矮家具，背景可有小生活化道具（毛绒玩具）"
+ ],
+ "lighting_palette": "低照度弱光、夜间氛围；正面或前侧方微弱柔光/柔和硬调光，人物面部一侧有明显阴影，整体暗沉、阴影浓重，色温偏冷",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线字体，关键词全大写加粗且字号更大（如BIGGEST），其余词纤细小写，无描边无底板无emoji，固定位于画面左侧",
+  "density": "每屏仅显示当前句中的1-3个词或一个关键词组，随口播逐句/逐短语切换，不全句铺满"
+ },
+ "graphics": {
+  "present": false,
+  "style": "无任何叠加图形、贴纸或涂鸦"
+ },
+ "audio": {
+  "voice": "男性青年/低沉嗓音，坚定激励、有信念感，语速缓慢到适中（约95词/分），旁白式 delivery",
+  "music": "史诗感/励志感背景音乐，管弦乐或带节奏感的激励配乐，情绪随收尾推上去",
+  "sfx": "无音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up shot, eye level, {character} facing camera and speaking, one hand raised with an emphatic gesture, focused determined expression, dim nighttime indoor {setting}, dark couch and plain wall in background, very low-key moody lighting, weak soft frontal light, deep shadows, cold color temperature, realistic live action, vertical 9:16, photorealistic",
+  "video": "Locked-off static medium close-up, eye level, {character} talking directly to camera with subtle emphatic hand gestures and sincere determined facial expression, lipsyncing the line '{line}', single continuous take, no camera movement, dark low-light interior at night, soft directional key light from front-side casting shadow on one side of the face, cold muted tones, cinematic realistic footage, vertical 9:16",
+  "negative": "bright lighting, daylight, colorful saturated background, camera movement, zoom, cuts, multiple shots, text overlays baked in, subtitles, cartoon, distorted face, extra fingers, busy background, smiling/laughing, casual sloppy posture"
+ },
+ "higgsfield_transfer": "保留：单镜到底、中近景对镜口播、夜间弱光冷调、左侧白字关键词字幕、四句励志结构与最高级金句、男声+励志配乐。改动：角色服装道具与手势、具体台词按新topic重写、配乐由管弦乐改为节奏型。",
+ "difficulty": "easy",
+ "_id": "new-27-10-007-chase-your-dreams",
+ "_kind": "presets",
+ "_source": {
+  "title": "Chase Your Dreams",
+  "title_zh": "追逐你的梦想",
+  "description": "A short motivational monologue with expressive captions.",
+  "views": 622736,
+  "likes": 20727,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 14.2s, 1 镜, 平均 14.2s/镜, 0.0 切/分",
+  "generated": "600x1066, 14.3s, 1 镜, 平均 14.33s/镜, 0.0 切/分"
+ },
+ "_preset": {
+  "title": "Chase Your Dreams",
+  "title_zh": "追逐你的梦想",
+  "description": "A short motivational monologue with expressive captions.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 622736,
+  "likes": 20727,
+  "recreates": 3,
+  "duration_seconds": 14.335,
+  "has_script": false
+ }
+}

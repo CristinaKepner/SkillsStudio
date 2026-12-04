@@ -1,0 +1,318 @@
+{
+ "logline": "福岛第一核电站事故中，一名坚信电站能扛住灾难的资深工程师，在海啸、断电与冷却失效接连发生后被迫直面失控现实。",
+ "theme": "技术自信在极端自然灾难面前的崩塌，以及责任、恐惧与求生压力下的人性反应。",
+ "pov": "以资深工程师为核心的限制性第三人称视角，穿插控制室群像与反应堆危机插入镜头。",
+ "structure": [
+  {
+   "act": "序幕/危机铺垫",
+   "t0": 0,
+   "t1": 14.6,
+   "beat": "浑浊海底与翻涌泥沙以抽象意象暗示海啸、淹没与灾变。",
+   "emotion": "阴冷、不安、未知"
+  },
+  {
+   "act": "第一幕/应急响应",
+   "t0": 14.6,
+   "t1": 29.8,
+   "beat": "工程师在控制室下令启动应急柴油发电机并维持冷却，温度仍在上升。",
+   "emotion": "紧张、强作冷静"
+  },
+  {
+   "act": "第一幕转折/海啸冲击",
+   "t0": 29.8,
+   "t1": 92.2,
+   "beat": "人员短暂信任设备，随即海啸警报与冲击引发恐慌，有人想回家寻找家人。",
+   "emotion": "由短暂安心转为惊恐、撕裂"
+  },
+  {
+   "act": "第二幕/灾难后果",
+   "t0": 92.2,
+   "t1": 122.4,
+   "beat": "工程师半淹在浑浊舱室水中挣扎，灾变已造成空间淹没与人员受困。",
+   "emotion": "窒息、痛苦、无力"
+  },
+  {
+   "act": "第二幕推进/冷却危机",
+   "t0": 122.4,
+   "t1": 164.3,
+   "beat": "湿脸工程师紧盯设备，控制室反复确认冷却下降，命令切换应急给水。",
+   "emotion": "高度专注、濒临崩溃"
+  },
+  {
+   "act": "高潮/电源丧失",
+   "t0": 164.3,
+   "t1": 182,
+   "beat": "应急电源最终失效，工程师在黑暗与应急光束中露出震惊恐惧。",
+   "emotion": "恐惧、绝望、信念崩塌"
+  },
+  {
+   "act": "终局意象/技术灾难显影",
+   "t0": 182,
+   "t1": 194.1,
+   "beat": "燃料棒或控制棒组件穿过水面，蒸汽与气泡强化反应堆失控风险。",
+   "emotion": "冷峻、危险、不可逆"
+  },
+  {
+   "act": "片尾制作界面（非剧情）",
+   "t0": 194.1,
+   "t1": 202.1,
+   "beat": "软件参数界面显示变形宽银幕镜头与f/1.4光圈，属于制作信息插入。",
+   "emotion": "抽离、元叙事"
+  }
+ ],
+ "motifs": [
+  "浑浊水体与气泡：海啸侵入、窒息感和失控污染的具象化",
+  "仪表盘与控制面板：技术秩序与人工控制的象征",
+  "安全帽、眼镜与蓝色工装：工程师身份及理性专业形象",
+  "水珠、汗水与湿脸：压力、恐惧和灾难逼近的身体反应",
+  "应急灯、手电光束与黑暗：电源失效后仅存的脆弱控制",
+  "燃料棒、蒸汽与金属反光：核危机核心及不可见威胁的可视化"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "资深工程师/主角",
+   "look": "东亚年长男性，细框眼镜，白色安全帽，蓝色工装，胸袋或帽上可有红色四瓣标志，面部常带汗水与水珠"
+  },
+  {
+   "id": "c2",
+   "role": "年轻女性工作人员",
+   "look": "戴白色安全帽，穿核电站工装，神情紧张，与工程师相邻并担忧家人安危"
+  },
+  {
+   "id": "c3",
+   "role": "控制室同事群像",
+   "look": "多名戴安全帽、穿蓝色或深色工装的核电站人员，围绕仪表盘紧急沟通"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "浑浊海底或水下抽象空间，冷绿散射光、泥沙翻涌、远处废墟状黑影"
+  },
+  {
+   "id": "l2",
+   "desc": "核电站中央控制室，仪表盘密集，橙红电子屏与冷绿控制面板交错"
+  },
+  {
+   "id": "l3",
+   "desc": "昏暗工业设施内部与走廊，暖黄弱光、背景虚化、人员疏散"
+  },
+  {
+   "id": "l4",
+   "desc": "被海水或事故水淹没的舱室，水体浑浊，漂浮颗粒与气泡密布"
+  },
+  {
+   "id": "l5",
+   "desc": "潮湿窗边或设备观察位，室外灰蓝阴冷，玻璃与镜片布满水珠"
+  },
+  {
+   "id": "l6",
+   "desc": "停电后的黑暗厂房或控制室，应急灯/手电形成硬光束与烟雾体积光"
+  },
+  {
+   "id": "l7",
+   "desc": "反应堆乏燃料池或工业水槽，金属燃料棒穿过水面，蒸汽弥漫"
+  },
+  {
+   "id": "l8",
+   "desc": "视频生成软件黑色UI参数界面，仅作为片尾制作信息，不属于故事空间"
+  }
+ ],
+ "visual_style": {
+  "aspect": "1120x480，约2.33:1宽画幅",
+  "medium": "实拍感3D动画，人物与工业环境高度写实，末镜为屏幕录制UI",
+  "lighting": "低照度工业照明；冷绿仪表光、橙红警示光、暖黄应急光与黑暗高反差交替，水下为浑浊散射光",
+  "palette": "冷灰蓝、工业青绿、警示橙红、昏黄、暗黑色，金属银灰与蒸汽白点缀",
+  "lens": "以中长焦固定镜头为主，浅景深虚化背景；末镜界面标注Anamorphic与f/1.4，整体追求变形宽银幕压缩感",
+  "texture": "数字写实基底，配合潮湿反光、水雾、颗粒、泥沙、蒸汽与轻微胶片质感"
+ },
+ "editing": {
+  "avg_shot_s": 25.26,
+  "rhythm": "长镜头慢压为主，前中段通过对白密度制造紧张，第3镜超长持续形成恐慌延宕，末镜突然抽离",
+  "transitions": "以固定镜头间硬切为主，水下、湿脸、燃料棒等意象通过水与反光形成视觉连接；末镜从剧情空间切到软件UI"
+ },
+ "sound": {
+  "narration": "无独立旁白，依靠多人日语对白推进事故信息与情绪变化",
+  "music": "前段为紧张灾难管弦乐并逐渐加速，后段混入悬疑电子音效；淹没段转为沉重Trap节拍、失真贝斯与强鼓点",
+  "sfx": "海啸轰鸣、爆炸、撞击、警报、奔跑脚步、人群嘈杂、沉重呼吸、机械运转、水流、水下气泡、低频轰鸣"
+ },
+ "production_guess": "Seedream 5.0 Pro承担多数写实人物与工业场景关键帧；GPT Image 2.0/2.5补充控制室、水下和反应堆画面；Seedance 2.5负责主要图生视频与镜头运动；Nano Banana Pro用于少量关键帧修正或风格统一；Higgsfield Genjutsu - Object Swap用于局部对象替换，如标识、设备或界面元素；Seedream 4.5仅占极少比例，可能用于早期测试帧。",
+ "craft_lessons": [
+  "用抽象水下序幕先给威胁，再进入具体危机",
+  "固定长镜让演员表情和对白承担压力累积",
+  "冷暖仪表光直接外化系统状态与心理紧张",
+  "关键技术名词通过短促问答形成信息递进",
+  "用水、汗水、蒸汽把看不见的核威胁身体化",
+  "高潮不给全景爆炸，而给恐惧面孔更有压迫感",
+  "片尾UI应标记为制作信息，避免误判剧情类型"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "适合验证水下体积光、泥沙粒子、低能见度与抽象灾难氛围"
+  },
+  {
+   "k": 2,
+   "why": "适合验证控制室群像、冷暖UI光比及字幕叙事效率"
+  },
+  {
+   "k": 4,
+   "why": "适合验证半水下人物挣扎、气泡、浑浊介质和窒息感"
+  },
+  {
+   "k": 6,
+   "why": "适合验证单束硬光、黑暗空间、汗水细节与恐惧表演"
+  },
+  {
+   "k": 7,
+   "why": "适合验证金属燃料棒、水面分离、蒸汽和强反光特效"
+  },
+  {
+   "k": 8,
+   "why": "适合复刻非剧情UI插入，用于区分制作片尾与正片类型"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "Cinematic realistic 3D film still, [CHARACTER/SUBJECT], [LOCATION], [ACTION/EXPRESSION], detailed industrial nuclear power plant environment, volumetric haze, water droplets and sweat, cold teal instrument lights vs amber warning lights, dark shadows, anamorphic widescreen composition, shallow depth of field, grounded disaster drama, high detail, 2.33:1",
+  "video": "Slow restrained camera [static/slow push-in], [CHARACTER/SUBJECT] performs [ACTION], water particles drifting, alarm lights flickering, subtle handheld tension, dust and steam in volumetric light, realistic cloth and hair motion, cinematic disaster atmosphere, natural micro-expressions, no exaggerated camera movement, anamorphic widescreen, 24fps filmic motion",
+  "negative": "cartoon, anime, fantasy architecture, modern smartphone in period scene, clean dry skin, oversaturated colors, comedic expression, extra fingers, malformed hands, distorted face, floating props, illogical machinery, text watermark except festival logo, sudden genre change"
+ },
+ "_id": "fukushima",
+ "_kind": "films",
+ "_source": {
+  "title": "Fukushima",
+  "title_zh": null,
+  "description": "At Fukushima Daiichi, a veteran engineer believes the plant can withstand the disaster — until the catastrophe proves otherwise.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "1120x480, 202.1s, 8 镜, 平均 25.26s/镜, 2.1 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 14.645,
+   "shot_size": "大远景",
+   "angle": "水下平视",
+   "camera_guess": "固定",
+   "subject": "浑浊海底与被搅动的泥沙，远处有模糊海藻和废墟状黑影",
+   "action": "大量泥沙在水中翻涌扩散，水体能见度低",
+   "setting": "海底/水下环境，时间不明，阴冷浑浊",
+   "lighting": "水下散射冷绿光，光线昏暗柔和",
+   "palette": "青绿色、灰褐、暗黑色",
+   "role": "钩子/危机铺垫"
+  },
+  {
+   "k": 2,
+   "t0": 14.645,
+   "t1": 29.77,
+   "shot_size": "近景",
+   "angle": "侧面平视",
+   "camera_guess": "固定",
+   "subject": "戴细框眼镜、穿蓝色工装的东亚男性，背景是仪表盘控制室",
+   "action": "男性侧脸紧张开口下令，背景人员处于工作状态",
+   "setting": "核电站或工业控制室，室内，紧急状态",
+   "lighting": "低照度室内光，背景橙红色电子屏冷绿控制面板形成冷暖对比",
+   "palette": "暗绿、蓝灰、橙红、肤色",
+   "role": "论点/危机指令"
+  },
+  {
+   "k": 3,
+   "t0": 29.77,
+   "t1": 92.187,
+   "shot_size": "特写",
+   "angle": "侧面平视",
+   "camera_guess": "固定",
+   "subject": "戴白色安全帽和眼镜的男性，与另一名戴安全帽的女性/年轻人员相邻",
+   "action": "两人神情凝重，男性侧脸说话，女性目光紧张望向前方",
+   "setting": "工业设施内部，暖黄昏暗环境",
+   "lighting": "暖黄色弱侧光，背景虚化，人物面部有明显阴影",
+   "palette": "暗黄、肤色、白色、蓝灰",
+   "role": "情绪升级"
+  },
+  {
+   "k": 4,
+   "t0": 92.187,
+   "t1": 122.395,
+   "shot_size": "中近景",
+   "angle": "侧面平视",
+   "camera_guess": "固定",
+   "subject": "穿蓝色工装的男性半躺在浑浊水中，脸部朝上",
+   "action": "男性在水中喘息或挣扎，气泡和颗粒漂浮，手臂向左侧伸展",
+   "setting": "被水淹没的昏暗舱室内，应急事故现场",
+   "lighting": "昏黄浑浊的水下/半水下光线，能见度低",
+   "palette": "黄褐色、暗绿、蓝灰",
+   "role": "情绪/灾难后果"
+  },
+  {
+   "k": 5,
+   "t0": 122.395,
+   "t1": 164.312,
+   "shot_size": "大特写",
+   "angle": "侧面近距平视",
+   "camera_guess": "推",
+   "subject": "戴白色安全帽、细框眼镜的男性脸部局部，镜片和脸上布满水珠",
+   "action": "男性凝神望向窗外或设备方向，神情紧绷，水珠附着在镜片上",
+   "setting": "潮湿工业设施/窗边，室外呈阴冷灰蓝色",
+   "lighting": "窗外冷灰柔光与室内暗部对比，面部湿润反光",
+   "palette": "冷灰、蓝黑、肤色、白色",
+   "role": "情绪聚焦"
+  },
+  {
+   "k": 6,
+   "t0": 164.312,
+   "t1": 182.02,
+   "shot_size": "中景",
+   "angle": "平视略仰",
+   "camera_guess": "固定",
+   "subject": "戴白色安全帽、穿蓝色工装的年长男性，安全帽和胸袋有红色四瓣标志",
+   "action": "男性站在黑暗空间中，满脸汗水，震惊或恐惧地望向前方",
+   "setting": "停电或昏暗的工业厂房/控制室，夜间或应急照明状态",
+   "lighting": "右侧强手电/应急灯光形成硬光与烟雾光束，背景大面积黑暗",
+   "palette": "深蓝灰、黑色、白色、红色、暖黄光",
+   "role": "情绪高潮"
+  },
+  {
+   "k": 7,
+   "t0": 182.02,
+   "t1": 194.062,
+   "shot_size": "特写",
+   "angle": "低角度平视/半水下视角",
+   "camera_guess": "推",
+   "subject": "核反应堆燃料棒或控制棒组件从水中升起/浸没",
+   "action": "金属棒体穿过水面，蒸汽弥漫，水中气泡不断上浮",
+   "setting": "反应堆乏燃料池或工业水槽内部，潮湿高温",
+   "lighting": "冷硬顶侧光照射金属与蒸汽，水面反光强烈",
+   "palette": "黑灰、金属银、冷绿、白色蒸汽",
+   "role": "关键事件/技术危机展示"
+  },
+  {
+   "k": 8,
+   "t0": 194.062,
+   "t1": 202.103,
+   "shot_size": "插入",
+   "angle": "正面平视",
+   "camera_guess": "固定",
+   "subject": "视频生成软件的镜头/镜头风格参数选择界面",
+   "action": "界面展示镜头与光圈选项，当前选中变形宽银幕镜头和f/1.4大光圈",
+   "setting": "黑色软件UI界面，无具体故事空间",
+   "lighting": "界面暗底，按钮微弱灰色光，选中项黄绿色描边",
+   "palette": "黑色、深灰、白色、黄绿色",
+   "role": "转场/制作说明"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   9
+  ],
+  "t0": 202.103,
+  "dist": [
+   93,
+   153,
+   1
+  ]
+ }
+}

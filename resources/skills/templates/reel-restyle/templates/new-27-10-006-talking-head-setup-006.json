@@ -1,0 +1,111 @@
+{
+ "format": "真人口播+逐词小写字幕+鱼眼暗角+产品特写大标题 的三点清单式随身装备推荐视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识钩子（这是我每次X背后的装备，比你想的更简单/便宜）→ 3件物品逐条展开（点名产品→我喜欢它因为…个人化利益点→使用场景示范）→ 一句话总结收尾；槽位：主题场景X、3件物品名、每件的核心卖点与使用场景",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用一句话建立主题并制造'比想象简单/便宜'的反差期待",
+   "script_rule": "This is the {X} behind every {场景} I {动作}, and it's way {形容词} than you think.",
+   "visual_rule": "可先0.1s环境空镜，随即角色在长椅/街边以鱼眼广角贴近镜头自拍说话，微笑、伸手靠近镜头"
+  },
+  {
+   "name": "物品1",
+   "purpose": "点名第一件物品并给出具体利益点",
+   "script_rule": "First, we got {物品}. I love this thing because {卖点1}, and it {卖点2}, so I'm never {痛点}, like this.",
+   "visual_rule": "行走/站立口播（俯拍鱼眼）→ 产品特写（手持居中、背景虚化、上方大标题）→ 回到巷道口播竖拇指"
+  },
+  {
+   "name": "物品2",
+   "purpose": "过渡并讲第二件物品",
+   "script_rule": "Then I just use {物品}. I love these because they're {两个短形容词}, and {具体利益场景}.",
+   "visual_rule": "低角度仰拍自拍口播转场→产品捏持特写大标题→仰拍口播解释"
+  },
+  {
+   "name": "物品3",
+   "purpose": "以'last but not least'引出第三件并强化情绪",
+   "script_rule": "And last but not least, {物品}. I love this little thing because {使用流程式卖点，3个短句递进}.",
+   "visual_rule": "俯拍弯腰摊手引出→产品特写大标题→近距离强表情/说唱式口播，手势放大"
+  },
+  {
+   "name": "总结收尾",
+   "purpose": "收束全片，回扣钩子",
+   "script_rule": "That's it, super simple, and it makes every {场景} {更好的结果}.",
+   "visual_rule": "低角度全景/仰拍展示完整穿搭与环境，角色摊手仰头，字幕收尾"
+  }
+ ],
+ "script_rules": [
+  "总词数约85-95词，分成3件物品的清单结构",
+  "第一人称I口播，语气热情兴奋、像朋友安利，语速较快",
+  "钩子固定句式'This is the… behind every…, and it's way… than you think'",
+  "每件物品用'First / Then / Last but not least'点名，再用'I love this thing/these because…'给理由",
+  "理由要具体、场景化、带个人痛点（抢插座、航司丢行李、机场买水）",
+  "结尾固定'That's it, super simple, and it…'回扣主题，无硬CTA",
+  "句子短，多用and/so/because连推，口语化（hella, little thing, like this）"
+ ],
+ "words_per_minute": 160,
+ "target_duration_s": 34,
+ "editing": {
+  "avg_shot_s": 2.83,
+  "cut_rule": "口播段与产品特写交替快切；每件物品=口播引入→产品特写→口播解释，约19切/分",
+  "transitions": "硬切为主，靠机位高低变化（俯拍↔仰拍）和景别跳切制造节奏，无特效转场"
+ },
+ "camera": "口播以鱼眼/超广角手持自拍为主，中近景，俯拍与低角度仰拍交替；产品镜头为平视固定特写、居中构图、轻微推近、浅景深",
+ "character_usage": "角色出镜约75%，全程对镜头说话；同一套穿搭贯穿，在长椅、后巷、路口、砖墙、巷道等多个相邻场景间移动；产品特写仅露手",
+ "settings": [
+  "阴天雨后的红砖老街巷",
+  "公寓旁长椅",
+  "狭窄后巷（消防梯、空调外机）",
+  "潮湿石板/铺砖人行道",
+  "红砖建筑路口"
+ ],
+ "lighting_palette": "阴天柔和漫射自然光，冷灰色调、低反差、无硬阴影；产品特写背景偏暖色虚化，面部受光均匀",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线小写，无描边，位置随画面在胸前/左下/左侧移动；个别词带运动模糊或虚化；产品名用超大白色大写标题+下行小字（关键词手写斜体）",
+  "density": "每屏1-3个词，跟随口播逐词/逐短语出现"
+ },
+ "graphics": {
+  "present": true,
+  "style": "鱼眼镜头圆形暗角边框贯穿口播镜头；产品特写无暗角，改用上方超大粗体产品名+小字卖点说明；无emoji、无手绘涂鸦"
+ },
+ "audio": {
+  "voice": "青年男性，单人英语口播，热情兴奋、语速较快、带说唱式节奏感",
+  "music": "轻快活泼的电子/流行背景音乐，垫底不压人声",
+  "sfx": "无明显音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "{character} in a streetwear layered outfit, sitting/standing in a wet red-brick old-town alley on an overcast day, talking to camera, fisheye wide-angle selfie, circular vignette, soft diffused daylight, cold gray tone, photorealistic, vertical 9:16",
+  "video": "{character} speaking the line \"{line}\" directly to camera in a damp red-brick alley, medium close-up, handheld fisheye wide-angle selfie, {high-angle looking down / low-angle looking up}, energetic expressive face and hand gestures, soft overcast diffused light, cold tones, circular fisheye vignette, photorealistic, vertical",
+  "negative": "卡通、3D渲染感、硬阳光、暖黄调、稳定器平滑运镜、字幕错别字、产品变形、多根手指、面部崩坏、棚拍感"
+ },
+ "higgsfield_transfer": "保留三点清单脚本、鱼眼暗角、口播/产品特写交替、阴天红砖冷调与字幕样式；更换角色、城市（伦敦）、具体三件物品并加开场空镜，节奏更快。",
+ "difficulty": "medium — 难点在于鱼眼暗角风格一致性、同一角色多场景多机位的形象稳定，以及产品特写与口播的快速交替匹配口型",
+ "_id": "new-27-10-006-talking-head-setup-006",
+ "_kind": "presets",
+ "_source": {
+  "title": "Talking Head Setup 006",
+  "title_zh": "口播设置 006",
+  "description": "Travel essentials and a compact everyday carry setup.",
+  "views": 440769,
+  "likes": 17028,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 32.7s, 10 镜, 平均 3.27s/镜, 16.5 切/分",
+  "generated": "600x1066, 34.0s, 12 镜, 平均 2.83s/镜, 19.4 切/分"
+ },
+ "_preset": {
+  "title": "Talking Head Setup 006",
+  "title_zh": "口播设置 006",
+  "description": "Travel essentials and a compact everyday carry setup.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 440769,
+  "likes": 17028,
+  "recreates": 5,
+  "duration_seconds": 34,
+  "has_script": false
+ }
+}

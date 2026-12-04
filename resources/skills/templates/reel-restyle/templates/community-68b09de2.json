@@ -1,0 +1,125 @@
+{
+ "format": "角色口播+关键词大字字幕+城市/办公/屏幕录屏交替的快节奏网格蒙太奇口播视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识钩子→核心论点→极简标题转场→操作/细节举例→3-5条方法支柱逐条展开→明确行动CTA；槽位为{开场误区}、{核心观点}、{方法条目}、{行动指令}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用常见误区在2秒内抓住注意力",
+   "script_rule": "第一句直接说出目标观众的固有认知，并迅速给出反差判断",
+   "visual_rule": "角色置于城市街道或斑马线等开阔场景，全景、固定机位、平视，叠加超大关键词"
+  },
+  {
+   "name": "核心论点",
+   "purpose": "用一句话建立视频主张",
+   "script_rule": "短句、肯定句，压缩成可记忆的观点",
+   "visual_rule": "角色在室内办公场景中近景面对镜头，像在直接讲解，关键词横跨画面"
+  },
+  {
+   "name": "标题转场",
+   "purpose": "切断开场并强化关键词",
+   "script_rule": "只放2-3个核心词，不写完整句",
+   "visual_rule": "纯白背景文字卡，黑/蓝无衬线粗体词居中偏下"
+  },
+  {
+   "name": "细节举例",
+   "purpose": "把抽象观点落到具体动作或工具",
+   "script_rule": "用一个动作句说明观众应做什么，避免长解释",
+   "visual_rule": "俯拍角色双手操作键盘，或展示电脑/手机界面，暖色局部光"
+  },
+  {
+   "name": "方法支柱",
+   "purpose": "按句子节奏逐条交付可执行建议",
+   "script_rule": "每条只讲一个想法；句子改变就进入新画面；使用第二人称you/your",
+   "visual_rule": "角色中景/中近景口播与屏幕录制、手机画中画交替，字幕跟随关键词出现"
+  },
+  {
+   "name": "收束强调",
+   "purpose": "提醒最后一步的重要性",
+   "script_rule": "用直接命令句告诉观众下一步做什么",
+   "visual_rule": "角色在办公桌前做手势，近景或中近景，保留昏暗暖调"
+  },
+  {
+   "name": "结尾CTA",
+   "purpose": "给出明确、可立即执行的行动",
+   "script_rule": "必须包含具体动作、目的地或链接/账号/网站，语气确定",
+   "visual_rule": "剪辑软件界面或角色画面承载最后关键词，形成教程感和行动闭环"
+  }
+ ],
+ "script_rules": [
+  "前2秒必须出现完整钩子，不要品牌片头或寒暄",
+  "每句只承载一个想法，句子变化即画面变化",
+  "总句长偏短，优先口语化简单句",
+  "全程第二人称you/your，像在直接指导观众",
+  "每条建议都要是可执行动作，不讲抽象大道理",
+  "关键词必须上屏，静音观看也能理解主线",
+  "结尾必须有明确CTA，包含具体下一步",
+  "避免复杂从句、专业术语堆叠和长段旁白"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 33,
+ "editing": {
+  "avg_shot_s": 3.64,
+  "cut_rule": "按新想法和新句子硬切；口播句与画面一一对应，保持中快节奏",
+  "transitions": "以硬切为主；保留纯白文字卡、矩形网格/分屏、画中画和屏幕界面作为风格化转场元素"
+ },
+ "camera": "以固定机位为主；城市钩子用全景平视，室内讲解用中景/中近景平视，操作细节用俯拍特写，屏幕内容用插入式平视录屏；几乎无复杂运镜",
+ "character_usage": "角色贯穿全片，约占60%-70%；主要在城市路口和昏暗办公室/书房出镜；面对镜头表演或做强调手势，不换装，仅通过场景和景别变化维持节奏；屏幕录制中也以画中画/预览窗形式出现",
+ "settings": [
+  "旧金山风格陡坡城市路口或斑马线",
+  "昏暗温暖的家庭办公室/书房",
+  "木质电脑桌与笔记本键盘",
+  "视频剪辑软件界面",
+  "手机竖屏视频播放界面",
+  "纯白文字标题卡"
+ ],
+ "lighting_palette": "室外使用低角度暖金色日光或柔和阴天散射光；室内以暖黄台灯、正面柔光和压暗背景形成高对比；屏幕界面使用冷灰/蓝白自发光，与暖色角色画面交替",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线粗体，通常无描边、无底板；关键词可用黑色或蓝色；标题级词汇超大号，常规词中小号；位置随构图和口播分句自由排布",
+  "density": "每屏1-4个词，优先放关键词而非整句"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简大字、纯白标题卡、剪辑软件UI、手机画中画、矩形网格分屏；图形主要出现在转场、举例和屏幕录制段，不使用复杂贴纸"
+ },
+ "audio": {
+  "voice": "青年男性，自信、指导性强，语速中等偏快，单人旁白/口播",
+  "music": "轻柔、有节奏感的电子/Lo-fi风格背景音乐，音量低于人声",
+  "sfx": "可加入轻微点击或过渡音效，也可省略；不依赖夸张音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "{character}, full-body reference, standing on a city crosswalk or sitting in a dim warm home office, consistent outfit and facial design, urban cinematic style, bold minimalist composition, soft golden daylight or warm desk lamp, high detail, 9:16",
+  "video": "{shot_size}, eye-level or top-down, static camera, {character} {action} while delivering the line: {line}. Urban cinematic realism mixed with stylized 3D character, clear hand gesture or direct eye contact, warm practical lighting, shallow depth of field indoors, fast-cut social video aesthetic, 9:16",
+  "negative": "extra characters, inconsistent outfit, distorted hands, unreadable subtitles, cluttered graphics, shaky camera, slow pacing, long intro, logo-heavy opening, dark unreadable face, watermark"
+ },
+ "higgsfield_transfer": "保留口播结构、大字关键词、城市/办公室/屏幕交替、白卡转场和教程感；真人改为统一3D角色，西语改英语，网格转场被弱化。",
+ "difficulty": "medium — 角色一致性、屏幕UI拟真和口型/手势节奏较难；场景与字幕模板本身容易复刻。",
+ "_id": "community-68b09de2",
+ "_kind": "presets",
+ "_source": {
+  "title": "Urban Grid Montage",
+  "title_zh": "都市网格蒙太奇",
+  "description": "Create a fast-paced sequence that switches between cinematic street scenes and close-up actions using a distinctive grid transition.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "960x720, 34.3s, 11 镜, 平均 3.12s/镜, 17.5 切/分",
+  "generated": "600x1066, 32.8s, 9 镜, 平均 3.64s/镜, 14.6 切/分"
+ },
+ "_preset": {
+  "title": "Urban Grid Montage",
+  "title_zh": "都市网格蒙太奇",
+  "description": "Create a fast-paced sequence that switches between cinematic street scenes and close-up actions using a distinctive grid transition.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 3,
+  "duration_seconds": 34,
+  "has_script": true
+ }
+}

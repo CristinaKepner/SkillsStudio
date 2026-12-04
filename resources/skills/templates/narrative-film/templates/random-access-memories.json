@@ -1,0 +1,751 @@
+{
+ "logline": "1989年洛杉矶，少年程序员Simon把自由共享的游戏上传网络，却引来神秘人John Page的商业诱惑与五百万美元诉讼，车库伙伴共同面对技术理想与成人世界的威胁。",
+ "theme": "早期互联网的自由创造、少年友谊、家庭缺失，以及技术应属于所有人的理想。",
+ "pov": "以少年Simon为主的第三人称限制视角，通过家庭、聊天室、车库/地下室和神秘来客逐步揭开事件。",
+ "structure": [
+  {
+   "act": "片头与时代建立",
+   "t0": 0,
+   "t1": 28.7,
+   "beat": "影展标识后进入1989年校园、滑板与少年电脑前的日常，鼠标点击制造悬念。",
+   "emotion": "怀旧、好奇、轻微紧张"
+  },
+  {
+   "act": "线上召唤",
+   "t0": 28.7,
+   "t1": 77.7,
+   "beat": "CRT像素世界与NET-LINK聊天室出现，新版本上传和凌晨消息把Simon拉入未知连接。",
+   "emotion": "神秘、兴奋、不安"
+  },
+  {
+   "act": "家庭早餐与父亲缺席",
+   "t0": 77.7,
+   "t1": 113.3,
+   "beat": "厨房早餐中Simon解释凌晨上传游戏，妹妹反复询问父亲是否回来，家庭裂痕显现。",
+   "emotion": "温暖、尴尬、忧伤"
+  },
+  {
+   "act": "John的诱惑与Simon拒绝",
+   "t0": 113.3,
+   "t1": 160.2,
+   "beat": "7点30分与门外访客衔接，John描绘财富、统治和改变世界，Simon坚持免费与自由。",
+   "emotion": "压迫、分歧、坚定"
+  },
+  {
+   "act": "外部威胁与创作空间",
+   "t0": 160.2,
+   "t1": 189.5,
+   "beat": "猫、黑车与电话暗示危险；Simon转入微缩模型和胶片设备，展示他的创造宇宙。",
+   "emotion": "警觉、孤独、沉浸"
+  },
+  {
+   "act": "伙伴、游戏与想象跃迁",
+   "t0": 189.5,
+   "t1": 247.6,
+   "beat": "像素游戏转场到地下室三人聚会，桌游、漫画和双重曝光把现实推入想象世界。",
+   "emotion": "欢乐、亲密、梦幻"
+  },
+  {
+   "act": "成功瞬间与法律钩子",
+   "t0": 247.6,
+   "t1": 285.4,
+   "beat": "程序编译成功，伙伴震惊兴奋；Simon被母亲叫走后发现纸张，John Page身份成谜。",
+   "emotion": "狂喜、急转、疑惑"
+  },
+  {
+   "act": "诉讼与悬念收束",
+   "t0": 285.4,
+   "t1": 324.7,
+   "beat": "伙伴揭示五百万美元诉讼，旧杂志与成年男性眼睛强化威胁，最终黑场留下续集钩子。",
+   "emotion": "震惊、愤怒、压抑"
+  }
+ ],
+ "motifs": [
+  "CRT绿光与像素画面：新数字世界的召唤",
+  "老式鼠标和点击声：命运选择的触发点",
+  "早餐与空椅：父亲缺席和家庭创伤",
+  "门、窗、黑车：外部成人世界的侵入",
+  "微缩模型、桌游、漫画：少年创造力的多重媒介",
+  "胶片圆角、暗角和颗粒：私人记忆与年代档案",
+  "挂钟7:30：日常被神秘访客打断",
+  "猫的警觉视线：危险临近的无言提示",
+  "纸张与旧杂志：法律威胁和John身份线索"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "Simon，少年程序员/主角",
+   "look": "curly teenage boy, late 1980s, dark plaid shirt or dark graphic T-shirt, blue jeans, canvas sneakers, wristwatch, thoughtful and determined"
+  },
+  {
+   "id": "c2",
+   "role": "John Page，神秘中年男人/潜在反派",
+   "look": "middle-aged man in dark suit, crisp white shirt, patterned tie, slicked dark hair, intense persuasive stare, retro late-1980s businessman"
+  },
+  {
+   "id": "c3",
+   "role": "Simon的母亲",
+   "look": "warm adult woman, modest late-1980s home clothing, shoulder-length hair, tired gentle expression, cooking in vintage kitchen"
+  },
+  {
+   "id": "c4",
+   "role": "Simon的妹妹",
+   "look": "young curly-haired girl, purple-and-white gingham dress with Peter Pan collar, anxious hopeful eyes"
+  },
+  {
+   "id": "c5",
+   "role": "卷发伙伴",
+   "look": "teenage boy with curly dark hair, black T-shirt, expressive face, basement hacker friend"
+  },
+  {
+   "id": "c6",
+   "role": "戴眼镜伙伴",
+   "look": "teenage boy with glasses, light gray T-shirt, nerdy excited expression, late-1980s garage developer"
+  },
+  {
+   "id": "c7",
+   "role": "Daisy，线上/电话女性",
+   "look": "mostly offscreen voice, late-night computer user, calm tired presence associated with NET-LINK chat"
+  },
+  {
+   "id": "c8",
+   "role": "长毛虎斑猫",
+   "look": "long-haired tabby cat, alert golden eyes, perched on bookshelf or windowsill"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "1989年洛杉矶郊区住宅街，单层房屋、棕榈树、电线杆、低角度暖阳"
+  },
+  {
+   "id": "l2",
+   "desc": "校园操场与教学楼，远处学生聚集，暖色长阴影"
+  },
+  {
+   "id": "l3",
+   "desc": "Simon的昏暗卧室/电脑角，CRT显示器、旧键盘、有线鼠标、磁盘和线缆"
+  },
+  {
+   "id": "l4",
+   "desc": "复古家庭厨房与餐厅，木质橱柜、冰箱、炉灶、餐桌、晨间窗光"
+  },
+  {
+   "id": "l5",
+   "desc": "住宅门口与走廊，半开门、绿植、木质墙板，冷暖光对比"
+  },
+  {
+   "id": "l6",
+   "desc": "复古客厅，沙发、老式电视机、台灯、书籍和软木板"
+  },
+  {
+   "id": "l7",
+   "desc": "微缩模型工作区，老式电脑、胶片摄影机、三脚架、苔藓废墟布景"
+  },
+  {
+   "id": "l8",
+   "desc": "地下室/车库娱乐室，纸箱、海报、书架、串灯、电脑、桌游、漫画和饮料罐"
+  },
+  {
+   "id": "l9",
+   "desc": "郊区白色车库与独栋住宅外观，黄昏橙蓝渐变天空"
+  },
+  {
+   "id": "l10",
+   "desc": "CRT、电视和聊天室构成的屏幕空间，黑白像素、粉紫游戏画面、黑底青黄文字"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，近16:9，复古480p低清画幅",
+  "medium": "实拍感叙事为主，穿插CRT屏录、2D像素动画、定格微缩模型和双重曝光叠化",
+  "lighting": "外景低角度暖阳与长投影；室内以窗光、台灯、串灯和CRT自发光塑造暖怀旧；悬疑段落使用冷暖对比、低照度和浓重阴影",
+  "palette": "暖黄、褪色橙、木质棕、CRT绿、屏幕青蓝；游戏段落加入粉紫高饱和色",
+  "lens": "以35mm-50mm等效的自然视角为主，特写浅景深，远景环境交代完整；屏幕插入多为平视固定镜头",
+  "texture": "复古胶片圆角黑边、胶片颗粒、暗角、CRT扫描线、噪点、信号失真、轻微光斑和叠化重影"
+ },
+ "editing": {
+  "avg_shot_s": 9.02,
+  "rhythm": "约6.5切/分钟；日常段落长镜头缓慢，屏幕与早餐段落固定凝视，伙伴和诉讼段对白剪辑加快；个别聊天室、地下室和眼睛镜头显著拉长以承担叙事钩子",
+  "transitions": "黑场片头、屏幕画面切入现实、声音先导、食物特写转场、游戏画面转场、双重曝光叠化、静帧插入、黑场收束"
+ },
+ "sound": {
+  "narration": "无独立旁白，主要依靠对白、聊天室文字和电话声音推进叙事",
+  "music": "前半有嘈杂摇滚/电子与轻柔钢琴交替；家庭段使用忧伤钢琴弦乐；悬疑段低鸣电子，创作与聚会段转为节奏电子，结尾管弦乐渐强",
+  "sfx": "键盘敲击、鼠标点击、CRT电流、电话接通与挂断、开门关门、脚步、烹饪蒸汽、纸张翻动、玻璃破碎、狗叫、机械轰鸣和环境底噪"
+ },
+ "production_guess": "Seedance 2.5承担主要图生视频与镜头运动；Nano Banana Pro和GPT Image 2.0大概率生成高一致性角色关键帧、室内外场景与道具；Seedream 4.5、Nano Banana 2、GPT Image补充备选图；Cinematic Studio Soul Cast/Location用于角色与场景统一；Kling v3.0和Seedance 2.0辅助复杂动作或表情镜头；Cinematic Video Editor负责剪辑、调色和胶片化；屏幕UI、像素动画与微缩定格可能由专门图形素材生成后再叠加扫描线和拍摄质感。",
+ "craft_lessons": [
+  "用鼠标点击和屏幕光把日常推入悬念",
+  "长固定镜头让对白承载价值冲突",
+  "早餐细节自然交代家庭创伤",
+  "用猫、黑车和门窗制造无台词威胁",
+  "微缩模型与桌游可视化少年想象",
+  "CRT界面同时承担年代感与剧情信息",
+  "成功高潮后立刻用纸张反转",
+  "旧杂志划痕把抽象威胁实体化",
+  "统一胶片边框和水印形成档案感",
+  "黑场结尾保留续集问题而非解释"
+ ],
+ "replicate_shots": [
+  {
+   "k": 3,
+   "why": "验证外景年代氛围、跟拍滑板、低角度暖阳和长阴影的基础能力"
+  },
+  {
+   "k": 5,
+   "why": "验证手部特写、冷色屏幕反光和点击前紧张感"
+  },
+  {
+   "k": 7,
+   "why": "验证复古UI、屏录质感、文字排版与叙事信息承载"
+  },
+  {
+   "k": 11,
+   "why": "验证儿童微表情、家庭餐桌调度和克制情绪"
+  },
+  {
+   "k": 17,
+   "why": "验证成年反派对白表演、复古客厅和说服性压迫感"
+  },
+  {
+   "k": 24,
+   "why": "验证低照度人物剪影、CRT绿光与创作空间氛围"
+  },
+  {
+   "k": 29,
+   "why": "验证室内桌游与户外想象的双重曝光叠化"
+  },
+  {
+   "k": 31,
+   "why": "验证三人同步震惊表情、重影效果和高潮钩子"
+  },
+  {
+   "k": 35,
+   "why": "验证极近眼部特写、低照度肤色和悬疑压迫"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "1989 Los Angeles, nostalgic cinematic film still, [CHARACTER: age, hair, outfit, expression], [LOCATION and props], [ACTION], warm low-angle sunlight or CRT glow, 35mm natural lens, shallow depth of field, muted amber and teal palette, subtle film grain, rounded vintage film border, soft vignette, lived-in period-accurate details, 480p retro texture, widescreen 16:9",
+  "video": "Slow cinematic live-action shot in late-1980s Los Angeles, [camera movement: static / push in / tracking], [character action and eyeline], [scene context], motivated period lighting, natural micro-expressions, restrained movement, CRT flicker or warm practical lights, subtle film grain, scanlines only on screens, soft vignette, realistic cloth, hair, dust and steam, no modern objects, nostalgic 480p found-film feel",
+  "negative": "modern smartphones, flat-screen TVs, contemporary cars, plastic-looking skin, over-sharpened HD look, CGI artifacts, distorted hands, extra fingers, broken faces, unstable identity, futuristic clothing, neon cyberpunk excess, random subtitles, watermarks other than festival laurels, anachronistic logos, chaotic camera shake"
+ },
+ "_id": "random-access-memories",
+ "_kind": "films",
+ "_source": {
+  "title": "Random Access Memories",
+  "title_zh": null,
+  "description": "Los Angeles, summer 1989. A love letter to the first garage developers, and the opening chapter of a much bigger story.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 324.7s, 36 镜, 平均 9.02s/镜, 6.5 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 1.02,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑底上的影展 laurels 标识",
+   "action": "仅显示金色影展标志，无人物动作",
+   "setting": "黑场片头，时间不明",
+   "lighting": "无场景光源，标志自发光感",
+   "palette": "黑色、暗金色",
+   "role": "片头标识"
+  },
+  {
+   "k": 2,
+   "t0": 1.02,
+   "t1": 5.52,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "校园建筑、大树和远处聚集的学生；右侧一名穿红色连帽衫、牛仔裤的人跑过",
+   "action": "学生群在教学楼前聚集，右侧人物横向跑过",
+   "setting": "清晨或傍晚的学校操场/校园，晴天，低角度暖光",
+   "lighting": "低角度暖色阳光，长阴影，软硬结合",
+   "palette": "暖黄、棕褐、灰蓝、绿色",
+   "role": "建立校园时空与怀旧氛围"
+  },
+  {
+   "k": 3,
+   "t0": 5.52,
+   "t1": 12.145,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "穿格子衬衫、蓝色牛仔裤、帆布鞋的少年在住宅街滑滑板",
+   "action": "身体前倾，脚踩滑板沿街道滑行",
+   "setting": "白天的郊区住宅街道，房屋前院，晴朗温暖",
+   "lighting": "低角度暖阳，侧逆光，长投影",
+   "palette": "米黄、棕褐、牛仔蓝、灰绿",
+   "role": "介绍主角日常与年代生活感"
+  },
+  {
+   "k": 4,
+   "t0": 12.145,
+   "t1": 14.353,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "少年半张脸和握老式鼠标的手，旁边是旧键盘",
+   "action": "专注盯着屏幕，手放在鼠标上操作",
+   "setting": "室内电脑前，白天或傍晚，背景虚化",
+   "lighting": "暖色调侧光，柔和朦胧，屏幕反光",
+   "palette": "暖棕、肤色、米白、深色",
+   "role": "进入主角的电脑世界，制造好奇"
+  },
+  {
+   "k": 5,
+   "t0": 14.353,
+   "t1": 28.728,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "一只手紧握老式有线电脑鼠标",
+   "action": "手指搭在鼠标按键上，紧张地点击或准备点击",
+   "setting": "昏暗室内电脑桌前，时间不明",
+   "lighting": "冷色弱光，鼠标带蓝色反光，阴影浓重",
+   "palette": "深蓝、黑灰、肤色",
+   "role": "强化点击瞬间的悬念和紧张感"
+  },
+  {
+   "k": 6,
+   "t0": 28.728,
+   "t1": 32.978,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "老式 CRT 显示器上的黑白像素画面",
+   "action": "屏幕显示粗糙像素化的隧道、道路或游戏场景，带噪点和扫描失真",
+   "setting": "电脑屏幕内部，昏暗环境",
+   "lighting": "屏幕自发光，黑白高反差",
+   "palette": "黑、白、灰",
+   "role": "展示早期电脑游戏/程序内容"
+  },
+  {
+   "k": 7,
+   "t0": 32.978,
+   "t1": 77.728,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "复古网络聊天室界面",
+   "action": "一条消息称新版本已上传，输入框中正在键入自我介绍",
+   "setting": "老式电脑网络聊天界面，无具体现实环境",
+   "lighting": "黑底屏幕自发光",
+   "palette": "黑色、黄色、青色、白色",
+   "role": "推动剧情：新版本邀请与线上连接"
+  },
+  {
+   "k": 8,
+   "t0": 77.728,
+   "t1": 79.103,
+   "shot_size": "特写",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "平底锅中的炒蛋和培根",
+   "action": "炒蛋蓬松冒热气，培根在锅内煎制",
+   "setting": "家庭厨房炉灶上，早晨",
+   "lighting": "暖色厨房灯光，柔和蒸汽，高食欲感",
+   "palette": "金黄、棕红、金属灰",
+   "role": "转场到家庭早餐场景，营造生活气息"
+  },
+  {
+   "k": 9,
+   "t0": 79.103,
+   "t1": 81.02,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "复古厨房里做饭的成年女性和坐在餐桌前的卷发小女孩",
+   "action": "成年女性背对镜头在炉灶烹饪，小女孩伸手去够桌上的空盘子",
+   "setting": "早晨的木质家庭厨房，窗外有绿植，阳光照入",
+   "lighting": "左侧窗户自然暖光，柔和长光斑",
+   "palette": "木棕、米白、浅粉、牛仔蓝",
+   "role": "交代家庭环境与早餐日常"
+  },
+  {
+   "k": 10,
+   "t0": 81.02,
+   "t1": 86.187,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿格子衬衫、戴手表的少年坐在餐桌前",
+   "action": "手里拿着咬过一口的煎饼，嘴里咀嚼，看向桌前",
+   "setting": "家庭餐厅/厨房，早晨，背景有冰箱和房间入口",
+   "lighting": "暖色室内光，柔和侧光，背景轻微虚化",
+   "palette": "深格纹蓝黑、木棕、煎饼金黄、米白",
+   "role": "延续家庭日常，塑造主角性格与节奏"
+  },
+  {
+   "k": 11,
+   "t0": 86.187,
+   "t1": 91.478,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿紫白格纹娃娃领裙的小女孩，前景有成人手臂和锅铲入画",
+   "action": "小女孩坐在餐桌前，神情低落，成人用锅铲将煎饼放到她面前",
+   "setting": "家中厨房餐厅，早晨，窗外自然光",
+   "lighting": "柔和暖调自然光，侧逆光，低反差",
+   "palette": "米白、淡紫、木色、暖棕",
+   "role": "情绪铺垫"
+  },
+  {
+   "k": 12,
+   "t0": 91.478,
+   "t1": 95.728,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿深色格纹衬衫、戴手表的卷发少年",
+   "action": "少年坐在餐桌前，手拿一块煎饼咬下，嘴里鼓胀咀嚼",
+   "setting": "家中厨房餐厅，早晨",
+   "lighting": "暖黄色室内光与窗光混合，柔和侧光",
+   "palette": "深蓝、白、木棕、米黄",
+   "role": "人物状态展示"
+  },
+  {
+   "k": 13,
+   "t0": 95.728,
+   "t1": 98.478,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿紫白格纹娃娃领裙的小女孩",
+   "action": "小女孩坐在餐桌前，手拿餐具，抬眼望向上方，表情期待又克制",
+   "setting": "家中厨房餐厅，早晨",
+   "lighting": "柔和暖调自然光，正面偏侧光",
+   "palette": "淡紫、白、木棕、米色",
+   "role": "情绪承接"
+  },
+  {
+   "k": 14,
+   "t0": 98.478,
+   "t1": 102.978,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿深色格纹衬衫、戴手表的卷发少年",
+   "action": "少年低头看着手里咬过的煎饼，将它放向盘中，神情迟疑",
+   "setting": "家中厨房餐厅，早晨",
+   "lighting": "暖黄色室内光与窗光混合，柔和侧光",
+   "palette": "深蓝、白、木棕、米黄",
+   "role": "情绪转折"
+  },
+  {
+   "k": 15,
+   "t0": 102.978,
+   "t1": 113.312,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿深色格纹衬衫的卷发少年背影",
+   "action": "少年站在半开的门前，面向门外，静止望向外面",
+   "setting": "家中门口，白天，门外可见绿色植物",
+   "lighting": "门外冷白自然光与室内暖暗光线形成对比",
+   "palette": "米白、深黑、暗红、绿色",
+   "role": "悬念/转场"
+  },
+  {
+   "k": 16,
+   "t0": 113.312,
+   "t1": 117.77,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "墙上的圆形挂钟",
+   "action": "时针指向7和8之间，分针指向6，时间静止显示约7点30分",
+   "setting": "家中墙面，早晨，背景有台灯和房间一角",
+   "lighting": "暖黄色台灯光与环境漫射光，柔和偏暗",
+   "palette": "米白、黑色、暖棕、橙色",
+   "role": "时间信息插入"
+  },
+  {
+   "k": 17,
+   "t0": 117.77,
+   "t1": 160.228,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿深色西装、白衬衫、花纹领带的中年男人",
+   "action": "男人坐在沙发上，嘴巴大张，右手伸出拇指，像在惊讶地说话或评价",
+   "setting": "复古客厅，白天，窗外绿植，旁边有老式电视机、台灯和书籍",
+   "lighting": "柔和自然光从窗户照入，暖调室内光辅助",
+   "palette": "深灰、白、黑、棕、橄榄绿",
+   "role": "人物反应/叙事推进"
+  },
+  {
+   "k": 18,
+   "t0": 160.228,
+   "t1": 162.77,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "一只长毛虎斑猫",
+   "action": "猫蹲在书架层板上，睁大眼睛直视前方，神情警觉",
+   "setting": "家中书架内，白天或室内灯光下",
+   "lighting": "柔和暖调侧光，书架内部偏暗",
+   "palette": "棕褐、灰黑、米色、深棕",
+   "role": "细节插入/情绪暗示"
+  },
+  {
+   "k": 19,
+   "t0": 162.77,
+   "t1": 164.187,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "一只长毛虎斑猫",
+   "action": "猫站在木质窗台上，背对镜头望向窗外，抬起一只前爪靠近窗玻璃",
+   "setting": "家中窗边，白天，窗外景色朦胧",
+   "lighting": "窗外柔和冷白自然光，形成轮廓光",
+   "palette": "灰棕、黑、木棕、白色",
+   "role": "悬念铺垫"
+  },
+  {
+   "k": 20,
+   "t0": 164.187,
+   "t1": 168.228,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "停在郊区住宅街边的黑色老式轿车",
+   "action": "黑色轿车停在路边，驾驶座车窗打开，街道安静",
+   "setting": "郊区居民区街道，白天，晴朗，棕榈树和单层住宅",
+   "lighting": "明亮自然日光，阴影清晰",
+   "palette": "灰黑、浅灰、绿色、棕褐",
+   "role": "转场/外部事件引入"
+  },
+  {
+   "k": 21,
+   "t0": 168.228,
+   "t1": 175.645,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "卷发少年，穿深色印花T恤和牛仔裤",
+   "action": "蹲在微缩模型场景旁，手持黑色电话贴在耳边说话，另一只手触碰模型",
+   "setting": "昏暗的室内模型拍摄工作区，周围有老式电脑、胶片摄影机和微缩布景",
+   "lighting": "暖色聚光灯从左上方打亮人物和模型，背景偏暗，冷暖混合",
+   "palette": "深蓝、暖黄、黑色",
+   "role": "举例"
+  },
+  {
+   "k": 22,
+   "t0": 175.645,
+   "t1": 177.187,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "一只手捏着泥制士兵微缩模型",
+   "action": "将持枪士兵模型放置到苔藓和废墟般的微缩地面上",
+   "setting": "微缩战争场景，背景为虚化的树林与建筑模型",
+   "lighting": "柔和自然光，暖色，浅景深",
+   "palette": "土黄、绿色、棕色",
+   "role": "举例"
+  },
+  {
+   "k": 23,
+   "t0": 177.187,
+   "t1": 179.853,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "一只手调整老式胶片摄影机",
+   "action": "手指转动或按压摄影机上的调节部件",
+   "setting": "昏暗室内摄影棚，摄影机架在三脚架上",
+   "lighting": "冷色侧逆光勾边，局部金属反光，背景暗蓝",
+   "palette": "黑色、金属银、暗蓝",
+   "role": "举例"
+  },
+  {
+   "k": 24,
+   "t0": 179.853,
+   "t1": 189.52,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "卷发少年的暗色剪影",
+   "action": "俯身专注摆弄桌上的微缩模型，旁边老式显示器发出绿光",
+   "setting": "昏暗室内模型工作区，摄影机和设备环绕",
+   "lighting": "低照度，绿色屏幕光与微弱暖色轮廓光，整体阴暗",
+   "palette": "黑色、暗绿、冷蓝",
+   "role": "情绪"
+  },
+  {
+   "k": 25,
+   "t0": 189.52,
+   "t1": 191.228,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "老式电视机屏幕中的像素游戏角色",
+   "action": "黑色剪影角色在断裂平台之间跳跃",
+   "setting": "复古电子游戏画面，粉紫色天空和岩石地形",
+   "lighting": "屏幕自发光，高饱和粉青配色",
+   "palette": "青色、粉红、黑色",
+   "role": "转场"
+  },
+  {
+   "k": 26,
+   "t0": 191.228,
+   "t1": 222.77,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "三名少年在地下室娱乐室中活动",
+   "action": "一人坐在电脑前，一人坐在沙发上，一人靠近桌子，整体放松地聚会",
+   "setting": "堆满书架、纸箱、海报、电脑和桌游道具的地下室，夜晚",
+   "lighting": "暖色台灯与串灯提供柔和照明，四周暗，氛围温馨",
+   "palette": "棕色、暖黄、深蓝",
+   "role": "举例"
+  },
+  {
+   "k": 27,
+   "t0": 222.77,
+   "t1": 232.937,
+   "shot_size": "中景",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "三名少年围在木桌旁",
+   "action": "三人俯身靠近桌面，专注讨论桌上的桌游、骰子和饮料罐",
+   "setting": "地下室娱乐室，背景是满架书籍和旧电脑",
+   "lighting": "暖色顶光和台灯光集中照亮桌面，背景较暗",
+   "palette": "棕色、红色、灰色",
+   "role": "举例"
+  },
+  {
+   "k": 28,
+   "t0": 232.937,
+   "t1": 234.187,
+   "shot_size": "大特写",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "一支铅笔指向漫画/杂志封面上的标题",
+   "action": "铅笔尖停在标题字母附近，强调刊物内容",
+   "setting": "木桌表面，封面印有绿色肌肉怪物",
+   "lighting": "暖色近距照明，纸质纹理清晰",
+   "palette": "灰色、红色、绿色、黄色",
+   "role": "插入"
+  },
+  {
+   "k": 29,
+   "t0": 234.187,
+   "t1": 242.687,
+   "shot_size": "中景",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "三名少年围桌进行桌游，画面叠有户外场景虚影",
+   "action": "中间少年伸手移动桌上物件，其他人专注观看；叠化暗示想象或叙事进入游戏世界",
+   "setting": "地下室桌游桌，桌上有漫画、骰子、铅笔和饮料罐；叠加黄昏户外虚影",
+   "lighting": "室内暖光与黄昏粉橙色光混合，形成梦幻叠影",
+   "palette": "棕色、橙粉、蓝色",
+   "role": "转场"
+  },
+  {
+   "k": 30,
+   "t0": 242.687,
+   "t1": 247.562,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "郊区独栋住宅和白色车库",
+   "action": "无人移动，房屋静静矗立，镜头作为场景交代",
+   "setting": "郊区居民区，黄昏或黎明，天空晴朗，有树木和电线杆",
+   "lighting": "低角度自然光，地平线附近暖橙色，上方冷蓝，柔和暮色",
+   "palette": "灰蓝、暖橙、米白",
+   "role": "转场"
+  },
+  {
+   "k": 31,
+   "t0": 247.562,
+   "t1": 271.478,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "三名少年并排凑近镜头，中间穿深色格纹衬衫，左侧穿黑色上衣、卷发，右侧穿浅灰上衣、戴眼镜",
+   "action": "三人睁大眼睛、张嘴，露出震惊神情并紧盯前方；中间少年双手伸向桌面，画面有叠化重影",
+   "setting": "室内夜间，暖光串灯与绿植背景，像在棚屋或工作间",
+   "lighting": "暖黄色串灯与冷色环境光混合，软光，面部偏冷暖交织",
+   "palette": "深蓝黑、暖黄、肤色",
+   "role": "情绪高潮/钩子"
+  },
+  {
+   "k": 32,
+   "t0": 271.478,
+   "t1": 285.395,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿深色格纹衬衫的卷发少年站在走廊中",
+   "action": "低头看着手中的纸张，神情凝重",
+   "setting": "木质墙板的住宅走廊，暖色调室内夜间",
+   "lighting": "顶灯与走廊暖光形成柔和暖黄照明，正面偏暗",
+   "palette": "木色、暖棕、深色",
+   "role": "叙事推进/线索揭示"
+  },
+  {
+   "k": 33,
+   "t0": 285.395,
+   "t1": 288.103,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿深蓝色短袖的卷发少年躺在沙发或床上",
+   "action": "盖着军绿色被子，一手举着小物件，另一手枕在头后，眯眼侧看，表情疑惑或思索",
+   "setting": "昏暗室内，背景有木质家具和床铺，夜间",
+   "lighting": "低照度暖暗光线，侧方弱光，阴影明显",
+   "palette": "军绿、深蓝、暗棕",
+   "role": "情绪铺垫/人物反应"
+  },
+  {
+   "k": 34,
+   "t0": 288.103,
+   "t1": 290.312,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "钉在软木板上的旧《BYTE》杂志封面，封面是穿西装打领带的成年男性",
+   "action": "静态展示磨损杂志，封面人物眼部有一道划痕",
+   "setting": "老旧白色金属门前的软木板，室内，年代感空间",
+   "lighting": "正面偏硬的暖暗光，突出旧纸张和磨损边缘",
+   "palette": "米黄、棕褐、灰白、黑色",
+   "role": "关键道具/背景信息"
+  },
+  {
+   "k": 35,
+   "t0": 290.312,
+   "t1": 320.353,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "成年男性的双眼和鼻梁区域，深色头发",
+   "action": "直视镜头或前方，眼神严肃、紧绷，几乎无动作",
+   "setting": "室内近景，背景不可辨，氛围压抑",
+   "lighting": "暖色低照度柔光，面部有明显红棕色调，眼中有小高光",
+   "palette": "红棕、肤色、深黑",
+   "role": "情绪强化/悬念"
+  },
+  {
+   "k": 36,
+   "t0": 320.353,
+   "t1": 324.651,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "纯黑画面，无可辨认主体",
+   "action": "无人物动作，画面完全暗下",
+   "setting": "黑场，时间与空间不明",
+   "lighting": "无照明",
+   "palette": "黑色",
+   "role": "转场/段落收束"
+  }
+ ],
+ "_outro_removed": null
+}

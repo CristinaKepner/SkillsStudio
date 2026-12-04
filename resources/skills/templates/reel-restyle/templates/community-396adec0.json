@@ -1,0 +1,106 @@
+{
+ "format": "真人口播+关键词大字叠加 的观点建议类短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识/否定式钩子（别做X）→对比解释（A的问题 vs B的优势）→个人测试证据（产品+具体结果数字）→结论推荐→引流CTA（查看完整清单）。槽位：{禁忌做法}、{对比方案}、{测试产品}、{测试结果}、{推荐结论}、{站点/数量}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用否定句制造注意",
+   "script_rule": "一句简短禁令：Don't use X to do Y",
+   "visual_rule": "固定中近景，人物正对镜头，可抬手强调"
+  },
+  {
+   "name": "对比论点",
+   "purpose": "讲清两种做法差异",
+   "script_rule": "两个对仗短句，分别说明A风险与B精准",
+   "visual_rule": "同一镜头连续口播，手势轻微配合"
+  },
+  {
+   "name": "证据/测试",
+   "purpose": "用亲历测试建立可信",
+   "script_rule": "一句长句含产品名、免费层、具体对象、结果、数字（全尺寸/无水印）",
+   "visual_rule": "不切镜，靠口播承载信息，左侧出关键词字幕"
+  },
+  {
+   "name": "结论推荐",
+   "purpose": "给出明确选择",
+   "script_rule": "That's why it's my pick for…",
+   "visual_rule": "持续正对镜头讲解"
+  },
+  {
+   "name": "CTA",
+   "purpose": "引流到站外清单",
+   "script_rule": "See all N {items} at {域名}，域名逐词念出",
+   "visual_rule": "同一固定镜头收尾"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称或直接建议口吻，英语",
+  "句子短促有力，钩子为否定祈使句",
+  "中段用一句信息密集的长句堆叠具体证据与数字",
+  "必须含可验证细节：产品名、免费层、数量13、具体对象pergola",
+  "结尾固定CTA：See all N… at {site} dot com，口播拼读域名",
+  "无口头禅、无问句连发，语气专业平稳"
+ ],
+ "words_per_minute": 95,
+ "target_duration_s": 35,
+ "editing": {
+  "avg_shot_s": 35.4,
+  "cut_rule": "全片单镜头零切镜，一镜到底",
+  "transitions": "无转场"
+ },
+ "camera": "中近景/平视/固定机位，无运镜",
+ "character_usage": "角色全程100%出镜，中近景，正对镜头讲话，不换装、不换场景，仅手部轻微讲解动作",
+ "settings": [
+  "昏暗室内房间，素色/深灰墙面，人物身侧家具上摆放小玩偶，夜间环境"
+ ],
+ "lighting_palette": "低照度弱光，柔和侧前方主光，大光比低调布光，背景大面积压暗；成片偏暖中性色温，原片偏冷暗调",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "无衬线细体、浅灰白/白色、无描边无底板，位于画面左侧，较大字号，仅关键词（如two/Take the BIGGEST），非全程逐词字幕，无emoji",
+  "density": "每屏1-2个关键词"
+ },
+ "graphics": {
+  "present": false,
+  "style": "无额外图形/涂鸦/贴纸，仅有文字叠加"
+ },
+ "audio": {
+  "voice": "成年男性，旁白式，平稳专业、语速中等（原片为坚定激励、语速缓慢）",
+  "music": "轻快现代电子背景音乐（原片为激昂励志管弦乐），音量压在人声之下",
+  "sfx": ""
+ },
+ "prompt_snippets": {
+  "keyframe": "medium close-up shot of {character} facing camera, wearing lapel mic, {action}, dim indoor room at night, plain dark wall, small plush toy on furniture behind, soft side-front key light, high contrast low-key lighting, dark background, realistic live action, vertical 9:16",
+  "video": "locked-off static medium close-up, {character} speaking directly to camera and delivering the line: \"{line}\", subtle hand gesture, lips syncing naturally, eye contact with lens, dim night interior, soft side-front lighting, shallow dark background, realistic cinematic footage, no camera movement",
+  "negative": "切镜, 运镜抖动, 多机位, 亮场高调布光, 字幕描边或底板, emoji, 卡通风格, 多余图形贴纸, 换装, 场景切换, 畸变面部, 口型不同步"
+ },
+ "higgsfield_transfer": "保留：单镜头固定中近景、暗光夜间室内、身侧玩偶、左侧无底板大字、口播结构。改：人物形象、话题脚本、语速、配乐风格、时长与字幕措辞。",
+ "difficulty": "medium — 难点在35秒一镜到底的稳定口型同步与自然表演，以及长段台词的语音连贯性；画面本身简单。",
+ "_id": "community-396adec0",
+ "_kind": "presets",
+ "_source": {
+  "title": "Speaker Text Sync",
+  "title_zh": "口型文字同步",
+  "description": "A person speaks directly to the camera while dynamic text overlays appear in synchronization with their verbal delivery.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 14.2s, 1 镜, 平均 14.2s/镜, 0.0 切/分",
+  "generated": "600x1066, 35.4s, 1 镜, 平均 35.43s/镜, 0.0 切/分"
+ },
+ "_preset": {
+  "title": "Speaker Text Sync",
+  "title_zh": "口型文字同步",
+  "description": "A person speaks directly to the camera while dynamic text overlays appear in synchronization with their verbal delivery.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 30,
+  "has_script": true
+ }
+}

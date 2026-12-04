@@ -1,0 +1,351 @@
+{
+ "schema": "craft_exemplars/v1",
+ "skill": "craft-timing",
+ "by_technique": {
+  "时长约束": [
+   {
+    "tech": "时长约束",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.8638743455,
+    "group": "车站-逃亡",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入多角色梦核站台场景素材，按秒级时间区间拆分镜头，控制每个时段的动作、镜头与叙事节奏。",
+    "inputs": [
+     "20261030/workflow_media/96c19260d4284f7b97a2c7c6e530ab6a/images/i-IHYeptmq7s_92052a848d.png",
+     "20261030/workflow_media/96c19260d4284f7b97a2c7c6e530ab6a/images/i-jUViUDLxNH_876399af78.png",
+     "20261030/workflow_media/96c19260d4284f7b97a2c7c6e530ab6a/images/i-zJ0rTBvtQA_4eb0cce319.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/96c19260d4284f7b97a2c7c6e530ab6a/videos/v-AaBLstMLK3_f25d7f1a73.mp4"
+    ]
+   },
+   {
+    "tech": "时长约束",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9816753927,
+    "group": "part2视频",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "输入视频创作需求，明确总时长与单镜头起止时间，控制镜头时长边界。",
+    "inputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-I0dXJmu8an_d8fd622ac0.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-YDusggydxr_2f234ff1c0.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-35l8nKjhln_1f49f8d85c.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-hdembCt1Rn_2144de3ef4.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-L802bTGkn3_4bf51fca3f.jpg",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-c2EdU2sgk6_87bff809bc.jpg"
+    ],
+    "outputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/videos/v-J73UJq8Ck2_0941a51781.mp4"
+    ]
+   },
+   {
+    "tech": "时长约束",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9188481675,
+    "group": "第八场 醒悟",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入参考视频，要求生成紧接的30秒新视频，控制总时长为30秒。",
+    "inputs": [
+     "20261030/workflow_media/71727f80d80746bbb70228271691009e/images/i-wfzAipm0uk_0d353410da.png",
+     "20261030/workflow_media/71727f80d80746bbb70228271691009e/images/i-uOGBNXUoAr_7d9f39b2f8.png",
+     "20261030/workflow_media/71727f80d80746bbb70228271691009e/images/i-oSqwHCNJ9W_81e2770e83.png",
+     "20261030/workflow_media/71727f80d80746bbb70228271691009e/images/i-ZUy8mhqTkP_f52d2ef905.png",
+     "20261030/workflow_media/71727f80d80746bbb70228271691009e/images/i-ep81wxwxM2_34d4746ec1.png",
+     "20261030/workflow_media/71727f80d80746bbb70228271691009e/videos/v-09JpcK5Erd_9a90524807.mp4"
+    ],
+    "outputs": [
+     "20261030/workflow_media/71727f80d80746bbb70228271691009e/videos/v-Tr5VYUqzbz_d4dec798ba.mp4"
+    ]
+   },
+   {
+    "tech": "时长约束",
+    "event": "百变雪王杯AI创意大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.9644268775,
+    "group": "视频",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入视频生成需求，明确指定总时长为30秒，约束整体视频的时间长度。",
+    "inputs": [
+     "20261030/workflow_media/dda6835242f44af2a17149328be1826b/images/i-ewrLGDE8FX_396d0fad98.jpg",
+     "20261030/workflow_media/dda6835242f44af2a17149328be1826b/images/i-4fmKpUwdlq_5eed312e4e.png",
+     "20261030/workflow_media/dda6835242f44af2a17149328be1826b/images/i-2f1TjoAqMe_e76275dca7.png",
+     "20261030/workflow_media/dda6835242f44af2a17149328be1826b/images/i-Et3D0DTh76_fa69f54f51.png",
+     "20261030/workflow_media/dda6835242f44af2a17149328be1826b/images/i-fMiwJ08IL1_c2abad3a9d.png",
+     "20261030/workflow_media/dda6835242f44af2a17149328be1826b/images/i-w4OQemeX9C_2e444a10c7.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/dda6835242f44af2a17149328be1826b/videos/v-M6oeQzbZ3R_bf4615ae96.mp4"
+    ]
+   }
+  ],
+  "时间码分镜": [
+   {
+    "tech": "时间码分镜",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.8638743455,
+    "group": "车站-逃亡",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入场景、角色与动作设定，按秒级时间码拆分镜头，控制每段画面内容与运镜方式",
+    "inputs": [
+     "20261030/workflow_media/96c19260d4284f7b97a2c7c6e530ab6a/images/i-IHYeptmq7s_92052a848d.png",
+     "20261030/workflow_media/96c19260d4284f7b97a2c7c6e530ab6a/images/i-jUViUDLxNH_876399af78.png",
+     "20261030/workflow_media/96c19260d4284f7b97a2c7c6e530ab6a/images/i-zJ0rTBvtQA_4eb0cce319.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/96c19260d4284f7b97a2c7c6e530ab6a/videos/v-AaBLstMLK3_f25d7f1a73.mp4"
+    ]
+   },
+   {
+    "tech": "时间码分镜",
+    "event": "百变雪王杯AI创意大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.9920948617,
+    "group": "第一段定稿",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "按1.5秒为间隔拆分10个连续时间码分镜，逐段匹配镜头、角色动作与场景细节",
+    "inputs": [
+     "20261030/workflow_media/7f04fb819b944c93848bd4ad05d46147/images/i-1KDmRhVrIW_47f0f98a5d.png",
+     "20261030/workflow_media/7f04fb819b944c93848bd4ad05d46147/images/i-6q3t1TFceP_d1be11035c.png",
+     "20261030/workflow_media/7f04fb819b944c93848bd4ad05d46147/images/i-89OEfwUVnk_a6bec93ebb.png",
+     "20261030/workflow_media/7f04fb819b944c93848bd4ad05d46147/videos/v-5Zn0e5pX1i_f1c2931cd3.mp4"
+    ],
+    "outputs": [
+     "20261030/workflow_media/7f04fb819b944c93848bd4ad05d46147/videos/v-blryk3abAR_8fd7ccf584.mp4"
+    ]
+   },
+   {
+    "tech": "时间码分镜",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9816753927,
+    "group": "Part3视频",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "按时间码拆分镜，逐段绑定景别、运镜、动作、环境与声音，控制坠落节奏。",
+    "inputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-I0dXJmu8an_d8fd622ac0.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-mRpaGX8sPS_99b8dec9a2.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-hI2AaOJpkj_156bffcb41.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/videos/v-5vtruvlpq3_1ef2b7d474.mp4"
+    ]
+   },
+   {
+    "tech": "时间码分镜",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.8638743455,
+    "group": "视频组一，做到一半想改剧情浪费一部分",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入多角色参考图，按时间码拆分镜头，控制人物走位、景别与台词节奏",
+    "inputs": [
+     "20261030/workflow_media/9a74bd2b4ce84c4baab6849fd314ddb3/images/i-d2z7dmq8yx5n_bcaa9ae8ab.png",
+     "20261030/workflow_media/9a74bd2b4ce84c4baab6849fd314ddb3/images/i-Kljx71ULhf_90529ebb27.png",
+     "20261030/workflow_media/9a74bd2b4ce84c4baab6849fd314ddb3/images/i-svvx44x3e5kq_11c188d608.png",
+     "20261030/workflow_media/9a74bd2b4ce84c4baab6849fd314ddb3/images/i-eTK3SEm1pU_4df34d9886.png",
+     "20261030/workflow_media/9a74bd2b4ce84c4baab6849fd314ddb3/images/i-3fwrsgq65g5n_8fd5659428.png",
+     "20261030/workflow_media/9a74bd2b4ce84c4baab6849fd314ddb3/images/i-ubczp5tb2nra_1d27cc3ad2.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/9a74bd2b4ce84c4baab6849fd314ddb3/videos/v-ryb98vxhze5x_17079fbc46.mp4"
+    ]
+   }
+  ],
+  "多镜头编号": [
+   {
+    "tech": "多镜头编号",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9895287958,
+    "group": "Group 3",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入东方神话战争视频创作需求，按编号拆分镜头，明确各镜头时长、景别、机位与动作",
+    "inputs": [
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-r95zRkZdAg_4750d66a83.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-tb4grCcCga_ca6102e1ad.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-egXTQOW3wi_d38a91dfd0.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-w22LIHAaQi_b4115f4da5.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-yD2mB2NEjI_9836efd9c7.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-xgLhUnc8GK_76967a69ee.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/videos/v-iOi6ofAnYX_b8a1c44434.mp4"
+    ]
+   },
+   {
+    "tech": "多镜头编号",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9816753927,
+    "group": "part2视频",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "输入mixed2video参考图，按编号镜头标注时间、景别、运镜与动作，控制时序编排。",
+    "inputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-I0dXJmu8an_d8fd622ac0.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-YDusggydxr_2f234ff1c0.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-35l8nKjhln_1f49f8d85c.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-hdembCt1Rn_2144de3ef4.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-L802bTGkn3_4bf51fca3f.jpg",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-c2EdU2sgk6_87bff809bc.jpg"
+    ],
+    "outputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/videos/v-J73UJq8Ck2_0941a51781.mp4"
+    ]
+   },
+   {
+    "tech": "多镜头编号",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9738219895,
+    "group": "12-第十二幕-一念成魔A",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入分镜镜头编号，按编号匹配对应音效，控制各镜头声音节奏与情绪。",
+    "inputs": [
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-XYHz3G0iPP_7f290b163f.png",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-FREHmrneoQ_a58b4d8f35.png",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-MY4d7iqBsX_60a6db2b19.png",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-0XwHn3mCPv_65081ec135.jpg",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-Gg1rEfUl9d_b7246919ea.jpg",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-k39LQVKAo4_ca7ec04a22.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/videos/v-WRZG9Aw0Ud_9a3815c23a.mp4"
+    ]
+   },
+   {
+    "tech": "多镜头编号",
+    "event": "一场戏的诞生",
+    "tier": "A",
+    "star_pct_in_event": 0.9416058394,
+    "group": "第六幕",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "按分镜1到分镜11的编号顺序，依次指定每个镜头的时长、景别、视角、动作与台词，控制镜头衔接自然流畅。",
+    "inputs": [
+     "20261030/workflow_media/0b2627f1b097480981cb85add5e25a8f/images/i-C4FQ7GRQcb_86eebeca8d.png",
+     "20261030/workflow_media/0b2627f1b097480981cb85add5e25a8f/images/i-7nn3UAy9KW_c48c2b3f98.png",
+     "20261030/workflow_media/0b2627f1b097480981cb85add5e25a8f/images/i-3eCpuwITH1_f2a489f48d.png",
+     "20261030/workflow_media/0b2627f1b097480981cb85add5e25a8f/images/i-N3FqXZbO4D_99b7c0b97b.png",
+     "20261030/workflow_media/0b2627f1b097480981cb85add5e25a8f/images/i-CEIAbKWfRH_c89e216257.png",
+     "20261030/workflow_media/0b2627f1b097480981cb85add5e25a8f/images/i-4CRm6wBNLj_5744592014.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/0b2627f1b097480981cb85add5e25a8f/videos/v-6fiwjXMiSf_b0112da59d.mp4"
+    ]
+   }
+  ],
+  "视频延长": [
+   {
+    "tech": "视频延长",
+    "event": "X小时之后·AI短片黑客松",
+    "tier": "A",
+    "star_pct_in_event": 1,
+    "group": null,
+    "libtv": "video · videoExtend2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.extend",
+    "recipe": "以Mixed1视频最后一帧为起点，延续生成前两秒男孩低头看脚下的镜头内容。",
+    "inputs": [
+     "20261030/workflow_media/9efd64b5aa144b3a9a224d93c27f37c1/images/i-tsAxNiEm07_e058b52bd9.png",
+     "20261030/workflow_media/9efd64b5aa144b3a9a224d93c27f37c1/images/i-HazFT5LRgp_0894dbea44.png",
+     "20261030/workflow_media/9efd64b5aa144b3a9a224d93c27f37c1/videos/v-nw39i55PLg_5954470a41.mp4"
+    ],
+    "outputs": [
+     "20261030/workflow_media/9efd64b5aa144b3a9a224d93c27f37c1/videos/v-IDJwZiAtXn_b1027614be.mp4",
+     "20261030/workflow_media/9efd64b5aa144b3a9a224d93c27f37c1/videos/v-IDJwZiAtXn_61dd9b4b55.mp4"
+    ]
+   },
+   {
+    "tech": "视频延长",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.5287958115,
+    "group": null,
+    "libtv": "video · videoExtend2video",
+    "model": "wanx3.0",
+    "moss_node": "gen.extend",
+    "recipe": "基于已有视频向后续写，锁定台词、空间、镜头与表演细节，延续前镜叙事。",
+    "inputs": [
+     "20261030/workflow_media/b0e7cc97fa7a41678093ee9bb6d3e1ca/images/i-6htap9m4gcar_4ec6546ba4.jpg",
+     "20261030/workflow_media/b0e7cc97fa7a41678093ee9bb6d3e1ca/images/i-axIUGrpBFo_29f5fb4894.jpg",
+     "20261030/workflow_media/b0e7cc97fa7a41678093ee9bb6d3e1ca/images/i-yjjV52zoBh_8ad3f0bda5.jpg",
+     "20261030/workflow_media/b0e7cc97fa7a41678093ee9bb6d3e1ca/images/i-88exp2bprsjv_1aafc7ee70.jpg",
+     "20261030/workflow_media/b0e7cc97fa7a41678093ee9bb6d3e1ca/videos/v-36647x36m44d_c927ec0629.mp4"
+    ],
+    "outputs": [
+     "20261030/workflow_media/b0e7cc97fa7a41678093ee9bb6d3e1ca/videos/v-3g7kwz8x4uff_903e0e62ee.mp4"
+    ]
+   },
+   {
+    "tech": "视频延长",
+    "event": "王者无界剧场计划",
+    "tier": "B",
+    "star_pct_in_event": 0.6963350785,
+    "group": null,
+    "libtv": "video · videoExtend2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.extend",
+    "recipe": "输入已有视频尾段，以其为锚点续写后续剧情，严格承接空间、站位与光线",
+    "inputs": [
+     "20261030/workflow_media/927f05b9a8244d20912043a57a5d8eda/images/i-LPoHj93ynx_c50315c560.png",
+     "20261030/workflow_media/927f05b9a8244d20912043a57a5d8eda/images/i-VF2ciceRNz_d168bf59bf.png",
+     "20261030/workflow_media/927f05b9a8244d20912043a57a5d8eda/images/i-gkL0ZkjyNL_e95ca098dc.png",
+     "20261030/workflow_media/927f05b9a8244d20912043a57a5d8eda/images/i-9geufm8fwcre_ed46052fd7.png",
+     "20261030/workflow_media/927f05b9a8244d20912043a57a5d8eda/videos/v-cuq8h6uyrc7g_7866d6bee7.mp4"
+    ],
+    "outputs": [
+     "20261030/workflow_media/927f05b9a8244d20912043a57a5d8eda/videos/v-ar9awcbjb72v_5a126b5628.mp4"
+    ]
+   },
+   {
+    "tech": "视频延长",
+    "event": "X小时之后·AI短片黑客松",
+    "tier": "B",
+    "star_pct_in_event": 0.358974359,
+    "group": null,
+    "libtv": "video · videoExtend2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.extend",
+    "recipe": "输入上个视频的尾帧与剧情，延续原有内容生成后续视频，保证剧情连贯",
+    "inputs": [
+     "20261030/workflow_media/315a2a96a15346c3b0c9ed8fffe69b5e/images/i-mWgf0fSAIm_6afbd52593.png",
+     "20261030/workflow_media/315a2a96a15346c3b0c9ed8fffe69b5e/images/i-5WzZs0xlW3_218301833d.png",
+     "20261030/workflow_media/315a2a96a15346c3b0c9ed8fffe69b5e/images/i-1yurTAZswl_197184ed99.png",
+     "20261030/workflow_media/315a2a96a15346c3b0c9ed8fffe69b5e/images/i-236xmFhEy5_6121a94b78.png",
+     "20261030/workflow_media/315a2a96a15346c3b0c9ed8fffe69b5e/images/i-hDiCPbLgNa_77b465a158.png",
+     "20261030/workflow_media/315a2a96a15346c3b0c9ed8fffe69b5e/videos/v-oZBV0jewvZ_ed12f64ce2.mp4"
+    ],
+    "outputs": [
+     "20261030/workflow_media/315a2a96a15346c3b0c9ed8fffe69b5e/videos/v-vlmtPsaAUA_29cd305927.mp4"
+    ]
+   }
+  ]
+ }
+}

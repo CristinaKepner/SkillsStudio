@@ -1,0 +1,123 @@
+{
+ "format": "真人口播演示+昼夜场景转换+动态大字字幕+AI界面录屏穿插 的竖屏产品种草短视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "反常识钩子（无相机/无团队）→核心卖点演示（一句话让场景昼夜转换）→工具界面佐证（AI生成图像/语音/剪辑）→效率对比金句→评论区CTA；槽位：{反常识事实}、{可一键改变的画面元素}、{工具名}、{节省时间}、{CTA暗号}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用反常识声明抓住注意力",
+   "script_rule": "第一句即抛出'这个视频没有X、没有Y、没有Z'的否定排比",
+   "visual_rule": "角色户外日景迎面走向镜头说话，全景或中近景"
+  },
+  {
+   "name": "论点展开",
+   "purpose": "连续揭示AI生成的要素（语音、画面）",
+   "script_rule": "2-3个短句，每句揭示一个被AI替代的环节",
+   "visual_rule": "日景近景推镜+傍晚场景，左下/左侧白色粗体关键词字幕"
+  },
+  {
+   "name": "核心演示",
+   "purpose": "展示昼夜转换这一招牌效果并引出工具",
+   "script_rule": "用问句或强调句点出'一个指令即可改变'，再报出工具名与能力",
+   "visual_rule": "夜景人物与深色网页界面多层叠加，荧光黄绿高亮关键词"
+  },
+  {
+   "name": "工具/流程佐证",
+   "purpose": "用界面录屏证明脚本、分镜、字幕、剪辑一体生成",
+   "script_rule": "以'我做X，剩下交给它'的分工句式",
+   "visual_rule": "软件界面、多张视频卡片、时间线轨道与素材缩略图"
+  },
+  {
+   "name": "操作复演",
+   "purpose": "用模拟提示词输入框再次演示改光/移除元素",
+   "script_rule": "极简指令句，如'换光、去掉干扰物，无需遮罩'",
+   "visual_rule": "同一机位日景切夜景，底部深色圆角AI输入框同步打字"
+  },
+  {
+   "name": "效率金句",
+   "purpose": "时间对比强化价值，强调创意归属",
+   "script_rule": "'原本要一天→几分钟''AI做苦力，创意是我的'对仗金句",
+   "visual_rule": "室内打字手部特写+暗调桌面，白红错落大字"
+  },
+  {
+   "name": "结尾CTA",
+   "purpose": "引导评论获取教程",
+   "script_rule": "'想要完整步骤，评论暗号我发你'，暗号为一个词",
+   "visual_rule": "角色坐桌前对镜头讲话做手势，左下超大字号CTA字幕"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称'我/你'对话感，像朋友安利",
+  "短句为主，单句通常8-14个词，每句只讲一个点",
+  "开头必须是否定排比式反常识钩子",
+  "包含至少一处时间/效率对比数字（一天vs几分钟）",
+  "包含一句关于'人保留创意主导权'的金句",
+  "结尾固定评论区暗号CTA，暗号为单个词（如IA）",
+  "口播与屏幕大字关键词呼应，关键词可从句子中抽出放大",
+  "葡萄牙语等本地化版本保持同样的快节奏推销语气"
+ ],
+ "words_per_minute": 155,
+ "target_duration_s": 36,
+ "editing": {
+  "avg_shot_s": 3.6,
+  "cut_rule": "按口播语句切镜，每1-2句一切，共约10镜；演示昼夜转换时用同机位日/夜对照切",
+  "transitions": "硬切为主，配合界面滑入、画中画叠加、打字式输入框过渡，转点卡音乐节拍"
+ },
+ "camera": "以平视固定镜头为主；开场用全景跟走或近景推镜，中段插入俯侧手部特写和屏幕录屏；人物镜头多为中景/全景，机位稳定",
+ "character_usage": "角色出镜约75%，全程对镜头说话（口播旁白配画面）；同一服装（黑Polo+卡其短裤）贯穿户外段，室内段坐桌前；需同一角色在日景、傍晚、夜景、室内四种光线环境出镜，靠场景光线变化制造卖点",
+ "settings": [
+  "欧式城市住宅街道（铁栅栏、路灯、砖石建筑）",
+  "同一条街的傍晚蓝调与夜晚版本",
+  "暗调居家办公桌（笔记本、蜡烛、盆栽、百叶窗）",
+  "AI工具网页/剪辑软件界面录屏"
+ ],
+ "lighting_palette": "户外日景暖白自然光；傍晚金色低角度光；夜景深蓝环境光+暖黄路灯冷暖对比；室内青绿轮廓光+蜡烛暖点光+电脑冷光，整体低照度高对比；界面段以深色背景配荧光黄绿高亮",
+ "medium": "混合（实拍人物+屏幕录制+界面叠加合成）",
+ "captions": {
+  "present": true,
+  "style": "无衬线粗体，白色为主，关键词用红色或荧光黄绿；超大字号，常错落/重叠/被边缘截断排版；深色半透明圆角底板用于输入框式字幕；无描边或极弱描边",
+  "density": "每屏2-5个词，多为抽出的关键词短语而非整句"
+ },
+ "graphics": {
+  "present": true,
+  "style": "深色圆角AI提示输入框带荧光黄绿图标和黄色光标；软件网页窗口、视频卡片（带荧光取景框角标）、时间线轨道、关键帧、画中画多层叠加；局部模糊遮挡条；在演示工具和操作指令时出现"
+ },
+ "audio": {
+  "voice": "青年男性，自信、语速快、有活力的推销式旁白，单人",
+  "music": "轻快/ upbeat电子乐，节奏感强，贯穿全片",
+  "sfx": "转场音效、打字声、鼠标点击声、界面提示音，卡点出现"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical reference frame of {character}, young man in black polo shirt and khaki shorts with lapel mic, standing on a European residential sidewalk with iron fence and vintage streetlamp, {action}, {setting}, shot on 50mm lens, natural warm daylight, shallow depth of field, photorealistic, high detail",
+  "video": "Medium shot, eye-level, locked-off camera, {character} speaking directly to camera while gesturing naturally, line: '{line}', same European street location, warm daylight matching reference, subtle natural movement, realistic lip performance, cinematic color grade, vertical 9:16",
+  "negative": "变形的手和手指, 面部扭曲, 多余肢体, 文字乱码, 水印, 过曝, 卡通感, 角色服装或长相不一致, 镜头剧烈晃动"
+ },
+ "higgsfield_transfer": "保留昼夜转换卖点、口播结构、大字字幕、界面录屏、室内烛光结尾和评论CTA；改为葡语topic，横屏转竖屏，新增AI语音/脚本卖点，角色与街道换成欧式风格，字幕更夸张。",
+ "difficulty": "medium — 主要难点是同一角色跨日/夜/室内多场景的一致性、昼夜同机位对照、口型与葡语旁白同步，以及界面录屏与实拍的多层合成",
+ "_id": "community-fda314f2",
+ "_kind": "presets",
+ "_source": {
+  "title": "Daylight Shift",
+  "title_zh": "昼夜转换",
+  "description": "Change your scene from day to night while adding animated text overlays that emphasize your spoken message.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "1440x1080, 36.3s, 8 镜, 平均 4.54s/镜, 11.6 切/分",
+  "generated": "600x1066, 36.0s, 10 镜, 平均 3.6s/镜, 15.0 切/分"
+ },
+ "_preset": {
+  "title": "Daylight Shift",
+  "title_zh": "昼夜转换",
+  "description": "Change your scene from day to night while adding animated text overlays that emphasize your spoken message.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 1,
+  "duration_seconds": 36,
+  "has_script": true
+ }
+}

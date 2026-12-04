@@ -1,0 +1,7582 @@
+{
+ "n": 127,
+ "genres": {
+  "动作": 7,
+  "科幻": 23,
+  "奇幻": 22,
+  "剧情": 32,
+  "恐怖惊悚": 12,
+  "动画童话": 17,
+  "战争历史": 6,
+  "音乐MV": 1,
+  "实验": 1,
+  "喜剧": 2,
+  "悬疑犯罪": 4
+ },
+ "technique_categories": [
+  {
+   "id": "warm_cool_color_lighting",
+   "name": "冷暖光分区",
+   "desc": "用冷暖光绑定时空、阵营或情绪，免台词区分关系",
+   "dimension": "光照色彩"
+  },
+  {
+   "id": "restricted_color_palette",
+   "name": "限定主色与重音",
+   "desc": "统一低饱和主色，仅让关键道具或血色成视觉重音",
+   "dimension": "光照色彩"
+  },
+  {
+   "id": "color_transition_arc",
+   "name": "色彩渐变标记",
+   "desc": "让色调随阶段、关系或心境渐变，外化人物弧光",
+   "dimension": "光照色彩"
+  },
+  {
+   "id": "hard_light_silhouette",
+   "name": "硬光剪影压迫",
+   "desc": "用半脸硬光、逆光剪影和高反差隐藏缺陷并制造压迫",
+   "dimension": "光照色彩"
+  },
+  {
+   "id": "low_key_local_illumination",
+   "name": "局部照明藏威胁",
+   "desc": "只让手电、火光、灯灭照亮局部，把怪物留给画外",
+   "dimension": "光照色彩"
+  },
+  {
+   "id": "textured_retro_media",
+   "name": "复古颗粒材质",
+   "desc": "叠加胶片、DV、CRT、划痕或水印，建立年代与档案感",
+   "dimension": "材质质感"
+  },
+  {
+   "id": "mixed_media_insert",
+   "name": "混合媒介插入",
+   "desc": "插入2D、定格、黏土、水墨或微缩模型，呈现记忆传说",
+   "dimension": "制作流程"
+  },
+  {
+   "id": "practical_handmade_spectacle",
+   "name": "手工低成本奇观",
+   "desc": "用纸云、布景、硬光和实物改造扩展奇观，保留手工感",
+   "dimension": "制作流程"
+  },
+  {
+   "id": "wet_fog_atmosphere",
+   "name": "雾雨湿面氛围",
+   "desc": "用雾、雨、湿反射、蒸汽统一场景并放大悬疑孤独",
+   "dimension": "材质质感"
+  },
+  {
+   "id": "static_long_take",
+   "name": "固定长镜蓄力",
+   "desc": "固定凝视日常与痛苦，让异常和情绪在静止中累积",
+   "dimension": "镜头运动"
+  },
+  {
+   "id": "handheld_release",
+   "name": "手持危机释放",
+   "desc": "日常用固定镜头，威胁爆发时切手持，强化慌乱纪实",
+   "dimension": "镜头运动"
+  },
+  {
+   "id": "push_in_emphasis",
+   "name": "缓推放大情绪",
+   "desc": "在关键表情或物件上缓慢推进，低成本集中注意力",
+   "dimension": "镜头运动"
+  },
+  {
+   "id": "scale_contrast",
+   "name": "尺度大小对切",
+   "desc": "大远景给世界规模，大特写给个体恐惧与代价",
+   "dimension": "构图"
+  },
+  {
+   "id": "shot_scale_rhythm",
+   "name": "景别交替加压",
+   "desc": "全景动作与表情、手部特写交替，制造张弛和痛感",
+   "dimension": "剪辑转场"
+  },
+  {
+   "id": "low_angle_pov",
+   "name": "低机位主观",
+   "desc": "用动物、儿童或濒死视角放大量高差、恐惧与求生感",
+   "dimension": "镜头运动"
+  },
+  {
+   "id": "symmetrical_authority",
+   "name": "对称仰拍权力",
+   "desc": "以对称构图和仰拍呈现权威、英雄或制度压迫",
+   "dimension": "构图"
+  },
+  {
+   "id": "foreground_barrier_framing",
+   "name": "隔层遮挡构图",
+   "desc": "用玻璃、门窗、门缝、雾和人群制造阻隔、错过与悬念",
+   "dimension": "构图"
+  },
+  {
+   "id": "isolating_wide_shot",
+   "name": "远景孤立人物",
+   "desc": "把小人物放入空旷荒原或末世全景，迅速显渺小",
+   "dimension": "构图"
+  },
+  {
+   "id": "extreme_detail_insert",
+   "name": "局部细节特写",
+   "desc": "拍手、眼、武器、机械局部，替代暴力、说明和昂贵场面",
+   "dimension": "构图"
+  },
+  {
+   "id": "crosscutting_suspense",
+   "name": "交叉剪辑增压",
+   "desc": "并行切威胁、救援、决策者与受害者，压缩时间制造紧张",
+   "dimension": "剪辑转场"
+  },
+  {
+   "id": "parallel_contrast_editing",
+   "name": "平行对照剪辑",
+   "desc": "并置生活与创作、现实与演播室等线索，形成主题反照",
+   "dimension": "剪辑转场"
+  },
+  {
+   "id": "montage_compression",
+   "name": "蒙太奇压缩",
+   "desc": "用四季、训练、一生或名利拼贴快速交代时间与变化",
+   "dimension": "剪辑转场"
+  },
+  {
+   "id": "fragmented_trauma_editing",
+   "name": "碎片闪回侵入",
+   "desc": "以感官碎片、错位重复和短切模拟创伤或意识错乱",
+   "dimension": "剪辑转场"
+  },
+  {
+   "id": "rhythm_length_contrast",
+   "name": "长短镜节奏差",
+   "desc": "长镜铺垫凝滞，短切、快正反打制造事故与失控",
+   "dimension": "剪辑转场"
+  },
+  {
+   "id": "object_matched_transition",
+   "name": "物件动作转场",
+   "desc": "以手部动作、相似构图、门、电梯或物象衔接时空",
+   "dimension": "剪辑转场"
+  },
+  {
+   "id": "light_particle_transition",
+   "name": "光效黑场转场",
+   "desc": "用白光、黑场、粒子、水墨、全息撕裂完成低成本跳转",
+   "dimension": "剪辑转场"
+  },
+  {
+   "id": "sound_bridge_advance",
+   "name": "声音先入桥接",
+   "desc": "让下一场声音提前出现或跨场延续，增强转场与惊吓",
+   "dimension": "声音"
+  },
+  {
+   "id": "subjective_sound_layering",
+   "name": "主观听觉分层",
+   "desc": "放大呼吸、脚步、水声和指令，让观众进入生理紧张",
+   "dimension": "声音"
+  },
+  {
+   "id": "silence_and_diegetic_sound",
+   "name": "静默环境音叙事",
+   "desc": "少配乐，用静默、动物叫声、城市声景补足画外空间",
+   "dimension": "声音"
+  },
+  {
+   "id": "music_lyrics_inner_voice",
+   "name": "歌曲承担内心",
+   "desc": "用歌词、歌曲段落或唱词组织蒙太奇并替代直白旁白",
+   "dimension": "声音"
+  },
+  {
+   "id": "calm_voice_counterpoint",
+   "name": "冷静声音反差",
+   "desc": "以冷静旁白、系统音或广播反衬画面失控与残酷",
+   "dimension": "声音"
+  },
+  {
+   "id": "recurring_prop_motif",
+   "name": "关键道具复现",
+   "desc": "让信物、工具或旧物反复出现，锚定情节、身份与情感",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "multifunctional_prop",
+   "name": "一物多义反转",
+   "desc": "让同一道具同时是武器、证据、礼物或命运触发点",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "prop_transition_aging",
+   "name": "道具串联跳时",
+   "desc": "用皮包、戒指、闹钟等物件匹配年龄与场景转换",
+   "dimension": "剪辑转场"
+  },
+  {
+   "id": "ui_screen_storytelling",
+   "name": "界面屏幕叙事",
+   "desc": "用手机、HUD、监控、画中画直接交代进度、证据与压力",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "media_frame_pov",
+   "name": "媒介框景视角",
+   "desc": "借监控、DV、电视、瞄准镜或窗口形成主观与客观矛盾",
+   "dimension": "构图"
+  },
+  {
+   "id": "visualize_abstraction",
+   "name": "抽象概念具象",
+   "desc": "把情绪、体制、科学概念变成怪物、棋局、物件或空间",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "symbolic_nature_motif",
+   "name": "自然象征母题",
+   "desc": "用水、植物、门、荒原、光等可视母题承载主题与关系",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "setup_then_inversion",
+   "name": "先建立后反转",
+   "desc": "先铺日常、规则或温情，再引入异常、失去或真相",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "delayed_reveal_monster",
+   "name": "延迟揭示怪物",
+   "desc": "先给痕迹、反应和局部身体，延后全貌以增强恐惧",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "rule_first_worldbuilding",
+   "name": "先讲规则再越界",
+   "desc": "尽早展示空间规则与代价，再让角色利用或违抗规则",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "unreliable_limited_pov",
+   "name": "不可靠限制视角",
+   "desc": "用矛盾证词、主观滤镜和监控歧义让真相保持可疑",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "objective_ticking_clock",
+   "name": "倒计时目标链",
+   "desc": "设置明确物理目标、按钮数字或导航时限推动抉择",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "escalating_anomaly",
+   "name": "异常重复升级",
+   "desc": "让同一怪异现象逐级扩大，从日常小异变成空间灾难",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "three_beat_structure",
+   "name": "三拍结构递进",
+   "desc": "用三问、三阶段或三次重复抬升张力并形成宿命回环",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "recurring_dialogue_motif",
+   "name": "台词重复回环",
+   "desc": "让关键句、问题或咒语跨场景复现，结尾改写含义",
+   "dimension": "表演"
+  },
+  {
+   "id": "restrained_physical_acting",
+   "name": "克制微表演",
+   "desc": "用眼神、停顿、含泪微笑和手部动作替代哭喊与说教",
+   "dimension": "表演"
+  },
+  {
+   "id": "reaction_shot_comedy_horror",
+   "name": "反应镜头放大",
+   "desc": "拍旁观者、儿童或群像反应，比直示事件更恐怖或好笑",
+   "dimension": "表演"
+  },
+  {
+   "id": "offscreen_violence",
+   "name": "暴力留白省略",
+   "desc": "用血迹、影子、声音和黑场省略关键暴力，强化冲击",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "daily_action_relationship",
+   "name": "日常动作建情",
+   "desc": "用共食、合影、递物、缝补等小动作递进信任与亲密",
+   "dimension": "表演"
+  },
+  {
+   "id": "ironic_juxtaposition",
+   "name": "严肃荒诞并置",
+   "desc": "将葬礼、口号与广告等并置，产生黑色幽默和社会讽刺",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "genre_signifier_comedy",
+   "name": "类型符号挪用",
+   "desc": "把红毯、王权仪式等经典类型符号降格到日常对象制造喜剧",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "false_ending_recurrence",
+   "name": "假结局后复发",
+   "desc": "先给小胜利或圆满，再让问题复发，强化循环讽刺",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "open_ambiguous_ending",
+   "name": "留白开放结尾",
+   "desc": "结尾不解释答案，用黑场、空镜、信封或通话保留余味",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "bookend_motif",
+   "name": "首尾母题呼应",
+   "desc": "让同一场景、道具、旁白或构图在首尾回归并改变含义",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "chapter_title_card",
+   "name": "章节字幕分隔",
+   "desc": "用黑底文字卡、地标字幕或标题转场划分段落与寓言感",
+   "dimension": "剪辑转场"
+  },
+  {
+   "id": "voiceover_visual_counterpoint",
+   "name": "旁白画面反证",
+   "desc": "旁白只补心理或历史，画面提供反证、诗意或悬念",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "show_profession_first",
+   "name": "职业美感先立",
+   "desc": "先展示专业劳作与秩序，事故和牺牲才有情感代价",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "costume_color_identification",
+   "name": "服化色码识别",
+   "desc": "用发色、服装、面具、绷带等固定标识快速区分角色",
+   "dimension": "构图"
+  },
+  {
+   "id": "single_controlled_location",
+   "name": "单一空间沉浸",
+   "desc": "限制在废墟、机舱、走廊等空间，靠规则和声音增强压迫",
+   "dimension": "世界观设定"
+  },
+  {
+   "id": "diegetic_broadcast_worldbuilding",
+   "name": "广播新闻扩世界",
+   "desc": "用新闻、广播、裁判短句低成本交代制度与社会背景",
+   "dimension": "世界观设定"
+  },
+  {
+   "id": "simple_fantasy_rule",
+   "name": "奇幻规则简明",
+   "desc": "每个能力配代价和触发流程，通过行动显影而非解释",
+   "dimension": "世界观设定"
+  },
+  {
+   "id": "animal_companion_function",
+   "name": "动物伙伴功能",
+   "desc": "让动物承担陪伴、预警、叙事节拍或道德视角",
+   "dimension": "叙事结构"
+  },
+  {
+   "id": "supernatural_in_domestic",
+   "name": "日常物超自然化",
+   "desc": "让农机、家具、游戏或电器异化，降低奇观成本",
+   "dimension": "世界观设定"
+  },
+  {
+   "id": "visual_identity_consistency",
+   "name": "视觉符号统一",
+   "desc": "固定光束、图腾、徽标、材质等识别系统降低理解成本",
+   "dimension": "制作流程"
+  },
+  {
+   "id": "platform_ui_separation",
+   "name": "片尾界面剥离",
+   "desc": "将CTA、平台UI和品牌包装标记为制作信息，避免类型误判",
+   "dimension": "制作流程"
+  }
+ ],
+ "films": [
+  {
+   "slug": "100-million-rat",
+   "title": "$100 MILLION RAT",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 256,
+   "genre": "动作",
+   "tone": "荒诞幽默",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "荒诞战争",
+    "动物拟人",
+    "政治讽刺"
+   ],
+   "techniques": [
+    "小道具撬动大战争",
+    "微观宏观双线交叉",
+    "天敌反转造黑色幽默",
+    "道具特写无缝转场",
+    "冷色高光锁核心道具"
+   ],
+   "one_line": "小老鼠吞蓝钻引发独裁者与鼠群的荒诞战争",
+   "logline": "一只老鼠吞下价值一亿美元的蓝钻，在独裁女反派的军队、城镇追杀与鼠群王国之间引发荒诞战争。",
+   "n_shots": 116,
+   "avg_shot": 2.19,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "GPT Image 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "496",
+    "credits": "23 569",
+    "size": "13.4 GB",
+    "created": "August 19, 00:12"
+   },
+   "tech": [
+    "一物多义反转",
+    "交叉剪辑增压",
+    "严肃荒诞并置",
+    "物件动作转场",
+    "限定主色与重音",
+    "类型符号挪用"
+   ]
+  },
+  {
+   "slug": "31-august",
+   "title": "31 AUGUST",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 524,
+   "genre": "科幻",
+   "tone": "热血燃",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "复古机器人觉醒",
+    "人机协同战争",
+    "末日反抗"
+   ],
+   "techniques": [
+    "冷暖光对立叙事",
+    "旧电器合体高潮",
+    "道具特写触发剧情",
+    "屏幕文字承载弧光",
+    "片头片尾主题呼应"
+   ],
+   "one_line": "自制机器人集结旧电器，与人共抗入侵AI，诠释智能的选择与仁慈",
+   "logline": "1956年虚构城市，被科学家善意塑造的自制机器人Hapity在敌对AI机器入侵时，召集旧电器伙伴加入人类反抗军，以选择与仁慈证明机械心智。",
+   "n_shots": 86,
+   "avg_shot": 6.08,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Nano Banana Pro Unlimited"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Seedream 4.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "668",
+    "credits": "11 824",
+    "size": "16.1 GB",
+    "created": "August 24, 20:38"
+   },
+   "tech": [
+    "冷暖光分区",
+    "日常物超自然化",
+    "局部细节特写",
+    "界面屏幕叙事",
+    "首尾母题呼应",
+    "反应镜头放大"
+   ]
+  },
+  {
+   "slug": "a-life",
+   "title": "A Life",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 1561,
+   "genre": "奇幻",
+   "tone": "温情治愈",
+   "medium": "混合",
+   "form": "旁白驱动",
+   "subgenres": [
+    "跨代回忆",
+    "战争爱情",
+    "超现实寓言"
+   ],
+   "techniques": [
+    "电话框定回忆",
+    "超现实意象前置",
+    "承诺贯穿叙事",
+    "固定母题降熵",
+    "空镜留白生死"
+   ],
+   "one_line": "濒死老人电话中向孙辈讲述一生并托付记忆信件",
+   "logline": "濒死老人Earl在电话中向孙子讲述自己从出生前的抉择、战争爱情到威尼斯五十年之约的一生，并托付一封承载记忆与名誉的信。",
+   "n_shots": 138,
+   "avg_shot": 11.3,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 252",
+    "credits": "31 398",
+    "size": "15.8 GB",
+    "created": "August 14, 18:04"
+   },
+   "tech": [
+    "隔层遮挡构图",
+    "抽象概念具象",
+    "台词重复回环",
+    "视觉符号统一",
+    "留白开放结尾",
+    "自然象征母题",
+    "关键道具复现",
+    "克制微表演",
+    "倒计时目标链"
+   ]
+  },
+  {
+   "slug": "apeirophobia-teaser",
+   "title": "APEIROPHOBIA",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 543,
+   "genre": "剧情",
+   "tone": "冷峻写实",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "存在主义哲思",
+    "永生题材",
+    "公路相遇"
+   ],
+   "techniques": [
+    "首尾同场景光线镜像",
+    "濒死者反向导师设定",
+    "具象隐喻承载抽象哲思",
+    "群像狂热反衬主角麻木",
+    "冷灰主色点缀暖强调色"
+   ],
+   "one_line": "永生麻木者遇濒死病人，借具象隐喻重燃生之渴望",
+   "logline": "永生者Anax在濒死病人的陪伴下，重新看见重复世界里仍值得经历的可能。",
+   "n_shots": 87,
+   "avg_shot": 6.22,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Kling v3.0"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "6 862",
+    "credits": "66 411",
+    "size": "145.9 GB",
+    "created": "August 19, 15:38"
+   },
+   "tech": [
+    "首尾母题呼应",
+    "色彩渐变标记",
+    "抽象概念具象",
+    "限定主色与重音",
+    "先建立后反转",
+    "自然象征母题",
+    "关键道具复现"
+   ]
+  },
+  {
+   "slug": "azul-cobalto",
+   "title": "AZUL COBALTO",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 330,
+   "genre": "恐怖惊悚",
+   "tone": "神秘诡异",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "身份替换",
+    "成名异化",
+    "超自然悬疑"
+   ],
+   "techniques": [
+    "青花瓷母题贯穿",
+    "碎瓷转场衔接",
+    "第一人称回忆旁白",
+    "名利蒙太奇拼贴",
+    "黑场节奏停顿"
+   ],
+   "one_line": "成名歌手被瓷化替换，女友第一视角追查真相的超现实悬疑模板",
+   "logline": "马德里Usera街区的年轻说唱歌手Dani在经纪人Chen打造下爆红，却被青花瓷般的名望与身份替换逐渐吞噬，女友在失踪疑云中追查真相。",
+   "n_shots": 82,
+   "avg_shot": 4.12,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Higgsfield Soul V2"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Soul Cinematic"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 078",
+    "credits": "18 422",
+    "size": "12.5 GB",
+    "created": "August 22, 23:01"
+   },
+   "tech": [
+    "自然象征母题",
+    "物件动作转场",
+    "旁白画面反证",
+    "蒙太奇压缩",
+    "光效黑场转场",
+    "限定主色与重音"
+   ]
+  },
+  {
+   "slug": "and-where-are-we-going",
+   "title": "And where are we going?",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 352,
+   "genre": "科幻",
+   "tone": "温情治愈",
+   "medium": "3D动画",
+   "form": "旁白驱动",
+   "subgenres": [
+    "跨物种友谊",
+    "原始文明",
+    "伪纪录片"
+   ],
+   "techniques": [
+    "冷静旁白反照热情",
+    "岩画伏笔逐步实体化",
+    "重复静坐构图",
+    "三阶段造船成长",
+    "宽画幅大远景升维"
+   ],
+   "one_line": "机器人旁观原始人造船，跨物种协作驶向未知",
+   "logline": "一台看似优越却无法理解远方的机器人，旁观并最终帮助尼安德特同伴造出独木舟，共同驶向未知海面。",
+   "n_shots": 33,
+   "avg_shot": 10.61,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    },
+    {
+     "label": "Voice Change"
+    },
+    {
+     "label": "Video Scene Edit"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "522",
+    "credits": "5 285",
+    "size": "10.3 GB",
+    "created": "August 19, 18:24"
+   },
+   "tech": [
+    "冷静声音反差",
+    "先建立后反转",
+    "三拍结构递进",
+    "蒙太奇压缩",
+    "尺度大小对切",
+    "关键道具复现"
+   ]
+  },
+  {
+   "slug": "ballast",
+   "title": "BALLAST",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 426,
+   "genre": "动画童话",
+   "tone": "温情治愈",
+   "medium": "3D动画",
+   "form": "无台词视听",
+   "subgenres": [
+    "环保寓言",
+    "成长冒险",
+    "跨族群友情"
+   ],
+   "techniques": [
+    "瞳孔倒影交代欲望",
+    "废品双关主题与道具",
+    "冷暖光外化情绪",
+    "冷漠反衬接纳",
+    "旧壳静物收束"
+   ],
+   "one_line": "寄居蟹用垃圾造翼救幼鸟获接纳，蜕变成长",
+   "logline": "一只寄居蟹用海滩垃圾打造翅膀，在风暴中救起海鸥幼雏，最终赢得海鸟接纳并带同伴飞向远方。",
+   "n_shots": 61,
+   "avg_shot": 6.96,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Nano Banana 2"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "638",
+    "credits": "345",
+    "size": "9.1 GB",
+    "created": "August 15, 11:19"
+   },
+   "tech": [
+    "局部细节特写",
+    "一物多义反转",
+    "冷暖光分区",
+    "先建立后反转",
+    "自然象征母题",
+    "日常动作建情"
+   ]
+  },
+  {
+   "slug": "besa",
+   "title": "BESA",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 622,
+   "genre": "剧情",
+   "tone": "史诗宏大",
+   "medium": "写实真人感",
+   "form": "混合",
+   "subgenres": [
+    "奇幻",
+    "战争历史"
+   ],
+   "techniques": [
+    "冷暖光分区标注生死",
+    "空鞍归村替代战争场面",
+    "生活蒙太奇压缩等待时长",
+    "马蹄声跨场转场造悬念",
+    "超近细节替代大场面"
+   ],
+   "one_line": "老母亲见证亡子跨越死亡兑现送妹归家的誓言",
+   "logline": "老母亲在九个儿子战死后，凭亡子君士坦丁生前“带回妹妹”的承诺，见证誓言跨越死亡，将远嫁的多伦蒂娜送回家中。",
+   "n_shots": 65,
+   "avg_shot": 9.69,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Topaz Video"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "GPT Image 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "960",
+    "credits": "29 477",
+    "size": "31 GB",
+    "created": "August 24, 11:51"
+   },
+   "tech": [
+    "冷暖光分区",
+    "暴力留白省略",
+    "蒙太奇压缩",
+    "声音先入桥接",
+    "局部细节特写",
+    "关键道具复现"
+   ]
+  },
+  {
+   "slug": "borrowed-wounds",
+   "title": "Borrowed Wounds",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 862,
+   "genre": "动作",
+   "tone": "史诗宏大",
+   "medium": "混合",
+   "form": "旁白驱动",
+   "subgenres": [
+    "武士奇幻",
+    "仪式悲剧",
+    "反抗叙事"
+   ],
+   "techniques": [
+    "伤痛转移交叉剪辑",
+    "水墨风格化转场",
+    "跪站姿态弧光",
+    "冷调红血对比",
+    "仪式化长镜头"
+   ],
+   "one_line": "武士决斗中羁绊者起身终结伤痛转嫁的反抗模板",
+   "logline": "在武士仪式中，所有伤痛都会转移给跪坐的“生命羁绊”；老武士羽黑狼承受数十年后，终于选择站起终结决斗。",
+   "n_shots": 196,
+   "avg_shot": 4.22,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "642",
+    "credits": "2 356",
+    "size": "13.5 GB",
+    "created": "August 11, 00:13"
+   },
+   "tech": [
+    "交叉剪辑增压",
+    "光效黑场转场",
+    "限定主色与重音",
+    "固定长镜蓄力",
+    "先讲规则再越界",
+    "手持危机释放"
+   ]
+  },
+  {
+   "slug": "control",
+   "title": "CONTROL",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 619,
+   "genre": "科幻",
+   "tone": "冷峻写实",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "反乌托邦",
+    "社会寓言",
+    "制度批判"
+   ],
+   "techniques": [
+    "监控视角强化制度凝视",
+    "冷绿低饱和统一反乌托邦质感",
+    "设备裁决短句替代世界观说明",
+    "特写放大个体无力感",
+    "黑场转场制造元叙事断裂"
+   ],
+   "one_line": "反乌托邦配额社会中，个体良知对抗制度暴力的冷峻叙事模板",
+   "logline": "在人口被严格配额管控的近未来，一对夫妇因生育注册被拒而遭遇国家暴力，一名执行者则在系统审讯中面对自己曾放走新生儿的档案与良知。",
+   "n_shots": 54,
+   "avg_shot": 11.47,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "708",
+    "credits": "12 555",
+    "size": "9.2 GB",
+    "created": "August 25, 10:15"
+   },
+   "tech": [
+    "媒介框景视角",
+    "限定主色与重音",
+    "广播新闻扩世界",
+    "局部细节特写",
+    "光效黑场转场",
+    "片尾界面剥离"
+   ]
+  },
+  {
+   "slug": "the-small-one",
+   "title": "Carried",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 437,
+   "genre": "动画童话",
+   "tone": "神秘诡异",
+   "medium": "3D动画",
+   "form": "无台词视听",
+   "subgenres": [
+    "史前生物求生",
+    "亲情羁绊",
+    "末日灾变"
+   ],
+   "techniques": [
+    "巨兽局部特写制造压迫",
+    "尺度对比凸显个体渺小",
+    "逆光转场衔接希望与危机",
+    "无台词靠音效推进叙事",
+    "母题元素贯穿全片"
+   ],
+   "one_line": "幼崽视角史前求生，亲情与灾变交织的末日冒险模板",
+   "logline": "白垩纪最后一天，三角龙幼崽与母亲失散，在巨兽、追猎与灾变中穿越森林、水域和草原求生，最终短暂重获守护，却被灭绝灾难吞没。",
+   "n_shots": 39,
+   "avg_shot": 11.39,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedance 2.0 Unlimited"
+    },
+    {
+     "label": "Seedance 2.0"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Seedance 2.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "330",
+    "credits": "6 537",
+    "size": "6.2 GB",
+    "created": "August 15, 17:13"
+   },
+   "tech": [
+    "延迟揭示怪物",
+    "尺度大小对切",
+    "光效黑场转场",
+    "主观听觉分层",
+    "自然象征母题",
+    "先建立后反转"
+   ]
+  },
+  {
+   "slug": "count-of-three",
+   "title": "Count of Three",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 669,
+   "genre": "剧情",
+   "tone": "冷峻写实",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "反乌托邦",
+    "兄弟羁绊",
+    "创伤成长"
+   ],
+   "techniques": [
+    "超宽画幅立压迫奇观",
+    "道具随成长变形",
+    "冷暖光对撞现实与幻象",
+    "声音前置引导转场",
+    "黑场留白哲学余味"
+   ],
+   "one_line": "巨墙下两孤儿从相依到决裂，在真实苦难与墙内幻象间抉择",
+   "logline": "在不断推进的巨墙下，两个孤儿男孩从相依为命走向成年后的信念决裂，必须在真实苦难与墙内幻象之间选择何为世界。",
+   "n_shots": 83,
+   "avg_shot": 8.04,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "GPT Image 2.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 032",
+    "credits": "4 975",
+    "size": "15.7 GB",
+    "created": "August 14, 19:03"
+   },
+   "tech": [
+    "尺度大小对切",
+    "道具串联跳时",
+    "冷暖光分区",
+    "声音先入桥接",
+    "留白开放结尾",
+    "硬光剪影压迫",
+    "雾雨湿面氛围",
+    "不可靠限制视角"
+   ]
+  },
+  {
+   "slug": "decretum",
+   "title": "DECRETUM",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 436,
+   "genre": "奇幻",
+   "tone": "神秘诡异",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "成长觉醒",
+    "宿命叙事",
+    "异世界冒险"
+   ],
+   "techniques": [
+    "螺旋符号锚定世界观",
+    "冷雾宽画幅造史诗感",
+    "歌曲段落做内心蒙太奇",
+    "双重曝光揭示宿命",
+    "叠化溶接转场"
+   ],
+   "one_line": "异类少年循迷雾寻身世，终陷既定命运之网",
+   "logline": "一名天生异于族人的苍白少年在被村庄驱逐后，循迷雾追寻身世，最终发现所有选择都被古老命运之网预先编织。",
+   "n_shots": 87,
+   "avg_shot": 5.1,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "Seedream 5.0 Lite"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "641",
+    "credits": "10 261",
+    "size": "8.5 GB",
+    "created": "August 21, 00:01"
+   },
+   "tech": [
+    "视觉符号统一",
+    "雾雨湿面氛围",
+    "歌曲承担内心",
+    "抽象概念具象",
+    "光效黑场转场",
+    "片尾界面剥离"
+   ]
+  },
+  {
+   "slug": "detour",
+   "title": "Detour",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 678,
+   "genre": "动作",
+   "tone": "荒诞幽默",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "都市奇幻",
+    "游戏化竞速",
+    "搭档冒险"
+   ],
+   "techniques": [
+    "现实与游戏空间渐变转场",
+    "冷暖光区分现实层级",
+    "导航语音承担倒计时",
+    "反应特写与奇观远景交替",
+    "碎片重组抽象化事故"
+   ],
+   "one_line": "外卖员误入游戏化死亡赛道，与搭档协作闯关",
+   "logline": "谨慎的披萨外卖员 Ryu 在拥堵送单中误走捷径，与无畏女骑手 Lisa 闯入游戏化死亡赛道，在怪诞车手追杀中学会信任并共同冲过命运考验。",
+   "n_shots": 192,
+   "avg_shot": 3.53,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Nano Banana 2"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "6 162",
+    "credits": "140 292",
+    "size": "66.9 GB",
+    "created": "August 21, 16:31"
+   },
+   "tech": [
+    "色彩渐变标记",
+    "冷暖光分区",
+    "倒计时目标链",
+    "景别交替加压",
+    "抽象概念具象",
+    "先建立后反转"
+   ]
+  },
+  {
+   "slug": "dominio",
+   "title": "Dominio",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 1312,
+   "genre": "奇幻",
+   "tone": "史诗宏大",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "复仇",
+    "战争",
+    "竞技"
+   ],
+   "techniques": [
+    "面具身份钩子",
+    "冷暖色调对比",
+    "私人仇怨升级政变",
+    "地标字幕转场",
+    "动作特写增强痛觉"
+   ],
+   "one_line": "戴面具的复仇者在和平锦标赛中卷入帝国政变",
+   "logline": "战后条约赦免一切旧罪，失去父兄的Tuuli戴上面具代表村庄参加和平锦标赛，却在竞技场直面杀兄仇人，并卷入复辟帝国的政变阴谋。",
+   "n_shots": 357,
+   "avg_shot": 3.7,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Cinematic Studio"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "746",
+    "credits": "36 736",
+    "size": "13.3 GB",
+    "created": "August 20, 18:31"
+   },
+   "tech": [
+    "服化色码识别",
+    "冷暖光分区",
+    "章节字幕分隔",
+    "局部细节特写",
+    "先建立后反转",
+    "先讲规则再越界"
+   ]
+  },
+  {
+   "slug": "fix",
+   "title": "FIX",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 413,
+   "genre": "动画童话",
+   "tone": "荒诞幽默",
+   "medium": "定格黏土",
+   "form": "混合",
+   "subgenres": [
+    "校园青春",
+    "音乐成长",
+    "奇幻喜剧"
+   ],
+   "techniques": [
+    "真实道具锚定超能力",
+    "纸艺定格混合实拍",
+    "歌词承担内心独白",
+    "道具特写因果回收",
+    "分屏同步布置反应"
+   ],
+   "one_line": "折纸校园中焦虑主唱用图钉控场，失控后学会接纳完成演出",
+   "logline": "在折纸校园里，焦虑的初中女主唱获得真实红色图钉，能把失控的人和物固定，最终用它修补演出、关系与自我。",
+   "n_shots": 176,
+   "avg_shot": 2.35,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Nano Banana 2"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "767",
+    "credits": "17 609",
+    "size": "8.1 GB",
+    "created": "August 28, 04:14"
+   },
+   "tech": [
+    "奇幻规则简明",
+    "复古颗粒材质",
+    "手工低成本奇观",
+    "歌曲承担内心",
+    "局部细节特写",
+    "反应镜头放大"
+   ]
+  },
+  {
+   "slug": "fallen-leaves",
+   "title": "Fallen Leaves",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 339,
+   "genre": "战争历史",
+   "tone": "沉重悲伤",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "战乱求生",
+    "女性悲剧",
+    "反战叙事"
+   ],
+   "techniques": [
+    "雪地冷调反衬暴力残酷",
+    "主观视角强化求生压迫",
+    "延迟揭示暴力增强悲怆",
+    "空镜转场衔接场景",
+    "冷暖对比承载希望"
+   ],
+   "one_line": "战乱雪国农妇偷食求生，终被暴力吞没的悲剧模板",
+   "logline": "战乱雪国中，因偷食被判死刑的农妇在处刑与奔逃间求生，最终却仍被暴力吞没，只留下雪地中的血迹与遗言。",
+   "n_shots": 26,
+   "avg_shot": 12.99,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Seedance 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "356",
+    "credits": "3 993",
+    "size": "7.5 GB",
+    "created": "August 17, 06:44"
+   },
+   "tech": [
+    "限定主色与重音",
+    "低机位主观",
+    "延迟揭示怪物",
+    "声音先入桥接",
+    "冷暖光分区",
+    "尺度大小对切"
+   ]
+  },
+  {
+   "slug": "grimwatch",
+   "title": "GRIMWATCH - Episode 1",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 338,
+   "genre": "动作",
+   "tone": "冷峻写实",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "超级英雄",
+    "都市复仇",
+    "犯罪悬疑"
+   ],
+   "techniques": [
+    "冷暖分区照明",
+    "手持跟拍动作",
+    "黑场转场衔接",
+    "低角度仰拍塑英雄",
+    "潮湿粗粝质感"
+   ],
+   "one_line": "蒙面义警循誓言潜入腐败都市，突袭据点终结阴谋",
+   "logline": "一名因家人遇害而立下誓言的蒙面义警，在阴暗腐败的都市中追踪阴谋、突袭地下据点，以沉默暴力阻止更多家庭破碎。",
+   "n_shots": 28,
+   "avg_shot": 12.34,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "Seedance 2.0 Unlimited"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Seedance 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "655",
+    "credits": "2 470",
+    "size": "8.7 GB",
+    "created": "August 16, 19:26"
+   },
+   "tech": [
+    "冷暖光分区",
+    "手持危机释放",
+    "光效黑场转场",
+    "对称仰拍权力",
+    "雾雨湿面氛围"
+   ]
+  },
+  {
+   "slug": "halver",
+   "title": "HALVER",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 662,
+   "genre": "奇幻",
+   "tone": "神秘诡异",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "蒸汽朋克",
+    "情感救赎",
+    "工艺叙事"
+   ],
+   "techniques": [
+    "门窗镜转场",
+    "手部工艺特写",
+    "冷暖光对比",
+    "道具隐喻",
+    "空镜收尾"
+   ],
+   "one_line": "蒸汽朋克老匠人造异境窗镜，终照见自身遗憾",
+   "logline": "一位老玻璃匠制造能通往异境的窗镜，在顾客的欲望与一面失效窗格中，最终照见自己与病榻爱人的遗憾。",
+   "n_shots": 121,
+   "avg_shot": 5.45,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Topaz Video"
+    },
+    {
+     "label": "Nano Banana Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 040",
+    "credits": "8 897",
+    "size": "15.4 GB",
+    "created": "August 18, 20:50"
+   },
+   "tech": [
+    "物件动作转场",
+    "局部细节特写",
+    "冷暖光分区",
+    "关键道具复现",
+    "留白开放结尾",
+    "奇幻规则简明"
+   ]
+  },
+  {
+   "slug": "harmony-ai-film-festival",
+   "title": "Harmony ",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 411,
+   "genre": "音乐MV",
+   "tone": "温情治愈",
+   "medium": "写实真人感",
+   "form": "混合",
+   "subgenres": [
+    "爱情",
+    "心理",
+    "超现实"
+   ],
+   "techniques": [
+    "单色蓝世界规则",
+    "冷暖光比外化情绪",
+    "歌曲承担忏悔叙事",
+    "道具色彩变化表觉醒",
+    "平行剪辑生活与创作"
+   ],
+   "one_line": "蓝色压抑世界中，男子借音乐忏悔修复爱情",
+   "logline": "在被蓝色吞噬的世界里，男人一次次求婚被拒，最终在音乐、记忆与色彩觉醒中重新理解爱，并完成真正的结合。",
+   "n_shots": 107,
+   "avg_shot": 3.83,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Cinema Studio 4.0"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "GPT Image 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 543",
+    "credits": "63 368",
+    "size": "16.6 GB",
+    "created": "August 14, 20:00"
+   },
+   "tech": [
+    "限定主色与重音",
+    "冷暖光分区",
+    "歌曲承担内心",
+    "关键道具复现",
+    "平行对照剪辑",
+    "台词重复回环"
+   ]
+  },
+  {
+   "slug": "heru-out-of-his-time",
+   "title": "Heru outside the feed",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 199,
+   "genre": "科幻",
+   "tone": "神秘诡异",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "赛博朋克",
+    "记忆追寻",
+    "人机情感"
+   ],
+   "techniques": [
+    "实拍基底加3D特效",
+    "冷暖光对立外化冲突",
+    "玻璃隔层可视化阻隔",
+    "盒面图案替代台词",
+    "HUD仅在抉择点出现"
+   ],
+   "one_line": "盒头世界旅人穿越记忆激活模型与爱人重逢的超现实模板",
+   "logline": "在盒子代替头脑、AI替生者思考、替死者发声的世界，鸟首旅人Heru穿越记忆与时间，激活完整模型，与失落的爱人重逢。",
+   "n_shots": 30,
+   "avg_shot": 6.88,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "GPT Image 2 Unlimited"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "226",
+    "credits": "7 221",
+    "size": "4.5 GB",
+    "created": "August 20, 13:15"
+   },
+   "tech": [
+    "冷暖光分区",
+    "隔层遮挡构图",
+    "关键道具复现",
+    "界面屏幕叙事",
+    "先建立后反转",
+    "混合媒介插入"
+   ]
+  },
+  {
+   "slug": "runner",
+   "title": "LAST BREATH",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 455,
+   "genre": "科幻",
+   "tone": "冷峻写实",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "赛博废土",
+    "末日求生",
+    "护送任务"
+   ],
+   "techniques": [
+    "冷暖光对立外化冲突",
+    "小型发光物作视觉锚点",
+    "道具特写替代冗长说明",
+    "追逐中插入道德重量镜头",
+    "主角倒下幼苗仍亮留余韵"
+   ],
+   "one_line": "废土中受伤信使冒死护送最后生命希望",
+   "logline": "氧气被垄断的赛博废土中，受伤信使冒死护送最后一株发光幼苗，誓以生命让世界重新呼吸。",
+   "n_shots": 101,
+   "avg_shot": 4.58,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 4.5"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "178",
+    "credits": "328",
+    "size": "4.2 GB",
+    "created": "August 16, 10:35"
+   },
+   "tech": [
+    "冷暖光分区",
+    "限定主色与重音",
+    "局部细节特写",
+    "关键道具复现",
+    "倒计时目标链",
+    "留白开放结尾"
+   ]
+  },
+  {
+   "slug": "lost",
+   "title": "Lost",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 202,
+   "genre": "动画童话",
+   "tone": "温情治愈",
+   "medium": "定格黏土",
+   "form": "无台词视听",
+   "subgenres": [
+    "奇幻冒险",
+    "治愈爱情"
+   ],
+   "techniques": [
+    "微缩布景定格动画",
+    "光线转场现实奇幻",
+    "道具前置危险线索",
+    "情绪特写浅景深",
+    "管弦配乐烘托氛围"
+   ],
+   "one_line": "陌生人结伴寻猫，穿越奇幻森林共渡危机",
+   "logline": "两个寻找走失猫咪的陌生人在居民区相遇，一同追入夜晚奇幻森林，遭遇骷髅怪物并彼此守护，最终带着猫平安回家。",
+   "n_shots": 28,
+   "avg_shot": 7.17,
+   "stack": [
+    {
+     "label": "Seedream 4.5"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Lite"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "350",
+    "credits": "663",
+    "size": "8.7 GB",
+    "created": "August 30, 22:52"
+   },
+   "tech": [
+    "手工低成本奇观",
+    "光效黑场转场",
+    "关键道具复现",
+    "缓推放大情绪",
+    "固定长镜蓄力",
+    "延迟揭示怪物"
+   ]
+  },
+  {
+   "slug": "one-the-mercy-ledger",
+   "title": "One - The Mercy Ledger",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 768,
+   "genre": "奇幻",
+   "tone": "神秘诡异",
+   "medium": "混合",
+   "form": "旁白驱动",
+   "subgenres": [
+    "黑暗奇幻",
+    "神话史诗",
+    "灾变悬疑"
+   ],
+   "techniques": [
+    "高概念旁白前置钩子",
+    "抽象转场串联世界观",
+    "道具特写承载设定",
+    "冷暖自发光区分阵营",
+    "残片母题整合叙事"
+   ],
+   "one_line": "神话编年旁白串联奇幻灾变的史诗预告片模板",
+   "logline": "当有人翻开无人查看的“仁慈账簿”，被现实抹除的死亡与灾难在Unhappened中苏醒，五龙守护者被迫面对旧债、爱与终末威胁。",
+   "n_shots": 54,
+   "avg_shot": 14.19,
+   "stack": [
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2 Unlimited"
+    },
+    {
+     "label": "GPT Image 2.5"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 630",
+    "credits": "15 273",
+    "size": "16.5 GB",
+    "created": "August 29, 07:33"
+   },
+   "tech": [
+    "旁白画面反证",
+    "光效黑场转场",
+    "局部细节特写",
+    "冷暖光分区",
+    "自然象征母题",
+    "缓推放大情绪"
+   ]
+  },
+  {
+   "slug": "one-day-with-mr-otter-higgsfield-originals",
+   "title": "One Day With Mr Otter | Higgsfield Film Festival",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 1330,
+   "genre": "动作",
+   "tone": "荒诞幽默",
+   "medium": "3D动画",
+   "form": "混合",
+   "subgenres": [
+    "拟人动物特工",
+    "英雄成长",
+    "元喜剧"
+   ],
+   "techniques": [
+    "伪红毯开场反转",
+    "地标危机钩子",
+    "坠落觉醒节点",
+    "歌曲训练蒙太奇",
+    "片尾片场反转"
+   ],
+   "one_line": "拟人动物特工觉醒内在力量，守护地标并嵌套片场反转",
+   "logline": "水獭特工在睿智考拉的启发下获得内在力量，化身鳞甲英雄，在纽约阻止鳄鱼炸毁自由女神像。",
+   "n_shots": 400,
+   "avg_shot": 2.44,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Higgsfield Genjutsu - Motion Transfer"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Higgsfield Genjutsu - Object Swap"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "725",
+    "credits": "36 218",
+    "size": "15.9 GB",
+    "created": "August 23, 15:59"
+   },
+   "tech": [
+    "类型符号挪用",
+    "倒计时目标链",
+    "蒙太奇压缩",
+    "歌曲承担内心",
+    "景别交替加压",
+    "假结局后复发"
+   ]
+  },
+  {
+   "slug": "power",
+   "title": "POWER",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 246,
+   "genre": "科幻",
+   "tone": "冷峻写实",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "技术伦理",
+    "反乌托邦",
+    "权力寓言"
+   ],
+   "techniques": [
+    "冷暖分区照明",
+    "高频正反打",
+    "符号化道具",
+    "微表情特写",
+    "黑底文字卡"
+   ],
+   "one_line": "潜入芯片公司揭露黑幕，反抗者终陷权力异化悖论",
+   "logline": "天才科学家为揭露芯片公司操控人心的黑幕，主动植入芯片潜入内部，最终公开真相却发现权力仍在悄然异化。",
+   "n_shots": 77,
+   "avg_shot": 3.19,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Cinematic Studio Soul Cast"
+    },
+    {
+     "label": "Recraft V4.1"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "118",
+    "credits": "145",
+    "size": "3.1 GB",
+    "created": "August 25, 07:46"
+   },
+   "tech": [
+    "冷暖光分区",
+    "长短镜节奏差",
+    "关键道具复现",
+    "克制微表演",
+    "章节字幕分隔",
+    "抽象概念具象"
+   ]
+  },
+  {
+   "slug": "planet-47",
+   "title": "Planet 47",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 403,
+   "genre": "剧情",
+   "tone": "冷峻写实",
+   "medium": "写实真人感",
+   "form": "混合",
+   "subgenres": [
+    "文明审判",
+    "凡人一生",
+    "反官僚主义"
+   ],
+   "techniques": [
+    "冷暖光对立制度与人性",
+    "关键道具反复变形",
+    "一生蒙太奇四节点压缩",
+    "手部特写替代台词",
+    "抽象判决开场反转收尾"
+   ],
+   "one_line": "审判者亲历凡人一生后推翻文明终止令",
+   "logline": "一名时间之外的行政官奉命清除失败的47号世界，却以凡人身份经历一生，最终因人类改变的可能而选择让世界继续。",
+   "n_shots": 88,
+   "avg_shot": 4.67,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Topaz Video"
+    },
+    {
+     "label": "Nano Banana Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "64",
+    "credits": "4 309",
+    "size": "6 GB",
+    "created": "August 24, 12:36"
+   },
+   "tech": [
+    "冷暖光分区",
+    "关键道具复现",
+    "一物多义反转",
+    "蒙太奇压缩",
+    "局部细节特写",
+    "先建立后反转"
+   ]
+  },
+  {
+   "slug": "rest-face",
+   "title": "Rest Face",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 300,
+   "genre": "科幻",
+   "tone": "神秘诡异",
+   "medium": "3D动画",
+   "form": "旁白驱动",
+   "subgenres": [
+    "反乌托邦寓言",
+    "社会惊悚",
+    "心理悲剧"
+   ],
+   "techniques": [
+    "极端规则快速建世界",
+    "笑脸眼泪视觉矛盾",
+    "广播具象化制度",
+    "影子表现暴力",
+    "冷暖光对立"
+   ],
+   "one_line": "强制微笑的反乌托邦城市，男人靠假笑求生终被体制吞噬",
+   "logline": "在一座以微笑为法律的阴冷工业城市，恐惧的男人靠假笑求生，却在举报、背叛与童年创伤中被体制吞噬。",
+   "n_shots": 61,
+   "avg_shot": 4.89,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "402",
+    "credits": "4 424",
+    "size": "7.9 GB",
+    "created": "August 16, 23:38"
+   },
+   "tech": [
+    "先讲规则再越界",
+    "视觉符号统一",
+    "广播新闻扩世界",
+    "暴力留白省略",
+    "冷暖光分区",
+    "长短镜节奏差"
+   ]
+  },
+  {
+   "slug": "the-forgotten-rinpoche",
+   "title": "THE FORGOTTEN RINPOCHE",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 623,
+   "genre": "战争历史",
+   "tone": "沉重悲伤",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "藏地宗教题材",
+    "历史剧情",
+    "精神传承"
+   ],
+   "techniques": [
+    "山河大远景立信仰",
+    "武器特写建威胁",
+    "冷暖光对立",
+    "长镜头道德停顿",
+    "道具承载传承"
+   ],
+   "one_line": "战争中仁波切舍身护民，十六年后转世被施暴者寻回",
+   "logline": "当军队要求藏地寺院交出精神导师以换取全村活命，仁波切与弟子在战争、囚禁和处决中见证慈悲，最终其转世在十六年后被曾伤害他的人寻回。",
+   "n_shots": 115,
+   "avg_shot": 5.4,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "469",
+    "credits": "9 165",
+    "size": "5.4 GB",
+    "created": "August 23, 22:23"
+   },
+   "tech": [
+    "远景孤立人物",
+    "局部细节特写",
+    "冷暖光分区",
+    "固定长镜蓄力",
+    "关键道具复现",
+    "章节字幕分隔"
+   ]
+  },
+  {
+   "slug": "the-kite-in-the-sky",
+   "title": "THE KITE",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 445,
+   "genre": "剧情",
+   "tone": "温情治愈",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "家庭亲情",
+    "职场伦理",
+    "成长觉醒"
+   ],
+   "techniques": [
+    "冷暖光区分价值体系",
+    "旧物件承载代际创伤",
+    "荒诞山羊推动剧情",
+    "手机来电制造冲突",
+    "会议快切对照乡村长镜"
+   ],
+   "one_line": "职场父亲被旧物唤醒，在亲情与成功间完成自我救赎",
+   "logline": "被“必须成为最好”绑架的商务父亲，在送儿子回乡、处理并购交易的一天里，被旧风筝、山羊与父亲的忏悔唤醒，重新看见亲情与自我。",
+   "n_shots": 76,
+   "avg_shot": 5.83,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Higgsfield Soul V2"
+    },
+    {
+     "label": "Seedance 2.0"
+    },
+    {
+     "label": "GPT Image 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "666",
+    "credits": "19 307",
+    "size": "7.3 GB",
+    "created": "August 15, 18:32"
+   },
+   "tech": [
+    "冷暖光分区",
+    "关键道具复现",
+    "界面屏幕叙事",
+    "平行对照剪辑",
+    "反应镜头放大",
+    "留白开放结尾"
+   ]
+  },
+  {
+   "slug": "the-last-transmission",
+   "title": "THE LAST TRANSMISSION",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 271,
+   "genre": "科幻",
+   "tone": "神秘诡异",
+   "medium": "写实真人感",
+   "form": "混合",
+   "subgenres": [
+    "太空孤独",
+    "通讯悬疑",
+    "记忆失真"
+   ],
+   "techniques": [
+    "通讯延迟造悬念",
+    "固定长镜头压情绪",
+    "冷暖光分割外化心境",
+    "黑场延长恐惧",
+    "重复台词显异常"
+   ],
+   "one_line": "太空延迟通讯中收到未发回复的孤独悬疑模板",
+   "logline": "距地球十一光分的孤独空间站工程师，在与妻子的日常延迟通讯中收到自己从未发出的回复，被迫面对记忆、死亡与信号背后的未知回声。",
+   "n_shots": 8,
+   "avg_shot": 34.88,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "66",
+    "credits": "135",
+    "size": "2.2 GB",
+    "created": "August 31, 22:26"
+   },
+   "tech": [
+    "固定长镜蓄力",
+    "冷暖光分区",
+    "光效黑场转场",
+    "台词重复回环",
+    "局部细节特写",
+    "长短镜节奏差"
+   ]
+  },
+  {
+   "slug": "the-game",
+   "title": "THE PLAYGROUND",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 517,
+   "genre": "奇幻",
+   "tone": "温情治愈",
+   "medium": "写实真人感",
+   "form": "混合",
+   "subgenres": [
+    "死后世界",
+    "轮回重生",
+    "情感救赎"
+   ],
+   "techniques": [
+    "灾难冷开场强反差",
+    "孩童对话藏规则",
+    "黄金逆光统一死后世界",
+    "母题意象替代解释",
+    "短蒙太奇扩轮回尺度"
+   ],
+   "one_line": "坠亡男子在死后花园借孩童对话抉择轮回重生",
+   "logline": "坠机遇难的男人在黄昏花园醒来，遇见神秘孩童，得知自己可借妻子腹中胎儿重生，并在无数轮回与自由之间重新选择回家。",
+   "n_shots": 129,
+   "avg_shot": 4,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Lite"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Higgsfield Soul V2"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "224",
+    "credits": "6 630",
+    "size": "5.2 GB",
+    "created": "August 18, 10:38"
+   },
+   "tech": [
+    "先建立后反转",
+    "先讲规则再越界",
+    "自然象征母题",
+    "蒙太奇压缩",
+    "关键道具复现",
+    "反应镜头放大",
+    "固定长镜蓄力",
+    "主观听觉分层",
+    "留白开放结尾"
+   ]
+  },
+  {
+   "slug": "the-thread",
+   "title": "THE THREAD",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 696,
+   "genre": "动画童话",
+   "tone": "温情治愈",
+   "medium": "3D动画",
+   "form": "无台词视听",
+   "subgenres": [
+    "亲情成长",
+    "治愈传承",
+    "离别治愈"
+   ],
+   "techniques": [
+    "物件承载情感",
+    "冷暖光对比外化情绪",
+    "无对白手部动作叙事",
+    "日常蒙太奇铺垫情感",
+    "季节流转表现时间疗愈"
+   ],
+   "one_line": "毛毡小狐狸承接创造者遗志，在离别中传承爱与温暖",
+   "logline": "被爱之线赋予生命的小狐狸，在创造者老狐狸离世后，于回忆与孤独中学会承接爱，并让这份爱继续走向未来。",
+   "n_shots": 175,
+   "avg_shot": 3.97,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Nano Banana 2"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "3 125",
+    "credits": "12 009",
+    "size": "20.3 GB",
+    "created": "August 25, 12:11"
+   },
+   "tech": [
+    "关键道具复现",
+    "冷暖光分区",
+    "克制微表演",
+    "蒙太奇压缩",
+    "固定长镜蓄力",
+    "自然象征母题"
+   ]
+  },
+  {
+   "slug": "this-isn-t-art",
+   "title": "THIS ISN'T ART",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 196,
+   "genre": "实验",
+   "tone": "冷峻写实",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "跨媒介艺术史",
+    "技术反思",
+    "历史寓言"
+   ],
+   "techniques": [
+    "同句台词跨时代复沓",
+    "手部操作特写串联媒介",
+    "冷暖光区分时代氛围",
+    "背影行走低成本转场",
+    "黑底文字克制收束"
+   ],
+   "one_line": "跨时代复现新媒介被斥非艺术，揭示偏见循环",
+   "logline": "三个时代的创作者先后被斥“这不是艺术”，最终揭示今天对AI的指责不过是历史重演。",
+   "n_shots": 56,
+   "avg_shot": 3.64,
+   "stack": [
+    {
+     "label": "Nano Banana"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Cinema Studio 4.0"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Cinematic Studio Soul Cast"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "337",
+    "credits": "4 236",
+    "size": "3.8 GB",
+    "created": "August 21, 19:48"
+   },
+   "tech": [
+    "台词重复回环",
+    "局部细节特写",
+    "冷暖光分区",
+    "物件动作转场",
+    "章节字幕分隔",
+    "界面屏幕叙事"
+   ]
+  },
+  {
+   "slug": "ffd01ad6",
+   "title": "TOMMY ALWAYS DOES THE RIGHT THING",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 466,
+   "genre": "剧情",
+   "tone": "温情治愈",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "救赎",
+    "动作",
+    "温情"
+   ],
+   "techniques": [
+    "可爱符号包装暴力",
+    "内心善恶具象化",
+    "冷暖光绑定情绪",
+    "偏见铺垫牺牲反转",
+    "GPS道具串联情节"
+   ],
+   "one_line": "唐氏青年救曾羞辱自己的人，用纯真勇气完成双向救赎",
+   "logline": "患有唐氏综合征的善良青年汤米，不顾曾羞辱自己的网络安全专家杰克的偏见，在他被罪犯绑架后选择营救，最终用纯真与勇气改变彼此命运。",
+   "n_shots": 99,
+   "avg_shot": 4.69,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "严肃荒诞并置",
+    "抽象概念具象",
+    "冷暖光分区",
+    "先建立后反转",
+    "关键道具复现",
+    "旁白画面反证"
+   ]
+  },
+  {
+   "slug": "the-kiss",
+   "title": "The Kiss",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 218,
+   "genre": "奇幻",
+   "tone": "温情治愈",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "VR心理冒险",
+    "兄弟亲情",
+    "梦境竞速"
+   ],
+   "techniques": [
+    "现实虚拟色彩绑定",
+    "童趣场景崩塌化",
+    "道具承载情绪",
+    "全景特写交替",
+    "黑场漩涡分层"
+   ],
+   "one_line": "VR竞速噩梦转现实亲情和解的混合叙事模板",
+   "logline": "一对兄弟戴上VR头显进入糖果竞速世界，红方在竞争与坠落恐惧中经历噩梦般的追逐救援，醒来后因母亲一个温柔的笑脸煎蛋与兄弟和解。",
+   "n_shots": 56,
+   "avg_shot": 4.02,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Higgsfield Soul V2"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "391",
+    "credits": "11 598",
+    "size": "5.5 GB",
+    "created": "August 12, 10:26"
+   },
+   "tech": [
+    "服化色码识别",
+    "色彩渐变标记",
+    "一物多义反转",
+    "景别交替加压",
+    "光效黑场转场",
+    "主观听觉分层"
+   ]
+  },
+  {
+   "slug": "the-patch",
+   "title": "The Patch",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 350,
+   "genre": "科幻",
+   "tone": "冷峻写实",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "反乌托邦企业寓言",
+    "记忆伦理",
+    "亲情悲剧"
+   ],
+   "techniques": [
+    "道具替代世界观说明",
+    "冷暖色价值对立",
+    "正反打拍表情变化",
+    "科幻规则可视化",
+    "结尾制度循环留白"
+   ],
+   "one_line": "老人拒以记忆换晋升，反被补丁化亲人纳入企业系统",
+   "logline": "年迈求职者进入以脑内芯片和记忆献祭为晋升规则的大公司，在面试中拒绝遗忘家人，却被早已“补丁化”的亲人以痛苦方式纳入系统。",
+   "n_shots": 51,
+   "avg_shot": 6.83,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedream 5.0 Lite"
+    },
+    {
+     "label": "Seedream 4.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "654",
+    "credits": "8 237",
+    "size": "5.5 GB",
+    "created": "August 12, 12:00"
+   },
+   "tech": [
+    "关键道具复现",
+    "冷暖光分区",
+    "克制微表演",
+    "抽象概念具象",
+    "自然象征母题",
+    "留白开放结尾"
+   ]
+  },
+  {
+   "slug": "the-first-one",
+   "title": "The Perfect One",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 281,
+   "genre": "恐怖惊悚",
+   "tone": "神秘诡异",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "家庭惊悚",
+    "心理惊悚",
+    "悬疑反转"
+   ],
+   "techniques": [
+    "同机位年龄跳切",
+    "温馨仪式包装残酷规则",
+    "偷听式对白制造信息差",
+    "主观相机镜头",
+    "冷暖光影反差"
+   ],
+   "one_line": "以爱为名的完美孩子筛选，旧罪反噬的家庭惊悚模板",
+   "logline": "一对夫妇为了得到“完美孩子”，在山中反复挑选、替换并等待三十年，最终得到Mia，却被过去的罪孽与失败品反噬。",
+   "n_shots": 68,
+   "avg_shot": 4.11,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Cinema Studio 4.0"
+    },
+    {
+     "label": "MiniMax H3"
+    },
+    {
+     "label": "Seedance 2.0"
+    },
+    {
+     "label": "Kling v3.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "276",
+    "credits": "5 337",
+    "size": "5.9 GB",
+    "created": "August 19, 13:46"
+   },
+   "tech": [
+    "物件动作转场",
+    "先建立后反转",
+    "媒介框景视角",
+    "冷暖光分区",
+    "关键道具复现",
+    "服化色码识别"
+   ]
+  },
+  {
+   "slug": "the-prompter",
+   "title": "The Prompter",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 660,
+   "genre": "科幻",
+   "tone": "冷峻写实",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "戏中戏",
+    "AI伦理",
+    "虚实边界"
+   ],
+   "techniques": [
+    "戏中戏嵌套虚实",
+    "重复台词强化循环",
+    "冷暖光区分虚实",
+    "交叉剪辑造紧张",
+    "符号化视觉母题"
+   ],
+   "one_line": "戏中戏嵌套虚实，AI采集情绪失控的科幻短片模板",
+   "logline": "一名AI研究员通过提示词生成虚拟世界，采集人类真实情绪，却在实验对象的情感失控中逐渐失去对现实与叙事的控制。",
+   "n_shots": 85,
+   "avg_shot": 7.75,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Soul Cinema Studio"
+    },
+    {
+     "label": "Higgsfield Soul V2"
+    },
+    {
+     "label": "Soul Cinematic"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "2 131",
+    "credits": "20 223",
+    "size": "18.3 GB",
+    "created": "August 14, 20:56"
+   },
+   "tech": [
+    "混合媒介插入",
+    "台词重复回环",
+    "冷暖光分区",
+    "交叉剪辑增压",
+    "视觉符号统一",
+    "留白开放结尾"
+   ]
+  },
+  {
+   "slug": "the-tortoise-and-the-hare",
+   "title": "The Tortoise and the Hare",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 235,
+   "genre": "动画童话",
+   "tone": "史诗宏大",
+   "medium": "3D动画",
+   "form": "对白驱动",
+   "subgenres": [
+    "拟人动物战争",
+    "古墓探险",
+    "身份反转"
+   ],
+   "techniques": [
+    "拟人动物战争叙事",
+    "金色门缝光影转场",
+    "胡萝卜道具多义复用",
+    "画中画线索藏信息",
+    "低照度戏剧光统一"
+   ],
+   "one_line": "拟人兔军寻金龟，误判敌人终反转",
+   "logline": "一支拟人兔子远征军闯入禁忌古墓寻找金龟，却在把对手当作已知敌人时，发现金龟可能就藏在自己人之中。",
+   "n_shots": 34,
+   "avg_shot": 7.13,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Higgsfield Genjutsu - Object Swap"
+    },
+    {
+     "label": "Seedance 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "821",
+    "credits": "22 980",
+    "size": "13.3 GB",
+    "created": "August 22, 07:42"
+   },
+   "tech": [
+    "动物伙伴功能",
+    "光效黑场转场",
+    "一物多义反转",
+    "界面屏幕叙事",
+    "局部照明藏威胁",
+    "先建立后反转"
+   ]
+  },
+  {
+   "slug": "ai-film-festival-the-zero-slasher",
+   "title": "The Zero Slasher",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 480,
+   "genre": "恐怖惊悚",
+   "tone": "荒诞幽默",
+   "medium": "2D动画",
+   "form": "对白驱动",
+   "subgenres": [
+    "超能力少年恐怖",
+    "青春群像恐怖",
+    "黑色讽刺恐怖"
+   ],
+   "techniques": [
+    "灯光明灭替代怪物动画",
+    "禁忌命令驱动角色违规",
+    "冷暖光分区区分场景",
+    "黑场隐藏低预算暴力",
+    "反派独白塑造悲剧性"
+   ],
+   "one_line": "废柴超能力少年闯木屋遇死灵僵尸，荒诞收场留续集钩子",
+   "logline": "一群被学院视为“废柴”的超能力少年奉命调查林中木屋，意外卷入死灵少女与僵尸的恐怖事件，最终在灾难后带着创伤、秘密与荒诞荣誉收场。",
+   "n_shots": 139,
+   "avg_shot": 3.45,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedream 4.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "65",
+    "credits": "1 884",
+    "size": "3 GB",
+    "created": "August 14, 21:57"
+   },
+   "tech": []
+  },
+  {
+   "slug": "the-beginning-to-the-end",
+   "title": "The beginning to the end.",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 482,
+   "genre": "剧情",
+   "tone": "神秘诡异",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "信仰觉醒",
+    "职场排挤",
+    "超自然对抗"
+   ],
+   "techniques": [
+    "平行剪辑",
+    "道具隐喻",
+    "屏幕画中画",
+    "荒诞开场",
+    "超自然插入"
+   ],
+   "one_line": "被职场婚姻抛弃的信徒，在超自然威胁中走向终局对抗",
+   "logline": "被职场与婚姻因信仰抛弃的男子，在圣经隐秘真相与超自然黑暗逼近中，走向关于世界王国归属的终局对抗。",
+   "n_shots": 169,
+   "avg_shot": 2.9,
+   "stack": [
+    {
+     "label": "Cinema Studio 4.0"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Nano Banana"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "137",
+    "credits": "7 423",
+    "size": "3.7 GB",
+    "created": "August 17, 04:21"
+   },
+   "tech": [
+    "平行对照剪辑",
+    "一物多义反转",
+    "界面屏幕叙事",
+    "严肃荒诞并置",
+    "抽象概念具象",
+    "雾雨湿面氛围"
+   ]
+  },
+  {
+   "slug": "to-live-another-morning",
+   "title": "To live Another Morning",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 368,
+   "genre": "奇幻",
+   "tone": "温情治愈",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "临终记忆",
+    "城市漫游",
+    "现实裂隙"
+   ],
+   "techniques": [
+    "真人与黏土人偶对切",
+    "固定长镜铺日常",
+    "象征意象反复出现",
+    "暖金到灰绿色彩渐变",
+    "声景桥接转场"
+   ],
+   "one_line": "日常漫游渐显临终记忆，真人与黏土对切揭现实裂隙",
+   "logline": "一个男人在开罗清晨的通勤与河畔漫游中重新爱上生活，却在结尾揭示这具脆弱世界只是临终记忆与被收束的人偶人生。",
+   "n_shots": 53,
+   "avg_shot": 7.08,
+   "stack": [
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedance 2.0"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "267",
+    "credits": "1 164",
+    "size": "4.6 GB",
+    "created": "August 20, 19:22"
+   },
+   "tech": [
+    "混合媒介插入",
+    "固定长镜蓄力",
+    "自然象征母题",
+    "色彩渐变标记",
+    "声音先入桥接",
+    "留白开放结尾"
+   ]
+  },
+  {
+   "slug": "varmints-las-bodas-del-rio",
+   "title": "VARMINTS: Las Bodas Del Rio",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 551,
+   "genre": "喜剧",
+   "tone": "荒诞幽默",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "西部荒诞喜剧",
+    "犯罪冒险喜剧"
+   ],
+   "techniques": [
+    "第一人称回顾旁白串联",
+    "通缉令转场兼人物标签",
+    "音乐表演交叉剪辑潜入",
+    "角色缺陷反转成救援",
+    "空盒触发计划崩盘"
+   ],
+   "one_line": "笨贼婚礼盗宝失控，反转逃亡后篝火认亲",
+   "logline": "五名笨拙亡命徒潜入西部豪门婚礼盗宝，却在空盒、背叛、新娘反水与火车追逐中失控成荒诞逃亡。",
+   "n_shots": 116,
+   "avg_shot": 4.74,
+   "stack": [
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Cinema Studio 4.0"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Cinematic Studio Soul Cast"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 108",
+    "credits": "21 422",
+    "size": "18.3 GB",
+    "created": "August 20, 14:58"
+   },
+   "tech": [
+    "旁白画面反证",
+    "道具串联跳时",
+    "交叉剪辑增压",
+    "先建立后反转",
+    "一物多义反转",
+    "歌曲承担内心"
+   ]
+  },
+  {
+   "slug": "velmora-the-forgotten-realms",
+   "title": "VELMORA: The Forgotten Realms",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 981,
+   "genre": "奇幻",
+   "tone": "史诗宏大",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "异世界冒险",
+    "史诗奇幻",
+    "成长冒险"
+   ],
+   "techniques": [
+    "旁白铺垫千年历史",
+    "符文根脉符号贯穿",
+    "冷暖光区分多王国",
+    "民间王室交叉剪辑",
+    "道具特写承接转场"
+   ],
+   "one_line": "少女触发千年封印，多王国抉择重启诸界联结",
+   "logline": "千年封印隔绝诸界后，年轻女子Elara被古老符文与根脉选中，意外唤醒通往Velmora的遗忘之路，迫使诸国王权在恐惧、守护与重新联结之间抉择。",
+   "n_shots": 166,
+   "avg_shot": 5.9,
+   "stack": [
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro Unlimited"
+    },
+    {
+     "label": "Nano Banana Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 418",
+    "credits": "20 311",
+    "size": "13.9 GB",
+    "created": "August 30, 14:42"
+   },
+   "tech": [
+    "旁白画面反证",
+    "视觉符号统一",
+    "冷暖光分区",
+    "交叉剪辑增压",
+    "物件动作转场",
+    "自然象征母题"
+   ]
+  },
+  {
+   "slug": "voices-in-the-void",
+   "title": "Voices in the Void: Hollow Heart",
+   "lists": [
+    "top_50",
+    "audience_choice"
+   ],
+   "duration_s": 1153,
+   "genre": "奇幻",
+   "tone": "神秘诡异",
+   "medium": "3D动画",
+   "form": "混合",
+   "subgenres": [
+    "心理奇幻",
+    "精神冒险",
+    "黑暗奇幻"
+   ],
+   "techniques": [
+    "抽象情绪具象为怪物",
+    "色彩区分心理阶段",
+    "旁白定义心理领域",
+    "大小尺度对比",
+    "道具承载悲伤"
+   ],
+   "one_line": "空心战士闯四重精神地狱直面创伤",
+   "logline": "一名心被掏空的战士穿越创伤、抑郁、悲伤与愤怒四重精神地狱，面对具象化的心魔，寻找最终伤口以解放所有迷失灵魂。",
+   "n_shots": 218,
+   "avg_shot": 5.28,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Seedream 5.0 Lite"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "4 035",
+    "credits": "6 873",
+    "size": "46.8 GB",
+    "created": "August 17, 05:41"
+   },
+   "tech": [
+    "抽象概念具象",
+    "色彩渐变标记",
+    "冷静声音反差",
+    "尺度大小对切",
+    "关键道具复现",
+    "章节字幕分隔"
+   ]
+  },
+  {
+   "slug": "1916-ww",
+   "title": "1916 - World War ",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 680,
+   "genre": "战争历史",
+   "tone": "沉重悲伤",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "一战反战群像",
+    "多线任务叙事"
+   ],
+   "techniques": [
+    "黑白高反差硬光",
+    "强逆光剪影",
+    "黑底章节卡",
+    "物件特写承载主题",
+    "多焦段主观视角"
+   ],
+   "one_line": "一战多线士兵任务蒙太奇，反战主题群像叙事模板",
+   "logline": "一战各战线的士兵在泥泞、空战、传令与坦克任务中被荣誉叙事吞没，最终只留下死亡、秘密与苦涩胜利。",
+   "n_shots": 237,
+   "avg_shot": 2.9,
+   "stack": [
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Cinema Studio 4.0"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Higgsfield Soul V2"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "806",
+    "credits": "24 028",
+    "size": "12.9 GB",
+    "created": "August 30, 12:28"
+   },
+   "tech": [
+    "硬光剪影压迫",
+    "章节字幕分隔",
+    "局部细节特写",
+    "低机位主观",
+    "雾雨湿面氛围",
+    "声音先入桥接"
+   ]
+  },
+  {
+   "slug": "74e5426f",
+   "title": "500YEN - AI Film Festival Contribution",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 619,
+   "genre": "奇幻",
+   "tone": "温情治愈",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "都市奇幻",
+    "治愈系",
+    "异乡成长"
+   ],
+   "techniques": [
+    "小道具触发命运契约",
+    "冷暖色调情绪反差",
+    "旧物记忆闪回",
+    "魔法施法渐进呈现",
+    "时间跳转落地愿望"
+   ],
+   "one_line": "异乡旅人扭蛋获精灵，许愿唤醒衰败旧店寻归属",
+   "logline": "一名孤独的东京旅人用500日元从故障扭蛋机中放出小精灵，借助三个愿望拯救衰败玩具店，也找到归属。",
+   "n_shots": 93,
+   "avg_shot": 6.64,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "一物多义反转",
+    "冷暖光分区",
+    "碎片闪回侵入",
+    "异常重复升级",
+    "蒙太奇压缩",
+    "歌曲承担内心"
+   ]
+  },
+  {
+   "slug": "a-long-lunch",
+   "title": "A Long Lunch",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 258,
+   "genre": "动画童话",
+   "tone": "温情治愈",
+   "medium": "2D动画",
+   "form": "无台词视听",
+   "subgenres": [
+    "动物寓言",
+    "治愈陪伴",
+    "角色反转"
+   ],
+   "techniques": [
+    "道具前后反转",
+    "无对白动作叙事",
+    "四季蒙太奇压缩时间",
+    "夸张表情强化喜剧节奏",
+    "固定长镜沉淀情绪"
+   ],
+   "one_line": "捕食者与猎物从算计到相伴的治愈反转故事",
+   "logline": "秃鹫本想等陆龟死去后饱餐一顿，却在漫长岁月中被陆龟照顾，最终从猎食者变成被一片绿叶庇护的伴侣。",
+   "n_shots": 75,
+   "avg_shot": 3.43,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "GPT Image 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 104",
+    "credits": "3 037",
+    "size": "14.5 GB",
+    "created": "August 14, 18:26"
+   },
+   "tech": [
+    "一物多义反转",
+    "克制微表演",
+    "蒙太奇压缩",
+    "反应镜头放大",
+    "固定长镜蓄力",
+    "自然象征母题"
+   ]
+  },
+  {
+   "slug": "after-bloom",
+   "title": "AFTER BLOOM",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 221,
+   "genre": "科幻",
+   "tone": "温情治愈",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "末世灾变",
+    "救援冒险",
+    "创伤治愈"
+   ],
+   "techniques": [
+    "新闻碎片替代世界观说明",
+    "信物反复出现锚定情感",
+    "冷暖光区分场景情绪",
+    "动作前展示装备增强可信度",
+    "宠物孩子软化末世设定"
+   ],
+   "one_line": "末世救援者创伤救赎的3D动画模板",
+   "logline": "花粉灾变五年后，封闭的救援者Rui在断桥任务中救下Ivy，并在繁花废墟里重新看见美与生的可能。",
+   "n_shots": 103,
+   "avg_shot": 2.22,
+   "stack": [
+    {
+     "label": "Seedance 2.0"
+    },
+    {
+     "label": "Seedance 2.0 Unlimited"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "439",
+    "credits": "10 742",
+    "size": "3.7 GB",
+    "created": "September 14, 23:52"
+   },
+   "tech": [
+    "广播新闻扩世界",
+    "关键道具复现",
+    "冷暖光分区",
+    "职业美感先立",
+    "动物伙伴功能",
+    "尺度大小对切"
+   ]
+  },
+  {
+   "slug": "ash",
+   "title": "ASH",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 180,
+   "genre": "剧情",
+   "tone": "沉重悲伤",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "末世废土",
+    "生存冒险",
+    "群像叙事"
+   ],
+   "techniques": [
+    "反应镜头替代怪物展示",
+    "大远景凸显末世尺度",
+    "机械故障具象化困境",
+    "声音前置制造惊吓",
+    "手特写替代世界观说明"
+   ],
+   "one_line": "废土幸存者结伴修车前行，抵达废墟寻希望的模板",
+   "logline": "五名幸存者在废土荒原中相遇、修车、同行，抵达废弃机场般的混凝土建筑，在未知威胁与彼此扶持中走向仍在等待他们的东西。",
+   "n_shots": 50,
+   "avg_shot": 3.75,
+   "stack": [
+    {
+     "label": "Higgsfield Soul V2"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Nano Banana Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "609",
+    "credits": "2 707",
+    "size": "5 GB",
+    "created": "August 14, 19:38"
+   },
+   "tech": [
+    "反应镜头放大",
+    "远景孤立人物",
+    "倒计时目标链",
+    "声音先入桥接",
+    "局部细节特写",
+    "手持危机释放"
+   ]
+  },
+  {
+   "slug": "3c34b6c6",
+   "title": "Agbogbloshie",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 213,
+   "genre": "剧情",
+   "tone": "冷峻写实",
+   "medium": "写实真人感",
+   "form": "旁白驱动",
+   "subgenres": [
+    "社会现实",
+    "底层生存",
+    "寓言式叙事"
+   ],
+   "techniques": [
+    "第一人称独白绑定身份与命运",
+    "灯泡符号串联希望与毁灭",
+    "黑底衬线字幕强化寓言感",
+    "逆光剪影简化暴力细节",
+    "冷暖色调切换映射情绪变化"
+   ],
+   "one_line": "拾荒者造光的希望被系统性暴力碾碎的写实寓言模板",
+   "logline": "在加纳电子垃圾场Agbogbloshie，一名拾荒发明者用废弃电线和零件为贫民区造光，却在武装力量闯入后被迅速拖入黑暗。",
+   "n_shots": 69,
+   "avg_shot": 3.08,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "关键道具复现",
+    "章节字幕分隔",
+    "硬光剪影压迫",
+    "冷暖光分区",
+    "职业美感先立",
+    "尺度大小对切"
+   ]
+  },
+  {
+   "slug": "ac3d959c",
+   "title": "BEYOND THE FENCE",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 1121,
+   "genre": "动画童话",
+   "tone": "温情治愈",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "童年幻想冒险",
+    "成长治愈",
+    "乡野日常"
+   ],
+   "techniques": [
+    "现实幻想冷暖光切换",
+    "日常物件幻想化改写",
+    "儿童第一人称回忆旁白",
+    "关键道具反复锚定情节",
+    "地图规则铺垫动作高潮"
+   ],
+   "one_line": "孩童将乡郊日常幻想成冒险，完成越界探索与成长",
+   "logline": "暑假搬到乡郊的女孩 Lilu 与爱犬 Pako 把高木栅栏后的未知世界想象成熔岩、地牢与怪兽战场，在一场童梦冒险中完成越界探索并被家人寻回。",
+   "n_shots": 282,
+   "avg_shot": 3.97,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "冷暖光分区",
+    "日常物超自然化",
+    "旁白画面反证",
+    "关键道具复现",
+    "先讲规则再越界",
+    "章节字幕分隔"
+   ]
+  },
+  {
+   "slug": "birthdays",
+   "title": "Birthdays",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 589,
+   "genre": "奇幻",
+   "tone": "温情治愈",
+   "medium": "写实真人感",
+   "form": "混合",
+   "subgenres": [
+    "爱情婚姻",
+    "时间循环",
+    "人生回溯"
+   ],
+   "techniques": [
+    "物件锚定年龄跳转",
+    "局部特写替代规则解释",
+    "冷暖光区分空间情绪",
+    "公园长椅首尾呼应",
+    "病房与回忆交叉剪辑"
+   ],
+   "one_line": "年龄随机跳转的男人靠爱人记录守住自我与婚姻",
+   "logline": "一个会在生日后随机跳转年龄的男人，凭借爱人的陪伴与记录，在失控的时间里守住自我与婚姻。",
+   "n_shots": 126,
+   "avg_shot": 4.73,
+   "stack": [
+    {
+     "label": "Image Auto"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 4.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedream 5.0 Lite"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 003",
+    "credits": "1 271",
+    "size": "13.7 GB",
+    "created": "August 22, 04:20"
+   },
+   "tech": [
+    "道具串联跳时",
+    "局部细节特写",
+    "冷暖光分区",
+    "首尾母题呼应",
+    "交叉剪辑增压",
+    "歌曲承担内心"
+   ]
+  },
+  {
+   "slug": "buzkashi",
+   "title": "Buzkashi",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 367,
+   "genre": "剧情",
+   "tone": "沉重悲伤",
+   "medium": "写实真人感",
+   "form": "旁白驱动",
+   "subgenres": [
+    "成长",
+    "代际创伤",
+    "西部"
+   ],
+   "techniques": [
+    "马眼特写首尾呼应",
+    "物件视线匹配转场",
+    "极慢长镜头凝视",
+    "黑白低饱和影调",
+    "第一人称男性旁白"
+   ],
+   "one_line": "男孩模仿传奇骑手叔叔，最终继承未言说的恐惧",
+   "logline": "一个男孩处处模仿身为传奇骑手的叔叔，想继承勇气，最终却发现自己继承的是未被言说的恐惧。",
+   "n_shots": 10,
+   "avg_shot": 36.71,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Kling v3.0"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    },
+    {
+     "label": "Seedream 4.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 982",
+    "credits": "610",
+    "size": "34.1 GB",
+    "created": "August 16, 16:54"
+   },
+   "tech": [
+    "首尾母题呼应",
+    "物件动作转场",
+    "固定长镜蓄力",
+    "限定主色与重音",
+    "旁白画面反证",
+    "关键道具复现"
+   ]
+  },
+  {
+   "slug": "charlie-boy",
+   "title": "Charlie Boy",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 631,
+   "genre": "科幻",
+   "tone": "冷峻写实",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "反乌托邦",
+    "战争",
+    "人性觉醒"
+   ],
+   "techniques": [
+    "实拍与CG混合",
+    "微距特写",
+    "主观瞄准镜视角",
+    "冷雾光影",
+    "道具符号化"
+   ],
+   "one_line": "编号士兵执行猎杀任务，违令保护外星幼体完成人性救赎",
+   "logline": "被编号培养的年轻士兵Charlie-01执行首次猎杀外星生物任务，在发现目标怀孕并被命令杀死幼体后，违抗体制选择保护生命。",
+   "n_shots": 142,
+   "avg_shot": 4.43,
+   "stack": [
+    {
+     "label": "Higgsfield Soul V2"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Recraft V4.1"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "4 726",
+    "credits": "63 494",
+    "size": "33.7 GB",
+    "created": "August 14, 19:58"
+   },
+   "tech": [
+    "混合媒介插入",
+    "局部细节特写",
+    "媒介框景视角",
+    "抽象概念具象",
+    "歌曲承担内心",
+    "关键道具复现"
+   ]
+  },
+  {
+   "slug": "english-subtitle-script",
+   "title": "Choice",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 287,
+   "genre": "科幻",
+   "tone": "紧张压迫",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "末日伦理",
+    "道德困境",
+    "家庭悲剧"
+   ],
+   "techniques": [
+    "冷暖光对撞外化冲突",
+    "屏幕主持人直视镜头",
+    "童年游戏异化死亡仪式",
+    "倒计时交叉剪辑",
+    "碎裂屏幕入侵现实"
+   ],
+   "one_line": "末日按钮以牺牲至亲为代价救世的家庭悲剧模板",
+   "logline": "末日将至，美贞收到神秘按钮，每按一次就能拯救世界，却会永远失去一位至亲，最终她在爱与世界之间走向残酷终局。",
+   "n_shots": 55,
+   "avg_shot": 5.19,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Higgsfield Soul V2"
+    },
+    {
+     "label": "GPT Image 2.5"
+    },
+    {
+     "label": "FLUX Video Upscale"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "498",
+    "credits": "15 325",
+    "size": "14 GB",
+    "created": "September 10, 14:03"
+   },
+   "tech": [
+    "冷暖光分区",
+    "媒介框景视角",
+    "日常物超自然化",
+    "交叉剪辑增压",
+    "奇幻规则简明",
+    "片尾界面剥离"
+   ]
+  },
+  {
+   "slug": "64e8dd1f",
+   "title": "Cleanliness Is Next To Godliness",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 478,
+   "genre": "恐怖惊悚",
+   "tone": "荒诞幽默",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "黑色幽默",
+    "驱魔",
+    "职业喜剧"
+   ],
+   "techniques": [
+    "错误地址触发剧情",
+    "职业动作制造笑料",
+    "日常工具反转成武器",
+    "电话交叉剪辑加压",
+    "高反差光影切换情绪"
+   ],
+   "one_line": "清洁工误闯凶宅，用清洁工具荒诞驱魔",
+   "logline": "三名清洁工误闯刚完成驱魔的粉色凶宅，因清理掉宗教防护而唤醒恶魔，只能用清洁工具荒诞驱魔。",
+   "n_shots": 96,
+   "avg_shot": 4.96,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "先建立后反转",
+    "职业美感先立",
+    "一物多义反转",
+    "交叉剪辑增压",
+    "硬光剪影压迫",
+    "延迟揭示怪物",
+    "反应镜头放大"
+   ]
+  },
+  {
+   "slug": "dagon",
+   "title": "DAGON",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 305,
+   "genre": "恐怖惊悚",
+   "tone": "神秘诡异",
+   "medium": "写实真人感",
+   "form": "旁白驱动",
+   "subgenres": [
+    "克苏鲁恐怖",
+    "战争创伤",
+    "心理悬疑"
+   ],
+   "techniques": [
+    "旁白桥接时空",
+    "恐怖核心留白",
+    "静态远景造孤独",
+    "道具特写埋线索",
+    "首尾意象闭环"
+   ],
+   "one_line": "一战逃兵漂流遇远古恐怖，获救后难辨疯狂与真相",
+   "logline": "一战逃兵在海难后漂流至诡异泥滩，目睹古老恐怖后获救，却终生怀疑那究竟是疯狂还是真相。",
+   "n_shots": 38,
+   "avg_shot": 7.98,
+   "stack": [
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Kling v3.0"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "MiniMax H3"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "619",
+    "credits": "9 512",
+    "size": "5.5 GB",
+    "created": "August 14, 19:35"
+   },
+   "tech": [
+    "旁白画面反证",
+    "延迟揭示怪物",
+    "远景孤立人物",
+    "局部细节特写",
+    "首尾母题呼应",
+    "复古颗粒材质"
+   ]
+  },
+  {
+   "slug": "diodatus-and-the-odor-of-sanctity",
+   "title": "DIODATUS and The Odor of Sanctity",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 510,
+   "genre": "战争历史",
+   "tone": "冷峻写实",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "中世纪宗教悬疑",
+    "圣物交易题材",
+    "乡村群像叙事"
+   ],
+   "techniques": [
+    "黑场截断关键动作",
+    "局部特写替代暴力",
+    "冷灰环境配单点暖光",
+    "重复危险动作延宕悬念",
+    "群像反应放大情绪"
+   ],
+   "one_line": "中世纪荒村圣物交易与死亡疑云的悬念叙事模板",
+   "logline": "中世纪荒村，一名绝望男子在信仰、圣物交易与死亡疑云间铤而走险，试图以极端方式求生。",
+   "n_shots": 35,
+   "avg_shot": 14.52,
+   "stack": [
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "GPT Image 2.5"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Higgsfield Soul V2"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "2 032",
+    "credits": "66 830",
+    "size": "23.9 GB",
+    "created": "September 10, 14:37"
+   },
+   "tech": [
+    "暴力留白省略",
+    "局部细节特写",
+    "限定主色与重音",
+    "长短镜节奏差",
+    "反应镜头放大",
+    "对称仰拍权力"
+   ]
+  },
+  {
+   "slug": "double-sin",
+   "title": "DOUBLE SIN",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 868,
+   "genre": "科幻",
+   "tone": "神秘诡异",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "意识世界",
+    "姐妹羁绊",
+    "精神对抗"
+   ],
+   "techniques": [
+    "冷暖光区分现实与意识",
+    "具象化抽象精神对抗",
+    "现实锚点道具破幻觉",
+    "双女主视觉色码识别",
+    "长短镜头交替造失衡"
+   ],
+   "one_line": "姐妹闯入意识污染世界，以羁绊锚定自我对抗精神操控",
+   "logline": "双胞胎姐妹Ada与Cass进入被神秘存在污染的意识世界，在记忆、幻象与棋局对抗中确认真实自我并彼此拯救。",
+   "n_shots": 88,
+   "avg_shot": 9.87,
+   "stack": [
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 4.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 290",
+    "credits": "6 200",
+    "size": "16.2 GB",
+    "created": "September 2, 18:11"
+   },
+   "tech": [
+    "冷暖光分区",
+    "抽象概念具象",
+    "关键道具复现",
+    "服化色码识别",
+    "长短镜节奏差",
+    "不可靠限制视角"
+   ]
+  },
+  {
+   "slug": "don-t-poison-ivy",
+   "title": "Don't Poison Ivy",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 938,
+   "genre": "剧情",
+   "tone": "温情治愈",
+   "medium": "3D动画",
+   "form": "无台词视听",
+   "subgenres": [
+    "家庭亲情",
+    "成长隐喻",
+    "情感治愈"
+   ],
+   "techniques": [
+    "植物生长隐喻亲子关系",
+    "固定长镜营造童话感",
+    "冷暖光对比外化情绪",
+    "物象转场衔接时间跳跃",
+    "道具贯穿串联成长阶段"
+   ],
+   "one_line": "以盆栽隐喻亲子，演绎双向照料的和解故事",
+   "logline": "一位母亲在养育女儿的漫长岁月里，把爱与控制都投射到不断生长的盆栽上，直到女儿以叛逆和受伤回应，两人才在破碎与衰老中学会照料是双向的。",
+   "n_shots": 168,
+   "avg_shot": 5.58,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "553",
+    "credits": "30 741",
+    "size": "16.4 GB",
+    "created": "August 27, 02:15"
+   },
+   "tech": [
+    "自然象征母题",
+    "固定长镜蓄力",
+    "冷暖光分区",
+    "物件动作转场",
+    "关键道具复现",
+    "道具串联跳时"
+   ]
+  },
+  {
+   "slug": "09f1496c",
+   "title": "FULL-TIME movie",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 462,
+   "genre": "剧情",
+   "tone": "冷峻写实",
+   "medium": "3D动画",
+   "form": "无台词视听",
+   "subgenres": [
+    "职场异化",
+    "循环叙事",
+    "超现实寓言"
+   ],
+   "techniques": [
+    "重复日常镜头错位剪辑",
+    "冷暖光区分家庭职场",
+    "黑场转场标记循环",
+    "超现实空间具象焦虑",
+    "标题文字反转点题"
+   ],
+   "one_line": "拟人动物主角的日常循环，展现全职工作对人的异化",
+   "logline": "一只拟人青蛙在闹钟、通勤、打卡与家庭场景的循环中被全职工作逐渐抽空，最终困入无尽重复。",
+   "n_shots": 36,
+   "avg_shot": 12.78,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "碎片闪回侵入",
+    "冷暖光分区",
+    "光效黑场转场",
+    "抽象概念具象",
+    "章节字幕分隔",
+    "道具串联跳时"
+   ]
+  },
+  {
+   "slug": "fukushima",
+   "title": "Fukushima",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 204,
+   "genre": "恐怖惊悚",
+   "tone": "紧张压迫",
+   "medium": "3D动画",
+   "form": "对白驱动",
+   "subgenres": [
+    "核灾难",
+    "工业危机",
+    "人性挣扎"
+   ],
+   "techniques": [
+    "抽象水下意象铺垫威胁",
+    "固定长镜累积情绪压力",
+    "冷暖仪表光外化系统状态",
+    "水与蒸汽具象化无形威胁",
+    "特写恐惧面孔替代全景爆炸"
+   ],
+   "one_line": "核灾难下工程师信念崩塌的写实3D动画模板",
+   "logline": "福岛第一核电站事故中，一名坚信电站能扛住灾难的资深工程师，在海啸、断电与冷却失效接连发生后被迫直面失控现实。",
+   "n_shots": 8,
+   "avg_shot": 25.26,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "GPT Image 2.5"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "3 104",
+    "credits": "48 014",
+    "size": "26.1 GB",
+    "created": "September 11, 12:29"
+   },
+   "tech": [
+    "抽象概念具象",
+    "固定长镜蓄力",
+    "冷暖光分区",
+    "自然象征母题",
+    "尺度大小对切",
+    "片尾界面剥离"
+   ]
+  },
+  {
+   "slug": "girls-demons",
+   "title": "GIRLS / DEMONS",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 467,
+   "genre": "剧情",
+   "tone": "沉重悲伤",
+   "medium": "2D动画",
+   "form": "混合",
+   "subgenres": [
+    "青春爱情",
+    "创伤心理",
+    "自我救赎"
+   ],
+   "techniques": [
+    "霓虹冷暖光区分时空",
+    "物件母题重复呼应",
+    "象征性坠落外化心理",
+    "碎片蒙太奇模拟创伤",
+    "旁白与画面互文叙事"
+   ],
+   "one_line": "第一人称回忆串起爱情乐队到背叛坠落，终悟心魔即自我",
+   "logline": "金发男子在爱情、乐队、欲望与背叛的记忆中坠落，最终发现他一直逃避的恶魔其实是自己。",
+   "n_shots": 315,
+   "avg_shot": 1.48,
+   "stack": [
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Seedance 2.0"
+    },
+    {
+     "label": "GPT Image 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Higgsfield Soul V2"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "468",
+    "credits": "3 812",
+    "size": "6.7 GB",
+    "created": "August 31, 10:30"
+   },
+   "tech": [
+    "冷暖光分区",
+    "关键道具复现",
+    "自然象征母题",
+    "碎片闪回侵入",
+    "旁白画面反证",
+    "局部细节特写"
+   ]
+  },
+  {
+   "slug": "honnor",
+   "title": "HONOR",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 953,
+   "genre": "奇幻",
+   "tone": "温情治愈",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "治愈系奇幻",
+    "亲情救赎",
+    "都市异能"
+   ],
+   "techniques": [
+    "发布会钩子开场",
+    "食物意象承载情感",
+    "多视角切换叙事",
+    "冷暖光影对撞",
+    "系统音反衬情绪"
+   ],
+   "one_line": "复活技术误召亡者，少年在守护中完成自我治愈",
+   "logline": "15岁天才少年本想用复活装置唤回亡母，却召来80年前饥饿而死的女孩，在守护她的过程中重新理解家人、食物与孤独。",
+   "n_shots": 293,
+   "avg_shot": 3.25,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "GPT Image 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Nano Banana Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "646",
+    "credits": "54 049",
+    "size": "18.9 GB",
+    "created": "September 1, 05:14"
+   },
+   "tech": [
+    "关键道具复现",
+    "奇幻规则简明",
+    "冷暖光分区",
+    "冷静声音反差",
+    "局部细节特写",
+    "日常动作建情"
+   ]
+  },
+  {
+   "slug": "hunger-ai-short-film",
+   "title": "HUNGER",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 243,
+   "genre": "奇幻",
+   "tone": "神秘诡异",
+   "medium": "混合",
+   "form": "无台词视听",
+   "subgenres": [
+    "都市寓言",
+    "消费主义批判",
+    "超现实惊悚"
+   ],
+   "techniques": [
+    "分屏对照消费与囤积",
+    "道具逐幕外化欲望",
+    "玩偶延迟变怪物",
+    "冷绿霓虹低照度布光",
+    "固定转手持节奏切换"
+   ],
+   "one_line": "都市消费寓言：玩偶食消费残余膨胀成怪物反噬",
+   "logline": "女孩Lora不断购物并丢弃包装与小票，神秘熊猫玩偶Yoki以消费残余为食，逐渐膨胀成吞噬她生活的巨型饥饿怪物。",
+   "n_shots": 34,
+   "avg_shot": 7.37,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Nano Banana Pro Unlimited"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedream 4.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "427",
+    "credits": "3 146",
+    "size": "6.2 GB",
+    "created": "August 30, 19:40"
+   },
+   "tech": [
+    "平行对照剪辑",
+    "关键道具复现",
+    "延迟揭示怪物",
+    "限定主色与重音",
+    "手持危机释放",
+    "抽象概念具象"
+   ]
+  },
+  {
+   "slug": "hinderson",
+   "title": "Hinderson",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 239,
+   "genre": "动画童话",
+   "tone": "荒诞幽默",
+   "medium": "3D动画",
+   "form": "无台词视听",
+   "subgenres": [
+    "荒野生存",
+    "拟人动物",
+    "荒诞科幻"
+   ],
+   "techniques": [
+    "拟人动物日常叙事",
+    "多视角跟拍切换",
+    "自然到科幻类型突变",
+    "绿色光束视觉符号",
+    "天气转场铺垫悬念"
+   ],
+   "one_line": "拟人动物荒野日常被超自然事件打断的反差叙事模板",
+   "logline": "棕熊Hinderson在荒野度过看似平常的一天：觅食、捕鱼、遇险，最终被飞碟意外带入太空旅程。",
+   "n_shots": 32,
+   "avg_shot": 7.72,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Voice Change"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "33",
+    "credits": "8 036",
+    "size": "3.9 GB",
+    "created": "September 14, 08:59"
+   },
+   "tech": [
+    "动物伙伴功能",
+    "景别交替加压",
+    "先建立后反转",
+    "局部细节特写",
+    "雾雨湿面氛围",
+    "视觉符号统一"
+   ]
+  },
+  {
+   "slug": "i-hate-science",
+   "title": "I Hate Science",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 264,
+   "genre": "恐怖惊悚",
+   "tone": "荒诞幽默",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "科幻恐怖",
+    "校园惊悚",
+    "黑色幽默"
+   ],
+   "techniques": [
+    "台词触发视觉灾变",
+    "抽象概念具象化",
+    "固定机位拍荒诞",
+    "主观虚焦造模糊",
+    "冷静反差黑色幽默"
+   ],
+   "one_line": "课堂讲解触发对应灾难，理性与现实边界崩塌",
+   "logline": "一场关于失压与地球停转的冷静讲座，竟在学生闭眼想象中演变成接连发生的真实灾难。",
+   "n_shots": 87,
+   "avg_shot": 3.01,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Cinematic Studio Soul Cast"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Nano Banana 2"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 227",
+    "credits": "25 084",
+    "size": "17 GB",
+    "created": "August 25, 11:05"
+   },
+   "tech": [
+    "抽象概念具象",
+    "固定长镜蓄力",
+    "主观听觉分层",
+    "冷静声音反差",
+    "先建立后反转",
+    "景别交替加压"
+   ]
+  },
+  {
+   "slug": "i-wish",
+   "title": "I Wish ",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 634,
+   "genre": "奇幻",
+   "tone": "温情治愈",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "温情治愈",
+    "都市奇幻",
+    "人生感悟"
+   ],
+   "techniques": [
+    "冷暖光区分现实与异空间",
+    "具象化愿望为可触碰道具",
+    "同一物件跨场景呼应",
+    "回忆插入强化宿命感",
+    "物件传承升华主题"
+   ],
+   "one_line": "退休馆员误入愿望档案界，替陌生人完成未竟心愿",
+   "logline": "退休日的老馆员亚瑟误入封存人间愿望的奇幻档案界，在现实与记忆间奔走，赶在告别前替亡者与陌生人完成被锁住的心愿。",
+   "n_shots": 124,
+   "avg_shot": 5.1,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Seedream 4.5"
+    },
+    {
+     "label": "Seedream 5.0 Lite"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "650",
+    "credits": "963",
+    "size": "9.2 GB",
+    "created": "August 11, 17:47"
+   },
+   "tech": [
+    "冷暖光分区",
+    "抽象概念具象",
+    "关键道具复现",
+    "道具串联跳时",
+    "奇幻规则简明",
+    "歌曲承担内心"
+   ]
+  },
+  {
+   "slug": "ai-film-festival-iconic-beta",
+   "title": "ICONIC BETA",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 319,
+   "genre": "科幻",
+   "tone": "紧张压迫",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "赛博朋克",
+    "竞技生存",
+    "反乌托邦"
+   ],
+   "techniques": [
+    "电竞解说驱动叙事",
+    "HUD系统界面叠印",
+    "巨型直播屏围观",
+    "追踪器误判反转",
+    "红黑高反差配色"
+   ],
+   "one_line": "智能操控的意识死斗竞技，观众投票推选手入陷阱",
+   "logline": "在由超级智能 Warden 操控的非法意识死斗服务器中，参赛队伍一边厮杀、侦察与博弈，一边被观众投票和提前终结机制推入更大陷阱。",
+   "n_shots": 81,
+   "avg_shot": 3.92,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Soul Cinema Studio"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "577",
+    "credits": "6 151",
+    "size": "8.8 GB",
+    "created": "August 25, 21:17"
+   },
+   "tech": [
+    "界面屏幕叙事",
+    "限定主色与重音",
+    "尺度大小对切",
+    "先建立后反转",
+    "服化色码识别",
+    "反应镜头放大"
+   ]
+  },
+  {
+   "slug": "ce38bfb3",
+   "title": "I’ll Sleep Early. Promise.",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 320,
+   "genre": "奇幻",
+   "tone": "荒诞幽默",
+   "medium": "混合",
+   "form": "无台词视听",
+   "subgenres": [
+    "社会寓言",
+    "心理惊悚"
+   ],
+   "techniques": [
+    "社交符号实体化",
+    "冷暖光对比",
+    "假结局复发",
+    "UI特写叙事",
+    "身体异化隐喻"
+   ],
+   "one_line": "少年早睡被算法拖入噩梦，复发循环讽刺屏幕成瘾",
+   "logline": "一个疲惫的少年本想早睡，却被手机里的算法诱惑拖入超现实噩梦，最终在清晨贪睡中继续沉沦。",
+   "n_shots": 65,
+   "avg_shot": 4.9,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "抽象概念具象",
+    "冷暖光分区",
+    "假结局后复发",
+    "界面屏幕叙事",
+    "自然象征母题",
+    "倒计时目标链"
+   ]
+  },
+  {
+   "slug": "b85ecdbb",
+   "title": "JUMP",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 329,
+   "genre": "剧情",
+   "tone": "紧张压迫",
+   "medium": "2D动画",
+   "form": "对白驱动",
+   "subgenres": [
+    "心理成长",
+    "青春焦虑"
+   ],
+   "techniques": [
+    "主观俯视与水下视角",
+    "重复台词形成心理咒语",
+    "水花气泡转场",
+    "脚与台沿特写替代台词",
+    "围观者后置制造压力"
+   ],
+   "one_line": "游泳馆高台跳水，在他人凝视下完成自我选择",
+   "logline": "一名年轻男子在游泳馆高台边被围观者反复催促，最终在他人目光与自我意志之间完成一次跳水选择。",
+   "n_shots": 110,
+   "avg_shot": 2.98,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "低机位主观",
+    "台词重复回环",
+    "光效黑场转场",
+    "局部细节特写",
+    "抽象概念具象",
+    "三拍结构递进"
+   ]
+  },
+  {
+   "slug": "jiu-jitsu-bear",
+   "title": "Jiu Jitsu Bear",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 657,
+   "genre": "动画童话",
+   "tone": "荒诞幽默",
+   "medium": "3D动画",
+   "form": "混合",
+   "subgenres": [
+    "拟人动物成长",
+    "格斗竞技",
+    "喜剧动作"
+   ],
+   "techniques": [
+    "第一人称旁白共情",
+    "旁观者反应放大冲突",
+    "训练蒙太奇",
+    "黑场章节分隔",
+    "画中画植入广告"
+   ],
+   "one_line": "拟人动物拜师学艺，竞技场以弱胜强的成长模板",
+   "logline": "森林底层的小熊布鲁诺偶遇人类柔术高手，习得巴西柔术，在熊族竞技场以弱胜强并寻找尊严与自我。",
+   "n_shots": 165,
+   "avg_shot": 3.97,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro Unlimited"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    },
+    {
+     "label": "Bytedance Video Upscale"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "187",
+    "credits": "957",
+    "size": "11.3 GB",
+    "created": "September 10, 09:03"
+   },
+   "tech": [
+    "旁白画面反证",
+    "反应镜头放大",
+    "蒙太奇压缩",
+    "章节字幕分隔",
+    "界面屏幕叙事",
+    "先讲规则再越界"
+   ]
+  },
+  {
+   "slug": "kagerou",
+   "title": "KAGEROU",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 837,
+   "genre": "悬疑犯罪",
+   "tone": "冷峻写实",
+   "medium": "写实真人感",
+   "form": "混合",
+   "subgenres": [
+    "黑帮犯罪",
+    "都市爱情",
+    "宿命悲剧"
+   ],
+   "techniques": [
+    "潮湿冷调空镜铺陈",
+    "固定长镜头克制叙事",
+    "濒死主观倒置镜头",
+    "绷带创伤视觉符号",
+    "冷蓝柔光疏离约会"
+   ],
+   "one_line": "黑帮男子负伤逃亡，与女子短暂同行后离散的宿命故事",
+   "logline": "一名中年黑帮男子在潮湿老城卷入背叛与血案，与一名短发女子短暂同行、彼此靠近又最终离散，如盛夏阳炎般转瞬即逝。",
+   "n_shots": 58,
+   "avg_shot": 14.41,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "Kling v3.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "489",
+    "credits": "14 991",
+    "size": "8.3 GB",
+    "created": "August 14, 18:42"
+   },
+   "tech": [
+    "雾雨湿面氛围",
+    "固定长镜蓄力",
+    "低机位主观",
+    "服化色码识别",
+    "关键道具复现",
+    "歌曲承担内心"
+   ]
+  },
+  {
+   "slug": "bangle",
+   "title": "Kimti",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 229,
+   "genre": "恐怖惊悚",
+   "tone": "神秘诡异",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "民俗恐怖",
+    "寓言故事"
+   ],
+   "techniques": [
+    "液态金属隐喻序幕",
+    "长固定镜头营造凝滞感",
+    "暖黄转黑白标记超现实",
+    "火光照局部藏怪物",
+    "道具承载多重意义"
+   ],
+   "one_line": "亵渎神牛仪式遭诅咒，献祭手镯却失女儿的民俗恐怖模板",
+   "logline": "女子与女儿打断神牛仪式后遭诅咒，她献出最珍爱的手镯求自由，却被揭示真正代价是女儿。",
+   "n_shots": 25,
+   "avg_shot": 9.48,
+   "stack": [
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Seedance 2.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "130",
+    "credits": "2 452",
+    "size": "2.9 GB",
+    "created": "August 26, 16:29"
+   },
+   "tech": [
+    "抽象概念具象",
+    "固定长镜蓄力",
+    "色彩渐变标记",
+    "局部照明藏威胁",
+    "一物多义反转",
+    "先建立后反转",
+    "旁白画面反证",
+    "主观听觉分层",
+    "延迟揭示怪物"
+   ]
+  },
+  {
+   "slug": "62fda908",
+   "title": "LEAK",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 437,
+   "genre": "剧情",
+   "tone": "沉重悲伤",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "情感关系",
+    "家庭伦理"
+   ],
+   "techniques": [
+    "水滴隐喻关系裂痕",
+    "旧物触发记忆反转",
+    "空镜放大疏离感",
+    "冷暖光区分回忆现实",
+    "胶片颗粒柔化情绪"
+   ],
+   "one_line": "旧宅整理遗物时，水滴声牵出亲密关系的背叛真相",
+   "logline": "两名女子在潮湿旧宅与漏水声中整理共同生活的遗物，甜蜜记忆被背叛真相刺穿，最终只剩空房间里无法修补的爱与失去。",
+   "n_shots": 63,
+   "avg_shot": 6.93,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "自然象征母题",
+    "关键道具复现",
+    "冷暖光分区",
+    "复古颗粒材质",
+    "远景孤立人物"
+   ]
+  },
+  {
+   "slug": "80693bac",
+   "title": "La peste",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 247,
+   "genre": "悬疑犯罪",
+   "tone": "冷峻写实",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "社会批判",
+    "资源反乌托邦",
+    "街头帮派"
+   ],
+   "techniques": [
+    "道具误导延后真相",
+    "黑底字幕章节转场",
+    "冷暖光影区分段落",
+    "刻板印象强化误判",
+    "手持纪实增强压迫"
+   ],
+   "one_line": "贫民区青年伪装贩毒实为运水，遭举报后被暴力执法揭资源不公",
+   "logline": "在法国贫民区，一群青年看似进行毒品交易与帮派冲突，实则秘密贩运珍贵的水，一次举报引来警察暴力执法，揭开资源不公的荒诞真相。",
+   "n_shots": 38,
+   "avg_shot": 6.51,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "一物多义反转",
+    "章节字幕分隔",
+    "冷暖光分区",
+    "手持危机释放",
+    "硬光剪影压迫",
+    "局部细节特写"
+   ]
+  },
+  {
+   "slug": "listen-to-meh",
+   "title": "Listen to Meh",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 330,
+   "genre": "奇幻",
+   "tone": "神秘诡异",
+   "medium": "混合",
+   "form": "无台词视听",
+   "subgenres": [
+    "西部寓言",
+    "灾变预兆",
+    "孤独执念"
+   ],
+   "techniques": [
+    "反常视觉钩子",
+    "异常重复升级",
+    "冷暖光比标记段落",
+    "动物叫声承担叙事",
+    "大远景揭示真相"
+   ],
+   "one_line": "日常劳作被反常异象反复打断，终显家园灾变宿命",
+   "logline": "一个高乔老人反复把爬上屋顶的黑羊带走，却在风暴与洪水中发现这异象是家园灾变的寓言。",
+   "n_shots": 24,
+   "avg_shot": 14.06,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Cinematic Studio Image"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Soul Cinematic"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 158",
+    "credits": "60 980",
+    "size": "18.1 GB",
+    "created": "September 14, 20:17"
+   },
+   "tech": [
+    "异常重复升级",
+    "冷暖光分区",
+    "动物伙伴功能",
+    "尺度大小对切",
+    "服化色码识别",
+    "先讲规则再越界"
+   ]
+  },
+  {
+   "slug": "lullaby",
+   "title": "Lullaby",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 1260,
+   "genre": "奇幻",
+   "tone": "温情治愈",
+   "medium": "2D动画",
+   "form": "混合",
+   "subgenres": [
+    "冒险",
+    "治愈",
+    "奇幻史诗"
+   ],
+   "techniques": [
+    "会说话道具塑家人感",
+    "战斗后接告别放大牺牲",
+    "重复台词埋伏笔",
+    "冷暖光区分场景",
+    "自然意象落地主题"
+   ],
+   "one_line": "归还圣剑的旅途，在告别中理解爱与生命传承",
+   "logline": "归还巫女Iris在守护者Roland与三柄有生命圣剑陪伴下，将圣剑逐一归还大地，在告别中理解爱、传承与生命循环。",
+   "n_shots": 300,
+   "avg_shot": 4.2,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Topaz Video"
+    },
+    {
+     "label": "MiniMax H3 Max"
+    },
+    {
+     "label": "GPT Image 2.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 225",
+    "credits": "37 123",
+    "size": "26.6 GB",
+    "created": "September 10, 10:35"
+   },
+   "tech": [
+    "日常物超自然化",
+    "台词重复回环",
+    "冷暖光分区",
+    "自然象征母题",
+    "克制微表演",
+    "混合媒介插入"
+   ]
+  },
+  {
+   "slug": "94d4437b",
+   "title": "MAINTENANCE",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 405,
+   "genre": "奇幻",
+   "tone": "史诗宏大",
+   "medium": "混合",
+   "form": "无台词视听",
+   "subgenres": [
+    "守护者旅程",
+    "史诗寓言",
+    "自然奇幻"
+   ],
+   "techniques": [
+    "高空图腾开场立规则",
+    "冷暖光分割传危机",
+    "道具镰刀承命运",
+    "巨兽残骸显牺牲",
+    "大远景压小人物"
+   ],
+   "one_line": "无台词奇幻守护者旅程，以螺旋图腾闭环强化个体渺小与宿命感",
+   "logline": "戴斗笠的石质割草巨人在云海草山维护螺旋图腾，经历小鸟、巨牛、裂谷与废墟的召唤后，独自走向荒原深处，最终成为巨石世界中渺小而坚定的一点。",
+   "n_shots": 66,
+   "avg_shot": 6.26,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "先讲规则再越界",
+    "冷暖光分区",
+    "关键道具复现",
+    "尺度大小对切",
+    "混合媒介插入",
+    "首尾母题呼应"
+   ]
+  },
+  {
+   "slug": "mar-a-mar-a",
+   "title": "MARIA, MARIA.",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 667,
+   "genre": "恐怖惊悚",
+   "tone": "紧张压迫",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "心理惊悚",
+    "封闭空间悬疑",
+    "创伤叙事"
+   ],
+   "techniques": [
+    "不可靠叙事反转",
+    "冷色硬光造压迫",
+    "日常声响放大惊悚",
+    "幻觉硬切撕裂现实",
+    "矛盾证词推悬念"
+   ],
+   "one_line": "封闭精神病院护工经历，逐步揭开自身创伤真相",
+   "logline": "婚姻濒临破裂的男子到偏僻精神病院做护工，却在病人、修女与血腥记忆的夹击中发现自己才是被真相追捕的人。",
+   "n_shots": 26,
+   "avg_shot": 25.58,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Higgsfield Soul V2"
+    },
+    {
+     "label": "GPT Image 2.5"
+    },
+    {
+     "label": "Seed Audio 1.0"
+    },
+    {
+     "label": "Higgsfield Soul"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "631",
+    "credits": "32 982",
+    "size": "7.4 GB",
+    "created": "August 24, 13:58"
+   },
+   "tech": [
+    "不可靠限制视角",
+    "硬光剪影压迫",
+    "主观听觉分层",
+    "碎片闪回侵入",
+    "先讲规则再越界",
+    "暴力留白省略"
+   ]
+  },
+  {
+   "slug": "mute",
+   "title": "MUTE",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 707,
+   "genre": "剧情",
+   "tone": "冷峻写实",
+   "medium": "写实真人感",
+   "form": "混合",
+   "subgenres": [
+    "心理情感",
+    "超现实",
+    "悬疑"
+   ],
+   "techniques": [
+    "感官碎片闪回",
+    "物件承载前史",
+    "主观听觉分层",
+    "冷暖情绪分区",
+    "平行剪辑预示危机"
+   ],
+   "one_line": "失聪男主获读心能力，在依附关系与暗恋中直面创伤",
+   "logline": "失聪青年在曾伤害自己的朋友手下谋生，却突然听见心爱女人未说出口的心声，并在压抑、愧疚与危险中被迫面对真实情感。",
+   "n_shots": 100,
+   "avg_shot": 7.07,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "Seedream 4.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "403",
+    "credits": "21 081",
+    "size": "6.8 GB",
+    "created": "September 14, 02:11"
+   },
+   "tech": [
+    "碎片闪回侵入",
+    "关键道具复现",
+    "主观听觉分层",
+    "冷暖光分区",
+    "平行对照剪辑",
+    "固定长镜蓄力"
+   ]
+  },
+  {
+   "slug": "morek",
+   "title": "Morek",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 489,
+   "genre": "战争历史",
+   "tone": "沉重悲伤",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "成长复仇",
+    "战乱创伤",
+    "反战寓言"
+   ],
+   "techniques": [
+    "温柔小物反衬暴力",
+    "冷暖光标记安全危险",
+    "固定镜头缓推放大情绪",
+    "特写堆叠强化压迫",
+    "道具插入压缩时间"
+   ],
+   "one_line": "战乱中孩童受辱失亲，从纯真走向复仇的成长模板",
+   "logline": "战乱世界里，男孩莫拉克因亲人受辱、兄长被害而被种下仇恨，最终从脆弱孩童成长为踏上战场的复仇者。",
+   "n_shots": 71,
+   "avg_shot": 6.86,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    },
+    {
+     "label": "Seedream 4.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "249",
+    "credits": "17 779",
+    "size": "6.3 GB",
+    "created": "September 6, 12:48"
+   },
+   "tech": [
+    "严肃荒诞并置",
+    "冷暖光分区",
+    "缓推放大情绪",
+    "局部细节特写",
+    "蒙太奇压缩",
+    "先建立后反转"
+   ]
+  },
+  {
+   "slug": "c47dc0f3",
+   "title": "No hunting",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 245,
+   "genre": "恐怖惊悚",
+   "tone": "紧张压迫",
+   "medium": "混合",
+   "form": "无台词视听",
+   "subgenres": [
+    "荒野恐怖",
+    "身份反转"
+   ],
+   "techniques": [
+    "雾中未知视角制造悬念",
+    "冷湿荒野氛围铺垫",
+    "猎枪捕兽夹符号反转",
+    "长镜头慢铺后手持加速",
+    "低照度轮廓光塑怪物"
+   ],
+   "one_line": "猎人闯雾林禁猎区，从狩猎者沦为被猎者",
+   "logline": "一名孤独猎人驾车进入雾林禁猎区，在追逐、受伤与怪物现身中逐渐从狩猎者沦为被狩猎者。",
+   "n_shots": 22,
+   "avg_shot": 11.07,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "雾雨湿面氛围",
+    "局部照明藏威胁",
+    "一物多义反转",
+    "手持危机释放",
+    "硬光剪影压迫",
+    "延迟揭示怪物"
+   ]
+  },
+  {
+   "slug": "one-small-bite",
+   "title": "ONE SMALL BITE",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 346,
+   "genre": "动画童话",
+   "tone": "荒诞幽默",
+   "medium": "3D动画",
+   "form": "无台词视听",
+   "subgenres": [
+    "动物冒险",
+    "追逐喜剧",
+    "太空奇幻"
+   ],
+   "techniques": [
+    "低机位放大尺度差",
+    "皮包做转场机关",
+    "暖冷光切换标安全危险",
+    "动作匹配转场",
+    "反应特写塑心理"
+   ],
+   "one_line": "小老鼠追食物跨场景，小欲望推至宇宙尺度",
+   "logline": "一只小老鼠为追一口黄油和奶酪，误随皮包穿越住宅、办公室、机场，最终登上太空舱，在失压危机中把小小欲望推向宇宙尺度。",
+   "n_shots": 60,
+   "avg_shot": 5.89,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedream 4.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "GPT Image"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 548",
+    "credits": "657",
+    "size": "16.1 GB",
+    "created": "August 15, 15:45"
+   },
+   "tech": [
+    "低机位主观",
+    "道具串联跳时",
+    "冷暖光分区",
+    "物件动作转场",
+    "反应镜头放大",
+    "先讲规则再越界"
+   ]
+  },
+  {
+   "slug": "db9d8f8b",
+   "title": "On Moonlit Night",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 481,
+   "genre": "科幻",
+   "tone": "神秘诡异",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "太空悬疑",
+    "心理惊悚",
+    "密闭空间"
+   ],
+   "techniques": [
+    "无线电对白推进叙事",
+    "监控画中画转场",
+    "冷硬高反差布光",
+    "大小景别交替压迫",
+    "半脸硬光塑心理"
+   ],
+   "one_line": "太空维修任务中，无线电对话牵出旧案疑云",
+   "logline": "两名宇航员在地球轨道执行危险维修时，通过无线电讲述一桩旧案，恐惧、罪疚与身份疑云在失重和黑暗中逐渐逼近真相。",
+   "n_shots": 55,
+   "avg_shot": 8.72,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "广播新闻扩世界",
+    "媒介框景视角",
+    "硬光剪影压迫",
+    "景别交替加压",
+    "关键道具复现",
+    "声音先入桥接"
+   ]
+  },
+  {
+   "slug": "qara-shanyraq",
+   "title": "Qara Shanyraq",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 257,
+   "genre": "剧情",
+   "tone": "温情治愈",
+   "medium": "定格黏土",
+   "form": "混合",
+   "subgenres": [
+    "奇幻寓言",
+    "家庭伦理",
+    "爱情"
+   ],
+   "techniques": [
+    "超现实固定设定",
+    "第一人称旁白串联",
+    "静物空镜转场",
+    "短镜排比叙事",
+    "道具伏笔回收"
+   ],
+   "one_line": "超现实设定下传统责任与婚恋冲突的温情寓言",
+   "logline": "哈萨克幼子按传统须守祖屋，父母以墙上头颅的形态陪伴他，却也吓退恋人；他最终领悟爱应倍增而非分割。",
+   "n_shots": 83,
+   "avg_shot": 3.07,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Nano Banana Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "212",
+    "credits": "1 734",
+    "size": "4.7 GB",
+    "created": "September 3, 08:00"
+   },
+   "tech": [
+    "抽象概念具象",
+    "旁白画面反证",
+    "物件动作转场",
+    "蒙太奇压缩",
+    "关键道具复现",
+    "服化色码识别"
+   ]
+  },
+  {
+   "slug": "roar",
+   "title": "ROAR ",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 195,
+   "genre": "动画童话",
+   "tone": "温情治愈",
+   "medium": "2D动画",
+   "form": "无台词视听",
+   "subgenres": [
+    "亲情陪伴",
+    "童年冒险",
+    "记忆成长"
+   ],
+   "techniques": [
+    "孩子反应镜头赋情",
+    "牵手奔跑转场",
+    "大小尺度对比",
+    "冷暖光分区叙事",
+    "道具交代身份时间"
+   ],
+   "one_line": "无台词2D动画，以童年冒险串联亲情守护与成长记忆",
+   "logline": null,
+   "n_shots": 48,
+   "avg_shot": 4.04,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Seedance 2.0"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedream 4.5"
+    },
+    {
+     "label": "Wan 2.2 Image"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "651",
+    "credits": "7 010",
+    "size": "7.6 GB",
+    "created": "August 26, 14:35"
+   },
+   "tech": [
+    "反应镜头放大",
+    "物件动作转场",
+    "尺度大小对切",
+    "冷暖光分区",
+    "关键道具复现",
+    "先建立后反转"
+   ]
+  },
+  {
+   "slug": "random-access-memories",
+   "title": "Random Access Memories",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 325,
+   "genre": "剧情",
+   "tone": "怀旧温情",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "年代成长",
+    "科技伦理",
+    "青春友情"
+   ],
+   "techniques": [
+    "CRT像素叠化转场",
+    "复古胶片颗粒质感",
+    "微缩模型可视化想象",
+    "日常细节铺垫冲突",
+    "黑场悬念收尾"
+   ],
+   "one_line": "少年上传共享游戏遭商业诉讼的年代成长叙事模板",
+   "logline": "1989年洛杉矶，少年程序员Simon把自由共享的游戏上传网络，却引来神秘人John Page的商业诱惑与五百万美元诉讼，车库伙伴共同面对技术理想与成人世界的威胁。",
+   "n_shots": 36,
+   "avg_shot": 9.02,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Cinematic Studio Soul Cast"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "482",
+    "credits": "4 418",
+    "size": "7.2 GB",
+    "created": "August 14, 18:51"
+   },
+   "tech": [
+    "复古颗粒材质",
+    "混合媒介插入",
+    "界面屏幕叙事",
+    "光效黑场转场",
+    "固定长镜蓄力",
+    "留白开放结尾"
+   ]
+  },
+  {
+   "slug": "roraima",
+   "title": "Roraima",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 671,
+   "genre": "奇幻",
+   "tone": "史诗宏大",
+   "medium": "混合",
+   "form": "无台词视听",
+   "subgenres": [
+    "精神成长",
+    "爱情悲剧",
+    "寓言式冒险"
+   ],
+   "techniques": [
+    "物件承载情感目标",
+    "大小尺度交替对比",
+    "危机因果链快切",
+    "天气外化内心情绪",
+    "黑场留白延情绪"
+   ],
+   "one_line": "背负遗物攀登神山，在坠落与悼念中完成告别与新生",
+   "logline": "青年背负承载爱与承诺的陶罐攀登不可能的神山，在失去、坠落与悼念后，于云海花田完成告别并获得新生。",
+   "n_shots": 99,
+   "avg_shot": 6.78,
+   "stack": [
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Topaz Image"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "908",
+    "credits": "38 756",
+    "size": "13.2 GB",
+    "created": "August 15, 08:39"
+   },
+   "tech": [
+    "关键道具复现",
+    "尺度大小对切",
+    "长短镜节奏差",
+    "自然象征母题",
+    "留白开放结尾",
+    "局部细节特写"
+   ]
+  },
+  {
+   "slug": "soulless",
+   "title": "Soulless ",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 1119,
+   "genre": "剧情",
+   "tone": "温情治愈",
+   "medium": "2D动画",
+   "form": "对白驱动",
+   "subgenres": [
+    "近未来人文科幻",
+    "技术创伤救赎",
+    "反乌托邦社会寓言"
+   ],
+   "techniques": [
+    "新闻播报低成本扩社会背景",
+    "核心道具反复双关",
+    "职业美感铺垫事故代价",
+    "冷暖光外化技术与人性",
+    "大特写手部可视化创伤"
+   ],
+   "one_line": "AI陪伴创伤者，在反AI浪潮中以牺牲完成救赎",
+   "logline": "爵士钢琴手因自动驾驶车祸失去双手，AI康复犬Maxwell助他重生，却在反AI风暴中被迫面对人与机器的生死抉择。",
+   "n_shots": 270,
+   "avg_shot": 4.14,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Topaz Video"
+    },
+    {
+     "label": "Nano Banana Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 908",
+    "credits": "25 599",
+    "size": "12.2 GB",
+    "created": "August 17, 07:07"
+   },
+   "tech": [
+    "广播新闻扩世界",
+    "关键道具复现",
+    "职业美感先立",
+    "冷暖光分区",
+    "局部细节特写",
+    "蒙太奇压缩"
+   ]
+  },
+  {
+   "slug": "super-seniors",
+   "title": "Super Seniors",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 270,
+   "genre": "动作",
+   "tone": "荒诞幽默",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "恶搞超级英雄",
+    "老年喜剧",
+    "科幻荒诞"
+   ],
+   "techniques": [
+    "新闻播报建立荒诞前提",
+    "衰老痛点改写为超能力",
+    "辅助器具变身英雄装备",
+    "分屏并置威胁与反应",
+    "冷暖色调对比场景"
+   ],
+   "one_line": "养老院老人将衰老困扰转化为超能力，组队对抗叛变家务机器人与核污染危机",
+   "logline": "养老院老人把衰老困扰转化为荒诞超能力，组成“超级老人”小队，对抗叛变家务机器人、巨型苍蝇与核污染危机。",
+   "n_shots": 90,
+   "avg_shot": 2.98,
+   "stack": [
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "Seedance 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "2 294",
+    "credits": "10 923",
+    "size": "10.4 GB",
+    "created": "September 5, 01:07"
+   },
+   "tech": [
+    "广播新闻扩世界",
+    "抽象概念具象",
+    "一物多义反转",
+    "反应镜头放大",
+    "冷暖光分区",
+    "界面屏幕叙事"
+   ]
+  },
+  {
+   "slug": "sekou",
+   "title": "SÉKOU",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 475,
+   "genre": "剧情",
+   "tone": "沉重悲伤",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "移民题材",
+    "家庭伦理",
+    "生存困境"
+   ],
+   "techniques": [
+    "广播前置威胁铺垫",
+    "贯穿道具黄头巾",
+    "现实回忆交叉蒙太奇",
+    "黑场转场省暴力",
+    "明暗世界对照剪辑"
+   ],
+   "one_line": "少年偷渡遇难，以回忆与对照凸显移民生存代价",
+   "logline": "西非少年塞库在武装袭击与家庭困境中踏上地中海偷渡路，最终被大海吞没，以生命换取家人希望。",
+   "n_shots": 34,
+   "avg_shot": 14.2,
+   "stack": [
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "94",
+    "credits": "3 581",
+    "size": "3.5 GB",
+    "created": "September 6, 21:05"
+   },
+   "tech": [
+    "广播新闻扩世界",
+    "关键道具复现",
+    "交叉剪辑增压",
+    "光效黑场转场",
+    "暴力留白省略",
+    "平行对照剪辑"
+   ]
+  },
+  {
+   "slug": "the-coat",
+   "title": "THE COAT",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 561,
+   "genre": "剧情",
+   "tone": "温情治愈",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "成长亲情",
+    "奇幻象征",
+    "家庭情感"
+   ],
+   "techniques": [
+    "具象道具承载抽象亲情",
+    "冷暖色调对照成长阶段",
+    "保护物兼具超能力与困境",
+    "未接来电替代直白说教",
+    "固定物件强化时间流逝"
+   ],
+   "one_line": "以具象道具承载抽象亲情，讲述成长中与母爱和解的故事",
+   "logline": "母亲织的酒红外套伴随男孩长大，既保护他也束缚他，让他在成年后学会与母爱和解并放手。",
+   "n_shots": 245,
+   "avg_shot": 2.28,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "Seedream 4.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 578",
+    "credits": "5 580",
+    "size": "23.4 GB",
+    "created": "August 17, 18:20"
+   },
+   "tech": [
+    "自然象征母题",
+    "色彩渐变标记",
+    "一物多义反转",
+    "界面屏幕叙事",
+    "道具串联跳时",
+    "局部细节特写"
+   ]
+  },
+  {
+   "slug": "the-last-ride-festival",
+   "title": "THE LAST RIDE",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 657,
+   "genre": "动画童话",
+   "tone": "热血燃",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "奇幻竞速",
+    "自我救赎",
+    "搭档羁绊"
+   ],
+   "techniques": [
+    "具象符号承载抽象情绪",
+    "眼部特写放大情绪转折",
+    "长短镜节奏反差",
+    "冷暖光影对应内心",
+    "故障色差区分回忆现实"
+   ],
+   "one_line": "退役骑手与机械义肢恐龙搭档竞速救赎模板",
+   "logline": "退役冠军骑手Kael与带机械义肢的恐龙搭档Ash，因十五年前的事故深陷愧疚，在一场复出竞速中直面旧敌、救下新人，最终放下胜负执念，完成彼此救赎的最后一骑。",
+   "n_shots": 205,
+   "avg_shot": 3.2,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Bytedance Video Upscale"
+    },
+    {
+     "label": "Seedance 2.0"
+    },
+    {
+     "label": "Seedream 5.0 Lite"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "611",
+    "credits": "5 873",
+    "size": "15.5 GB",
+    "created": "August 14, 18:53"
+   },
+   "tech": [
+    "自然象征母题",
+    "局部细节特写",
+    "长短镜节奏差",
+    "冷暖光分区",
+    "复古颗粒材质",
+    "反应镜头放大"
+   ]
+  },
+  {
+   "slug": "thread",
+   "title": "THREAD",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 344,
+   "genre": "剧情",
+   "tone": "紧张压迫",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "家庭伦理",
+    "战争历史"
+   ],
+   "techniques": [
+    "超长近景制造悬念",
+    "呼吸声强化生理紧张",
+    "婴儿啼哭反转危机",
+    "品牌转场实现情绪断裂",
+    "色彩三拍完成类型跃迁"
+   ],
+   "one_line": "分娩险情经品牌转场硬切至战场的生死对照模板",
+   "logline": "昏暗房间里，一名女子在丈夫陪伴与助产士抢救下艰难分娩，突发险情后以一声男人的惊恐尖叫，把生之痛苦骤然切向雪地红甲战士的暴力战场。",
+   "n_shots": 3,
+   "avg_shot": 114.19,
+   "stack": [
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Topaz Video"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "837",
+    "credits": "2 125",
+    "size": "17.6 GB",
+    "created": "August 24, 11:48"
+   },
+   "tech": [
+    "固定长镜蓄力",
+    "主观听觉分层",
+    "先建立后反转",
+    "片尾界面剥离",
+    "色彩渐变标记",
+    "声音先入桥接"
+   ]
+  },
+  {
+   "slug": "tokyo-4-17",
+   "title": "TOKYO 4:17",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 385,
+   "genre": "剧情",
+   "tone": "紧张压迫",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "都市逃亡",
+    "男性情谊",
+    "职场逃离"
+   ],
+   "techniques": [
+    "雨夜霓虹湿面反射",
+    "追车交叉剪辑",
+    "手机来电具象职场压力",
+    "色彩递进映射情绪",
+    "请假闭环呼应开头"
+   ],
+   "one_line": "醉酒上班族卷入黑帮风波，与同事雨夜逃亡后重获自由",
+   "logline": "醉酒旷工的年轻上班族在酒吧卷入黑帮风波，被神秘中年同事救出，两人在雨夜追车与黎明前的相处中结成忘年友谊。",
+   "n_shots": 48,
+   "avg_shot": 7.99,
+   "stack": [
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Cinematic Studio Soul Cast"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "559",
+    "credits": "1 051",
+    "size": "5.4 GB",
+    "created": "September 7, 07:50"
+   },
+   "tech": [
+    "雾雨湿面氛围",
+    "交叉剪辑增压",
+    "抽象概念具象",
+    "色彩渐变标记",
+    "首尾母题呼应",
+    "日常动作建情"
+   ]
+  },
+  {
+   "slug": "toqborni",
+   "title": "TOQBORNI",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 1037,
+   "genre": "科幻",
+   "tone": "荒诞幽默",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "反乌托邦",
+    "黑色幽默",
+    "伪纪录片"
+   ],
+   "techniques": [
+    "伪纪录片多视角交叉叙事",
+    "冷暖光区分现实与虚构记忆",
+    "画中画呈现被编辑的人生",
+    "严肃葬礼与广告插播并置",
+    "二维码墓碑作为核心视觉符号"
+   ],
+   "one_line": "伪纪录片式呈现记忆商品化公司的荒诞运作与伦理争议",
+   "logline": "一家公司替逝者定制“理想人生”影像并永久刻在墓碑上，让记忆成为可购买、可篡改、也可造成灾难的商品。",
+   "n_shots": 243,
+   "avg_shot": 4.26,
+   "stack": [
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Cinematic Studio Soul Cast"
+    },
+    {
+     "label": "Cinema Studio 4.0"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 314",
+    "credits": "32 877",
+    "size": "11.8 GB",
+    "created": "September 14, 22:50"
+   },
+   "tech": [
+    "媒介框景视角",
+    "冷暖光分区",
+    "界面屏幕叙事",
+    "严肃荒诞并置",
+    "复古颗粒材质",
+    "关键道具复现"
+   ]
+  },
+  {
+   "slug": "the-boy-who-rode-the-wind",
+   "title": "The Boy Who Rode the Wind",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 494,
+   "genre": "动画童话",
+   "tone": "温情治愈",
+   "medium": "混合",
+   "form": "无台词视听",
+   "subgenres": [
+    "亲情治愈",
+    "奇幻成长",
+    "年代怀旧"
+   ],
+   "techniques": [
+    "反复物件承载情感",
+    "冷暖光分区叙事",
+    "交叉剪辑强化期待",
+    "仰拍释放情绪",
+    "局部细节递进揭示"
+   ],
+   "one_line": "沉默父亲手工兑现孩子幻想，风筝连接现实与想象",
+   "logline": "1930年代荷兰，一个沉浸在骑士与飞龙幻想中的孤独男孩渴望风筝，沉默的父亲暗中为他造出绿色机械龙风筝，带他乘风飞向想象之地。",
+   "n_shots": 40,
+   "avg_shot": 12.54,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "Seedance 2.0"
+    },
+    {
+     "label": "Cinema Studio 4.0"
+    },
+    {
+     "label": "Nano Banana Pro Unlimited"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "492",
+    "credits": "14 310",
+    "size": "6.7 GB",
+    "created": "August 14, 21:31"
+   },
+   "tech": [
+    "关键道具复现",
+    "冷暖光分区",
+    "交叉剪辑增压",
+    "对称仰拍权力",
+    "局部细节特写",
+    "先建立后反转"
+   ]
+  },
+  {
+   "slug": "the-breach",
+   "title": "The Breach",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 482,
+   "genre": "战争历史",
+   "tone": "沉重悲伤",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "二战",
+    "人性",
+    "对峙"
+   ],
+   "techniques": [
+    "隔墙对峙叙事",
+    "特写替代暴力",
+    "冷绿战争色调",
+    "主观失焦转场",
+    "声音补足画外空间"
+   ],
+   "one_line": "二战废墟隔墙敌我对峙，濒死交换情报完成人性救赎",
+   "logline": "二战奥尔托纳废墟中，19岁加拿大士兵隔着墙与垂死德军伞兵对峙，却在敌意、谎言与求生信息中完成一次短暂的人性交换。",
+   "n_shots": 17,
+   "avg_shot": 28.82,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 240",
+    "credits": "40 856",
+    "size": "14.4 GB",
+    "created": "August 20, 06:56"
+   },
+   "tech": [
+    "隔层遮挡构图",
+    "暴力留白省略",
+    "限定主色与重音",
+    "光效黑场转场",
+    "静默环境音叙事",
+    "关键道具复现"
+   ]
+  },
+  {
+   "slug": "the-collector",
+   "title": "The Collector",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 311,
+   "genre": "科幻",
+   "tone": "紧张压迫",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "外星造物",
+    "农场悬疑",
+    "创伤记忆"
+   ],
+   "techniques": [
+    "日常农机异化威胁",
+    "仪器异常前置悬念",
+    "金色暖光统一超自然",
+    "冷暖色调对照创伤",
+    "特写机械远景交叉剪辑"
+   ],
+   "one_line": "回收员追踪外星造物到农场，对抗失控机械与创伤记忆",
+   "logline": "一名无名机构的年轻回收员追踪外星造物到农场，试图封存它与所有知情者，却被造物拖入记忆与机械失控的陷阱。",
+   "n_shots": 86,
+   "avg_shot": 3.62,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedance 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "950",
+    "credits": "38 720",
+    "size": "15.4 GB",
+    "created": "September 14, 23:13"
+   },
+   "tech": [
+    "日常物超自然化",
+    "异常重复升级",
+    "限定主色与重音",
+    "冷暖光分区",
+    "交叉剪辑增压",
+    "远景孤立人物"
+   ]
+  },
+  {
+   "slug": "the-debt",
+   "title": "The Debt",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 180,
+   "genre": "悬疑犯罪",
+   "tone": "冷峻写实",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "新黑色电影",
+    "底层犯罪",
+    "亲情救赎"
+   ],
+   "techniques": [
+    "冷暖光反差叙事",
+    "关键台词重复回环",
+    "三件道具交代动机",
+    "电话传讯强化冲击",
+    "百叶窗光影造压迫"
+   ],
+   "one_line": "雨夜底层青年为父治病涉险，困于阶级与债务的犯罪抉择",
+   "logline": "2035年无中产阶级的亚洲巨型城市，下城青年为救治垂死父亲接下最后一单犯罪任务，却在父亲病逝后被黑帮困于雨夜高楼，被迫在向上沉沦或倒地死亡之间做出抉择。",
+   "n_shots": 34,
+   "avg_shot": 5.52,
+   "stack": [
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Higgsfield Soul V2"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "353",
+    "credits": "3 087",
+    "size": "3.7 GB",
+    "created": "September 10, 12:27"
+   },
+   "tech": [
+    "冷暖光分区",
+    "台词重复回环",
+    "一物多义反转",
+    "暴力留白省略",
+    "隔层遮挡构图",
+    "硬光剪影压迫"
+   ]
+  },
+  {
+   "slug": "the-elevator",
+   "title": "The Elevator",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 545,
+   "genre": "科幻",
+   "tone": "荒诞幽默",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "职场精神试炼",
+    "异空间逃亡",
+    "自我救赎"
+   ],
+   "techniques": [
+    "电梯门万能转场",
+    "楼层规则逐级升级",
+    "日常物复制放大",
+    "冷暖光区分异境",
+    "按钮数字提示进度"
+   ],
+   "one_line": "上班族乘失控电梯逐层闯异境试炼，终获自我和解",
+   "logline": "普通上班族在一部会通往异想楼层的失控电梯中逐层逃亡，最终逼近第九层的命运清算与自我和解。",
+   "n_shots": 196,
+   "avg_shot": 2.77,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Cinematic Studio Soul Cast"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 948",
+    "credits": "14 646",
+    "size": "13.5 GB",
+    "created": "September 5, 05:41"
+   },
+   "tech": [
+    "物件动作转场",
+    "先讲规则再越界",
+    "异常重复升级",
+    "冷暖光分区",
+    "倒计时目标链",
+    "留白开放结尾"
+   ]
+  },
+  {
+   "slug": "571d30d9",
+   "title": "The End Belongs to ''little james''",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 757,
+   "genre": "剧情",
+   "tone": "冷峻写实",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "戏中戏",
+    "西部往事",
+    "创作救赎"
+   ],
+   "techniques": [
+    "戏中戏嵌套叙事",
+    "冷暖色区分现实回忆",
+    "儿童追问推动叙事",
+    "重复物件承载符号",
+    "相似构图转场"
+   ],
+   "one_line": "机舱陌生人对话嵌套西部往事，借童言破创作瓶颈",
+   "logline": "疲惫制片人在飞机上被男孩詹姆斯追问爱与牛仔故事，借讲述Dylan与Dixie的悲剧，意外找到电影结局并照见自身孤独。",
+   "n_shots": 62,
+   "avg_shot": 12.21,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "媒介框景视角",
+    "冷暖光分区",
+    "关键道具复现",
+    "物件动作转场",
+    "单一空间沉浸",
+    "反应镜头放大"
+   ]
+  },
+  {
+   "slug": "ccd279bf",
+   "title": "The Field Agent",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 377,
+   "genre": "喜剧",
+   "tone": "荒诞幽默",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "戏中戏",
+    "特工片",
+    "反差喜剧"
+   ],
+   "techniques": [
+    "戏中戏平行对照",
+    "冷暖光区分虚实",
+    "相似构图匹配转场",
+    "类型符号喜剧化挪用",
+    "长时静止凝视造悬念"
+   ],
+   "one_line": "戏中戏平行对照，平凡角色借银幕幻想成英雄",
+   "logline": "夜间露天影院里，痴迷特工片的稻草人把银幕动作搬进现实，意外守护放映场并完成自己的特工梦。",
+   "n_shots": 57,
+   "avg_shot": 6.59,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "平行对照剪辑",
+    "冷暖光分区",
+    "物件动作转场",
+    "类型符号挪用",
+    "固定长镜蓄力",
+    "交叉剪辑增压"
+   ]
+  },
+  {
+   "slug": "the-filter",
+   "title": "The Filter",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 452,
+   "genre": "科幻",
+   "tone": "神秘诡异",
+   "medium": "3D动画",
+   "form": "无台词视听",
+   "subgenres": [
+    "技术异化惊悚",
+    "都市寓言",
+    "社会讽刺"
+   ],
+   "techniques": [
+    "主观滤镜与客观监控矛盾",
+    "冷暖光标记现实幻觉",
+    "普通动物夸张化怪物",
+    "小道具制造反转",
+    "黑屏主观收尾"
+   ],
+   "one_line": "智能滤镜放大爱与恐惧，偏见反噬成怪物",
+   "logline": "拮据的年轻保安意外获得一副能放大喜爱与恐惧的智能滤镜，在它把宠物、同事和陌生人逐一变成怪物后，才发现每个人都可能成为别人眼中的怪物。",
+   "n_shots": 137,
+   "avg_shot": 3.35,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "474",
+    "credits": "18 708",
+    "size": "9.3 GB",
+    "created": "August 30, 08:14"
+   },
+   "tech": [
+    "不可靠限制视角",
+    "冷暖光分区",
+    "日常物超自然化",
+    "一物多义反转",
+    "留白开放结尾",
+    "先建立后反转"
+   ]
+  },
+  {
+   "slug": "the-happy-man",
+   "title": "The Happy Man",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 1142,
+   "genre": "科幻",
+   "tone": "神秘诡异",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "反乌托邦",
+    "脑机模拟",
+    "存在主义"
+   ],
+   "techniques": [
+    "冷暖空间分层",
+    "全息撕裂转场",
+    "道具伏笔回收",
+    "长镜短剪节奏差",
+    "实验室反向解谜"
+   ],
+   "one_line": "反乌托邦逃亡终局揭示为脑机模拟的反转模板",
+   "logline": "在反乌托邦荒野中，逃亡者Sam与神秘女子Glynnis结伴潜入设施，却在重伤后发现整个世界、同伴与战斗都是维持他精神稳定的脑机模拟。",
+   "n_shots": 157,
+   "avg_shot": 7.27,
+   "stack": [
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Higgsfield Soul V2"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Nano Banana 2"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "3 828",
+    "credits": "74 923",
+    "size": "31.1 GB",
+    "created": "August 17, 22:39"
+   },
+   "tech": [
+    "冷暖光分区",
+    "光效黑场转场",
+    "先建立后反转",
+    "关键道具复现",
+    "长短镜节奏差",
+    "留白开放结尾"
+   ]
+  },
+  {
+   "slug": "the-incredible-mr-goodnight",
+   "title": "The Incredible Mr. Goodnight",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 234,
+   "genre": "恐怖惊悚",
+   "tone": "神秘诡异",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "童年创伤恐怖",
+    "媒介诅咒",
+    "家庭悬疑"
+   ],
+   "techniques": [
+    "日常长镜头降戒备",
+    "冷暖光对比",
+    "交叉剪辑现实演播室",
+    "关闭屏幕留白悬念",
+    "信件情绪反转"
+   ],
+   "one_line": "温馨儿童节目成牢笼，老式电视侵入家庭的童年恐怖模板",
+   "logline": "一套看似温馨的儿童节目将主持人困在童话演播室中，并通过老式电视机侵入城郊家庭，童年观看变成无法逃离的恐怖陷阱。",
+   "n_shots": 16,
+   "avg_shot": 14.6,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Cinematic Studio Soul Cast"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "56",
+    "credits": "1 245",
+    "size": "2.5 GB",
+    "created": "August 16, 03:28"
+   },
+   "tech": [
+    "固定长镜蓄力",
+    "冷暖光分区",
+    "平行对照剪辑",
+    "留白开放结尾",
+    "关键道具复现",
+    "先建立后反转"
+   ]
+  },
+  {
+   "slug": "the-other-side",
+   "title": "The Other Side",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 276,
+   "genre": "动画童话",
+   "tone": "荒诞幽默",
+   "medium": "定格黏土",
+   "form": "混合",
+   "subgenres": [
+    "西部公路",
+    "黑色幽默",
+    "成长觉醒"
+   ],
+   "techniques": [
+    "黑白定格闪回",
+    "拟人动物角色",
+    "漫画拟声字",
+    "冷暖黄昏光",
+    "爵士旁观尾声"
+   ],
+   "one_line": "拟人动物公路逃亡，借父辈幻影觉醒反击，爵士乐队收尾",
+   "logline": "逃亡的拟人母鸡迈拉在荒漠公路遭遇农夫追杀，凭借父亲拳王幻影赋予的勇气完成穿越，并以黑色幽默回答“鸡为什么过马路”。",
+   "n_shots": 41,
+   "avg_shot": 6.7,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    },
+    {
+     "label": "Topaz Video"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "701",
+    "credits": "10 162",
+    "size": "9.3 GB",
+    "created": "September 7, 21:32"
+   },
+   "tech": [
+    "混合媒介插入",
+    "复古颗粒材质",
+    "冷暖光分区",
+    "手工低成本奇观",
+    "延迟揭示怪物",
+    "类型符号挪用",
+    "严肃荒诞并置"
+   ]
+  },
+  {
+   "slug": "the-punch-bowl",
+   "title": "The Punch Bowl",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 334,
+   "genre": "悬疑犯罪",
+   "tone": "紧张压迫",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "黑色电影",
+    "身份反转",
+    "雨夜犯罪"
+   ],
+   "techniques": [
+    "雨夜霓虹冷暖对比打光",
+    "道具承载世界观信息",
+    "服装颜色可视化权力转移",
+    "三问结构抬升审讯张力",
+    "反转点释放奇观元素"
+   ],
+   "one_line": "雨夜酒吧审讯中完成身份夺权的黑色犯罪模板",
+   "logline": "雨夜伦敦酒吧，女快递员露西被花西装疯子逼问真实身份与钥匙下落，她以反客为主的回答击碎旧秩序，接管豹纹西装与新身份。",
+   "n_shots": 68,
+   "avg_shot": 4.89,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "GPT Image 2.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "339",
+    "credits": "13 648",
+    "size": "5.8 GB",
+    "created": "September 9, 09:44"
+   },
+   "tech": [
+    "冷暖光分区",
+    "关键道具复现",
+    "服化色码识别",
+    "三拍结构递进",
+    "先建立后反转",
+    "局部细节特写"
+   ]
+  },
+  {
+   "slug": "the-seam",
+   "title": "The Seam",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 314,
+   "genre": "动画童话",
+   "tone": "温情治愈",
+   "medium": "定格黏土",
+   "form": "无台词视听",
+   "subgenres": [
+    "织物奇幻",
+    "成长寓言",
+    "治愈童话"
+   ],
+   "techniques": [
+    "重复动作立人设",
+    "冷暖光对比标希望",
+    "道具承载主题转折",
+    "尺度对比显渺小",
+    "微动作造定格质感"
+   ],
+   "one_line": "孤独修补者缝补世界裂缝，最终学会接纳开放与新生",
+   "logline": "孤独的织物世界修补者以针线封闭裂缝，却在布鸡向导与发光裂口的引导下明白，守护世界不是永远封闭，而是让光、生命与远方重新进入。",
+   "n_shots": 78,
+   "avg_shot": 4.02,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Cinematic Studio"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "85",
+    "credits": "7 834",
+    "size": "3.2 GB",
+    "created": "August 17, 15:06"
+   },
+   "tech": [
+    "职业美感先立",
+    "冷暖光分区",
+    "一物多义反转",
+    "尺度大小对切",
+    "固定长镜蓄力",
+    "先讲规则再越界"
+   ]
+  },
+  {
+   "slug": "the-staff",
+   "title": "The Staff",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 267,
+   "genre": "奇幻",
+   "tone": "冷峻写实",
+   "medium": "混合",
+   "form": "旁白驱动",
+   "subgenres": [
+    "末世废土",
+    "英雄觉醒"
+   ],
+   "techniques": [
+    "稀缺道具锚定冲突",
+    "固定凝视+短促横移",
+    "冷暖空间色彩分界",
+    "多视角限制性叙事",
+    "谚语旁白升华主题"
+   ],
+   "one_line": "末世荒原守护者以守护唤醒弱者尊严，迎战强权的寓言模板",
+   "logline": "在因缺水而跪服强权的末日后荒原，一名蒙眼持杖者以守护而非鞭笞重新唤醒弱者的尊严，并迎战逼近的战争机器。",
+   "n_shots": 65,
+   "avg_shot": 4.1,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Cinema Studio 4.0"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "82",
+    "credits": "11 881",
+    "size": "2.5 GB",
+    "created": "August 24, 19:22"
+   },
+   "tech": [
+    "关键道具复现",
+    "长短镜节奏差",
+    "冷暖光分区",
+    "不可靠限制视角",
+    "冷静声音反差",
+    "局部细节特写"
+   ]
+  },
+  {
+   "slug": "17fd38fc",
+   "title": "The Valley of Ruins",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 203,
+   "genre": "动作",
+   "tone": "冷峻写实",
+   "medium": "3D动画",
+   "form": "旁白驱动",
+   "subgenres": [
+    "奇幻骑士",
+    "孤胆清剿",
+    "战后废墟"
+   ],
+   "techniques": [
+    "超长镜头承载动作",
+    "首尾旁白闭环",
+    "色彩标记识别敌方",
+    "单一废墟空间",
+    "密集动作音效"
+   ],
+   "one_line": "第一人称骑士长镜头清剿废墟匪患重开商路",
+   "logline": "战后废墟山谷被暴徒占据、商路断绝，骑士受教团派遣孤身突入，以一场长镜头战斗清剿匪患并重开贸易线。",
+   "n_shots": 3,
+   "avg_shot": 67.16,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "固定长镜蓄力",
+    "首尾母题呼应",
+    "服化色码识别",
+    "单一空间沉浸",
+    "主观听觉分层",
+    "片尾界面剥离"
+   ]
+  },
+  {
+   "slug": "the-weight-of-the-moon",
+   "title": "The Weight Of The Moon",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 464,
+   "genre": "剧情",
+   "tone": "温情治愈",
+   "medium": "写实真人感",
+   "form": "旁白驱动",
+   "subgenres": [
+    "家庭伦理",
+    "奇幻寓言",
+    "现实隐喻"
+   ],
+   "techniques": [
+    "奇幻设定包装隐形家务",
+    "静物插入构建悬念",
+    "冷暖光区分系统状态",
+    "传承物件具象化责任",
+    "旁白与对白交替叙事"
+   ],
+   "one_line": "奇幻隐喻家庭隐形精神负荷，母亲推动月亮维系日常",
+   "logline": "一位母亲多年来在深夜秘密推动月亮、维系清晨运转，当她因疲惫失控后，家庭才意识到无形的精神负担，并开始共同承接。",
+   "n_shots": 74,
+   "avg_shot": 6.27,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Higgsfield Soul V2"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "391",
+    "credits": "987",
+    "size": "5.8 GB",
+    "created": "September 2, 16:32"
+   },
+   "tech": [
+    "抽象概念具象",
+    "局部细节特写",
+    "冷暖光分区",
+    "关键道具复现",
+    "长短镜节奏差",
+    "假结局后复发"
+   ]
+  },
+  {
+   "slug": "to-nora",
+   "title": "To Nora",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 337,
+   "genre": "恐怖惊悚",
+   "tone": "神秘诡异",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "超自然悬疑",
+    "时间循环",
+    "空间恐怖"
+   ],
+   "techniques": [
+    "动物守门投放异常信号",
+    "旧媒介道具兼线索转场",
+    "逐步抽离光源制造恐惧",
+    "手电局部照明留画外悬念",
+    "平行构图制造现实重叠"
+   ],
+   "one_line": "新居寻猫触发隐藏空间，旧磁带完成自我时间循环闭环",
+   "logline": "女子在搬入的新居寻找失踪的猫，循异常进入隐藏空间，发现写有自己名字的磁带与循环现实。",
+   "n_shots": 32,
+   "avg_shot": 10.52,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "GPT Image 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "688",
+    "credits": "12 146",
+    "size": "8.9 GB",
+    "created": "September 8, 18:32"
+   },
+   "tech": [
+    "动物伙伴功能",
+    "道具串联跳时",
+    "局部照明藏威胁",
+    "固定长镜蓄力",
+    "物件动作转场",
+    "首尾母题呼应"
+   ]
+  },
+  {
+   "slug": "tyanpa",
+   "title": "Tyanpa",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 801,
+   "genre": "动画童话",
+   "tone": "温情治愈",
+   "medium": "3D动画",
+   "form": "对白驱动",
+   "subgenres": [
+    "自然成长",
+    "环保警示",
+    "亲子守护"
+   ],
+   "techniques": [
+    "低机位动物视角",
+    "冷暖光色随情绪切换",
+    "交叉剪辑增压",
+    "日常物品作危机载体",
+    "克制式情感表达"
+   ],
+   "one_line": "小鸭冒险遇险后与母鸭和解的成长环保动画模板",
+   "logline": "渴望探索的小鸭受蜗牛启发离开母亲视线，被垃圾卷入急流并经历洪水，最终在守护与歉意中完成成长。",
+   "n_shots": 134,
+   "avg_shot": 5.97,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Cinema Studio 4.0"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 809",
+    "credits": "39 674",
+    "size": "18.4 GB",
+    "created": "August 18, 01:39"
+   },
+   "tech": [
+    "低机位主观",
+    "冷暖光分区",
+    "交叉剪辑增压",
+    "日常物超自然化",
+    "克制微表演",
+    "先建立后反转"
+   ]
+  },
+  {
+   "slug": "unprompted",
+   "title": "UNPROMPTED — AI Short Film (2026) | A world of obsolete generations",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 429,
+   "genre": "奇幻",
+   "tone": "神秘诡异",
+   "medium": "混合",
+   "form": "无台词视听",
+   "subgenres": [
+    "废弃造物",
+    "存在哲思",
+    "超现实旅程"
+   ],
+   "techniques": [
+    "极暗剪影延后角色揭示",
+    "固定长镜头扫描异常细节",
+    "镜中空间打通超自然规则",
+    "物件动作心理式转场",
+    "冷暖光区分现实异空间"
+   ],
+   "one_line": "废弃人偶穿越异空间，见证旧物消散的哲思旅程模板",
+   "logline": "一个被废弃的双马尾人偶女孩穿过迷雾、暗室、镜中走廊与潮湿街道，最终抵达纯白空间，与拼接人偶和鹿灵共同见证旧物消散。",
+   "n_shots": 12,
+   "avg_shot": 35.49,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Cinema Studio 4.0"
+    },
+    {
+     "label": "GPT Image 2.5"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 417",
+    "credits": "25 342",
+    "size": "12.6 GB",
+    "created": "August 30, 21:07"
+   },
+   "tech": [
+    "硬光剪影压迫",
+    "固定长镜蓄力",
+    "自然象征母题",
+    "物件动作转场",
+    "冷暖光分区",
+    "片尾界面剥离"
+   ]
+  },
+  {
+   "slug": "5c1556df",
+   "title": "Vacancy",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 825,
+   "genre": "剧情",
+   "tone": "紧张压迫",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "都市悬疑",
+    "道德困境",
+    "创伤成长"
+   ],
+   "techniques": [
+    "食物特写转恐怖证据",
+    "冷暖光区分空间氛围",
+    "小道具推动多线叙事",
+    "窥视视角维持悬念",
+    "绞肉机暗示罪行"
+   ],
+   "one_line": "逃离家暴少女卷入肉铺杀人秘密的道德困境",
+   "logline": "18岁少女徐雅逃离虐待家庭，租下肉铺后屋，却发现自己钟爱的年度特餐背后藏着杀人秘密，并被迫卷入其中。",
+   "n_shots": 121,
+   "avg_shot": 6.81,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "局部细节特写",
+    "冷暖光分区",
+    "关键道具复现",
+    "隔层遮挡构图",
+    "手持危机释放",
+    "留白开放结尾"
+   ]
+  },
+  {
+   "slug": "welcome-to-the-team",
+   "title": "Welcome to the Team",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 202,
+   "genre": "科幻",
+   "tone": "冷峻写实",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "体制规训",
+    "异化悬疑",
+    "职场讽刺"
+   ],
+   "techniques": [
+    "画外问答揭世界观",
+    "明暗场景反差",
+    "固定长镜头放大压迫",
+    "恐怖包装成入职语",
+    "抽象裂缝收尾留白"
+   ],
+   "one_line": "违抗清除命令的携带者被审讯重塑后，以欢迎入职完成同化",
+   "logline": "一名因怜悯而违抗清除命令的外星/变异携带者，在冰冷审讯与神经重塑后被“净化”，最终被欢迎进入人类团队。",
+   "n_shots": 10,
+   "avg_shot": 20.04,
+   "stack": [
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Cinematic Studio Soul Location"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Nano Banana Pro"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "1 380",
+    "credits": "5 219",
+    "size": "10.5 GB",
+    "created": "August 22, 21:47"
+   },
+   "tech": [
+    "不可靠限制视角",
+    "硬光剪影压迫",
+    "固定长镜蓄力",
+    "先建立后反转",
+    "冷静声音反差",
+    "留白开放结尾"
+   ]
+  },
+  {
+   "slug": "where-a-ring-should-be",
+   "title": "Where A Ring Should Be",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 571,
+   "genre": "剧情",
+   "tone": "冷峻写实",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "底层现实",
+    "婚恋题材",
+    "都市生活"
+   ],
+   "techniques": [
+    "纸板墙隐喻隔阂",
+    "DV颗粒质感",
+    "手机界面叙事",
+    "雨天天台转折",
+    "逆光留白收尾"
+   ],
+   "one_line": "底层情侣在贫困压力下以婚姻共担命运的写实模板",
+   "logline": "怀孕、网贷与贫困压向一对城中村恋人，他们在纸板隔断的出租屋两侧藏起恐惧，最终用一张合成结婚照和一张证，把彼此困进又救起。",
+   "n_shots": 40,
+   "avg_shot": 14.19,
+   "stack": [
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Seedream 4.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "Cinematic Studio Soul Cast"
+    },
+    {
+     "label": "Seedream 5.0 Lite"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "619",
+    "credits": "334",
+    "size": "6.1 GB",
+    "created": "September 14, 22:34"
+   },
+   "tech": [
+    "自然象征母题",
+    "复古颗粒材质",
+    "界面屏幕叙事",
+    "雾雨湿面氛围",
+    "留白开放结尾",
+    "暴力留白省略"
+   ]
+  },
+  {
+   "slug": "wild-kin",
+   "title": "Wild Kin",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 631,
+   "genre": "剧情",
+   "tone": "温情治愈",
+   "medium": "混合",
+   "form": "对白驱动",
+   "subgenres": [
+    "史前生存",
+    "人狼羁绊",
+    "少年成长"
+   ],
+   "techniques": [
+    "冷暖光区分敌友",
+    "食物动作递进善意",
+    "伤口眼神替代说教",
+    "固定镜头对峙施压",
+    "片尾彩蛋释放情绪"
+   ],
+   "one_line": "少年以善意跨越人狼边界，最终共御外敌获族群接纳",
+   "logline": "在严酷的史前寒冬，少年因怜悯喂养受伤的白狼母子，最终以信任跨越人狼恐惧，让狼群成为家人与守护者。",
+   "n_shots": 80,
+   "avg_shot": 7.89,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "GPT Image 2.5"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "914",
+    "credits": "67 662",
+    "size": "44.6 GB",
+    "created": "August 15, 03:13"
+   },
+   "tech": [
+    "冷暖光分区",
+    "日常动作建情",
+    "克制微表演",
+    "固定长镜蓄力",
+    "先讲规则再越界",
+    "动物伙伴功能"
+   ]
+  },
+  {
+   "slug": "zero-point",
+   "title": "Zero Point",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 416,
+   "genre": "科幻",
+   "tone": "冷峻写实",
+   "medium": "写实真人感",
+   "form": "对白驱动",
+   "subgenres": [
+    "时间悖论",
+    "因果闭环",
+    "悲伤爱情"
+   ],
+   "techniques": [
+    "伪纪录片录像边框",
+    "冷暖色场景区分",
+    "白光黑场硬转场",
+    "重复人影埋谜题",
+    "特写替代车祸"
+   ],
+   "one_line": "丧未婚妻盗时间机，发现挡路黑影是自己",
+   "logline": "年轻科学家在车祸失去未婚妻后，偷走导师仅能往返两次的时间机器，试图回到事故原点，却发现挡路者与因果闭环可能正是自己。",
+   "n_shots": 59,
+   "avg_shot": 7.06,
+   "stack": [
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Seedream 5.0 Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "396",
+    "credits": "5 185",
+    "size": "11 GB",
+    "created": "September 1, 21:40"
+   },
+   "tech": [
+    "媒介框景视角",
+    "冷暖光分区",
+    "光效黑场转场",
+    "异常重复升级",
+    "暴力留白省略",
+    "界面屏幕叙事"
+   ]
+  },
+  {
+   "slug": "4cd5b9b7",
+   "title": "すれ違い - In Passing",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 483,
+   "genre": "剧情",
+   "tone": "冷峻写实",
+   "medium": "写实真人感",
+   "form": "无台词视听",
+   "subgenres": [
+    "都市情感",
+    "犯罪救赎",
+    "宿命爱情"
+   ],
+   "techniques": [
+    "手部特写承载动作",
+    "冷暖光切换情绪",
+    "人群遮挡制造错过",
+    "道具串联人物前史",
+    "城市蒙太奇定场"
+   ],
+   "one_line": "都市扒手匿名赎罪，与女贼短暂结盟后宿命错过",
+   "logline": "在东京拥挤列车上，一个偷钱包又匿名寄还的年轻扒手，被另一个更敏锐的女贼识破并卷入短暂结盟与亲密，最终仍在城市人潮与未说破的往事中错过。",
+   "n_shots": 154,
+   "avg_shot": 3.19,
+   "stack": [],
+   "info": null,
+   "tech": [
+    "局部细节特写",
+    "冷暖光分区",
+    "隔层遮挡构图",
+    "一物多义反转",
+    "蒙太奇压缩",
+    "职业美感先立"
+   ]
+  },
+  {
+   "slug": "side-by-side",
+   "title": "彳亍 Side by side",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 252,
+   "genre": "剧情",
+   "tone": "温情治愈",
+   "medium": "混合",
+   "form": "混合",
+   "subgenres": [
+    "老年爱情",
+    "认知障碍",
+    "记忆交错"
+   ],
+   "techniques": [
+    "手部动作跨时空转场",
+    "玻璃反光模糊现实记忆边界",
+    "固定长镜头克制铺陈",
+    "短切表现精神失控",
+    "物件承载记忆承诺"
+   ],
+   "one_line": "失智老妇遇陪伴者，现实回忆交错唤醒一生爱",
+   "logline": "患认知障碍的老妇在黄昏车站陷入混乱记忆，陌生老者以围巾、音乐会与牵手默默陪伴，让身体记起一生的爱。",
+   "n_shots": 51,
+   "avg_shot": 4.94,
+   "stack": [
+    {
+     "label": "Soul Cinematic"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Higgsfield Soul V2"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "751",
+    "credits": "5 397",
+    "size": "8.6 GB",
+    "created": "August 27, 05:25"
+   },
+   "tech": [
+    "物件动作转场",
+    "隔层遮挡构图",
+    "固定长镜蓄力",
+    "碎片闪回侵入",
+    "关键道具复现",
+    "歌曲承担内心"
+   ]
+  },
+  {
+   "slug": "the-companion",
+   "title": "반려 The Companion",
+   "lists": [
+    "audience_choice"
+   ],
+   "duration_s": 309,
+   "genre": "剧情",
+   "tone": "温情治愈",
+   "medium": "3D动画",
+   "form": "混合",
+   "subgenres": [
+    "人宠陪伴",
+    "生死救赎",
+    "治愈催泪"
+   ],
+   "techniques": [
+    "冷暖分割光对比",
+    "重复母题意象",
+    "现实彼岸交叉剪辑",
+    "低机位动物视角",
+    "骨灰坛锚定现实"
+   ],
+   "one_line": "孤独男子救流浪狗相伴一生，死后云海重逢的催泪模板",
+   "logline": "孤独的年轻男子救下一只流浪狗，在人生压力与离别中彼此陪伴，最终跨越生死在云海重逢。",
+   "n_shots": 77,
+   "avg_shot": 4,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "GPT Image 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "57",
+    "credits": "2 981",
+    "size": "3.1 GB",
+    "created": "August 25, 17:50"
+   },
+   "tech": [
+    "冷暖光分区",
+    "自然象征母题",
+    "平行对照剪辑",
+    "低机位主观",
+    "关键道具复现",
+    "日常动作建情"
+   ]
+  },
+  {
+   "slug": "where-letters-fall",
+   "title": "Where Letters Fall",
+   "lists": [],
+   "duration_s": 309,
+   "genre": "剧情",
+   "tone": "温情治愈",
+   "medium": "写实真人感",
+   "form": "混合",
+   "subgenres": [
+    "奇幻治愈",
+    "童年创伤",
+    "亲情救赎"
+   ],
+   "techniques": [
+    "物件承载抽象悲伤",
+    "日常任务引向超自然",
+    "冷暖色调区分时空",
+    "固定长镜头沉淀情绪",
+    "首尾道具呼应收束"
+   ],
+   "one_line": "丧亲孩童遇信雨，收亡父母来信完成哀悼的治愈模板",
+   "logline": "七岁失去双亲的男孩在林间空地遭遇漫天坠落的信件，并收到一封来自亡父母的爱之信，成年后仍相信有些信会找到注定的收信人。",
+   "n_shots": 40,
+   "avg_shot": 7.68,
+   "stack": [
+    {
+     "label": "Seedance 2.5"
+    },
+    {
+     "label": "Nano Banana 2"
+    },
+    {
+     "label": "Nano Banana Pro"
+    },
+    {
+     "label": "Cinematic Video Editor"
+    },
+    {
+     "label": "GPT Image 2.0"
+    }
+   ],
+   "info": {
+    "views": "0",
+    "generations": "207",
+    "credits": "653",
+    "size": "6.5 GB",
+    "created": "August 15, 05:40"
+   },
+   "tech": [
+    "抽象概念具象",
+    "日常物超自然化",
+    "冷暖光分区",
+    "固定长镜蓄力",
+    "首尾母题呼应",
+    "奇幻规则简明"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "format": "真人口播+逐词粗体字幕+纯色文字卡与工作流空镜穿插的快节奏商业观点短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识钩子→问题/误区解释→核心判断标准→解决方案→延伸原则→个人立场→反问CTA；可替换槽位为行业误区、错误指标、正确指标、解决方案、最终追问。",
+ "beats": [
+  {
+   "name": "反常识钩子",
+   "purpose": "用一句强判断打断用户，制造认知冲突",
+   "script_rule": "直接否定用户现状或常见结论，句式短、态度明确，例如“你不是X，你只是Y”。",
+   "visual_rule": "角色正面中近景对镜头口播，暗背景，手持麦克风；字幕压在画面中下部。"
+  },
+  {
+   "name": "误区机制解释",
+   "purpose": "说明为什么用户看到的结果是错的，建立问题可信度",
+   "script_rule": "用具体平台、数字、流程或因果链解释误区，避免抽象术语。",
+   "visual_rule": "口播之间插入平台/关键词纯色文字卡、包裹、电脑、工作场景等B-roll。"
+  },
+  {
+   "name": "关键反问与判断标准",
+   "purpose": "把复杂问题压缩成一个可记忆的问题或指标",
+   "script_rule": "用“别问X，问自己一个问题：……”或“真正决定结果的是……”形成金句。",
+   "visual_rule": "角色继续口播；关键句使用酒红、黑、米色等全屏文字卡放大。"
+  },
+  {
+   "name": "解决方案",
+   "purpose": "给出简单、可执行、低门槛的方法",
+   "script_rule": "明确否定复杂工具，提出一个动作或分类方式，最好形成二分式结构。",
+   "visual_rule": "插入办公桌、显示器、白板、打字等工作流镜头，表现“马上能做”。"
+  },
+  {
+   "name": "结果反差与延伸原则",
+   "purpose": "展示执行后会看到的反常结果，并补充更高层原则",
+   "script_rule": "先描述反直觉结果，再推出更重要变量；可用“还有一件事比X更重要：Y”。",
+   "visual_rule": "角色口播与行业场景空镜交替，如店铺、交付、手机、产品、夜间街景。"
+  },
+  {
+   "name": "个人立场与反问CTA",
+   "purpose": "用创作者经验背书，并以问题促发评论/自查",
+   "script_rule": "第一人称表达自己的决策依据，最后用一句直接追问结束。",
+   "visual_rule": "回到角色正面中近景，关键词可用红色超大字幕强调，最后微笑或认真收束。"
+  }
+ ],
+ "script_rules": [
+  "全程使用第二人称“你”，像在直接纠正观众的错误。",
+  "句子必须短，口语化，每1-3句形成一个完整观点。",
+  "开头3秒内给出反常识结论，不铺垫自我介绍。",
+  "中段必须包含一个可记忆的判断问题或核心指标。",
+  "解决方案要简单具体，避免罗列复杂工具。",
+  "至少使用2-4个具体业务对象，如平台、订单、客户、报表、产品、广告、店铺。",
+  "用因果连接词推进：所以、也就是说、不是……而是、真正、最后。",
+  "结尾用反问CTA，引导观众自查或评论，不说“点赞关注”。",
+  "整体语气自信、说服、带一点挑战感，但不要训斥。"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 77,
+ "editing": {
+  "avg_shot_s": 2.67,
+  "cut_rule": "口播每2-5秒切一次；关键词、平台名、概念词切成纯色文字卡；每讲一个具体动作或业务对象就插入对应B-roll。",
+  "transitions": "硬切为主，辅以全屏纯色文字卡做节奏停顿和章节转场，无复杂特效。"
+ },
+ "camera": "以正面平视中近景口播为核心；B-roll使用近景、特写、顶拍、固定机位和轻微推镜；空镜多为固定镜头，整体保持竖屏构图。",
+ "character_usage": "角色约占65%-75%，主要为中近景正面口播，手持小型麦克风或收音设备，直接看镜头；可在同一暗调室内更换轻微姿势和手势。B-roll可只拍角色手部、产品、工作台或行业场景，不强依赖完整换装。",
+ "settings": [
+  "暗调家庭办公室或工作室",
+  "桌前口播背景，带画框、电脑、办公椅",
+  "双显示器工作台",
+  "白板或教学角落",
+  "仓储、发货、店铺、产品陈列等行业场景",
+  "手机、笔记本、包裹、衣物等业务道具特写",
+  "少量城市夜景或移动场景作为节奏变化"
+ ],
+ "lighting_palette": "人物采用柔和正面光或微暖侧光，背景压暗形成低调商业感；文字卡使用浅灰、米白、黑色、酒红、红色等高对比纯色；B-roll可混合暖调室内光和冷色夜景。",
+ "medium": "实拍与2D图形混合",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线阿拉伯文字幕，通常无描边，位于画面中下部或胸前；核心词可用黑色、米白、橙黄、红色或超大字号；不使用emoji。",
+  "density": "每屏2-5个词，基本跟随语音短句逐句/逐短语出现。"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简纯色文字卡，中央居中排版，使用浅灰、红、黑、酒红、米色背景；用于平台名、核心概念、章节对比和关键金句。"
+ },
+ "audio": {
+  "voice": "年轻男性或女性均可，声音自信、有说服力、中等偏快语速，贴近口播或旁白，不要播音腔。",
+  "music": "轻快、轻微激励感的电子或节奏底乐，音量低，保持商业vlog节奏。",
+  "sfx": "基本无额外音效，依靠硬切和文字卡完成节奏。"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 medium close-up of {character}, holding a compact lapel microphone or small recorder, speaking directly to camera with a confident expression, in {setting}, dark muted background, soft warm frontal key light, realistic business vlog style, bold clean caption space at lower third, high detail.",
+  "video": "Vertical 9:16, {shot_type} of {character} in {setting}, {action} while explaining the line: {line}. Eye contact with camera, confident persuasive delivery, natural hand gesture, subtle handheld or locked-off camera, soft warm frontal light, dark blurred office background, fast-paced social business vlog, realistic footage.",
+  "negative": "cartoon, anime, exaggerated acting, heavy filters, glossy studio commercial look, complex motion graphics, chaotic subtitles, decorative emoji, distorted hands, extra fingers, unreadable text, long panoramic shots, horizontal composition"
+ },
+ "higgsfield_transfer": "保留暗调口播、粗体字幕、纯色文字卡、工作流B-roll和快切节奏；角色、语言、话题与行业道具改为阿语电商广告主题。",
+ "difficulty": "medium — 难点在阿语字幕准确生成、角色一致性、口型匹配，以及业务B-roll与论点节奏的精准穿插。",
+ "_id": "community-b1be4753",
+ "_kind": "presets",
+ "_source": {
+  "title": "Business Tips Overlay",
+  "title_zh": "Business 技巧叠加",
+  "description": "Produce a fast-paced business vlog with vibrant text overlays and cutaway shots showing your workflow or creative process.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 76.8s, 34 镜, 平均 2.26s/镜, 25.8 切/分",
+  "generated": "600x1066, 77.4s, 29 镜, 平均 2.67s/镜, 21.7 切/分"
+ },
+ "_preset": {
+  "title": "Business Tips Overlay",
+  "title_zh": "Business 技巧叠加",
+  "description": "Produce a fast-paced business vlog with vibrant text overlays and cutaway shots showing your workflow or creative process.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 61,
+  "has_script": true
+ }
+}

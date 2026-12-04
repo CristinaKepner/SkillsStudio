@@ -1,0 +1,97 @@
+{
+ "format": "真人口播博主+主题四宫格照片拼贴+大号数字序号字幕 的十点倒计时清单短视频",
+ "archetype": "listicle",
+ "structure_pattern": "强钩子标题（10/10 + 主题断言）→ 10个条目按编号1到10逐条快切展开（每条=四宫格案例拼贴+中央人物画中画+大数字+名称）→ 九宫格合集背景+收藏关注CTA；槽位：主题断言、10个条目名称、对应案例图、part 2承诺",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用'10/10+夸张断言'瞬间点明主题并立住博主形象",
+   "script_rule": "一句话：'Ten out of ten {类别} that {夸张效果（如look fake）}'，口语化、断言式",
+   "visual_rule": "中近景人物对镜头说话并用手指强调；周围悬浮6张左右主题相关方形/拍立得灵感照片；下方小字+超大白色粗体大写标题分3-4行"
+  },
+  {
+   "name": "条目1-10",
+   "purpose": "用统一模板快速列举10个案例，靠高频切镜和拼贴维持节奏",
+   "script_rule": "每条只播报名称（1-3词），按1到10顺序，不展开解释",
+   "visual_rule": "每条一镜：该条目主题四宫格案例图作满屏背景，人物以画中画居中叠加；上方中央超大白色数字序号，下方中央白色粗体名称"
+  },
+  {
+   "name": "结尾CTA",
+   "purpose": "引导收藏关注并为续集留钩子",
+   "script_rule": "固定话术：'Save and follow for part 2'",
+   "visual_rule": "九宫格案例合集拼贴背景，人物居中画中画；白色粗体无衬线CTA分两行居中于人物胸前/中下部"
+  }
+ ],
+ "script_rules": [
+  "总文案极短：钩子1句+10个名称词+1句CTA，全片约15-20个词",
+  "每条目只念名称，不做解释或评价",
+  "钩子用'Ten out of ten 复数名词 that + 夸张动词'断言句式",
+  "人称：第一人称博主对镜头直接讲述，语气年轻轻快、语速快",
+  "编号必须1到10顺序出现，画面数字与口播同步",
+  "结尾固定'save & follow for part 2'，制造系列感",
+  "语言为英语"
+ ],
+ "words_per_minute": 75,
+ "target_duration_s": 13.9,
+ "editing": {
+  "avg_shot_s": 1.16,
+  "cut_rule": "12镜对应钩子+10条目+CTA，条目段每约0.8-1.1s硬切一次，保持约48切/分的高频节奏，切点压在口播条目上",
+  "transitions": "硬切为主，依靠四宫格拼贴画面内容差异制造变化，无花哨转场"
+ },
+ "camera": "全程中近景、平视、固定机位；人物基本不动，靠背景拼贴和字幕变化推进",
+ "character_usage": "角色全片100%出镜：钩子镜为真人主体（中近景对镜头说话、手势指物），条目1-10及CTA均以画中画形式居中叠加在拼贴背景上；全程同一套服装、同一人物，不换装、不换实拍场景，仅背景拼贴随条目更换",
+ "settings": [
+  "钩子：室内暖光房间，墙面贴满主题相关照片/灵感图",
+  "条目段：无实拍场景，满屏四宫格主题案例照片拼贴",
+  "结尾：九宫格主题案例合集拼贴"
+ ],
+ "lighting_palette": "人物统一柔和正面棚拍补光、中性偏暖；背景案例图保留各自自然光（日光、暖橙日落、阴天散射光等），与人物补光混合；整体明亮、高饱和、清爽",
+ "medium": "混合（真人口播实拍 + 图文照片拼贴合成）",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线粗体、无描边（条目名称带轻微阴影）；钩子为上方小字常规体+下方超大粗体大写分3-4行；条目为上方超大数字+下方粗体名称；CTA粗体分两行；无emoji、无逐词高亮",
+  "density": "每屏2-5个词（数字+名称，或两行标题）"
+ },
+ "graphics": {
+  "present": true,
+  "style": "钩子：6张左右方形/带白边胶带拍立得主题照片悬浮或贴墙；条目：四宫格案例照片满屏拼贴+超大白色数字序号；结尾：九宫格案例合集拼贴；人物始终居中画中画叠加"
+ },
+ "audio": {
+  "voice": "年轻男声，单人，语速快、充满活力，旁白/清单播报式",
+  "music": "节奏感强的电子/流行背景音乐贯穿全片",
+  "sfx": "无明显音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "medium close-up of {character}, facing camera, centered, in {setting}, surrounded by a four-grid photo collage of {topic} reference images, large bold white number and caption overlay, soft frontal studio light, neutral warm tone, vertical 9:16, photorealistic",
+  "video": "static eye-level medium close-up of {character} speaking directly to camera, mouth moving as if saying '{line}', subtle hand gesture, soft even frontal lighting, layered photo-collage background, quick listicle vlog style, vertical 9:16, photorealistic, high energy",
+  "negative": "no camera movement, no costume changes, no scene changes of the person, no text with outline or emoji, no distorted hands, no extra people, no blurry face, no landscape-only frame without the person"
+ },
+ "higgsfield_transfer": "保留：博主对镜口播、10条编号清单、四宫格拼贴+画中画、大数字字幕、快切节奏与part2 CTA；改：人物形象服装、主题由衣物改造换为风景、钩子图改为旅行拍立得。",
+ "difficulty": "medium — 难点在人物与10组四宫格拼贴的一致性合成、口型与快节奏条目同步、以及统一补光下保持角色跨镜一致。",
+ "_id": "places-that-look-unreal",
+ "_kind": "presets",
+ "_source": {
+  "title": "Places That Look Unreal",
+  "title_zh": "宛如虚幻的地方",
+  "description": "Ten extraordinary landscapes that look almost unreal.",
+  "views": 1739895,
+  "likes": 112662,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 12.5s, 12 镜, 平均 1.04s/镜, 52.6 切/分",
+  "generated": "600x1066, 13.9s, 12 镜, 平均 1.16s/镜, 47.6 切/分"
+ },
+ "_preset": {
+  "title": "Places That Look Unreal",
+  "title_zh": "宛如虚幻的地方",
+  "description": "Ten extraordinary landscapes that look almost unreal.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 1739895,
+  "likes": 112662,
+  "recreates": 0,
+  "duration_seconds": 13.876302,
+  "has_script": true
+ }
+}

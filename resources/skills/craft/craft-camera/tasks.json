@@ -1,0 +1,272 @@
+{
+ "schema": "craft_tasks/v1",
+ "skill": "craft-camera",
+ "version": "0.1.0",
+ "dim": "camera",
+ "dim_zh": "镜头",
+ "theme": {
+  "fox_look": "一只手工羊毛毡小狐狸，橘棕色毛毡身体、奶白色胸口和尾尖，黑色小鼻头，圆黑豆眼，身高约20厘米，表面细密绒毛纤维与轻微手工毛茬清晰，穿一件小号明黄色雨衣",
+  "store": "一间老旧的独立书店，木质书架顶到天花板，书脊颜色杂而旧，木地板，一盏黄铜台灯，窗外下着雨的夜晚街道",
+  "style": "微缩实景定格动画质感，真实微距摄影，浅景深，柔和电影调色"
+ },
+ "tasks": [
+  {
+   "id": "cam.single-move",
+   "dim": "camera",
+   "title": "单一运镜镜头",
+   "when": "一个 4–6 秒的镜头需要明确的推 / 拉 / 摇 / 移 / 跟 / 环绕 / 升降。",
+   "target": [
+    "全程只有一种主运镜，方向、速度可读",
+    "起止景别与要求一致",
+    "无切镜、无变焦冒充推拉"
+   ],
+   "constraints": [
+    "MOSS 里运镜放 ctl.camera，Seedance 提示词只写主体、动作、场景（DirectorX 规则）",
+    "速度写成“缓慢匀速推近 / 前0.25秒快速甩镜后刹稳”这种可执行描述",
+    "推拉写清从哪个景别到哪个景别；环绕写方向与角度（约90°）",
+    "Seedance 2.0 Fast，5 秒，720p，首帧模式"
+   ],
+   "deliverables": [
+    "5 秒镜头（720p）",
+    "运镜参数（类型、方向、起止景别）"
+   ],
+   "human": [
+    "运动是否顺滑、有无抖动或速度突变"
+   ],
+   "canvas": "asset.image（首帧）→ gen.i2v（keyframe）+ ctl.camera（move, speed）+ asset.text（动作）",
+   "libtv": "video · image2video / singleImage2video（运镜预设或提示词写运镜）",
+   "template": "{subject}{action}。{scene_hint}\n镜头：{move_desc}，从{start_size}到{end_size}，全程一个连续镜头，无剪辑。",
+   "avoid": [
+    "一个 5 秒镜头里写“推近然后环绕再拉远”",
+    "只写“运镜丰富 / 大片运镜”"
+   ],
+   "executor": "i2v",
+   "cost": "¥4.03 / 5 秒（Seedance 2.0 Fast 720p）",
+   "test": {
+    "name": "推近小狐狸",
+    "from_task": "comp.layered-establishing",
+    "params": {
+     "subject": "小狐狸",
+     "action": "坐在书堆上，翻过一页书，抬头望向窗外的雨",
+     "scene_hint": "台灯暖光，窗外雨夜。",
+     "move_desc": "摄影机缓慢匀速向前推近（dolly in），不变焦",
+     "start_size": "全景",
+     "end_size": "近景"
+    },
+    "expect_move": "push"
+   },
+   "inputs": [
+    {
+     "name": "首帧关键帧",
+     "kind": "image",
+     "required": true,
+     "note": "通常来自构图任务"
+    },
+    {
+     "name": "运镜",
+     "kind": "enum",
+     "required": true,
+     "note": "push / pull / pan / tilt / truck / orbit / crane"
+    },
+    {
+     "name": "起止景别",
+     "kind": "text",
+     "required": true,
+     "note": "如 全景 → 近景"
+    }
+   ],
+   "auto": [
+    [
+     "no_cut",
+     "切点数 = 0"
+    ],
+    [
+     "flow_move",
+     "全局光流判断运镜类型与方向一致"
+    ],
+    [
+     "judge",
+     "起止景别是否达到要求"
+    ]
+   ],
+   "evidence": [
+    [
+     "camera",
+     "推拉"
+    ],
+    [
+     "camera",
+     "焦段与景深"
+    ],
+    [
+     "camera",
+     "环绕升降"
+    ]
+   ]
+  },
+  {
+   "id": "cam.previs-reference-video",
+   "dim": "camera",
+   "title": "参考视频控镜（three.js 灰模 → Seedance）",
+   "when": "运镜必须精确（环绕角度、升降、甩镜、切点落帧），或提示词写运镜总是被模型忽略时；外部镜头库 137 个模板可直接选用。",
+   "target": [
+    "结果的摄影机路径、方向和速度变化跟随灰模",
+    "人物与场景按提示词重建：不出现胶囊、条纹、灰色粗模和锥形树",
+    "主体外观与参考图一致，动作自然不僵"
+   ],
+   "constraints": [
+    "提示词五段：【Generation Goal】【Reference Asset Roles】【Subjects and Relationships】【Camera and Event Script】【Maintain Consistency】",
+    "保留锁定句原文：rebuild every wall…；No cone, sphere, plain box…；stripes are only a label；Never show a capsule",
+    "运镜段落用模板自己的数字（焦段、景别、角度、秒数），逐镜写起点、方向、到达、高度和感觉",
+    "每个镜头都要动摄影机，每个镜头 / 效果 ≥2 秒；不写画幅、时长、圆括号；写“There is no music”",
+    "先出低价草稿（480p 或 Fast），草稿对了再出正式版；Seedance 2.0 Fast 参考视频按“输入 + 输出秒数”计费"
+   ],
+   "deliverables": [
+    "生成视频",
+    "灰模与结果并排对照"
+   ],
+   "human": [
+    "运镜是否顺、人物是否僵",
+    "场景是否被重建成真实材质"
+   ],
+   "canvas": "asset.video（灰模）→ gen.t2v（ref_video）+ refs（主体图）+ asset.text（五段提示词）",
+   "libtv": "video · mixed2video（参考视频）；LibTV 3D 导演台截图进入下游是同一思路的图片版",
+   "template": "（五段式英文提示词，见 _src/pill_fox_CAM06.txt 与外部仓库 docs/prompt-anatomy.md）",
+   "avoid": [
+    "发送固定机位模板（仓库实测僵硬）",
+    "灰模里放有四肢的人偶",
+    "用详细的场景图当布局"
+   ],
+   "executor": "pill_ref",
+   "cost": "约 ¥7.6 / 8 秒 21:9（Seedance 2.0 Fast，含 8 秒参考视频输入）",
+   "test": {
+    "name": "CAM25 环绕升高 · 毛毡狐狸",
+    "template": "CAM25-ArcAndRise",
+    "reference_video": "https://raw.githubusercontent.com/sirioberati/ai-filmmaking-camera-control-seedance-2-5/main/templates/CAM25-ArcAndRise/pill.mp4",
+    "ref_secs": 8,
+    "duration": 8,
+    "ratio": "21:9",
+    "refs": [
+     "fox_sheet"
+    ],
+    "prompt_file": "pill_fox_CAM25.txt"
+   },
+   "inputs": [
+    {
+     "name": "灰模参考视频",
+     "kind": "video",
+     "required": true,
+     "note": "镜头库模板的 pill clip，或自己用 three.js 写的运镜（http 链接）"
+    },
+    {
+     "name": "主体参考图",
+     "kind": "image",
+     "required": true,
+     "note": "只取外观；真人脸需本人同意，Seedance 会拒收像真人的图"
+    },
+    {
+     "name": "氛围图",
+     "kind": "image",
+     "required": false,
+     "note": "只作氛围，不作布局；最多一张"
+    }
+   ],
+   "auto": [
+    [
+     "no_cut",
+     "单镜模板切点数 = 0"
+    ],
+    [
+     "camera_follow",
+     "结果与灰模的逐段全局水平运动相关系数 ≥ 0.5"
+    ],
+    [
+     "judge",
+     "无胶囊 / 灰模残留，运镜方向与灰模一致"
+    ]
+   ],
+   "evidence": [
+    [
+     "camera",
+     "环绕升降"
+    ],
+    [
+     "camera",
+     "一镜到底"
+    ]
+   ]
+  },
+  {
+   "id": "cam.oner",
+   "dim": "camera",
+   "title": "一镜到底长镜头",
+   "when": "要表现空间连续、跟随角色穿过多个区域，或者用摄影机移动完成景别变化（8–15 秒）。",
+   "target": [
+    "全片一个连续镜头，无剪辑",
+    "景别靠摄影机真实移动改变",
+    "路线上的空间关系连续"
+   ],
+   "constraints": [
+    "提示词明确禁止：剪辑、正反打、插入特写、画面跳转、叠化、黑场、遮挡转场（范例原文）",
+    "写焦段视感（约28–32mm 电影广角）和摄影机速度变化",
+    "按时间写路线节点：0–4s 在哪、4–8s 到哪"
+   ],
+   "deliverables": [
+    "8–15 秒视频",
+    "路线图（时间 → 位置 → 景别）"
+   ],
+   "human": [
+    "有没有跳变或空间不合理"
+   ],
+   "canvas": "asset.image × N（路线上的场景）→ gen.t2v（refs）+ ctl.camera（track）",
+   "libtv": "video · mixed2video（多参考）",
+   "template": "全片一个连续长镜头，总时长{dur}秒。禁止剪辑、正反打、插入特写、画面跳转、叠化、黑场及遮挡转场。使用约{focal}电影广角视感，以摄影机真实移动改变景别。\n{route}",
+   "avoid": [
+    "时长超过模型单次上限还要求一镜到底"
+   ],
+   "executor": "ref_video",
+   "cost": "¥8.06 / 10 秒",
+   "test": null,
+   "inputs": [
+    {
+     "name": "场景参考",
+     "kind": "image",
+     "required": true,
+     "note": "可多张，按路线顺序"
+    },
+    {
+     "name": "角色参考",
+     "kind": "image",
+     "required": false,
+     "note": ""
+    },
+    {
+     "name": "路线",
+     "kind": "text",
+     "required": true,
+     "note": "摄影机从哪到哪，经过什么"
+    }
+   ],
+   "auto": [
+    [
+     "no_cut",
+     "切点数 = 0"
+    ],
+    [
+     "judge",
+     "路线节点是否依次出现"
+    ]
+   ],
+   "evidence": [
+    [
+     "camera",
+     "一镜到底"
+    ],
+    [
+     "camera",
+     "速度效果"
+    ]
+   ]
+  }
+ ]
+}

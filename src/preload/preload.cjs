@@ -1,0 +1,27 @@
+// Bridge between the sandboxed renderer and the main process. Only named calls cross it.
+const { contextBridge, ipcRenderer } = require('electron');
+
+const CALLS = [
+  'settings:get', 'settings:set', 'settings:setKey', 'settings:testKey', 'tools:status', 'app:openExternal', 'app:pickDir',
+  'scout:open', 'scout:start', 'scout:stop', 'scout:answer', 'scout:status',
+  'cand:list', 'cand:get', 'cand:addUrl', 'cand:addFile', 'cand:run', 'cand:stop', 'cand:note', 'cand:review', 'cand:remove', 'cand:reveal',
+  'skill:distill', 'skill:list', 'skill:install', 'skill:export', 'skill:reveal', 'skill:delete',
+  'lib:catalog', 'lib:read', 'lib:files', 'lib:install', 'lib:fork', 'lib:installedNames', 'lib:remote',
+];
+
+const api = {};
+for (const name of CALLS) {
+  api[name] = async (...args) => {
+    const r = await ipcRenderer.invoke(name, ...args);
+    if (!r.ok) throw new Error(r.error);
+    return r.data;
+  };
+}
+api.onEvent = (fn) => {
+  const h = (_e, ev) => fn(ev);
+  ipcRenderer.on('event', h);
+  return () => ipcRenderer.removeListener('event', h);
+};
+api.platform = process.platform;
+
+contextBridge.exposeInMainWorld('sslab', api);

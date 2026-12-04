@@ -1,0 +1,60 @@
+{
+ "schema": "travel-vlog.styles/1",
+ "note": "Each preset is applied to every node (character sheet, scenes, keyframes, video). Fragments are distilled from LibTV Batch4 prompts of the same style; 'evidence' gives the data source. Percentile = mean within-event like percentile of competition canvases whose dominant prompt style is this one (small n, descriptive only).",
+ "presets": {
+  "realistic_travel": {
+   "label": "写实旅拍",
+   "evidence": "写实实拍 is the dominant style in the data (1,022 canvases, comp pct 0.51); wording from 成都一日游VLog / 六元七首尔VLOG / 小橘游齐齐哈尔",
+   "character_render": "视觉必须像真实活体在专业白棚分别实拍后排版，保留真实毛发/皮肤微结构与自然微小不对称，绝非3D渲染、CGI、插画或塑料模型",
+   "scene_render": "写实摄影质感的当代实景",
+   "image_suffix": "写实摄影，自然光，真实比例，电影级旅拍调色，画面干净通透、色彩明快偏暖，非3D渲染、非插画。",
+   "video_global": "真人实拍质感的轻喜剧旅行 Vlog，电影级旅拍调色，自然光线，画面干净通透、色彩明快偏暖，带当地生活烟火气；快剪镜头带轻微手持感，情绪镜头用稳定缓推；运镜克制，不做炫技",
+   "negatives": "卡通感、3D塑料质感、蜡像感、贴图感、虚假天空、过度滤镜"
+  },
+  "plush_miniature": {
+   "label": "毛绒微缩",
+   "evidence": "毛绒/毛毡 (24 canvases, comp pct 0.53) + 微缩; wording from 小企鹅的兰州牛肉面探店vlog and 双十一毛茸茸节 entries",
+   "character_render": "角色是蓬松长毛的毛绒玩偶质感，清晰毛纤维纹理、柔软毛绒、软乎乎，像手工毛绒公仔在白棚实拍",
+   "scene_render": "微缩童话模型场景，像精致的手工微缩景观实拍，移轴浅景深",
+   "image_suffix": "毛绒与微缩模型质感，绒毛边缘逆光金边，暖调漫射柔光，浅景深，治愈氛围，高细节。",
+   "video_global": "毛绒微缩童话风旅行 Vlog：蓬松长毛、绒毛边缘逆光金边、清晰毛纤维纹理、柔软毛绒质感、微缩童话场景、暖调漫射柔光、浅景深、丝滑缓慢运镜、动作轻柔、治愈氛围；严格保持整体毛茸茸风格",
+   "negatives": "毛发糊成一团、真实人类皮肤、写实照片质感、硬质塑料、刺眼强光、剧烈抖动"
+  },
+  "watercolor_picturebook": {
+   "label": "手绘水彩绘本",
+   "evidence": "手绘/水彩/绘本 has the highest competition percentile among styles with ≥20 comp canvases (41 canvases, comp pct 0.63)",
+   "character_render": "角色为手绘水彩绘本插画形象，柔和铅笔线稿加透明水彩晕染，纸张纹理可见",
+   "scene_render": "手绘水彩绘本插画场景，透明水彩晕染与留白，纸张纹理可见",
+   "image_suffix": "手绘水彩绘本风格，柔和铅笔线稿，透明水彩晕染与自然留白，温暖淡雅配色，纸张颗粒质感，非照片、非3D。",
+   "video_global": "手绘水彩绘本风旅行 Vlog：柔和铅笔线稿与透明水彩晕染，纸张颗粒质感，温暖淡雅配色，画面像一页页会动的绘本；动作舒缓，镜头轻推轻移，色彩与笔触在全片保持一致",
+   "negatives": "照片写实质感、3D渲染、硬边矢量、霓虹高饱和、笔触闪烁跳变"
+  },
+  "pixar_3d": {
+   "label": "3D 动画",
+   "evidence": "3D 动画 (81 canvases, comp pct 0.54), mostly 百变雪王杯 entries ('3D 皮克斯风格动画，电影质感')",
+   "character_render": "角色为高品质3D动画电影角色，圆润可爱的造型，细腻材质与次表面散射，像动画电影定妆渲染",
+   "scene_render": "3D动画电影场景，造型略夸张但结构清晰",
+   "image_suffix": "3D动画电影质感，柔和全局光照，饱和而协调的色彩，细腻材质，电影级构图。",
+   "video_global": "3D 动画电影风旅行 Vlog，电影质感，柔和全局光照，饱和而协调的色彩，角色表演生动但不过度夸张，运镜流畅",
+   "negatives": "真人照片质感、低多边形、廉价塑料、贴图拉伸、穿模"
+  },
+  "retro_film": {
+   "label": "复古胶片",
+   "evidence": "复古/港风 (33 canvases, comp pct 0.73 but only 8 comp) + 电影质感 胶片 wording",
+   "character_render": "真实实拍质感，像用胶片相机在影棚拍摄",
+   "scene_render": "胶片摄影质感的实景",
+   "image_suffix": "复古胶片摄影，35mm 胶片颗粒，柔和高光溢出，略褪色的暖调，真实实拍质感。",
+   "video_global": "复古胶片风旅行 Vlog：35mm 胶片颗粒、柔和高光溢出、略褪色暖调、轻微手持感，像老式家用摄影机记录的旅行回忆",
+   "negatives": "数码锐化、过度饱和、3D渲染、卡通感"
+  },
+  "ghibli_anime": {
+   "label": "日系手绘动画",
+   "evidence": "日系/二次元 (46 canvases, comp pct 0.45)",
+   "character_render": "角色为日系手绘动画形象，干净线条与赛璐璐平涂上色",
+   "scene_render": "日系手绘动画背景美术，细腻的水粉背景与光影",
+   "image_suffix": "日系手绘动画风格，干净线条，赛璐璐上色，清新通透的天空与光影，非照片、非3D。",
+   "video_global": "日系手绘动画风旅行 Vlog：干净线条、赛璐璐上色、细腻水粉背景、清新通透的光影与天空，动作自然，镜头平稳",
+   "negatives": "照片写实、3D渲染、线条抖动、角色走形"
+  }
+ }
+}

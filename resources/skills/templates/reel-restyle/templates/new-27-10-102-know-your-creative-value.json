@@ -1,0 +1,104 @@
+{
+ "format": "双人播客对谈+黄色短句字幕+固定角标的竖屏观点类短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识/好奇钩子→双方围绕具体案例追问→拆解客户真实需求与创作者误区→用一句可执行金句收束。可替换槽位：{topic}、{角色A观点}、{角色B疑问}、{具体客户/项目案例}、{误区}、{转变方法}、{结尾金句}。",
+ "beats": [
+  {
+   "name": "钩子：抛出价值反差",
+   "purpose": "用价格、结果或认知反差立刻建立好奇，让观众想知道差异在哪里。",
+   "script_rule": "由主讲人先抛出一句具体、带对比或数字的话；另一人用短问题承接。避免抽象开场。",
+   "visual_rule": "固定中近景，主讲人坐在麦克风前讲话，可配轻微手势；保留播客桌面与室内背景。"
+  },
+  {
+   "name": "追问与案例补充",
+   "purpose": "通过对话把大话题落到提案、服务、客户等具体细节上。",
+   "script_rule": "一方提出短问题，另一方用3个以内具体工作项或客户场景回答，语言口语化。",
+   "visual_rule": "切到倾听者/回应者，中近景固定；人物面向对话对象，不看镜头。"
+  },
+  {
+   "name": "展开：误区与客户视角",
+   "purpose": "用一个项目案例说明创作者关注什么、客户真正关心什么，形成认知转折。",
+   "script_rule": "连续短对白推进；包含时间、交付物、客户压力等具体信息，再点出双方关注点错位。",
+   "visual_rule": "回到主讲人，固定机位，动作克制；可用交叠双手、看向对方等自然播客状态。"
+  },
+  {
+   "name": "总结：方法与金句",
+   "purpose": "把经验转成可执行表达，并用简洁金句强化主题。",
+   "script_rule": "先解释正确开场应从客户结果出发，再说明交付方式；结尾用轻松回应或金句收束，不设硬CTA。",
+   "visual_rule": "主讲人认真倾听/回应，长镜头保持稳定；角标持续存在，字幕只显示当前关键短句。"
+  }
+ ],
+ "script_rules": [
+  "必须写成自然双人对白，不能变成单人讲课。",
+  "每句尽量短，多为5-14个英文词；允许省略句和即时回应。",
+  "用具体项目、交付物、截止时间或数字承载观点，避免空泛励志。",
+  "结构上要有“疑问—案例—误区—客户视角—改写方法—金句”。",
+  "语气轻松、专业、像真实播客；可有幽默自嘲，但不要夸张表演。",
+  "字幕只提炼当前句子中的关键短语，不必逐字铺满。",
+  "结尾给可执行观点或金句，不需要关注、点赞等平台CTA。"
+ ],
+ "words_per_minute": 132,
+ "target_duration_s": 84,
+ "editing": {
+  "avg_shot_s": 20.9,
+  "cut_rule": "按对话角色和话题段落低频切镜；主讲人长段可保留长镜头，仅在换说话人或进入新论点时切换。",
+  "transitions": "无特效硬切，保持播客记录感"
+ },
+ "camera": "竖屏600x1066；统一中近景、平视、固定机位；人物位于桌前麦克风旁，身体侧向对话对象，镜头不运动。",
+ "character_usage": "两名角色交替出镜，主讲角色占大部分时长，另一角色承担提问、倾听和补充；均为中近景、半身播客状态；不对镜头说话，像真实访谈；同一场景内不换装，可在木质墙与靠窗背景间切换。",
+ "settings": [
+  "室内播客录制间",
+  "木质竖纹墙面与桌面麦克风",
+  "靠窗访谈位，窗外有绿植",
+  "桌上可出现玻璃杯、麦克风等播客道具"
+ ],
+ "lighting_palette": "暖色软光为主，顶部或侧部灯带补光；靠窗镜头混合自然日光与室内暖光；整体明亮、肤色自然、氛围亲密。",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "圆润手写风格粗体字；明黄色；部分关键词带黑色细描边；位于画面中下部；无底板；不使用emoji；无明显逐词高亮，只显示当前关键短句。",
+  "density": "每屏约2-6个词，通常是一个短语"
+ },
+ "graphics": {
+  "present": true,
+  "style": "右下角持续放置小型橙黑播客标识卡片，黑底白字与橙底白字组合；节目名可替换；风格简洁、扁平、略带直播/播客感。"
+ },
+ "audio": {
+  "voice": "一男一女或两位成年说话者，自然对话语速，声音清晰；包含追问、附和、停顿与轻松幽默，不使用播音腔。",
+  "music": "无明显背景音乐或极低音量环境铺底",
+  "sfx": "无突出音效，保留轻微房间声与播客录制真实感"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical podcast interview frame, medium close-up, eye level, {character} sitting at a table with a microphone, {action}, facing the other speaker, {setting}, warm soft lighting, realistic live-action podcast style, shallow clean background, no camera movement",
+  "video": "Medium close-up, locked-off static shot, eye-level vertical framing, {character} speaking naturally into a podcast microphone while saying \"{line}\\",
+  "{action}": "negative"
+ },
+ "higgsfield_transfer": "保留双人播客、固定中近景、黄字短句、右下橙黑角标和价值对谈；改为英语男女对话、年轻角色、新案例与品牌名。",
+ "difficulty": "easy — 画面与运镜简单；难点是长段口型同步、自然双人节奏和稳定角色一致性。",
+ "_id": "new-27-10-102-know-your-creative-value",
+ "_kind": "presets",
+ "_source": {
+  "title": "Know Your Creative Value",
+  "title_zh": "认识你的创意价值",
+  "description": "A podcast-style conversation about building a sustainable creative business.",
+  "views": 11273,
+  "likes": 279,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 90.6s, 3 镜, 平均 30.19s/镜, 1.3 切/分",
+  "generated": "600x1066, 83.6s, 4 镜, 平均 20.91s/镜, 2.2 切/分"
+ },
+ "_preset": {
+  "title": "Know Your Creative Value",
+  "title_zh": "认识你的创意价值",
+  "description": "A podcast-style conversation about building a sustainable creative business.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 11273,
+  "likes": 279,
+  "recreates": 3,
+  "duration_seconds": 83.626,
+  "has_script": false
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "format": "拟人猫角色对镜口播+关键词大字标题+照片/图形插入佐证的快节奏观点短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识/名人钩子→抛出意外论点→解释核心机制→连续3个具象例证→推翻直觉预期→升华金句→以提问式CTA收束；槽位：{钩子人物/事件}、{核心反常识}、{机制解释}、{3个例证}、{被推翻的预期}、{升华句}、{向观众的提问}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用名人断言+超大标题抓住注意",
+   "script_rule": "一句话抛出惊人主张，含知名人物与‘不是比喻/实际上’式强调",
+   "visual_rule": "角色中近景对镜讲解，配超大粗体关键词压屏"
+  },
+  {
+   "name": "意外论点",
+   "purpose": "制造‘真正难题不在你以为的地方’的反转",
+   "script_rule": "Here's the weird part + 否定常识的判断句",
+   "visual_rule": "角色镜头与一张相关动物照片插入交替"
+  },
+  {
+   "name": "机制解释",
+   "purpose": "说明为什么难：对象不以语言/句子思考",
+   "script_rule": "下定义式短句，用‘不是X，而是Y’结构，并列感官词",
+   "visual_rule": "角色讲解中插入声波/频谱类2D图形转场"
+  },
+  {
+   "name": "三连例证",
+   "purpose": "用三个具体物种快速举证，信息密度高",
+   "script_rule": "三个并列短句，同一句式‘主体+动作+特征’",
+   "visual_rule": "连续三张竖版照片卡片（可黑白），关键词压图，每张约1秒"
+  },
+  {
+   "name": "推翻预期",
+   "purpose": "否定观众默认的产出形态",
+   "script_rule": "‘它不会给你X，而会给你Y’，配被划掉的转录稿图形",
+   "visual_rule": "角色镜头+带红色删除线的文档卡片图形"
+  },
+  {
+   "name": "升华金句",
+   "purpose": "拔高到人类自省层面的情绪点",
+   "script_rule": "‘这意味着…’引出反思，含对比与情绪词",
+   "visual_rule": "黑白化角色镜头，花体字金句压屏，停留较久"
+  },
+  {
+   "name": "提问CTA",
+   "purpose": "把问题抛给观众，引导评论互动",
+   "script_rule": "以一个直接向观众发问的假设句结尾",
+   "visual_rule": "角色恢复彩色、平静等待回答，花体问句横跨胸前"
+  }
+ ],
+ "script_rules": [
+  "全英文口播，句子短，多为简单句，每句一个信息点",
+  "大量使用‘不是X而是Y’的反转句式制造意外",
+  "用具体名词和感官词（气味、姿态、紧迫感）替代抽象概念",
+  "例证必须三连并列、同构、具象，便于配三张图",
+  "每段只突出1-2个关键词作为屏幕大字",
+  "结尾必须是面向观众的开放式提问，引导评论",
+  "语气清晰、解释性、略带神秘/思辨，不说教"
+ ],
+ "words_per_minute": 158,
+ "target_duration_s": 31.7,
+ "editing": {
+  "avg_shot_s": 2.27,
+  "cut_rule": "约每2.3秒一切，口播句与插入佐证图快速交替；三连例证处每镜约1秒加速；金句段拉长停留",
+  "transitions": "2D图形页（声波、纯色底板、卡片）作转场；硬切为主，辅以暗角遮罩和卡片悬浮"
+ },
+ "camera": {
+  "camera": "以中近景、平视、固定机位为主；偶有轻微推镜强调；插入镜头为平视或顶拍的照片/屏幕图形，机位稳定少运动"
+ },
+ "character_usage": "角色约占一半镜头，固定中近景对镜说话并做手势，全程同一套服装、同一暗色直播间场景，不换装不换场；其余镜头为动物照片与图形插入；结尾黑白化处理后恢复彩色",
+ "settings": [
+  "暗色剪辑/直播间（吸音板、电脑剪辑屏、灯板）",
+  "极简浅色图形页（声波、文档卡片）",
+  "纯色蓝底悬浮卡片",
+  "竖版照片卡片内的自然/水下场景"
+ ],
+ "lighting_palette": "整体低调暗调，单侧冷白柔光为主光，屏幕微弱冷色补光，明暗对比强、带暗角；插入图形页为均匀明亮无影平面光；例证照片可用高反差黑白；升华段整体黑白",
+ "medium": "混合（3D拟人角色+实拍照片素材+2D图形动画）",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线粗体关键词，无描边，位置随句在上方/胸口/下方变化；钩子词超大压屏，金句改用白色斜体花体；不逐词高亮，只显示当前短语",
+  "density": "每屏1-4个词，仅放核心关键词而非整句"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简2D：紫色声波/频谱、纯色序号底板、圆角白色文档卡片带投影与红色手绘删除线、竖版照片卡片带投影；出现在转场、举证和推翻预期处"
+ },
+ "audio": {
+  "voice": "青年男性，清晰解释性，语速中等偏快，旁白感",
+  "music": "电子氛围、带科技感节奏的背景音乐",
+  "sfx": "基本无音效（可保留轻微过渡嗖声）"
+ },
+ "prompt_snippets": {
+  "keyframe": "A stylized anthropomorphic cat persona {character} with round glasses, grey-white fur face, wearing a dark green fur-hooded parka, grey turtleneck and patterned scarf, sitting in a dim editing studio / livestream room with acoustic panels, glowing edit monitor and a soft light panel, {action}, centered medium close-up, cinematic low-key lighting, cool white key light from left, strong contrast, 3D render, vertical 9:16",
+  "video": "Medium close-up, eye-level, locked-off camera with subtle push-in. {character} speaks directly to camera in sync with the narration line \"{line}\", mouth moving, expressive eyes and hand gestures explaining the point. Dim editing studio background, cool white soft key light from left, faint monitor glow, vignette, low-key mood, 3D animated, vertical 9:16",
+  "negative": "real human face, multiple characters, costume or scene changes, bright flat lighting, cluttered background, distorted hands, extra fingers, watermark, text artifacts, shaky camera, cartoonish flat shading"
+ },
+ "higgsfield_transfer": "保留快切口播+关键词大字+图形/照片插入+暗调工作室与反转论证结构；真人换成拟人猫3D角色，主题改为动物语言，例证改用动物照片，时长缩短。",
+ "difficulty": "medium — 难点是拟人猫嘴型与旁白同步、夸张表情与手势的自然度，以及黑白/彩色切换和大量插入图的节奏统一",
+ "_id": "community-390ed728",
+ "_kind": "presets",
+ "_source": {
+  "title": "Animated Cat Persona",
+  "title_zh": "动画猫角色",
+  "description": "Animate an expressive anthropomorphic cat character to speak and gesture in sync with your audio narration.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 52.8s, 22 镜, 平均 2.4s/镜, 23.9 切/分",
+  "generated": "600x1066, 31.7s, 14 镜, 平均 2.27s/镜, 24.6 切/分"
+ },
+ "_preset": {
+  "title": "Animated Cat Persona",
+  "title_zh": "动画猫角色",
+  "description": "Animate an expressive anthropomorphic cat character to speak and gesture in sync with your audio narration.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 30,
+  "has_script": true
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "format": "真人口播+关键词字幕+手绘涂鸦叠加 的第一人称花园故事短片（躺→坐→靠近镜头）",
+ "archetype": "voiceover_story",
+ "structure_pattern": "恐惧/痛点钩子→拖延背景→转折事件→具体体验细节（透明报价/步骤/无痛）→意外惊喜（次日回访）→身份转变→直接CTA；槽位：{痛点}、{拖延时长}、{推动者}、{服务方}、{关键体验}、{惊喜点}、{行动号召}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用强烈个人恐惧抓住注意",
+   "script_rule": "第一人称直接承认痛点，短句重复强调（‘j'avais peur. Vraiment peur.’）",
+   "visual_rule": "角色仰躺散落苹果的草地，顶拍固定中近景，手持手机，对镜头说话"
+  },
+  {
+   "name": "背景与转折",
+   "purpose": "交代拖延时长与被迫行动",
+   "script_rule": "给出具体数字（六年）和推动者（女友），口语化叙述",
+   "visual_rule": "保持仰躺顶拍，可轻微手持，举手机自拍，手势配合"
+  },
+  {
+   "name": "核心体验",
+   "purpose": "详述服务流程与被尊重感，建立信任",
+   "script_rule": "用‘第一步…价格先讲、方案后给、耐心答疑’等具体细节，否定式承诺（无意外）",
+   "visual_rule": "切到盘腿坐姿，平视固定中景，后院围栏/苹果场景，手持手机讲述"
+  },
+  {
+   "name": "惊喜与转变",
+   "purpose": "用次日回访制造记忆点，展示身份反转",
+   "script_rule": "‘最打动我的是…’+对比‘从未在别处有过’，再到主动推荐给兄弟",
+   "visual_rule": "坐姿平视，竖一根手指强调，闭眼真诚讲述"
+  },
+  {
+   "name": "结尾CTA",
+   "purpose": "直接命令式号召，承诺回报",
+   "script_rule": "对同类人喊话，停止拖延+明确动作（预约）+‘你会感谢我’",
+   "visual_rule": "起身俯身靠近镜头，手持近景，露齿微笑，红色关键词置顶"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称口语独白，魁北克法语口吻（pis, là, quasiment, niaiser）",
+  "句子短，多在5–12词，大量断句与停顿",
+  "必须含具体数字（六年）、地点（Montréal）、人物关系（ma blonde, mes frères）",
+  "情绪弧线：恐惧→被迫→意外→感动→主动推荐",
+  "结尾必须是直接命令式CTA+回报承诺",
+  "避免书面语和广告腔，像对朋友讲真实经历"
+ ],
+ "words_per_minute": 115,
+ "target_duration_s": 47,
+ "editing": {
+  "avg_shot_s": 9.38,
+  "cut_rule": "按叙事段落切镜，配合躺→坐→靠近的身体姿态变化，钩子段可保留长镜",
+  "transitions": "硬切为主，无特效转场，靠机位/姿态变化区分段落"
+ },
+ "camera": "开场顶拍固定中近景（仰躺）→中段平视固定中景（盘腿坐）→结尾平视/微仰手持近景（俯身靠近）；运镜以固定为主，仅少量轻微手持",
+ "character_usage": "同一角色全程100%出镜，单人；对镜头口播；不换装（黑色外套+连帽衫贯穿）；场景从苹果草地转到后院石板/草地再回到树下，核心动作是仰躺→盘腿坐→俯身靠近",
+ "settings": [
+  "散落红苹果的草地（白天）",
+  "后院木围栏/石板地/陶盆（傍晚）",
+  "树下灰蒙天空（阴天/傍晚）"
+ ],
+ "lighting_palette": "柔和自然光为主，成片偏冷绿/冷蓝色调，面部受光均匀；开场白天，中后段傍晚或阴天散射光",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线粗体关键词字幕，结尾词用暗红色；无描边或极弱；位置多在画面下方居中或上方；不逐词高亮，只挑关键词/短语",
+  "density": "每屏1–3个关键词或短语，非全句字幕"
+ },
+ "graphics": {
+  "present": true,
+  "style": "白色手绘风叠加：箭头线条、不规则矩形框、下划线；在钩子和论点段点缀出现，结尾用红色文字替代图形；整体克制"
+ },
+ "audio": {
+  "voice": "成年男性/女性单人，真诚平和，带魁北克法语口音，口播（非旁白感）",
+  "music": "轻柔感性lo-fi/器乐背景，音量低",
+  "sfx": "无"
+ },
+ "prompt_snippets": {
+  "keyframe": "{character} lying on grass strewn with red apples, holding a smartphone, relaxed subtle smile, outdoor garden, soft natural daylight, warm-cool tones, realistic live action, vertical 9:16",
+  "video": "{character}, {action}, medium close-up, top-down static shot for lying scenes / eye-level static for sitting scenes / handheld close-up for final scene, talking directly to camera with sincere calm expression, garden with fallen apples and wooden fence, soft overcast natural light, cool green tones, realistic, vertical 9:16. Line: {line}",
+  "negative": "cartoon, 3d render, exaggerated acting, multiple people, costume changes, fast cuts, flashy transitions, bright saturated colors, studio lighting, emojis, full-sentence subtitles"
+ },
+ "higgsfield_transfer": "保留：苹果花园、躺→坐→靠近结构、对镜口播、关键词字幕+手绘涂鸦、冷调柔光、近景CTA。改变：角色换男性、语言换魁北克法语、主题从内容方法论变为牙医口碑故事、镜数8→5、图形更克制。",
+ "difficulty": "medium — 难点：同一角色跨5镜的面部/服装/发型一致性；苹果与花园场景连续性；自然口型与魁北克法语节奏；手绘涂鸦与字幕的后期合成",
+ "_id": "community-efd7ae84",
+ "_kind": "presets",
+ "_source": {
+  "title": "Garden Storyteller",
+  "title_zh": "花园讲述者",
+  "description": "Animate your message while transitioning from lying to sitting in an apple-strewn garden with dynamic text and hand-drawn sketches.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 49.8s, 8 镜, 平均 6.22s/镜, 8.4 切/分",
+  "generated": "600x1066, 46.9s, 5 镜, 平均 9.38s/镜, 5.1 切/分"
+ },
+ "_preset": {
+  "title": "Garden Storyteller",
+  "title_zh": "花园讲述者",
+  "description": "Animate your message while transitioning from lying to sitting in an apple-strewn garden with dynamic text and hand-drawn sketches.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 1,
+  "duration_seconds": 49,
+  "has_script": true
+ }
+}

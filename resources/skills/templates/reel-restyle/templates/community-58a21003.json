@@ -1,0 +1,119 @@
+{
+ "format": "真人口播+逐词粗体字幕+高对比纯色文字卡 的专业观点教育短片",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识判断钩子→具体场景共鸣→指出隐性问题→给出一句可执行方法→收束金句；槽位为{topic核心判断}、{用户熟悉场景}、{错误习惯}、{一句话测试}、{行动提醒}",
+ "beats": [
+  {
+   "name": "反常识钩子",
+   "purpose": "用强判断制造停留，把责任从工具转向用户认知",
+   "script_rule": "第一句直接给出违背直觉的结论，可包含‘你以为是工具问题，其实不是’",
+   "visual_rule": "角色中近景对镜头说话，随后切纯色文字卡完成金句"
+  },
+  {
+   "name": "场景共鸣",
+   "purpose": "让观众代入最近一次失败经历",
+   "script_rule": "用‘Think about the last time…’引导，描述三选项、不满意、说不清标准的连续动作",
+   "visual_rule": "角色口播、沉思侧拍、桌面/手部空镜交替，文字卡提出问题"
+  },
+  {
+   "name": "问题诊断",
+   "purpose": "把个体失误上升为普遍心理机制",
+   "script_rule": "指出人们被训练成‘听起来懂’，但没人验证是否真懂；句子短、判断明确",
+   "visual_rule": "昏暗办公场景、电脑打字、虚化人物和超大关键词图形强化矛盾"
+  },
+  {
+   "name": "破除俗见",
+   "purpose": "否定常见解法，建立真正解法",
+   "script_rule": "先承认陈词滥调为真，再否定‘更长提示词/更多技巧’，转向‘更清晰目标’",
+   "visual_rule": "角色正面讲述与关键词文字卡交替，背景色高反差切换"
+  },
+  {
+   "name": "方法交付",
+   "purpose": "给观众一个立刻可用的填空句式",
+   "script_rule": "用一句模板表达：I want a thing that does ___, so that ___；说明填不出就不该提问",
+   "visual_rule": "大字号填空卡、角色近景强调、屏幕/笔记/键盘等工作流素材"
+  },
+  {
+   "name": "收束金句与行动",
+   "purpose": "降低实践门槛并留下记忆点",
+   "script_rule": "用简单练习收束，如停30秒想清楚；最后一句必须短、笃定、可截图",
+   "visual_rule": "角色回到中近景对镜头说话，可叠加最终金句卡"
+  }
+ ],
+ "script_rules": [
+  "第一人称或第二人称混用，优先用 you 直接对观众说话",
+  "每句控制在8-18个英文词，信息密度高但避免长从句",
+  "每3-6秒必须有一个明确观点或画面变化",
+  "不用正式讲座腔，语气冷静、坦诚、分析性强，像专业朋友拆问题",
+  "必须包含一个观众熟悉的具体场景和一个可立即执行的测试句",
+  "数字/清单只在能强化论点时出现，不强行做listicle",
+  "结尾给轻量行动提醒，不喊夸张口号",
+  "金句要能单独放在纯色文字卡上"
+ ],
+ "target_duration_s": 66.5,
+ "words_per_minute": 145,
+ "editing": {
+  "avg_shot_s": 4.15,
+  "cut_rule": "口播句、关键词和场景例证交替剪辑；每讲完一个短判断切文字卡或空镜，长句不超过约6秒需换角度",
+  "transitions": "硬切为主；纯色高对比文字卡承担转场，少量虚化和顶拍空镜做段落缓冲"
+ },
+ "camera": "以中近景、近景和平视固定机位为主；穿插顶拍桌面、侧面沉思、电脑屏幕和手部特写；运镜基本静止，偶有轻微手持或推近",
+ "character_usage": "角色约占55%-70%，主要为中近景对镜头讲话；可换装但保持专业形象，配合窗边、书桌、电脑前等场景；其余用手部、屏幕、工作环境和文字卡补充",
+ "settings": [
+  "深绿色或暗色墙面的室内访谈位",
+  "家庭办公室/书桌/笔记本电脑",
+  "窗边沉思空间",
+  "讲座或专业工作场景",
+  "纯色抽象文字卡背景"
+ ],
+ "lighting_palette": "整体低调、冷色、低照度；角色用柔和正面或侧前方补光，暗部浓重；文字卡使用红、黑、酒红、米白等高对比配色，局部暖色点缀",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "白色超粗无衬线大写或小写，居中偏下；关键词用红、橙黄或黑色反白；无复杂描边，少量数字用红色强调",
+  "density": "每屏2-5个英文词，基本跟随口播逐词/逐短语出现"
+ },
+ "graphics": {
+  "present": true,
+  "style": "纯色背景粗体文字卡、超大裁切字母、关键词数字强调；主要在钩子、转场、核心判断和方法句出现",
+  "audio": {
+   "voice": "年轻成年女性，英语，冷静分析、坦诚自信，语速中等偏快，单人旁白或对口型口播",
+   "music": "轻柔钢琴、低调氛围电子或沉思型背景音乐，不能压过人声",
+   "sfx": "文字卡出现时可用轻微点击/低频冲击；避免夸张综艺音效"
+  },
+  "prompt_snippets": {
+   "keyframe": "Medium close-up of {character}, professional educator style, sitting in {setting}, holding a small device near the chest, looking directly into camera, confident analytical expression, dark muted background with framed pictures, soft frontal side light, low-key cool tone, high contrast, realistic vertical video, sharp facial details",
+   "video": "{line} — Medium close-up, eye-level static camera, {character} speaking directly to camera in {setting}, subtle hand gesture, calm analytical performance, soft frontal-side lighting, dark cool interior, shallow depth of field, realistic vertical video, no camera shake",
+   "negative": "卡通感，夸张表情，廉价滤镜，杂乱背景，过曝，多手指，畸形手部，闪烁，字幕拼写错误，强烈镜头晃动，舞台表演感"
+  },
+  "higgsfield_transfer": "保留暗色真人口播、粗体字幕、纯色文字卡和办公B-roll；角色、话题、配乐与节奏被替换，成片镜头更少、后半素材缺失。",
+  "difficulty": "medium"
+ },
+ "difficulty": "medium",
+ "_id": "community-58a21003",
+ "_kind": "presets",
+ "_source": {
+  "title": "Business Insight Reel",
+  "title_zh": "Business 洞察短片",
+  "description": "Create a polished educational video with bold text overlays, dynamic background shifts, and high-contrast visuals to tell your professional story.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 76.8s, 34 镜, 平均 2.26s/镜, 25.8 切/分",
+  "generated": "600x1066, 66.5s, 16 镜, 平均 4.15s/镜, 13.5 切/分"
+ },
+ "_preset": {
+  "title": "Business Insight Reel",
+  "title_zh": "Business 洞察短片",
+  "description": "Create a polished educational video with bold text overlays, dynamic background shifts, and high-contrast visuals to tell your professional story.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 1,
+  "duration_seconds": 76,
+  "has_script": true
+ }
+}

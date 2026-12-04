@@ -1,0 +1,190 @@
+{
+ "schema": "craft_tasks/v1",
+ "skill": "craft-timing",
+ "version": "0.1.0",
+ "dim": "timing",
+ "dim_zh": "时序编排",
+ "theme": {
+  "fox_look": "一只手工羊毛毡小狐狸，橘棕色毛毡身体、奶白色胸口和尾尖，黑色小鼻头，圆黑豆眼，身高约20厘米，表面细密绒毛纤维与轻微手工毛茬清晰，穿一件小号明黄色雨衣",
+  "store": "一间老旧的独立书店，木质书架顶到天花板，书脊颜色杂而旧，木地板，一盏黄铜台灯，窗外下着雨的夜晚街道",
+  "style": "微缩实景定格动画质感，真实微距摄影，浅景深，柔和电影调色"
+ },
+ "tasks": [
+  {
+   "id": "timing.timecoded-multishot",
+   "dim": "timing",
+   "title": "时间码多镜头段",
+   "when": "一次生成 10–15 秒、包含 3–5 个镜头的段落（多参考视频）。",
+   "target": [
+    "切点落在计划时间（±0.5 秒）",
+    "每镜动作在自己的时间内完成",
+    "角色与场景跨镜一致"
+   ],
+   "constraints": [
+    "开头写总时长与画幅；逐镜用“【镜头n｜标题】【时间】00:00—00:02.5｜2.5秒”格式（范例：长安惊雷篇）",
+    "每镜 ≥1.5 秒且只有一个动作；镜头之间写“硬切”",
+    "参考图写清角色名 = 图n",
+    "Seedance 2.0 Fast 参考模式，10 秒，720p"
+   ],
+   "deliverables": [
+    "视频",
+    "计划切点与实测切点对照"
+   ],
+   "human": [
+    "节奏是否舒服"
+   ],
+   "canvas": "asset.table（分镜表）→ gen.t2v（refs：设定图、场景）+ ref.duration",
+   "libtv": "video · mixed2video",
+   "template": "{dur}秒，16:9，共{n}个镜头，镜头之间硬切。角色：小狐狸 = 图1；场景：书店 = 图2。\n{shots}\n全程不要字幕和文字。",
+   "avoid": [
+    "“然后 / 随后”串一长句不给时间",
+    "一个镜头不足 1.5 秒"
+   ],
+   "executor": "ref_video",
+   "cost": "¥8.06 / 10 秒",
+   "test": {
+    "name": "书店四镜",
+    "dur": 10,
+    "refs": [
+     "fox_sheet",
+     "comp.layered-establishing"
+    ],
+    "shots": [
+     [
+      0,
+      2.5,
+      "全景",
+      "固定镜头",
+      "小狐狸推开书店的木门走进来，抖落雨衣上的雨水"
+     ],
+     [
+      2.5,
+      5,
+      "近景",
+      "轻微跟拍",
+      "小狐狸踮起脚，从书架上抽出一本厚书"
+     ],
+     [
+      5,
+      7.5,
+      "特写",
+      "缓慢推近",
+      "书页被翻开，纸面上的插画微微发光"
+     ],
+     [
+      7.5,
+      10,
+      "中景",
+      "固定镜头",
+      "小狐狸抱着书蜷在台灯下，打了个哈欠"
+     ]
+    ]
+   },
+   "inputs": [
+    {
+     "name": "分镜表",
+     "kind": "table",
+     "required": true,
+     "note": "每镜：起止时间、景别、运镜、动作、声音"
+    },
+    {
+     "name": "参考图",
+     "kind": "image",
+     "required": true,
+     "note": "角色设定、场景"
+    },
+    {
+     "name": "总时长",
+     "kind": "number",
+     "required": true,
+     "note": ""
+    }
+   ],
+   "auto": [
+    [
+     "cut_hits",
+     "计划切点命中率 ≥ 2/3（±0.5 秒）"
+    ],
+    [
+     "duration",
+     "时长误差 ≤ 0.5 秒"
+    ],
+    [
+     "judge",
+     "每镜动作完成度"
+    ]
+   ],
+   "evidence": [
+    [
+     "timing",
+     "时长约束"
+    ],
+    [
+     "timing",
+     "时间码分镜"
+    ],
+    [
+     "timing",
+     "多镜头编号"
+    ]
+   ]
+  },
+  {
+   "id": "timing.extend",
+   "dim": "timing",
+   "title": "尾帧续写接力",
+   "when": "段落超过单次生成上限，或要在已有视频后面接着拍。",
+   "target": [
+    "接缝处空间、站位、光线、动作连续",
+    "没有跳色或角色突变"
+   ],
+   "constraints": [
+    "以上一段尾帧为首帧（gen.i2v keyframe = 上一段 last_frame）",
+    "写“续镜锚点：此尾段为分镜 n 的最后 x 秒”",
+    "保持同一模型、分辨率、画幅"
+   ],
+   "deliverables": [
+    "续写段",
+    "拼接版"
+   ],
+   "human": [
+    "接缝是否可察觉"
+   ],
+   "canvas": "gen.i2v（上一段）→ last_frame → gen.i2v（keyframe）→ edit.clip",
+   "libtv": "video · videoExtend2video",
+   "template": "续镜锚点：首帧即上一段的最后一帧。严格承接空间、站位与光线，{content}",
+   "avoid": [
+    "续写时换画幅或模型"
+   ],
+   "executor": "i2v",
+   "cost": "¥4.03 / 5 秒",
+   "test": null,
+   "inputs": [
+    {
+     "name": "上一段视频",
+     "kind": "video",
+     "required": true,
+     "note": ""
+    },
+    {
+     "name": "续写内容",
+     "kind": "text",
+     "required": true,
+     "note": ""
+    }
+   ],
+   "auto": [
+    [
+     "seam",
+     "接缝前后帧相似度 ≥ 0.6"
+    ]
+   ],
+   "evidence": [
+    [
+     "timing",
+     "视频延长"
+    ]
+   ]
+  }
+ ]
+}

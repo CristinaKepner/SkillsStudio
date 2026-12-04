@@ -1,0 +1,170 @@
+{
+ "schema": "craft_tasks/v1",
+ "skill": "craft-material",
+ "version": "0.1.0",
+ "dim": "material",
+ "dim_zh": "材质",
+ "theme": {
+  "fox_look": "一只手工羊毛毡小狐狸，橘棕色毛毡身体、奶白色胸口和尾尖，黑色小鼻头，圆黑豆眼，身高约20厘米，表面细密绒毛纤维与轻微手工毛茬清晰，穿一件小号明黄色雨衣",
+  "store": "一间老旧的独立书店，木质书架顶到天花板，书脊颜色杂而旧，木地板，一盏黄铜台灯，窗外下着雨的夜晚街道",
+  "style": "微缩实景定格动画质感，真实微距摄影，浅景深，柔和电影调色"
+ },
+ "tasks": [
+  {
+   "id": "mat.swap",
+   "dim": "material",
+   "title": "保形换材",
+   "when": "把已有角色 / 道具 / 场景换成另一种材质（毛绒化、黏土化、金属化、石雕化），轮廓要保持。",
+   "target": [
+    "轮廓、比例、姿态、构图与底图一致",
+    "目标材质一眼可认，并有 ≥2 个可见微观特征",
+    "光线方向不变，新材质的反光 / 吸光正确"
+   ],
+   "constraints": [
+    "写“保留轮廓与结构，仅替换材质”；局部替换写清范围（“只换右边的藤椅”）",
+    "材质写微观特征：毛绒 = 纤维长度、蓬松度、毛茬；黏土 = 指纹、压痕、拼接泥条；金属 = 划痕、铆钉、反光；陶瓷 = 釉面高光、开片、釉色流淌",
+    "Seedream 5.0 Pro 图生图；有材质参考图时作为图2"
+   ],
+   "deliverables": [
+    "换材后的图（每种材质 1 张）",
+    "前后对照",
+    "材质描述卡（微观特征清单）"
+   ],
+   "human": [
+    "材质是否“高级”而不是贴图感"
+   ],
+   "canvas": "asset.image（底图）→ gen.seedream（refs：底图 [+ 材质参考]）",
+   "libtv": "image · image2image",
+   "template": "以图1为基底，保留{object}的轮廓、比例、姿态和构图不变，仅将材质替换为{material}：{micro}。光线方向与背景不变。",
+   "avoid": [
+    "只写“XX材质”不写可见特征",
+    "同时改姿态或背景"
+   ],
+   "executor": "image_edit",
+   "cost": "¥0.30 / 张",
+   "test": {
+    "name": "毛毡狐狸换陶瓷与黄铜",
+    "base": "fox_sheet",
+    "variants": [
+     {
+      "object": "小狐狸",
+      "material": "上釉陶瓷",
+      "micro": "通体白瓷底上釉橘棕色，表面光滑有釉面高光，尾尖处釉色自然流淌渐变，局部细微开片纹，雨衣为明黄色釉"
+     },
+     {
+      "object": "小狐狸",
+      "material": "做旧黄铜",
+      "micro": "铸造黄铜，表面有细微划痕与手工锤痕，凸起处被磨亮露出金色，凹处氧化发暗带少量铜绿，雨衣为黄铜上明黄色珐琅"
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "name": "底图",
+     "kind": "image",
+     "required": true,
+     "note": "要换材质的物体"
+    },
+    {
+     "name": "目标材质",
+     "kind": "text",
+     "required": true,
+     "note": ""
+    },
+    {
+     "name": "材质参考图",
+     "kind": "image",
+     "required": false,
+     "note": "“材质同图2中的石雕”"
+    }
+   ],
+   "auto": [
+    [
+     "structure_keep",
+     "边缘结构相似度 ≥ 0.40"
+    ],
+    [
+     "judge",
+     "材质识别正确、微观特征出现几项、轮廓是否保持"
+    ]
+   ],
+   "evidence": [
+    [
+     "material",
+     "材质替换"
+    ],
+    [
+     "material",
+     "图生图改写"
+    ],
+    [
+     "material",
+     "软材质"
+    ],
+    [
+     "material",
+     "塑形材质"
+    ]
+   ]
+  },
+  {
+   "id": "mat.in-motion",
+   "dim": "material",
+   "title": "运动中的材质保持",
+   "when": "换材之后要动起来：毛绒不能变塑料、黏土要有定格感、布料要有垂坠。",
+   "target": [
+    "首中尾帧材质一致",
+    "材质对受力有正确反应（毛绒受压凹陷回弹、黏土轻微抖动的定格感、布料垂坠）"
+   ],
+   "constraints": [
+    "动作描述里写材质反应：“毛毡耳朵被风吹得轻微弯折后回弹”",
+    "定格动画写“定格动画的轻微逐帧抖动感”"
+   ],
+   "deliverables": [
+    "5 秒视频"
+   ],
+   "human": [
+    "质感是否在运动中崩坏"
+   ],
+   "canvas": "asset.image → gen.i2v",
+   "libtv": "video · image2video",
+   "template": "{subject}{action}。全程保持{material}质感：{micro}。{response}",
+   "avoid": [
+    "运动幅度过大导致材质被模型“重画”"
+   ],
+   "executor": "i2v",
+   "cost": "¥4.03 / 5 秒",
+   "test": null,
+   "inputs": [
+    {
+     "name": "换材后的首帧",
+     "kind": "image",
+     "required": true,
+     "note": ""
+    },
+    {
+     "name": "动作",
+     "kind": "text",
+     "required": true,
+     "note": ""
+    }
+   ],
+   "auto": [
+    [
+     "judge",
+     "首 / 中 / 尾帧材质一致性"
+    ]
+   ],
+   "evidence": [
+    [
+     "material",
+     "软材质"
+    ],
+    [
+     "motion",
+     "次级运动"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "format": "真人口播开场+屏幕录制/像素绘制过程+成品展示的竖屏分步教程短视频，用粗体大写字幕与像素风UI叠加",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "结果钩子（HOW TO CREATE THIS? 真人与成品对照）→ 起点说明 → 3步操作（剪影/配色/识别细节）→ 缩小检查 → 金句收尾；槽位：{最终成果}、{素材来源}、{步骤1}、{步骤2}、{步骤3}、{检查标准}、{收尾金句}",
+ "beats": [
+  {
+   "name": "钩子：成果对照",
+   "purpose": "用真人照片与像素头像同框，立刻展示可获得的个性化结果并制造好奇",
+   "script_rule": "一句第二人称问句，点出'像你本人'的游戏头像，紧接一句起点引导",
+   "visual_rule": "中近景真人正面居中，暖橙窗帘背景；下方或旁边嵌入同款像素头像、PLAYER 1标签、在线状态点；黑色横条粗体大写标题HOW TO CREATE THIS?配红色爆炸星"
+  },
+  {
+   "name": "步骤演示：像素绘制过程",
+   "purpose": "用屏幕录制逐步演示从参考照到64×64像素头像的画法",
+   "script_rule": "按顺序给3个短指令：先勾剪影、再定小色板、最后加一个可识别细节；每步说明关注点（头发与脸型轮廓、分区易辨、眼镜/发型/专属色）",
+   "visual_rule": "像素绘图软件全屏录屏，蓝色背景，显示avatar.png、64×64、高缩放比例、工具栏与色板；上方小窗画中画显示参考人物；粗体大写步骤字幕叠加在参考窗中央；像素块随讲解逐步成形"
+  },
+  {
+   "name": "检查与成品展示",
+   "purpose": "给出验收标准并定格展示成品，强化'少量像素=专属角色'",
+   "script_rule": "先给检查动作（缩小看）与判断标准（小尺寸仍清晰），再用两个超短短语金句收尾",
+   "visual_rule": "近景静态展示完成像素头像，突出标志性发型/胡须/服饰/配饰；蓝色像素背景外衬黑色边框；结尾可配游戏升级/金币音效"
+  }
+ ],
+ "script_rules": [
+  "全程第二人称you/your指导性口吻，热情但简洁",
+  "句子短，多为祈使句：First... Then... Add... Zoom out...",
+  "步骤控制在3个核心动作，每步1-2句，先说动作再说关注点",
+  "钩子用问句，结尾用2个名词短语金句（A few pixels. Your own character.），不硬喊关注",
+  "总词数约75-85词，留足画面演示时间",
+  "避免专业术语堆砌，用block in、palette、reads small等通俗说法"
+ ],
+ "words_per_minute": 130,
+ "target_duration_s": 37,
+ "editing": {
+  "avg_shot_s": 12.3,
+  "cut_rule": "少切镜，按'钩子→长段屏幕演示→成品'三段式；演示段内靠像素绘制进度与字幕变化推进而非硬切",
+  "transitions": "硬切为主；真人到屏幕录制为直接分屏/画中画切换，成品段定格"
+ },
+ "camera": "景别：中近景（真人）、插入特写（屏幕）、近景（成品）；机位：平视固定；全程无运镜",
+ "character_usage": "角色仅在开场真人出镜约21%，中近景正视镜头、平静表情、不换装不换场景；其余时间以参考小窗和像素化形象出现，贯穿全片作为绘制对象与最终成品",
+ "settings": [
+  "室内暖橙色垂帘房间（串灯、绿植）",
+  "像素绘图软件屏幕界面（蓝色背景、工具栏、色板）",
+  "纯蓝色像素数字背景（成品展示）"
+ ],
+ "lighting_palette": "真人段：正面柔光、暖橙环境光、暖色温、面部均匀；屏幕段：高对比平面屏幕光、蓝色环境色；成品段：模拟正面平光、高饱和数字色块；整体暖橙+电子蓝对比",
+ "medium": "混合（真人实拍+屏幕录制+2D像素动画）",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线大写，黑色横条/半透明底板，关键步骤居中叠加；像素成品处用像素风字体；无描边、无emoji、无逐词高亮",
+  "density": "每屏3-6个词，短句成组出现"
+ },
+ "graphics": {
+  "present": true,
+  "style": "黑色横条标题板+红色爆炸星贴纸；像素风UI：蓝色圆形头像、绿色在线点、PLAYER 1像素字、COLOR标签、黑色外框；软件界面原生元素（色板、缩放比例、预览标签）；集中出现在钩子与演示段"
+ },
+ "audio": {
+  "voice": "青年男性，英语，热情且具指导性，语速适中，旁白感",
+  "music": "欢快的电子/芯片音乐（chiptune），节奏轻快贯穿全片",
+  "sfx": "结尾游戏音效（金币/升级声），其余段落极简"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up portrait of {character} facing camera with neutral expression, warm orange curtain background with hanging plant and string lights, soft frontal warm lighting; below the frame a matching 64x64 pixel-art avatar of the same person with PLAYER 1 label and green online dot, vertical 9:16, mixed live-action and pixel UI overlay",
+  "video": "Static medium close-up, eye-level, locked-off tripod shot of {character} looking straight into camera, calm expression, delivering the line '{line}'; warm orange curtain and plant backdrop, soft frontal key with warm ambient glow, subtle blue fill; bold uppercase caption on black bar lower third with red burst sticker, vertical 9:16, no camera movement",
+  "negative": "no camera shake, no fast zooms, no realistic gore, no cluttered background, no small unreadable text, no watermarks, no distorted hands, no mismatched face between person and pixel avatar"
+ },
+ "higgsfield_transfer": "保留：竖屏、HOW TO CREATE THIS钩子+红爆星、真人与成果对照、粗体大写字幕、分步教程、电子乐与游戏音效。改：7镜压成3镜，3D滑板换成像素头像绘制录屏，红光冷蓝改为暖橙柔光，步骤从工具流改为画法教学。",
+ "difficulty": "medium — 难点在64×64像素头像与本人特征一致（发型/胡须/配饰）、屏幕录制的逐块绘制进度与旁白同步，以及真人与像素形象的相似度匹配",
+ "_id": "new-27-10-004-pixel-avatar",
+ "_kind": "presets",
+ "_source": {
+  "title": "Pixel Avatar",
+  "title_zh": "像素头像",
+  "description": "A colorful tutorial that turns a portrait into a pixel art avatar.",
+  "views": 176160,
+  "likes": 10854,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 36.9s, 7 镜, 平均 5.28s/镜, 9.7 切/分",
+  "generated": "600x1066, 37.0s, 3 镜, 平均 12.32s/镜, 3.2 切/分"
+ },
+ "_preset": {
+  "title": "Pixel Avatar",
+  "title_zh": "像素头像",
+  "description": "A colorful tutorial that turns a portrait into a pixel art avatar.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 176160,
+  "likes": 10854,
+  "recreates": 0,
+  "duration_seconds": 36.959,
+  "has_script": false
+ }
+}

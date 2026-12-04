@@ -1,0 +1,96 @@
+{
+ "format": "真人口播+三列分类UI叠加+底部黄色粗体字幕 的习惯/行为分类判定教育短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "开场抛出主题→逐条以「行为名？」提问→立即判定为有害/无影响/有帮助并给一句理由→结尾关注CTA；槽位为主题、各分类下的行为条目、判定结论与简短解释",
+ "beats": [
+  {
+   "name": "开场钩子",
+   "purpose": "用一个常见行为提问抓住注意力，并让顶部三分类框架建立预期",
+   "script_rule": "用一个与主题相关的高频行为做短问句，不先给背景",
+   "visual_rule": "固定中近景人物出镜，顶部已显示红/黄/绿三列分类标签，底部出现问题字幕"
+  },
+  {
+   "name": "逐条判定",
+   "purpose": "把多个行为快速归入三类，并用通俗理由纠正误解或强化建议",
+   "script_rule": "每条先说「行为？」，再用1-2句给出判定和原因；条目长短交错，优先选择观众有分歧的习惯",
+   "visual_rule": "人物基本不动，图形按当前条目在对应分类栏下切换图标/占位块；人物身前可叠加当前主题大图标"
+  },
+  {
+   "name": "结尾CTA",
+   "purpose": "把关注动作也纳入同一套三分类判定，形成轻松收束并引导关注",
+   "script_rule": "问「关注本页？」一类元问题，给强烈推荐结论，再说明更新频率/内容价值",
+   "visual_rule": "保持同一人物、场景和字幕样式，可用对应正向图标收尾"
+  }
+ ],
+ "script_rules": [
+  "全程用第二人称或直接建议口吻，像朋友快速解释，不讲大段理论",
+  "每条必须先抛出名词或短问句，再立刻给明确判定：有害、几乎无影响、建议做",
+  "单句尽量短，多在5-14秒内完成一条；理由控制在1-2句",
+  "条目数量约8-12个，三类都要覆盖，顺序可在反常识与共识建议间交替",
+  "允许使用口语化强调词，但不要复杂术语；必要时给条件或例外",
+  "结尾必须有follow/subscribe类CTA，并承诺持续更新同主题内容"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 75,
+ "editing": {
+  "avg_shot_s": 74.6,
+  "cut_rule": "全片几乎不切镜，依靠顶部UI图标切换、字幕更新和局部图形变化完成段落转换",
+  "transitions": "无明显转场；图形直接替换或淡入淡出，人物镜头持续"
+ },
+ "camera": "中近景、平视、固定机位，人物位于画面中央或略偏一侧，全程无运镜",
+ "character_usage": "角色全程出镜，约占画面90%以上；中近景，成片可看向镜头或略偏侧作讲述/对话感；不换装、不换场景，靠叠加图形承载内容变化",
+ "settings": [
+  "夜间居家房间",
+  "书房或卧室角落",
+  "背景有台灯、书架/置物柜、绿植、木门等生活道具"
+ ],
+ "lighting_palette": "暖黄色台灯柔光作为侧主光，环境偏暗，暗部柔和，整体温暖、低对比、夜间居家氛围",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "无衬线粗体；底部字幕为亮黄色、带黑色描边，居中偏下；顶部分类标签为红底白字、金黄底白字、绿底白字；英文成片无逐词高亮",
+  "density": "每屏约4-10个词，随口播逐句更新"
+ },
+ "graphics": {
+  "present": true,
+  "style": "竖屏顶部固定三列分类UI，竖线分隔，圆角图标和灰色占位方块；当前条目在对应栏位切换图标；人物身前叠加大号白色圆角主题图标。图形扁平、简洁、高饱和分类色，在每条判定时出现或更新"
+ },
+ "audio": {
+  "voice": "单人年轻口播为主，也可做成一男一女自然对话；语速中等，语气平和、建议性、像日常解释",
+  "music": "轻快Lo-fi、轻柔电子或钢琴背景乐，音量低不压人声",
+  "sfx": "基本无音效，可不加或仅用极轻UI提示音"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 realistic talking-head video frame, {character}, sitting in a cozy home study at night, {action}, warm table lamp from the side, bookshelf and plant in the dark background, soft warm cinematic lighting, medium close-up, eye-level, static camera, with three bold category UI bars overlaid at the top: red, gold, and green, yellow subtitles near the bottom, photorealistic, high detail",
+  "video": "Medium close-up, eye-level, locked-off static shot of {character} in a warm dim home study at night, naturally speaking the line: {line}. Calm advisory expression, subtle hand gestures, soft warm side light from a table lamp, shallow background with bookshelf and plant. Keep one continuous realistic take, stable framing, natural lip movement, cozy cinematic lighting, vertical 9:16.",
+  "negative": "不要切换场景、不要运镜、不要夸张表演、不要卡通脸、不要多余肢体、不要过曝、不要冷色强光、不要复杂转场、不要文字乱码、不要手指畸形、不要遮挡嘴部"
+ },
+ "higgsfield_transfer": "保留固定中近景、夜间暖光、三列红黄绿分类UI、黄字幕和逐条判定口播；角色、语言、主题及图标改为手机电池习惯。",
+ "difficulty": "medium — 单镜头人物生成不难，难点是稳定口型、粤语/英语自然语速，以及顶部分类UI与字幕、图标节奏的后期对齐。",
+ "_id": "new-27-10-89-phone-battery-habits",
+ "_kind": "presets",
+ "_source": {
+  "title": "Phone Battery Habits",
+  "title_zh": "手机电池使用习惯",
+  "description": "A quick phone battery habits explainer with graphic comparisons.",
+  "views": 228766,
+  "likes": 5217,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 73.3s, 1 镜, 平均 73.35s/镜, 0.0 切/分",
+  "generated": "600x1066, 74.6s, 1 镜, 平均 74.64s/镜, 0.0 切/分"
+ },
+ "_preset": {
+  "title": "Phone Battery Habits",
+  "title_zh": "手机电池使用习惯",
+  "description": "A quick phone battery habits explainer with graphic comparisons.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 228766,
+  "likes": 5217,
+  "recreates": 5,
+  "duration_seconds": 74.626,
+  "has_script": false
+ }
+}

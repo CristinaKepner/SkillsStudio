@@ -1,0 +1,292 @@
+{
+  "schema": "sslab.catalog/1",
+  "built": "2026-12-04",
+  "packs": [
+    {
+      "id": "craft",
+      "title": {
+        "zh": "工艺技能（构图 / 镜头 / 光照 / 材质 / 运动 / 时序 / 转场）",
+        "en": "Craft skills (composition, camera, light, material, motion, timing, transitions)"
+      }
+    },
+    {
+      "id": "genre",
+      "title": {
+        "zh": "题材工作流（旅行 vlog、MV）",
+        "en": "Genre workflows (travel vlog, music video)"
+      }
+    },
+    {
+      "id": "genre-drafts",
+      "title": {
+        "zh": "题材技能草稿（13 个聚类）",
+        "en": "Genre skill drafts (13 clusters)"
+      }
+    },
+    {
+      "id": "templates",
+      "title": {
+        "zh": "模板引擎（短视频模板迁移、叙事短片拉片）",
+        "en": "Template engines (short-form restyle, narrative film breakdown)"
+      }
+    },
+    {
+      "id": "tools",
+      "title": {
+        "zh": "工具技能（技能推荐与安装）",
+        "en": "Tool skills (skill advisor)"
+      }
+    },
+    {
+      "id": "playbook",
+      "title": {
+        "zh": "导演手册（149 条规则）",
+        "en": "Director playbook (149 rules)"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "craft-camera",
+      "pack": "craft",
+      "name": "craft-camera",
+      "path": "skills/craft/craft-camera",
+      "description": "镜头：单一运镜与一镜到底。一个镜头只做一种主运镜，起止景别写清；需要空间连续时用一镜到底，用摄影机移动而不是剪辑改变景别。运镜放在 ctl.camera，提示词只写主体与动作。 用户在规划或制作 AI 视频时涉及镜头（运镜、推镜、拉镜、摇镜、跟拍、环绕、升降、航拍、一镜到底、长镜头、手持、固定镜头、焦段、景深）就使用；给出任务卡（输入素材 / 目标效果 / 技术约束 / 交付标准）、MOSS 画布配方、提示词模板、LibTV 优质画布范例和自动验收。",
+      "files": 6,
+      "installable": true
+    },
+    {
+      "id": "craft-composition",
+      "pack": "craft",
+      "name": "craft-composition",
+      "path": "skills/craft/craft-composition",
+      "description": "构图：分层定场与多机位覆盖。把“好看”拆成可检查的构图决定：景别、机位角度、构图法、前中后三层、主体所在九宫格区域、留白方向；并在同一空间里出一组不越轴的机位图，供后续镜头当首帧。 用户在规划或制作 AI 视频时涉及构图（构图、定场、景别、机位、三分法、对称、对角线、留白、前景、纵深、层次、站位、九宫格、多机位）就使用；给出任务卡（输入素材 / 目标效果 / 技术约束 / 交付标准）、MOSS 画布配方、提示词模板、LibTV 优质画布范例和自动验收。",
+      "files": 3,
+      "installable": true
+    },
+    {
+      "id": "craft-kit",
+      "pack": "craft",
+      "name": "craft-kit",
+      "path": "skills/craft/craft-kit",
+      "description": "工艺技能（craft-composition / camera / lighting / material / motion / timing / transition）的执行与验收引擎。要按某张工艺任务卡真正生成图片或视频、跑自动验收（切点、运镜方向、结构保持、光照变化、首尾帧匹配、运动能量、VLM 逐条验收），或导出运行轨迹时使用。只在用户批准花钱后加 --execute。",
+      "files": 4,
+      "installable": true
+    },
+    {
+      "id": "craft-lighting",
+      "pack": "craft",
+      "name": "craft-lighting",
+      "path": "skills/craft/craft-lighting",
+      "description": "光照：同底图改光与有出处的动态光。改光时只动“时间与光线”一个变量，结构、机位、构图以底图为准；布光写主光方位 / 色温 / 补光 / 轮廓光；画面里的光源（火、灯、屏幕、闪电）要真正照亮主体，并随光源变化同步明暗。 用户在规划或制作 AI 视频时涉及光照（光线、打光、布光、逆光、侧光、轮廓光、体积光、丁达尔、黄金时刻、夜景、改成夜晚、改光、色温、冷暖）就使用；给出任务卡（输入素材 / 目标效果 / 技术约束 / 交付标准）、MOSS 画布配方、提示词模板、LibTV 优质画布范例和自动验收。",
+      "files": 3,
+      "installable": true
+    },
+    {
+      "id": "craft-material",
+      "pack": "craft",
+      "name": "craft-material",
+      "path": "skills/craft/craft-material",
+      "description": "材质：保形换材与运动中的材质。材质替换保留轮廓与结构，只换表面；材质用看得见的微观特征来写（毛绒的纤维与毛茬、黏土的指纹与泥条、金属的划痕与反光），并写清它在运动和受力时的反应。 用户在规划或制作 AI 视频时涉及材质（材质、质感、毛绒、毛毡、黏土、粘土、陶瓷、玻璃、金属、木质、皮革、丝绸、针织、材质替换）就使用；给出任务卡（输入素材 / 目标效果 / 技术约束 / 交付标准）、MOSS 画布配方、提示词模板、LibTV 优质画布范例和自动验收。",
+      "files": 3,
+      "installable": true
+    },
+    {
+      "id": "craft-motion",
+      "pack": "craft",
+      "name": "craft-motion",
+      "path": "skills/craft/craft-motion",
+      "description": "运动：有重量的动作与次级运动。动作按“准备—蓄力—发力—命中/到位—受力—收势”分相写，每相一句；写重量、惯性和受力传导；主动作之外补一到两个滞后半拍的次级运动（衣摆、发梢、尾巴、环境）。 用户在规划或制作 AI 视频时涉及运动（动作、打斗、跳、奔跑、转身、物理、重量、惯性、受力、慢动作、飘动、衣摆、发丝、次级运动）就使用；给出任务卡（输入素材 / 目标效果 / 技术约束 / 交付标准）、MOSS 画布配方、提示词模板、LibTV 优质画布范例和自动验收。",
+      "files": 3,
+      "installable": true
+    },
+    {
+      "id": "craft-timing",
+      "pack": "craft",
+      "name": "craft-timing",
+      "path": "skills/craft/craft-timing",
+      "description": "时序编排：时间码多镜头与续写接力。一次生成里放多个镜头时，先写总时长，再按“【时间】起—止｜时长”逐镜写景别、运镜、动作和声音；每镜一个动作、不短于 1.5 秒。超过单次上限时用尾帧续写，并写明续镜锚点。 用户在规划或制作 AI 视频时涉及时序编排（分镜、时间码、镜头1、多镜头、时长、节奏、卡点、续写、延长、接着、15秒、30秒、镜头顺序、timing）就使用；给出任务卡（输入素材 / 目标效果 / 技术约束 / 交付标准）、MOSS 画布配方、提示词模板、LibTV 优质画布范例和自动验收。",
+      "files": 3,
+      "installable": true
+    },
+    {
+      "id": "craft-transition",
+      "pack": "craft",
+      "name": "craft-transition",
+      "path": "skills/craft/craft-transition",
+      "description": "转场：首尾帧转场与匹配剪辑。转场要有“载体”：遮挡物、光、形态相似的物体、穿入画面。可控做法是首尾帧生成（图1严格首帧、图2严格尾帧、一镜到底）和匹配剪辑（切点两侧景别、主体位置、运动方向一致）。 用户在规划或制作 AI 视频时涉及转场（转场、过渡、衔接、首尾帧、匹配剪辑、遮挡转场、变身、变形、穿越、无缝、叠化、transition、match cut、morph）就使用；给出任务卡（输入素材 / 目标效果 / 技术约束 / 交付标准）、MOSS 画布配方、提示词模板、LibTV 优质画布范例和自动验收。",
+      "files": 3,
+      "installable": true
+    },
+    {
+      "id": "music-video",
+      "pack": "genre",
+      "name": "music-video",
+      "path": "skills/genre/music-video",
+      "description": "生成 30 秒（或多段）的 MV / 致敬短片：人物设定图 → 场景图 → 人物入景关键帧 → 单段 30 秒多参考视频（画面与无人声配乐同时生成，镜头切点卡在节拍上，可多候选自动选优）→ 后期叠加片名。节点流程蒸馏自 LibTV Batch4 的 MV 聚类（63 个画布，赛事分位 0.66，全题材最高）。以真实人物为原型时，内置剪影 / 背影 / 手部呈现、不写真名、不出 Logo、不涉及私生活的约束。用户要做 MV、致敬片、纪念短片、品牌情绪片时使用。",
+      "files": 5,
+      "installable": true
+    },
+    {
+      "id": "travel-vlog",
+      "pack": "genre",
+      "name": "travel-vlog",
+      "path": "skills/genre/travel-vlog",
+      "description": "生成“角色去真实城市打卡”的旅行 vlog（萌宠 / IP 吉祥物 / 真人，15–60 秒），节点工作流复刻 LibTV Batch4 赛事数据里的旅行 vlog 聚类：角色设定图 → 场景图 → 角色入景关键帧 → 15 秒时间码多参考视频 → 拼接。可切换画风（写实旅拍、毛绒微缩、手绘水彩、3D 动画、复古胶片、日系动画）。用户要做旅行 / 城市漫游 / 一日游 / 探店 vlog、文旅宣传短片，或想要“像 LibTV 上那种小猫游城市”的视频时使用。",
+      "files": 13,
+      "installable": true
+    },
+    {
+      "id": "action-fight",
+      "pack": "genre-drafts",
+      "name": "action-fight",
+      "path": "skills/genre-drafts/action-fight",
+      "description": "（草稿）动作/战斗类短片的生成技能，蒸馏自 LibTV Batch4 中 124 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+      "files": 2,
+      "installable": true
+    },
+    {
+      "id": "brand-tvc",
+      "pack": "genre-drafts",
+      "name": "brand-tvc",
+      "path": "skills/genre-drafts/brand-tvc",
+      "description": "（草稿）品牌广告/TVC类短片的生成技能，蒸馏自 LibTV Batch4 中 131 个同题材画布；主流工作流为「资产精修：image2image 反复改图 → 多参考视频」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+      "files": 2,
+      "installable": true
+    },
+    {
+      "id": "comedy-sketch",
+      "pack": "genre-drafts",
+      "name": "comedy-sketch",
+      "path": "skills/genre-drafts/comedy-sketch",
+      "description": "（草稿）喜剧/段子类短片的生成技能，蒸馏自 LibTV Batch4 中 103 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+      "files": 2,
+      "installable": true
+    },
+    {
+      "id": "drama-short",
+      "pack": "genre-drafts",
+      "name": "drama-short",
+      "path": "skills/genre-drafts/drama-short",
+      "description": "（草稿）剧情短片类短片的生成技能，蒸馏自 LibTV Batch4 中 265 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+      "files": 2,
+      "installable": true
+    },
+    {
+      "id": "emotional-art",
+      "pack": "genre-drafts",
+      "name": "emotional-art",
+      "path": "skills/genre-drafts/emotional-art",
+      "description": "（草稿）情感/文艺类短片的生成技能，蒸馏自 LibTV Batch4 中 94 个同题材画布；主流工作流为「资产精修：image2image 反复改图 → 多参考视频」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+      "files": 2,
+      "installable": true
+    },
+    {
+      "id": "fantasy-adventure",
+      "pack": "genre-drafts",
+      "name": "fantasy-adventure",
+      "path": "skills/genre-drafts/fantasy-adventure",
+      "description": "（草稿）奇幻冒险类短片的生成技能，蒸馏自 LibTV Batch4 中 257 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+      "files": 2,
+      "installable": true
+    },
+    {
+      "id": "game-fanfic",
+      "pack": "genre-drafts",
+      "name": "game-fanfic",
+      "path": "skills/genre-drafts/game-fanfic",
+      "description": "（草稿）游戏同人类短片的生成技能，蒸馏自 LibTV Batch4 中 266 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+      "files": 2,
+      "installable": true
+    },
+    {
+      "id": "guofeng-history",
+      "pack": "genre-drafts",
+      "name": "guofeng-history",
+      "path": "skills/genre-drafts/guofeng-history",
+      "description": "（草稿）历史文化/国风类短片的生成技能，蒸馏自 LibTV Batch4 中 139 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+      "files": 2,
+      "installable": true
+    },
+    {
+      "id": "ip-mascot-promo",
+      "pack": "genre-drafts",
+      "name": "ip-mascot-promo",
+      "path": "skills/genre-drafts/ip-mascot-promo",
+      "description": "（草稿）IP角色/吉祥物宣传类短片的生成技能，蒸馏自 LibTV Batch4 中 193 个同题材画布；主流工作流为「资产精修：image2image 反复改图 → 多参考视频」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+      "files": 2,
+      "installable": true
+    },
+    {
+      "id": "music-video",
+      "pack": "genre-drafts",
+      "name": "music-video",
+      "path": "skills/genre-drafts/music-video",
+      "description": "（草稿）MV/音乐类短片的生成技能，蒸馏自 LibTV Batch4 中 63 个同题材画布；主流工作流为「资产精修：image2image 反复改图 → 多参考视频」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+      "files": 2,
+      "installable": true
+    },
+    {
+      "id": "scifi",
+      "pack": "genre-drafts",
+      "name": "scifi",
+      "path": "skills/genre-drafts/scifi",
+      "description": "（草稿）科幻类短片的生成技能，蒸馏自 LibTV Batch4 中 122 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+      "files": 2,
+      "installable": true
+    },
+    {
+      "id": "series-drama",
+      "pack": "genre-drafts",
+      "name": "series-drama",
+      "path": "skills/genre-drafts/series-drama",
+      "description": "（草稿）系列短剧类短片的生成技能，蒸馏自 LibTV Batch4 中 143 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+      "files": 2,
+      "installable": true
+    },
+    {
+      "id": "suspense-horror",
+      "pack": "genre-drafts",
+      "name": "suspense-horror",
+      "path": "skills/genre-drafts/suspense-horror",
+      "description": "（草稿）悬疑/恐怖/惊悚类短片的生成技能，蒸馏自 LibTV Batch4 中 152 个同题材画布；主流工作流为「上传素材直出多参考视频（15s 时间码长提示词）」。尚无执行脚本，参照 travel-vlog 的 run.py 实现。",
+      "files": 2,
+      "installable": true
+    },
+    {
+      "id": "narrative-film",
+      "pack": "templates",
+      "name": "narrative-film",
+      "path": "skills/templates/narrative-film",
+      "description": "把一部 AI 叙事短片（如 Higgsfield AI 电影节作品《Where Letters Fall》）拆成「叙事模板卡」：幕结构、视角、母题、角色外观、视觉风格、剪辑和声音、可迁移的手法、逐镜拉片表加台词时间轴。可以逐镜重建，验证模板卡的还原度，也可以按同一模板为新 logline 规划分镜。用户想复刻、学习或改编某部 AI 短片的叙事和镜头语言时使用。",
+      "files": 130,
+      "installable": true
+    },
+    {
+      "id": "reel-restyle",
+      "pack": "templates",
+      "name": "reel-restyle",
+      "path": "skills/templates/reel-restyle",
+      "description": "按 Higgsfield Shorts Studio 的 92 个爆款短视频模板（口播、教程演示、旁白故事、清单体等，竖屏 15–60 秒）为新 topic 和角色生成短视频：脚本分镜 → Seedream 关键帧 → Seedance 2.5 → 听写对齐字幕 + 花字/标签/文字卡图形层。也能用预设自带的 topic、脚本和角色复刻，并与 Higgsfield 成片对比。用户想要「像某个爆款 Reels/TikTok 那样做一条」「用这个模板批量出片」「复刻 Higgsfield Shorts Studio 预设」，或要把同一 brief 套到多个短视频模板时使用。",
+      "files": 97,
+      "installable": true
+    },
+    {
+      "id": "skill-advisor",
+      "pack": "tools",
+      "name": "skill-advisor",
+      "path": "skills/tools/skill-advisor",
+      "description": "规划 AI 视频（短片、广告、MV、vlog、分镜、画布建图）时，先查有没有该装的创作技能。根据 brief 或规划识别构图、镜头、光照、材质、运动、时序编排、转场和题材，从技能目录推荐技能、给出理由、适用的任务卡和安装命令；只在用户同意后安装，并记录用户的选择。",
+      "files": 5,
+      "installable": true
+    },
+    {
+      "id": "director-playbook",
+      "pack": "playbook",
+      "name": "director-playbook",
+      "path": "skills/playbook/director-playbook",
+      "description": "AI 视频导演手册：149 条按七个维度（流程骨架、导演方法、视觉风格、题材形式、工种方法、检查门禁、特效模板）组织的生成式影视规则。规划或审查任何 AI 视频（广告、短剧、vlog、MV、解释片）时使用：先按需求选维度，再读对应 references 文件。 A 149-rule playbook for planning and reviewing AI-generated video, organised by workflow, director method, visual style, genre, craft role, QA gate and effect template.",
+      "files": 8
+    }
+  ]
+}

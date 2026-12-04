@@ -1,0 +1,714 @@
+{
+ "logline": "西非少年塞库在武装袭击与家庭困境中踏上地中海偷渡路，最终被大海吞没，以生命换取家人希望。",
+ "theme": "牺牲、亲情、非法移民的生存代价与失落的青春梦想",
+ "pov": "第三人称限制视角，主要跟随少年塞库，落水后穿插回忆与主观濒死幻象",
+ "structure": [
+  {
+   "act": "第一幕：威胁与家庭",
+   "t0": 0,
+   "t1": 181,
+   "beat": "广播预告武装威胁，展现塞库与母亲、弟妹的贫困生活，随后村庄遇袭，家人躲藏，外来车辆出现，黄色头巾暗示母亲遇难。",
+   "emotion": "安宁、不安、恐惧、丧失"
+  },
+  {
+   "act": "第二幕：离别与渡海",
+   "t0": 183.9,
+   "t1": 344.4,
+   "beat": "病童与护身符铺垫家庭责任，塞库向亲人承诺汇款，夜间登上充气艇，在饥渴、拥挤和黑暗中漂泊。",
+   "emotion": "不舍、压抑、疲惫、警觉"
+  },
+  {
+   "act": "第三幕：海难与回忆",
+   "t0": 345,
+   "t1": 417.1,
+   "beat": "风浪突袭，塞库落水，在水中挣扎；画面交错他教幼童游泳、母亲黄头巾、沉入深水等记忆与濒死意象。",
+   "emotion": "惊惶、窒息、温柔、绝望"
+  },
+  {
+   "act": "尾声：两个世界",
+   "t0": 417.1,
+   "t1": 482.9,
+   "beat": "阳光度假海滩上的女孩与游客世界短暂出现，随后进入片名、署名与“The End”，形成幸存者世界与遇难者命运的对照。",
+   "emotion": "恍惚、讽刺、哀伤、沉寂"
+  }
+ ],
+ "motifs": [
+  "门口与土墙：家园庇护，也象征威胁随时进入",
+  "浑浊河水与大海：从童年保护到致命试炼",
+  "黄色头巾：母亲、失去、记忆与随水飘散的亲情",
+  "绿色挂坠/绿衣幼童：家庭责任、守护与未完成的承诺",
+  "充气艇与黑暗海面：脆弱希望和孤立无援",
+  "强逆光与金色黄昏：短暂安宁、回忆美化及死亡召唤",
+  "黑场：暴力、时间压缩和生死段落分隔",
+  "下沉身体与气泡：濒死、牺牲和梦想沉没"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "塞库/少年主角",
+   "look": "Black West African teenage boy, lean build, short dark hair, red short-sleeve shirt in village scenes, dark blue jacket with red inner layer during the journey, barefoot early, wet clothes and life vest at sea"
+  },
+  {
+   "id": "c2",
+   "role": "母亲",
+   "look": "Black West African woman, white T-shirt or white clothing, distinctive yellow headscarf, gentle tired face, protective posture"
+  },
+  {
+   "id": "c3",
+   "role": "绿衣幼童/弟弟",
+   "look": "Black West African toddler, green short-sleeve shirt, small frame, looking up to the boy, often held or carried"
+  },
+  {
+   "id": "c4",
+   "role": "其他弟妹",
+   "look": "Black West African children in simple worn clothing, huddling together during the attack and boat crossing"
+  },
+  {
+   "id": "c5",
+   "role": "父亲或成年男性亲属",
+   "look": "Black West African man in dark coat, holding the yellow headscarf in a dim brick room, heavy grieving expression"
+  },
+  {
+   "id": "c6",
+   "role": "灰头巾女性",
+   "look": "Black West African woman in grey headscarf and white T-shirt, watching over a sick child and touching a green amulet"
+  },
+  {
+   "id": "c7",
+   "role": "船上偷渡者",
+   "look": "Black migrants in hooded jackets, orange or striped outerwear, life vests, wet fabric, exhausted and crowded in an inflatable boat"
+  },
+  {
+   "id": "c8",
+   "role": "海滩游客世界中的女孩",
+   "look": "Young curly-haired girl in magenta dress on a sunny resort beach, holding yellow fringed fabric"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "西非乡村土坯房与泥地院落，土墙、布帘、条纹床、晾衣绳和金属餐具"
+  },
+  {
+   "id": "l2",
+   "desc": "村边浑浊河流、浅滩、红树林、沙滩与旧独木舟，黄昏金色逆光"
+  },
+  {
+   "id": "l3",
+   "desc": "夜晚遇袭的土坯房内部，窗外爆炸橙白闪光，家人蜷缩墙下"
+  },
+  {
+   "id": "l4",
+   "desc": "村庄巷道与院落，阴天清晨，白色旧皮卡、水泥墙、棕榈树"
+  },
+  {
+   "id": "l5",
+   "desc": "简陋砖房室内，蓝衣物挂在墙边，成年男子凝视黄色头巾"
+  },
+  {
+   "id": "l6",
+   "desc": "病童所在的昏暗土褐色床边，护身符与柔和侧光"
+  },
+  {
+   "id": "l7",
+   "desc": "黄昏或黎明河滩，粉橙天空、浅滩、远处建筑与棕榈树"
+  },
+  {
+   "id": "l8",
+   "desc": "夜晚海岸与偷渡充气橡皮艇，冷白头灯逆光、防水行李袋和漆黑海面"
+  },
+  {
+   "id": "l9",
+   "desc": "地中海白天灰蒙海面与深夜远海，小船孤灯、波浪和雾气"
+  },
+  {
+   "id": "l10",
+   "desc": "幽暗水下空间，冷光从上方透射，气泡、黄色布料与下沉人物"
+  },
+  {
+   "id": "l11",
+   "desc": "阳光明媚的度假海滩，棕榈树、白色躺椅、遮阳伞和多层度假建筑"
+  },
+  {
+   "id": "l12",
+   "desc": "黑底标题卡片空间，用于片名、创作者署名与结束文字"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，16:9 横画幅",
+  "medium": "写实实拍感，手持纪实质感，少量平面文字卡片",
+  "lighting": "前半段以自然散射、暮色和暖黄人工光为主；袭击段用窗外橙白硬闪光；渡海段以高反差头灯、冷弱环境光和黑背景制造压迫；回忆段大量金色低角度逆光；水下为冷暗透射光",
+  "palette": "土棕、暗绿、红、黄、暖金主导家园回忆；冷灰、深蓝、黑主导渡海；结尾度假海滩转为明亮暖白与玫红",
+  "lens": "中景和中近景为主，混合远景建立孤立处境；浅景深用于近景焦虑，广角全景用于海难与环境压迫",
+  "texture": "低清数字影像、轻微颗粒、暗部噪点、手持晃动感、镜头光晕与高反差硬光"
+ },
+ "editing": {
+  "avg_shot_s": 14.2,
+  "rhythm": "前段长镜头缓慢铺垫家庭与威胁；袭击段以短切和黑场加速；渡海段在压抑长镜与灾难瞬间之间交替；落水后用现实、回忆、水下意象交叉蒙太奇；结尾转为静止卡片",
+  "transitions": "黑场转场、爆炸强光转场、水雾/落水主观镜头、现实与回忆的光影匹配、水下暗部衔接、黑底标题收束"
+ },
+ "sound": {
+  "narration": "无统一全知旁白；以广播、人物呼喊、法语对白和少量环境人声推进信息",
+  "music": "悲伤钢琴与弦乐铺底，袭击和海难段升级为紧张戏剧性管弦，回忆段轻柔忧伤，结尾留白或转为环境音",
+  "sfx": "广播声、水流与浪击、婴儿哭、咳嗽、呼吸、吞咽、口哨、车辆引擎、脚步、爆炸、倒塌、人群尖叫、拉链与衣物摩擦、水下气泡声"
+ },
+ "production_guess": "GPT Image 2.0 占比最高，主要用于生成一致性写实关键帧、角色造型与场景；Seedream 5.0 Pro 可能承担少量高质量静态图或标题/海报类画面；Seedance 2.5 用于将关键帧生成手持运动、登船、落水、水下沉没等视频镜头；Cinematic Video Editor 用于剪辑、黑场、字幕、调色、音效与音乐整合。动作迁移重点可能用在水中托举、登船拥挤、水下下沉和奔跑挣扎等连续性动作。",
+ "craft_lessons": [
+  "用广播先给威胁，避免直白展示暴力",
+  "家庭细节越具体，牺牲动机越有重量",
+  "黄色头巾做成贯穿道具，连接母亲与死亡",
+  "渡海戏以黑暗和局部光制造低成本压迫",
+  "落水后插入温暖回忆，比直接拍死亡更痛",
+  "黑场可承担暴力省略与时间跳跃",
+  "用度假海滩对照难民航线，强化世界割裂",
+  "中近景贴脸表演，远景负责呈现孤立无援"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "验证门口明暗对比、广播叙事和低成本建立威胁的能力"
+  },
+  {
+   "k": 2,
+   "why": "验证双角色关系、金色逆光和水面保护动作"
+  },
+  {
+   "k": 5,
+   "why": "验证群像蜷缩、窗外爆炸频闪与恐惧氛围"
+  },
+  {
+   "k": 13,
+   "why": "验证夜间接登船、强逆光、人群与道具调度"
+  },
+  {
+   "k": 17,
+   "why": "验证极低照度海上求生表演和紧张感"
+  },
+  {
+   "k": 20,
+   "why": "验证落水面部、湿衣、水波反光与生存危机"
+  },
+  {
+   "k": 24,
+   "why": "验证水下倒置人物、冷暗光线和濒死诗意"
+  },
+  {
+   "k": 26,
+   "why": "验证下沉身体、黄色布料飘移与气泡动效"
+  },
+  {
+   "k": 29,
+   "why": "验证强逆光远景、背人行走和情感象征"
+  },
+  {
+   "k": 31,
+   "why": "验证明亮度假海滩与前段难民世界的色调反差"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "Photorealistic cinematic still, West African teenage boy in [costume], [location], [action], emotional expression [emotion], naturalistic skin texture, handheld documentary realism, [time/lighting], strong contrast, muted earthy colors, 35mm lens, shallow depth of field, subtle film grain, 16:9, festival drama frame",
+  "video": "Handheld photorealistic video, continuous realistic movement, [character] performing [action] in [location], subtle camera shake, water/light interaction, natural facial performance, [lighting] shifting across the scene, documentary realism, no fantasy elements, cinematic color grade, 16:9",
+  "negative": "cartoon, anime, CGI look, plastic skin, oversaturated colors, extra limbs, distorted hands, duplicated faces, unmotivated camera movement, modern luxury objects in village, text artifacts, watermark, inconsistent costume, broken boat geometry"
+ },
+ "_id": "sekou",
+ "_kind": "films",
+ "_source": {
+  "title": "SÉKOU",
+  "title_zh": null,
+  "description": "A boy braves the deadly Mediterranean to save his family, trading his youth for a chance at hope in a story of sacrifice and lost dreams.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 482.9s, 34 镜, 平均 14.2s/镜, 4.1 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 45.188,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "土坯房敞开的门口，门内露出条纹床面，左侧垂着绿底黄花布帘",
+   "action": "屋内昏暗安静，门口外的土墙占据画面两侧，广播播报武装人员消息",
+   "setting": "西非乡村土坯民居门口，白天，天气不明",
+   "lighting": "门外自然散射光照亮土墙，屋内深暗，明暗对比强烈",
+   "palette": "土棕、暗绿、深黑",
+   "role": "钩子：用广播信息交代武装威胁逼近的背景"
+  },
+  {
+   "k": 2,
+   "t0": 45.188,
+   "t1": 70.254,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "穿红色短袖的黑人少年和穿绿色上衣的黑人幼童站在浑浊河水中",
+   "action": "少年在水中扶着幼童，幼童抬头仰望少年，像在学游泳或受安慰",
+   "setting": "村边河流/浅滩，黄昏，岸边有红树林与沙滩",
+   "lighting": "低角度金色逆光从右侧水面照来，柔和暖调，带镜头光晕",
+   "palette": "金棕、暖黄、红色、绿色",
+   "role": "情绪：建立少年与幼童的保护关系和短暂安宁"
+  },
+  {
+   "k": 3,
+   "t0": 70.254,
+   "t1": 85.988,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "红短袖黑人少年赤脚坐在土屋墙边，黄头巾白衣女子跪坐在地准备餐食，背景还有一名男孩",
+   "action": "少年低头沉默，女子掀开黑锅、摆放金属小碗，背景男孩站立",
+   "setting": "村庄土屋间的泥地院落，黄昏，晾衣绳挂着衣物",
+   "lighting": "柔和暮色自然光，低照度，整体偏冷紫与土棕",
+   "palette": "土棕、暗红、白色、黄色、蓝紫",
+   "role": "举例：展现贫困但有序的家庭日常生活"
+  },
+  {
+   "k": 4,
+   "t0": 85.988,
+   "t1": 104.088,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "前景黑暗中半张黑人少年的脸，背景虚化处是黄头巾女子和暖光灯具",
+   "action": "少年藏在阴影里注视前方，女子在夜色背景中忙碌",
+   "setting": "土屋门口或室内外交界处，夜晚",
+   "lighting": "暖黄色人工灯从下方/后方照亮背景，少年脸部大部分隐没，浅景深",
+   "palette": "深蓝、黑色、暖黄",
+   "role": "情绪：以隐蔽视角制造不安和威胁临近感"
+  },
+  {
+   "k": 5,
+   "t0": 104.088,
+   "t1": 110.954,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黄头巾白衣女子与多名黑人孩子挤坐在土坯墙下，红短袖少年在右侧搂住孩子",
+   "action": "女子捂住绿衣幼童的嘴，孩子们惊恐低头，少年亲吻/安抚身边孩子，窗外有强光闪烁",
+   "setting": "土坯房室内，夜晚，窗外出现爆炸或火光",
+   "lighting": "室内昏暗暖光，窗外强烈橙白闪光间歇性照亮墙面",
+   "palette": "土橙、暗红、黄色、黑色",
+   "role": "冲突升级：武装袭击发生，全家恐惧躲藏"
+  },
+  {
+   "k": 6,
+   "t0": 110.954,
+   "t1": 111.821,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黄头巾女子和挤在一起的孩子们坐在土坯墙下",
+   "action": "众人低头躲避，窗外火光骤然增强，人物保持静默",
+   "setting": "土坯房室内，夜晚，袭击持续",
+   "lighting": "窗外强烈橙白爆炸光占主导，室内暖暗，硬光与阴影明显",
+   "palette": "橙黄、土棕、白色、黑色",
+   "role": "情绪：用窗外强光强化袭击的危险"
+  },
+  {
+   "k": 7,
+   "t0": 111.821,
+   "t1": 135.888,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "黄头巾女子、绿衣幼童和其他孩子，右侧红短袖少年坐在墙边",
+   "action": "女子搂住孩子，有孩子哭泣，少年伸手安抚弟妹，众人蜷缩成一团",
+   "setting": "土坯房室内，夜晚",
+   "lighting": "昏暗暖橙色室内光，光线低柔，阴影浓重",
+   "palette": "暗红、土棕、黄色、黑色",
+   "role": "情绪：表现家人在暴力中的恐惧与彼此保护"
+  },
+  {
+   "k": 8,
+   "t0": 135.888,
+   "t1": 155.954,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "前景是红短袖黑人少年的背影和抬起的手，远处一名灰帽衫男子站在白色旧皮卡旁",
+   "action": "少年躲在墙角观察，远处男子手扶车门似乎准备上车或搜查",
+   "setting": "村庄巷道/院落，阴天清晨，周围是水泥墙、土屋和棕榈树",
+   "lighting": "阴天散射自然光，偏冷灰，光线平、反差低",
+   "palette": "灰色、白色、暗红、土棕",
+   "role": "悬念：少年近距离观察武装者或外来车辆"
+  },
+  {
+   "k": 9,
+   "t0": 155.954,
+   "t1": 181.021,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿深色外套的黑人男子站在砖墙室内，手里拿着黄色头巾",
+   "action": "男子低头翻看、抚摸黄色头巾，神情沉重",
+   "setting": "简陋砖房室内，白天或昏暗室内，墙边挂着蓝色衣物",
+   "lighting": "柔和弱光从侧面进入，室内偏暗，暖棕色调",
+   "palette": "深棕、黑色、黄色、蓝色",
+   "role": "转折/情绪：黄色头巾暗示女子遭遇不幸，男子面对失去"
+  },
+  {
+   "k": 10,
+   "t0": 181.021,
+   "t1": 183.921,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "纯黑画面，仅右上角保留电影节标识",
+   "action": "无人物动作，画面完全淡黑",
+   "setting": "无具体场景，时间不明",
+   "lighting": "无光源，全黑",
+   "palette": "黑色、暗金色",
+   "role": "转场/结尾：黑场收束情绪或进入下一叙事段落"
+  },
+  {
+   "k": 11,
+   "t0": 183.921,
+   "t1": 231.354,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴灰色头巾、穿白T恤的黑人女性与穿绿衣躺卧的黑人小孩",
+   "action": "女性俯身注视孩子，手触碰孩子掌心的绿色挂坠；孩子闭眼躺卧",
+   "setting": "室内土褐色墙面的床边，白天",
+   "lighting": "柔和暖调侧光，低照度",
+   "palette": "土褐、白、深绿、藏蓝",
+   "role": "情绪/铺垫：以母亲与病童、护身符建立离乡动机"
+  },
+  {
+   "k": 12,
+   "t0": 231.354,
+   "t1": 256.421,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "穿深蓝外套的黑人青年背对镜头，远处浅滩上站着白衣长裙女性，旁有两名男性",
+   "action": "青年双手拢在嘴边向远处女性呼喊，远处女性伫立水边",
+   "setting": "黄昏或黎明的河滩/海岸浅水区，天色粉橙，远处有建筑与棕榈树",
+   "lighting": "柔和低角度自然光，暖粉色天空",
+   "palette": "粉橙、深蓝、灰褐",
+   "role": "叙事：离别承诺，强化赴欧谋生与汇款的情感动机"
+  },
+  {
+   "k": 13,
+   "t0": 256.421,
+   "t1": 274.821,
+   "shot_size": "全景",
+   "angle": "平视偏俯",
+   "camera_guess": "手持",
+   "subject": "夜间登船的一群黑人，穿连帽外套、红色外套者，堆放彩色防水行李袋",
+   "action": "众人在强逆光下弯腰登上充气艇，整理行李与座位",
+   "setting": "夜晚岸边与充气橡皮艇旁，海面昏暗",
+   "lighting": "多盏强烈冷白头灯/车灯逆光，硬光，高反差",
+   "palette": "黑、冷白、灰、彩色行李点缀",
+   "role": "叙事推进：偷渡登船，制造危险紧张感"
+  },
+  {
+   "k": 14,
+   "t0": 274.821,
+   "t1": 281.488,
+   "shot_size": "中景",
+   "angle": "俯",
+   "camera_guess": "手持",
+   "subject": "穿深蓝外套红内搭的黑人青年坐在艇中，周围有穿黑、橙、条纹外套的人",
+   "action": "青年低头抱紧黄黑相间的衣物或袋子，其余人背对镜头俯身",
+   "setting": "夜晚充气艇内，四周漆黑",
+   "lighting": "微弱硬光从侧上方照亮人物，背景近乎全黑",
+   "palette": "黑、藏蓝、红、黄、橙",
+   "role": "情绪：主角登船后的不安与压抑"
+  },
+  {
+   "k": 15,
+   "t0": 281.488,
+   "t1": 283.121,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "几乎全黑的画面，仅右上角有标识",
+   "action": "无可辨识人物动作，画面被黑暗占据",
+   "setting": "夜晚/黑场过渡",
+   "lighting": "无可见主体光",
+   "palette": "黑色、暗金",
+   "role": "转场：黑场压缩时间或切换海上段落"
+  },
+  {
+   "k": 16,
+   "t0": 283.121,
+   "t1": 308.188,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "穿深蓝外套的黑人青年与穿黑色连帽衫的人紧挨在一起",
+   "action": "青年低头拧开或扶着透明塑料水瓶，连帽者闭眼靠在其肩上",
+   "setting": "白天阴天的海上船中，背景灰蒙海面",
+   "lighting": "阴天散射冷光，柔和无明显阴影",
+   "palette": "灰蓝、黑、藏蓝、红、黄",
+   "role": "情绪：海上漂泊中的疲惫、亲密与互相依靠"
+  },
+  {
+   "k": 17,
+   "t0": 308.188,
+   "t1": 344.354,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "穿深色连帽外套、黄黑救生衣的黑人青年",
+   "action": "青年在黑暗中紧抱充气艇浮筒，侧脸警觉地看向一侧",
+   "setting": "夜晚海上充气艇内",
+   "lighting": "极弱环境光，人物衣料被少量冷光照亮",
+   "palette": "黑、藏蓝、黄、灰白",
+   "role": "情绪/悬念：危险航程中的恐惧与求生"
+  },
+  {
+   "k": 18,
+   "t0": 344.354,
+   "t1": 344.954,
+   "shot_size": "大特写",
+   "angle": "主观",
+   "camera_guess": "固定",
+   "subject": "模糊的灰白色水雾/浪面充满画面",
+   "action": "无可辨识人物，画面呈现剧烈水花或被水淹没的主观视觉",
+   "setting": "海上，时间不明，疑似翻船或浪击瞬间",
+   "lighting": "柔和漫射冷白光",
+   "palette": "灰白、浅灰",
+   "role": "转场/冲击：以失焦水雾表现落水或灾难突发"
+  },
+  {
+   "k": 19,
+   "t0": 344.954,
+   "t1": 366.754,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑暗海面上的小型船只，船上有微弱灯光",
+   "action": "小船在夜色海面上行进或漂浮，灯光在远处晃动",
+   "setting": "深夜开阔海面，波浪起伏",
+   "lighting": "极暗环境中仅有船上小面积冷白光源",
+   "palette": "深青黑、暗灰、冷白",
+   "role": "叙事/危机：船在黑夜远海，凸显孤立无援"
+  },
+  {
+   "k": 20,
+   "t0": 366.754,
+   "t1": 376.554,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "穿深蓝外套、红色内搭的黑人青年落水解围，肩部以上露出水面",
+   "action": "青年在水中喘息，神情惊惶，目光望向前方",
+   "setting": "夜晚海水中，四周黑暗、水面有波纹反光",
+   "lighting": "微弱冷色侧光勾勒面部与湿衣，背景深黑",
+   "palette": "黑、深青、藏蓝、红",
+   "role": "高潮/情绪：主角落水，生存危机直接爆发"
+  },
+  {
+   "k": 21,
+   "t0": 376.554,
+   "t1": 380.221,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "水中的红衣黑人青年与绿衣幼童",
+   "action": "青年双手托住仰躺于水面的幼童，幼童抬头望向上方",
+   "setting": "浅水河滩，岸边有红树林，黄昏时分",
+   "lighting": "侧后方暖金色逆光，柔和夕照",
+   "palette": "暖金、红、绿、棕褐",
+   "role": "情绪"
+  },
+  {
+   "k": 22,
+   "t0": 380.221,
+   "t1": 388.054,
+   "shot_size": "大特写",
+   "angle": "俯拍",
+   "camera_guess": "固定",
+   "subject": "深色水面局部",
+   "action": "水面仅有细微波纹，画面大部分为暗部",
+   "setting": "水面，时间不明",
+   "lighting": "微弱冷调顶光，整体极暗",
+   "palette": "深蓝黑",
+   "role": "转场"
+  },
+  {
+   "k": 23,
+   "t0": 388.054,
+   "t1": 393.288,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "水中的红衣黑人青年与绿衣幼童",
+   "action": "青年在幼童身后举起一只张开的手掌，幼童望向前方",
+   "setting": "浅水河滩，岸边停着蓝白旧独木舟，黄昏逆光",
+   "lighting": "强烈暖金色逆光，带镜头光晕",
+   "palette": "暖金、红、绿、蓝白",
+   "role": "情绪"
+  },
+  {
+   "k": 24,
+   "t0": 393.288,
+   "t1": 396.488,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "水下倒置的黑人人物",
+   "action": "人物头朝下悬浮，双臂张开，外套敞开露出黄色内搭",
+   "setting": "幽暗水下",
+   "lighting": "上方透入的冷暗弱光",
+   "palette": "深蓝、藏青、黄",
+   "role": "情绪"
+  },
+  {
+   "k": 25,
+   "t0": 396.488,
+   "t1": 400.454,
+   "shot_size": "中景",
+   "angle": "仰拍",
+   "camera_guess": "手持",
+   "subject": "红衣黑人青年与绿衣幼童",
+   "action": "幼童仰头伸手抓向青年抬起的手臂，二人互动玩耍",
+   "setting": "村落泥土地，土坯房与树木旁，黄昏",
+   "lighting": "低角度暖金色夕照，柔和侧光",
+   "palette": "红、绿、土褐、暖金",
+   "role": "情绪"
+  },
+  {
+   "k": 26,
+   "t0": 400.454,
+   "t1": 403.154,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "水下下沉的黑人人物与飘起的黄色布料",
+   "action": "人物双腿朝上沉没，黄色衣料在水中舒展飘散，气泡上升",
+   "setting": "幽暗深水",
+   "lighting": "上方冷调微弱透射光",
+   "palette": "深蓝黑、明黄",
+   "role": "情绪"
+  },
+  {
+   "k": 27,
+   "t0": 403.154,
+   "t1": 408.254,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "裹黄色头巾、穿白T恤的黑人女性",
+   "action": "双手扶在脑后整理头巾，低头看向下方",
+   "setting": "村落户外，土坯房前，黄昏",
+   "lighting": "暖金色柔和夕照",
+   "palette": "黄、白、土褐",
+   "role": "情绪"
+  },
+  {
+   "k": 28,
+   "t0": 408.254,
+   "t1": 409.654,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "水下沉没的人物双腿与黄色布料",
+   "action": "人物继续下沉，黄色布料在水中大幅飘扬，气泡上浮",
+   "setting": "幽暗深水",
+   "lighting": "冷暗的上方透射光",
+   "palette": "深蓝、黄、黑",
+   "role": "情绪"
+  },
+  {
+   "k": 29,
+   "t0": 409.654,
+   "t1": 413.888,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "红衣黑人青年背着绿衣幼童",
+   "action": "青年背着幼童沿湖岸走向水面方向，幼童搂住青年",
+   "setting": "开阔湖边沙滩，日落时分",
+   "lighting": "正前方低角度暖金色落日，强逆光",
+   "palette": "暖金、红、绿、浅蓝",
+   "role": "情绪"
+  },
+  {
+   "k": 30,
+   "t0": 413.888,
+   "t1": 417.088,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "全黑画面",
+   "action": "无可见动作，画面完全暗下",
+   "setting": "黑场",
+   "lighting": "无",
+   "palette": "黑",
+   "role": "转场"
+  },
+  {
+   "k": 31,
+   "t0": 417.088,
+   "t1": 432.354,
+   "shot_size": "中景",
+   "angle": "低角度平视",
+   "camera_guess": "固定",
+   "subject": "海滩上的两名女性：左侧卷发小女孩穿玫红色连衣裙，双手举着黄色流苏织物；右侧成年女性穿黑色连体泳衣外搭白色衬衫，赤脚",
+   "action": "小女孩举起黄色织物遮挡身体，成年女性低头操作手机",
+   "setting": "滨海沙滩，岸边有棕榈树、白色躺椅、收起的遮阳伞和多层度假建筑，白天晴朗",
+   "lighting": "低角度暖金色日光，软硬适中，长投影，暖色温",
+   "palette": "沙滩米黄、海水浅蓝、玫红、明黄、白色",
+   "role": "情绪/场景铺垫"
+  },
+  {
+   "k": 32,
+   "t0": 432.354,
+   "t1": 445.954,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑底中央的白色片名文字",
+   "action": "无人物动作，片名静止显示",
+   "setting": "纯黑背景的片尾/标题卡片",
+   "lighting": "无实景光线，黑底白字",
+   "palette": "黑色、白色、金色",
+   "role": "标题/转场"
+  },
+  {
+   "k": 33,
+   "t0": 445.954,
+   "t1": 449.888,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑底中央的创作者署名文字",
+   "action": "无人物动作，署名静止显示",
+   "setting": "纯黑背景的片尾/制作信息卡片",
+   "lighting": "无实景光线，黑底白字",
+   "palette": "黑色、白色、金色",
+   "role": "制作署名"
+  },
+  {
+   "k": 34,
+   "t0": 449.888,
+   "t1": 482.921,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑底中央的结束文字",
+   "action": "无人物动作，结束标题静止显示",
+   "setting": "纯黑背景的片尾结束卡片",
+   "lighting": "无实景光线，黑底白字",
+   "palette": "黑色、白色、金色",
+   "role": "结尾收束"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   35
+  ],
+  "t0": 482.921,
+  "dist": [
+   87,
+   87,
+   21
+  ]
+ }
+}

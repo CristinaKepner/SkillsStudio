@@ -1,0 +1,118 @@
+{
+ "format": "拟人角色口播+关键词大字标题+实拍/信息图B-roll插入 的反常识科普教育短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识钩子（颠覆大众印象）→ 解释底层原因/目标差异 → 给出关键数据与风险点 → 操作清单/注意事项逐条展开 → 情绪升华金句收束；槽位：{反常识结论}、{原因对比}、{关键数字}、{N条行动项}、{守护价值金句}",
+ "beats": [
+  {
+   "name": "反常识钩子",
+   "purpose": "用颠覆认知的结论抓住注意力",
+   "script_rule": "第一句直接抛出与大众印象相反的事实，一句话内完成，口语化",
+   "visual_rule": "角色中近景正对镜头说话，配超大关键词压屏，昏暗办公室背景"
+  },
+  {
+   "name": "原因/目标对比",
+   "purpose": "解释为什么反常识成立，建立信任",
+   "script_rule": "用'因为目标不同'引出两方对比，人类vs兽医、消灭vs控制，句式对仗",
+   "visual_rule": "角色口播切入实拍B-roll对比卡片（医院冷调vs宠物暖调），圆角照片卡+纯色底板"
+  },
+  {
+   "name": "数据支撑论点",
+   "purpose": "用精确数字强化可信度",
+   "script_rule": "连续给出具体百分比/比例，剂量、耐受度、住院率，数字必须具体",
+   "visual_rule": "角色长镜口播+2D曲线图/显微画面等信息图插入，米白底蓝色图形"
+  },
+  {
+   "name": "风险信号与行动清单",
+   "purpose": "给观众可执行的判断标准和应对动作",
+   "script_rule": "用'看X、看X''超过X就打电话'的条件句，时间点、温度、次数全部量化",
+   "visual_rule": "黑白去色实拍B-roll表现症状（精神/食欲/发烧/流口水），角色穿插强调，关键词大字"
+  },
+  {
+   "name": "安全操作规范",
+   "purpose": "补充易被忽略的防护细节",
+   "script_rule": "编号清单（静脉3天/口服7天），明确禁忌人群和操作动作，指令式",
+   "visual_rule": "角色口播配编号文字，切入清洁操作实拍俯拍特写"
+  },
+  {
+   "name": "情绪升华金句",
+   "purpose": "回归情感价值，留下记忆点",
+   "script_rule": "用'所以'收束到最朴素的日常愿望（吃饭/散步/睡觉），点题'真正在守的东西'",
+   "visual_rule": "暖色户外实拍B-roll+蓝色卡片清单，回到角色手放胸前认真陈述，超大书法字点题"
+  }
+ ],
+ "script_rules": [
+  "全程第二人称'你/我們'对话感，旁白讲述，不出现角色自我介绍",
+  "句子短，每句一个信息点，口语化但信息密度高，关键数字必须精确（百分比、天数、温度、次数）",
+  "用对比句式制造张力：人類vs獸醫、消滅vs控制、印象vs實際",
+  "清单用编号或重复句式（看X、看X；超過X就X）",
+  "开头3秒内抛出反常识结论，结尾用'所以'引出情感金句，无CTA、不求关注",
+  "专业术语出现后立刻跟通俗解释或可观察信号"
+ ],
+ "words_per_minute": 235,
+ "target_duration_s": 54,
+ "editing": {
+  "avg_shot_s": 2.83,
+  "cut_rule": "口播长镜与B-roll快切交替：角色讲解用2-10s中长镜，列举/举例时切成0.5-2s的实拍或信息图短镜，关键词出现即切镜强调",
+  "transitions": "硬切为主，B-roll用圆角照片卡片+投影嵌入纯色底板的方式做图形化转场，无花哨特效"
+ },
+ "camera": {
+  "camera": "角色镜头固定机位、平视、中近景为主；B-roll含俯拍特写、大特写、正面平视、轻微跟拍，机位随内容切换；几乎无运镜，以固定镜头为主，仅一处居家宠物跟拍"
+ },
+ "character_usage": "拟人化{角色}约占全片40%-45%，始终中近景、正对镜头说话、配手势；在昏暗办公室同一场景，通过更换西装颜色（深色/红棕/棕色）和配饰（圆眼镜）区分段落；其余为实拍B-roll与2D信息图，角色不进入B-roll场景",
+ "settings": [
+  "昏暗办公室/工作室（电脑屏幕、置物架、台灯，夜间）",
+  "医院/宠物医院诊室（冷白灯光、输液架、诊疗台）",
+  "温馨居家客厅（沙发、落地窗、地毯、暖阳）",
+  "公园步道（傍晚暖色侧逆光）",
+  "极简纯色/米白色信息图背景"
+ ],
+ "lighting_palette": "角色段：低调照明，正面柔光打亮、背景压暗，暖肤色光混合冷色屏幕光；B-roll两极分化——温馨/健康场景用暖金色自然光高饱和，风险/症状场景统一黑白去色低反差；信息图用米白底均匀平光；图形卡片用高饱和蓝色全屏底板",
+ "medium": "混合（3D拟人角色 + 实拍B-roll + 2D信息图动画）",
+ "captions": {
+  "present": true,
+  "style": "繁体中文无衬线粗体，白色为主，关键词用超大号压屏；强调词用蓝色/红色；数字用手写风；结尾金句可用书法风格大字；无描边、无字幕底板，直接叠画面；位置多在画面下方或胸口居中",
+  "density": "每屏仅1-3个关键词（如'不會''目標''39℃''立刻找獸醫師'），不做逐字整句字幕，只打重点词"
+ },
+ "graphics": {
+  "present": true,
+  "style": "实拍素材以圆角竖版照片卡片+投影嵌入高饱和蓝/纯色全屏底板；2D蓝色曲线图、横轴刻度、显微画面用于解释数据；编号清单文字（1./2.）用衬线体灰白+红色高亮；图形出现在数据解释、对比、清单段落"
+ },
+ "audio": {
+  "voice": "成年女声（可随topic换），平静温和、条理清晰、带关怀感，语速中等偏快，单人旁白",
+  "music": "轻柔舒缓的钢琴与氛围配乐，温暖而略带严肃，贯穿全片",
+  "sfx": "无明显音效（不用原片的过渡呼啸声）"
+ },
+ "prompt_snippets": {
+  "keyframe": "Anthropomorphic {character} wearing a stylish tailored blazer over a dark t-shirt, centered medium close-up, facing camera directly, gesturing with one hand raised, sitting in a dim moody office at night with computer monitors and shelves in dark background, frontal soft key light with cool screen glow rim, cinematic low-key lighting, warm skin tones against deep shadows, 3D Pixar-style render, vertical 9:16, highly detailed fur, professional and sophisticated expression",
+  "video": "Medium close-up, locked-off static camera at eye level, anthropomorphic {character} in a stylish blazer speaking directly to camera while delivering the line: {line}. Subtle hand gestures for emphasis, natural mouth movement and blinking, faint monitor flicker in background, frontal soft warm light with cool rim from screens, shallow depth of field, dim office, 3D animated, vertical 9:16, smooth and stable",
+  "negative": "真人人脸, human face, 多余肢体, deformed paws, 卡通低幼风, 明亮高调背景, 镜头晃动, 快速变焦, 字幕乱码, 水印, 夸张搞笑表情, 鲜艳糖果色"
+ },
+ "higgsfield_transfer": "保留：口播+B-roll快切、关键词大字压屏、昏暗工作室、反常识→论点→清单→金句结构与约54秒节奏。改动：真人换3D拟人贵宾、英文换繁体中文、电子乐换温暖钢琴、男声明快换女声温和、新增黑白症状镜头与蓝色图形卡片。",
+ "difficulty": "medium — 难点在3D拟人狗头角色的跨镜一致性（西装变色、牙套、嘴型同步）、角色与实拍B-roll的色调统一，以及繁体关键词排版与图形卡片的精确还原",
+ "_id": "community-898ea0ec",
+ "_kind": "presets",
+ "_source": {
+  "title": "Sophisticated Poodle Talk",
+  "title_zh": "优雅贵宾犬演讲",
+  "description": "An anthropomorphic poodle in a stylish blazer delivers a professional presentation with dynamic text overlays and smooth scene transitions.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 52.8s, 22 镜, 平均 2.4s/镜, 23.9 切/分",
+  "generated": "600x1066, 53.8s, 19 镜, 平均 2.83s/镜, 20.1 切/分"
+ },
+ "_preset": {
+  "title": "Sophisticated Poodle Talk",
+  "title_zh": "优雅贵宾犬演讲",
+  "description": "An anthropomorphic poodle in a stylish blazer delivers a professional presentation with dynamic text overlays and smooth scene transitions.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 52,
+  "has_script": true
+ }
+}

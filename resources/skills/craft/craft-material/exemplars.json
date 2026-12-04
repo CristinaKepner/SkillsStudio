@@ -1,0 +1,282 @@
+{
+ "schema": "craft_exemplars/v1",
+ "skill": "craft-material",
+ "by_technique": {
+  "材质替换": [
+   {
+    "tech": "材质替换",
+    "event": "双十一毛茸茸节AI创作大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.9545454545,
+    "group": "风格测试2",
+    "libtv": "image · text2image",
+    "model": "mj-v8.2",
+    "moss_node": "gen.image",
+    "recipe": "输入机械键盘按键，要求将塑料外壳替换为兔毛、羊羔绒材质，控制生成毛茸茸的软萌效果",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/c282cf9fc61849878aedfab0fe45dc16/images/i-pgJb7mDwiD_221caf954b.png"
+    ]
+   },
+   {
+    "tech": "材质替换",
+    "event": "双十一毛茸茸节AI创作大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.7636363636,
+    "group": "分镜参考",
+    "libtv": "image · text2image",
+    "model": "mj-v8.2",
+    "moss_node": "gen.image",
+    "recipe": "将自动扶梯的金属台阶、硬质扶手替换为长绒、毛绒材质，保留扶梯原有结构与功能。",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/2413e755be3141c7b1f99277711fa863/images/i-0WSOKZK5Ha_e1eb6f5380.png",
+     "20261030/workflow_media/2413e755be3141c7b1f99277711fa863/images/i-0WSOKZK5Ha_0d9c1702f4.png"
+    ]
+   },
+   {
+    "tech": "材质替换",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9790575916,
+    "group": null,
+    "libtv": "image · image2image",
+    "model": "lib-image-2",
+    "moss_node": "gen.image",
+    "recipe": "输入防御塔护翼结构，要求将其材质替换为木、铜、黑铁、旧绳索，控制无现代科技感。",
+    "inputs": [
+     "20261030/workflow_media/032847e061614a978ca49ed2b12a380b/images/i-MZby39UOpm_493bd753d7.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/032847e061614a978ca49ed2b12a380b/images/i-ouxMyzJPcv_4be6ee9d56.png"
+    ]
+   },
+   {
+    "tech": "材质替换",
+    "event": "一场戏的诞生",
+    "tier": "A",
+    "star_pct_in_event": 0.8503649635,
+    "group": "ep01补充资产_v40_待审",
+    "libtv": "image · image2image",
+    "model": "nebula-ultra",
+    "moss_node": "gen.image",
+    "recipe": "保留手机外形、排版、保护壳等全部原有元素，仅将正面屏幕替换为未点亮的黑色玻璃，控制反光强度与前摄孔位置。",
+    "inputs": [
+     "20261030/workflow_media/6ab4bc253ba644a6b1e2fbe0e6e7fd1e/images/b5a6b9b7-7f6c-4ec3-a7c3-10eafaa20fd8_b9a5a56ac7.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/6ab4bc253ba644a6b1e2fbe0e6e7fd1e/images/dda91768-8638-45b1-9f9c-9dff3fe24163_85fa4fa0ed.png"
+    ]
+   }
+  ],
+  "图生图改写": [
+   {
+    "tech": "图生图改写",
+    "event": "双十一毛茸茸节AI创作大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.9545454545,
+    "group": "主场景",
+    "libtv": "image · image2image",
+    "model": "doubao-seedream-5-0-pro",
+    "moss_node": "gen.image",
+    "recipe": "输入原图，将右侧藤椅的材质替换为毛茸茸材质，保留整体光影色调质感不变。",
+    "inputs": [
+     "20261030/workflow_media/d50c3486c1204872a5d5cdfbf92c219a/images/i-69zCv4cUx3_4a936c6bb1.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/d50c3486c1204872a5d5cdfbf92c219a/images/i-bve2xDKAaz_dbcdce238d.png"
+    ]
+   },
+   {
+    "tech": "图生图改写",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9790575916,
+    "group": null,
+    "libtv": "image · image2image",
+    "model": "lib-image-2",
+    "moss_node": "gen.image",
+    "recipe": "以输入图为基础，将原结构的材质替换为木、铜、黑铁、旧绳索，保留古风机关塔结构",
+    "inputs": [
+     "20261030/workflow_media/032847e061614a978ca49ed2b12a380b/images/i-MZby39UOpm_493bd753d7.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/032847e061614a978ca49ed2b12a380b/images/i-ouxMyzJPcv_4be6ee9d56.png"
+    ]
+   },
+   {
+    "tech": "图生图改写",
+    "event": "一场戏的诞生",
+    "tier": "A",
+    "star_pct_in_event": 0.697080292,
+    "group": null,
+    "libtv": "image · image2image",
+    "model": "lib-image-2",
+    "moss_node": "gen.image",
+    "recipe": "输入带红框的logo图，仅替换红框内logo为白色贴纸材质，其余保持不变",
+    "inputs": [
+     "20261030/workflow_media/b680bc91db084f56aee2f09312b27148/images/i-ZzN2JlJmzN_8a2fb0bcd9.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/b680bc91db084f56aee2f09312b27148/images/i-lD1S8E9VKE_c867d8aacc.png"
+    ]
+   },
+   {
+    "tech": "图生图改写",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.8102094241,
+    "group": "场景资产",
+    "libtv": "image · image2image",
+    "model": "doubao-seedream-5-0-pro",
+    "moss_node": "gen.image",
+    "recipe": "以输入图为基底，要求保留石材、金属的原有结构，强化风化、积尘、磨损等材质细节，控制蓝光仅局限于细部。",
+    "inputs": [
+     "20261030/workflow_media/d3aec8e985c94186922bbe93d5bea47a/images/i-VjQFzc42CH_6ebd38c4cf.webp",
+     "20261030/workflow_media/d3aec8e985c94186922bbe93d5bea47a/images/i-OWkGFwundc_5c4dcd436b.webp"
+    ],
+    "outputs": [
+     "20261030/workflow_media/d3aec8e985c94186922bbe93d5bea47a/images/i-vZCdn7GOSy_b92cbdf710.png",
+     "20261030/workflow_media/d3aec8e985c94186922bbe93d5bea47a/images/i-vZCdn7GOSy_f343336c2e.png"
+    ]
+   }
+  ],
+  "软材质": [
+   {
+    "tech": "软材质",
+    "event": "双十一毛茸茸节AI创作大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.9545454545,
+    "group": "视频2",
+    "libtv": "video · mixed2video",
+    "model": "wanx3.0",
+    "moss_node": "gen.i2v",
+    "recipe": "输入指定场景画面，要求将建筑、天使、鸽群等元素统一替换为针织毛线软材质，保持场景叙事逻辑不变。",
+    "inputs": [
+     "20261030/workflow_media/c282cf9fc61849878aedfab0fe45dc16/images/i-XepFmguS7F_f1b52cab2b.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/c282cf9fc61849878aedfab0fe45dc16/videos/v-ctvtne0LtW_7336cffa65.mp4"
+    ]
+   },
+   {
+    "tech": "软材质",
+    "event": "一场戏的诞生",
+    "tier": "A",
+    "star_pct_in_event": 0.9416058394,
+    "group": "赌场大厅场景搭建",
+    "libtv": "image · text2image",
+    "model": "mj-v8.2",
+    "moss_node": "gen.image",
+    "recipe": "输入近未来赌场大厅场景，指定赌桌台面为深炭灰色毛毡软质材质，控制整体冷灰调无金属光泽。",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/0b2627f1b097480981cb85add5e25a8f/images/i-MqgAB5KVqA_57d5b08f34.png",
+     "20261030/workflow_media/0b2627f1b097480981cb85add5e25a8f/images/i-MqgAB5KVqA_efe09ff13a.png"
+    ]
+   },
+   {
+    "tech": "软材质",
+    "event": "双十一毛茸茸节AI创作大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.8090909091,
+    "group": "封面",
+    "libtv": "image · text2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "输入纯白背景标题字需求，指定长绒马海毛、羊毛毡软质材质，控制绒毛细节与双色渐变效果",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/9ac6aefd179645788067ade8c2be35c9/images/i-ek7qcqk45pu7_3afc734b2e.png"
+    ]
+   },
+   {
+    "tech": "软材质",
+    "event": "双十一毛茸茸节AI创作大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.6181818182,
+    "group": "角色组",
+    "libtv": "image · image2image",
+    "model": "doubao-seedream-5-0-pro",
+    "moss_node": "gen.image",
+    "recipe": "指定毛绒的底绒、毛长、毛尖形态与触感，明确排除粗硬毛、鬃毛等不符合软质的特征",
+    "inputs": [
+     "20261030/workflow_media/b0d182aa09b64cffb66e43dbb00bca82/images/i-f2HCGVNF18_98c7c91649.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/b0d182aa09b64cffb66e43dbb00bca82/images/i-T5H0MsPiJS_5f8ec8a3e9.png"
+    ]
+   }
+  ],
+  "塑形材质": [
+   {
+    "tech": "塑形材质",
+    "event": "一场戏的诞生",
+    "tier": "A",
+    "star_pct_in_event": 0.9416058394,
+    "group": "餐厅场景图搭建",
+    "libtv": "image · text2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "输入近未来极简餐厅场景需求，用微水泥塑造连续曲面墙体，控制空间流畅过渡与极简质感。",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/0b2627f1b097480981cb85add5e25a8f/images/i-oiAE0S1PWY_dc8a273c53.png",
+     "20261030/workflow_media/0b2627f1b097480981cb85add5e25a8f/images/i-oiAE0S1PWY_fded4583b4.png"
+    ]
+   },
+   {
+    "tech": "塑形材质",
+    "event": "百变雪王杯AI创意大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.8873517787,
+    "group": "资产生成",
+    "libtv": "image · image2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "输入雪王IP形象，指定身体为哑光粘土材质，生成3D风格三视图",
+    "inputs": [
+     "20261030/workflow_media/440bc3e824394f00ab5d42f9f81375bb/images/i-UhzzlMOgZ1_35554f1646.jpg"
+    ],
+    "outputs": [
+     "20261030/workflow_media/440bc3e824394f00ab5d42f9f81375bb/images/i-7bt6PCwXQ7_036737d98a.png"
+    ]
+   },
+   {
+    "tech": "塑形材质",
+    "event": "双十一毛茸茸节AI创作大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.9545454545,
+    "group": "第五段：康拉德·洛伦兹学家奇幻演示讲解（场景是文生的）",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "以羊毛毡为核心塑形材质，要求保留纤维、哑光起绒、毡化接缝等手工质感，适配定格动画风格。",
+    "inputs": [
+     "20261030/workflow_media/d50c3486c1204872a5d5cdfbf92c219a/images/i-Bz0KOcG7kR_8cd369ecfc.png",
+     "20261030/workflow_media/d50c3486c1204872a5d5cdfbf92c219a/images/i-bYmcfc6MlN_b0fa83f6ec.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/d50c3486c1204872a5d5cdfbf92c219a/videos/v-8bwuu847cmrp_dd05c3e8eb.mp4"
+    ]
+   },
+   {
+    "tech": "塑形材质",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.8769633508,
+    "group": null,
+    "libtv": "image · image2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "提取参考图道具造型，指定哑光金属/陶瓷质感、柔绢光泽与无镜面反光，生成单品特写。",
+    "inputs": [
+     "20261030/workflow_media/c9268e0a0af1466998f2d6b7c30fc2f5/images/i-gchg4zhrgwu3_71828fe20e.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/c9268e0a0af1466998f2d6b7c30fc2f5/images/i-atpy46yk38w9_50be4a2348.png"
+    ]
+   }
+  ]
+ }
+}

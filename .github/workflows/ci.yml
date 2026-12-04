@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Check the bundled catalog parses
+        run: node -e "const c=require('./resources/catalog.json');if(!c.skills.length)throw new Error('empty catalog');console.log(c.skills.length+' skills')"

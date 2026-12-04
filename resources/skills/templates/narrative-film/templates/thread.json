@@ -1,0 +1,224 @@
+{
+ "logline": "昏暗房间里，一名女子在丈夫陪伴与助产士抢救下艰难分娩，突发险情后以一声男人的惊恐尖叫，把生之痛苦骤然切向雪地红甲战士的暴力战场。",
+ "theme": "生死边缘的痛苦、陪伴与脆弱；新生喜悦和死亡/战争阴影仅一窗之隔。",
+ "pov": "受限第三人称，主要贴近分娩女子与房内亲属、助产者的主观紧张，结尾短暂跳入男性惊恐视角。",
+ "structure": [
+  {
+   "act": "开场痛苦与氛围建立",
+   "t0": 0,
+   "t1": 132,
+   "beat": "女子躺卧喘息、痛苦呻吟，黑暗房间和嘈杂环境声制造不明危机。",
+   "emotion": "压抑、虚弱、悬念"
+  },
+  {
+   "act": "分娩陪伴",
+   "t0": 132.5,
+   "t0_note": "",
+   "t1": 198,
+   "beat": "助产士指导呼吸与用力，丈夫靠近安抚，确认事件为生产。",
+   "emotion": "紧张、温柔、期待"
+  },
+  {
+   "act": "并发症与抢救",
+   "t0": 199,
+   "t1": 328,
+   "beat": "众人发现异常，索要毛巾、热水和盆，控制产妇身体，婴儿哭声与成人喘息交叠。",
+   "emotion": "恐慌、混乱、生死压迫"
+  },
+  {
+   "act": "情绪断裂/类型跳转",
+   "t0": 329,
+   "t1": 341,
+   "beat": "男性惊恐尖叫后出现Higgsfield金色品牌变形转场。",
+   "emotion": "惊骇、眩晕、断裂"
+  },
+  {
+   "act": "战场动作高潮",
+   "t0": 341.4,
+   "t1": 342.6,
+   "beat": "红甲战士在暴风雪战场挥臂攻击黑甲士兵，周围已有倒地者。",
+   "emotion": "暴烈、寒冷、高张力"
+  }
+ ],
+ "motifs": [
+  "半睁的眼与张开的嘴：身体失控和生死边缘的直接外化",
+  "汗水与湿乱黑发：痛苦、耗竭和真实生理压力",
+  "黑暗窗内房间：隐秘、封闭、未知的家庭创伤空间",
+  "呼吸指令：生命维持、陪伴与对抗失控的节奏",
+  "婴儿哭声与成人抽泣并置：新生与哀伤相邻",
+  "金色品牌/月桂叶：电影节包装对叙事的仪式化打断",
+  "红色铠甲：在白雪与黑甲中象征暴力、危险和视觉焦点",
+  "风雪：遮蔽视线、吞没声音，强化命运的冷酷"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "分娩女子/妻子",
+   "look": "sweaty woman with wet messy black hair, pale loose clothing, half-open eyes, open mouth, weak painful expression, lying on her back"
+  },
+  {
+   "id": "c2",
+   "role": "丈夫",
+   "look": "worried man in dark period clothing, leaning close, tense face, protective posture, later screaming in terror"
+  },
+  {
+   "id": "c3",
+   "role": "助产士",
+   "look": "middle-aged woman in plain dark historical dress, calm commanding expression, quick practical hand movements"
+  },
+  {
+   "id": "c4",
+   "role": "女仆Jane",
+   "look": "young servant woman in simple period dress, hurried posture, carrying towels or basin"
+  },
+  {
+   "id": "c5",
+   "role": "女仆Hannah",
+   "look": "servant woman in muted historical clothing, anxious expression, supporting the laboring woman's legs"
+  },
+  {
+   "id": "c6",
+   "role": "新生儿",
+   "look": "newborn baby mostly wrapped in cloth, red skin, crying, only partially visible in dim room"
+  },
+  {
+   "id": "c7",
+   "role": "红甲战士",
+   "look": "warrior in full red crystalline armor, face obscured, powerful swinging attack, snow on armor"
+  },
+  {
+   "id": "c8",
+   "role": "黑甲士兵",
+   "look": "soldiers in black armor and helmets, bulky silhouettes, combat stances in heavy snow"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "昏暗、低照度的历史感室内产房/卧室，时间不明，仅有集中面部的冷暗柔光，床、布巾、盆、水等助产物件隐含在暗处。"
+  },
+  {
+   "id": "l2",
+   "desc": "纯黑细点阵网格的虚拟品牌标识空间，金色立体字、星光与动态模糊构成非叙事转场域。"
+  },
+  {
+   "id": "l3",
+   "desc": "白日大雪覆盖的开阔野外战场，风雪交加、能见度低，地面有倒地人员，红甲战士与黑甲士兵混战。"
+  }
+ ],
+ "visual_style": {
+  "aspect": "1118x480，约2.33:1横幅",
+  "medium": "主体为暗调写实实拍感；中段为金属质感动态图形；结尾为游戏预演式3D动画",
+  "lighting": "室内低照度冷暗柔光，主光集中在产妇面部；品牌段为金色自发光；战场为阴天漫射冷光",
+  "palette": "室内黑、灰、冷褐与苍白肤色；品牌段纯黑配金属金；战场雪白、铠甲红与士兵黑",
+  "lens": "室内近景俯拍偏中长焦、浅景深；品牌标识平视特写；战场全景平视、广角跟拍感",
+  "texture": "室内暗部颗粒、低照度胶片/数字噪点、柔焦汗湿质感；MG光滑金属；3D段结晶与雪粒质感"
+ },
+ "editing": {
+  "avg_shot_s": 114.19,
+  "rhythm": "极慢切、超长镜头压迫；前段靠声音层次推进，结尾用品牌转场突然加速",
+  "transitions": "超长固定镜头内声音连续；330.7秒切入金色MG动态模糊形变；341.4秒由品牌空间硬切至雪地3D战场"
+ },
+ "sound": {
+  "narration": "无传统旁白；以同期对白、呼吸、祈祷和环境声承担叙事信息",
+  "music": "前段基本无配乐或仅低沉紧张弦乐；结尾转入电子乐，节奏强、紧张感高",
+  "sfx": "沉重呼吸、尖叫、关门、碰撞、脚步、衣物摩擦、婴儿啼哭、狗吠、苍蝇、鸟叫、时钟、心跳、风雪与战场动作声"
+ },
+ "production_guess": "Soul Cinematic占比最高，适合生成暗调电影感室内关键帧与长镜头主体；Nano Banana Pro、Seedream 5.0 Pro/Lite和GPT Image 2.0可能用于角色脸、产房道具、品牌帧及战场概念图；Seedance 2.5承担主要图生视频与长镜头运动；Topaz Video用于放大、补帧和稳定；Cinematic Studio Soul Cast可能用于角色一致性或面部/动作迁移，尤其保持湿发女子与红甲战士外观；MG品牌段可能由图像模型生成字体质感后在后期合成动态形变。",
+ "craft_lessons": [
+  "用一个超长近景把未知危机压到对白揭示",
+  "呼吸声和指令可低成本制造持续生理紧张",
+  "婴儿啼哭不保证安全，反可增强并发症悬念",
+  "封闭画面加场外脚步碰撞，能扩大故事空间",
+  "先给痛苦结果，再延迟解释事件，制造钩子",
+  "品牌转场可作为情绪断裂而非普通片尾",
+  "用色彩三拍：冷暗室内、金色通道、红白战场",
+  "声音从私密分娩到电子战场可完成类型跃迁"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "核心叙事与表演难度最高，可验证单一近景、暗光、汗湿面部和声音叙事能否撑住超长时长。"
+  },
+  {
+   "k": 2,
+   "why": "用于验证非叙事MG转场如何承接尖叫并改变类型，不承担剧情但承担情绪换挡。"
+  },
+  {
+   "k": 3,
+   "why": "与前段风格反差最大，可测试短时间内红甲角色锁定、雪地群演和大幅度战斗动作生成稳定性。"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "Cinematic keyframe, close high-angle view of a sweaty woman with wet messy black hair and pale loose clothing lying on her back, half-open eyes, mouth open, weak painful breathing, dim historical bedroom at night, low-key cold soft light focused on her face, deep shadows, shallow depth of field, film grain, realistic skin texture, sweat details, tense intimate atmosphere, 2.35:1 widescreen",
+  "video": "Slow locked-off high-angle close shot, a laboring woman breathes heavily in a dark room, subtle chest movement, trembling lips, flickering soft light on sweaty face, faint off-screen movement in deep shadows, realistic cinematic motion, restrained camera, tense sound-driven atmosphere, gradual emotional escalation, no cuts",
+  "negative": "bright comedy lighting, modern objects, clean makeup, smiling expression, sharp even exposure, cartoon style in indoor scene, extra fingers, distorted face, unstable facial features, text artifacts, watermark, logo except intended festival badge, oversaturated colors"
+ },
+ "_id": "thread",
+ "_kind": "films",
+ "_source": {
+  "title": "THREAD",
+  "title_zh": null,
+  "description": "The hour when gutters run dark and grief and joy pass like strangers. Behind one window, something is about to happen — or already has.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "1118x480, 342.6s, 3 镜, 平均 114.19s/镜, 0.4 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 330.687,
+   "shot_size": "近景",
+   "angle": "俯拍",
+   "camera_guess": "固定",
+   "subject": "满脸汗水、黑发湿乱的女性，身着浅色衣物",
+   "action": "躺卧着，双眼半睁、嘴巴张开，神情痛苦虚弱，似在艰难喘息",
+   "setting": "昏暗室内，时间不明",
+   "lighting": "低照度暗调柔光，冷暗色调，光线集中在人物面部",
+   "palette": "暗青、肤色、黑色",
+   "role": "情绪铺垫，以人物痛苦状态建立紧张沉重的叙事氛围"
+  },
+  {
+   "k": 2,
+   "t0": 330.687,
+   "t1": 341.395,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑底上的金色立体品牌文字",
+   "action": "金色文字呈现动态模糊的变形过渡效果，上方有星光点缀",
+   "setting": "纯黑网格点状背景的虚拟标识空间",
+   "lighting": "金属质感金色自发光，高光勾勒字体立体感",
+   "palette": "黑色、金色",
+   "role": "转场，作为品牌标识过渡镜头，衔接前后剧情段落"
+  },
+  {
+   "k": 3,
+   "t0": 341.395,
+   "t1": 342.562,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟拍",
+   "subject": "通体红色结晶质感的铠甲战士，周围是身着黑色战甲的士兵",
+   "action": "红色战士在雪地中发力挥臂攻击，肢体呈大幅度战斗姿态，周围士兵处于作战状态，地面有倒地人员",
+   "setting": "大雪覆盖的野外战场，白日，风雪交加、能见度低",
+   "lighting": "阴天漫射冷光，整体光线昏暗柔和，无明显硬阴影",
+   "palette": "雪白、暗红、黑色",
+   "role": "动作高潮，展现雪地战场的激烈打斗，强化冲突张力"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   4
+  ],
+  "t0": 342.562,
+  "dist": [
+   92,
+   115,
+   4
+  ]
+ }
+}

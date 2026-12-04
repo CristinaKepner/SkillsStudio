@@ -1,0 +1,176 @@
+{
+ "schema": "craft_tasks/v1",
+ "skill": "craft-lighting",
+ "version": "0.1.0",
+ "dim": "lighting",
+ "dim_zh": "光照",
+ "theme": {
+  "fox_look": "一只手工羊毛毡小狐狸，橘棕色毛毡身体、奶白色胸口和尾尖，黑色小鼻头，圆黑豆眼，身高约20厘米，表面细密绒毛纤维与轻微手工毛茬清晰，穿一件小号明黄色雨衣",
+  "store": "一间老旧的独立书店，木质书架顶到天花板，书脊颜色杂而旧，木地板，一盏黄铜台灯，窗外下着雨的夜晚街道",
+  "style": "微缩实景定格动画质感，真实微距摄影，浅景深，柔和电影调色"
+ },
+ "tasks": [
+  {
+   "id": "light.relight",
+   "dim": "lighting",
+   "title": "同底图改光（只改时间与光线）",
+   "when": "同一场景要出日 / 夜 / 黄昏多个版本，或者光线不满意但构图要保留。",
+   "target": [
+    "建筑结构、陈设位置、机位、构图与底图一致",
+    "光照达到目标：主光方向、色温、明暗比可读",
+    "光源有出处（窗、灯、火），阴影方向与主光一致"
+   ],
+   "constraints": [
+    "提示词写“以图1为准，唯一变量是时间与光线”（范例原文：“唯一变量是时间与天气：从雪夜冷青改为晴天暖金”）",
+    "光位写到方位和角度（侧前上方约45°暖色主光，夜空冷光补暗部）；色温写数值或冷暖",
+    "关闭 / 打开哪些光源要点名（“关闭墙上的粉色霓虹灯”）",
+    "Seedream 5.0 Pro 图生图，1 张参考"
+   ],
+   "deliverables": [
+    "改光后的图",
+    "前后对照",
+    "光位说明（主光 / 补光 / 轮廓光 / 色温）"
+   ],
+   "human": [
+    "是否像同一地点的另一个时刻"
+   ],
+   "canvas": "asset.image（底图）→ gen.seedream（refs：底图）+ ctl.lighting（时段、主光、色温）",
+   "libtv": "image · image2image（单参考）",
+   "template": "以图1为准，建筑结构、陈设位置、机位和构图完全不变，唯一变量是时间与光线：{from_light} 改为 {to_light}。\n主光：{key}。补光：{fill}。轮廓光：{rim}。{switch}\n{style}。",
+   "avoid": [
+    "同时改构图或加新元素",
+    "只写“氛围感光影”"
+   ],
+   "executor": "image_edit",
+   "cost": "¥0.30 / 张",
+   "test": {
+    "name": "雨夜改清晨",
+    "from_task": "comp.layered-establishing",
+    "params": {
+     "from_light": "雨夜、台灯暖黄主光",
+     "to_light": "雨后清晨、窗外冷白天光",
+     "key": "窗外清晨天光从画面左侧窗户斜射进来，约5600K偏冷白，在木地板上投出窗格影子",
+     "fill": "室内环境反光柔和补亮暗部",
+     "rim": "小狐狸背后一圈淡淡的冷白轮廓光",
+     "switch": "关闭黄铜台灯。"
+    },
+    "expect": {
+     "warmth": "cooler",
+     "brightness": "brighter"
+    }
+   },
+   "inputs": [
+    {
+     "name": "底图",
+     "kind": "image",
+     "required": true,
+     "note": "要保留结构与机位的图"
+    },
+    {
+     "name": "目标光照",
+     "kind": "text",
+     "required": true,
+     "note": "时段、主光方位、色温、补光、轮廓光"
+    }
+   ],
+   "auto": [
+    [
+     "structure_keep",
+     "边缘结构相似度 ≥ 0.45（底图 vs 改光图）"
+    ],
+    [
+     "light_shift",
+     "亮度与冷暖朝目标方向变化"
+    ],
+    [
+     "judge",
+     "主光方向与目标一致、光源有出处"
+    ]
+   ],
+   "evidence": [
+    [
+     "lighting",
+     "图生图改写"
+    ],
+    [
+     "lighting",
+     "打光改写"
+    ],
+    [
+     "lighting",
+     "光位"
+    ],
+    [
+     "lighting",
+     "影调与色温"
+    ]
+   ]
+  },
+  {
+   "id": "light.motivated-dynamic",
+   "dim": "lighting",
+   "title": "有出处的动态光",
+   "when": "镜头里有会变化的光源（火、闪电、屏幕、手电、灯被打开），需要它真实照亮主体。",
+   "target": [
+    "光源在画面内可见或有明确出处",
+    "光源变化时主体亮区与阴影同步变化",
+    "其余光线保持稳定"
+   ],
+   "constraints": [
+    "写“X 实际照亮人物和场景，光源移动时亮区及阴影同步改变；被遮挡后受光立即减弱”（范例原文）",
+    "ctl.lighting 写基础光，动态光在动作描述里按时间写",
+    "Seedance 2.0 Fast 5 秒"
+   ],
+   "deliverables": [
+    "5 秒视频",
+    "光源时间表"
+   ],
+   "human": [
+    "光是否“假”（主体亮了但没有光源）"
+   ],
+   "canvas": "asset.image → gen.i2v + ctl.lighting",
+   "libtv": "video · image2video / mixed2video",
+   "template": "{subject}{action}。{source}实际照亮{subject}和周围环境，{change}时，亮区和阴影同步改变。其余光线保持稳定。",
+   "avoid": [
+    "光源在画外却没有交代"
+   ],
+   "executor": "i2v",
+   "cost": "¥4.03 / 5 秒",
+   "test": null,
+   "inputs": [
+    {
+     "name": "首帧",
+     "kind": "image",
+     "required": true,
+     "note": ""
+    },
+    {
+     "name": "光源与变化",
+     "kind": "text",
+     "required": true,
+     "note": "什么光源、何时亮 / 灭 / 移动"
+    }
+   ],
+   "auto": [
+    [
+     "luma_curve",
+     "主体区域亮度曲线在光源变化时刻有对应变化"
+    ],
+    [
+     "judge",
+     "光源可见并照亮主体"
+    ]
+   ],
+   "evidence": [
+    [
+     "lighting",
+     "光效"
+    ],
+    [
+     "lighting",
+     "人造光源"
+    ]
+   ]
+  }
+ ]
+}

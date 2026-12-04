@@ -1,0 +1,115 @@
+{
+ "format": "真人口播旁白+逐词粗体字幕+实拍素材与AI改造画面对比 的沉浸式步骤拆解短视频",
+ "archetype": "voiceover_story",
+ "structure_pattern": "反常识钩子（你能把X变成Y，最后一步才是关键）→ 原始素材细节列举（3个破败元素）→ 逐元素改造（3个对应新功能）→ 氛围关键转折（水/雨/反光/配色）→ 镜头语言说明 → 人文收尾金句（加入一个人物才真实）。槽位：主体物、破败细节、改造后功能、氛围元素、镜头运动、人物动作。",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "抛出反常识转变与悬念（最后加的东西才点睛）",
+   "script_rule": "陈述句：You can turn one X into a Y, and the last thing you add is the one that sells it.",
+   "visual_rule": "原始主体远景仰拍+主讲人迎面走向镜头，白天实拍，红色关键词分散叠加"
+  },
+  {
+   "name": "原始素材",
+   "purpose": "建立改造前的破败真实感",
+   "script_rule": "It starts with a photo: 三个名词短语并列（裂缝、屋顶、空窗）",
+   "visual_rule": "拍立得贴纸+破败细节特写快切，硬光突出纹理，字幕白红混色"
+  },
+  {
+   "name": "逐元素改造",
+   "purpose": "展示每个破损部分被赋予新功能",
+   "script_rule": "Then every broken part gets a job. 后接三句 The X becomes a Y 的排比",
+   "visual_rule": "夜晚霓虹改造画面与软件界面录屏交替，后期叠加霓虹装置与命令行文本框"
+  },
+  {
+   "name": "氛围转折",
+   "purpose": "点出风格成立的关键变量",
+   "script_rule": "None of it reads as [风格] until the [元素]. 然后三步顺序：rain first, reflections second, color last",
+   "visual_rule": "雨夜全景，地面积水反射粉青霓虹，巨大红色风格词压在人物身前"
+  },
+  {
+   "name": "镜头语言",
+   "purpose": "说明运镜增强沉浸感",
+   "script_rule": "Then the camera: 三个短语（slow drift, low angle, wet lens）",
+   "visual_rule": "3D大远景缓慢前推，雨丝与霓虹倒影，倾斜红色单字"
+  },
+  {
+   "name": "人文收尾",
+   "purpose": "用一个人物让画面脱离渲染感，金句收束",
+   "script_rule": "The thing that makes it real is a person. One figure... That's the second it stops being a render.",
+   "visual_rule": "昏暗室内烛光主讲人口播穿插伞下人物剪影仰望建筑，近景收尾摊手"
+  }
+ ],
+ "script_rules": [
+  "全程第二人称you叙述，旁白口吻，平静讲述感，不喊口号",
+  "句子短促，多用名词短语并列与三步排比（first/second/last）",
+  "结构遵循'破败细节→赋予功能→氛围水元素→镜头→人物'的递进",
+  "关键词重复点题（cyberpunk、real、render），结尾留金句不设CTA",
+  "英语，约90词成片，单句多在5-12词",
+  "避免专业术语堆砌，用具体可视意象"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 37.7,
+ "editing": {
+  "avg_shot_s": 2.52,
+  "cut_rule": "前半实拍短镜快切（1-2s）建立细节，后半3D氛围长镜（3-5s）沉淀情绪，口播段固定中景",
+  "transitions": "白天到夜晚的光线突变转场、实拍切入软件界面录屏、硬切为主，配合拍立得/命令框图形衔接"
+ },
+ "camera": "破败主体用仰拍远景与低角度；细节用平视特写推镜；主讲人用平视中景固定；改造后城市用大远景缓慢前推（slow drift/push-in）；穿插雨夜深景深全景",
+ "character_usage": "主讲男性约占一半镜头：白天户外迎面走、靠栏杆对镜头讲话，夜晚昏暗室内烛光桌前对镜头叙述；另有一个伞下剪影人物作为画面内容（非主讲）；不换装，仅光线/场景由日转夜",
+ "settings": [
+  "废弃建筑街边（白天实拍）",
+  "昏暗室内木桌烛光（夜间口播）",
+  "雨夜霓虹赛博朋克城市（3D/混合改造）",
+  "深色AI软件界面（屏幕录制）"
+ ],
+ "lighting_palette": "前半白天暖硬自然光、混凝土冷灰；后半夜晚粉紫与青蓝霓虹高对比，雨水湿地反光；室内蜡烛暖光混冷窗光，低照度柔和",
+ "medium": "混合（实拍+3D+屏幕录制+后期图形叠加）",
+ "captions": {
+  "present": true,
+  "style": "无衬线粗体，无描边；白色为主、关键词红色（cyberpunk、real、umbrella等）；超大字常压在人物或建筑上，部分倾斜、错落、被边缘裁切；拍立得内用深灰等宽字体",
+  "density": "每屏2-5个词，随旁白逐段出现，非严格逐词"
+ },
+ "graphics": {
+  "present": true,
+  "style": "白色边框拍立得画中画贴纸、仿剪辑软件窗口与播放按钮、深色半透明命令行文本框带青色光标、青底黑字胶囊标签；集中在改造演示段出现"
+ },
+ "audio": {
+  "voice": "青年至中年男性，英语旁白，语气平静、叙述性强、语速中等",
+  "music": "氛围电子乐，赛博朋克合成器音色，冷峻沉浸",
+  "sfx": "雨声、环境底噪（弱化界面音效）"
+ },
+ "prompt_snippets": {
+  "keyframe": "Cinematic still of {character} in {setting}, {action}, realistic skin texture, natural daylight, gritty urban environment, 35mm, high detail",
+  "video": "{shot_size}, {camera_move}, {character} {action} while speaking to camera, {setting}, {lighting}, shallow depth of field, photorealistic, cinematic. Mood matches narration: {line}",
+  "negative": "cartoon, anime, distorted face, extra fingers, oversaturated, watermark, text artifacts, plastic skin, flickering"
+ },
+ "higgsfield_transfer": "保留：男主讲+户外/烛光桌前口播、粗体白红字幕、软件界面演示、日转夜改造逻辑。改为：赛博朋克雨夜3D城市、拍立得与命令框图形、氛围旁白与雨声，去掉CTA。",
+ "difficulty": "hard — 难点在于实拍人物与3D霓虹雨夜场景的风格统一、雨水反光与湿镜头质感、白天到夜晚的连贯改造，以及字幕与画面的精准节奏对位",
+ "_id": "community-0785ea94",
+ "_kind": "presets",
+ "_source": {
+  "title": "Cyberpunk City Overlay",
+  "title_zh": "赛博朋克城市叠层",
+  "description": "Transform an urban setting into a neon-lit futuristic city with dynamic text and atmospheric lighting shifts.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "1440x1080, 36.3s, 8 镜, 平均 4.54s/镜, 11.6 切/分",
+  "generated": "600x1066, 37.7s, 15 镜, 平均 2.52s/镜, 22.3 切/分"
+ },
+ "_preset": {
+  "title": "Cyberpunk City Overlay",
+  "title_zh": "赛博朋克城市叠层",
+  "description": "Transform an urban setting into a neon-lit futuristic city with dynamic text and atmospheric lighting shifts.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 30,
+  "has_script": true
+ }
+}

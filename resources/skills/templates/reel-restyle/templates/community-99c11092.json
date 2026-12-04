@@ -1,0 +1,105 @@
+{
+ "format": "真人口播旁白＋果园落果实景＋手绘涂鸦字幕叠加的反常识清单式教育短视频",
+ "archetype": "voiceover_story",
+ "structure_pattern": "反常识钩子（X不是败在A，而是败在B）→延迟后果揭示→抛出N项检查清单→逐项点名→可退出/可选择才更便宜的金句收束。槽位：主题X、表面原因A、真正代价B、延迟时间、清单项N个、结尾价值判断。",
+ "beats": [
+  {
+   "name": "反常识钩子",
+   "purpose": "用颠覆直觉的判断抓住注意，并引出真正失败点",
+   "script_rule": "两句以内：先否定常见原因，再指出被忽视的致命点；句式为“Most X don't fail on A. They fail on B…”",
+   "visual_rule": "角色仰躺草地、顶拍固定中近景，手机贴近脸，周围散落苹果；中下部叠加关键词大字"
+  },
+  {
+   "name": "清单引入",
+   "purpose": "给观众明确预期：接下来要检查N件事",
+   "script_rule": "一句短促过渡：“Before you…, check N things:”",
+   "visual_rule": "可由躺姿切到坐姿，平视中景，角色开始对镜头讲解"
+  },
+  {
+   "name": "逐项展开",
+   "purpose": "用并列名词短语交付可执行信息",
+   "script_rule": "一句话内连续列出3–4个短名词项，每项2–5词，节奏均匀、可加手势强调",
+   "visual_rule": "盘腿坐在落果地面，平视固定，双手比划；白色手绘框、圆圈、连接线把关键词做成思维导图"
+  },
+  {
+   "name": "金句收束",
+   "purpose": "把清单升华为可记忆的判断，强化立场",
+   "script_rule": "用对比金句收尾：“A X you can… is cheaper/better than one you can't.”，不硬加产品CTA",
+   "visual_rule": "近景手持、角色靠近镜头认真讲述，背景果树；红色关键词＋白色手写EXIT式涂鸦和火柴人图标"
+  }
+ ],
+ "script_rules": [
+  "总文案控制在35–45英文词，适配14–16秒",
+  "第一句必须是反常识断言，先否定大众认知再给真正原因",
+  "包含一个延迟时间或隐藏后果，如12个月后、续约时、退出时",
+  "中间必须出现明确数字清单，建议3–4项，每项为简短名词短语",
+  "全程第二人称you视角，语气冷静、专业、像朋友提醒",
+  "句子短，避免从句堆叠；一句只表达一个判断",
+  "结尾用对比式金句，不使用点赞关注等直白CTA",
+  "不使用感叹号和夸张销售词，保持克制可信"
+ ],
+ "words_per_minute": 155,
+ "target_duration_s": 15,
+ "editing": {
+  "avg_shot_s": 4.92,
+  "cut_rule": "按叙事功能硬切：躺姿钩子→坐姿清单→近景金句，约每4–5秒一镜",
+  "transitions": "无特效直切，依靠姿势、景别和机位变化完成转场"
+ },
+ "camera": "钩子用顶拍固定中近景；展开段用平视固定中景或全景；结尾用平视或微仰手持近景；整体机位稳定，仅结尾轻微呼吸感",
+ "character_usage": "同一角色全程100%出镜，保持服装一致；从仰躺过渡到盘腿坐再到靠近镜头，主要对镜头说话或旁白对口型，不换装，仅在果园内小范围换位置",
+ "settings": [
+  "白天户外草地，周围散落红橙或青色苹果",
+  "后院木栅栏、大树与草地交界的落果地面",
+  "木板地或花园小径，周围有果树和花盆",
+  "苹果树下近景，背景可见枝叶、果实和天空"
+ ],
+ "lighting_palette": "柔和自然日光或阴天散射光，低对比、阴影软；成片偏冷绿色调，原片可略暖；人物面部受光均匀，背景树木稍暗",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线关键词为主，少量白色手写体；结尾重点词改暗红色并带轻微外发光；无描边、无底框；位置随构图在中下部、人物上方或腿前",
+  "density": "每屏2–5个词，只显示关键词而非完整逐字字幕，不使用emoji或逐词高亮"
+ },
+ "graphics": {
+  "present": true,
+  "style": "白色手绘涂鸦：不规则矩形标签、圆圈、连接线、思维导图、同心波纹、火柴人、门和EXIT箭头；在清单展开和结尾金句时出现，线条幼稚松弛，像现场画在画面上"
+ },
+ "audio": {
+  "voice": "与角色性别匹配的成年旁白，自然专业、冷静可信，语速中等，口播清晰",
+  "music": "轻快Lo-fi Hip Hop或低音量商务氛围乐，有稳定节奏但不压人声",
+  "sfx": "通常无额外音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Photorealistic vertical 9:16 video frame, {character} in {setting}, {action}, scattered fallen apples on the ground, soft natural daylight, cool green color grade, shallow candid composition, hand-drawn white doodle keywords overlaid, realistic skin texture, outdoor orchard aesthetic",
+  "video": "Vertical 9:16 live-action shot, {character}, {action}, speaking naturally with the line: \"{line}\". Camera angle and framing match the story beat, subtle handheld movement only near the ending, relaxed facial expression, scattered apples, wooden fence and fruit trees, soft diffused daylight, cool green tones, realistic lighting, no camera shake except natural breathing",
+  "negative": "cartoon, 3D render, plastic skin, over-saturated colors, studio backdrop, heavy HDR, visible watermark, distorted hands, extra fingers, unreadable text, chaotic subtitles, flashy transitions, motion blur on face, indoor office, modern UI screens, crowded props"
+ },
+ "higgsfield_transfer": "保留果园落果、躺到坐的动线、冷绿自然光、真人旁白和手绘涂鸦；替换角色与话题，压缩8镜为3镜，清单只突出部分词。",
+ "difficulty": "medium — 难点是角色跨镜一致性、自然口型与旁白同步、落果场景连贯，以及后期手绘文字的构图和时机",
+ "_id": "community-99c11092",
+ "_kind": "presets",
+ "_source": {
+  "title": "Orchard Narrative",
+  "title_zh": "果园叙事",
+  "description": "Recast yourself in an outdoor setting where you transition from lying on the grass to sharing a story surrounded by fallen fruit.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 49.8s, 8 镜, 平均 6.22s/镜, 8.4 切/分",
+  "generated": "600x1066, 14.8s, 3 镜, 平均 4.92s/镜, 8.1 切/分"
+ },
+ "_preset": {
+  "title": "Orchard Narrative",
+  "title_zh": "果园叙事",
+  "description": "Recast yourself in an outdoor setting where you transition from lying on the grass to sharing a story surrounded by fallen fruit.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 20,
+  "has_script": true
+ }
+}

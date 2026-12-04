@@ -1,0 +1,123 @@
+{
+ "format": "真人口播+逐词大字标题+手机/网页UI录屏+手绘红圈标注 的高节奏教程型种草视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "高价/爆火反常识钩子→社媒数据与利润证明→成本账→个人尝试→配置器分步教程（零件/配色/声音/匹配）→成品展示→评论关键词领取资料CTA。槽位：{高价品类}、{社媒账号}、{播放量}、{成本/售价}、{配置工具}、{N个配置项}、{风格偏好}、{成品}、{评论暗号}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用价格反差和抢购制造好奇",
+   "script_rule": "一句反常识断言：这东西比手机贵，却被疯抢",
+   "visual_rule": "人物对镜口播+产品特写，叠加社媒帖子卡片与点赞评论数"
+  },
+  {
+   "name": "社媒证据",
+   "purpose": "证明需求与病毒传播力",
+   "script_rule": "用粉丝数、售罄、百万播放量三连举证",
+   "visual_rule": "账号主页、九宫格视频网格、播放眼睛图标，红圈圈出关键数据"
+  },
+  {
+   "name": "利润动机",
+   "purpose": "把流量转成赚钱主题并算账",
+   "script_rule": "提出钱从哪来，给出成本约X、售价翻倍的具体数字",
+   "visual_rule": "人物手持现金、绿色增长折线、成本表格高亮总成本与售价"
+  },
+  {
+   "name": "开始尝试",
+   "purpose": "转入第一人称教程",
+   "script_rule": "‘所以我自己试了一次’，自然过渡",
+   "visual_rule": "成品产品棚拍特写+大字标题"
+  },
+  {
+   "name": "配置器分步教学",
+   "purpose": "可照做的核心教程",
+   "script_rule": "祈使句分步：打开配置器→新建→选零件/配色→渲染→导出清单→选声音，每步1短句",
+   "visual_rule": "网页/手机UI录屏，红圈和鼠标点击，荧光绿选中态，顶部保留人物窄条"
+  },
+  {
+   "name": "成品与进阶技巧",
+   "purpose": "展示真实成果并给差异化技巧",
+   "script_rule": "展示一晚装好的实物，再教上传素材自动匹配参数并下单",
+   "visual_rule": "窗边日光下打字实拍+上传分析界面，红圈标选项"
+  },
+  {
+   "name": "收尾CTA",
+   "purpose": "引导评论拿资料",
+   "script_rule": "一句感受金句+‘评论暗号，我发你清单和分步指南’",
+   "visual_rule": "人物对镜微笑，底部Details/操作按钮样式条"
+  }
+ ],
+ "script_rules": [
+  "全英文短句，每句约7-13词，一句一信息点",
+  "第一人称I/you交替，像朋友快速分享，热情自信",
+  "每段配一个超大写关键词（AND/SHOPS/MONEY/PLATE/OPEN等），多为句中重读词",
+  "必须含具体数字：价格、粉丝数、播放量、成本、数量",
+  "教程段用祈使动词开头：First/Then/You can/And here's",
+  "结尾固定评论暗号CTA：Comment X, I'll send you...",
+  "口播总词数约140词，留白给打字音效"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 63,
+ "editing": {
+  "avg_shot_s": 3.34,
+  "cut_rule": "平均3-4秒一切，UI操作在点击/切换标签时切，口播句末切，数据镜头快速连切",
+  "transitions": "硬切为主，UI面板与人物窄条叠化，大字标题压场转场"
+ },
+ "camera": "以平视固定中近景口播为主；产品用平视/微俯拍固定特写；UI为屏幕录制；结尾近景手持感对镜",
+ "character_usage": "角色贯穿全片约六成时长，多为中近景对镜讲话或操作手机；教程段缩为顶部窄条或被UI覆盖；换装为深色外套/深灰西装，场景在录制间、窗边书桌、产品棚拍之间切换",
+ "settings": [
+  "紫/暖调暗背景播客录制间",
+  "窗边绿植书桌",
+  "纯色产品棚拍背景",
+  "手机/网页配置器UI界面",
+  "社媒账号与视频网格"
+ ],
+ "lighting_palette": "人物区暖色柔光+暗背景；产品高调柔和棚拍；窗边暖调自然日光带明显光影；UI为深色底配荧光绿高亮与浅紫/白界面",
+ "medium": "混合（真人实拍+屏幕/网页UI合成+2D图形+少量产品实拍）",
+ "captions": {
+  "present": true,
+  "style": "超大白色粗体无衬线大写，黑色描边/阴影，居中或压在画面中上部；非逐字字幕，而是每段1个重读关键词；无emoji",
+  "density": "每屏1个单词，UI内另有常规界面文字"
+ },
+ "graphics": {
+  "present": true,
+  "style": "模拟Instagram帖子/账号主页/九宫格、眼睛播放图标、红色手绘圈注关键数据与按钮、绿色增长折线、成本表格高亮、鼠标光标、荧光绿选中与CTA按钮；集中出现在举证和UI操作时"
+ },
+ "audio": {
+  "voice": "年轻成年女性，热情、语速快、单人旁白，清晰自信",
+  "music": "欢快轻快电子背景音乐，全程垫底",
+  "sfx": "键盘打字声、机械轴体咔哒/thock声、界面点击、whoosh转场音"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up of {character} speaking to camera in a dark podcast studio with warm soft key light and purple rim light, holding a smartphone showing a configurator UI, vertical 9:16, energetic expression, shallow depth of field",
+  "video": "Medium close-up, eye-level, locked-off shot of {character} talking directly to camera while gesturing, delivering the line '{line}', warm frontal soft light with purple ambient glow, dark blurred background, subtle handheld energy, vertical 9:16, fast-paced tutorial vibe",
+  "negative": "low resolution, blurry face, distorted hands, extra fingers, warped keyboard keys, unreadable UI text, watermark, horizontal framing, harsh overexposure"
+ },
+ "higgsfield_transfer": "保留口播+超大写关键词、社媒数据举证、UI录屏红圈、荧光绿选中态、评论领指南CTA；把AI角色主题换成键盘配置，新增成本账与产品实拍。",
+ "difficulty": "medium — 角色与产品实拍易生成，难点在大量可读、布局一致的配置器UI界面和红圈/数据标注的稳定性",
+ "_id": "new-27-10-82-build-your-keyboard",
+ "_kind": "presets",
+ "_source": {
+  "title": "Build Your Keyboard",
+  "title_zh": "创建你的键盘",
+  "description": "A custom keyboard tutorial with a visual configurator and tactile product shots.",
+  "views": 118414,
+  "likes": 1298,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 64.5s, 16 镜, 平均 4.03s/镜, 14.0 切/分",
+  "generated": "600x1066, 63.4s, 19 镜, 平均 3.34s/镜, 17.0 切/分"
+ },
+ "_preset": {
+  "title": "Build Your Keyboard",
+  "title_zh": "创建你的键盘",
+  "description": "A custom keyboard tutorial with a visual configurator and tactile product shots.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 118414,
+  "likes": 1298,
+  "recreates": 2,
+  "duration_seconds": 63.417,
+  "has_script": false
+ }
+}

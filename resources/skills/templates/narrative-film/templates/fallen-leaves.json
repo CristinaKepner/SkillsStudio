@@ -1,0 +1,569 @@
+{
+ "logline": "战乱雪国中，因偷食被判死刑的农妇在处刑与奔逃间求生，最终却仍被暴力吞没，只留下雪地中的血迹与遗言。",
+ "theme": "战争与贫困对母性、生存尊严的碾压，以及个体在冷酷暴力秩序前的无力。",
+ "pov": "以受刑农妇的有限主观视角为主，穿插行刑者与追兵的客观压迫视角。",
+ "structure": [
+  {
+   "act": "第一幕：刑场恳求",
+   "t0": 0,
+   "t1": 63.4,
+   "beat": "农妇因偷窃食物被押赴雪地刑场，哭求放过自己以照顾女儿，被推倒受辱，武士准备行刑。",
+   "emotion": "绝望、恳求、屈辱、压迫"
+  },
+  {
+   "act": "第二幕：转机与追逃",
+   "t0": 63.4,
+   "t1": 176.4,
+   "beat": "马蹄逼近、坡顶骑者现身引发混乱，女子趁机在冰河、雪地与白桦林中奔逃，追兵与骑马者持续搜捕。",
+   "emotion": "惊恐、紧张、急促、孤注一掷"
+  },
+  {
+   "act": "第三幕：暂避与承诺",
+   "t0": 176.4,
+   "t1": 286.1,
+   "beat": "女子穿过山谷抵达雪村，进入昏暗木屋，与亲人短暂重逢，承诺不再分离并准备离开。",
+   "emotion": "恍惚、温存、不安、压抑"
+  },
+  {
+   "act": "第四幕：暴力终局",
+   "t0": 286.1,
+   "t1": 325,
+   "beat": "劈柴、血迹、擦刀与冷酷命令交叉出现，女子最终被弃尸雪地，暴力在落雪中恢复沉默。",
+   "emotion": "残酷、冰冷、克制、悲怆"
+  },
+  {
+   "act": "片尾品牌标题（非剧情类型）",
+   "t0": 325,
+   "t1": 337.8,
+   "beat": "黑色空间中金色3D标题汇聚，仅作为平台/品牌包装。",
+   "emotion": "冷峻、疏离"
+  }
+ ],
+ "motifs": [
+  "雪：覆盖罪恶与尸体的冷漠环境，也象征生存绝境",
+  "刀刃：处刑权力、暴力威胁与死亡的具象化",
+  "血迹：贫困偷食所引发的残酷代价",
+  "白气与冷雾：生命微弱气息与敌我距离的模糊",
+  "白桦林与空旷山谷：个体渺小、无处可逃",
+  "红叶树：雪原中罕见暖色，象征亲情与残存希望",
+  "木屋小窗硬光：短暂庇护与囚禁感并存"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "受刑农妇/母亲",
+   "look": "成年女性，盘发或灰乱发，浅米色粗布上衣、深色裤，后期戴深色头巾，面容憔悴，双手粗糙，雪地奔逃时衣物沾泥雪"
+  },
+  {
+   "id": "c2",
+   "role": "年长黑衣行刑武士",
+   "look": "年长男性，黑色旧式武士服，腰间双刀，面容冷峻，闭目举刀时姿态克制"
+  },
+  {
+   "id": "c3",
+   "role": "束发追兵/村民男子",
+   "look": "消瘦中年男子，束发或束发带头巾，深蓝布衣、褐色或深色背心，表情震惊、凶狠或紧张"
+  },
+  {
+   "id": "c4",
+   "role": "长发骑马追兵",
+   "look": "长发胡须男子，厚重灰褐色旧衣，骑棕马，身体前倾，手持缰绳与长杆，雾中疾驰"
+  },
+  {
+   "id": "c5",
+   "role": "下令男子",
+   "look": "古代装束，面容沧桑、头发凌乱，深色旧布衣，神情冷峻克制，在冷雾中直视前方下令"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "积雪泥泞的户外刑场，阴冷白天，地面有木砧、枯树、木桩与雾气"
+  },
+  {
+   "id": "l2",
+   "desc": "结冰河面与光秃树林，冷灰天光，冰面反光，空间开阔危险"
+  },
+  {
+   "id": "l3",
+   "desc": "雾气弥漫的冬日野外与坡地，骑马者可形成黑色剪影"
+  },
+  {
+   "id": "l4",
+   "desc": "全覆盖积雪的白桦林，树干密集，远处林线阴沉"
+  },
+  {
+   "id": "l5",
+   "desc": "雪覆山林与灰白天空下的山谷，低反差、薄雾、山间淡烟"
+  },
+  {
+   "id": "l6",
+   "desc": "山谷中的日式茅草屋村落，屋顶积雪，部分炊烟升起"
+  },
+  {
+   "id": "l7",
+   "desc": "昏暗简陋木屋内部，竖栏小窗，床铺凌乱，地面有破碎白色物件"
+  },
+  {
+   "id": "l8",
+   "desc": "雪泥交界的暴力现场，树桩、斧刃、飞溅血迹与落雪"
+  }
+ ],
+ "visual_style": {
+  "aspect": "1138x480，约2.37:1宽画幅",
+  "medium": "写实实拍感历史剧情短片，轻微手持纪实质感，片尾为3D金属标题包装",
+  "lighting": "以阴天散射冷光为主，刑场低反差；木屋采用小窗射入的高反差冷色硬光；刀刃保留微弱高光",
+  "palette": "冷灰、雪白、泥褐、黑衣为主，少量红叶与血色提供高饱和点缀，金色仅用于节展标识和片尾标题",
+  "lens": "全景与大远景多用固定广角/标准镜头呈现环境压迫；特写多为浅景深，局部主观倒置近俯；奔逃段落使用跟拍中近景",
+  "texture": "低饱和、粗粝、冷调、轻微数字颗粒与雾霭，雪地反光柔和，整体仿历史电影胶片质感"
+ },
+ "editing": {
+  "avg_shot_s": 12.99,
+  "rhythm": "前段长镜头蓄压，处刑前以特写和反应镜加速；中段奔逃镜头跟随动作形成急促节奏；木屋段落显著拉长制造压抑停顿；结尾用短插入镜完成暴力暗示",
+  "transitions": "以硬切为主，利用马蹄、举刀、奔跑方向和雾气进行动作衔接；空镜山谷承担场景转换；片尾由冷调实景切入纯黑3D标题空间"
+ },
+ "sound": {
+  "narration": "无独立旁白，依靠少量日语对白、哭喊与关键命令推进叙事",
+  "music": "前段以戏剧性管弦乐营造紧张悲伤；奔逃段转为悬疑紧张；后段局部加入电子与摇滚节奏强化危机",
+  "sfx": "风雪声、喘息、脚步、马蹄、马嘶、拔刀挥剑、打斗撞击、玻璃破碎、开门声与落雪环境声"
+ },
+ "production_guess": "GPT Image 2.0 likely generated consistent historical keyframes, character portraits, snowy environments, and close-up props; Seedance 2.5 handled most image-to-video clips, especially handheld pleading, running, horse pursuit, and atmospheric camera moves; Seedance 2.0 likely covered a small number of supplementary or transition shots. Action transfer was mainly used on snow running, horse riding, weapon raising, and cloth/body movement.",
+ "craft_lessons": [
+  "用雪地方寸与远景反差表现个体无力",
+  "先给母亲动机，再让处刑具有道德刺痛",
+  "拔刀不直拍杀戮，用血迹和擦刀延后揭示",
+  "马蹄声可在画面未变前提前制造转折",
+  "冷灰主色中一点红叶即可承载希望",
+  "木屋长镜头以短暂安宁反衬必死命运",
+  "固定远景与手持近景交替建立压迫和求生感",
+  "字幕只保留恳求与命令，减少解释性对白"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "核心人物、处境与牺牲动机集中，适合验证面部一致性和手持恳求表演"
+  },
+  {
+   "k": 4,
+   "why": "倒置主观特写能快速建立濒死恐惧，适合测试镜头语言与面部光影"
+  },
+  {
+   "k": 7,
+   "why": "雾中坡顶骑马剪影是低成本高张力转折镜头，适合验证逆光氛围"
+  },
+  {
+   "k": 11,
+   "why": "冰面爬行结合动作跟拍与寒冷环境，适合验证身体运动和场景一致性"
+  },
+  {
+   "k": 16,
+   "why": "白桦林大远景可验证人物渺小感、雪地空间和冷调氛围"
+  },
+  {
+   "k": 20,
+   "why": "超长木屋镜头测试昏暗光比、道具连续性和人物自然活动"
+  },
+  {
+   "k": 22,
+   "why": "雪泥血迹特写以极简画面暗示暴力结果，适合关键帧复刻"
+  },
+  {
+   "k": 25,
+   "why": "落雪静止远景承担悲剧余韵，适合验证雪粒子与长时氛围"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "cinematic historical drama keyframe, [CHARACTER: age, hairstyle, rough linen clothing, consistent face], [ACTION/POSE], snowy war-torn province, [LOCATION: muddy execution ground / frozen river / birch forest / dim wooden hut], overcast cold sky, muted gray-white palette, soft diffused natural light, low contrast, shallow or deep depth as specified, realistic film still, grounded production design, subtle grain, 2.37:1 widescreen, no modern objects",
+  "video": "live-action realistic video, [CHARACTER] performs [SPECIFIC MOTION], handheld or locked-off camera as noted, slow push-in / tracking / static composition, visible breath, drifting snow, fog and cold wind, natural fabric and hair movement, restrained acting, cinematic historical drama, overcast cold lighting, muted desaturated color, subtle film grain, coherent face and costume, 2.37:1 widescreen, no fantasy effects",
+  "negative": "anime, cartoon, CGI look except end title, modern clothing, watches, zippers, cars, plastic props, clean fashion makeup, warm tropical lighting, oversaturated colors, distorted hands, extra fingers, unstable face, flickering identity, unmotivated camera shake, text artifacts, watermark except festival laurels"
+ },
+ "_id": "fallen-leaves",
+ "_kind": "films",
+ "_source": {
+  "title": "Fallen Leaves",
+  "title_zh": null,
+  "description": "In the snow of a war torn province, a peasant woman kneels before the men who have sentenced her to death for theft.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "1138x480, 337.8s, 26 镜, 平均 12.99s/镜, 4.4 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 25.812,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "被两名男子架住的灰衣女子",
+   "action": "女子仰头看向身旁男子，开口说话，双臂被人抓住",
+   "setting": "积雪的户外刑场，白天，阴冷",
+   "lighting": "柔和散射的冷调自然光，无明显硬影",
+   "palette": "灰蓝、暗青、米灰",
+   "role": "情绪/人物恳求，建立牺牲动机"
+  },
+  {
+   "k": 2,
+   "t0": 25.812,
+   "t1": 45.645,
+   "shot_size": "全景",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "趴在雪地上的灰衣女子",
+   "action": "女子脸贴积雪，神情虚弱绝望，手落在雪中",
+   "setting": "积雪泥地，白天，阴冷",
+   "lighting": "阴天散射光，冷色、低反差",
+   "palette": "灰白、土褐、暗蓝",
+   "role": "情绪/处境恶化，表现无力与屈辱"
+  },
+  {
+   "k": 3,
+   "t0": 45.645,
+   "t1": 51.312,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "佩双刀的黑衣武士躯干",
+   "action": "武士静立，腰间双刀清晰可见",
+   "setting": "雾气弥漫的户外，白天",
+   "lighting": "冷灰散射光，光线平",
+   "palette": "深蓝、黑、灰绿",
+   "role": "威胁引入/行刑者身份暗示"
+  },
+  {
+   "k": 4,
+   "t0": 51.312,
+   "t1": 59.353,
+   "shot_size": "大特写",
+   "angle": "主观/倒置近俯",
+   "camera_guess": "固定",
+   "subject": "倒置的女子面部",
+   "action": "女子睁眼喘息，嘴唇微张，恐惧而绝望",
+   "setting": "雪地旁，白天",
+   "lighting": "冷色弱光，面部阴影明显",
+   "palette": "肤色暗褐、灰青、黑",
+   "role": "情绪/主观恐惧，强化压迫感"
+  },
+  {
+   "k": 5,
+   "t0": 59.353,
+   "t1": 63.395,
+   "shot_size": "特写",
+   "angle": "低角度近拍",
+   "camera_guess": "跟",
+   "subject": "奔跑的马蹄",
+   "action": "多匹马踏过带薄雪的泥地，速度急促",
+   "setting": "积雪泥地，白天",
+   "lighting": "冷调散射自然光",
+   "palette": "泥黑、灰白、暗褐",
+   "role": "转场/危机逼近，制造节奏紧张"
+  },
+  {
+   "k": 6,
+   "t0": 63.395,
+   "t1": 73.478,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "武士握刀的双手与刀刃",
+   "action": "手紧握刀柄，刀刃从鞘中露出，准备拔刀处刑",
+   "setting": "户外刑场，白天",
+   "lighting": "柔和冷光，刀刃有微弱高光",
+   "palette": "深黑、钢银、肤色褐",
+   "role": "动作悬念/行刑前准备"
+  },
+  {
+   "k": 7,
+   "t0": 73.478,
+   "t1": 82.687,
+   "shot_size": "大远景",
+   "angle": "平视微仰",
+   "camera_guess": "固定",
+   "subject": "坡顶上的骑马者剪影与一名较小身影",
+   "action": "四人停在坡顶，马匹呼出白气，形成压迫性对峙",
+   "setting": "荒凉雪地坡地，枯树与木桩，白天有雾",
+   "lighting": "逆光/雾中漫射光，人物呈黑色剪影",
+   "palette": "灰白、黑色、冷蓝",
+   "role": "转折/救援或新威胁出现"
+  },
+  {
+   "k": 8,
+   "t0": 82.687,
+   "t1": 89.77,
+   "shot_size": "中近景",
+   "angle": "仰",
+   "camera_guess": "固定",
+   "subject": "举刀的年长黑衣武士",
+   "action": "武士双手举刀过顶，闭目凝神，准备斩下",
+   "setting": "灰蒙天空下的刑场，白天",
+   "lighting": "阴天散射光，面部冷暗",
+   "palette": "黑蓝、灰青",
+   "role": "高潮前停顿/行刑动作蓄势"
+  },
+  {
+   "k": 9,
+   "t0": 89.77,
+   "t1": 98.77,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "束发带头巾的粗衣男子",
+   "action": "男子睁大眼睛、嘴巴张开，震惊地望向前方",
+   "setting": "雪地户外，白天",
+   "lighting": "冷色散射光，面部有粗糙阴影",
+   "palette": "土褐、灰青、暗肤色",
+   "role": "情绪反应/强调突发事件"
+  },
+  {
+   "k": 10,
+   "t0": 98.77,
+   "t1": 100.187,
+   "shot_size": "全景",
+   "angle": "仰",
+   "camera_guess": "固定",
+   "subject": "被按在木砧上的女子与身后举刀武士",
+   "action": "女子低头伏在砧上，武士高举刀即将行刑",
+   "setting": "雾气笼罩的雪地刑场，白天",
+   "lighting": "冷灰漫射光，人物轮廓沉重",
+   "palette": "灰青、米褐、黑蓝",
+   "role": "高潮悬念/行刑瞬间前的收束"
+  },
+  {
+   "k": 11,
+   "t0": 100.187,
+   "t1": 120.228,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "盘发女子，穿浅米色粗布上衣、深色裤",
+   "action": "双手撑在结冰河面俯身爬行，神情紧张警觉",
+   "setting": "冬日结冰河面，背景是光秃树林，白天阴冷",
+   "lighting": "阴天散射冷光，光线柔和偏暗",
+   "palette": "灰蓝、米褐、暗青",
+   "role": "情绪"
+  },
+  {
+   "k": 12,
+   "t0": 120.228,
+   "t1": 126.145,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "束发中年男子，穿深蓝布衣与深色背心",
+   "action": "用力挥举武器，面部紧绷，动作激烈",
+   "setting": "冬日积雪野外与树林边，白天阴冷",
+   "lighting": "阴天冷色散射光，人物面部偏暗",
+   "palette": "深蓝、灰黑、冷白",
+   "role": "情绪"
+  },
+  {
+   "k": 13,
+   "t0": 126.145,
+   "t1": 135.728,
+   "shot_size": "中景",
+   "angle": "平视微俯",
+   "camera_guess": "跟",
+   "subject": "长发胡须男子，穿厚重灰褐色旧衣，骑棕马",
+   "action": "策马疾驰，身体前倾，一手抓缰绳一手持长杆",
+   "setting": "雾气弥漫的冬日野外，白天",
+   "lighting": "雾天柔和漫射冷光，能见度低",
+   "palette": "灰褐、棕黄、雾灰",
+   "role": "情绪"
+  },
+  {
+   "k": 14,
+   "t0": 135.728,
+   "t1": 155.812,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "盘发女子，穿浅米色粗布上衣、戴深色头巾",
+   "action": "背对镜头在雪地上向前奔跑",
+   "setting": "积雪开阔林地，远处为成片树林，白天阴冷",
+   "lighting": "阴天冷色散射光，雪地反光明显",
+   "palette": "冷白、灰蓝、米褐",
+   "role": "情绪"
+  },
+  {
+   "k": 15,
+   "t0": 155.812,
+   "t1": 166.27,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "前景为束发消瘦中年男子，穿深蓝布衣与褐色背心；后景是长发胡须男子",
+   "action": "前景男子震惊抬头、张口喘息，后景男子骑马逼近",
+   "setting": "雾气浓重的冬日野外，白天",
+   "lighting": "雾天柔和冷调漫射光，背景虚化",
+   "palette": "灰蓝、褐、暗青",
+   "role": "情绪"
+  },
+  {
+   "k": 16,
+   "t0": 166.27,
+   "t1": 176.353,
+   "shot_size": "大远景",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "盘发女子的渺小身影，穿浅米色长衣",
+   "action": "独自在白桦林间雪地中奔逃",
+   "setting": "冬季白桦林，地面全覆盖积雪，白天阴沉",
+   "lighting": "阴天均匀冷色散射光",
+   "palette": "雪白、树干黑灰、浅褐",
+   "role": "情绪"
+  },
+  {
+   "k": 17,
+   "t0": 176.353,
+   "t1": 186.395,
+   "shot_size": "大远景",
+   "angle": "平视微仰",
+   "camera_guess": "固定",
+   "subject": "远处雪覆山林与灰白天空",
+   "action": "空镜，山间似有淡淡烟雾，画面无人物",
+   "setting": "冬日山谷，天空阴沉，山林积雪",
+   "lighting": "阴天柔和冷光，整体低反差",
+   "palette": "灰蓝、雪白、暗绿",
+   "role": "转场"
+  },
+  {
+   "k": 18,
+   "t0": 186.395,
+   "t1": 195.812,
+   "shot_size": "中近景",
+   "angle": "主观",
+   "camera_guess": "固定",
+   "subject": "盘发女子的背影与侧脸轮廓，穿浅米色上衣、深色头巾",
+   "action": "驻足望向雪地里的红叶树与远处山谷",
+   "setting": "雪后山边，红叶树与积雪并存，白天阴冷",
+   "lighting": "阴天冷色漫射光，红叶形成少量暖色点缀",
+   "palette": "米褐、雪白、暗红、灰蓝",
+   "role": "情绪"
+  },
+  {
+   "k": 19,
+   "t0": 195.812,
+   "t1": 203.187,
+   "shot_size": "大远景",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "被雪山林环绕的日式茅草屋村落",
+   "action": "村落静卧雪中，部分屋顶升起炊烟",
+   "setting": "冬季山谷村落，四周森林覆盖积雪，白天阴沉",
+   "lighting": "阴天柔和冷调漫射光，炊烟轻微可见",
+   "palette": "雪白、灰褐、暗绿",
+   "role": "转场"
+  },
+  {
+   "k": 20,
+   "t0": 203.187,
+   "t1": 286.103,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "昏暗简陋木屋内部，一名女子在屋内深处活动",
+   "action": "女子在昏暗房间里整理或走动，右侧床铺凌乱，地面有破碎白色物件",
+   "setting": "冬季乡村木屋内部，小窗带竖栏，白天阴冷",
+   "lighting": "高反差自然光，仅小窗射入冷色硬光，室内大面积昏暗",
+   "palette": "暗褐、灰黑、冷白",
+   "role": "情绪"
+  },
+  {
+   "k": 21,
+   "t0": 286.103,
+   "t1": 286.687,
+   "shot_size": "插入",
+   "angle": "俯拍",
+   "camera_guess": "固定",
+   "subject": "树桩上被劈开的木柴与斧刃",
+   "action": "斧刃嵌在木柴裂缝中，木柴向两侧分开",
+   "setting": "雪地户外，白天，寒冷冬季",
+   "lighting": "冷调散射光，柔和无明显阴影",
+   "palette": "冷白、浅棕、灰蓝",
+   "role": "转场/动作铺垫"
+  },
+  {
+   "k": 22,
+   "t0": 286.687,
+   "t1": 290.27,
+   "shot_size": "特写",
+   "angle": "俯拍",
+   "camera_guess": "固定",
+   "subject": "积雪、泥地与飞溅后的血迹",
+   "action": "红色血点散落在雪面，暗色血液渗入泥地",
+   "setting": "雪地与泥泞交界处，白天，阴冷",
+   "lighting": "冷灰散射光，低反差",
+   "palette": "灰白、暗红、黑褐",
+   "role": "情绪/暴力后果暗示"
+  },
+  {
+   "k": 23,
+   "t0": 290.27,
+   "t1": 298.312,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿深色旧布衣的人物，手持染血布条擦拭细长刀刃",
+   "action": "人物用布沿刀身擦过，布端被血浸透",
+   "setting": "寒冷户外，白天，背景虚化",
+   "lighting": "柔和冷调侧光，刀身高光明显",
+   "palette": "深蓝灰、暗褐、银白、暗红",
+   "role": "情绪/人物动作刻画"
+  },
+  {
+   "k": 24,
+   "t0": 298.312,
+   "t1": 304.895,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "面容沧桑、头发凌乱的古代装束男子",
+   "action": "男子直视前方，神情冷峻克制，开口下令",
+   "setting": "冷雾弥漫的户外，白天",
+   "lighting": "冷色散射光，面部明暗柔和",
+   "palette": "灰青、土褐、暗肤色",
+   "role": "关键对白/情绪强化"
+  },
+  {
+   "k": 25,
+   "t0": 304.895,
+   "t1": 324.978,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "雪林前地面上露出的带血布料或人体局部",
+   "action": "物体静止躺在雪地中，雪持续飘落",
+   "setting": "白桦林与开阔雪地，白天，降雪、雾气弥漫",
+   "lighting": "阴沉冷调自然光，大面积柔光",
+   "palette": "灰白、灰蓝、暗红、浅褐",
+   "role": "情绪/残酷环境展示"
+  },
+  {
+   "k": 26,
+   "t0": 324.978,
+   "t1": 337.812,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "黑色背景上漂浮的金色金属质感立体字母",
+   "action": "金色字母从虚到实、旋转汇聚，部分字符仍模糊",
+   "setting": "纯黑数字空间，无具体时间",
+   "lighting": "金属字反射高光，暗背景强对比",
+   "palette": "黑色、金色、少量白色高光",
+   "role": "转场/品牌标题展示"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   27
+  ],
+  "t0": 337.812,
+  "dist": [
+   120,
+   92,
+   3
+  ]
+ }
+}

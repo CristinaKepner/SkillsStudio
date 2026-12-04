@@ -1,0 +1,109 @@
+{
+ "format": "真人口播+动态大字标题+俯拍B-roll插入与像素贴纸叠加 的观点型竖屏短片",
+ "structure_pattern": "反常识/新闻钩子→机制解释（插入工具/物件俯拍B-roll）→设问→否定金句→升华收尾；槽位：{新变化}、{操作方式}、{受威胁职业}、{不会消失的核心能力}、{判断标准}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用新变化直接抓住目标人群",
+   "script_rule": "一句陈述句：{主体} just started {做你专业领域的事}，口语、有冲击",
+   "visual_rule": "角色中近景对镜说话，双手摊开；右上角圆角画中画预览后文B-roll，配像素方块装饰"
+  },
+  {
+   "name": "机制解释B-roll",
+   "purpose": "展示新方式如何运作，建立可信度",
+   "script_rule": "一句说明操作与效率：You {动作}，it {结果} in {时间}",
+   "visual_rule": "俯拍/倾斜插入镜头拍工具界面或相关物件，屏幕冷光+暖环境光，胶囊底板大字点题，箭头指示"
+  },
+  {
+   "name": "设问",
+   "purpose": "替观众问出焦虑",
+   "script_rule": "短促设问：So is the {职业}'s job gone?",
+   "visual_rule": "回到角色中近景，神情认真，可无大字或仅手势"
+  },
+  {
+   "name": "否定金句",
+   "purpose": "给出核心反转型观点",
+   "script_rule": "先否定再对仗金句：No. The {消失的机械动作} goes, the {保留的能力} stays.",
+   "visual_rule": "角色中近景固定，胸前/中下部压巨大粗体红色NO.，像素图标点缀"
+  },
+  {
+   "name": "升华收尾",
+   "purpose": "落到人的不可替代价值，留金句",
+   "script_rule": "一句解释为什么仍需要人：Someone still has to know what {X} needs and what to throw away.",
+   "visual_rule": "角色继续对镜讲解，手势配合；胸前大号卡其金关键词（如STORY）+小号白色连接词，无CTA硬收尾"
+  }
+ ],
+ "script_rules": [
+  "总4-6句，约45词，10-11秒",
+  "第一句必须是新闻式/趋势式钩子，不用打招呼",
+  "第二句用You...it...说明机制并含效率词（in minutes）",
+  "第三句用设问制造职业焦虑",
+  "第四句No.开头，后接对仗短句金句",
+  "结尾一句落在品味/判断/故事等人类能力，不要CTA、不要关注引导",
+  "人称以you/Someone为主，口语自信、解释性",
+  "句子短：每句6-14词，可直接按句切镜"
+ ],
+ "words_per_minute": 250,
+ "target_duration_s": 10.8,
+ "editing": {
+  "avg_shot_s": 2.7,
+  "cut_rule": "按句子/意群切镜，口播镜与1个俯拍B-roll交替；钩子镜带画中画预告，金句镜用大字停顿",
+  "transitions": "硬切为主，B-roll用倾斜构图插入，文字残影/模糊承接相邻镜头"
+ },
+ "camera": "以中近景、平视、固定为主；B-roll为俯拍特写（可倾斜构图）固定；原片偶有推镜，成片基本无运镜",
+ "character_usage": "同一角色贯穿，约80%时长出镜，中近景坐桌前直视镜头说话，不换装、基本不换场景（同一红墙桌面）；B-roll不出人或仅露手/界面",
+ "settings": [
+  "红砖墙或红墙室内桌前，办公椅、绿色桌面",
+  "桌面工具/屏幕/合同等可俯拍的工作物件",
+  "可选一张外景或夸张情境画中画作举例"
+ ],
+ "lighting_palette": "暖色温，正面柔和暖光，暗调背景，红墙暖反光；B-roll屏幕冷光与暖台灯光冷暖混合；整体复古暖红绿调",
+ "medium": "实拍为主，含屏幕实拍B-roll与合成图形叠加（混合）",
+ "captions": {
+  "present": true,
+  "style": "非逐字字幕，而是关键词大字标题：粗体块状无衬线大写，红/白/卡其金/米白配色，带立体阴影或发光，置于胶囊圆角底板上或直接压画面；句点用方块",
+  "density": "每屏1-4个词，仅在重点句出现"
+ },
+ "graphics": {
+  "present": true,
+  "style": "红白灰像素方块小图标点缀画面边角；圆角矩形/方形画中画预览B-roll；白色横向箭头、胶囊文字底板、巨大描边字母；在钩子、B-roll和金句镜出现"
+ },
+ "audio": {
+  "voice": "单人男性，青年/成年，自信且解释性，语速中等偏快，英语口播（成片标注为旁白但人物对镜表演）",
+  "music": "轻快、带科技感的电子背景音乐（原片为轻快BGM）",
+  "sfx": "无明显音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up of {character}, sitting at a desk with green desk mat, speaking directly to camera with open hands, red brick wall background, warm soft frontal lighting, dark warm-toned room, rounded-corner picture-in-picture graphic in top-right corner, small red-white-gray pixel block icons at sides, vertical 9:16, photorealistic",
+  "video": "Medium close-up, eye-level, static shot of {character} talking to camera, delivering the line \"{line}\", natural hand gestures and confident explanatory expression, warm soft frontal light, red wall indoor setting, subtle bold kinetic text overlay and pixel sticker graphics, shallow depth, vertical video, photorealistic",
+  "negative": "cartoon, 3d render, multiple characters, costume changes, location changes, shaky camera, fast zoom, subtitles for every word, watermark, distorted face, extra fingers, cold blue overall grade"
+ },
+ "higgsfield_transfer": "保留：对镜口播骨架、暖红调、俯拍B-roll、大字标题与像素/画中画图形、设问-否定-升华结构。压缩为4镜10.8秒，换角色、场景道具（房产→剪辑软件）与科技配乐。",
+ "difficulty": "medium",
+ "_id": "community-d69fe58a",
+ "_kind": "presets",
+ "_source": {
+  "title": "Talking Head Reel",
+  "title_zh": "口播短片",
+  "description": "A creator speaks directly to the camera in a dynamic talking head video featuring animated text overlays and quick B-roll inserts.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 13.6s, 6 镜, 平均 2.27s/镜, 22.1 切/分",
+  "generated": "600x1066, 10.8s, 4 镜, 平均 2.7s/镜, 16.7 切/分"
+ },
+ "_preset": {
+  "title": "Talking Head Reel",
+  "title_zh": "口播短片",
+  "description": "A creator speaks directly to the camera in a dynamic talking head video featuring animated text overlays and quick B-roll inserts.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 13,
+  "has_script": true
+ }
+}

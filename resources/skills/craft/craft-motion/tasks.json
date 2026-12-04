@@ -1,0 +1,176 @@
+{
+ "schema": "craft_tasks/v1",
+ "skill": "craft-motion",
+ "version": "0.1.0",
+ "dim": "motion",
+ "dim_zh": "运动",
+ "theme": {
+  "fox_look": "一只手工羊毛毡小狐狸，橘棕色毛毡身体、奶白色胸口和尾尖，黑色小鼻头，圆黑豆眼，身高约20厘米，表面细密绒毛纤维与轻微手工毛茬清晰，穿一件小号明黄色雨衣",
+  "store": "一间老旧的独立书店，木质书架顶到天花板，书脊颜色杂而旧，木地板，一盏黄铜台灯，窗外下着雨的夜晚街道",
+  "style": "微缩实景定格动画质感，真实微距摄影，浅景深，柔和电影调色"
+ },
+ "tasks": [
+  {
+   "id": "motion.weighted-action",
+   "dim": "motion",
+   "title": "有重量的完整动作",
+   "when": "跳、扑、挥、击打、搬重物等动作要“演完整”，并且有重量感。",
+   "target": [
+    "动作各阶段依次出现：准备—蓄力—发力—到位—受力—收势",
+    "有重量与惯性：落地缓冲、物体受力反馈",
+    "至少一个滞后半拍的次级运动（尾巴、衣摆、书页）"
+   ],
+   "constraints": [
+    "逐相写，每相一句（范例：“每个攻击动作具有完整的准备—蓄力—挥击—命中—受力—结束过程，武器具有真实重量和惯性”）",
+    "写受力物体的反馈（“灯体受力下沉、倾斜后回摆”）",
+    "写“体型固定，不要变形”",
+    "5 秒内只放一个完整动作；Seedance 2.0 Fast"
+   ],
+   "deliverables": [
+    "5 秒视频",
+    "动作相位表（相位 → 预计时间）"
+   ],
+   "human": [
+    "是否“只演一半”",
+    "重量感"
+   ],
+   "canvas": "asset.image（首帧）→ gen.i2v + asset.text（相位化动作）",
+   "libtv": "video · image2video / mixed2video",
+   "template": "{subject}{phases}\n动作具有重量与惯性：{weight}。次级运动：{secondary}。体型固定，不要变形，全程一个镜头。",
+   "avoid": [
+    "一句话写完整个动作（“小狐狸跳上书架”）",
+    "一个镜头堆多个动作"
+   ],
+   "executor": "i2v",
+   "cost": "¥4.03 / 5 秒",
+   "test": {
+    "name": "小狐狸跳上书架",
+    "keyframe": {
+     "prompt": "全景，平视略低机位。{store}的一角，{fox_look}，蹲在木地板上，身体前倾、后腿蓄力，抬头望向右上方高约一倍身高的一层空书架隔板。台灯暖光从右上方照来。{style}。画面内无文字。"
+    },
+    "params": {
+     "subject": "小狐狸",
+     "phases": "（0–1秒）蹲低、尾巴压低、后腿蓄力；（1–2秒）后腿猛地蹬地起跳，身体伸展；（2–3秒）前爪搭上书架隔板，后腿蹬空后收上；（3–4秒）落稳在隔板上，身体因惯性向前一冲后站稳，隔板受力轻微下沉并晃动，几本书跟着轻轻一颤；（4–5秒）回头看向镜头。",
+     "weight": "起跳前明显下蹲蓄力，落点有缓冲",
+     "secondary": "尾巴在落地后滞后半拍甩动再静止，雨衣下摆跟着摆动"
+    },
+    "phases": [
+     "蓄力",
+     "起跳",
+     "攀上",
+     "落稳与受力反馈",
+     "回头"
+    ]
+   },
+   "inputs": [
+    {
+     "name": "首帧",
+     "kind": "image",
+     "required": true,
+     "note": "动作准备姿态"
+    },
+    {
+     "name": "动作",
+     "kind": "text",
+     "required": true,
+     "note": ""
+    },
+    {
+     "name": "主体设定",
+     "kind": "image",
+     "required": false,
+     "note": ""
+    }
+   ],
+   "auto": [
+    [
+     "no_cut",
+     "切点数 = 0"
+    ],
+    [
+     "motion_energy",
+     "运动能量曲线有蓄力低谷与发力峰"
+    ],
+    [
+     "judge",
+     "各相位完成度 yes / partial / no"
+    ]
+   ],
+   "evidence": [
+    [
+     "motion",
+     "物理与表演约束"
+    ],
+    [
+     "motion",
+     "次级运动"
+    ],
+    [
+     "motion",
+     "打斗与特技"
+    ]
+   ]
+  },
+  {
+   "id": "motion.secondary",
+   "dim": "motion",
+   "title": "次级运动与环境动势",
+   "when": "主动作简单（走、站、说话），需要用发丝、衣料、环境让画面“活”起来。",
+   "target": [
+    "次级运动跟随主运动并滞后半拍",
+    "环境动势（风、雾、尘、雨）方向一致"
+   ],
+   "constraints": [
+    "写“袖口迟半拍滑过手腕”“衣摆停步后延迟轻摆”这种因果关系",
+    "风向写一次，全片一致"
+   ],
+   "deliverables": [
+    "5 秒视频"
+   ],
+   "human": [
+    "是否过度飘动"
+   ],
+   "canvas": "asset.image → gen.i2v",
+   "libtv": "video · image2video",
+   "template": "{subject}{action}。{secondary}。风从{wind}吹来，全程方向一致。",
+   "avoid": [
+    "所有东西都在飘"
+   ],
+   "executor": "i2v",
+   "cost": "¥4.03 / 5 秒",
+   "test": null,
+   "inputs": [
+    {
+     "name": "首帧",
+     "kind": "image",
+     "required": true,
+     "note": ""
+    },
+    {
+     "name": "主动作",
+     "kind": "text",
+     "required": true,
+     "note": ""
+    },
+    {
+     "name": "风 / 气流来源",
+     "kind": "text",
+     "required": false,
+     "note": ""
+    }
+   ],
+   "auto": [
+    [
+     "judge",
+     "次级运动可见且方向一致"
+    ]
+   ],
+   "evidence": [
+    [
+     "motion",
+     "次级运动"
+    ]
+   ]
+  }
+ ]
+}

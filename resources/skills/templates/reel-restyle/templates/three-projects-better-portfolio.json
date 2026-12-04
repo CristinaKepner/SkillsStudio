@@ -1,0 +1,124 @@
+{
+ "format": "真人口播+粗体大字标题+作品/案例插入与圆角卡片叠加 的三点框架式教学短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "痛点/反差钩子→提出可复用方法（只保留3个项目）→明确展示公式（成品→背景→关键决策→过程）→用1个主案例+2个同类案例证明→总结金句→向观众提问互动。槽位：{痛点数字}、{目标工作/主题}、{成品案例}、{brief}、{关键决策}、{过程证据}、{另外两个案例}、{结尾提问}。",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用数量与结果的矛盾抓住目标观众",
+   "script_rule": "用第二人称抛出一个尖锐问题，包含具体数字和能力识别痛点。",
+   "visual_rule": "角色中近景对镜头讲话，上方叠加大量作品/数据缩略图网格和大字标题。"
+  },
+  {
+   "name": "方法承诺",
+   "purpose": "给出核心策略：只选择三个能代表未来方向的项目",
+   "script_rule": "第一人称说明‘我选择三个项目’，并强调它们展示自己想继续做的工作。",
+   "visual_rule": "角色坐在桌前口播，叠加红色/高对比选择面板、缩略图和选中框。"
+  },
+  {
+   "name": "展示公式",
+   "purpose": "建立清晰的作品集叙述结构",
+   "script_rule": "连续短句说明顺序：先成品，再brief、自己做了什么、为什么这样选。",
+   "visual_rule": "先插入清晰成品大图，再切草图/文档/过程材料，字幕逐条提示问题。"
+  },
+  {
+   "name": "主案例证明",
+   "purpose": "用具体项目解释一个关键设计决策及证据",
+   "script_rule": "用‘For this…’指出案例，说明约束条件，再说明自己展示了什么过程证据。",
+   "visual_rule": "角色口播与成品局部、尺寸测试、屏幕画中画交替；过程图需俯拍、清晰、可辨认。"
+  },
+  {
+   "name": "横向扩展",
+   "purpose": "说明方法不只适用于一个案例",
+   "script_rule": "一句话列出另外两个同类项目，保持同一处理方式。",
+   "visual_rule": "叠加Before/After或三项目圆角对比卡片，角色继续对镜头说明。"
+  },
+  {
+   "name": "总结金句",
+   "purpose": "压缩成易记忆的公式，并处理剩余内容",
+   "script_rule": "用名词短语重复公式：result、decision、process；再说明其余内容归档。",
+   "visual_rule": "角色置于圆角视频窗口，外围模糊放大；随后切极简文字卡强化金句。"
+  },
+  {
+   "name": "互动CTA",
+   "purpose": "引导观众代入并评论自己的选择",
+   "script_rule": "以直接问题收尾，让观众回答会保留哪三个项目。",
+   "visual_rule": "黑底白字超大粗体字幕卡，无人物、无装饰。"
+  }
+ ],
+ "script_rules": [
+  "总时长控制在35–40秒，约14个短句，每句通常5–10个英文单词。",
+  "全程使用第二人称‘you’与第一人称‘I/me’交替，像创作者直接给建议。",
+  "开头必须是具体数字+痛点提问，避免寒暄。",
+  "核心方法要压缩成数字清单：三个项目、四个叙述元素。",
+  "每讲一个观点只表达一个信息点，句子短、口语化、可直接做字幕。",
+  "案例段必须包含具体约束、决策和过程证据，不能只说‘我设计得很好’。",
+  "用‘For this example / For this poster / So I…’作为自然转场。",
+  "结尾不用‘subscribe’，改用开放式提问引导评论。"
+ ],
+ "words_per_minute": 120,
+ "target_duration_s": 37.4,
+ "editing": {
+  "avg_shot_s": 3.4,
+  "cut_rule": "按单句信息点切镜；口播句约2–5秒一切，插入案例/过程图时停留到观众看清为止；总结和CTA使用静态文字卡。",
+  "transitions": "硬切为主，配合圆角画中画、模糊放大背景、作品选择面板、Before/After卡片和全屏文字卡完成段落转换。"
+ },
+ "camera": "以平视、固定机位为主；口播多用中近景和中景，案例材料用俯拍或近景插入；屏幕/成品局部可用画中画；无复杂运镜。",
+ "character_usage": "角色约占70%–75%，主要在同一工作室场景中坐姿对镜头讲话，不换装；中间穿插无角色作品图、草图和文字卡。角色承担钩子、解释、判断和互动，插入素材承担证据。",
+ "settings": [
+  "家庭工作室或书房",
+  "深绿色/暗色墙面、书架、台灯、软木板、色卡",
+  "桌面麦克风、笔记本电脑、双显示器",
+  "白墙展示板或木桌，用于拍摄成品与草图",
+  "纯黑/米色极简字幕卡背景"
+ ],
+ "lighting_palette": "正面柔和主光保证面部清晰，暖色台灯与冷色环境光混合；背景略暗并有虚化灯光和屏幕光。整体干净、专业、低饱和，图形使用红、白、黑或高对比强调色。",
+ "medium": "混合：真人口播为主，叠加动态图形、实拍作品/草图插入、2D文字卡。",
+ "captions": {
+  "present": true,
+  "style": "白色超粗无衬线大写英文，居中叠加，深色投影或阴影；总结卡可用黑字米色底或白字黑底；无emoji，不做复杂逐词高亮。",
+  "density": "每屏约2–6个英文词，通常只显示当前短句或短语。"
+ },
+ "graphics": {
+  "present": true,
+  "style": "粗体大字、缩略图网格、红色横向选择面板、白色选中框、圆角视频窗口、屏幕画中画、Before/After圆角对比卡、模糊放大背景；图形在提出方法、展示案例和总结时出现。"
+ },
+ "audio": {
+  "voice": "成年男性，平稳专业、清晰可信，语速适中，单人旁白/口播，英语。",
+  "music": "轻柔、有氛围感的背景音乐，不压过人声。",
+  "sfx": "无明显音效；可在图形出现时使用极轻微UI声，但原片基本依赖剪辑和音乐。"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 talking-head keyframe, {character} speaking directly to camera in {setting}, sitting at a wooden desk with a black podcast microphone and laptop, bookshelf, warm desk lamp, cork board and monitor in the background, soft frontal key light, mixed warm and cool tones, dark green wall, realistic YouTube creator studio aesthetic, bold centered composition, photorealistic, high detail. Action: {action}.",
+  "video": "Locked-off vertical 9:16 shot, medium close-up, eye-level, {character} in {setting}, speaking directly to camera with natural hand gestures while saying: {line}. Black microphone on desk, soft frontal lighting, warm lamp glow and cool ambient background, shallow depth of field, realistic creator tutorial style, stable camera, clear facial expression, no camera movement.",
+  "negative": "cartoonish look, distorted face, extra fingers, bad hands, unreadable text, random subtitles, moving camera, shaky footage, overexposed face, cluttered composition, different outfit, multiple characters, dramatic acting, watermark, logo, low resolution"
+ },
+ "higgsfield_transfer": "保留固定口播、粗体大字、数据/案例图形、圆角画中画和黑底CTA；替换人物、场景、音乐节奏与主题，案例从3D视频改为作品集项目。",
+ "difficulty": "medium — 口播和固定机位易生成，难点是多张清晰可读的设计作品、草图、屏幕界面与字幕图形保持一致且文字不乱码。",
+ "_id": "three-projects-better-portfolio",
+ "_kind": "presets",
+ "_source": {
+  "title": "Three Projects, Better Portfolio",
+  "title_zh": "三个项目，更出色的作品集",
+  "description": "Build a focused portfolio around three projects that show the work you want to do next.",
+  "views": 693582,
+  "likes": 24017,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 48.5s, 9 镜, 平均 5.38s/镜, 9.9 切/分",
+  "generated": "600x1066, 37.4s, 11 镜, 平均 3.4s/镜, 16.0 切/分"
+ },
+ "_preset": {
+  "title": "Three Projects, Better Portfolio",
+  "title_zh": "三个项目，更出色的作品集",
+  "description": "Build a focused portfolio around three projects that show the work you want to do next.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 693582,
+  "likes": 24017,
+  "recreates": 11,
+  "duration_seconds": 37.417318,
+  "has_script": true
+ }
+}

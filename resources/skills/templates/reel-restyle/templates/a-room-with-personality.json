@@ -1,0 +1,114 @@
+{
+ "format": "真人口播旁白 + 关键词高亮字幕 + 复古拼贴/户型图插入画面的第一人称空间改造反思短片",
+ "archetype": "voiceover_story",
+ "structure_pattern": "痛点钩子（{空间/事物}缺{核心特质}）→ 错误尝试（不断堆砌却更混乱）→ 转折决定（停止添置，从已有物出发）→ 3步改造支柱（重复双色/家具归位/暖光替换）→ 情感细节（有意义的私人物件）→ 对比金句+互动CTA；槽位为空间、痛点、3个动作、个人物件、提问",
+ "beats": [
+  {
+   "name": "钩子痛点",
+   "purpose": "一句话点出空间缺个性，制造共鸣",
+   "script_rule": "第一人称陈述句：My {空间} had everything except {核心痛点名词}",
+   "visual_rule": "角色中近景对镜，暖黄复古滤镜，眼部黄色取景框，痛点词红色超大字幕强调"
+  },
+  {
+   "name": "错误尝试",
+   "purpose": "展示越添置越不像自己的混乱状态",
+   "script_rule": "2句：持续堆砌的动作 + 每个角落风格割裂的结果",
+   "visual_rule": "手机悬浮展示待改造空间原片，浅米色影棚背景合成"
+  },
+  {
+   "name": "转折决定",
+   "purpose": "停止装饰，转向利用已有物",
+   "script_rule": "So I stopped {旧行为} and started with what I already had",
+   "visual_rule": "做旧手绘户型图+色卡/照片卡片悬浮拼贴，宝丽来文件袋陈列"
+  },
+  {
+   "name": "三步改造",
+   "purpose": "逐条呈现可复制的改造动作",
+   "script_rule": "First/Then/Finally 引导3个具体动作，每步一个动词短语，含数字（two colors）",
+   "visual_rule": "角色比手势口播 + 户型图轮播卡片展示灯光/家具方案，横移摇镜"
+  },
+  {
+   "name": "情感收束",
+   "purpose": "用私人物品赋予空间意义，点题个性",
+   "script_rule": "列举3件有故事的小物件（照片/书/旅行纪念品）+ 同房间同物品的对比金句",
+   "visual_rule": "暖光下桌面物件特写，手放玻璃杯，胶片颗粒漏光"
+  },
+  {
+   "name": "结尾CTA",
+   "purpose": "邀请观众互动",
+   "script_rule": "一个开放式提问：What would you {动作} first?",
+   "visual_rule": "角色坐在改造后阅读角放松看书，全景，冷暖光对比，问题大字字幕"
+  }
+ ],
+ "script_rules": [
+  "全第一人称口语化独白，句子短，每句10-18词",
+  "用 First/Then/Finally 明确三步清单，含具体数字",
+  "痛点名词用一个强词（personality），结尾必抛开放式提问",
+  "语气平静反思、带治愈感，不喊口号",
+  "避免专业术语，动作要具体可视化（move the chair / swap the light）"
+ ],
+ "words_per_minute": 88,
+ "target_duration_s": 30,
+ "editing": {
+  "avg_shot_s": 3,
+  "cut_rule": "按旁白句子切，口播句与插入展示画面交替，每句1-2镜",
+  "transitions": "暖黄漏光叠化、户型图卡片横向滑入、手机/宝丽来悬浮合成转场"
+ },
+ "camera": "以平视固定为主；口播用中近景/近景，关键句缓慢推近；插入镜头用俯拍顶拍平面图与横向摇镜轮播卡片；结尾全景收束",
+ "character_usage": "同一角色贯穿，出镜约50%，多为中近景对镜口播或比手势（两根手指表数字），不换装，场景在同一复古客厅；结尾以全景阅读姿态出现；其余为空间/物件/合成插入画面",
+ "settings": [
+  "复古文艺风客厅/沙发区",
+  "窗边阅读角",
+  "浅米色/灰白极简影棚式合成背景",
+  "做旧手绘户型图与宝丽来拼贴界面"
+ ],
+ "lighting_palette": "整体暖黄复古色调，白天柔和自然光+暖黄滤镜；改造后用暖黄落地灯局部主光与窗外冷光形成冷暖对比；插入合成画面为均匀柔和无影影棚光",
+ "medium": "混合（实拍人物与空间 + 2D手绘户型图/手机悬浮/宝丽来拼贴后期合成）",
+ "captions": {
+  "present": true,
+  "style": "白色衬线小字 + 亮黄色粗体无衬线大写超大关键词，痛点词用红色；无描边或轻阴影，位于画面中下部/侧边错落堆叠",
+  "density": "每屏3-6词，仅1-2个关键词放大高亮"
+ },
+ "graphics": {
+  "present": true,
+  "style": "暖黄胶片颗粒漏光、眼部黄色矩形取景框、做旧手绘户型线稿、圆角照片/宝丽来卡片悬浮、白色胶囊标签、手机拟物展示、红色别针；集中出现在插入与转场镜头"
+ },
+ "audio": {
+  "voice": "年轻成人女声，平静反思、语速适中的旁白独白（可按角色换男声）",
+  "music": "柔和环境背景音乐，治愈、略带电影感",
+  "sfx": "以音乐与旁白为主，可加轻微whoosh转场，不做强冲击音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "{character}, East Asian young person with short black mullet, wearing blue retro tracksuit with yellow trim, sitting in a warm vintage-style living room, {action}, soft warm frontal light, amber film grade, subtle grain and light leak, vertical 9:16, photorealistic",
+  "video": "Medium close-up, eye-level, {character} speaking directly to camera with calm reflective expression, gentle slow push-in, soft warm natural daylight, vintage amber filter with film grain. Voiceover line: {line}. Vertical 600x1066, photorealistic, steady framing",
+  "negative": "cartoon, 3d render, distorted face, extra fingers, harsh modern text, cluttered neon colors, fast shaky camera, watermark, subtitles burned incorrectly, multiple people"
+ },
+ "higgsfield_transfer": "保留第一人称口播、黄白高亮字幕、户型图/手机拼贴插入、暖光复古调与结尾提问；换为女性旁白、房间改造主题、30秒10镜，节奏更慢更治愈。",
+ "difficulty": "medium — 难点在角色一致性、复古暖黄调色统一，以及户型图/悬浮卡片等2D合成插入画面的质感匹配",
+ "_id": "a-room-with-personality",
+ "_kind": "presets",
+ "_source": {
+  "title": "A Room with Personality",
+  "title_zh": "有个性的房间",
+  "description": "Make a room feel personal with a consistent palette, thoughtful furniture placement, warm lighting, and meaningful objects.",
+  "views": 133448,
+  "likes": 7144,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 44.9s, 19 镜, 平均 2.36s/镜, 24.1 切/分",
+  "generated": "600x1066, 30.0s, 10 镜, 平均 3.0s/镜, 18.0 切/分"
+ },
+ "_preset": {
+  "title": "A Room with Personality",
+  "title_zh": "有个性的房间",
+  "description": "Make a room feel personal with a consistent palette, thoughtful furniture placement, warm lighting, and meaningful objects.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 133448,
+  "likes": 7144,
+  "recreates": 2,
+  "duration_seconds": 30.041992,
+  "has_script": true
+ }
+}

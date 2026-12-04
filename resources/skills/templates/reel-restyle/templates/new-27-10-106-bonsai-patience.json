@@ -1,0 +1,128 @@
+{
+ "format": "固定机位真人口播 + 棚拍导演椅 + 关键词大字叠加的沉思式价值宣言短片",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识钩子→错误心态/外部诉求列举→核心对象的真实需求与具体做法→慢节奏中的转折安抚→揭示真正回报→操作原则补充→三句排比收束（不为X/不为Y/只因本然）。槽位：{核心对象}、{人们贪图的结果}、{错误做法}、{正确照护原则}、{真正回报}、{存在论金句}",
+ "beats": [
+  {
+   "name": "反常识钩子",
+   "purpose": "用否定+不可避免的回礼结构制造张力",
+   "script_rule": "“你不是为了它可能给你的X而留住它，但真正照料它就不可能不被它回赠些什么”",
+   "visual_rule": "中景固定，角色端坐持物，暖调棚景，做讲解手势"
+  },
+  {
+   "name": "错误诉求列举",
+   "purpose": "借他人之口堆叠功利期待，建立批判靶子",
+   "script_rule": "转述别人的话，连续3个以上“我要它…”的急切诉求，口语化",
+   "visual_rule": "黑白去色滤镜，跷腿，挥手模仿他人语气，红色大字关键词压在身后"
+  },
+  {
+   "name": "错误做法与本质宣言",
+   "purpose": "指出评判标准错位，给出对象赖以生存的三要素",
+   "script_rule": "“我们按它可能成为什么来评判，而非它已经在做什么”；列举过度干预后，用“它靠的是A、B、和时间”收束",
+   "visual_rule": "中近景切回彩色，正面柔光，强调手势，下方白色关键词"
+  },
+  {
+   "name": "具体养护原则",
+   "purpose": "提供可操作的专业细节，建立可信度",
+   "script_rule": "给可执行指令（手指探土、浇到漏水、勿按日程、喜光喜季节），含具体数字",
+   "visual_rule": "全景固定，双手捧物于腹前，暖米渐变背景与反光地面"
+  },
+  {
+   "name": "慢下来的转折安抚",
+   "purpose": "用三个“如果…也不…”解除焦虑",
+   "script_rule": "三连假设句：长得慢/出意外/没变化，都不等于失败；落点“根健康就拥有一切”",
+   "visual_rule": "全景，暖棕到浅青渐变背景，冷色地面反光，半透明字幕"
+  },
+  {
+   "name": "揭示真正回报",
+   "purpose": "把价值从外部结果转向陪伴过程本身",
+   "script_rule": "“也许最好的部分是…你与它共度的安静时刻”，否定浮华易逝之物",
+   "visual_rule": "中近景侧身靠近镜头，手指触碰盆土，侧前方柔光"
+  },
+  {
+   "name": "操作原则补充",
+   "purpose": "再给一条专业建议并点题“耐心”",
+   "script_rule": "含周期数字与季节条件，收束为“它需要你给的不过是耐心”",
+   "visual_rule": "全景，低头看物，双手触盆沿，暖橙顶光+冷地反射"
+  },
+  {
+   "name": "三句排比升华",
+   "purpose": "存在论式肯定句收束，呼应开头",
+   "script_rule": "“我们照料它，不为它可能给我们什么/不为它可能成为什么/只因它已经活着”",
+   "visual_rule": "全景跷腿从容看镜头，混排大小字号与斜体衬线字收尾"
+  }
+ ],
+ "script_rules": [
+  "第一人称/第二人称口语独白，像平静讲道而非教学，可用“Look/ honestly/ cara”式口头语",
+  "句子短，多排比与三连结构；每段围绕一个关键词",
+  "开头必须是“不是为了…但不可避免…”的悖论句",
+  "中段必须有可操作的具体细节与数字（频率、距离、周期）",
+  "结尾用三句排比+存在论肯定句，不要CTA、不要提问引导关注",
+  "情绪克制、沉思、带温度，不喊口号",
+  "总口播约150-180字（英文），留白给停顿"
+ ],
+ "words_per_minute": 115,
+ "target_duration_s": 86,
+ "editing": {
+  "avg_shot_s": 10.8,
+  "cut_rule": "按论点切镜，每镜承载一个关键词或一个意群；钩子与举例处镜较长，中段原则部分切分更细",
+  "transitions": "直切为主，靠黑白/彩色切换与背景色温变化做段落分隔，无花哨转场"
+ },
+ "camera": "以中景、全景为主的固定机位、平视角度；仅在强调关键词时用中近景或轻微推近；全程三脚架稳定感",
+ "character_usage": "单一角色全程出镜（约100%），始终坐同一把导演椅，对镜头讲话；不换装（同一外衣），不换场景，仅通过景别、黑白滤镜、跷腿/端坐姿态变化制造节奏；手持核心道具（盆景/书本）",
+ "settings": [
+  "纯色摄影棚",
+  "导演椅",
+  "轻雾或反光地面",
+  "暖米/暖棕到浅青的渐变背景"
+ ],
+ "lighting_palette": "柔和暖调正面棚灯，光比小、阴影软；背景暖米/暖黄渐变，地面带浅青冷色反射形成冷暖对比；关键举例段切高反差黑白+暗角",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线粗体（关键词段用红色或大号斜体衬线），无描边或极轻描边，居中或横跨人物身体；结尾混排大小字号",
+  "density": "每屏仅1-4个词，只打关键词而非全句，部分文字被人物遮挡或半透明"
+ },
+ "graphics": {
+  "present": true,
+  "style": "黑白去色滤镜+暗角用于举例段；人物脚部轻雾化渐隐；关键词大字压屏；无手绘涂鸦"
+ },
+ "audio": {
+  "voice": "单一成年男性，平静、反思、从容、带温度，语速偏慢，口语讲道式旁白",
+  "music": "轻柔钢琴与弦乐氛围乐，宁静沉思、略带感伤，全程低音量铺底",
+  "sfx": "无音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium shot of {character} sitting on a wooden director's chair in a warm beige photo studio, holding {action}, soft warm frontal lighting, subtle warm-brown gradient backdrop, gentle floor reflection, calm contemplative expression, vertical 9:16, photorealistic",
+  "video": "Locked-off eye-level {setting} shot of {character} on a director's chair, speaking line: \"{line}\", subtle hand gesture while holding the object, soft warm studio light with faint cyan floor reflection, calm reflective preaching tone, slow breathing, no camera shake, photorealistic, vertical 9:16",
+  "negative": "多个角色, 户外场景, 手持晃动, 快速运镜, 花哨转场, 花字贴纸, emoji, 夸张表情, 硬光阴影, 换装, 道具消失, 字幕逐词高亮"
+ },
+ "higgsfield_transfer": "保留导演椅固定口播、暖棚光、黑白举例段、关键词大字、轻雾地面与悖论-排比-升华结构；替换人物、语言、道具（书→盆景）与主题，镜数由6增至8。",
+ "difficulty": "medium — 难点在同一角色与盆景的跨镜一致性、手部与盆景交互、自然的讲道式表演与长镜头口型同步",
+ "_id": "new-27-10-106-bonsai-patience",
+ "_kind": "presets",
+ "_source": {
+  "title": "Bonsai Patience",
+  "title_zh": "盆栽的耐心",
+  "description": "A calm bonsai story about care, patience, and growth.",
+  "views": 550616,
+  "likes": 42242,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 90.7s, 6 镜, 平均 15.11s/镜, 3.3 切/分",
+  "generated": "600x1066, 86.4s, 8 镜, 平均 10.8s/镜, 4.9 切/分"
+ },
+ "_preset": {
+  "title": "Bonsai Patience",
+  "title_zh": "盆栽的耐心",
+  "description": "A calm bonsai story about care, patience, and growth.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 550616,
+  "likes": 42242,
+  "recreates": 6,
+  "duration_seconds": 86.376,
+  "has_script": false
+ }
+}

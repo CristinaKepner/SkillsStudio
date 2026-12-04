@@ -1,0 +1,129 @@
+{
+ "format": "真人口播演示+逐词大字字幕+复古框景构图 的三点清单式生活技巧升级视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "反常识钩子（这看起来很贵？其实很便宜）→ 廉价原状对比 → 系列标题 → 承诺给N个技巧 → 技巧1/2/3逐条演示 → 情绪收益金句 → 个人背书 → 关注+评论关键词领资料CTA。槽位：{昂贵表象}、{真实价格/来源}、{N}、{领域}tricks、{三个动作技巧}、{情绪收益}、{评论关键词}、{免费资料名}",
+ "beats": [
+  {
+   "name": "钩子：贵价错觉",
+   "purpose": "用反差抓住注意，让观众猜价格",
+   "script_rule": "以Did you notice how expensive/good {物} looks?开头，立刻揭穿真实来源与超低价（$10）",
+   "visual_rule": "近景手持，角色把成品举到脸侧展示，暖调软光，亮黄单字字幕"
+  },
+  {
+   "name": "原状痛点",
+   "purpose": "展示未改造前的廉价无聊，建立对比",
+   "script_rule": "Straight out of the plastic, honestly it looks a little boring. Same {物}, same price, it just doesn't look like money yet.",
+   "visual_rule": "俯拍趴地捧原包装，全景靠墙展示穿搭与原状，字幕白/黄单字"
+  },
+  {
+   "name": "系列标题+承诺",
+   "purpose": "交代系列编号，承诺给三个技巧",
+   "script_rule": "PART N {主题} Series + An easy way to {达成理想效果} is {N} {领域} tricks.",
+   "visual_rule": "全景标题卡（白粗体小标题+黄衬线斜体大标题带输入光标），接夸张表情近景"
+  },
+  {
+   "name": "技巧1",
+   "purpose": "第一个可执行动作",
+   "script_rule": "祈使句给动作+not {错误做法}+so that {原理/收益}",
+   "visual_rule": "中景固定，桌前实际操作工具（花剪剪斜口），黄字关键词"
+  },
+  {
+   "name": "技巧2",
+   "purpose": "第二个可执行动作并展示成果",
+   "script_rule": "Then don't {错误比喻}. {正确分步动作} so it {形成的形状/结果}",
+   "visual_rule": "中景手持，镜前双手调整丰满成品，侧逆光，黄字"
+  },
+  {
+   "name": "技巧3",
+   "purpose": "补充材料完成质变",
+   "script_rule": "And mix in {材料}, {举例} or anything {属性}, because {原状} read as {廉价标签}, and {材料} is what turns it into {理想物}",
+   "visual_rule": "门口站立，手持成品与材料交替展示，白字大小标题+黄字单字"
+  },
+  {
+   "name": "情绪收益金句",
+   "purpose": "把技巧升维到被夸/让人特别的情绪价值",
+   "script_rule": "A {成果} like this looks way more {形容词} than {货架对照}, which makes people feel special, and it gets you more {收益}",
+   "visual_rule": "复古雕花画框构图、仰躺抱物、黑底打字文字卡交替，way/SPECIAL/gets you等词逐词出现"
+  },
+  {
+   "name": "个人背书+CTA",
+   "purpose": "建立信任并引导关注、评论领资料",
+   "script_rule": "This is one of the tricks that made me stop {错误花钱行为}. Follow for the next part of this series. Comment {关键词}, and I'll send you the free {资料名}.",
+   "visual_rule": "信箱黑边认真脸、摊手讲解、手指评论区、镜前看手机抬头笑，comment/CTA白字+FREE黄字"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称you/me口语对话感，像朋友分享，热情自信有指导性",
+  "句子短，多为简单句，每句10-20词，可直接拆成单字/单词字幕",
+  "钩子必须是Did you notice how…?反问+立刻揭穿低价反差",
+  "清单固定为three tricks，每条用祈使动词开头（Cut/Add/Mix in），先给错误做法再给正确做法+so that原理",
+  "用honestly、a little boring、way more、that's the whole difference等口语词制造亲密感",
+  "结尾双CTA：Follow系列+Comment关键词自动发free guide，关键词全大写",
+  "数字具体（$10、three、PART 1）增强可信"
+ ],
+ "words_per_minute": 138,
+ "target_duration_s": 70.5,
+ "editing": {
+  "avg_shot_s": 3.71,
+  "cut_rule": "按语句/关键词切镜，每3-5秒一换，配合单字字幕落点切；技巧演示段可留长镜（8-10s）保证动作完整",
+  "transitions": "以硬切为主，穿插黑底文字卡、信箱黑边、雕花画框做转场点缀，无明显花哨特效"
+ },
+ "camera": "以中景、中近景、近景为主，少量全景交代穿搭；机位在平视、俯拍、顶拍之间轮换；多为固定镜头，部分手持轻微呼吸感；善用门框、镜子、画框、靠垫做前景框景",
+ "character_usage": "角色全程出镜（约95%，仅1个黑底文字卡无人），同一角色同一套穿搭（灰帽+格纹西装）贯穿，不换装；在客厅、沙发、门口、镜前、地毯/床面等多个场景切换；多数时间对镜头说话或边操作边说，表情夸张（惊讶、噘嘴、送吻、摊手）",
+ "settings": [
+  "米色窗帘与棕色沙发的客厅",
+  "条纹/圆形纹理地毯或床面",
+  "波浪形/雕花金色镜子前",
+  "室内走廊门口",
+  "同心圆纹理墙面前"
+ ],
+ "lighting_palette": "统一暖色调柔和自然光，窗边散射软光，正面或侧逆光，肤色温暖，阴影轻淡；偶尔暖粉/暖黄混合，整体低对比温馨电影感",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "粗体无衬线大写为主，关键词亮黄色（#FFD400类），次要词白色，无描边；标题处用黄色衬线斜体；位置随画面在中央、上方、胸前或花束前方移动；无emoji",
+  "density": "每屏1-3个词，常为单个大写单词（LOOKS/IT/STEM/THE）随口播逐词蹦出，标题句可一行短语"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简叠加：黑底白黄打字文字卡（带竖线输入光标）、圆角矩形画中画配黑色留边、上下信箱黑边、雕花金色复古画框包住人物；出现在标题、转场和情绪金句处，无手绘涂鸦"
+ },
+ "audio": {
+  "voice": "年轻成年女性，热情、自信、有指导性，语速中等偏快，旁白/口播，英语",
+  "music": "轻快明亮、有节奏感的lo-fi电子/器乐流行背景音乐，音量压低不压人声",
+  "sfx": "可加极轻微转场whoosh，成片基本无人声外特效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 photo of {character}, holding a pink and white flower bouquet, in a cozy warm-lited {setting} with beige curtains and soft window light, cinematic soft warm tone, shallow depth of field, lifestyle influencer aesthetic, high detail",
+  "video": "Medium close-up, handheld slight motion, {character} speaking directly to camera with {line}, {action}, in a warm cozy {setting}, soft natural window light, warm color grade, expressive enthusiastic face, vertical 9:16, realistic",
+  "negative": "cartoon, 3d render, distorted face, extra fingers, deformed hands, cold blue lighting, harsh shadows, cluttered background, watermark, text artifacts, low resolution, multiple people"
+ },
+ "higgsfield_transfer": "保留70s时长、三点清单结构、暖调框景、逐词黄白大字、画框/黑底卡/镜前CTA；角色与话题换成花束，新增剪枝插花等实操演示，镜头增至19个。",
+ "difficulty": "medium — 角色与暖调风格易统一，难点是花剪、逐支插花、尤加利叶等手部实操动作的连贯性与花束形态一致性，需多镜拼接。",
+ "_id": "supermarket-bouquet-upgrade",
+ "_kind": "presets",
+ "_source": {
+  "title": "Supermarket Bouquet Upgrade",
+  "title_zh": "超市花束大升级",
+  "description": "Three florist tricks that make a ten-dollar supermarket bouquet feel special.",
+  "views": 532664,
+  "likes": 28724,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 70.4s, 15 镜, 平均 4.7s/镜, 11.9 切/分",
+  "generated": "600x1066, 70.5s, 19 镜, 平均 3.71s/镜, 15.3 切/分"
+ },
+ "_preset": {
+  "title": "Supermarket Bouquet Upgrade",
+  "title_zh": "超市花束大升级",
+  "description": "Three florist tricks that make a ten-dollar supermarket bouquet feel special.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 532664,
+  "likes": 28724,
+  "recreates": 4,
+  "duration_seconds": 70.5,
+  "has_script": true
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "format": "真人口播出镜 + 关键词大字标题 + 章节信息卡 + 麦克风播客场景的专业竖屏观点视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识定位钩子→章节卡1资历背书→核心能力展开→章节卡2品牌/标准→幕后价值举例→能力补充与行动召唤；槽位包括身份反差、资历数字、核心能力、目标品牌、差异化技能、最终承诺。",
+ "beats": [
+  {
+   "name": "钩子：身份反差",
+   "purpose": "用一句话制造定位反差，迅速说明自己不是来做常见岗位，而是来做更高价值的幕后运营。",
+   "script_rule": "第一人称，使用“不是……而是……”或“I'm not… I'm…”句式，直接抛出核心定位；控制在1–2句。",
+   "visual_rule": "角色中近景正对镜头，面前有专业桌面麦克风；画面上方放大号关键词，主关键词用荧光黄或高饱和强调色，配竖向亮色线条。"
+  },
+  {
+   "name": "章节卡1：资历数字",
+   "purpose": "用编号信息卡快速建立可信度，把经验年限和行业标签视觉化。",
+   "script_rule": "提炼一个可量化背书，如“10+ years in +行业”，只放3行以内，不写完整长句。",
+   "visual_rule": "浅蓝灰细点阵平面背景，右上角黑底白字序号，黑色粗体大标题，关键词放红色矩形底板。"
+  },
+  {
+   "name": "核心经历与能力",
+   "purpose": "说明履历、资质与真正的长期职业重心，建立“懂业务也懂运营”的信任。",
+   "script_rule": "第一人称陈述经历，用“资历+但真正专注+三项能力”的结构；句子可稍长但信息要具体。",
+   "visual_rule": "回到同一真人中近景固定口播，角色对镜头解释，辅以摊手或打开手势；胸前放小型白色关键词。"
+  },
+  {
+   "name": "内部理解与对象需求",
+   "purpose": "把专业能力转化为客户、代理人或领导能感知的实际价值。",
+   "script_rule": "用“I understand…, and I understand…”排比，覆盖合规、业务需求、领导日程或组织效率。",
+   "visual_rule": "保持同一场景口播；关键词分两层：胸前小白字+下方红色圆角矩形白色大写宽字距关键词。"
+  },
+  {
+   "name": "章节卡2：品牌/标准",
+   "purpose": "切换到第二论点，用目标品牌或高标准建立价值匹配。",
+   "script_rule": "提炼品牌名、行业标准或审美关键词，采用“品牌名 + the +标准”的三行卡片结构。",
+   "visual_rule": "沿用浅蓝灰点阵背景、黑色序号块和红色底板；品牌名可用更精致的衬线字体。"
+  },
+  {
+   "name": "幕后体验与标准细节",
+   "purpose": "说明为什么高标准市场中，幕后工作本身就是体验的一部分。",
+   "script_rule": "用1–2句讲清“看不见的工作”与客户体验、细节、保密、审美之间的关系。",
+   "visual_rule": "真人画面嵌入浅蓝点阵卡片式画中画，外围红色粗边框；上方放大标题，胸前用绿色圆角胶囊标签。"
+  },
+  {
+   "name": "差异化能力与收束承诺",
+   "purpose": "补充营销、品牌、自动化等独特筹码，再用个人取舍强化诚意，最后以明确承诺收束。",
+   "script_rule": "先列2–3项可迁移能力，再讲一个真实取舍或动机，最后用“That's the combination I want to bring…”式承诺结尾。",
+   "visual_rule": "回到主口播场景，角色直视镜头并用食指指向镜头或做强调手势；上方放单个大号白色词，顶部可加红色线性图标。"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称，像对镜头直接陈述，不使用第三人称旁白介绍。",
+  "开头必须是强定位或反常识钩子，1–2句内说清“我不是来做X，而是来做Y”。",
+  "正文围绕2个章节展开，每章用一张编号信息卡承接。",
+  "每个观点只提炼1–3个关键词上屏，完整意思由口播承担。",
+  "经历段优先使用具体数字、资质、行业年限和可验证能力。",
+  "中段使用排比句增强专业感，例如“I understand… and I understand…”。",
+  "差异化能力以并列名词短语呈现，如营销、品牌、AI自动化。",
+  "结尾要有个人动机、取舍或承诺，形成可信的行动召唤，但不必硬喊关注。",
+  "英语口播句子自然、职业化、克制自信，避免夸张销售腔。"
+ ],
+ "words_per_minute": 132,
+ "target_duration_s": 52.4,
+ "editing": {
+  "avg_shot_s": 7.49,
+  "cut_rule": "按论点切镜，不按短句频繁切；口播段较长，章节卡和卡片式画中画作为节奏断点。",
+  "transitions": "硬切为主；浅蓝灰点阵编号信息卡承担章节转场，局部用卡片式画中画包裹真人画面。"
+ },
+ "camera": "全程竖屏中近景、平视机位、固定镜头；角色保持居中或略偏中，为上方标题和胸前关键词预留安全区。",
+ "character_usage": "角色约88%时长出镜，均为同一人物、同一服装、同一场景；正对镜头讲话，不换装；通过手势、微笑、指向镜头和桌面麦克风增强表达。章节卡无人物。",
+ "settings": [
+  "室内播客桌前",
+  "深色办公室或家庭工作室",
+  "桌面专业麦克风、白桌、黑色座椅、暖色台灯、纹理装饰板、嵌入式顶灯"
+ ],
+ "lighting_palette": "人物使用柔和正面光，面部清晰；背景压暗，台灯和筒灯提供暖色点缀。整体暖灰、深棕、黑色为主，平面信息卡使用浅蓝灰冷色形成对比。",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "不是逐词完整字幕，而是关键词大字卡；白色粗体无衬线为基础，重点词用荧光黄或红色圆角矩形底板，品牌词可用衬线字体；位置主要在画面上方或胸前；无描边、无emoji。",
+  "density": "每屏1–4个词，通常只显示一个核心短语。"
+ },
+ "graphics": {
+  "present": true,
+  "style": "浅蓝灰细点阵章节卡、黑底白字编号方块、红色矩形或圆角矩形底板、荧光黄竖线、绿色圆角胶囊标签、红色粗边框画中画、红色线性图标；在章节切换、关键词强调和举例时出现。"
+ },
+ "audio": {
+  "voice": "成年女性或匹配角色性别的人声，自信专业、语气平静有说服力，语速中等，像真实职位陈述或播客口播。",
+  "music": "轻快Lo-fi嘻哈节拍，音量低，氛围轻松不抢口播。",
+  "sfx": "可不加音效；如需呼应原片，可在结尾加入轻微磁带停止声。"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical talking-head portrait of {character} in {setting}, sitting behind a professional black desktop microphone, white desk, dark textured wall panels, warm table lamp, embedded ceiling lights, cinematic soft frontal lighting, dark blurred background, realistic skin and hair, premium podcast studio look, centered composition with safe space for bold title graphics, 9:16, photorealistic",
+  "video": "Medium close-up, eye-level static locked-off camera, {character} speaking directly to camera while delivering the line: {line}. Professional desktop microphone in front, natural hand gestures, confident calm expression, subtle head movement, warm soft key light on face, dark cozy podcast office background, shallow depth of field, vertical 9:16, realistic video, stable framing, no camera shake",
+  "negative": "不要广角畸变、不要多人、不要换脸、不要夸张卡通风格、不要复杂运镜、不要字幕遮挡面部、不要低清噪点、不要错误手指、不要麦克风挡住嘴、不要过度美颜、不要场景跳变。"
+ },
+ "higgsfield_transfer": "保留七镜结构、口播主场景、章节卡、关键词大字、红绿图形和Lo-fi音频；替换角色、话题、场景色调与章节内容。",
+ "difficulty": "medium — 难点在角色跨镜头一致性、麦克风与手势稳定、图形安全区匹配，以及长口播自然唇形和节奏。",
+ "_id": "community-a092ea66",
+ "_kind": "presets",
+ "_source": {
+  "title": "Talking Head",
+  "title_zh": "口播出镜",
+  "description": "Recreate a polished talking head video with dynamic text overlays and a professional studio microphone.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 47.6s, 7 镜, 平均 6.79s/镜, 7.6 切/分",
+  "generated": "600x1066, 52.4s, 7 镜, 平均 7.49s/镜, 6.9 切/分"
+ },
+ "_preset": {
+  "title": "Talking Head",
+  "title_zh": "口播出镜",
+  "description": "Recreate a polished talking head video with dynamic text overlays and a professional studio microphone.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 1,
+  "duration_seconds": 47,
+  "has_script": true
+ }
+}

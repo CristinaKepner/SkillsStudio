@@ -1,0 +1,122 @@
+{
+ "format": "真人口播教学+关键词大字标题+章节卡片与彩色标签叠加 的短视频课程模板",
+ "archetype": "talking_head",
+ "structure_pattern": "反差钩子（from this to this）→ 章节1核心框架（3要素/3层）→ 免费资料CTA → 章节2清单（分类举例）→ 收尾金句；槽位：topic、3个核心要素、章节2的3类清单词、资料名、结尾忠告",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用'from this to this + 比你想的简单'承诺转变，抓住注意力",
+   "script_rule": "Here's how to take your X from this to this, and it's easier than you think.",
+   "visual_rule": "角色中近景坐于麦克风前，食指向上指，微笑看镜头；顶部叠加白/黄粗体关键词与玫红圆角标签"
+  },
+  {
+   "name": "章节转场卡",
+   "purpose": "用红色part页+浅蓝网格章节卡标示进入第一部分",
+   "script_rule": "Part two, {章节1名}（1-3词）。",
+   "visual_rule": "纯红底白字part页→浅蓝底章节卡：黑底白字数字方块+黑色粗体标题+粉红横条"
+  },
+  {
+   "name": "章节1框架讲解",
+   "purpose": "提出'三层/三要素，每层一个任务'的核心心智模型",
+   "script_rule": "先总述'fluent speakers work in layers, three of them, every layer has one job'，再用up here/down here等空间手势逐一指认三要素，最后一句说明这样做解决的痛点",
+   "visual_rule": "同一桌前机位中近景口播，手势辅助；穿插1-2个画中画卡片镜头（浅蓝外框+圆角视频卡+绿色胶囊标签）展示不同场景（看手机/沙发）"
+  },
+  {
+   "name": "资料CTA",
+   "purpose": "引导评论领取自制练习资料",
+   "script_rule": "Want the drill? I made a {资料名}, just comment guide.",
+   "visual_rule": "角色前倾伸手强调，上方白色大号关键词（practice）"
+  },
+  {
+   "name": "章节2转场卡",
+   "purpose": "标示第二部分（词/字体选择类清单）",
+   "script_rule": "仅念出章节名（如Word selection）。",
+   "visual_rule": "浅蓝底卡片：左上红色粗体数字2，下方黑色超粗无衬线标题左对齐"
+  },
+  {
+   "name": "章节2分类清单",
+   "purpose": "按3个使用场景各给2-3个具体例子，可直接套用",
+   "script_rule": "Use X like a, b, c for {场景1}；You can spice it up with... like...；And to {场景3}, use...",
+   "visual_rule": "换机位/换椅子（播客式侧前方麦克风）中近景口播，上方白色大号关键词"
+  },
+  {
+   "name": "收尾金句",
+   "purpose": "最后一条忠告+反面后果，干脆收尾",
+   "script_rule": "And finally, {忠告（动词短语）}. {反面行为} it, and {损失后果}.",
+   "visual_rule": "回到正面桌前机位，角色可换装（不同色运动外套/领带），双手张开做总结手势，上方白色大字关键词"
+  }
+ ],
+ "script_rules": [
+  "全程第二人称you/your直接对话，第一人称I仅用于给资料",
+  "句子短促口语化，单句多在5-12词，一条文案一个信息点",
+  "必须含明确数字结构：three layers/three elements，每层one job",
+  "清单段固定三段式：基础款→spice it up进阶款→连接/补充款，每款给2-3个并列例子",
+  "保留口头禅式连接：This is how... / And finally... / just comment guide",
+  "结尾用'坏行为+坏后果'的对仗短句（Bad X means bad Y / Mumble it, and... gets lost）",
+  "口播总词数控制在约115-130词（48秒左右）"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 48,
+ "editing": {
+  "avg_shot_s": 4.42,
+  "cut_rule": "口播段按意群在4-10秒内切镜，章节卡仅1-1.5秒；通过换装、换椅子、画中画卡片制造视觉变化",
+  "transitions": "纯红底白字part页作硬切转场；浅蓝网格章节卡分隔章节；画中画用浅蓝外框+圆角卡片嵌套"
+ },
+ "camera": "以固定中近景、平视为主，偶有微仰；口播机位基本不动，靠场景/服装/景别卡片变化；仅1个手持镜头",
+ "character_usage": "角色出镜约85%，均为中近景腰部/胸部以上，全程直视镜头对谈式口播；同一角色通过换装（外套/领带颜色）、换座位（桌前/沙发/办公椅）区分段落；无角色时为2D章节卡",
+ "settings": [
+  "灰色水泥墙+白色房门的简洁房间（桌前悬臂麦克风）",
+  "播客式访谈位（黑色办公椅+白色长桌）",
+  "沙发区（金色几何装饰+暖光，用于画中画）",
+  "白色背景+绿植（高调卡片镜头）"
+ ],
+ "lighting_palette": "柔和暖色温正面光为主，背景压暗突出人物；台灯/落地灯暖光补边；卡片镜头用高调冷白均匀光；整体暖调、肤色明亮、阴影柔和",
+ "medium": "混合（实拍口播+2D图形包装）",
+ "captions": {
+  "present": true,
+  "style": "无衬线粗体关键词大字，白色为主，关键词用明黄色强调；标签为玫红/绿色圆角胶囊底板白字；非逐词字幕，仅弹出核心词",
+  "density": "每屏1-3个词（单个关键词或'关键词+胶囊短语'）"
+ },
+ "graphics": {
+  "present": true,
+  "style": "扁平粗体包装：顶部白色超大粗体关键词、玫红/绿色圆角胶囊标签、黑底白字数字方块、红色或粉红横条、浅蓝细网格章节卡、浅蓝外框圆角画中画卡片；在章节转场和要点强调时弹出"
+ },
+ "audio": {
+  "voice": "青年男性，自信、有指导性，中等偏快语速，口播感强于旁白",
+  "music": "轻快Lo-fi Hip Hop背景音乐，低音量垫底",
+  "sfx": "配合手势的嗖嗖声、点击声；可在结尾加唱片刮擦声"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up portrait of {character}, sitting at a desk in front of a boom microphone, looking directly at camera with a confident slight smile, one hand raised with index finger pointing up, {setting} with grey wall and white door, soft warm frontal key light, dimmed background, vertical 9:16 frame, photorealistic",
+  "video": "Medium close-up, eye-level, static camera, {character} speaking directly to camera while delivering the line \"{line}\", natural hand gestures to emphasize points, mouth in sync with speech, engaged expressive face, soft warm frontal lighting, cozy room with grey wall and white door in background, subtle lo-fi studio atmosphere, vertical 9:16, photorealistic",
+  "negative": "广角畸变、多人、面部遮挡、麦克风挡嘴、夸张卡通风格、闪烁过曝、字幕乱码、多余手指、眼神飘移不看镜头"
+ },
+ "higgsfield_transfer": "保留口播结构、红/蓝章节卡、关键词大字、胶囊标签、comment guide CTA与from-this-to-this钩子；更换角色形象、场景与topic，章节1改为三层思维法并增加画中画卡片镜头。",
+ "difficulty": "medium — 难点在同一角色多场景多服装的一致性、口型与台词同步、以及2D图形包装的精确排版叠加",
+ "_id": "new-27-10-114-speak-with-confidence",
+ "_kind": "presets",
+ "_source": {
+  "title": "Speak with Confidence",
+  "title_zh": "自信表达",
+  "description": "A presenter-led lesson on speaking with confidence.",
+  "views": 47935,
+  "likes": 2641,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 47.6s, 7 镜, 平均 6.79s/镜, 7.6 切/分",
+  "generated": "600x1066, 48.7s, 11 镜, 平均 4.42s/镜, 12.3 切/分"
+ },
+ "_preset": {
+  "title": "Speak with Confidence",
+  "title_zh": "自信表达",
+  "description": "A presenter-led lesson on speaking with confidence.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 47935,
+  "likes": 2641,
+  "recreates": 15,
+  "duration_seconds": 48.668,
+  "has_script": false
+ }
+}

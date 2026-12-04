@@ -1,0 +1,103 @@
+{
+ "format": "真人口播里程碑庆祝短片：单镜头角色正对镜头宣告成就，配巨型金色数字标题、LIVE直播角标与体育场欢呼氛围",
+ "archetype": "talking_head",
+ "structure_pattern": "爆点数字钩子（{成就数字}+{成就名}）→ 背景经过（{时间/平台/庆祝方式}）→ 真情实感（{意外感受}）→ 感谢+未来宣言（{感谢对象}，{这只是开始}）。所有槽位可按 topic 替换",
+ "beats": [
+  {
+   "name": "数字钩子",
+   "purpose": "用大数字瞬间抓住注意力，点明里程碑",
+   "script_rule": "一句短句喊出核心数字成就，如'{数字} {成就}！'，语气爆发",
+   "visual_rule": "角色正对镜头微笑/兴奋，画面中央弹出超大金色立体数字"
+  },
+  {
+   "name": "经过叙述",
+   "purpose": "交代何时、在哪达成、如何庆祝，建立真实感与直播氛围",
+   "script_rule": "1-2句口语化叙述，包含时间、平台/渠道、庆祝方式与在场朋友/观众",
+   "visual_rule": "保持同一镜头，背景体育场欢呼人群、舞台灯与伴舞者/嘉宾可见"
+  },
+  {
+   "name": "真情流露",
+   "purpose": "表达意外与谦逊，拉近与观众距离",
+   "script_rule": "一句真诚感受，强调'没想到这么快/这么顺利'",
+   "visual_rule": "角色表情转为诚恳，手放胸前或轻微手势，灯光柔化"
+  },
+  {
+   "name": "感谢+宣言",
+   "purpose": "感谢支持者并留下'只是开始'的期待，强化订阅/关注动机",
+   "script_rule": "先感谢所有人，再以'这只是开始/未来还有更多'收尾，语气上扬",
+   "visual_rule": "角色笑容展开、可抬臂庆祝，彩纸/贴纸/欢呼图形叠加推向高潮"
+  }
+ ],
+ "script_rules": [
+  "使用第一人称'我/我们'口语口播，像对粉丝直接说话",
+  "总文案4句左右，对应4个情绪节拍，单句不超过25个词（意大利语约30词）",
+  "开头必须是数字+成就的爆点短句",
+  "必须包含具体数字、平台名、时间词（昨天/今天）与庆祝场景",
+  "语气真诚又兴奋，语速偏快",
+  "结尾固定为感谢+'这只是开始'式未来宣言，不设硬性CTA但暗含持续关注",
+  "语言与topic一致（本例意大利语）"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 13.8,
+ "editing": {
+  "avg_shot_s": 13.8,
+  "cut_rule": "全片单镜头不切镜，靠文字标题、贴纸与表情节奏推进",
+  "transitions": "无剪辑转场；仅图形元素弹入/淡入"
+ },
+ "camera": "中近景、平视、固定机位，角色居中正对镜头",
+ "character_usage": "角色全程出镜（约100%），中近景正对镜头口播，不换装、不换场景；可有伴舞/嘉宾位于背景但不抢主体",
+ "settings": [
+  "夜间大型室内体育场/演唱会/演播场馆舞台",
+  "坐满欢呼观众的观众席",
+  "直播庆典现场"
+ ],
+ "lighting_palette": "紫蓝冷色环境光为主，正面柔光打亮角色，舞台聚光灯与点状灯营造冷暖对比、明暗强烈的庆典感",
+ "medium": "实拍（可混入3D/科幻伴舞与后期包装，基础模板以实拍+图形包装为准）",
+ "captions": {
+  "present": true,
+  "style": "超大金色立体发光数字+银白金属质感立体粗体标题；白色无衬线品牌字配金色横线；红色圆角LIVE角标；标题为包装式大字而非逐词字幕",
+  "density": "每屏1个核心标题词组（如10.000 / ISCRITTI!），非逐句字幕"
+ },
+ "graphics": {
+  "present": true,
+  "style": "红色YouTube风格LIVE按钮+播放三角+信号波纹、金色发光立体数字、金色/黄色横幅、社媒贴纸（星星、爱心、聊天气泡）、彩纸；在钩子和高潮时弹出"
+ },
+ "audio": {
+  "voice": "单人青年/成年男性，兴奋热情、语速较快，口播/主播感",
+  "music": "轻快积极的电子/EDM舞曲背景音乐",
+  "sfx": "人群欢呼与掌声，庆典现场氛围声"
+ },
+ "prompt_snippets": {
+  "keyframe": "{character} standing centered on a massive indoor stadium stage at night, smiling excitedly at camera, wearing headset, cheering crowd in background, futuristic backup dancers, purple and blue stage lights, golden glowing milestone number and red LIVE badge overlay, festive confetti, cinematic high-contrast lighting, vertical 9:16, {setting} {action}",
+  "video": "medium close-up, static eye-level camera, {character} speaking directly to camera with energetic happy expression, gesturing naturally while saying {line}, cheering audience and stage lights behind, confetti falling, purple-blue ambient light with soft frontal key light, festive live celebration mood, subtle pop-up graphics, vertical 9:16",
+  "negative": "切镜, 多镜头, 角色变形, 脸部模糊, 低分辨率, 过曝, 杂乱背景, 文字乱码, 水印, 横屏, 静止呆板表演"
+ },
+ "higgsfield_transfer": "保留单镜头、体育场直播庆典、金色万订阅标题、LIVE角标、欢呼人群与兴奋口播；机甲伴舞改为真人背景、竖屏重构图、文案换成新topic口播。",
+ "difficulty": "medium — 单镜头口播与灯光易复刻，难点在体育场人群氛围、巨型金色立体标题包装及角色与图形/彩纸的自然融合。",
+ "_id": "community-a508ca57",
+ "_kind": "presets",
+ "_source": {
+  "title": "Stadium Milestone",
+  "title_zh": "体育场高光时刻",
+  "description": "Commemorate a major accomplishment in a massive stadium with a cheering audience, futuristic backup dancers, and festive confetti.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "1264x720, 10.0s, 1 镜, 平均 10.04s/镜, 0.0 切/分",
+  "generated": "600x1066, 13.8s, 1 镜, 平均 13.8s/镜, 0.0 切/分"
+ },
+ "_preset": {
+  "title": "Stadium Milestone",
+  "title_zh": "体育场高光时刻",
+  "description": "Commemorate a major accomplishment in a massive stadium with a cheering audience, futuristic backup dancers, and festive confetti.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 30,
+  "has_script": true
+ }
+}

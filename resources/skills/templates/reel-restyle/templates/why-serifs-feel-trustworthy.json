@@ -1,0 +1,133 @@
+{
+ "format": "真人口播主讲+底部黄色字幕+资料拼贴/分屏信息图+章节式概念拆解的审美教育短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识钩子（为什么X无处不在/最受信赖）→历史与权威证据堆叠→数据背书→设问But why→系列章节引入（第1/7章）→先区分两个核心概念（心理学vs符号学）→概念A定义+关键词清单→细分变量纠偏（同属一类但意义相反）→概念B定义→日常视觉记忆举例→文化/叙事案例→品牌应用金句→总结→下集CTA。槽位：主题对象X、系列名、两个学科框架、历史案例、数据、细分对比项、日常物、文化作品、品牌。",
+ "beats": [
+  {
+   "name": "钩子+证据堆叠",
+   "purpose": "用权威提问和密集案例立刻建立主题分量",
+   "script_rule": "以Why is X...?反问开场，用From...to...串联历史场景，给出品牌偏好和一个具体数字（45,000/44%），结尾But why? Do we really know?",
+   "visual_rule": "角色手持主题道具卡居中，四周拼贴与X相关的书籍/海报/产品；插入石刻、旧报纸、活字印刷等资料画中画；品牌标识用黑底衬线字版呈现"
+  },
+  {
+   "name": "系列引入+立场声明",
+   "purpose": "交代章节框架，建立专业且不轻信的人设",
+   "script_rule": "Welcome to Chapter 1 of 7 of my new series《系列名》, where we break down...；紧跟一句No...conspiracy facts式表态",
+   "visual_rule": "角色近景对镜头，叠加REC摄像机取景框、4K/HD标签和两个学科关键词，做风格化强调"
+  },
+  {
+   "name": "区分两个核心概念",
+   "purpose": "先立方法论，避免观众混淆",
+   "script_rule": "Okay, first I need to explain something: A and B are not the same.",
+   "visual_rule": "中近景固定口播，手势摊开；可配术语标签贴纸"
+  },
+  {
+   "name": "概念A（心理学）定义",
+   "purpose": "给出学科定义并落到主题的常见联想",
+   "script_rule": "A is about perception, how a human receives/reads...through the nervous system. In other words: 关键词1,关键词2,关键词3,关键词4。X usually means...",
+   "visual_rule": "左右分屏，右侧黑/蓝底超大标题排版；插入眼睛—人头—大脑—箭头流程图，顶部保留人物画中画"
+  },
+  {
+   "name": "变量纠偏与对比",
+   "purpose": "展示深度，反驳表面化结论",
+   "script_rule": "But careful...changes depending on 变量. A thin/high-contrast X isn't a chunky Y. Both are X, with totally different meanings. One says..., the other...",
+   "visual_rule": "角色口播配两种对比样本卡（色卡/字卡），两侧moodboard分屏展示两种气质的参考图"
+  },
+  {
+   "name": "概念B（符号学）定义",
+   "purpose": "引入第二解释框架：可见的符号",
+   "script_rule": "B is about signs—what's available to your eyes: what we see, what we perceive, what it makes us think.",
+   "visual_rule": "插入手机备忘录/草稿卡片写定义并黄色高亮关键词；可加第三只眼等夸张贴纸强调视觉"
+  },
+  {
+   "name": "日常记忆+文化叙事举例",
+   "purpose": "用熟悉的视觉经验论证符号来源",
+   "script_rule": "X feels...because we've seen it all our lives: 日常物1, 日常物2. Talking about X means talking about  permanence/memory/depth. X is tied to storytelling—that's why every novel/film...",
+   "visual_rule": "信息图（LO QUE VEMOS/PERCIBIMOS式）+自然或作品空镜（星空、海底、小说/电影封面拼贴）穿插口播"
+  },
+  {
+   "name": "品牌落点+金句",
+   "purpose": "收束到品牌价值，产出可引用金句",
+   "script_rule": "That's why brands use X as the backbone of their identity. X is a font/color of solid promises.",
+   "visual_rule": "可插入脊柱式隐喻动画；回到角色中近景举道具卡，叠加相机UI"
+  },
+  {
+   "name": "总结+下集CTA",
+   "purpose": "闭环并引导追更",
+   "script_rule": "Now you get why X is everywhere. What X should we talk about next week?",
+   "visual_rule": "角色微笑/大笑对镜头，底部黄色字幕，情绪放松收尾"
+  }
+ ],
+ "script_rules": [
+  "以第二人称you/your直接对话，单人女性旁白，热情、专业、语速中等偏快",
+  "句子短，多为口语化简单句，大量使用O sea/In other words重述概念",
+  "每讲一个定义必给4个关键词清单（perception, human, brain, interpretation / tradition, trust, authority, elegance）",
+  "必须包含一个具体统计数字背书和至少一组同范畴内的对比纠偏",
+  "固定口头禅/结构：Why is...? / But why? Do we really know? / Welcome to Chapter 1 of 7 / No conspiracy theories / Now you get why...",
+  "结尾必须用提问式CTA引导下一集选题",
+  "系列名与章节编号（1 of 7）固定保留"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 130,
+ "editing": {
+  "avg_shot_s": 8.2,
+  "cut_rule": "以口播语句停顿和概念切换为切点；钩子段用密集拼贴快切，定义段用较长固定镜头，举例处插入资料/信息图",
+  "transitions": "画中画弹出、左右分屏、REC取景框风格化转场、资料图拼贴叠加，少用花哨转场"
+ },
+ "camera": "以中近景、近景为主，平视机位，固定镜头居多；强调段落用轻微手持和仰拍；角色始终居中或居左对镜头",
+ "character_usage": "角色出镜约70%-80%时长，贯穿全片；以中近景/近景对镜头口播为主，不换装（同一上衣）、不换场景（同一居家客厅），仅通过后期拼贴/分屏改变画面；手持主题道具卡（原片Pantone色卡→本片Aa衬线卡）作为视觉锚点",
+ "settings": [
+  "温馨居家客厅/书房",
+  "深灰沙发、书桌、暖光台灯、书架、绿植、房门",
+  "斜屋顶与吊灯的居家角落"
+ ],
+ "lighting_palette": "暖黄色柔和室内光，左侧台灯为主光形成明显暖光斑，正面柔光补面，整体暖色温；叠加的图文资料页为冷白/冷蓝光，形成冷暖对比",
+ "medium": "实拍真人出镜+后期2D图文/资料拼贴/屏幕录制混合",
+ "captions": {
+  "present": true,
+  "style": "底部居中黄色常规无衬线字幕，带深色描边；关键词用大号白色或浅蓝色粗体无衬线置于人物旁；标题页用超大灰/白粗体错位排版",
+  "density": "每屏约4-8个词，跟随语句分句出现，非逐词高亮，无emoji"
+ },
+ "graphics": {
+  "present": true,
+  "style": "拼贴画中画（历史资料、品牌标识、书籍/产品图）、左右分屏图文页、眼睛-大脑流程图、手机备忘录卡片、Pantone/Aa样本卡、REC相机取景框UI、术语标签贴纸、第三只眼等手绘小贴纸；出现时机为举例、定义、转场和品牌论证处"
+ },
+ "audio": {
+  "voice": "年轻成年女性，热情专业、解释性强，语速中等偏快，单人口播",
+  "music": "轻快现代的电子/氛围背景音乐，音量压低不压人声",
+  "sfx": "基本无强音效，靠图文弹出的轻微UI音"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up of {character}, sitting on a dark gray sofa in a cozy living room with desk, warm table lamp, bookshelf and plants, holding a themed reference card, looking at camera, warm soft frontal lighting, shallow depth of field, vertical educational vlog style, {action}",
+  "video": "Medium close-up, eye-level, mostly static with subtle handheld, {character} speaking directly to camera while holding a card and gesturing, warm yellow lamp light from the left, cozy home studio background, expressive friendly delivery, line: {line}",
+  "negative": "no costume changes, no location changes, no multiple characters, no harsh cold lighting, no distorted hands or text, no watermark, no over-stylized animation replacing the person"
+ },
+ "higgsfield_transfer": "保留：女主口播、暖光居家场景、道具卡、黄色字幕、拼贴分屏、REC框、章节式心理学/符号学结构与金句CTA。替换：西语改英语、蓝色主题改衬线字体、Pantone卡改Aa卡、案例与系列名全部重写；镜头数由34减为16，后半段拉片缺失。",
+ "difficulty": "medium — 角色一致性和暖光口播易实现；难点在大量图文拼贴/分屏/信息图的后期合成、清晰可读的英文排版，以及道具卡与资料图的透视融合。",
+ "_id": "why-serifs-feel-trustworthy",
+ "_kind": "presets",
+ "_source": {
+  "title": "Why Serifs Feel Trustworthy",
+  "title_zh": "衬线字体为何让人信赖",
+  "description": "Explore how serif typefaces communicate tradition, authority, luxury, and memory.",
+  "views": 518601,
+  "likes": 113758,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x338, 128.8s, 34 镜, 平均 3.79s/镜, 15.4 切/分",
+  "generated": "1920x1080, 131.1s, 16 镜, 平均 8.2s/镜, 6.9 切/分"
+ },
+ "_preset": {
+  "title": "Why Serifs Feel Trustworthy",
+  "title_zh": "衬线字体为何让人信赖",
+  "description": "Explore how serif typefaces communicate tradition, authority, luxury, and memory.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 518601,
+  "likes": 113758,
+  "recreates": 2,
+  "duration_seconds": 131.125651,
+  "has_script": true
+ }
+}

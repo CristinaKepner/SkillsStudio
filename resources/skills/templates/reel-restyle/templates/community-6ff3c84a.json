@@ -1,0 +1,120 @@
+{
+ "format": "真人讲述+逐词字幕+主题B-roll插入 的第一人称职业转型故事短视频",
+ "archetype": "voiceover_story",
+ "structure_pattern": "反差钩子（为什么过去身份的人现在做这件事）→身份与转变介绍→新旧工作差异认知→具体工作流程→下班后积累→未来内容承诺；槽位：{旧职业/平台}、{新行业/地点}、{核心工作动作}、{日常B-roll物件}、{未来分享主题}",
+ "beats": [
+  {
+   "name": "反差钩子",
+   "purpose": "用身份和行为反差制造疑问，快速吸引注意",
+   "script_rule": "用一句疑问句写出“过去在大机构/旧行业的人，为什么现在在做具体新动作”",
+   "visual_rule": "角色放松躺在沙发上对镜头说话，居家环境，顶拍全景"
+  },
+  {
+   "name": "身份与职业转变",
+   "purpose": "交代旧身份、新身份、服务对象和所在城市/行业",
+   "script_rule": "第一人称陈述“我过去做A，现在为B行业/品牌做C”，信息具体但不堆术语",
+   "visual_rule": "角色坐沙发讲述，并快速插入新行业的核心产品或工作场景B-roll"
+  },
+  {
+   "name": "认知差异",
+   "purpose": "提出旧工作与新工作之间的关键差别，建立专业视角",
+   "script_rule": "用两个并列目标形成对比，再说“到现场后发现中间有很多过程”",
+   "visual_rule": "角色在沙发或木桌前认真讲解，手势辅助，画面保持稳定"
+  },
+  {
+   "name": "现场工作流程",
+   "purpose": "用连续动作证明专业性，让抽象职业变得可见",
+   "script_rule": "按3—4个动词短句串联：看反馈→研究产品→策划画面→拍摄→剪成内容",
+   "visual_rule": "角色对镜讲述，穿插手机拍摄、菜单/产品、手部操作等插入镜头"
+  },
+  {
+   "name": "个人积累与承诺",
+   "purpose": "展示持续学习，并把单条视频变成系列账号定位",
+   "script_rule": "先写下班后仍学习/写作，再承诺会持续分享正在实践和验证的方法",
+   "visual_rule": "角色在沙发、书桌等空间讲述，插入夜晚书写、笔记、电脑和台灯"
+  },
+  {
+   "name": "标题式收束",
+   "purpose": "用空镜和标题强化账号/故事主题，留下安静余韵",
+   "script_rule": "重复“从旧身份到新身份”的短标题，不再增加新信息",
+   "visual_rule": "无人客厅、沙发、绿植或桌椅空镜，叠加标题式字幕"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称，像真实自我介绍，不写成广告口号",
+  "开头必须是一句带反差的疑问句，10—18秒内完成钩子和身份交代",
+  "句子短，多用换行和停顿；每句只承载一个信息点",
+  "用具体名词替代抽象概念，如城市、行业、产品、工具、动作",
+  "中段用动词链展示工作流程，至少3个可被B-roll视觉化的动作",
+  "语气克制、真诚、专业，避免夸张销售腔和网络热词",
+  "不强制清单数字；本模板以经历弧线为主，不做N条干货枚举",
+  "结尾用“以后会在这里一个个展示/分享”形成系列承诺，可有轻CTA但不硬卖",
+  "文案需天然适合旁白，避免长定语和复杂从句"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 50,
+ "editing": {
+  "avg_shot_s": 2.5,
+  "cut_rule": "讲述段按语句和停顿切，B-roll按关键词快速插入；开头慢，中段产品镜头0.5—1.2秒快切，后段恢复稳定",
+  "transitions": "以直切为主，靠关键词、动作方向和物件细节自然转场；可使用轻微快门或节奏点切换"
+ },
+ "camera": "角色段以全景、中景、中近景为主，多用平视或顶拍固定机位；B-roll使用特写、近景和俯拍，偶有轻推；整体运镜克制，手持仅用于增加生活感",
+ "character_usage": "角色约占70%—75%，主要在沙发、木桌、书桌等居家/工作空间出镜；多数时间面对镜头或侧向讲述，不换装，仅通过姿态和机位变化区分段落；其余25%—30%为行业物件、食物、工作流程和空镜",
+ "settings": [
+  "居家客厅沙发",
+  "木桌工作区",
+  "面包店/咖啡店/餐厅柜台",
+  "烘焙厨房或吧台",
+  "夜晚书桌",
+  "城市店铺或街景"
+ ],
+ "lighting_palette": "柔和自然光，暖绿与低饱和绿色调为主；食物和店铺场景偏暖橙；夜晚书桌使用台灯暖色定向光；整体软光、干净、生活化",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线为主，关键词用亮黄色强调，常带深色描边或轻微阴影；部分标题采用手写体；位置在画面中部或中下部",
+  "density": "每屏1—5个韩语音节/短词组，跟随旁白短句出现，不使用密集段落"
+ },
+ "graphics": {
+  "present": false,
+  "style": "无独立插画或复杂图形，主要依靠粗体字幕、手写体标题和关键词颜色变化；图形仅作为文字排版出现"
+ },
+ "audio": {
+  "voice": "年轻成人声，冷静、亲切、专业，中等语速；可采用旁白或对镜口播，单人讲述",
+  "music": "Lo-fi hip-hop或轻快电子背景音乐，节奏舒适但不抢人声",
+  "sfx": "可少量使用相机快门、转场声或环境声，也可完全不用"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical realistic photo of {character} in a cozy {setting}, {action}, relaxed natural posture, soft daylight, warm green color grade, beige and dark green interior, plants and simple furniture, candid lifestyle photography, shallow depth of field, high detail",
+  "video": "Vertical realistic video, {shot_size}, {camera_movement}, {character} speaking to camera in a cozy {setting}, action: {action}, expression natural and sincere while saying {line}, soft diffused daylight, warm muted green tones, stable composition, lifestyle documentary style",
+  "negative": "cartoon, anime, exaggerated acting, heavy makeup, glossy commercial look, distorted hands, extra fingers, unreadable text, chaotic camera movement, harsh neon light, crowded background, watermark, logo, low resolution"
+ },
+ "higgsfield_transfer": "保留沙发讲述、第一人称职业经验、暖绿居家光和关键词字幕；改为女性旁白、餐饮城市B-roll、Lo-fi音乐与职业转型叙事。",
+ "difficulty": "medium — 主要难点是角色跨镜头一致性、韩文字幕准确排版，以及食物/城市B-roll与讲述节奏精准匹配。",
+ "_id": "community-6ff3c84a",
+ "_kind": "presets",
+ "_source": {
+  "title": "Marketing Journey Layout",
+  "title_zh": "营销旅程布局",
+  "description": "A presenter sits on a couch and a table to explain their career shift through a series of food and city b-roll clips.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "360x640, 50.9s, 10 镜, 平均 5.09s/镜, 10.6 切/分",
+  "generated": "600x1066, 50.0s, 20 镜, 平均 2.5s/镜, 22.8 切/分"
+ },
+ "_preset": {
+  "title": "Marketing Journey Layout",
+  "title_zh": "营销旅程布局",
+  "description": "A presenter sits on a couch and a table to explain their career shift through a series of food and city b-roll clips.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 1,
+  "duration_seconds": 50,
+  "has_script": true
+ }
+}

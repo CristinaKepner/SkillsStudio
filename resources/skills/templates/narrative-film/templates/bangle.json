@@ -1,0 +1,563 @@
+{
+ "logline": "女子与女儿打断神牛仪式后遭诅咒，她献出最珍爱的手镯求自由，却被揭示真正代价是女儿。",
+ "theme": "亵渎神圣仪式后的代价、母性牺牲、贫困中的信仰与命运反噬",
+ "pov": "第三人称全知旁白，跟随受诅咒女子的行动与恐惧",
+ "structure": [
+  {
+   "act": "序幕：浇铸隐喻与诅咒建立",
+   "t0": 0,
+   "t1": 14.7,
+   "beat": "液态金属浇铸与锻打象征仪式被打断，神牛降下诅咒，林中怪物开始追猎。",
+   "emotion": "神秘、宿命、压迫"
+  },
+  {
+   "act": "乡村日常与离别",
+   "t0": 14.7,
+   "t1": 79.2,
+   "beat": "旁白交代女子带回珍贵手镯；女子与小牛相伴，家人临行前叮嘱她照顾牲畜和自己。",
+   "emotion": "温暖中带不安"
+  },
+  {
+   "act": "异常召唤与进入森林",
+   "t0": 79.2,
+   "t1": 143.4,
+   "beat": "小牛被拴在树边，农家生活铺陈；女子忧虑，小牛突然奔向林间，她追入密林，发现神秘人群聚集。",
+   "emotion": "疑惑、紧张、惊惧"
+  },
+  {
+   "act": "诅咒显形与失去",
+   "t0": 143.4,
+   "t1": 199.8,
+   "beat": "女子回家饮水时听见异响，小牛倒毙空地，黑暗中出现消瘦怪人与哭声、水声，诅咒逼近。",
+   "emotion": "惊恐、悲痛、窒息"
+  },
+  {
+   "act": "献祭与残酷真相",
+   "t0": 199.8,
+   "t1": 224.1,
+   "beat": "黑白段落中女子在灶台与火把旁献出手镯，哀求神牛解除痛苦；神牛与车在烟雾中显现，真正珍贵之物被指向女儿。",
+   "emotion": "绝望、虔诚、残酷"
+  },
+  {
+   "act": "品牌图形收束",
+   "t0": 224.1,
+   "t1": 237.1,
+   "beat": "金色3D文字与火焰转入品牌/片名图形，不改变叙事类型。",
+   "emotion": "余悸、仪式感"
+  }
+ ],
+ "motifs": [
+  "白色液态金属与锻打：命运被浇铸、诅咒不可逆",
+  "小牛/神牛：亲密生灵与神圣审判的双重化身",
+  "手镯：母亲最珍视的财产，却不足以抵偿诅咒",
+  "森林与黑暗：禁忌空间、潜意识和超自然惩罚",
+  "火与火把：献祭、祈求、短暂照亮未知",
+  "黑白高反差段落：诅咒、仪式与精神世界",
+  "空旷泥地：孤立无援和死亡冲击"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "受诅咒的乡村女子/母亲",
+   "look": "young Indian village woman, black middle-parted hair tied back, small bindi, off-white sari with pink border, anxious face, barefoot"
+  },
+  {
+   "id": "c2",
+   "role": "小牛/神秘神牛的世俗化身",
+   "look": "small brown-and-white calf, gentle when grazing, later still as a horned sacred bull near wooden cart"
+  },
+  {
+   "id": "c3",
+   "role": "女儿",
+   "look": "young Indian girl, referenced as the mother's most precious possession, visually implied through cries and pursuit"
+  },
+  {
+   "id": "c4",
+   "role": "临行叮嘱的男性亲人",
+   "look": "unseen or briefly present male family member, calm low voice, simple rural clothing"
+  },
+  {
+   "id": "c5",
+   "role": "黑暗中的消瘦怪人",
+   "look": "emaciated long-haired figure, nearly naked, crouched in blackness, holding a small blade-like tool"
+  },
+  {
+   "id": "c6",
+   "role": "林间聚集者",
+   "look": "five poorly dressed villagers, some wearing head wraps, seated in a circle in a dim forest"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "黑白金属浇铸与锻造空间，高反差硬光，像寓言序幕"
+  },
+  {
+   "id": "l2",
+   "desc": "印度乡村茅草泥屋与土院，有陶盘、铜壶、柴捆、鸡群"
+  },
+  {
+   "id": "l3",
+   "desc": "村庄外开阔泥土地，远处密林，阳光硬、阴影清晰"
+  },
+  {
+   "id": "l4",
+   "desc": "茂密森林泥土小径，斑驳冷绿光，深处昏暗"
+  },
+  {
+   "id": "l5",
+   "desc": "土坯房屋内部，粗糙土墙、木门、陶罐，暖弱光"
+  },
+  {
+   "id": "l6",
+   "desc": "夜间祭祀场地或洞穴边缘，火把、火堆、烟雾、木轮车"
+  },
+  {
+   "id": "l7",
+   "desc": "黑色点阵图形空间，金色3D文字与火焰"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，接近16:9低分辨率宽画幅",
+  "medium": "写实实拍感乡村寓言，含黑白影像段落与少量3D动态图形",
+  "lighting": "前段暖调自然柔光；森林低照度暗绿；仪式段使用黑白高反差单光源和火光",
+  "palette": "乡村段以米白、土褐、暖黄、粉边为主；森林偏暗绿；诅咒段黑白灰加火焰高光",
+  "lens": "以中景、近景和固定平视为主，少量推镜、过肩跟拍；浅景深不明显，偏纪实广角到标准焦段",
+  "texture": "低清DV质感、轻微颗粒、黑白段颗粒更强，火光与烟雾柔化画面"
+ },
+ "editing": {
+  "avg_shot_s": 9.48,
+  "rhythm": "前半以异常长镜头和固定镜头制造凝滞感；异常出现后切入更短反应镜头；献祭段持续长镜压迫",
+  "transitions": "近全黑隐黑、声音桥、黑白影调切换、火光标题图形转场"
+ },
+ "sound": {
+  "narration": "女性故事讲述者以印地语旁白交代寓言前史，随后进入角色对白",
+  "music": "持续低频drone、悬疑鼓点和阴森氛围，仪式段加强宿命感",
+  "sfx": "钟声、脚步、林间风、鬣狗式笑声、鸡牛鸣叫、奔跑、撞击、吞咽、哭声、水流、金属碰撞与重击"
+ },
+ "production_guess": "约67%镜头由Soul Cinematic生成，承担写实关键帧、人物一致性、乡村环境与黑白电影感；约33%使用Seedance 2.5，主要用于奔跑、跟随、火光明暗、饮水、哭泣、手部摸索等动态镜头。流程 likely 先写印地语寓言旁白，再制作固定中景关键帧，随后用图生视频延长；长镜头依赖静态构图和局部动作，动作迁移集中在牛移动、女子奔跑、火焰与手部动作。",
+ "craft_lessons": [
+  "用浇铸金属做序幕，把抽象命运视觉化",
+  "长固定镜头制造乡村真实感和不祥凝滞",
+  "颜色从暖黄切到黑白，标记超现实仪式",
+  "先建立人与牛亲密，再让死亡形成重击",
+  "关键真相靠旁白抛出，画面保持暧昧",
+  "用哭声水声等主观音效补足低清画面",
+  "火光照亮局部，隐藏怪物比直接展示更恐怖",
+  "道具手镯承载贫困、母爱与献祭三重意义"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "验证液态金属、黑白硬光和隐喻开场的生成稳定性"
+  },
+  {
+   "k": 5,
+   "why": "验证女主角服装、小牛关系与暖调乡村长镜头一致性"
+  },
+  {
+   "k": 9,
+   "why": "验证角色面部、宾迪和忧虑表情的近景锁定"
+  },
+  {
+   "k": 14,
+   "why": "验证过肩跟随、森林纵深和人牛运动调度"
+  },
+  {
+   "k": 18,
+   "why": "验证空旷泥地中死亡冲击与极简构图"
+  },
+  {
+   "k": 19,
+   "why": "验证低照度高反差怪人轮廓和惊悚氛围"
+  },
+  {
+   "k": 21,
+   "why": "验证黑白火把、脚饰道具与献祭悬念"
+  },
+  {
+   "k": 23,
+   "why": "验证烟雾、神牛、木轮车与天城文标题叠加"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "cinematic realistic keyframe, [subject], [action], rural Indian setting, [location], off-white sari with pink border, small bindi, natural composition, [lighting], [color mode], 16:9, subtle grain, sacred folk-horror atmosphere, high detail, no modern objects",
+  "video": "slow [camera move], realistic live-action motion, [subject performs action], subtle natural body movement, flickering fire / drifting smoke / ambient dust where appropriate, restrained acting, eerie folk-horror tone, consistent face and clothing, cinematic hard light, 24fps, subtle grain, no sudden camera shake",
+  "negative": "cartoon, anime, modern buildings, smartphones, cars, extra fingers, distorted hands, deformed face, duplicated limbs, inconsistent sari, plastic skin, oversaturated colors, random subtitles, watermark, unstable identity, exaggerated acting, fast montage"
+ },
+ "_id": "bangle",
+ "_kind": "films",
+ "_source": {
+  "title": "Kimti",
+  "title_zh": null,
+  "description": "Cursed after disrupting a sacred ritual, a woman offers a mysterious bull her most precious possession for freedom",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 237.1s, 25 镜, 平均 9.48s/镜, 6.1 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 4.853,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "倾倒中的白色液态金属",
+   "action": "金属液从容器边缘呈弧形流下",
+   "setting": "金属浇铸空间，时间不明",
+   "lighting": "高反差硬光，黑白影调，亮部突出",
+   "palette": "黑白",
+   "role": "开场钩子，以金属浇铸隐喻故事开端"
+  },
+  {
+   "k": 2,
+   "t0": 4.853,
+   "t1": 6.478,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "流入模具缝隙的白色液态金属",
+   "action": "金属液垂直注入两块深色模具之间",
+   "setting": "金属浇铸空间，时间不明",
+   "lighting": "高反差硬光，黑白影调，中心亮四周暗",
+   "palette": "黑白",
+   "role": "叙事推进，交代仪式被打断的冲突"
+  },
+  {
+   "k": 3,
+   "t0": 6.478,
+   "t1": 8.312,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "近乎全黑的空画面",
+   "action": "无可见主体动作，画面短暂隐黑",
+   "setting": "黑暗转场空间",
+   "lighting": "极低照度，几乎全黑",
+   "palette": "黑色",
+   "role": "转场，分隔浇铸段落与后续画面"
+  },
+  {
+   "k": 4,
+   "t0": 8.312,
+   "t1": 9.353,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "一只手按住金属条，锤头悬在上方",
+   "action": "手指固定金属条，锤头准备锻打",
+   "setting": "锻造工作台，时间不明",
+   "lighting": "侧上方硬光，黑白高反差",
+   "palette": "黑白",
+   "role": "象征诅咒与塑形，推动寓言情节"
+  },
+  {
+   "k": 5,
+   "t0": 9.353,
+   "t1": 79.228,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿米白纱丽、披粉边的印度乡村女子和一头小牛",
+   "action": "女子蹲坐，伸手抚摸正在吃草的牛",
+   "setting": "茅草泥屋棚下，白天，乡村环境",
+   "lighting": "柔和自然光，暖色调",
+   "palette": "米白、褐色、灰绿",
+   "role": "建立人物与牛的亲密关系，进入主叙事"
+  },
+  {
+   "k": 6,
+   "t0": 79.228,
+   "t1": 82.853,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "同一位盘发女子与被拴在树干上的小牛",
+   "action": "女子站在牛身后整理绳索，牛面向镜头站立",
+   "setting": "野外草地树林旁，白天，空气朦胧",
+   "lighting": null,
+   "palette": "灰绿、米白、灰褐色",
+   "role": "延续人牛关系，表现日常照料"
+  },
+  {
+   "k": 7,
+   "t0": 82.853,
+   "t1": 87.187,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "两只在地上觅食的母鸡",
+   "action": "前景浅色母鸡低头啄地，后方深色母鸡也在觅食",
+   "setting": "泥墙围合的农家院，白天",
+   "lighting": "自然日光，暖黄色，光线柔和",
+   "palette": "土黄、棕褐、浅米色",
+   "role": "环境铺垫，展示乡村农家生活"
+  },
+  {
+   "k": 8,
+   "t0": 87.187,
+   "t1": 92.228,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "蹲在茅屋前的女子、铜壶、陶盘和几只鸡",
+   "action": "女子坐在地上整理盘具，鸡在右侧走动",
+   "setting": "茅草顶泥屋前的土院，白天，晴朗有云",
+   "lighting": "自然日光，暖调，地面有明显阴影",
+   "palette": "土黄、茅草褐、米白",
+   "role": "交代居住环境与人物贫困日常"
+  },
+  {
+   "k": 9,
+   "t0": 92.228,
+   "t1": 95.853,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "穿米白纱丽的年轻女子",
+   "action": "女子蹲坐抬头直视镜头，神情凝重忧虑",
+   "setting": "泥屋木门旁，白天",
+   "lighting": "柔和自然光，暖褐色调，面部受光均匀",
+   "palette": "米白、深褐、肤色",
+   "role": "情绪强调，突出人物不安与内心压力"
+  },
+  {
+   "k": 10,
+   "t0": 95.853,
+   "t1": 98.02,
+   "shot_size": null,
+   "angle": null,
+   "camera_guess": null,
+   "subject": null,
+   "action": null,
+   "setting": null,
+   "lighting": null,
+   "palette": null,
+   "role": null
+  },
+  {
+   "k": 11,
+   "t0": 98.02,
+   "t1": 100.937,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "一头棕白相间的小牛站在空旷泥地中央",
+   "action": "小牛静止站立，面向镜头",
+   "setting": "村庄外开阔泥土地，后方为茂密树林，白天晴朗",
+   "lighting": "自然日光，硬光，地面投下清晰阴影，暖色调",
+   "palette": "土黄、深绿、棕褐",
+   "role": "转场/环境建立"
+  },
+  {
+   "k": 12,
+   "t0": 100.937,
+   "t1": 101.895,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿米白色带粉边纱丽的年轻女性，黑发中分向后梳，额间有宾迪",
+   "action": "蹲坐于地，抬头望向前方，神情惊讶、担忧，嘴唇微张",
+   "setting": "土坯房屋门前，背景有木门、陶罐和柴捆，白天",
+   "lighting": "柔和自然散射光，暖黄色调",
+   "palette": "米白、土黄、粉褐",
+   "role": "情绪/人物反应"
+  },
+  {
+   "k": 13,
+   "t0": 101.895,
+   "t1": 103.187,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿浅色长裙的女性背影",
+   "action": "赤脚在泥地上朝树林方向奔跑",
+   "setting": "村庄外开阔泥土地，前方为树林边缘，白天",
+   "lighting": "自然日光，硬光，暖色调",
+   "palette": "土黄、深绿、米白",
+   "role": "叙事推进/动作"
+  },
+  {
+   "k": 14,
+   "t0": 103.187,
+   "t1": 110.52,
+   "shot_size": "中景",
+   "angle": "主观/过肩",
+   "camera_guess": "跟",
+   "subject": "女性背影及前方林间小路上的小牛",
+   "action": "女性跟随小牛沿林间小路向森林深处走去",
+   "setting": "茂密树林中的泥土小径，周围落叶与绿植，白天",
+   "lighting": "林间斑驳自然光，偏冷绿色调，光线柔和",
+   "palette": "墨绿、棕褐、米白",
+   "role": "叙事推进/跟随"
+  },
+  {
+   "k": 15,
+   "t0": 110.52,
+   "t1": 143.353,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "五名围坐的人物，部分戴头巾、着朴素衣物",
+   "action": "几人围坐成圈，在林间低声交谈或进行某种聚集活动",
+   "setting": "幽暗密林深处，四周树木浓密，白天光线昏暗",
+   "lighting": "微弱林间散射光，整体低照度，暗绿色调",
+   "palette": "深绿、灰褐、暗肤色",
+   "role": "悬念/关键情节"
+  },
+  {
+   "k": 16,
+   "t0": 143.353,
+   "t1": 145.728,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿米白纱丽的年轻女性",
+   "action": "手持黄铜大水罐仰头大口饮水，水沿脖颈流下，满头大汗",
+   "setting": "土坯房屋内，背景为粗糙土墙，室内",
+   "lighting": "柔和暖调侧光，突出皮肤汗水质感",
+   "palette": "黄铜金、米白、暖棕",
+   "role": "情绪/状态刻画"
+  },
+  {
+   "k": 17,
+   "t0": 145.728,
+   "t1": 152.812,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿米白纱丽的年轻女性侧脸",
+   "action": "转头望向画面右侧，神情警觉、诧异",
+   "setting": "土坯房屋内，粗糙土墙背景，室内暖光",
+   "lighting": "暖黄色弱光，明暗对比明显，色温偏暖",
+   "palette": "暖棕、土黄、米白",
+   "role": "情绪/悬念"
+  },
+  {
+   "k": 18,
+   "t0": 152.812,
+   "t1": 154.312,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "小牛躺卧在空旷泥地中央",
+   "action": "小牛侧躺在地上，一动不动，似已死去或昏迷",
+   "setting": "村庄外开阔泥土地，后方树林，白天",
+   "lighting": "自然日光，硬光，暖色调，氛围死寂",
+   "palette": "土黄、棕褐、深绿",
+   "role": "转折/情绪冲击"
+  },
+  {
+   "k": 19,
+   "t0": 154.312,
+   "t1": 199.77,
+   "shot_size": "中景",
+   "angle": "平视（侧背角度）",
+   "camera_guess": "固定",
+   "subject": "一名极度消瘦、长发、近乎赤裸的人物",
+   "action": "蹲坐在黑暗中，手持小刀类器具，正在削切或摆弄手中物品",
+   "setting": "漆黑的夜间户外或昏暗室内，背景全黑",
+   "lighting": "单一暖色调弱侧光，高反差，仅照亮人物轮廓",
+   "palette": "深黑、枯褐、暗肤色",
+   "role": "悬念/惊悚揭示"
+  },
+  {
+   "k": 20,
+   "t0": 199.77,
+   "t1": 205.978,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿纱丽的女性在简陋灶台边忙碌",
+   "action": "弯腰在桌台/灶台前操作炊具，准备食物",
+   "setting": "昏暗简陋的乡村厨房内，周围摆放陶罐，黑白影调",
+   "lighting": "高反差单一侧光源，大面积暗部，黑白硬光",
+   "palette": "黑、白、灰",
+   "role": "叙事/日常对照"
+  },
+  {
+   "k": 21,
+   "t0": 205.978,
+   "t1": 215.312,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑暗中戴华丽脚饰的双脚与左侧燃烧的火把",
+   "action": "双脚静止悬在画面下方，火把火焰向上燃烧，画外音说“take it”",
+   "setting": "夜间昏暗户外或洞穴旁，地面粗糙，氛围神秘",
+   "lighting": "火把提供左侧硬光，黑白高反差，大部分区域隐入黑暗",
+   "palette": "黑白灰高反差",
+   "role": "情绪/悬念铺垫"
+  },
+  {
+   "k": 22,
+   "t0": 215.312,
+   "t1": 217.062,
+   "shot_size": "特写",
+   "angle": "俯拍",
+   "camera_guess": "手持",
+   "subject": "一只手在粗糙泥土地面上摸索，旁边有金属物件",
+   "action": "手抓向地面物体，人物急促喘息并说“Take it”",
+   "setting": "夜间极暗的泥土地环境",
+   "lighting": "低照度弱光，黑白颗粒感强，仅手部和地面隐约可见",
+   "palette": "深灰、黑色",
+   "role": "动作延续/紧张情绪强化"
+  },
+  {
+   "k": 23,
+   "t0": 217.062,
+   "t1": 219.437,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "带角牛和木轮车的朦胧背景，中央叠加倒置天城文标题",
+   "action": "牛静立在车旁，前景火焰晃动，标题短暂出现",
+   "setting": "烟雾弥漫的乡村或祭祀场地，夜间，前景有火堆",
+   "lighting": "火光从下方和前景闪烁，背景柔光朦胧，黑白灰调",
+   "palette": "黑白灰、烟雾灰",
+   "role": "章节标题/转场"
+  },
+  {
+   "k": 24,
+   "t0": 219.437,
+   "t1": 224.103,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "带角牛、木轮车与前景火堆，中央仍为倒置天城文标题",
+   "action": "牛与车保持静止，火焰持续跳动，画面轻微失焦变化",
+   "setting": "烟雾弥漫的乡村或祭祀场地，夜间",
+   "lighting": "低-key火光照明，前景火焰明亮，背景灰暗柔和",
+   "palette": "黑白灰",
+   "role": "标题停留/仪式氛围建立"
+  },
+  {
+   "k": 25,
+   "t0": 224.103,
+   "t1": 237.062,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑色点阵背景上的金色立体文字片段，局部被火焰遮挡",
+   "action": "金色文字模糊旋转或飞入，仅露出类似“Higs”的字母，左下角火焰掠过",
+   "setting": "纯黑片头/片尾图形空间，无具体现实场景",
+   "lighting": "金属字有高光反射，左下角火焰提供动态暖光",
+   "palette": "黑色、金色、少量火焰橙白",
+   "role": "品牌/片名字幕转场"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   26
+  ],
+  "t0": 237.062,
+  "dist": [
+   137,
+   95,
+   21
+  ]
+ }
+}

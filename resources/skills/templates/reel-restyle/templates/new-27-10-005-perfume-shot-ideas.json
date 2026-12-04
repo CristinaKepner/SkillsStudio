@@ -1,0 +1,94 @@
+{
+ "format": "真人口播演示+纵向编号清单+右上画中画示例 的20项清单式创意灵感视频",
+ "archetype": "listicle",
+ "structure_pattern": "开场即进入清单（无钩子）：创作者持平板讲解，画面左侧逐条浮现1–20编号条目，右上画中画同步展示当前条目示例；第21项为黑底互动转场（COMMENT + 类别词）；第22项为深色品牌/主题CTA结尾页。槽位：{20个条目名称}、{画中画示例内容}、{互动词}、{结尾两行CTA文案}。",
+ "beats": [
+  {
+   "name": "20项清单主体",
+   "purpose": "高密度罗列某主题下的20个可选项，建立干货收藏价值",
+   "script_rule": "每项仅念名称短语（1–4词），按编号顺序匀速念出，不展开解释；条目间留0.3–0.8s间隔",
+   "visual_rule": "固定中近景，创作者低头看平板/做书写演示；左侧白色手写体编号清单逐条出现（前若干项显示文字，后续仅编号）；右上方形画中画展示当前条目对应示例图"
+  },
+  {
+   "name": "评论互动转场",
+   "purpose": "引导观众评论选择，承上启下",
+   "script_rule": "黑底两行白色粗体大写：COMMENT / {复数类别词}（如STYLE、SHOTS）",
+   "visual_rule": "纯黑背景，居中两行白色无衬线粗体字，无图形无描边"
+  },
+  {
+   "name": "结尾CTA",
+   "purpose": "号召行动/品牌收尾",
+   "script_rule": "两行居中大写：第一行白色行动句，第二行荧光黄绿色品牌名或主题句",
+   "visual_rule": "深灰/深色背景带微弱抽象渐变或曲线暗纹，两行粗体无衬线字，白+荧光黄绿配色"
+  }
+ ],
+ "script_rules": [
+  "总文案=20个短名称条目+1句评论引导（可由转场页承担）+结尾CTA，无开场白无总结",
+  "条目必须是名词短语，每项不超过4个英文单词，禁止完整句子解释",
+  "条目数量固定20个，编号1–20纵向排列",
+  "念到第N项时画面清单高亮/显示到第N项，画中画同步切换对应示例",
+  "语气轻快或平稳中性均可，单人旁白，英语",
+  "转场页固定句式COMMENT + 类别复数词；结尾两行式CTA，第二行用品牌或主题短句"
+ ],
+ "words_per_minute": 42,
+ "target_duration_s": 31,
+ "editing": {
+  "avg_shot_s": 10.5,
+  "cut_rule": "全片仅3个镜头：主体段一镜到底靠清单条目浮现和画中画切换制造节奏，后接两个静态文字卡；主体段内部无硬切，靠图形动画推进",
+  "transitions": "主体段到黑底文字页为直接硬切；文字页之间硬切；条目出现为逐条淡入/浮现"
+ },
+ "camera": "主体段：中近景、平视、固定机位；后两段：插入特写、平视、固定（静态文字卡）。全程无运镜",
+ "character_usage": "角色仅在主体段出镜（约85%时长），中近景，持平板与触控笔做低头书写/讲解状，不直视镜头，不换装不换场景；后两段为纯文字页无角色",
+ "settings": [
+  "室内创作者空间/桌面工作区，背景有显示器、补光灯、座椅、氛围小灯"
+ ],
+ "lighting_palette": "人工布光，主体柔光正面或侧前方补光；暗调背景，冷暖混合光点缀（青蓝/暖橙小灯），人物突出；文字页为纯黑或深灰高对比",
+ "medium": "实拍真人+2D动态图形文字+AI/插画式画中画示例（混合）",
+ "captions": {
+  "present": true,
+  "style": "白色手写风格无衬线字体，无描边无底板，纵向编号排列于画面左侧；前8–10项显示条目文字，其余仅显示编号；非逐词字幕，而是清单本体",
+  "density": "每屏累计显示最多20行编号，当前条目区域约8–10行带文字"
+ },
+ "graphics": {
+  "present": true,
+  "style": "左纵列手写体编号清单（贯穿主体段逐条浮现）+右上方形画中画示例图（随条目切换）+两张居中粗体大写文字卡（黑底/深灰底，荧光黄绿点缀）"
+ },
+ "audio": {
+  "voice": "单人英语旁白，青年，轻快或平稳中性，语速适中，以列举口吻念出条目",
+  "music": "节奏明快电子BGM或Lo-fi hip hop，轻松氛围，贯穿全片",
+  "sfx": "无明显音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up shot, eye level, static camera. {character} holding a tablet and stylus, looking down at the tablet as if presenting, small lapel mic, seated in a dim creator studio at night, {setting} with monitor, chair, warm accent lamp and teal ambient light, soft large light from left, mixed warm and cool lighting, vertical 9:16 frame, realistic live action, left side left empty for overlay text list, upper right area reserved for square picture-in-picture example.",
+  "video": "Static medium close-up, eye-level angle, no camera movement. {character} looks down at tablet, lips slightly moving as narrating, right hand holding stylus and gesturing naturally while the line '{line}' is being announced. Soft key light on face, dark moody background with warm and teal accent lights, subtle ambient flicker only, photorealistic, vertical 9:16.",
+  "negative": "镜头运动、推拉摇移、角色直视镜头、换装、明亮高调背景、花字描边或底板、emoji、多人、夸张表演、横屏"
+ },
+ "higgsfield_transfer": "保留三镜结构、20项清单、左侧手写编号、右上画中画、黑底COMMENT卡和荧光黄绿CTA；更换角色、场景、音乐声线，条目由艺术风格改为香水镜头，结尾文案改为产品广告主题。",
+ "difficulty": "medium",
+ "_id": "new-27-10-005-perfume-shot-ideas",
+ "_kind": "presets",
+ "_source": {
+  "title": "Perfume Shot Ideas",
+  "title_zh": "香水拍摄创意",
+  "description": "A visual list of creative perfume product shots.",
+  "views": 964446,
+  "likes": 59878,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 30.9s, 3 镜, 平均 10.29s/镜, 3.9 切/分",
+  "generated": "600x1066, 31.7s, 3 镜, 平均 10.56s/镜, 3.8 切/分"
+ },
+ "_preset": {
+  "title": "Perfume Shot Ideas",
+  "title_zh": "香水拍摄创意",
+  "description": "A visual list of creative perfume product shots.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 964446,
+  "likes": 59878,
+  "recreates": 3,
+  "duration_seconds": 31.668,
+  "has_script": false
+ }
+}

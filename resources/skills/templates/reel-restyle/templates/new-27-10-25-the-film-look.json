@@ -1,0 +1,125 @@
+{
+ "format": "真人口播讲解+软件屏幕录制演示+大字关键词叠加 的单效果教程短视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "效果命名钩子→手动做法铺垫→一键操作演示→进阶调节补充→评论区领取CTA→告别收尾；槽位：{效果名}、{软件/工具}、{手动参数}、{预设名}、{调节项}、{领取暗号}",
+ "beats": [
+  {
+   "name": "效果钩子",
+   "purpose": "用成片效果画面直接命名要教的效果，建立期待",
+   "script_rule": "一句话：This look is called {效果名}。",
+   "visual_rule": "先展示应用效果后的角色外景/样片画面，配超大效果名文字与拼贴式白色遮罩"
+  },
+  {
+   "name": "起点说明",
+   "purpose": "交代从编辑器中的一个预设开始，降低门槛",
+   "script_rule": "短句指令：Start with one preset in your editor.",
+   "visual_rule": "切到角色在风格化场景中的画面，再用极简白底文字卡承接"
+  },
+  {
+   "name": "手动做法铺垫",
+   "purpose": "说明手动搭建需要多个调整项，凸显预设价值",
+   "script_rule": "用一句话枚举 contrast、highlights、curves、color 等参数；可插入数字1和要点标签",
+   "visual_rule": "角色对镜口播与键盘操作、软件参数界面交替，屏幕录制展示具体数值和曲线"
+  },
+  {
+   "name": "保存/复用逻辑",
+   "purpose": "说明重复调整或保存起点，为一键预设做转折",
+   "script_rule": "先讲重复应用到其余片段，再讲 save a starting point；用 Watch 切入演示",
+   "visual_rule": "角色讲解后切软件界面，展示预设保存或选择入口"
+  },
+  {
+   "name": "一键演示",
+   "purpose": "核心爽点：找到预设并拖到片段，整个调色一步完成",
+   "script_rule": "两句操作指令：Find {预设名} in your presets. Drag it onto your clip, and the whole grade lands in one move.",
+   "visual_rule": "屏幕录制为主，高亮预设项、悬停标签、拖拽动作和前后预览窗口"
+  },
+  {
+   "name": "进阶调节",
+   "purpose": "补充可控性，说明强度可增减以适配素材",
+   "script_rule": "用 And that's not all 引出，说明可 dial strength up or down until {效果目标} feels right。",
+   "visual_rule": "角色短暂出镜后切软件参数滑块与预览画面，展示调节过程"
+  },
+  {
+   "name": "CTA与收尾",
+   "purpose": "引导评论领取资源，并用轻松挥手结束",
+   "script_rule": "评论暗号领取：Comment {暗号} and I'll send it to you. 最后轻声 Bye。",
+   "visual_rule": "角色中近景对镜说话、竖食指强调，最后中景微笑挥手，配 bye! 小字"
+  }
+ ],
+ "script_rules": [
+  "总句长很短，多为5-12词的口语指令，避免复杂从句",
+  "统一第二人称或隐含指令语气，像朋友在屏幕共享教学",
+  "每段只讲一个操作或一个观点，先痛点后解决方案",
+  "必须包含一个明确效果名和一个可搜索/可领取的预设名",
+  "参数枚举用并列名词：contrast, highlights, curves, color，不展开长理论",
+  "核心操作使用祈使句：Find… Drag it… You can also…",
+  "用 Watch / And that's not all 作为演示和补充信息的口头转场",
+  "结尾必须有评论领取型CTA和简短告别",
+  "整体英语，友好、清晰、指导性强，不夸张叫卖"
+ ],
+ "words_per_minute": 105,
+ "target_duration_s": 32.8,
+ "editing": {
+  "avg_shot_s": 2.52,
+  "cut_rule": "按语句和操作步骤快切；口播句、关键词卡、屏幕录制交替，演示动作处保留较长镜头",
+  "transitions": "硬切为主，辅以纯白文字卡、超大文字遮挡、分屏白色遮罩和软件界面内的自然画面切换"
+ },
+ "camera": "角色段以中近景、平视、固定机位为主；结尾用中景；屏幕演示为平视固定录屏；钩子样片可用跟拍外景和顶拍手部特写",
+ "character_usage": "角色约占55%-60%，主要在固定室内书房/录制场景中近景对镜讲话，手持麦克风并用手势强调；可在开头以同一角色出现在公园、霓虹夜景等样片场景；不强调换装，但通过内外搭保持识别度；屏幕录制承担教程可信度",
+ "settings": [
+  "室内书房/录制房间，蓝色办公椅、台灯、挂画、木质抽屉柜、马克杯",
+  "视频编辑软件界面与曲线、预设、时间线面板",
+  "白天城市公园步道作为调色前后样片",
+  "夜晚霓虹街头作为风格样片",
+  "极简白底文字动画空间"
+ ],
+ "lighting_palette": "角色段为暖色柔和室内光，右侧台灯形成暖边光和温馨氛围；屏幕录制为冷色UI光，与预览画面的暖调日光形成冷暖对比；整体追求温暖电影感、柔和肤色和轻微散景",
+ "medium": "混合（真人实拍+电脑屏幕录制+少量2D文字动画）",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线粗体，关键词常以超大号横跨画面；小写关键词轻量漂浮，重点标签用大写；无明显描边，位置随画面变化，可被人物局部遮挡；无emoji",
+  "density": "每屏通常1-4个词，常只显示单个关键词或短词组"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简现代排版：白色矩形遮罩、拼贴分屏、大号数字、要点标签、蓝底白字预设高亮、悬停小标签；主要在钩子、论点强调和软件演示时出现"
+ },
+ "audio": {
+  "voice": "年轻成年女性，单人英语旁白/口播，友好、平稳、具指导性，语速适中",
+  "music": "轻快电子背景音乐，保持节奏但不压人声",
+  "sfx": "无明显音效，主要依靠剪辑节奏和软件操作画面"
+ },
+ "prompt_snippets": {
+  "keyframe": "{character}, young female creator holding a small black microphone, sitting in a blue chair in a warm cozy study, framed pictures, wooden cabinet and desk lamp in the background, soft warm indoor lighting, cinematic shallow depth of field, realistic portrait, consistent face and outfit, {action}, {setting}",
+  "video": "Medium close-up, eye-level static camera, {character} speaking directly to camera with a friendly instructional expression, holding a small microphone, subtle hand gesture, warm study setting with soft lamp light, natural skin tones, cinematic color grade, stable realistic footage. Line: {line}",
+  "negative": "cartoon, distorted face, extra fingers, unstable microphone, unreadable messy text, fake software interface, harsh flash, overexposed skin, dramatic acting, multiple people, watermark, logo, low resolution, shaky camera"
+ },
+ "higgsfield_transfer": "保留短教程、口播+操作演示、快切与电子乐；改为女性英语讲解、电影调色主题，增加屏幕录制、暖色书房和预设领取CTA。",
+ "difficulty": "medium — 难点在可信软件UI/录屏细节、角色一致性、口型与短字幕同步，以及冷暖光统一的电影感调色。",
+ "_id": "new-27-10-25-the-film-look",
+ "_kind": "presets",
+ "_source": {
+  "title": "The Film Look",
+  "title_zh": "电影感画面",
+  "description": "A step-by-step film color grading tutorial with screen overlays.",
+  "views": 166159,
+  "likes": 9941,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x450, 34.3s, 4 镜, 平均 8.59s/镜, 5.2 切/分",
+  "generated": "600x450, 32.8s, 13 镜, 平均 2.52s/镜, 22.0 切/分"
+ },
+ "_preset": {
+  "title": "The Film Look",
+  "title_zh": "电影感画面",
+  "description": "A step-by-step film color grading tutorial with screen overlays.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 166159,
+  "likes": 9941,
+  "recreates": 19,
+  "duration_seconds": 32.752,
+  "has_script": false
+ }
+}

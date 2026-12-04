@@ -1,0 +1,109 @@
+{
+ "format": "真人口播旁白+逐词字幕+手绘涂鸦标签叠加 的花园场景四点清单式反思教育短视频",
+ "archetype": "voiceover_story",
+ "structure_pattern": "反常识/痛点钩子（外界噪音与自身困境）→顿悟反转→提出N个安静支柱（通常4个）→逐条简短解释→情绪收束与金句总结；槽位：{痛点领域}、{外界诱惑}、{顿悟句}、{支柱1-4名称与一句解释}、{结果状态}、{收尾金句}",
+ "beats": [
+  {
+   "name": "钩子与痛点",
+   "purpose": "用第一人称暴露被“秘诀/课程”包围却仍失败的矛盾，快速建立共鸣",
+   "script_rule": "2-3句短句，先列外界诱惑，再落到自己的尴尬结果；口语、具体、有画面感",
+   "visual_rule": "角色仰躺草地看手机、做手势，顶拍中近景，周围散落苹果，字幕大字压关键词"
+  },
+  {
+   "name": "顿悟反转",
+   "purpose": "指出真正获利者或问题根源，完成认知翻转",
+   "script_rule": "1-2句，用Then it clicked类顿悟口头禅+一句锋利判断",
+   "visual_rule": "继续躺草地，手势加强或闭眼强调，顶拍近景，字幕只留核心词"
+  },
+  {
+   "name": "提出支柱",
+   "purpose": "抛出简洁的N支柱框架，作为全片记忆锚点",
+   "script_rule": "一句话命名框架，随后并列念出4个短词，每个词尽量1-2个音节/单词",
+   "visual_rule": "手绘矩形框/思想泡泡在角色上方或两侧包住关键词"
+  },
+  {
+   "name": "逐条展开",
+   "purpose": "用极简定义解释每个支柱，信息密度高但不啰嗦",
+   "script_rule": "每条固定句式“词：一句解释”，解释控制在5-8个词，避免术语堆砌",
+   "visual_rule": "切到盘腿坐姿的后院石板场景，平视全景/中景，手持苹果或手机做类比，关键词标签与连线出现"
+  },
+  {
+   "name": "结果与总结",
+   "purpose": "描述框架带来的平静结果，并用对比金句收束",
+   "script_rule": "先讲变化（检查频率、睡眠、情绪），再用一页纸/一个动作对比旧诱惑，最后以“No secret… Boring habits did.”式对照金句结尾，无硬CTA",
+   "visual_rule": "坐姿讲述后切近景收束表情，出现大号衬线标题揭示核心，最后安静看侧方，红色小字落情绪词"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称、过去到现在的反思叙事，语气平静真诚，不说教",
+  "句子短，多为简单句或并列句，每句约5-12个英文单词",
+  "清单固定为4项，命名用短名词（cushion/autopilot/boring/patience），逐条用“词：解释”句式",
+  "必须有一个顿悟标记句（Then it clicked / I realized）",
+  "结尾用对照式金句（No X made me Y. Z did.），不安排购买或关注CTA",
+  "避免专业术语和数字罗列过密，数字只用于具体习惯（如三个月、发薪日、每月一次）",
+  "口语化，允许轻微重复和停顿，适配旁白而非镜头前背诵"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 50,
+ "editing": {
+  "avg_shot_s": 5.57,
+  "cut_rule": "按语义句群和情绪点切镜，钩子段同场景多机位/多角度短切，清单段用景别变化区分条目，平均每5-6秒一镜",
+  "transitions": "硬切为主，同场景内靠机位/姿势/苹果位置变化衔接，无明显特效转场"
+ },
+ "camera": "前半段以顶拍（俯拍）中近景为主、固定机位；后半段转为平视或略俯的全景/中景固定机位，结尾近景平视；偶有轻微手持感和推近，整体稳定",
+ "character_usage": "角色全程出镜占比约100%，前半仰躺草地、后半盘腿坐石板，结尾近景；以旁白驱动、嘴型自然说话，偶尔对镜头；同一套服装不换装，仅在草坪与后院两个相邻场景间切换，用苹果和手机作为贯穿道具",
+ "settings": [
+  "户外草坪（散落红/青苹果，白天）",
+  "后院木栅栏前石板地，杂草与落果、大树",
+  "苹果树下或栅栏旁近景，隐约绿叶与天空"
+ ],
+ "lighting_palette": "柔和自然日光，暖调或粉暖调，阴影柔和、光照均匀；结尾天空略亮，冷暖混合，整体安静治愈",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线粗体为主，关键词超大号；核心标题用白色或红色衬线字体；无描边或极轻描边；位置在画面上方、胸口附近或下方居中随语义移动；无emoji；不做明显逐词高亮，而是按句/关键词出字",
+  "density": "每屏1-3个词，钩子关键词可单屏一词"
+ },
+ "graphics": {
+  "present": true,
+  "style": "白色手绘风不规则矩形框、思想泡泡、圆圈与连线、波浪能量环线、火柴人箭头等涂鸦，像随手画在画面上；仅在提出支柱、概念关联和情绪强调时出现，结尾标题转为干净衬线字"
+ },
+ "audio": {
+  "voice": "青年女性，单人英语旁白，语气平静、反思、真诚，语速适中",
+  "music": "轻柔氛围/Lo-fi或ambient电子背景音乐，低音量、治愈不抢戏",
+  "sfx": "无明显音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "{character}, a young woman with consistent hairstyle and outfit, lying on grass holding a smartphone with scattered red apples around, or sitting cross-legged on stone patio in front of wooden fence, {action}, natural warm daylight, candid lifestyle photo, vertical 9:16, hand-drawn white doodle labels optional",
+  "video": "{line} — {character} in a garden, top-down medium close-up lying on grass with phone and apples, then eye-level wide shot sitting cross-legged by a wooden fence, natural hand gestures, calm reflective expression, soft warm daylight, static camera with subtle handheld feel, vertical 9:16, realistic live action",
+  "negative": "cartoon, 3d render, heavy makeup look change, multiple outfits, studio lighting, fast motion, bold neon text, emoji stickers, cluttered background, distorted hands, extra fingers, watermark, logo, subtitle burned in animation"
+ },
+ "higgsfield_transfer": "保留花园双场景、苹果/手机道具、躺到坐的结构、旁白语气、手绘标签与四点支柱框架；更换角色外貌服装，将内容创作主题换成理财习惯，镜头更固定、字幕更碎。",
+ "difficulty": "medium — 难点在同一角色跨9镜的长相/服装一致性、自然旁白式表演与手势、手绘涂鸦与字幕的时机贴合，以及苹果位置和场景连续性。",
+ "_id": "new-27-10-033-garden-storytime",
+ "_kind": "presets",
+ "_source": {
+  "title": "Garden Storytime",
+  "title_zh": "花园故事时光",
+  "description": "A garden story with playful captions and hand-drawn graphics",
+  "views": 87126,
+  "likes": 5588,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 49.8s, 8 镜, 平均 6.22s/镜, 8.4 切/分",
+  "generated": "600x1066, 50.1s, 9 镜, 平均 5.57s/镜, 9.6 切/分"
+ },
+ "_preset": {
+  "title": "Garden Storytime",
+  "title_zh": "花园故事时光",
+  "description": "A garden story with playful captions and hand-drawn graphics",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 87126,
+  "likes": 5588,
+  "recreates": 19,
+  "duration_seconds": 50.084,
+  "has_script": true
+ }
+}

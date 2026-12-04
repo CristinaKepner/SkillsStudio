@@ -1,0 +1,98 @@
+{
+ "format": "真人口播讲解 + 悬浮画中画信息图层叠加的优先级/要点式知识短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "核心结论钩子→关键事实/规格分层展开→补充条件或时间节点→简短收束；槽位包括：主题结论、品牌/产品名、价格或等级数据、日期/规则变化、结尾判断。",
+ "beats": [
+  {
+   "name": "结论钩子与对象识别",
+   "purpose": "先用一句可量化结论抓住注意，再说明对象、平台和关键能力",
+   "script_rule": "用1句直接结论开场，随后用短句交代产品/服务、渠道、上限和基础价格；避免铺垫。",
+   "visual_rule": "角色固定在室内中近景对镜头讲解，脸部或胸前叠加2-3张与关键词对应的图标、界面、代码、计时器等画中画。"
+  },
+  {
+   "name": "规格/等级对比",
+   "purpose": "把不同档位或优先级拆成可比较的信息层",
+   "script_rule": "用问答或并列短句呈现2-3个档位，每个档位只保留一个核心数字或标签。",
+   "visual_rule": "角色做双手平行、分层或比较手势；上下/左右排列图片卡片，每张图下方压粗体价格或规格文字。"
+  },
+  {
+   "name": "条件变化与收束",
+   "purpose": "补充时间、迁移规则或例外信息，并用一句短判断结束",
+   "script_rule": "明确日期/条件/变化路径，最后用2-4个词形成态度收束；可不做强CTA。",
+   "visual_rule": "角色继续对镜头讲解，叠加日历、路线、箭头、截图等证据型图片；图片部分遮挡面部但保留口型和手势。"
+  }
+ ],
+ "script_rules": [
+  "口播只写可直接念出的短句，信息密度高但每句只表达一个事实",
+  "优先使用具体数字、日期、价格、版本号、分辨率等可视觉化信息",
+  "整体采用第二人称面向观众或直接陈述，语气平稳、克制、信息型",
+  "避免长从句和抽象形容词；复杂概念拆成连续短问短句",
+  "每段对应一组悬浮信息图，文案中的名词必须能找到图片或图标承载",
+  "可用“Want X? About Y.”这类短问答制造节奏",
+  "结尾用短句确认判断，不强制关注账号；通用模板可把CTA作为可选槽位"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 20,
+ "editing": {
+  "avg_shot_s": 6.9,
+  "cut_rule": "按信息组切3镜：结论/对象、规格对比、时间或条件变化；同机位同场景下依靠图文内容换层。",
+  "transitions": "硬切为主，悬浮画中画直接替换或重新排列，无花哨转场"
+ },
+ "camera": "中近景到中景，平视，固定机位；角色始终位于画面中心或桌前，镜头不运动，靠手势和叠加图层制造变化。",
+ "character_usage": "角色全程出镜，约占画面主体的70%-90%；以中近景/中景对镜头说话，不换装，可在同一房间内从站姿变坐姿；面部允许被信息图部分遮挡。",
+ "settings": [
+  "室内办公室",
+  "书房",
+  "居家房间",
+  "浅色墙面、木质门框、百叶帘背景"
+ ],
+ "lighting_palette": "柔和正面室内光，暖白或偏暖色温，阴影弱，人物与背景曝光均匀、明亮自然。",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线大字，深色描边或投影；居中堆叠或压在图片下方；标题大、说明小；不使用逐词高亮和emoji。",
+  "density": "每屏2-6个词，通常是产品名、规格、价格、日期等关键词组"
+ },
+ "graphics": {
+  "present": true,
+  "style": "多张悬浮画中画图片/截图/图标拼贴在角色前方，带白色粗体标注；按口播信息点成组出现，可遮挡部分面部；图片可为图标、界面截图、风景隐喻图、日历、路线图。"
+ },
+ "audio": {
+  "voice": "成年或青年男性，平稳、信息型、中等语速；可口播同步也可旁白覆盖。",
+  "music": "低沉氛围音乐/嗡鸣声可选，音量低；成片也可无配乐。",
+  "sfx": "无明显音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "{character} speaking directly to camera in {setting}, medium close-up, eye-level, static framing, hands raised in layered comparison gestures, several floating picture-in-picture infographic cards partially covering the face and chest, bold white sans-serif labels with dark outline, warm soft frontal indoor light, realistic mixed-media educational video style",
+  "video": "{character} in {setting}, medium close-up, eye-level static camera, talking to camera and making calm hand-layer gestures while explaining: {line}. Floating image collages and infographic cards appear in front of the speaker, partially obscuring the face, with bold white outlined labels, soft warm frontal lighting, natural indoor exposure, realistic footage mixed with graphic overlays",
+  "negative": "卡通化角色，夸张表演，快速运镜，强烈镜头晃动，复杂转场，霓虹灯，赛博朋克色调，字幕逐词闪烁，花字过多，emoji贴纸，角色换装，场景跳变，面部完全被遮挡，手指畸形，文字乱码，错误UI"
+ },
+ "higgsfield_transfer": "保留固定口播、暖调室内、悬浮图文和分层讲解；改为新角色/办公室，弱化三排优先级，按新topic重组成3组信息图，时长拉长且改旁白。",
+ "difficulty": "medium — 难点是多图层与人物遮挡的一致性、图文文字准确、口型/旁白同步和手势自然。",
+ "_id": "community-59a9a9a3",
+ "_kind": "presets",
+ "_source": {
+  "title": "Floating Information Layers",
+  "title_zh": "悬浮信息图层",
+  "description": "Layer text and image graphics over a speaker as they motion with their hands to highlight different levels of priority.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 12.6s, 3 镜, 平均 4.21s/镜, 9.5 切/分",
+  "generated": "600x1066, 20.7s, 3 镜, 平均 6.89s/镜, 5.8 切/分"
+ },
+ "_preset": {
+  "title": "Floating Information Layers",
+  "title_zh": "悬浮信息图层",
+  "description": "Layer text and image graphics over a speaker as they motion with their hands to highlight different levels of priority.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 20,
+  "has_script": true
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "format": "真人口播独白+概念动画+屏幕/界面可视化的电影感宣言式视频论文",
+ "archetype": "voiceover_story",
+ "structure_pattern": "金句钩子→重新定义核心概念→拆解3个创作要素→加入反直觉细节（停顿/沉默）→提出核心方法论→价值升华→黑屏留白；可替换槽位：{核心身份宣言}、{大众误解}、{你的定义}、{3个要素}、{被忽略的细节}、{终极目标瞬间}、{对比金句}、{收尾承诺}",
+ "beats": [
+  {
+   "name": "图形转场钩子",
+   "purpose": "用高饱和抽象图形瞬间建立节奏与风格",
+   "script_rule": "开场即给强宣言，不寒暄，第一句必须形成身份反差",
+   "visual_rule": "黄色抽象流体/尖锐图形，0.1秒短切，作为风格签名"
+  },
+  {
+   "name": "人物宣言钩子",
+   "purpose": "让角色直接抛出核心主张，建立人物可信度",
+   "script_rule": "用“I don't just X — I Y”句式，X是普通行为，Y是更高维价值",
+   "visual_rule": "角色抠像白描边，漫画放射背景，彩色拼贴字母围绕关键词散落"
+  },
+  {
+   "name": "概念重定义",
+   "purpose": "否定常识，给出作者式隐喻",
+   "script_rule": "“Most people think… I think of it as…”结构，用具象空间隐喻抽象事物",
+   "visual_rule": "发光人物剪影+头部线团+放射状影像卡片，表现想法与现实的落差"
+  },
+  {
+   "name": "三要素拆解",
+   "purpose": "把抽象主张拆成可感知的创作支柱",
+   "script_rule": "三个短句排比：The A tells… The B tells… The C lands…，每句一个感官通道",
+   "visual_rule": "三张玻璃/编号步骤卡片依次高亮，配合对应实物特写或界面镜头"
+  },
+  {
+   "name": "反直觉细节",
+   "purpose": "用“没人要求但人人感受”的细节体现专业度",
+   "script_rule": "“And then there's X, held just long enough to…”强调留白与时机",
+   "visual_rule": "回到真人讲述，穿插时间线/波形等工具界面把抽象细节可视化"
+  },
+  {
+   "name": "方法论倒推",
+   "purpose": "给出独特工作方式，强化作者性",
+   "script_rule": "“I build backwards from one moment:…”定义一个魔法瞬间作为一切设计的目标",
+   "visual_rule": "情绪性空镜（如影院背影）+人物口播，节奏放缓"
+  },
+  {
+   "name": "要素汇总面板",
+   "purpose": "用参数化界面把创作语言系统化",
+   "script_rule": "名词排比罗列所有手段，收束到“all of it exists to protect that moment”",
+   "visual_rule": "深色参数滑杆卡片，多个变量可视化调节"
+  },
+  {
+   "name": "价值升华",
+   "purpose": "用对比金句完成记忆点",
+   "script_rule": "“A gets watched. An experience gets remembered.”类对仗短句",
+   "visual_rule": "回到蓝色氛围光人物中近景，关键词黄色高亮，头部可加放射图形"
+  },
+  {
+   "name": "收尾与黑屏",
+   "purpose": "留下余韵，让最后一句话沉淀",
+   "script_rule": "以感官残留意象结尾，不硬加CTA；可保留品牌式短句",
+   "visual_rule": "人物最后一镜后切近全黑，留0.5-1秒黑场"
+  }
+ ],
+ "script_rules": [
+  "第一人称独白，全程“I”视角，语气沉稳、自信、有思考感，不说教",
+  "句子以短句和排比为主，单句尽量控制在8-16词，适合卡点",
+  "必须包含一个反常识重定义句和一个对仗金句",
+  "固定使用三要素结构（如cut/sound/text），但要素名称可随topic替换",
+  "至少一个“被所有人忽略但人人能感受”的细节段落",
+  "用具体空间/感官隐喻解释抽象概念（房间、节拍、沉默、暗场）",
+  "结尾走情绪余韵而非强CTA，最后一句落在长期记忆/感官残留",
+  "避免口语填充词、避免第二人称命令句堆砌"
+ ],
+ "words_per_minute": 88,
+ "target_duration_s": 50,
+ "editing": {
+  "avg_shot_s": 3.11,
+  "cut_rule": "在语句换气点和关键词重音处切镜；概念句用短切（0.1-2s），情绪句用长镜（4-8s），口播与可视化镜头交替",
+  "transitions": "黄色抽象图形闪切、漫画爆炸形、卡片高亮推移、黑场停顿；少用淡入淡出，多用硬切+图形遮挡"
+ },
+ "camera": "以平视固定机位为主，口播多用中景/中近景；概念插入镜头用俯拍推进或固定信息图；结尾情绪段可缓慢推近；几乎无手持晃动",
+ "character_usage": "角色出镜约55%-65%，主要为坐姿中景/中近景对镜头讲述，同一服装同一场景（蓝色灯光房间+沙发）保持连续性；不换装，仅通过灯光明暗区分段落；其余镜头为剪影、背影、空镜和界面",
+ "settings": [
+  "现代室内沙发访谈区（蓝色氛围光、几何窗影、显示器）",
+  "纯黑概念空间（发光人物剪影）",
+  "深色数字界面/信息图空间",
+  "与topic隐喻相关的情绪空镜（影院、产品特写、传统建筑等）"
+ ],
+ "lighting_palette": "主色为深蓝环境光+暖橙/黄色点缀，人物正面柔和补光；概念段为黑底高反差黄白光；界面段低照度自发光；整体高饱和黄+冷蓝+深黑的电影感配色",
+ "medium": "混合（实拍真人+2D图形动画+屏幕录制/3D界面可视化）",
+ "captions": {
+  "present": true,
+  "style": "粗体无衬线，白色为主、关键词黄色高亮，偶尔彩色杂志剪贴风字母带白描边和阴影；位置随构图在胸前、下方或斜向错落，关键词大号",
+  "density": "每屏2-6个词，按意群卡点出现，不逐字铺满"
+ },
+ "graphics": {
+  "present": true,
+  "style": "漫画波普混合风：人物白色粗描边抠像、黑白放射速度线、黄色爆炸/星形、彩色拼贴字母贴纸、黄色边框画中画、玻璃质感步骤卡片、参数滑杆面板、音频波形与静音框；在关键词、清单转折和抽象概念处出现"
+ },
+ "audio": {
+  "voice": "年轻至中年男性，沉稳自信、带思考感的旁白/独白，语速适中偏慢，咬字清晰",
+  "music": "氛围感电子乐或电影感配乐，内敛深沉、有节拍，随三要素段落递进，结尾收束",
+  "sfx": "轻微转场whoosh/点击声，结尾可加一次快门或点击音效，整体克制"
+ },
+ "prompt_snippets": {
+  "keyframe": "{character}, young man with curly hair, sitting on a gray sofa in a modern room bathed in blue ambient light with warm orange geometric window shadows, wearing a loose black t-shirt, confident thoughtful expression, facing camera, cinematic mixed warm-and-cool lighting, bold white outline cutout style, comic pop-art background with radial speed lines and small framed pictures, 9:16",
+  "video": "Medium shot, static camera, {character} sitting on sofa speaking directly to lens, subtle hand gestures explaining the line \"{line}\", blue room with warm window shadows, soft frontal key light, calm confident delivery, slow push-in on emotional lines, cinematic shallow depth, 9:16"
+ },
+ "negative": "避免鱼眼畸变（除非topic明确需要）、避免手持抖动、避免卡通渲染真人、避免花字遮挡面部、避免明亮平光、避免长句塞满屏幕、避免夸张表演和叫卖语气、避免多套服装造成角色不一致",
+ "higgsfield_transfer": "保留口播+剪影概念动画+三卡片结构+拼贴字幕+蓝黄配色与图形转场；改为竖屏宣言体，删除教程/CTA，新增界面可视化与影院空镜，配乐更电影感。",
+ "difficulty": "medium — 难点在角色一致性、漫画图形与实拍的融合、字幕卡点节奏及多种界面/空镜素材的统一调色",
+ "_id": "community-e49750dd",
+ "_kind": "presets",
+ "_source": {
+  "title": "Fisheye Storyteller",
+  "title_zh": "鱼眼讲述者",
+  "description": "Recreate dynamic video essays with animated text overlays, split screens, and fish-eye lens effects using your own footage.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "960x720, 51.8s, 15 镜, 平均 3.46s/镜, 16.2 切/分",
+  "generated": "600x1066, 49.8s, 16 镜, 平均 3.11s/镜, 18.1 切/分"
+ },
+ "_preset": {
+  "title": "Fisheye Storyteller",
+  "title_zh": "鱼眼讲述者",
+  "description": "Recreate dynamic video essays with animated text overlays, split screens, and fish-eye lens effects using your own footage.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 51,
+  "has_script": true
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "format": "真人口播钩子+成果空镜氛围展示+手机录屏分步教程+真人CTA 的竖屏AI工具教学短视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "强结果钩子（我用一张照片/一个动作完成了{惊人成果}）→ 成果/氛围空镜快速证明 → 3步操作录屏教学（上传素材→描述需求/参考→生成与修改）→ 固定评论关键词CTA；槽位：{topic}、{素材类型}、{理想结果}、{工具界面}、{评论关键词}",
+ "beats": [
+  {
+   "name": "钩子口播",
+   "purpose": "用一句话抛出反常识/低门槛成果，立刻吸引注意",
+   "script_rule": "第一人称短句：‘我用{一个素材}完成了{大成果}’，紧接一个极短命令词如‘Look/Watch’",
+   "visual_rule": "角色近景对镜头做夸张可爱/自信手势，叠加单个红色大写衬线英文词"
+  },
+  {
+   "name": "成果蒙太奇",
+   "purpose": "用成片结果或理想场景建立向往，证明效果真实",
+   "script_rule": "此段通常无旁白或仅承接钩子，不解释步骤",
+   "visual_rule": "3-6个短空镜：全景空间+2-3个质感特写+角色融入场景的生活方式镜头，暖光、浅景深"
+  },
+  {
+   "name": "步骤1上传素材",
+   "purpose": "展示最低门槛输入",
+   "script_rule": "祈使句：打开聊天/工具，上传一张{素材}",
+   "visual_rule": "手机或网页录屏，白底界面，清晰显示上传/输入区域"
+  },
+  {
+   "name": "步骤2描述需求与参考",
+   "purpose": "说明可文字描述风格，也可加入参考图，并提出关键约束",
+   "script_rule": "先说描述想要的氛围或加参考，再给一条实用提示（如保留布局/保留已有物品）",
+   "visual_rule": "录屏显示正在输入具体风格词与参考图，界面元素简洁可辨认"
+  },
+  {
+   "name": "步骤3生成与分支结果",
+   "purpose": "讲清两种用户情况和AI产出，降低使用顾虑",
+   "script_rule": "用‘If you…, it… / If you’re starting from…, it…’的对称条件句说明自动处理与产出",
+   "visual_rule": "角色中近景讲解+录屏生成进度/结果页交替，结果图要呼应前面的成果空镜"
+  },
+  {
+   "name": "修改与发送",
+   "purpose": "强调可迭代、操作简单",
+   "script_rule": "‘告诉它你的想象，点发送/生成；想改就再说一次’，口语化、无专业术语",
+   "visual_rule": "录屏输入框与发送/生成按钮特写，可切回角色讲解"
+  },
+  {
+   "name": "评论CTA",
+   "purpose": "引导评论关键词获取链接/模板，促互动",
+   "script_rule": "固定句式：‘评论{关键词}，我把设置链接发给你’",
+   "visual_rule": "角色近景对镜头微笑说话，叠加超大荧光黄绿粗体大写‘COMMENT {关键词}’"
+  }
+ ],
+ "script_rules": [
+  "全英文短口播，句子普遍6-14词，简单直接",
+  "第一人称I/you对话感，像朋友教你一个技巧",
+  "开头3秒内给出‘一个输入→惊人输出’的钩子",
+  "中段用祈使句分步：Open/Upload/Describe/Ask/Hit send",
+  "用一组If条件句覆盖两类用户：已有素材 vs 从零开始",
+  "只讲3个核心动作，不解释复杂技术原理",
+  "结尾必须是固定评论关键词CTA：Just comment {KEYWORD}, and I'll send you the link to set it up.",
+  "语气积极、清晰、指导性强，避免夸张叫卖和专业术语"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 39,
+ "editing": {
+  "avg_shot_s": 3.1,
+  "cut_rule": "口播段按语句停顿切；成果蒙太奇用0.7-2秒快切建立节奏；录屏段按操作步骤切，单镜2-9秒",
+  "transitions": "硬切为主，配合快门声/打字声在空镜与录屏间切换；可在情绪空镜使用黑白滤镜等短暂风格变化，不使用复杂花哨转场"
+ },
+ "camera": "真人以近景/中近景、平视、固定机位为主，结尾可轻微手持；成果段用全景固定、特写浅景深和少量顶拍；录屏为平视固定屏幕录制",
+ "character_usage": "角色约占40%-50%时长：开头近景对镜表演、中段中近景讲解、结尾近景CTA；会换1套符合topic氛围的服装，并在成果场景中以生活方式姿态出镜；其余为与topic相关的空镜和界面录屏",
+ "settings": [
+  "夜晚高层公寓/房间，落地窗与城市夜景",
+  "暖色台灯/落地灯营造的室内角落",
+  "电脑或手机前的创作桌面",
+  "白底AI聊天/生成工具界面",
+  "与topic对应的理想成果场景"
+ ],
+ "lighting_palette": "真人场景以暖色室内柔光为主，混合粉紫环境光与屏幕冷光，窗外冷蓝城市灯光形成对比；成果空镜暖黄低照度、柔和浅景深；录屏为均匀白光；整体温暖、舒适、科技感并存",
+ "medium": "混合（真人实拍+手机/网页屏幕录制+少量AI生成效果图）",
+ "captions": {
+  "present": true,
+  "style": "关键句白色衬线字体，居中上方，无描边或底板；钩子用大号红色衬线单词；CTA用荧光黄绿无衬线粗体大写；界面内文字为黑色常规无衬线",
+  "density": "口播字幕每屏约5-10个词，通常只显示关键词或整句，不做逐词高亮"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简文字叠加：红色衬线钩子词、白色说明字幕、荧光黄绿COMMENT关键词；录屏保留原生界面、发送按钮、上传框、图片卡片；原片的倒计时进度条可省略，不强制保留"
+ },
+ "audio": {
+  "voice": "年轻单人旁白，清晰自信、指导性强、语速中快，英语",
+  "music": "轻松现代的电子或lo-fi hip hop背景音乐，节奏稳定但不压人声",
+  "sfx": "相机快门声、打字声；可少量加入转场呼啸或故障音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up of {character} facing the camera with an expressive gesture in {setting}, warm soft indoor light mixed with cool screen light and city lights through floor-to-ceiling windows at night, cozy modern atmosphere, vertical 9:16, photorealistic",
+  "video": "{shot_size}, eye-level, mostly static camera. {character} speaks directly to camera in {setting}, action: {action}, expression confident and friendly while saying '{line}'. Warm soft frontal light, subtle purple ambient glow, cool city lights in the background, shallow depth of field, vertical video, photorealistic, natural lip sync.",
+  "negative": "blurry face, distorted hands, extra fingers, warped UI text, unreadable captions, harsh overexposure, cluttered background, cartoon style, watermark, logo, low resolution, shaky camera, multiple people"
+ },
+ "higgsfield_transfer": "保留39秒结构、口播+录屏+成果展示、三步教学、条件句和评论关键词CTA；替换角色、场景、工具界面、音乐与topic，弱化倒计时图形。",
+ "difficulty": "medium",
+ "_id": "new-27-10-71-redesign-your-room",
+ "_kind": "presets",
+ "_source": {
+  "title": "Redesign Your Room",
+  "title_zh": "重新设计你的房间",
+  "description": "A room makeover tutorial with playful typography and AI design examples.",
+  "views": 691627,
+  "likes": 16853,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 39.0s, 13 镜, 平均 3.0s/镜, 18.5 切/分",
+  "generated": "600x1066, 39.1s, 12 镜, 平均 3.26s/镜, 16.9 切/分"
+ },
+ "_preset": {
+  "title": "Redesign Your Room",
+  "title_zh": "重新设计你的房间",
+  "description": "A room makeover tutorial with playful typography and AI design examples.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 691627,
+  "likes": 16853,
+  "recreates": 0,
+  "duration_seconds": 39.125,
+  "has_script": false
+ }
+}

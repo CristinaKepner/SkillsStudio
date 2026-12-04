@@ -1,0 +1,119 @@
+{
+ "format": "真人口播+上下分屏B-roll+悬浮软件/社媒界面+逐词阿语字幕的快节奏评论式种草短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识/想象式钩子（把简单想法变成专业成果）→ 强化不可思议点（无需软件/经验）→ 3步极简操作流程 → 多场景延展价值 → 自证案例（本片即证据）→ 情绪升华金句；槽位={核心成果}、{耗时}、{省去的资源}、{操作步骤}、{可延展形态}、{证据}",
+ "beats": [
+  {
+   "name": "想象式钩子",
+   "purpose": "用极端反差在2秒内抓住注意力",
+   "script_rule": "以\"تخيّل أن…\"开头，一句话给出{小输入}→{大成果}+{极短时间}+{零门槛}",
+   "visual_rule": "角色现代客厅全景对镜口播，配夸张引导手势"
+  },
+  {
+   "name": "不可思议强化",
+   "purpose": "放大省事程度，制造怀疑与好奇",
+   "script_rule": "\"والأمر المذهل أنك لن تحتاج حتى إلى…\"，点出连{常规工具}都不用",
+   "visual_rule": "近景推镜表情特写+工具/设备空镜插入（笔记本、剪辑室）"
+  },
+  {
+   "name": "操作流程",
+   "purpose": "证明简单可行，展示产品界面",
+   "script_rule": "\"كل ما عليك فعله هو…\"用2-3个动词短句列出步骤，承诺\"خلال لحظات\"获得完整成果",
+   "visual_rule": "上下分屏（上方3D/图形B-roll，下方角色）+悬浮macOS风格软件窗口演示"
+  },
+  {
+   "name": "价值延展",
+   "purpose": "扩大适用场景，提升性价比感知",
+   "script_rule": "\"والأجمل أن…\"列举同一输入可转化的多种内容形态与尺寸",
+   "visual_rule": "插入广告卡片/产品3D展示画面"
+  },
+  {
+   "name": "教程承诺+自证",
+   "purpose": "引导继续观看并用本片做证据闭环",
+   "script_rule": "\"اليوم سأريك… خطوة بخطوة\"+\"والدليل أمامك! هذا الفيديو لم أستخدم…\"",
+   "visual_rule": "角色边走边讲，发光手写文字动效；穿插空无一人的工作室空镜"
+  },
+  {
+   "name": "操作还原+金句收尾",
+   "purpose": "再次展示一行提示词流程，以想象式升华结束",
+   "script_rule": "\"كل ما فعلته هو… سطر واحد، والباقي تلقائياً\"→\"تخيّل أن تتمكن من… بمجرد…\"",
+   "visual_rule": "软件输入窗口叠加（黄色高亮关键词）+角色近景认真强调表情"
+  }
+ ],
+ "script_rules": [
+  "全程第二人称\"أنت/عليك\"直接对话，第一人称\"أنا\"用于自证",
+  "大量使用\"تخيّل أن\"\"والأمر المذهل\"\"والأجمل\"\"والدليل أمامك\"等口头钩子词",
+  "句子短促口语化，每句8-15个阿语词，逗号切分密集",
+  "必须包含具体数字（دقيقتين、سطر واحد）增强可信度",
+  "用\"خطوة بخطوة\"\"خلال لحظات\"等承诺词",
+  "无提问式CTA，以想象式金句收尾（原片的评论/社群CTA在改编版中被省略）",
+  "整体语气：兴奋、推销、快节奏，像朋友分享秘密"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 45,
+ "editing": {
+  "avg_shot_s": 3,
+  "cut_rule": "平均每3秒一切，在口播句读、B-roll证据、界面演示之间快速交替；钩子镜头可短至0.9秒",
+  "transitions": "轻whoosh音效配硬切，上下分屏承担转场功能，发光文字动效过渡段落"
+ },
+ "camera": {
+  "character_usage": "",
+  "settings": []
+ },
+ "character_usage": "角色约70%时间出镜，以全景/中近景/近景为主，全程对镜头说话；不换装（深灰/黑T恤+黑工装裤），在同一现代挑高客厅及相邻书房内拍摄；30%为分屏下半部或被界面遮挡",
+ "settings": [
+  "挑高明亮现代客厅（落地窗、米色扶手椅、墙面赛车/飞机装饰、书架）",
+  "相邻居家书房（深色书架、飞机墙饰）",
+  "暗色产品展示空间（仅分屏上半/插入镜头）",
+  "专业剪辑室/工作室空镜"
+ ],
+ "lighting_palette": "人物场景：右侧大窗自然柔光为主，暖白色温，面部受光均匀明亮；插入B-roll：暗调冷色硬光、蓝青环境光配暖黄台灯，与人物场景形成冷暖对比；3D产品段：低调硬光勾边+烟雾光效",
+ "medium": "混合（真人实拍为主，约75%；3D产品动画、软件界面动效、2D图形叠加约25%）",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线阿拉伯文，配黑色或深灰半透明圆角矩形底板；关键词用大号手写风格字体或发光模糊拖影强调；RTL排版；无描边、无emoji",
+  "density": "每屏5-8个阿语词，跟随口播分句切换，基本逐句显示"
+ },
+ "graphics": {
+  "present": true,
+  "style": "①上下横向分屏（上半嵌3D B-roll/图形，下半人物）；②悬浮macOS风格黑色软件窗口（红黄绿圆点、阿语文本、黄色光标/高亮块、风格缩略图）；③超大倒计时/计时数字；④广告卡片、复古麦克风插画、发光手写阿语文字动效；出现时机为每个论点配一个证据型视觉"
+ },
+ "audio": {
+  "voice": "单个年轻男性，阿拉伯语，兴奋、推销感、快节奏，旁白/口播方式",
+  "music": "快节奏轻量电子激励背景音乐，贯穿全片",
+  "sfx": "句间轻whoosh转场音，可加轻微数字音效/冲击音"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 cinematic still of {character}, a young man with curly hair and light beard wearing a dark oversized t-shirt and black cargo pants, standing in a bright modern double-height living room with floor-to-ceiling windows, beige armchair, bookshelf and a race car wall piece, {action}, talking directly to camera, soft natural window light from the right, warm white tones, shallow depth of field, realistic YouTube vlog look",
+  "video": "Medium shot, eye-level, handheld or slow push-in, {character} speaking energetically to camera in a bright modern living room, expressive hand gestures and raised eyebrows while saying \"{line}\", soft daylight from large windows on the right, warm white color grade, subtle camera breathing, vertical 9:16, photorealistic",
+  "negative": "cartoon, distorted face, extra fingers, warped Arabic text, watermark, subtitles baked in, low resolution, oversaturated skin, harsh frontal flash, multiple people, costume changes"
+ },
+ "higgsfield_transfer": "保留：3秒快切、口播+B-roll分屏、悬浮界面、黑底白字阿语字幕、电子乐+whoosh、现代客厅人设。改为：话题从飞行汽车换成AI视频工具，时长119s压缩至45s，删名人/3D叙事链与结尾社群CTA，界面换成软件演示。",
+ "difficulty": "medium — 角色一致性与阿语字幕RTL排版可控，主要难点是大量上下分屏合成、悬浮软件界面动效与3D产品B-roll的统一质感，以及45秒内15镜的快节奏剪辑对齐口播",
+ "_id": "community-6ad4bd74",
+ "_kind": "presets",
+ "_source": {
+  "title": "Commentary Style Vlog",
+  "title_zh": "评论风格 Vlog",
+  "description": "A man speaks to the camera in a modern living space while various cinematic clips and social media overlays appear around him.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 119.2s, 39 镜, 平均 3.06s/镜, 19.1 切/分",
+  "generated": "600x1066, 45.0s, 15 镜, 平均 3.0s/镜, 18.7 切/分"
+ },
+ "_preset": {
+  "title": "Commentary Style Vlog",
+  "title_zh": "评论风格 Vlog",
+  "description": "A man speaks to the camera in a modern living space while various cinematic clips and social media overlays appear around him.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 45,
+  "has_script": true
+ }
+}

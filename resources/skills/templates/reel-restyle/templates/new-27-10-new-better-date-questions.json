@@ -1,0 +1,88 @@
+{
+ "format": "真人口播清单+固定大字标题/序号叠加 的单镜列表式短视频",
+ "archetype": "listicle",
+ "structure_pattern": "标题钩子（N个有效X，系列第#M条）→ 连续口播10个短句/问题，无展开无结尾；槽位：主题X、序号#M、10条列表项",
+ "beats": [
+  {
+   "name": "标题钩子",
+   "purpose": "用数字清单+系列序号制造信息缺口",
+   "script_rule": "一句“N + 主题 + that actually work”，口语化念出",
+   "visual_rule": "固定中近景，人物对镜讲话，顶部叠两行大标题与左侧#M序号"
+  },
+  {
+   "name": "10条列表项",
+   "purpose": "快速逐条给出清单内容，靠节奏与密度留住观众",
+   "script_rule": "每条一句短问题/短句，约1-1.6秒一条，连读不解释",
+   "visual_rule": "同一机位同一景别，人物持续手势讲解，胸口位置叠加当前条目文字"
+  }
+ ],
+ "script_rules": [
+  "总句数=1标题+10条目，共11句",
+  "每条目控制在3-8词，口语、第二人称或直接提问",
+  "不写解释、案例、过渡句和结尾CTA",
+  "标题必须含数字与“that actually work”式承诺，并标注系列序号#M",
+  "语气自信、轻快、节奏均匀，条目之间短停顿"
+ ],
+ "words_per_minute": 165,
+ "target_duration_s": 18,
+ "editing": {
+  "avg_shot_s": 18.3,
+  "cut_rule": "全片单镜不切，靠字幕切换区分条目",
+  "transitions": "无转场，硬切字幕/直接替换文字"
+ },
+ "camera": "中近景、平视、固定机位，人物居中偏前，全程无运镜",
+ "character_usage": "角色全程100%出镜，中近景，正面直视镜头讲话；不换装、不换场景，仅手势与口型变化",
+ "settings": [
+  "夜间红砖墙酒吧或休闲室内空间",
+  "置物架、座椅、暗红墙面、反光黑色台面"
+ ],
+ "lighting_palette": "正面柔光保证面部清晰，背景高饱和红色环境光为主，点缀少量暗绿冷调，强明暗对比、背景偏暗",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线，无描边无底板；顶部两行大号标题，左中部大号#M序号，胸口上方两行当前条目全大写文字",
+  "density": "标题屏约6-8词，条目屏每屏4-8词（一条一屏）"
+ },
+ "graphics": {
+  "present": true,
+  "style": "仅排版型文字叠加（标题+序号+条目），无图形贴纸、无emoji、无涂鸦，随口播逐条替换"
+ },
+ "audio": {
+  "voice": "年轻成年男性，自信/对话感，中等偏快节奏，单人英语口播",
+  "music": "轻快电子或柔和氛围器乐垫底，音量低",
+  "sfx": "无"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up of {character} speaking to camera, wearing a black t-shirt with white text print, lapel mic, gesturing hands near chest, engaged expression, in {setting} with red brick wall, shelves and dim red ambient light at night, frontal soft key light, strong red-and-dark contrast, realistic live-action, vertical 9:16",
+  "video": "Locked-off static medium close-up, eye level, {character} talking directly to camera saying “{line}”, mouth moving naturally, open explanatory hand gestures at chest, subtle head motion, frontal soft fill light with saturated red background glow and slight dark-green tint, shallow depth, dark bar interior, realistic, vertical 9:16",
+  "negative": "cuts, camera movement, zoom, wide shot, multiple people, looking away, bright flat lighting, daytime, cartoon, 3D, text distortion, extra captions or emoji, costume or scene changes"
+ },
+ "higgsfield_transfer": "保留单镜固定中近景、红调酒吧、白字标题/#5/条目排版与10条清单口播结构；更换角色外貌、主题为约会问题，配乐更柔和，时长略增。",
+ "difficulty": "easy",
+ "_id": "new-27-10-new-better-date-questions",
+ "_kind": "presets",
+ "_source": {
+  "title": "Better Date Questions",
+  "title_zh": "更好的约会问题",
+  "description": "A presenter-led list of conversation starters for better dates.",
+  "views": 1133387,
+  "likes": 20402,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 15.9s, 1 镜, 平均 15.9s/镜, 0.0 切/分",
+  "generated": "600x1066, 18.3s, 1 镜, 平均 18.3s/镜, 0.0 切/分"
+ },
+ "_preset": {
+  "title": "Better Date Questions",
+  "title_zh": "更好的约会问题",
+  "description": "A presenter-led list of conversation starters for better dates.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 1133387,
+  "likes": 20402,
+  "recreates": 9,
+  "duration_seconds": 18.301,
+  "has_script": false
+ }
+}

@@ -1,0 +1,667 @@
+{
+ "logline": "一台看似优越却无法理解远方的机器人，旁观并最终帮助尼安德特同伴造出独木舟，共同驶向未知海面。",
+ "theme": "理性与直觉的互补、技术与原始文明的友谊、人类对远方的本能向往",
+ "pov": "第一人称机器人伪纪录片旁白，带着冷静困惑与事后回忆的温柔反讽",
+ "structure": [
+  {
+   "act": "序幕：船的伏笔",
+   "t0": 0,
+   "t1": 29.9,
+   "beat": "以洞穴营地、熄灭篝火、兽皮和船形岩画建立原始海岸世界，埋下造船意象。",
+   "emotion": "安静、神秘、期待"
+  },
+  {
+   "act": "第一幕：无法理解的念头",
+   "t0": 29.9,
+   "t1": 74.7,
+   "beat": "机器人旁观原始人在沙滩上塑造沙船和简陋模型，旁白强调自己不懂他为何想造船。",
+   "emotion": "困惑、好奇、轻微戏谑"
+  },
+  {
+   "act": "第二幕：日常与友谊",
+   "t0": 74.7,
+   "t1": 148.7,
+   "beat": "黑场转入回忆，展示二人窥视、进食、奔跑、发现金属球等共处片段，建立跨物种伙伴关系。",
+   "emotion": "轻松、亲密、悬念"
+  },
+  {
+   "act": "转折：野心超过能力",
+   "t0": 148.7,
+   "t1": 196.4,
+   "beat": "掰手腕游戏后，原始人的造船野心扩大，技术却没有进步；机器人反复静坐等待，离别感加重。",
+   "emotion": "幽默、担忧、失落"
+  },
+  {
+   "act": "第三幕：救援与接手",
+   "t0": 196.4,
+   "t2": 227.5,
+   "t1": 227.5,
+   "beat": "机器人奔向海中救起溺水的原始人，并用蓝色全息符号分析造船，决定替他完成船。",
+   "emotion": "紧张、心疼、理性介入"
+  },
+  {
+   "act": "第四幕：共同建造",
+   "t0": 227.5,
+   "t1": 264,
+   "beat": "机器人敲打船肋、安装船板，原始人在旁观看学习；船成后原始人送机器人编织帽。",
+   "emotion": "协作、温暖、喜悦"
+  },
+  {
+   "act": "尾声：驶向未知",
+   "t0": 264,
+   "t1": 350,
+   "beat": "经历夜晚陪伴后，二人合力抬独木舟入海，在黄昏远海划行，最终黑场收束。",
+   "emotion": "温柔、辽阔、余韵"
+  }
+ ],
+ "motifs": [
+  "船形岩画与沙船：远方召唤和创造本能的最初证据",
+  "机器人静坐正面构图：理性旁观者的停顿与情感延迟",
+  "黄昏海面：离别、梦想与未知边界的情绪符号",
+  "篝火：原始生活、陪伴和文明差异中的温暖",
+  "编织帽：原始人以自身逻辑表达关心的友谊信物",
+  "金属圆球：神秘科技物件，强化时空错位与谜题感",
+  "长影与脚印：追寻、时间流逝和行动痕迹"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "银色人形机器人／第一人称叙述者",
+   "look": "银灰色金属人形躯体，面部简洁，眼部可投射冷蓝色光束；常盘腿静坐，后期戴粗糙编织帽"
+  },
+  {
+   "id": "c2",
+   "role": "长发长须尼安德特式原始人／造船梦想者",
+   "look": "成年男性，长发长须，赤裸上身，穿粗糙兽皮裙；体格强壮，表情丰富，行动冲动而专注"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "临海崖壁洞穴营地：洞口、篝火灰烬、围石、浮木、晾皮架与崖边草地"
+  },
+  {
+   "id": "l2",
+   "desc": "绵长沙滩与潮间带：沙面、贝壳、枝条、脚印、平静海浪和远处林线"
+  },
+  {
+   "id": "l3",
+   "desc": "昏暗洞穴内部：暖褐色岩壁上刻有三艘船形与波浪图案"
+  },
+  {
+   "id": "l4",
+   "desc": "密林与森林小径：高草、芦苇、苔藓原木、斑驳阳光"
+  },
+  {
+   "id": "l5",
+   "desc": "夜晚森林营地：落叶、篝火、冷暗林木背景"
+  },
+  {
+   "id": "l6",
+   "desc": "黄昏开阔海面：暖橙天空、平静海水、远处小岛与独木舟水痕"
+  }
+ ],
+ "visual_style": {
+  "aspect": "1120x480，约2.33:1宽画幅",
+  "medium": "写实3D动画，伪纪录片质感，角色与自然环境高度仿真",
+  "lighting": "以低角度金色晨昏逆光、阴天柔和散射光和篝火暖光为主；科技投影使用冷蓝对比光",
+  "palette": "暖金、沙褐、岩石棕、海蓝、冷灰；夜晚加入篝火橙与森林暗绿",
+  "lens": "多为平视固定中全景，少量远景跟拍、俯拍特写和过肩镜头；浅景深用于框景，广角用于海岸辽阔感",
+  "texture": "轻微数字电影质感，低到中等颗粒，雾感、海面反光与金属反射细腻"
+ },
+ "editing": {
+  "avg_shot_s": 10.61,
+  "rhythm": "约5.5切/分钟，整体缓慢；环境空镜和重复静坐镜头制造回忆节奏，建造段用连续固定镜头形成蒙太奇",
+  "transitions": "黑场作为段落与时空切换；重复正面构图承担节奏停顿；空镜插入和物件特写完成转场"
+ },
+ "sound": {
+  "narration": "中年男性机器人第一人称旁白，英语，语气平静客观、略带困惑与克制温情",
+  "music": "前段多依赖环境音与留白，关系段落使用轻快打击乐和弦乐；个别段落从民俗舞曲转为沉重工业电子节奏",
+  "sfx": "风声、海浪、鸟鸣、脚步、喘息、砍木与敲木、水声、篝火、物体碰撞、搏斗撞击等纪实环境音"
+ },
+ "production_guess": "GPT Image 2.0 likely generated consistent cinematic keyframes of the robot, Neanderthal, beach, cave and boat-building stages. Seedance 2.5 probably generated most video clips from those keyframes, handling walking, running, sitting, boat construction and ocean movement. Cinematic Video Editor likely assembled cuts, pacing and color continuity. Voice Change may have refined the calm robotic narrator, while Video Scene Edit was used sparingly for localized fixes such as props, hands or holographic elements.",
+ "craft_lessons": [
+  "用冷静旁白反照角色的非理性热情",
+  "先给岩画伏笔，再让梦想逐步实体化",
+  "重复静坐构图形成机器人的情感节拍",
+  "用沙船、骨架、成船三阶段呈现成长",
+  "以救援事件让旁观者自然转为参与者",
+  "小物件编织帽承载跨文明情感",
+  "宽画幅大远景把私人友谊升到存在主题",
+  "环境音替代满配乐，增强伪纪录片真实感"
+ ],
+ "replicate_shots": [
+  {
+   "k": 4,
+   "why": "船形岩画是核心伏笔，适合验证昏暗洞穴、推镜和叙事符号生成"
+  },
+  {
+   "k": 6,
+   "why": "沙船制作直接交代梦想雏形，可测试双角色互动与道具一致性"
+  },
+  {
+   "k": 17,
+   "why": "金属球特写具有强象征谜题，适合验证顶拍光影、长影和沙面痕迹"
+  },
+  {
+   "k": 18,
+   "why": "掰手腕动作复杂，适合验证角色力量对抗、手持感和森林光斑"
+  },
+  {
+   "k": 23,
+   "why": "浅滩横抱救援是情绪转折，可测试水中动作与肢体接触"
+  },
+  {
+   "k": 24,
+   "why": "蓝色全息投影是科技视觉锚点，适合测试冷暖光和图形合成"
+  },
+  {
+   "k": 26,
+   "why": "安装船板能验证协作建造、木船结构和多道具稳定性"
+  },
+  {
+   "k": 28,
+   "why": "编织帽与日落并坐建立友谊回报，适合角色一致性和情绪特写"
+  },
+  {
+   "k": 31,
+   "why": "合力抬舟入海是主题动作，可测试同步运动、长影和沙滩跟拍"
+  },
+  {
+   "k": 32,
+   "why": "远海孤舟是标准可复用结尾，适合验证辽阔空间、渺小人物和氛围收束"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "Cinematic photorealistic 3D keyframe, [shot size], [camera angle], a sleek silver humanoid robot and a rugged long-haired Neanderthal man in a rough fur loincloth, [specific action and props], [location], [time of day and weather], warm low-angle golden backlight or soft overcast diffusion, ocean blue and sandy earth tones, subtle atmospheric haze, detailed metal reflections, natural skin and fur texture, wide 2.33:1 composition, documentary realism, muted cinematic color grade, subtle film grain",
+  "video": "Slow natural cinematic motion, [camera movement], maintain consistent silver humanoid robot design and long-haired bearded Neanderthal appearance, [action continuity], realistic cloth, fur and metal movement, gentle wind, ocean waves and long shadows, restrained documentary camera, stable composition, physically accurate lighting, no sudden camera shake, no morphing, no extra limbs, no character identity drift",
+  "negative": "cartoonish style, anime, low resolution, blurry, distorted faces, extra limbs, broken hands, malformed boat, floating props, inconsistent robot design, changing character identity, oversaturated colors, heavy CGI look, text errors, watermark, logo, modern buildings, modern clothing, chaotic motion, flickering, warped ocean"
+ },
+ "_id": "and-where-are-we-going",
+ "_kind": "films",
+ "_source": {
+  "title": "And where are we going?",
+  "title_zh": null,
+  "description": "A mockumentary about a seemingly superior robot who can't understand why his Neanderthal companion wants to build a boat.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "1120x480, 350.0s, 33 镜, 平均 10.61s/镜, 5.5 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 6.062,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "临海崖壁洞穴营地",
+   "action": "空镜呈现洞口、柴火、晾皮架与崖边草地，环境安静无人",
+   "setting": "海边高地洞穴外，清晨或黄昏，薄雾，晴",
+   "lighting": "低角度逆光，柔和暖金色日光从海面雾层中照来",
+   "palette": "灰褐岩石、枯黄草地、暖白天空",
+   "role": "钩子/建立场景"
+  },
+  {
+   "k": 2,
+   "t0": 6.062,
+   "t1": 11.603,
+   "shot_size": "特写",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "熄灭的篝火灰烬与围石",
+   "action": "镜头聚焦炭灰、残木和石块，暗示曾有人活动",
+   "setting": "洞穴外泥土地营火区，清晨，空气清冷",
+   "lighting": "柔和侧光，低反差，冷灰色调中带少量暖色反光",
+   "palette": "深灰、炭黑、土褐",
+   "role": "细节铺垫"
+  },
+  {
+   "k": 3,
+   "t0": 11.603,
+   "t1": 15.937,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "木架上悬挂的动物皮毛",
+   "action": "皮毛在微风中静止或轻摆，背景海面朦胧",
+   "setting": "海边营地晾架旁，清晨或黄昏，有雾",
+   "lighting": "逆光穿透皮毛边缘，光线柔和，冷暖混合",
+   "palette": "深棕、黑灰、雾白",
+   "role": "环境细节/原始生活质感"
+  },
+  {
+   "k": 4,
+   "t0": 15.937,
+   "t1": 29.937,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "洞穴内壁上的三艘船形岩画",
+   "action": "镜头缓慢靠近岩画，突出船只与波浪图案",
+   "setting": "昏暗洞穴内部，白天光线从洞口进入",
+   "lighting": "微弱漫射光，暗部浓重，岩壁呈暖褐色",
+   "palette": "暗褐、炭黑、灰棕",
+   "role": "伏笔/叙事线索"
+  },
+  {
+   "k": 5,
+   "t0": 29.937,
+   "t1": 37.895,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "银色人形机器人与长发原始装束男子",
+   "action": "两人沿海岸行走，男子张开手臂、步伐兴奋，机器人平稳跟随",
+   "setting": "宽阔沙滩，背靠密林，白天晴朗，海浪轻拍岸边",
+   "lighting": "明亮自然日光，柔和侧顺光，整体清爽",
+   "palette": "沙金、海蓝、森林深绿、银灰",
+   "role": "角色登场/关系建立"
+  },
+  {
+   "k": 6,
+   "t0": 37.895,
+   "t1": 49.937,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "长发原始装束男子与银色机器人",
+   "action": "男子蹲在沙地上专注塑造贝壳装饰的沙船，机器人坐于一旁观看",
+   "setting": "沙滩潮间带附近，清晨或黄昏，海面平静",
+   "lighting": "低角度暖光从背后照来，人物边缘有光，面部较柔暗",
+   "palette": "沙褐、银灰、贝壳白蓝、暖金",
+   "role": "举例/创造船的雏形"
+  },
+  {
+   "k": 7,
+   "t0": 49.937,
+   "t1": 60.353,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "银色机器人与蹲在沙滩上的长发男子",
+   "action": "机器人背对镜头观察，男子继续用枝条、石块和贝壳摆弄船形模型",
+   "setting": "日落时分的空旷沙滩，远处林线被夕阳照亮",
+   "lighting": "强烈金色逆光，长阴影，暖调柔和",
+   "palette": "金橙、沙褐、银灰、深蓝海面",
+   "role": "互动/学习与启发"
+  },
+  {
+   "k": 8,
+   "t0": 60.353,
+   "t1": 65.478,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "银色人形机器人",
+   "action": "机器人盘腿或屈膝坐在营地中央，安静面对镜头，身后是洞穴、柴火和晾皮架",
+   "setting": "海边洞穴营地，阴天或晨昏，远处海面平静",
+   "lighting": "柔和漫射天光，低反差，整体偏冷",
+   "palette": "银灰、岩石灰、枯草绿、暗褐",
+   "role": "情绪/角色沉思"
+  },
+  {
+   "k": 9,
+   "t0": 65.478,
+   "t1": 73.645,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "长发原始装束男子",
+   "action": "男子独自蹲在沙滩上，低头修整长条船形结构，神情专注",
+   "setting": "清晨或黄昏沙滩，潮水线旁，前景有虚化树叶形成框景",
+   "lighting": "暖金色逆光，海面反光，人物呈半剪影",
+   "palette": "金棕、沙色、海蓝、暗前景",
+   "role": "情绪/专注创造"
+  },
+  {
+   "k": 10,
+   "t0": 73.645,
+   "t1": 74.687,
+   "shot_size": "插入",
+   "angle": "无",
+   "camera_guess": "固定",
+   "subject": "黑场",
+   "action": "画面全黑，用于段落收束或转场",
+   "setting": "无具体场景",
+   "lighting": "无",
+   "palette": "黑色",
+   "role": "转场/结尾停顿"
+  },
+  {
+   "k": 11,
+   "t0": 74.687,
+   "t1": 88.728,
+   "shot_size": "近景",
+   "angle": "仰拍",
+   "camera_guess": "固定",
+   "subject": "赤裸上身、长发胡须的原始人",
+   "action": "蹲在火堆旁，抬头向上凝望，神情警觉又困惑",
+   "setting": "海边洞穴外，白天，阴沉多云",
+   "lighting": "柔和散射的阴天冷光，面部有火光暖调补光",
+   "palette": "灰蓝、土棕、肤色",
+   "role": "建立人物与悬念，引出异常事件"
+  },
+  {
+   "k": 12,
+   "t0": 88.728,
+   "t1": 93.728,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "银色人形机器人",
+   "action": "盘腿端坐于原木上，面朝镜头静止，姿态平静",
+   "setting": "海边洞穴外，白天，阴沉多云",
+   "lighting": "柔和均匀的阴天散射光，金属表面反光克制",
+   "palette": "银灰、灰蓝、土褐",
+   "role": "引入核心角色，形成时代反差"
+  },
+  {
+   "k": 13,
+   "t0": 93.728,
+   "t1": 109.687,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "原始人与银色机器人的背影",
+   "action": "二者蹲伏在高草丛中，一同窥视小路尽头的白色人影",
+   "setting": "芦苇丛生的野外小径，白天，光线柔和",
+   "lighting": "自然漫射光，绿色环境反光",
+   "palette": "草绿、灰褐、银灰",
+   "role": "制造共同目标与悬念，推动二人结盟"
+  },
+  {
+   "k": 14,
+   "t0": 109.687,
+   "t1": 120.228,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "原始人与银色机器人",
+   "action": "原始人张嘴准备啃食烤腿肉，机器人在一旁静坐陪伴",
+   "setting": "海边岩石旁，黄昏，晴",
+   "lighting": "低角度暖金色夕阳光，侧逆光，质感柔和",
+   "palette": "暖橙、金棕、银灰",
+   "role": "展现关系升温与日常共处"
+  },
+  {
+   "k": 15,
+   "t0": 120.228,
+   "t1": 126.312,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "银色人形机器人",
+   "action": "盘腿端坐于原木上，面朝镜头静止，姿态平静",
+   "setting": "海边洞穴外，黄昏，多云转晴",
+   "lighting": "低角度暖调夕阳光，金属边缘有金色轮廓光",
+   "palette": "银灰、暖金、土褐",
+   "role": "情绪停顿，强调机器人的沉静存在"
+  },
+  {
+   "k": 16,
+   "t0": 126.312,
+   "t1": 134.895,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "穿兽皮裙的原始人",
+   "action": "沿着空旷沙滩朝远处小人影全力奔跑，沙面留下一串脚印",
+   "setting": "绵长海滩，白天晴朗，岸边有森林",
+   "lighting": "清晨或傍晚低角度暖光，长阴影，光质柔和",
+   "palette": "沙金、海蓝、深绿",
+   "role": "强化追寻动机与孤独感"
+  },
+  {
+   "k": 17,
+   "t0": 134.895,
+   "t1": 148.728,
+   "shot_size": "大特写",
+   "angle": "顶拍",
+   "camera_guess": "固定",
+   "subject": "沙滩上两个紧挨的金属圆球",
+   "action": "静止在沙面，投下两道长长的平行影子，周围有脚印和拖痕",
+   "setting": "海滩沙地，黄昏，晴",
+   "lighting": "低角度暖金色侧光，阴影修长清晰",
+   "palette": "沙金、暗青灰",
+   "role": "插入关键物件，制造象征与谜题"
+  },
+  {
+   "k": 18,
+   "t0": 148.728,
+   "t1": 168.478,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "原始人与银色机器人",
+   "action": "在森林原木上掰手腕，原始人咬牙用力，机器人稳稳相持",
+   "setting": "苔藓覆盖的森林，白天，阳光斑驳",
+   "lighting": "透过树叶的硬光斑与绿色散射光交织",
+   "palette": "森林绿、棕褐、银灰",
+   "role": "以游戏化互动表现友谊与力量对比"
+  },
+  {
+   "k": 19,
+   "t0": 168.478,
+   "t1": 173.187,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "银色人形机器人",
+   "action": "盘腿端坐于原木上，面朝镜头静止，姿态平静",
+   "setting": "海边洞穴外，黄昏，暖光增强",
+   "lighting": "低角度暖金逆光，天空柔和，金属有明亮边缘",
+   "palette": "银灰、暖金、褐绿",
+   "role": "重复构图形成节奏，暗示等待与告别将至"
+  },
+  {
+   "k": 20,
+   "t0": 173.187,
+   "t1": 193.228,
+   "shot_size": "中景",
+   "angle": "过肩",
+   "camera_guess": "固定",
+   "subject": "银色机器人与爬进小船的原始人",
+   "action": "机器人坐在沙滩上注视，原始人俯身进入简陋小船，准备出海",
+   "setting": "海边浅滩，黄昏，海面平静",
+   "lighting": "低角度暖金色夕照，海面反光，氛围温柔伤感",
+   "palette": "海蓝、暖金、银灰、木褐",
+   "role": "情绪高潮与离别，收束跨时空友谊"
+  },
+  {
+   "k": 21,
+   "t0": 193.228,
+   "t1": 196.353,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "银灰色人形机器人",
+   "action": "盘腿端坐于洞穴前，双手放在膝部，面朝镜头静止",
+   "setting": "海边岩穴外，洞口旁堆有浮木，右侧木架晾着兽皮，阴天黄昏",
+   "lighting": "柔和漫射的低角度自然光，偏暖灰，阴影柔和",
+   "palette": "银灰、岩石灰、枯草黄、海灰蓝",
+   "role": "情绪"
+  },
+  {
+   "k": 22,
+   "t0": 196.353,
+   "t1": 205.103,
+   "shot_size": "全景",
+   "angle": "跟拍背影的平视",
+   "camera_guess": "跟",
+   "subject": "银灰色人形机器人",
+   "action": "在沙滩上朝海面奔跑，左臂前摆、右臂后摆",
+   "setting": "空旷海滩与近海，日落时分，潮水轻拍岸边",
+   "lighting": "低角度暖金色逆光，海面有强反光，人物呈轻微剪影",
+   "palette": "金橙、海蓝、沙棕、银灰",
+   "role": "转场"
+  },
+  {
+   "k": 23,
+   "t0": 205.103,
+   "t1": 220.812,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "银灰色人形机器人与溺水的长发长须原始人",
+   "action": "机器人站在浅水中横抱昏迷男子，男子身体瘫软、头发垂落，水从身上滴下",
+   "setting": "海边浅滩，远处水平线开阔，清晨或黄昏",
+   "lighting": "柔和暖金色侧逆光，海面反光均匀",
+   "palette": "海蓝、沙金、银灰、肤色棕",
+   "role": "举例"
+  },
+  {
+   "k": 24,
+   "t0": 220.812,
+   "t1": 227.478,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "银灰色人形机器人与坐地的长发长须原始人",
+   "action": "机器人站立，眼部向沙滩投射蓝色光束和符号；男子坐地抬头惊讶注视",
+   "setting": "森林边缘的长沙滩，海面在右侧，暮色柔和",
+   "lighting": "冷暖混合自然光，环境偏暖，投影为冷蓝色",
+   "palette": "沙灰、森林绿、海蓝、银灰、冷蓝光",
+   "role": "论点"
+  },
+  {
+   "k": 25,
+   "t0": 227.478,
+   "t1": 234.02,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "银灰色人形机器人与蹲在船架旁的长发长须原始人",
+   "action": "机器人用木槌敲打船肋，男子蹲在巨大的木船骨架旁观望",
+   "setting": "海边沙滩，背后是密林与海湾，天色偏冷的黄昏",
+   "lighting": "阴天式柔和冷光，整体偏蓝灰",
+   "palette": "灰蓝、木棕、森林绿、银灰",
+   "role": "举例"
+  },
+  {
+   "k": 26,
+   "t0": 234.02,
+   "t1": 240.895,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "银灰色人形机器人、长发长须原始人与基本成型的木船",
+   "action": "机器人俯身安装船板，男子趴在船舷另一侧探看",
+   "setting": "海边沙滩，森林沿岸延伸，白天晴朗",
+   "lighting": "明亮柔和的自然日光，暖沙色与海面冷蓝相衬",
+   "palette": "浅木黄、沙金、海蓝、森林绿、银灰",
+   "role": "举例"
+  },
+  {
+   "k": 27,
+   "t0": 240.895,
+   "t1": 247.228,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "银灰色人形机器人、长发长须原始人与接近完工的木船",
+   "action": "机器人手扶船内构件进行调整，男子在船后探身注视",
+   "setting": "暮色下的海边沙滩，森林与海面被蓝调笼罩",
+   "lighting": "日落后冷蓝色弱光，阴影柔和，整体低照度",
+   "palette": "深蓝灰、木褐、银灰、暗绿",
+   "role": "情绪"
+  },
+  {
+   "k": 28,
+   "t0": 247.228,
+   "t1": 262.27,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴编织帽的银灰色机器人与长发长须原始人",
+   "action": "二人并肩坐在船边，男子回头、双手交握，像在交谈或惊讶张望",
+   "setting": "海边沙滩，日落贴海，远处有林线和小岛",
+   "lighting": "强烈暖橙红夕阳光，从海面方向照来，边缘光明显",
+   "palette": "橙红、青绿、沙粉、银灰、肤色棕",
+   "role": "情绪"
+  },
+  {
+   "k": 29,
+   "t0": 262.27,
+   "t1": 264.02,
+   "shot_size": "插入",
+   "angle": "无明确视角",
+   "camera_guess": "固定",
+   "subject": "纯黑背景上的影展标识",
+   "action": "无人物动作，画面短暂黑场，仅显示标识",
+   "setting": "黑场过渡，无具体场景时间",
+   "lighting": "无场景光源，仅文字自身呈金色",
+   "palette": "黑色、金色",
+   "role": "转场"
+  },
+  {
+   "k": 30,
+   "t0": 264.02,
+   "t1": 284.062,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴编织帽的银灰色机器人与长发长须原始人",
+   "action": "二人坐在林中原木上，男子单手扶头、神情沮丧；机器人面向篝火静坐陪伴",
+   "setting": "夜晚森林营地，地面有落叶，前景篝火燃烧",
+   "lighting": "篝火暖橙色人工光从右下方照亮人物，背景为冷暗森林",
+   "palette": "深绿、黑褐、篝火橙、银灰、肤色棕",
+   "role": "情绪"
+  },
+  {
+   "k": 31,
+   "t0": 284.062,
+   "t1": 295.478,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "银灰金属人形机器人与长发赤裸上身的原始人，共同抬着木质独木舟",
+   "action": "两人在沙滩上合力抬着独木舟朝海的方向行走，机器人单手叉腰扶船，原始人在船另一端抬船",
+   "setting": "黄昏时分的海边沙滩，远处有树林与平静海面，晴好",
+   "lighting": "低角度金色夕阳光，从海面方向照射，柔和暖调，长阴影",
+   "palette": "暖金色、沙棕、银灰、海蓝",
+   "role": "举例/叙事：展示跨越文明的角色协作出海"
+  },
+  {
+   "k": 32,
+   "t0": 295.478,
+   "t1": 318.228,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "海面上的独木舟及舟上两个渺小身影",
+   "action": "独木舟在远海行进，人物划桨，船尾留下淡淡水痕",
+   "setting": "黄昏开阔海面，天空呈暖橙色，海天相接，平静无波",
+   "lighting": "柔和暖调夕照，整体漫射，低对比，暖橙色调",
+   "palette": "灰蓝、暖橙、浅灰",
+   "role": "情绪/转场：以辽阔海面表现旅程开启，氛围悠远"
+  },
+  {
+   "k": 33,
+   "t0": 318.228,
+   "t1": 349.978,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "纯黑画面",
+   "action": "无可见动作，画面全黑",
+   "setting": "无场景，黑场过渡",
+   "lighting": "无光线",
+   "palette": "纯黑",
+   "role": "转场：黑场切换时空，引出下一段战斗场景"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   34
+  ],
+  "t0": 349.978,
+  "dist": [
+   70,
+   78,
+   0
+  ]
+ }
+}

@@ -1,0 +1,549 @@
+// SkillsLab Studio — main process.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { app, BrowserWindow, ipcMain, dialog, shell, protocol, net, Menu } from 'electron';
+import { Settings } from './settings.mjs';
+import { Store } from './store.mjs';
+import { ScoutBrowser, scoutSession } from './scout/driver.mjs';
+import { runScout } from './scout/agent.mjs';
+import { makeClient, MODELS } from './llm.mjs';
+import { findTools } from './media/tools.mjs';
+import { fetchVideo, importLocalFile, isXPost, canonicalXUrl } from './media/fetch.mjs';
+import { analyzeVideo } from './media/analyze.mjs';
+import { reverseCandidate, renderSkillDraft } from './reverse/reverse.mjs';
+import { distillSkill, writeSkillFolder, installSkill, zipDir, copyDir } from './distill/distill.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..', '..');
+const RESOURCES = path.join(ROOT, 'resources');
+
+// Developer/test switches. Normal users rely on the macOS system proxy, which Chromium reads.
+if (process.env.SKILLSLAB_NO_PROXY) app.commandLine.appendSwitch('no-proxy-server');
+if (process.env.SKILLSLAB_PROXY) {
+  app.commandLine.appendSwitch('proxy-server', process.env.SKILLSLAB_PROXY);
+  if (process.env.SKILLSLAB_PROXY_BYPASS) app.commandLine.appendSwitch('proxy-bypass-list', process.env.SKILLSLAB_PROXY_BYPASS);
+}
+if (process.env.SKILLSLAB_USER_DATA) app.setPath('userData', process.env.SKILLSLAB_USER_DATA);
+
+protocol.registerSchemesAsPrivileged([
+  { scheme: 'sslab', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, corsEnabled: false } },
+]);
+
+let win = null;
+let settings;
+let store;
+let browser;
+const jobs = new Map(); // candidate id -> AbortController
+let scoutRun = null; // {abort, waiting: resolver}
+
+function emit(ev) {
+  if (win && !win.isDestroyed()) win.webContents.send('event', ev);
+}
+
+function client() {
+  return makeClient({
+    apiKey: settings.apiKey(),
+    baseURL: settings.get('baseURL'),
+    authMode: settings.get('authMode'),
+    fetchImpl: (url, init) => net.fetch(url, init),
+  });
+}
+
+function tools() {
+  return findTools({ ffmpeg: settings.get('ffmpegPath') || undefined, ytdlp: settings.get('ytdlpPath') || undefined, refresh: true });
+}
+
+function within(root, p) {
+  const r = path.resolve(root) + path.sep;
+  const q = path.resolve(p);
+  return q.startsWith(r) ? q : null;
+}
+
+// sslab://ws/<relative path in workspace>  and  sslab://res/<relative path in resources>
+function registerProtocol() {
+  protocol.handle('sslab', async (req) => {
+    const u = new URL(req.url);
+    const rel = decodeURIComponent(u.pathname).replace(/^\/+/, '');
+    const base = u.hostname === 'ws' ? settings.get('workspace') : u.hostname === 'res' ? RESOURCES : null;
+    const file = base && within(base, path.join(base, rel));
+    if (!file || !fs.existsSync(file)) return new Response('not found', { status: 404 });
+    return net.fetch(pathToFileURL(file).toString(), { headers: req.headers });
+  });
+}
+
+async function confirm(question) {
+  const parent = browser && browser.win && !browser.win.isDestroyed() ? browser.win : win;
+  const r = await dialog.showMessageBox(parent, {
+    type: 'warning',
+    buttons: ['拒绝 Deny', '允许一次 Allow once'],
+    defaultId: 0,
+    cancelId: 0,
+    message: question,
+  });
+  return r.response === 1;
+}
+
+function createWindow() {
+  win = new BrowserWindow({
+    width: 1360,
+    height: 880,
+    minWidth: 1040,
+    minHeight: 680,
+    title: 'SkillsLab Studio',
+    backgroundColor: '#0f1115',
+    titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
+    webPreferences: {
+      preload: path.join(HERE, '..', 'preload', 'preload.cjs'),
+      contextIsolation: true,
+      sandbox: true,
+      nodeIntegration: false,
+    },
+  });
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:\/\//.test(url)) shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  win.webContents.on('will-navigate', (e) => e.preventDefault());
+  win.loadFile(path.join(HERE, '..', 'renderer', 'index.html'));
+  win.on('closed', () => {
+    win = null;
+  });
+}
+
+// ---------- candidate pipeline ----------
+
+function candPath(id, ...rest) {
+  return path.join(store.candDir(id), ...rest);
+}
+
+async function stepFetch(id, signal) {
+  const c = store.read(id);
+  if (c.media && fs.existsSync(candPath(id, path.basename(c.media.file)))) return c;
+  store.update(id, (x) => ({ ...x, status: 'downloading', error: null }));
+  emit({ type: 'cand', id });
+  const t = tools();
+  const url = c.source.post_url || c.source.url;
+  if (!url) throw new Error('No source URL or file.');
+  const fetchImpl = isXPost(url) ? (u, init) => scoutSession().fetch(u, init) : (u, init) => net.fetch(u, init);
+  const r = await fetchVideo({
+    url,
+    outDir: store.candDir(id),
+    tools: t,
+    fetchImpl,
+    browser,
+    signal,
+    onProgress: (p) => emit({ type: 'progress', id, stage: 'download', p }),
+    log: (text) => emit({ type: 'log', id, text }),
+  });
+  return store.update(id, (x) => ({ ...x, status: 'downloaded', media: { file: path.basename(r.file), method: r.method, source_media: r.source_media || null } }));
+}
+
+async function stepAnalyze(id, signal) {
+  const c = store.read(id);
+  if (!c.media) throw new Error('Video not downloaded yet.');
+  store.update(id, (x) => ({ ...x, status: 'analyzing', error: null }));
+  emit({ type: 'cand', id });
+  const t = tools();
+  if (!t.ffmpeg) throw new Error('ffmpeg not found. Install it with: brew install ffmpeg');
+  fs.rmSync(candPath(id, 'frames'), { recursive: true, force: true });
+  const analysis = await analyzeVideo({
+    ffmpeg: t.ffmpeg,
+    file: candPath(id, c.media.file),
+    outDir: store.candDir(id),
+    maxFrames: settings.get('maxFrames'),
+    signal,
+    onProgress: (stage) => emit({ type: 'progress', id, stage }),
+  });
+  return store.update(id, (x) => ({ ...x, status: 'analyzed', analysis: { shot_count: analysis.shot_count, duration: analysis.duration, aspect: analysis.aspect } }));
+}
+
+async function stepReverse(id, { feedback } = {}, signal) {
+  const c = store.read(id);
+  const analysis = store.readJson(id, 'analysis.json');
+  const prev = c.cards.length ? store.readJson(id, c.cards[c.cards.length - 1].file) : null;
+  store.update(id, (x) => ({ ...x, status: 'reversing', error: null }));
+  emit({ type: 'cand', id });
+  const { card, usage, model } = await reverseCandidate({
+    client: client(),
+    model: settings.get('model'),
+    dir: store.candDir(id),
+    candidate: { ...c.source, user_note: c.source.user_note },
+    analysis,
+    feedback: feedback || null,
+    previousCard: feedback ? prev : null,
+    language: settings.get('language'),
+    effort: settings.get('analysisEffort'),
+    signal,
+  });
+  const v = c.cards.length + 1;
+  const file = `card-v${v}.json`;
+  fs.writeFileSync(candPath(id, file), JSON.stringify(card, null, 2));
+  store.writeText(id, `SKILL.draft-v${v}.md`, renderSkillDraft(card, c.source));
+  return store.update(id, (x) => ({
+    ...x,
+    status: 'reversed',
+    cards: [...x.cards, { v, file, draft: `SKILL.draft-v${v}.md`, created: new Date().toISOString(), model, feedback: feedback || null, usage }],
+  }));
+}
+
+async function runJob(id, steps, opts = {}) {
+  if (jobs.has(id)) throw new Error('This candidate is already being processed.');
+  const ac = new AbortController();
+  jobs.set(id, ac);
+  try {
+    for (const s of steps) {
+      if (s === 'fetch') await stepFetch(id, ac.signal);
+      if (s === 'analyze') await stepAnalyze(id, ac.signal);
+      if (s === 'reverse') await stepReverse(id, opts, ac.signal);
+      emit({ type: 'cand', id });
+    }
+  } catch (err) {
+    store.update(id, (x) => ({ ...x, status: 'error', error: String(err.message || err).slice(0, 2000) }));
+    emit({ type: 'cand', id });
+    throw err;
+  } finally {
+    jobs.delete(id);
+  }
+  return store.read(id);
+}
+
+function pipelineSteps(c) {
+  const steps = [];
+  if (!c.media) steps.push('fetch');
+  if (!c.analysis || !c.media) steps.push('analyze');
+  if (settings.get('autoReverse') && !c.cards.length) steps.push('reverse');
+  return steps;
+}
+
+// ---------- IPC ----------
+
+function handle(name, fn) {
+  ipcMain.handle(name, async (_e, ...args) => {
+    try {
+      return { ok: true, data: await fn(...args) };
+    } catch (err) {
+      return { ok: false, error: String(err && err.message ? err.message : err) };
+    }
+  });
+}
+
+function registerIpc() {
+  handle('settings:get', () => ({ ...settings.public(), models: MODELS }));
+  handle('settings:set', (patch) => {
+    const before = settings.get('workspace');
+    const r = settings.set(patch);
+    if (r.workspace !== before) store = new Store(r.workspace);
+    return r;
+  });
+  handle('settings:setKey', (key) => {
+    settings.setApiKey(String(key || '').trim());
+    return settings.public();
+  });
+  handle('settings:testKey', async () => {
+    const m = await client().messages.create({ model: settings.get('model'), max_tokens: 64, messages: [{ role: 'user', content: 'Reply with the single word: ready' }] });
+    return { model: m.model, text: (m.content.find((b) => b.type === 'text') || {}).text || '' };
+  });
+  handle('tools:status', () => {
+    const t = tools();
+    return { ffmpeg: t.ffmpeg, ytdlp: t.ytdlp, platform: process.platform, version: app.getVersion() };
+  });
+  handle('app:openExternal', (url) => {
+    if (!/^https?:\/\//.test(url)) throw new Error('only http(s) links');
+    return shell.openExternal(url);
+  });
+  handle('app:pickDir', async () => {
+    const r = await dialog.showOpenDialog(win, { properties: ['openDirectory', 'createDirectory'] });
+    return r.canceled ? null : r.filePaths[0];
+  });
+
+  // scout
+  handle('scout:open', () => {
+    browser.show();
+    return true;
+  });
+  handle('scout:start', async ({ brief, maxCandidates }) => {
+    if (scoutRun) throw new Error('A scouting session is already running.');
+    if (!brief || !String(brief).trim()) throw new Error('Write a brief first.');
+    const ac = new AbortController();
+    scoutRun = { ac, waiting: null };
+    const log = [];
+    const ev = (e) => {
+      if (e.type !== 'usage') log.push({ t: Date.now(), ...e });
+      emit({ ...e, scope: 'scout' });
+    };
+    const onCandidate = async (input) => {
+      const url = canonicalXUrl(input.post_url) || input.post_url;
+      let post = null;
+      try {
+        post = (await browser.xPosts(30)).find((p) => canonicalXUrl(p.url) === url) || null;
+      } catch {}
+      const { candidate, created } = store.upsert(
+        {
+          post_url: url,
+          author_handle: String(input.author_handle || post?.handle || '').replace(/^@/, ''),
+          post_text: post?.text || '',
+          post_time: post?.time || '',
+          engagement: post ? { replies: post.replies, reposts: post.reposts, likes: post.likes, views: post.views } : null,
+          summary: input.summary,
+          why: input.why,
+          technique_guess: input.technique_guess,
+          tools_mentioned: input.tools_mentioned,
+          shared_prompt: input.shared_prompt,
+          has_video: input.has_video,
+          brief,
+        },
+        { origin: 'scout' },
+      );
+      emit({ type: 'cand', id: candidate.id });
+      if (created && input.has_video) {
+        runJob(candidate.id, pipelineSteps(candidate)).catch((e) => emit({ type: 'log', id: candidate.id, level: 'error', text: e.message }));
+      }
+      return created ? `Saved as ${candidate.id}. The app will download and analyse it.` : `Already saved as ${candidate.id}; merged the new notes.`;
+    };
+    const askUser = (q) =>
+      new Promise((resolve) => {
+        scoutRun.waiting = resolve;
+        ac.signal.addEventListener('abort', () => resolve('The user stopped the session.'), { once: true });
+      });
+    (async () => {
+      try {
+        const r = await runScout({
+          client: client(),
+          browser,
+          brief,
+          model: settings.get('model'),
+          effort: settings.get('scoutEffort'),
+          maxCandidates: Number(maxCandidates) || settings.get('maxCandidates'),
+          maxTurns: settings.get('maxTurns'),
+          language: settings.get('language'),
+          onCandidate,
+          askUser,
+          emit: ev,
+          signal: ac.signal,
+        });
+        store.logSession({ brief, saved: r.saved, usage: r.usage, events: log });
+      } catch (err) {
+        ev({ type: 'error', text: err.message || String(err) });
+        store.logSession({ brief, error: String(err.message || err), events: log });
+      } finally {
+        scoutRun = null;
+        emit({ type: 'scout_end', scope: 'scout' });
+      }
+    })();
+    return true;
+  });
+  handle('scout:stop', () => {
+    if (scoutRun) scoutRun.ac.abort();
+    return true;
+  });
+  handle('scout:answer', (text) => {
+    if (scoutRun && scoutRun.waiting) {
+      const w = scoutRun.waiting;
+      scoutRun.waiting = null;
+      w(String(text || 'done'));
+    }
+    return true;
+  });
+  handle('scout:status', () => ({ running: !!scoutRun, waiting: !!(scoutRun && scoutRun.waiting), windowOpen: browser.isOpen() }));
+
+  // candidates
+  handle('cand:list', () => store.list().map((c) => ({ ...c, busy: jobs.has(c.id) })));
+  handle('cand:get', (id) => {
+    const c = store.read(id);
+    let analysis = null;
+    try {
+      analysis = store.readJson(id, 'analysis.json');
+    } catch {}
+    const cards = c.cards.map((k) => {
+      let card = null;
+      let draft = '';
+      try {
+        card = store.readJson(id, k.file);
+        draft = fs.readFileSync(candPath(id, k.draft), 'utf8');
+      } catch {}
+      return { ...k, card, draftText: draft };
+    });
+    return { ...c, busy: jobs.has(id), analysisData: analysis, cardsData: cards };
+  });
+  handle('cand:addUrl', ({ url, note }) => {
+    const u = String(url || '').trim();
+    if (!/^https?:\/\//.test(u)) throw new Error('Paste an http(s) link.');
+    const x = canonicalXUrl(u);
+    const { candidate } = store.upsert(x ? { post_url: x, user_note: note || '' } : { url: u, source_label: new URL(u).hostname, user_note: note || '' }, { origin: 'manual' });
+    runJob(candidate.id, pipelineSteps(candidate)).catch(() => {});
+    return candidate;
+  });
+  handle('cand:addFile', async ({ note } = {}) => {
+    const r = await dialog.showOpenDialog(win, { properties: ['openFile'], filters: [{ name: 'Video', extensions: ['mp4', 'mov', 'm4v', 'webm', 'mkv'] }] });
+    if (r.canceled) return null;
+    const src = r.filePaths[0];
+    const { candidate } = store.upsert({ file: src, source_label: path.basename(src), user_note: note || '' }, { origin: 'file' });
+    const m = await importLocalFile(src, store.candDir(candidate.id));
+    store.update(candidate.id, (x) => ({ ...x, media: { file: path.basename(m.file), method: 'local' }, status: 'downloaded' }));
+    runJob(candidate.id, pipelineSteps(store.read(candidate.id))).catch(() => {});
+    return store.read(candidate.id);
+  });
+  handle('cand:run', ({ id, steps, feedback }) => {
+    const c = store.read(id);
+    let s = steps && steps.length ? steps.filter((x) => ['fetch', 'analyze', 'reverse'].includes(x)) : null;
+    if (!s) {
+      s = [];
+      if (!c.media) s.push('fetch');
+      if (!c.analysis || !c.media) s.push('analyze');
+      s.push('reverse');
+    }
+    runJob(id, s, { feedback }).catch(() => {});
+    return true;
+  });
+  handle('cand:stop', (id) => {
+    const j = jobs.get(id);
+    if (j) j.abort();
+    return true;
+  });
+  handle('cand:note', ({ id, note }) => store.update(id, (x) => ({ ...x, source: { ...x.source, user_note: String(note || '') } })));
+  handle('cand:review', ({ id, rating, approved, notes }) =>
+    store.update(id, (x) => ({ ...x, review: { rating: rating == null ? null : Math.max(1, Math.min(5, Number(rating))), approved: !!approved, notes: String(notes || ''), updated: new Date().toISOString() } })),
+  );
+  handle('cand:remove', (id) => {
+    if (jobs.has(id)) throw new Error('Stop the job first.');
+    store.remove(id);
+    return true;
+  });
+  handle('cand:reveal', (id) => shell.openPath(store.candDir(id)));
+
+  // skills
+  handle('skill:distill', async ({ ids, userNote, updateName }) => {
+    const cands = ids.map((id) => store.read(id));
+    const cards = cands
+      .filter((c) => c.cards.length)
+      .map((c) => ({ card: store.readJson(c.id, c.cards[c.cards.length - 1].file), source: c.source, review: c.review }));
+    if (!cards.length) throw new Error('Pick at least one reverse-engineered candidate.');
+    let existing = null;
+    if (updateName) {
+      const p = path.join(store.skillsRoot(), updateName, 'SKILL.md');
+      if (fs.existsSync(p)) existing = fs.readFileSync(p, 'utf8');
+    }
+    emit({ type: 'distill', stage: 'start', n: cards.length });
+    const { skill, model } = await distillSkill({ client: client(), model: settings.get('model'), cards, existing, userNote, language: settings.get('language'), effort: settings.get('analysisEffort') });
+    if (updateName) skill.name = updateName;
+    const dir = writeSkillFolder({ root: store.skillsRoot(), skill, cards, model });
+    emit({ type: 'distill', stage: 'done', name: skill.name });
+    return { name: skill.name, dir };
+  });
+  handle('skill:list', () => store.listSkills());
+  handle('skill:install', (name) => {
+    const src = within(store.skillsRoot(), path.join(store.skillsRoot(), name));
+    if (!src || !fs.existsSync(src)) throw new Error('No such skill.');
+    const target = settings.get('skillsInstallDir');
+    fs.mkdirSync(target, { recursive: true });
+    return installSkill(src, target);
+  });
+  handle('skill:export', async (name) => {
+    const src = within(store.skillsRoot(), path.join(store.skillsRoot(), name));
+    if (!src) throw new Error('No such skill.');
+    const r = await dialog.showSaveDialog(win, { defaultPath: `${name}.zip`, filters: [{ name: 'Zip', extensions: ['zip'] }] });
+    if (r.canceled) return null;
+    return zipDir(src, r.filePath);
+  });
+  handle('skill:reveal', (name) => shell.openPath(path.join(store.skillsRoot(), name)));
+  handle('skill:delete', (name) => {
+    const p = within(store.skillsRoot(), path.join(store.skillsRoot(), name));
+    if (p) fs.rmSync(p, { recursive: true, force: true });
+    return true;
+  });
+
+  // library
+  handle('lib:catalog', () => JSON.parse(fs.readFileSync(path.join(RESOURCES, 'catalog.json'), 'utf8')));
+  handle('lib:read', (rel) => {
+    const p = within(RESOURCES, path.join(RESOURCES, rel));
+    if (!p) throw new Error('bad path');
+    return fs.readFileSync(p, 'utf8');
+  });
+  handle('lib:files', (rel) => {
+    const base = within(RESOURCES, path.join(RESOURCES, rel));
+    if (!base) throw new Error('bad path');
+    const out = [];
+    const walk = (d, r) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const rr = r ? `${r}/${e.name}` : e.name;
+        if (e.isDirectory()) walk(path.join(d, e.name), rr);
+        else out.push(rr);
+      }
+    };
+    walk(base, '');
+    return out.sort();
+  });
+  handle('lib:install', (rel) => {
+    const src = within(RESOURCES, path.join(RESOURCES, rel));
+    if (!src || !fs.existsSync(path.join(src, 'SKILL.md'))) throw new Error('Not an installable skill.');
+    const target = settings.get('skillsInstallDir');
+    fs.mkdirSync(target, { recursive: true });
+    return installSkill(src, target);
+  });
+  handle('lib:fork', (rel) => {
+    // Copy a library skill into My skills so it can be edited and re-distilled.
+    const src = within(RESOURCES, path.join(RESOURCES, rel));
+    if (!src) throw new Error('bad path');
+    const dst = path.join(store.skillsRoot(), path.basename(src));
+    if (fs.existsSync(dst)) throw new Error('A skill with this name already exists in My skills.');
+    copyDir(src, dst);
+    return dst;
+  });
+  handle('lib:installedNames', () => {
+    const d = settings.get('skillsInstallDir');
+    try {
+      return fs.readdirSync(d).filter((n) => fs.existsSync(path.join(d, n, 'SKILL.md')));
+    } catch {
+      return [];
+    }
+  });
+  handle('lib:remote', async () => {
+    const out = [];
+    for (const u of settings.get('registryUrls') || []) {
+      try {
+        const r = await net.fetch(u);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        out.push({ url: u, ok: true, catalog: await r.json() });
+      } catch (e) {
+        out.push({ url: u, ok: false, error: e.message });
+      }
+    }
+    return out;
+  });
+}
+
+function buildMenu() {
+  if (process.platform !== 'darwin') return;
+  Menu.setApplicationMenu(
+    Menu.buildFromTemplate([
+      { role: 'appMenu' },
+      { role: 'editMenu' },
+      { label: 'Scout', submenu: [{ label: 'Open scout browser', accelerator: 'CmdOrCtrl+Shift+B', click: () => browser.show() }] },
+      { role: 'windowMenu' },
+      { role: 'help', submenu: [{ label: 'GitHub', click: () => shell.openExternal('https://github.com/jjjzzzjjj/skillslab-studio') }] },
+    ]),
+  );
+}
+
+app.whenReady().then(() => {
+  settings = new Settings();
+  store = new Store(settings.get('workspace'));
+  browser = new ScoutBrowser({ allowedHosts: () => settings.allowedHosts(), confirm, onEvent: (e) => emit({ ...e, scope: 'scout' }) });
+  registerProtocol();
+  registerIpc();
+  buildMenu();
+  createWindow();
+  if (process.env.SKILLSLAB_SELFTEST) import(pathToFileURL(process.env.SKILLSLAB_SELFTEST).href).then((m) => m.selftest({ win, browser, settings, store, emit, client, stepAnalyze, stepReverse, tools })).catch((e) => {
+    console.error('SELFTEST FAILED', e);
+    app.exit(1);
+  });
+  app.on('activate', () => {
+    if (!BrowserWindow.getAllWindows().length) createWindow();
+  });
+});
+
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') app.quit();
+});

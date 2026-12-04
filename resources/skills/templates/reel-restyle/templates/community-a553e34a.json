@@ -1,0 +1,114 @@
+{
+ "format": "真人口播穿插纯色文字卡与灰度工作场景空镜、配粗体逐词字幕的快节奏信息简报流短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识/利益点钩子（纯色标题卡）→ 直接对镜陈述核心事实 → 插入图形/灰度空镜佐证关键数字 → 回到口播给条件与结论。槽位：{topic主张}、{关键数字/清单}、{图形化指标}、{付费或行动条件}、{收尾金句}",
+ "beats": [
+  {
+   "name": "钩子标题卡",
+   "purpose": "用最短单词或强结论打断注意力，建立主题",
+   "script_rule": "把topic中最有冲击力的词或结论压缩成1-3个大写词，如 NOW、FREE、STOP",
+   "visual_rule": "深酒红、橙、黑或米白纯色背景，中央超粗无衬线大字，静态或轻微停留"
+  },
+  {
+   "name": "口播核心主张",
+   "purpose": "角色直接建立可信度并讲清反常识信息",
+   "script_rule": "第一句必须是完整判断句，口语化、直接告诉观众“你不需要/你只需要”",
+   "visual_rule": "中近景固定机位，角色坐于桌前对镜说话，可做摊手、抬手手势，暗背景"
+  },
+  {
+   "name": "数字与证据插入",
+   "purpose": "用图形、屏幕或灰度工作台空镜承载事实、数字和清单",
+   "script_rule": "连续给出具体数字、限制、频率或对比项，每句只承载一个信息点",
+   "visual_rule": "插入2D进度条/金额文字/界面截图，或黑白高反差工作台、屏幕、白板、设备空镜"
+  },
+  {
+   "name": "条件化结论",
+   "purpose": "告诉观众什么情况下才需要行动或付费，降低决策压力",
+   "script_rule": "用“Pay only if… / Until then…”句式列出例外条件，再给简短态度或CTA",
+   "visual_rule": "回到同一角色中近景，表情认真或略带无奈，手势收束观点"
+  },
+  {
+   "name": "收尾金句",
+   "purpose": "形成可记住的态度和行动暗示",
+   "script_rule": "一句话总结，短促坚定，可省略为半句制造评论区追问",
+   "visual_rule": "角色看镜头，暗调口播画面或最终文字卡定格"
+  }
+ ],
+ "script_rules": [
+  "总时长控制在18-75秒，成片可压缩为约18秒高密度版本",
+  "第一句必须是反常识、省钱、避坑或强利益判断",
+  "使用第二人称you，语气像朋友直接提醒，避免正式播音腔",
+  "每句控制在5-14个英文词，信息句可到18词但必须配图形",
+  "数字必须具体：数量、期限、价格、比例、上限至少出现2-4组",
+  "清单用Number one / Number two / Last but not least，或用only if串联条件",
+  "口播中可加入you know、right?等自然互动词，但新版信息向脚本应少用",
+  "结尾给条件、态度或轻CTA，如Until then、Trust the process、Keep building",
+  "先给结论，再解释限制，再说明例外，不做冗长背景铺垫"
+ ],
+ "words_per_minute": 155,
+ "target_duration_s": 20,
+ "editing": {
+  "avg_shot_s": 2.3,
+  "cut_rule": "按语句、关键词和数字证据快切；口播句内可保持2-7秒，关键词卡0.6-1.5秒，信息密集时用长图形镜头压缩镜头数",
+  "transitions": "硬切为主；纯色文字卡局部入画、关键词承接、屏幕/监视器画中画作为节奏转场"
+ },
+ "camera": "口播以中近景、平视、固定机位为主；证据镜头用插入特写、俯拍桌面、过肩屏幕、顶拍工作台；空镜多为固定，少量手持自拍感和跟拍",
+ "character_usage": "角色约占45%-60%，主要为同一人在昏暗桌前中近景对镜说话；可用多服装、多场景表现经历，但模板核心不依赖换装。灰度空镜、图形和屏幕素材承担剩余时长",
+ "settings": [
+  "昏暗家庭办公室或书房",
+  "带笔记本电脑、显示器、麦克风的工作台",
+  "深色墙面与装饰画的桌前口播位",
+  "黑白高反差屏幕、白板、课程或软件界面",
+  "明亮工作室、演讲场地、城市街道等经历型补充场景"
+ ],
+ "lighting_palette": "口播为低调暖调侧前方柔光，暗背景、面部突出；插入空镜大量使用黑白灰阶、高反差屏幕光；图形卡使用深酒红、黑、橙、米白等高对比纯色",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "粗体无衬线、白色或米白小写/大写混合，无描边无底板；图形卡上用黑色或暗红色；字号大，位置常在画面中下、胸口或中央",
+  "density": "每屏1-3个词，跟随口播关键词出现；数字和转折词可单独占屏"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简2D纯色文字卡、金额/数字卡、红灰进度条、界面截图、白板手写图和视频会议网格；在提到数字、限制、证据或转场时出现"
+ },
+ "audio": {
+  "voice": "单人青年或成年人口播， conversational、informative、平稳坚定，中等语速；可根据角色替换性别",
+  "music": "轻柔氛围或Lo-fi背景音乐，音量低，不压人声；成片可无音乐但建议保留",
+  "sfx": "基本无写实音效；关键词卡可加极轻微节奏点，原风格以硬切承担节奏"
+ },
+ "prompt_snippets": {
+  "keyvideo": "",
+  "keyframe": "{character} sitting at a desk in a dim home office, {action}, laptop and papers on desk, dark wall with a minimal framed picture, moody warm side-front soft light, shallow depth of field, vertical 9:16, realistic talking-head portrait, bold sans-serif caption space in lower center",
+  "video": "Medium close-up, eye-level static camera, {character} speaking directly to camera while saying \"{line}\", natural hand gestures, seated at a dark desk with laptop, subtle restrained performance, warm soft frontal-side lighting, dark blurred background, realistic vertical video, stable composition, no camera shake",
+  "negative": "卡通感，夸张表演，复杂转场，花字弹幕，emoji堆砌，彩色霓虹，严重抖动，多人抢镜，字幕遮挡眼睛，错误手指，多余文字，水印，logo，过曝，低清晰度"
+ },
+ "higgsfield_transfer": "保留纯色标题卡、对镜口播、粗体关键词、图形解释数字和暗调场景；替换角色性别与场景，大幅减少镜头数、灰度空镜和音乐，压缩为信息版。",
+ "difficulty": "medium",
+ "_id": "community-a553e34a",
+ "_kind": "presets",
+ "_source": {
+  "title": "Insight Brief Flow",
+  "title_zh": "洞察简报流",
+  "description": "A fast-paced informational reel featuring a direct-to-camera presentation interspersed with grayscale action cutaways and bold text overlays.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 76.8s, 34 镜, 平均 2.26s/镜, 25.8 切/分",
+  "generated": "600x1066, 17.8s, 4 镜, 平均 4.45s/镜, 10.1 切/分"
+ },
+ "_preset": {
+  "title": "Insight Brief Flow",
+  "title_zh": "洞察简报流",
+  "description": "A fast-paced informational reel featuring a direct-to-camera presentation interspersed with grayscale action cutaways and bold text overlays.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 1,
+  "duration_seconds": 20,
+  "has_script": true
+ }
+}

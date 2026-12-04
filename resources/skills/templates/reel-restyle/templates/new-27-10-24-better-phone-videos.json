@@ -1,0 +1,115 @@
+{
+ "format": "真人口播+大字幕关键词+步骤卡片/界面截图+实拍操作演示与前后对比 的三点实用教程短视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "反常识/低成本钩子→承诺无需新设备→3个可执行步骤逐条展开（口播论点+步骤卡片+操作特写+before/after对比）→三步口诀总结→行动CTA；槽位为总主题、3个步骤名、每步的问题/动作/对比结果、结尾行动。",
+ "beats": [
+  {
+   "name": "钩子与承诺",
+   "purpose": "先否定常见借口，用“3个简单改变/无需购买新东西”制造低门槛期待",
+   "script_rule": "用第二人称直接对话：在抱怨{工具}前，先试这3个改变；强调免费、立刻可见效果",
+   "visual_rule": "角色中近景对镜头讲话并举起相关道具，叠加超大标题；可接纯白文字卡转场"
+  },
+  {
+   "name": "步骤1：问题—清洁/基础检查",
+   "purpose": "建立最简单的第一步，展示常见隐患与修复结果",
+   "script_rule": "先给动作命令，再解释原因和后果，最后让观众重做同一动作/照片",
+   "visual_rule": "步骤卡片引入；口袋/使用场景、问题部位大特写推镜、双手操作特写、拍立得成果与before/after分屏"
+  },
+  {
+   "name": "步骤2：核心变量—光线/方向调整",
+   "purpose": "教观众观察主体而非屏幕，通过方向变化理解光线",
+   "script_rule": "用祈使句：先看主体，转向光源，稍微侧一点，观察阴影变化，拍两版比较",
+   "visual_rule": "超大02转场；角色讲解；双手移动物体、手机摆放参考、光影静物特写、左右版本分屏"
+  },
+  {
+   "name": "步骤3：构图/排除干扰",
+   "purpose": "给出拍摄前检查流程：边缘、干扰物、角度、距离",
+   "script_rule": "用问题引导自查，再给3个并列动作：移走、换角度、靠近；说明让主体突出",
+   "visual_rule": "步骤卡片；角色指道具讲解；杂乱桌面俯拍、分屏对比、手移走杂物、横持手机实拍"
+  },
+  {
+   "name": "总结与CTA",
+   "purpose": "用三步口诀强化记忆，并推动下次立即实践",
+   "script_rule": "压缩成3个短动词短语；结尾明确“下次拍照/拍摄时全部试一遍”，可加关注",
+   "visual_rule": "回到角色固定机位口播，中央超大总结标题覆盖人物与道具"
+  }
+ ],
+ "script_rules": [
+  "总时长控制在约50秒，3个步骤等权展开",
+  "英文口播约125词，句子短，多用祈使句和第二人称you/your",
+  "结构必须是“1句钩子+1句承诺+3步骤+1句总结+1句行动CTA”",
+  "每步用序数词明确标识：First/Second/Third，步骤名用简短动词短语",
+  "每步遵循“命令→原因/问题→具体动作→比较或结果”",
+  "避免抽象理论，必须给可立即执行的动作和生活化道具",
+  "语气平和、实用、鼓励，像朋友教学，不夸张叫卖",
+  "关键词以超大字幕压屏，完整句子靠底部字幕承载",
+  "结尾CTA轻量明确，不强制关注，可说下次拍摄时尝试"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 52,
+ "editing": {
+  "avg_shot_s": 1.79,
+  "cut_rule": "口播句与动作演示快速交替；每个新观点切角色镜头，每个具体动作给1-2秒特写，步骤间用大数字或卡片分隔",
+  "transitions": "硬切为主；纯白文字卡、超大01/02/03数字、圆角视频卡片承担章节转场；前后对比用垂直分屏"
+ },
+ "camera": {
+  "景别/机位/运镜": "角色以中近景、平视、固定机位为主；演示多用桌面俯拍、物品大特写和侧面近景；少量轻推强调污渍/细节；操作镜头保持稳定",
+  "character_usage": "角色约占45%-55%，主要为中近景对镜头讲话，手持主题道具；不换装，保持同一服装与发型；在同一砖墙室内场景出镜。其余为手部、桌面静物、界面卡片和分屏素材",
+  "settings": [
+   "砖墙房间/个人工作室",
+   "书桌、台灯、纸灯笼、空白画框或显示屏",
+   "窗边木桌与白纱帘",
+   "浅色桌面静物演示区",
+   "极简白底UI卡片空间"
+  ],
+  "lighting_palette": "暖调柔和室内光，人物正面或侧前方柔光，背景砖墙偏暗并有台灯暖色光斑；演示段使用自然窗光、低角度暖阳和清晰阴影；整体暖白、低门槛、干净生活感",
+  "medium": "混合：真人实拍为主，嵌入2D文字卡、手机/视频界面图形、步骤卡片、分屏对比和少量屏幕录制",
+  "captions": {
+   "present": true,
+   "style": "白色无衬线粗体；关键词超大号压屏，常位于中央或底部；普通句以底部居中较小白字呈现；无明显描边或仅轻微投影；无emoji",
+   "density": "普通字幕每屏1-4个词；关键词标题每屏1-3个词，步骤名可成短句"
+  },
+  "graphics": {
+   "present": true,
+   "style": "极简白底圆角视频/课程卡片、红色进度条、三点菜单、黑底白字步骤编号、超大01/02/03、垂直before/after分屏、拍立得白边框和回形针贴纸；主要在步骤引入、案例包装、结果对比时出现"
+  },
+  "audio": {
+   "voice": "年轻成人女声，英语，平和清晰、指导性强，语速适中，单人旁白/口播",
+   "music": "轻柔、轻松、低存在感的背景音乐，可带稳定节奏但不压人声",
+   "sfx": "基本无强音效，依靠切镜和音乐节奏"
+  }
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up of {character} facing the camera in {setting}, holding {action}, warm soft frontal light, exposed brick wall and desk lamp in the background, realistic phone-shot quality, natural expression, clean lifestyle tutorial frame, vertical composition",
+  "video": "{medium_shot} of {character} in {setting}, speaking directly to camera about: {line}. Eye-level static camera, natural hand gesture, holding a smartphone as prop, warm soft lighting, cozy brick-room background, realistic handheld tutorial look, subtle motion, stable framing",
+  "negative": "cartoon, CGI look, exaggerated acting, heavy makeup, dramatic fantasy lighting, multiple characters, costume changes, unreadable subtitles, distorted hands, extra fingers, warped phone, flickering, oversaturated colors, cluttered composition, shaky camera, watermark, logo"
+ },
+ "higgsfield_transfer": "保留三点教程、口播/特写交替、大字幕、步骤卡片、分屏对比和暖调砖墙；换成女性、英语、手机摄影主题与实拍演示。",
+ "difficulty": "medium",
+ "_id": "new-27-10-24-better-phone-videos",
+ "_kind": "presets",
+ "_source": {
+  "title": "Better Phone Videos",
+  "title_zh": "更好的手机视频",
+  "description": "A practical phone filmmaking lesson with clear visual examples.",
+  "views": 47874,
+  "likes": 2990,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x360, 78.9s, 43 镜, 平均 1.83s/镜, 31.9 切/分",
+  "generated": "1200x720, 51.8s, 29 镜, 平均 1.79s/镜, 32.4 切/分"
+ },
+ "_preset": {
+  "title": "Better Phone Videos",
+  "title_zh": "更好的手机视频",
+  "description": "A practical phone filmmaking lesson with clear visual examples.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 47874,
+  "likes": 2990,
+  "recreates": 6,
+  "duration_seconds": 51.793,
+  "has_script": false
+ }
+}

@@ -1,0 +1,664 @@
+{
+ "logline": "棕熊Hinderson在荒野度过看似平常的一天：觅食、捕鱼、遇险，最终被飞碟意外带入太空旅程。",
+ "theme": "日常荒野生存被荒诞超自然事件打断，平凡与未知、自然与科幻形成反差。",
+ "pov": "以第三人称客观跟拍为主，穿插熊的主观窥视、猎物水下视角和外星飞船视角。",
+ "structure": [
+  {
+   "act": "开场建立",
+   "t0": 0,
+   "t1": 25.6,
+   "beat": "雾中河谷与片名出现，棕熊在洞穴中醒来。",
+   "emotion": "宁静、慵懒、神秘"
+  },
+  {
+   "act": "森林觅食",
+   "t0": 25.6,
+   "t1": 98.1,
+   "beat": "熊出洞、蹭树、滚动前行，发现蜜蜂与蜂蜜。",
+   "emotion": "轻松、滑稽、期待"
+  },
+  {
+   "act": "转向河流",
+   "t0": 98.1,
+   "t1": 120.1,
+   "beat": "熊离开蜂巢，穿过森林抵达河谷，水下鲑鱼出现。",
+   "emotion": "探索、开阔、蓄势"
+  },
+  {
+   "act": "捕鱼与天气逆转",
+   "t0": 120.1,
+   "t1": 172.1,
+   "beat": "熊成功捕鱼后遭遇急流、暴雨和断木，被冲倒岸边。",
+   "emotion": "紧张、痛苦、挫败"
+  },
+  {
+   "act": "超自然劫持",
+   "t0": 172.1,
+   "t1": 186.1,
+   "beat": "绿色光束降临，飞碟吸走棕熊并离开地球，熊漂浮舱内。",
+   "emotion": "震惊、诡异、荒诞"
+  },
+  {
+   "act": "太空悬念",
+   "t0": 186.1,
+   "t1": 235.1,
+   "beat": "外星驾驶员与失联呼叫出现，熊在冷调环境中闭眼沉睡。",
+   "emotion": "悬疑、冷峻、未解"
+  },
+  {
+   "act": "片尾信息",
+   "t0": 235.1,
+   "t1": 246.9,
+   "beat": "电影节奖金标题出现，属于平台追加片尾，不改变正片类型。",
+   "emotion": "信息强调"
+  }
+ ],
+ "motifs": [
+  "晨雾与金色光束：自然日常的宁静与神秘召唤",
+  "圆形胖熊体态：笨拙、可爱与喜剧化角色识别",
+  "眼睛特写：醒来、发现、警觉和震惊的情绪节点",
+  "蜂蜜金色与河水冷色：欲望、生存与危险的色彩转换",
+  "绿色牵引光：超自然力量突然侵入自然秩序",
+  "水下视角：把捕食关系转化为悬念和对峙"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "主角棕熊 Hinderson",
+   "look": "round chubby brown bear, thick dark-brown fur, black nose, small rounded ears, expressive round eyes, bulky soft body, wet matted fur in river scenes"
+  },
+  {
+   "id": "c2",
+   "role": "蜜蜂群",
+   "look": "small fuzzy yellow-and-black bees, large compound eyes, translucent veined wings, alert movement around honeycomb"
+  },
+  {
+   "id": "c3",
+   "role": "鲑鱼群",
+   "look": "silver and red-sided salmon, streamlined bodies, swimming in clear pebbled river water"
+  },
+  {
+   "id": "c4",
+   "role": "外星驾驶员",
+   "look": "bald elongated cone-headed alien pilot, expressionless face, slender hands gripping control lever, retro sci-fi cockpit"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "雾气弥漫的针叶林河谷、洞穴入口与清晨河面"
+  },
+  {
+   "id": "l2",
+   "desc": "昏暗洞穴内部，蓝黑弱光，熊从睡眠中醒来"
+  },
+  {
+   "id": "l3",
+   "desc": "金色晨光中的森林小径、树干、蕨类和茂密灌丛"
+  },
+  {
+   "id": "l4",
+   "desc": "巨树树洞与蜂巢附近，暖金色蜂蜜光和飞散蜂群"
+  },
+  {
+   "id": "l5",
+   "desc": "宽阔山间河流，浅滩、鹅卵石、倒木、山崖与远山"
+  },
+  {
+   "id": "l6",
+   "desc": "暴雨阴云下的荒野河岸，浪边、枯树和冷灰天光"
+  },
+  {
+   "id": "l7",
+   "desc": "复古金属飞碟内部，绿色舱壁、仪表灯和失重空间"
+  },
+  {
+   "id": "l8",
+   "desc": "地球轨道外太空，地球弧线、星空与飞船"
+  },
+  {
+   "id": "l9",
+   "desc": "冷调模糊雪地感环境，用于熊闭眼沉睡的悬念镜头"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，约16:9",
+  "medium": "3D动画感，拟人化动物表演，兼具自然纪录片观察与复古科幻质感",
+  "lighting": "前段以柔和金色晨光、林间逆光和雾散射为主；河流段转为冷暖对比；暴雨段灰蓝冷光；飞碟段使用绿色人工光和仪表彩光",
+  "palette": "森林棕、松针深绿、蜂蜜金、河水青蓝、暴雨灰、外星荧光绿、太空冷黑",
+  "lens": "大远景建立环境，中近景跟拍角色，大量特写与微距细节；浅景深突出熊脸、蜜蜂和鱼，水下使用广角透视",
+  "texture": "数字3D渲染，毛发、绒毛、水和湿润皮毛质感明显；低分辨率成片带轻微压缩与柔和雾感"
+ },
+ "editing": {
+  "avg_shot_s": 7.72,
+  "rhythm": "前中段舒缓观察，觅食段落靠特写制造期待；捕鱼后明显加速，暴雨与劫持段高密度冲击，太空段拉长停顿形成悬念",
+  "transitions": "以动作顺接、视线匹配、主观插入和场景大小景别切换为主；蜂巢到河流由背影跟拍转场，地球到太空用大远景完成空间跳跃"
+ },
+ "sound": {
+  "narration": "无传统旁白；前段主要是熊的低吟、喘息和哼声，后段通过无线电英语对白补充太空悬念",
+  "music": "前段管弦乐轻柔铺陈，随后加入悬疑弦乐与低音；暴雨和飞碟段增强低频轰鸣；片尾转为强烈电子或嘻哈节奏",
+  "sfx": "公鸡打鸣、鸟叫、脚步、衣物式摩擦、蜂鸣、水流、泼溅、重物撞击、机械运转、电子提示音、金属摩擦与破碎声"
+ },
+ "production_guess": "约93.94%由Seedance 2.5生成，主要承担关键帧到视频、镜头运动和角色动作；Voice Change占6.06%，推测用于熊的非语言呻吟、喘息以及无线电中男女声对白的音色处理。制作流程可能先以文字生成森林、熊、蜜蜂、河流、飞碟等关键帧，再用Seedance生成推、跟、水下、漂浮等动态镜头，最后统一电影节角标、调色和声音。",
+ "craft_lessons": [
+  "用日常小动作建立角色，再突然切换类型",
+  "特写眼睛和舌头，低成本放大欲望与悬念",
+  "大小景别交替，让森林与河流具备旅程感",
+  "先给猎物视角，再给捕食结果，对峙更紧张",
+  "天气恶化可作为超自然事件的情绪前奏",
+  "统一绿色光束，让荒诞入侵具备视觉符号",
+  "片尾CTA与正片分离，避免误判类型突变"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "用一个雾中河谷大远景同时完成片名、世界观和氛围建立"
+  },
+  {
+   "k": 5,
+   "why": "圆熊滚动是高识别度喜剧动作，适合验证角色一致性"
+  },
+  {
+   "k": 7,
+   "why": "松针后的主观窥视能用前景遮挡制造低成本悬念"
+  },
+  {
+   "k": 9,
+   "why": "蜜蜂微距特写可验证材质、复眼高光和反派化情绪"
+  },
+  {
+   "k": 17,
+   "why": "水下鲑鱼插入镜头建立猎物与空间，适合复刻光影"
+  },
+  {
+   "k": 20,
+   "why": "捕鱼成功特写提供明确动作结果和情绪释放"
+  },
+  {
+   "k": 25,
+   "why": "绿色光束是全片类型转折的关键视觉信号"
+  },
+  {
+   "k": 29,
+   "why": "失重漂浮熊能验证科幻空间、重力变化和角色表演"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "Cinematic 3D animated keyframe, [subject], [location], [time/weather], [action and expression], [foreground framing], volumetric light, [color palette], detailed fur/texture, shallow depth of field, epic yet intimate wilderness storytelling, consistent character design, 16:9",
+  "video": "Animate with [camera movement], maintain subject consistency, subtle natural performance, [action progression], realistic physics, [water/fur/leaf/insect motion], volumetric lighting, smooth cinematic pacing, no sudden identity change, no extra limbs, 3D animation, 16:9",
+  "negative": "extra limbs, deformed face, mismatched fur, duplicate bears, broken anatomy, unstable camera, text errors, watermark, subtitles, oversaturation, plastic-looking fur, flickering, low-detail eyes, abrupt morphing"
+ },
+ "_id": "hinderson",
+ "_kind": "films",
+ "_source": {
+  "title": "Hinderson",
+  "title_zh": null,
+  "description": "A bear name Hinderson Follows through a seemingly ordinary day in the wilderness that becomes an unexpected journey.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 246.9s, 32 镜, 平均 7.72s/镜, 7.5 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 4.687,
+   "shot_size": "大远景",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "森林河谷与洞穴入口",
+   "action": "雾气在林间与河面弥漫，画面中央显示片名",
+   "setting": "针叶林河谷，清晨，薄雾",
+   "lighting": "柔和晨光，冷暖交织，低照度雾气散射",
+   "palette": "墨绿、土褐、灰蓝、米白",
+   "role": "钩子/开场建立环境与片名"
+  },
+  {
+   "k": 2,
+   "t0": 4.687,
+   "t1": 25.645,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "一只棕熊的脸部",
+   "action": "在黑暗洞穴中睁眼并轻微张嘴，像刚从睡梦中醒来",
+   "setting": "洞穴内部，夜晚或昏暗清晨",
+   "lighting": "暗蓝弱光，正面微弱补光，阴影浓重",
+   "palette": "深棕、黑色、暗蓝",
+   "role": "引入主角/情绪铺垫"
+  },
+  {
+   "k": 3,
+   "t0": 25.645,
+   "t1": 31.978,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "体型圆胖的棕熊",
+   "action": "从洞穴旁走出，低头靠近树干，身体显得笨重",
+   "setting": "森林洞口外，清晨，晴暖光线",
+   "lighting": "低角度金色逆光，软光，暖色温",
+   "palette": "棕色、树干褐、金色、绿色",
+   "role": "角色行动展开"
+  },
+  {
+   "k": 4,
+   "t0": 31.978,
+   "t1": 44.728,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": null,
+   "action": "把脸和肩膀靠在树干上，半眯眼，露出放松满足的表情",
+   "setting": "森林中，清晨，金色阳光",
+   "lighting": "暖色侧逆光勾勒毛发边缘，面部柔和补光",
+   "palette": "金棕、深褐、暗绿",
+   "role": "情绪/展示熊的慵懒性格"
+  },
+  {
+   "k": 5,
+   "t0": 44.728,
+   "t1": 48.687,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "圆成球状的棕熊背影",
+   "action": "以几乎没有四肢外露的圆胖形态在林间小路上向前滚动或挪动",
+   "setting": "针叶林小径，清晨，阳光穿透树林",
+   "lighting": "强烈金色逆光，光束穿过树干，柔和雾感",
+   "palette": "深棕、金黄、绿色、苔藓绿",
+   "role": "喜剧化转折/角色特征强化"
+  },
+  {
+   "k": 6,
+   "t0": 48.687,
+   "t1": 55.603,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "棕熊",
+   "action": "拨开蕨类植物向前走，突然停下并睁大眼睛，像发现目标",
+   "setting": "茂密森林地面，白天，林间柔光",
+   "lighting": "自然漫射光，暖色侧光，阴影柔和",
+   "palette": "棕褐、蕨绿、灰绿",
+   "role": "悬念推进/发现目标"
+  },
+  {
+   "k": 7,
+   "t0": 55.603,
+   "t1": 65.187,
+   "shot_size": "特写",
+   "angle": "主观",
+   "camera_guess": "固定",
+   "subject": "藏在针叶枝叶后的熊脸",
+   "action": "透过晃动的松针窥视前方，只露出鼻子和眼睛",
+   "setting": "浓密树丛后，白天",
+   "lighting": "斑驳自然光，暗绿阴影，局部暖色反光",
+   "palette": "暗绿、棕色、黑色、少量金色",
+   "role": "主观窥视/制造期待"
+  },
+  {
+   "k": 8,
+   "t0": 65.187,
+   "t1": 67.437,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "棕熊与前景的蜜蜂",
+   "action": "熊盯着蜜蜂，舌头伸出舔嘴，口水垂下，表现渴望蜂蜜",
+   "setting": "森林空地与蜂巢附近，白天，暖光",
+   "lighting": "暖色自然光，前景蜂蜜呈透亮金色，主体较柔和",
+   "palette": "蜂蜜金、棕色、绿色、土黄",
+   "role": "欲望目标明确/喜剧情绪"
+  },
+  {
+   "k": 9,
+   "t0": 67.437,
+   "t1": 72.853,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "一只蜜蜂的头部",
+   "action": "蜜蜂停在蜂巢上，触角弯曲，直视镜头，显得警觉",
+   "setting": "蜂巢内部或边缘，白天，暖光",
+   "lighting": "暖金色近距照明，复眼有高光，背景虚化",
+   "palette": "金黄、黑色、琥珀色",
+   "role": "对立角色登场/冲突预备"
+  },
+  {
+   "k": 10,
+   "t0": 72.853,
+   "t1": 77.395,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "蜜蜂透明翅膀的局部",
+   "action": "翅膀静止展示细密翅脉与半透明质感",
+   "setting": "蜂巢近旁，白天",
+   "lighting": "暖色透射光穿过翅膀，背景蜂蜜色虚化",
+   "palette": "琥珀金、透明浅褐、黑色、棕色",
+   "role": "细节强调/转场或冲突前停顿"
+  },
+  {
+   "k": 11,
+   "t0": 77.395,
+   "t1": 88.603,
+   "shot_size": "特写",
+   "angle": "平视微俯",
+   "camera_guess": "推",
+   "subject": "两只蜜蜂，黄黑绒毛躯体、大复眼、透明翅",
+   "action": "在蜂巢巢脾上近距离停留、挪动，彼此靠近",
+   "setting": "蜂巢内部，巢房与蜂蜜环境，时间不明",
+   "lighting": "暖黄色柔光，蜂巢内反射光，色温偏暖",
+   "palette": "琥珀黄、深棕、黑色",
+   "role": "转场/举例，以蜜蜂和蜂蜜引出熊的觅食目标"
+  },
+  {
+   "k": 12,
+   "t0": 88.603,
+   "t1": 92.853,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "棕熊的脸部，浓密棕色毛发、大黑鼻、圆眼",
+   "action": "睁大眼睛直视前方，神情惊讶或专注",
+   "setting": "森林背景，白天，植被虚化",
+   "lighting": "暖调柔和自然光，正面偏侧照亮面部",
+   "palette": "棕色、暖褐色、暗绿色",
+   "role": "情绪，强调熊发现目标后的反应"
+  },
+  {
+   "k": 13,
+   "t0": 92.853,
+   "t1": 98.145,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "一只体型庞大的棕熊站在巨树旁",
+   "action": "抬头望向树洞涌出的蜂群，蜂群在树旁密集飞散",
+   "setting": "高大针叶林，清晨或黄昏，林间有薄雾",
+   "lighting": "金色逆光从树后洒入，光束明显，光质柔和",
+   "palette": "金棕色、深绿、树干褐",
+   "role": "叙事推进，展示熊面对蜂巢与蜂群"
+  },
+  {
+   "k": 14,
+   "t0": 98.145,
+   "t1": 100.228,
+   "shot_size": "近景",
+   "angle": "平视偏俯",
+   "camera_guess": "跟",
+   "subject": "棕熊隆起的毛茸茸背部",
+   "action": "背对镜头在森林中向前行走",
+   "setting": "高大树林间，晨雾弥漫，白天",
+   "lighting": "暖金色侧逆光穿过树干，柔和朦胧",
+   "palette": "棕色、金褐色、灰绿",
+   "role": "转场，跟随熊离开蜂巢并转向下一觅食场景"
+  },
+  {
+   "k": 15,
+   "t0": 100.228,
+   "t1": 104.812,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "移",
+   "subject": "一只棕熊从粗壮树干旁探身前行",
+   "action": "侧身潜行，头部朝左，身体被树干部分遮挡",
+   "setting": "茂密森林，地面有蕨类植物，白天",
+   "lighting": "暖阳光斑穿过树叶，明暗交错，光质柔和",
+   "palette": "深棕、暖金、森林绿",
+   "role": "叙事推进，表现熊继续寻找食物"
+  },
+  {
+   "k": 16,
+   "t0": 104.812,
+   "t1": 107.687,
+   "shot_size": "大远景",
+   "angle": "平视微俯",
+   "camera_guess": "固定",
+   "subject": "前景是棕熊后脑勺，远处为宽阔河流、山崖与森林",
+   "action": "熊停在河边望向水面和山谷，水面有倒伏树干",
+   "setting": "山间河谷，清晨，薄雾笼罩，远山与针叶林环绕",
+   "lighting": "低角度暖金色阳光从左侧照入，雾气散射，光线柔和",
+   "palette": "雾蓝、金棕、岩石灰、森林绿",
+   "role": "场景转换，建立捕鱼环境与广阔自然空间"
+  },
+  {
+   "k": 17,
+   "t0": 107.687,
+   "t1": 120.103,
+   "shot_size": "插入",
+   "angle": "水下平视",
+   "camera_guess": "移",
+   "subject": "清澈河水中的多条鲑鱼，前景一条鱼游过",
+   "action": "鱼群在布满鹅卵石的河底游动，阳光穿透水面",
+   "setting": "河流下方，白天，水质清澈",
+   "lighting": "水面上方阳光形成束状透射，冷蓝环境光与暖高光混合",
+   "palette": "青蓝、灰绿、卵石灰、银白",
+   "role": "举例/铺垫，展示熊的猎物就在水中"
+  },
+  {
+   "k": 18,
+   "t0": 120.103,
+   "t1": 123.395,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "棕熊脸部与前半身，湿润蓬松的棕色毛发",
+   "action": "站在浅水中紧盯前方，身体压低，准备捕鱼",
+   "setting": "河边浅水区，背景绿植与石块，白天",
+   "lighting": "暖色自然光正面照亮熊脸，水面有柔和反光",
+   "palette": "棕色、暖褐色、灰绿水色",
+   "role": "情绪/悬念，表现熊捕猎前的专注"
+  },
+  {
+   "k": 19,
+   "t0": 123.395,
+   "t1": 125.978,
+   "shot_size": "中景",
+   "angle": "水下仰拍",
+   "camera_guess": "固定",
+   "subject": "水面上方巨大的棕熊轮廓，前景一条鲑鱼正面游来",
+   "action": "熊低头注视水下，鱼群从镜头周围游过",
+   "setting": "河流浅水区，水面分界明显，白天",
+   "lighting": "水面强逆光，熊呈暖色剪影，水下偏冷青色调",
+   "palette": "青蓝、白亮逆光、棕褐色",
+   "role": "悬念，从猎物视角强化捕食瞬间前的对峙"
+  },
+  {
+   "k": 20,
+   "t0": 125.978,
+   "t1": 132.062,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "棕熊湿淋淋的脸部，嘴中咬住一条红侧鲑鱼",
+   "action": "熊成功咬住鱼，露出犬齿，水滴从毛发和嘴边落下",
+   "setting": "河边浅水中，背景为虚化绿植，白天",
+   "lighting": "暖色侧前方自然光，突出湿润毛发与鱼身，光质柔和",
+   "palette": "深棕、暖金、鱼身银绿与红色",
+   "role": "叙事高潮/结果，展示熊成功捕鱼获得食物"
+  },
+  {
+   "k": 21,
+   "t0": 132.062,
+   "t1": 146.395,
+   "shot_size": "中景",
+   "angle": "水下平视",
+   "camera_guess": "固定",
+   "subject": "水下的熊爪与两条鲑鱼",
+   "action": "熊爪悬停在河床上，鲑鱼从前方游过",
+   "setting": "清澈河流的水下，布满卵石，白昼",
+   "lighting": "冷绿色水下散射光，柔和低对比",
+   "palette": "青绿、灰褐、鱼身淡橙",
+   "role": "悬念铺垫"
+  },
+  {
+   "k": 22,
+   "t0": 146.395,
+   "t1": 147.562,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "棕熊湿漉漉的面部和抬起的前爪",
+   "action": "熊张口露齿，眼神激动，前爪举起",
+   "setting": "河流旁，水花飞溅，白昼阴冷",
+   "lighting": "冷色环境光与面部暖棕形成对比，光质偏硬",
+   "palette": "深棕、黑色、冷灰",
+   "role": "情绪爆发"
+  },
+  {
+   "k": 23,
+   "t0": 147.562,
+   "t1": 164.353,
+   "shot_size": "近景",
+   "angle": "侧仰",
+   "camera_guess": "固定",
+   "subject": "棕熊的脸与抓着断木的爪子",
+   "action": "熊仰头紧抓木头，长爪嵌入木枝，神情紧张挣扎",
+   "setting": "雨中的河边或瀑布旁，天色阴沉",
+   "lighting": "灰蓝冷光，雨雾散射，熊毛有湿亮高光",
+   "palette": "棕褐、黑、灰蓝",
+   "role": "冲突延续"
+  },
+  {
+   "k": 24,
+   "t0": 164.353,
+   "t1": 172.145,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "躺在岸边浅水里的棕熊",
+   "action": "熊仰面躺倒，身体横在浪边，几乎不动",
+   "setting": "荒野河岸，远处山脉与枯树，暴风雨将至",
+   "lighting": "阴沉天光，整体昏暗，冷色柔光",
+   "palette": "暗蓝灰、棕色、暗绿",
+   "role": "转折"
+  },
+  {
+   "k": 25,
+   "t0": 172.145,
+   "t1": 175.353,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "被绿色光束照亮的棕熊",
+   "action": "熊从岸边撑起身体，低头试图站起",
+   "setting": "同一片荒野河岸，绿色异光笼罩水面，阴沉天气",
+   "lighting": "强烈绿色顶光/束光，冷绿与暗部形成高对比",
+   "palette": "荧光绿、棕褐、暗灰",
+   "role": "超自然事件触发"
+  },
+  {
+   "k": 26,
+   "t0": 175.353,
+   "t1": 177.52,
+   "shot_size": "大远景",
+   "angle": "略仰",
+   "camera_guess": "固定",
+   "subject": "悬浮在河面上空的飞碟",
+   "action": "飞碟向水面投射绿色牵引光束",
+   "setting": "荒野河谷上空，乌云密布，枯树环绕",
+   "lighting": "乌云下的暗冷环境光，飞碟底部绿色光束为主要光源",
+   "palette": "灰黑、军绿、荧光绿",
+   "role": "关键揭示"
+  },
+  {
+   "k": 27,
+   "t0": 177.52,
+   "t1": 178.353,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "空荡的荒野河岸",
+   "action": "飞碟与熊都消失，河面翻涌，现场空无一人",
+   "setting": "河谷岸边，远山、枯树和蕨类植物，阴沉白昼",
+   "lighting": "昏暗漫射天光，无定向，低饱和",
+   "palette": "深灰、蓝灰、暗绿、土褐",
+   "role": "转场"
+  },
+  {
+   "k": 28,
+   "t0": 178.353,
+   "t1": 181.437,
+   "shot_size": "大远景",
+   "angle": "太空中平视",
+   "camera_guess": "固定",
+   "subject": "飞碟与地球弧线",
+   "action": "飞碟悬浮在地球轨道上，缓缓离开或绕行",
+   "setting": "外太空，地球占据画面下方，星空漆黑",
+   "lighting": "太阳硬光照亮地球与飞碟边缘，背景冷暗",
+   "palette": "深蓝、黑、白色云层、银灰",
+   "role": "空间转场"
+  },
+  {
+   "k": 29,
+   "t0": 181.437,
+   "t1": 186.145,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "漂浮在飞碟舱内的棕熊",
+   "action": "熊失去重力，横躺在空中，身体松弛漂浮",
+   "setting": "圆形外星飞船舱内，绿色金属舱壁与点状灯",
+   "lighting": "绿色人工光，均匀且带科幻冷调",
+   "palette": "绿色、棕色、暗金属色",
+   "role": "结果展示"
+  },
+  {
+   "k": 30,
+   "t0": 186.145,
+   "t1": 229.853,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "长锥形秃头的外星驾驶员",
+   "action": "外星驾驶员面无表情，双手握住操纵杆驾驶飞船",
+   "setting": "复古金属飞船驾驶舱，仪表灯闪烁",
+   "lighting": "舱内暖黄侧光与仪表彩色光点，怀旧昏暗",
+   "palette": "灰褐、米白、暗红、暗绿",
+   "role": "结尾悬念"
+  },
+  {
+   "k": 31,
+   "t0": 229.853,
+   "t1": 235.145,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "闭着眼睛的棕熊面部，深棕色浓密毛发，黑色鼻头占据画面中心",
+   "action": "棕熊双眼闭合，静止不动，似沉睡或失去意识",
+   "setting": "冷调模糊户外环境，疑似雪地，时间不明，天气阴冷",
+   "lighting": "柔和冷调环境光，面部受光均匀，阴影柔和",
+   "palette": "深棕、黑褐、冷灰蓝",
+   "role": "转场/情绪铺垫，以沉睡巨熊制造悬念并带出电影节品牌"
+  },
+  {
+   "k": 32,
+   "t0": 235.145,
+   "t1": 246.937,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑底上的Higgsfield电影节百万美元奖金标题文字",
+   "action": "金色金属质感文字静态展示，突出奖金数额",
+   "setting": "纯黑带细微网点纹理的标题背景，无具体时空",
+   "lighting": "金属文字自带高光反射，模拟金色立体打光，背景无光源",
+   "palette": "黑色、金色、米白高光",
+   "role": "结尾CTA/信息强调，明确展示Higgsfield全球电影节百万美元奖金"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   33
+  ],
+  "t0": 246.937,
+  "dist": [
+   119,
+   122,
+   22
+  ]
+ }
+}

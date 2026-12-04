@@ -1,0 +1,120 @@
+{
+ "format": "真人口播独白+关键词大字卡+手机界面/照片拼贴与纯色图形转场 的第一人称情绪叙事短视频",
+ "archetype": "voiceover_story",
+ "structure_pattern": "反常识/高情绪钩子→关系或事件背景→具体证据堆叠→第一次异常与自我合理化→第二次冷处理升级→金句总结；可替换槽位为人物、关系、时间、具体行为、冲突事件、转折台词、结尾洞察。",
+ "beats": [
+  {
+   "name": "钩子与核心判断",
+   "purpose": "用一句带反差的个人经历立刻建立悬念，并点出主题。",
+   "script_rule": "第一人称开场，先给结果或强烈感受，再用一句判断解释其反常之处；句子短，适合2个镜头内说完。",
+   "visual_rule": "角色中景/中近景对镜头讲述，叠加2-4个关键词；可接一个静物特写作为情绪转场。"
+  },
+  {
+   "name": "人物关系与高强度示好",
+   "purpose": "交代对方是谁，并用密集生活细节证明初期的热情。",
+   "script_rule": "用具体名词和数字堆叠行为，如地点、消息数量、周末安排；避免抽象评价，先让观众看见“被偏爱”。",
+   "visual_rule": "角色口播与手机短信、照片网格、悬浮视频卡片等社交媒介图形交替，画面节奏加快。"
+  },
+  {
+   "name": "关键甜言与误认",
+   "purpose": "展示对方的承诺式语言，以及叙述者当时如何把控制理解成爱。",
+   "script_rule": "引用1-2句对方原话，再用第一人称给出当时的错误命名；台词要亲密、绝对、夸张。",
+   "visual_rule": "短信弹窗或聊天气泡覆盖在角色画面上，关键词用小字标注，证据感强。"
+  },
+  {
+   "name": "第一次边界冲突",
+   "purpose": "引入朋友/外部世界与亲密关系的冲突，呈现对方从热情到沉默的变化。",
+   "script_rule": "按时间顺序写触发事件、对方反应、一条消息；用“Not angry. Quiet.”这类短促对照制造冷感。",
+   "visual_rule": "黑白酒吧/手机/床铺等静物特写，配合米白笔记界面、音频波形和手写大字，减少角色出镜。"
+  },
+  {
+   "name": "自我合理化",
+   "purpose": "表现受害者如何主动取消计划并把控制浪漫化。",
+   "script_rule": "写清动作与内心辩解：我做了什么妥协，又告诉自己这代表什么；语气克制，不直接说教。",
+   "visual_rule": "纯色蓝文字卡强调决定，再回到黑白照片化的角色，搭配拍立得边框或留白排版。"
+  },
+  {
+   "name": "二次升级与金句收束",
+   "purpose": "用更冷的台词证明模式升级，并以可传播金句完成主题揭示。",
+   "script_rule": "先写第二次尝试，再给对方短句反应；结尾用并列意象总结关系机制，留下余味，不设置CTA。",
+   "visual_rule": "空走廊等氛围空镜后回到角色连续口播，最后用蓝色列点卡和角色近景收束。"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称，像事后复盘，不直接教训观众。",
+  "每句尽量控制在6-14个英文词，长句拆成多个可上屏短句。",
+  "多用具体细节、数字、时间、地点和直接引语，少用抽象形容词。",
+  "情绪推进遵循“被选择→被包围→第一次冷→妥协→更冷→醒悟”的因果链。",
+  "关键句使用反差结构：表面感受与真实本质并列。",
+  "引用台词要短、绝对化、可作为短信气泡出现。",
+  "结尾必须沉淀成一句可截图传播的金句，不喊关注、不做行动号召。",
+  "旁白语气沉稳、亲密、略带忧郁，避免夸张表演式吐槽。"
+ ],
+ "words_per_minute": 132,
+ "target_duration_s": 53.7,
+ "editing": {
+  "avg_shot_s": 2.98,
+  "cut_rule": "以口播语句和情绪重音为切点；证据段用手机界面、照片网格和短信弹窗加快信息密度，冷场段用静物特写延长停顿。",
+  "transitions": "信箱黑边、纯色蓝图形卡、悬浮圆角视频卡片、照片拼贴、音频波形界面、硬切和轻微3D卡片倾斜；少用花哨炫技转场。"
+ },
+ "camera": "角色以中景、中近景和正面平视固定机位为主，偶有近景轻推；静物多用俯拍特写；空镜使用平视固定镜头，整体保持稳定、少运动。",
+ "character_usage": "角色约占六成时长，主要在同一工作室场景坐椅对镜头说话，承担叙述与情绪反应；不换装，仅通过黑白调色、照片边框和图形包装制造变化；其余画面为手机、酒吧、床铺、走廊等证据/氛围镜头。",
+ "settings": [
+  "个人工作室或录音室",
+  "深色桌面与黑屏手机",
+  "卧室床铺",
+  "酒吧或朋友聚会桌面",
+  "昏暗走廊与半开的门",
+  "极简米白手机界面/拼贴背景",
+  "纯蓝色图形文字卡空间"
+ ],
+ "lighting_palette": "角色段为暗调工作室，柔光箱正面或侧前方补光，暖色台灯与冷色显示器光混合；证据/情绪段大量黑白高反差；图形段使用高饱和蓝和米白留白，整体忧郁、克制、现代。",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线粗体为主，关键词居中偏下；情绪词使用白色斜体手写/花体；图形卡中使用白色衬线列点；无明显描边或底板，通常只显示2-4个词，不使用emoji。",
+  "density": "每屏2-4个词，短信和文字卡可承载完整短句。"
+ },
+ "graphics": {
+  "present": true,
+  "style": "顶部局部3D白色图形、圆角手机短信弹窗、米白照片拼贴、拍立得式黑白照片、悬浮3D视频卡片、纯蓝章节/列点卡、紫色细音频波形；在转场、证据呈现和观点强调时出现。"
+ },
+ "audio": {
+  "voice": "青年男性，第一人称旁白/独白，声音沉稳、亲密、略带忧郁，语速中等，可信而不过度表演。",
+  "music": "轻柔、略带伤感的钢琴或极简现代氛围音乐，情绪随冷处理段落降低能量。",
+  "sfx": "可少量使用whoosh或消息提示，但成片可无明显音效；避免喜剧音效。"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 cinematic portrait of {character} sitting in a dim creator studio, facing the camera as if telling a personal story, desk with monitors, softbox and warm desk lamp in the background, cool monitor glow mixed with warm light, realistic skin texture, muted melancholic color grade, centered composition, {action}",
+  "video": "Vertical 9:16, {shot_size} locked-off shot of {character} in a moody creator studio, delivering the personal narration line: \"{line}\". Subtle facial emotion, restrained body language, soft frontal lighting, warm desk lamp and cool monitor glow, shallow depth of field, cinematic realism, gentle push-in only if specified.",
+  "negative": "cartoonish style, overacting, smiling presenter, bright sitcom lighting, crowded text, unreadable subtitles, emoji, random costume changes, multiple unrelated characters, shaky camera, excessive neon, distorted hands, broken phone UI, watermark, logo"
+ },
+ "higgsfield_transfer": "保留口播主体、关键词大字、蓝底图形卡、手机/工作流证据镜头和快切节奏；替换角色、故事主题、配乐情绪与短信照片包装。",
+ "difficulty": "medium — 角色一致性和口型/独白情绪可控，难点在多类手机UI、短信截图、照片拼贴与统一忧郁视觉风格的连贯生成。",
+ "_id": "community-eff2ca48",
+ "_kind": "presets",
+ "_source": {
+  "title": "Creative Storyteller Reel",
+  "title_zh": "创意讲述者 Reel",
+  "description": "Recreate a dynamic social media reel featuring rapid cuts, overlaid text, and high-energy transitions to share a personal narrative or advice.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 52.8s, 22 镜, 平均 2.4s/镜, 23.9 切/分",
+  "generated": "600x1066, 53.7s, 18 镜, 平均 2.98s/镜, 19.0 切/分"
+ },
+ "_preset": {
+  "title": "Creative Storyteller Reel",
+  "title_zh": "创意讲述者 Reel",
+  "description": "Recreate a dynamic social media reel featuring rapid cuts, overlaid text, and high-energy transitions to share a personal narrative or advice.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 52,
+  "has_script": true
+ }
+}

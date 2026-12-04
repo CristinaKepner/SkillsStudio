@@ -1,0 +1,111 @@
+{
+ "format": "真人口播+步骤演示+像素风UI标签叠加 的短平快产品教程式种草视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "三档对比钩子（差/一般/惊艳）→ 产品/方法亮相 → 3-4步操作演示（每步配进度UI）→ 结构爆炸图/原理说明 → 结果金句 → 评论关键词CTA。槽位：对比对象、核心产品、步骤名（PACK/SEAL/PUMP/CAP式）、原理部件、评论触发词。",
+ "beats": [
+  {
+   "name": "三档对比钩子",
+   "purpose": "用'同一对象三种做法'快速建立优劣反差，留住观众",
+   "script_rule": "一句话点题'Same X, three ways to Y'，再用3个极短句给三档评级（差/更好/惊艳）",
+   "visual_rule": "角色中近景对镜讲解，顶部弹出三张对比卡片+黑底白字像素标签，胸前白色圆角画中画"
+  },
+  {
+   "name": "产品亮相转场",
+   "purpose": "引出核心产品并制造期待",
+   "script_rule": "一句'Now watch this'或'But watch this'式悬念句",
+   "visual_rule": "切纯黑背景产品聚光特写，上方缩略图序列，底部像素风字幕块"
+  },
+  {
+   "name": "分步操作演示",
+   "purpose": "清晰展示3-4个操作步骤，每步可模仿",
+   "script_rule": "每步1个动词短句（Pack it / Seal it / Then connect… / Cap the valve），穿插1句效果说明（Air comes out, the stack gets smaller）",
+   "visual_rule": "手部近景/大特写实拍，顶部胶囊步骤条高亮当前步、已完成步带橙色圆点，底部进度条+橙色按钮+像素字幕"
+  },
+  {
+   "name": "结果与原理",
+   "purpose": "展示最终效果并补充关键使用提示",
+   "script_rule": "金句总结（Same outfits, less bulk / Air out, outfits in）+1句实用提醒（如航司尺寸重量限制）",
+   "visual_rule": "角色自信展示成果中景，随后浅色棚拍背景的爆炸分解图+引线标签标注部件"
+  },
+  {
+   "name": "评论CTA",
+   "purpose": "引导评论关键词触发福利/链接",
+   "script_rule": "明确指令'Comment \"关键词\" if you need this'，画面演示输入到提交成功",
+   "visual_rule": "模拟评论框输入关键词→红底+爱心通知反馈→回到虚化产品背景的已发送状态，粗描边贴纸风UI"
+  }
+ ],
+ "script_rules": [
+  "全英文，句子极短，多为5-10词的祈使句或陈述句",
+  "每镜对应1句话，单句基本不超过2秒口播",
+  "第二人称为主（you/your），语气热情自信、像朋友安利",
+  "步骤必须用动词开头且顺序清晰，步骤名同时出现在UI标签上",
+  "必须有1句对仗式结果金句（Same X, less Y / X out, Y in）",
+  "结尾必须是评论关键词CTA，关键词全大写且简短（1个词）",
+  "数字/清单以3档对比和3-4步骤呈现，不用长列表"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 29,
+ "editing": {
+  "avg_shot_s": 2.24,
+  "cut_rule": "快切，平均2-2.5秒一镜；步骤演示按动作节点切（放物/密封/接泵/拧盖），钩子和CTA用UI状态变化切",
+  "transitions": "硬切为主；CTA段用纯红高饱和底做反馈转场，产品段用黑场聚光切入"
+ },
+ "camera": "以中近景/近景/大特写为主，平视机位；演示步骤用俯拍和顶拍桌面，关键部件用大特写；运镜基本固定，仅结尾轻微拉开",
+ "character_usage": "角色约占25%-30%时长，仅在钩子和结果段出镜，中近景/中景对镜头说话；不换装、同一场景（暖调居家房间）；其余为手部出镜的产品演示和3D/信息图",
+ "settings": [
+  "暖色调居家房间（木质家具、台灯、置物架）",
+  "木桌旁的产品操作台面",
+  "纯黑背景产品聚光展示空间",
+  "浅色极简棚拍信息图空间",
+  "纯红/浅灰数字UI界面"
+ ],
+ "lighting_palette": "真人段暖调柔和正面光+台灯暖色点缀；产品段黑底硬朗聚光；信息图段明亮均匀中性棚拍光、低反差；CTA段高饱和平面红底",
+ "medium": "实拍+3D产品动画+2D后期动态图形混合",
+ "captions": {
+  "present": true,
+  "style": "像素风/粗体无衬线大写，黑底白字标签块或白色超大粗体；步骤UI为黑胶囊+白底黑字高亮当前步；无描边、无emoji",
+  "density": "每屏3-6个词，常分2-3个词块排列"
+ },
+ "graphics": {
+  "present": true,
+  "style": "黑底白字像素风标签+白色圆角卡片画中画+胶囊步骤条（橙色完成圆点、橙色进度条/按钮）+爆炸分解引线标注+拟物评论框（纸飞机/勾选/红色爱心通知）。在钩子、每步演示、原理段和CTA全程出现"
+ },
+ "audio": {
+  "voice": "年轻女性单人旁白（可随角色替换性别），热情自信、语速较快、带轻微安利感",
+  "music": "节奏轻快的现代电子流行乐，营造活力高效感",
+  "sfx": "配合操作的写实音效（拉链、密封、泵气声）+配合文字/UI出现的拍打撞击声"
+ },
+ "prompt_snippets": {
+  "keyframe": "medium close-up of {character} facing camera, speaking confidently, in a warm cozy room with wooden furniture and table lamp, soft frontal warm lighting, floating black rounded label tags and white rounded picture-in-picture card overlay, pixel-style bold white text on black blocks, vertical 9:16, photorealistic",
+  "video": "{shot_size}, eye-level, {camera_move}, {character} {action} while demonstrating, warm soft indoor lighting, hands clearly showing the product step, black capsule step menu with orange progress dots and pixel-style caption overlay at bottom, {line}, vertical 9:16, photorealistic with UI motion graphics",
+  "negative": "no long paragraphs of text, no serif fonts, no emoji, no cluttered background, no cold blue lighting on talent, no shaky chaotic camera, no multiple people, no watermark"
+ },
+ "higgsfield_transfer": "保留三档钩子、步骤胶囊UI、像素标签、爆炸图标注、评论关键词+红底爱心CTA；替换产品、角色性别、步骤内容与场景，加快节奏。",
+ "difficulty": "medium — 难点在像素风UI/步骤条/评论框等后期图形与实拍手部动作的精准同步，以及3D爆炸分解图的一致性",
+ "_id": "new-27-10-81-pack-more-travel-light",
+ "_kind": "presets",
+ "_source": {
+  "title": "Pack More Travel Light",
+  "title_zh": "轻装打包更多出行",
+  "description": "A hands-on travel packing demonstration with clear step-by-step captions.",
+  "views": 169255,
+  "likes": 4359,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 42.5s, 8 镜, 平均 5.31s/镜, 9.9 切/分",
+  "generated": "600x1066, 29.1s, 13 镜, 平均 2.24s/镜, 24.7 切/分"
+ },
+ "_preset": {
+  "title": "Pack More Travel Light",
+  "title_zh": "轻装打包更多出行",
+  "description": "A hands-on travel packing demonstration with clear step-by-step captions.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 169255,
+  "likes": 4359,
+  "recreates": 2,
+  "duration_seconds": 29.126,
+  "has_script": false
+ }
+}

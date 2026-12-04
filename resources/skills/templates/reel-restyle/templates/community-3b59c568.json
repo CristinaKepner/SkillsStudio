@@ -1,0 +1,117 @@
+{
+ "format": "电影感旁白驱动的概念教学短片：同机位双天气场景＋圆形遮罩匹配转场，配沉静男声旁白与逐句字幕",
+ "archetype": "voiceover_story",
+ "structure_pattern": "反常识金句钩子（X不在Y，而在Z）→核心锚点方法（同机位/同镜头/同框架拍两次）→具体技巧拆解（遮罩选形）→匹配剪辑举例（圆形物A→圆形物B清单）→总结三要素清单→以提问式CTA收尾；槽位：核心概念X、锚点动作、遮罩形状、前后匹配物清单、三要素、结尾提问",
+ "beats": [
+  {
+   "name": "钩子金句",
+   "purpose": "用反常识断言抓住注意力，点明真正关键不在剪辑而在取景",
+   "script_rule": "一句精炼断言：'The X doesn't end in the Y. It ends in the Z.'",
+   "visual_rule": "暗调暴雨天空或阴郁场景的定场镜头，固定机位，电影感构图"
+  },
+  {
+   "name": "锚点方法",
+   "purpose": "交代核心操作：同站位、同高度、同焦段拍两种天气",
+   "script_rule": "祈使句分步指令，重复'same'制造节奏（same mark/height/focal length/frame），以'That's your anchor.'收束",
+   "visual_rule": "分屏或先后展示灰天与蓝天的同框画面，强调构图完全重合"
+  },
+  {
+   "name": "遮罩技巧",
+   "purpose": "讲解从灰板中裁出已有形状，夏天从圆形中绽放",
+   "script_rule": "'Now the mask:'引入，列举3个画面中已有的形状（the sun/a window/a puddle），接一句诗化总结'...blooms out of one circle'",
+   "visual_rule": "画面中圆形遮罩区域由暴雨渐变为盛夏，遮罩外保持灰调"
+  },
+  {
+   "name": "匹配剪辑",
+   "purpose": "用具体圆形物清单示范match cut：暴雨圆物→盛夏圆物",
+   "script_rule": "'The match cut does the rest.'过渡，两侧各列3个圆形物（ripple/umbrella crown/drain mouth → sun flare/palm frond/cold can rim），强调'same shape, same spot'",
+   "visual_rule": "连续圆形匹配转场：雨滴涟漪切阳光光晕、伞顶切棕榈、排水口切易拉罐口，形状位置严格对齐"
+  },
+  {
+   "name": "三要素总结",
+   "purpose": "归纳开拍前的三个决定，升华金句",
+   "script_rule": "'The trick was never the X. It's three decisions...'后接三要素清单，再给一句画面化金句",
+   "visual_rule": "暴雨与盛夏画面在同一构图中融合或快速对照"
+  },
+  {
+   "name": "提问CTA",
+   "purpose": "用提问引导评论/反思",
+   "script_rule": "以'Which one of the three is missing from your last...?'直接提问收尾",
+   "visual_rule": "定格在盛夏画面或回到开场暴雨构图，留余韵"
+  }
+ ],
+ "script_rules": [
+  "全程第二人称祈使句指导口吻，冷静、克制、不说教",
+  "句子短促，多用冒号、破折号引出清单",
+  "每个方法段给3个具体名词示例，形成排比节奏",
+  "重复关键词（same/shape/frame）制造记忆点",
+  "段首用短句过渡：That's your anchor / Now the mask / The match cut does the rest",
+  "结尾必须是提问式CTA，不喊关注不喊点赞",
+  "无口头语、无感叹号，整体诗化教程语调",
+  "英文文案，约70-95词/段，单句尽量不超过25词"
+ ],
+ "words_per_minute": 105,
+ "target_duration_s": 62,
+ "editing": {
+  "avg_shot_s": 10.4,
+  "cut_rule": "按文案语义段落切镜，约6镜；匹配剪辑处切镜必须卡在圆形物完全对齐的瞬间",
+  "transitions": "以圆形遮罩匹配转场（match cut）为主：暴雨圆形物与盛夏圆形物同形状同位置无缝切换；其余为硬切"
+ },
+ "camera": "固定机位、平视为主、中景到定场远景；核心要求是双场景严格同机位同高度同焦段，运镜几乎为零",
+ "character_usage": "角色可不正面出镜（faceless），以手部、背影或场景中的人物剪影点缀；若使用角色图，角色作为场景中撑伞/站立的元素出现，占比低（<20%），不对镜头说话，不换装逻辑由天气变化承担",
+ "settings": [
+  "阴云密布的暴雨城市/郊野天空",
+  "同一机位的盛夏晴天场景",
+  "带积水、雨伞、排水口的雨天街景",
+  "带阳光、棕榈、冷饮的夏日场景"
+ ],
+ "lighting_palette": "前段冷灰蓝调、漫射柔光、低饱和；盛夏段高饱和暖金色调、强烈阳光与光晕；两段在同一构图内通过圆形遮罩共存形成对比",
+ "medium": "AI生成视频（写实电影感），可含分屏/画中画式对照",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线或细衬线大写/句首大写，居中偏下，细黑描边或柔和投影保证可读性；无emoji，不做荧光色高亮",
+  "density": "每屏一个短句或词组，约5-10词，跟随旁白逐句出现"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简：圆形遮罩轮廓线、同框分屏线、偶尔的形状对齐参考圈；无花哨贴纸，出现时机为讲解遮罩与匹配剪辑时"
+ },
+ "audio": {
+  "voice": "成年男性，英语，平静、低沉、带指导性，语速适中（约105 wpm），单人旁白，无口播出镜",
+  "music": "氛围感电影配乐，沉静、克制，带轻微情绪起伏，雨段偏冷感、夏段偏明亮",
+  "sfx": "雨声、雨滴落水、雷声远响；转场处轻微whoosh或圆形扩张音；夏日鸟鸣、开罐声等点缀，整体克制"
+ },
+ "prompt_snippets": {
+  "keyframe": "cinematic photorealistic still of {character} in {setting}, {action}, moody overcast rainy sky with soft diffused grey-blue light, shot on 35mm lens, eye-level locked-off tripod frame, muted desaturated color grade, volumetric mist, 9:16 vertical",
+  "video": "Locked-off static shot, eye-level, medium-wide framing, {character} {action} in {setting}, subtle natural motion only (rain falling, fabric swaying), overcast cold blue lighting transitioning to warm golden summer light through a circular mask, cinematic color grade, no camera movement, line: {line}",
+  "negative": "camera shake, handheld feel, dutch angle, lens distortion, changing focal length, mismatched composition, cartoon style, oversaturated neon, text artifacts, watermark, distorted faces, fast cuts, zoom"
+ },
+ "higgsfield_transfer": "保留男声旁白+教程式分镜+字幕的教学骨架与AI生成方式；去掉真人口播、软件录屏和荧光绿UI，改为纯电影感b-roll、圆形匹配转场与沉静配乐，镜次由2增至6。",
+ "difficulty": "medium — 难点在双天气同机位构图的严格一致性，以及暴雨/盛夏圆形物在形状、大小、画面位置上的精确匹配对齐",
+ "_id": "community-3b59c568",
+ "_kind": "presets",
+ "_source": {
+  "title": "Storm To Summer",
+  "title_zh": "暴雨转盛夏",
+  "description": "Transform a dark rainy day scene into a bright summer landscape with a smooth matching transition.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 52.8s, 2 镜, 平均 26.41s/镜, 1.1 切/分",
+  "generated": "600x1066, 62.3s, 6 镜, 平均 10.39s/镜, 4.8 切/分"
+ },
+ "_preset": {
+  "title": "Storm To Summer",
+  "title_zh": "暴雨转盛夏",
+  "description": "Transform a dark rainy day scene into a bright summer landscape with a smooth matching transition.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 52,
+  "has_script": true
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "format": "真人一镜到底边走边聊+直视镜头互动+手掌扫镜转场 的竖屏社媒广告",
+ "archetype": "talking_head",
+ "structure_pattern": "抓包划屏钩子→招手带入（手掌扫镜转场）→边走边介绍业务/价值→玩笑确认留存→停下靠近+CTA；槽位：{品牌名}{业务三件套}{玩笑梗}{联系方式}{角色造型}{办公场景}",
+ "beats": [
+  {
+   "name": "抓包划屏",
+   "purpose": "用第二人称打断划屏，制造被发现感",
+   "script_rule": "一句轻松质问，点破观众正要划走，口语、带尾句反问",
+   "visual_rule": "角色已在走廊行进，先看画面下方再抬眼越过镜框直视镜头"
+  },
+  {
+   "name": "招手带入+扫镜转场",
+   "purpose": "把观众拉进故事，用手势完成空间切换并起音乐",
+   "script_rule": "先认怂式短句，再命令式Come on类邀请",
+   "visual_rule": "小幅点头后张开手掌贴近镜头扫过，镜头持续后退并转弯进入主场景，手离开时音乐进入"
+  },
+  {
+   "name": "业务展示",
+   "purpose": "边走边用三件套说明品牌做什么，背景虚化",
+   "script_rule": "我在/我们是{品牌}，三个动宾短语列业务，接一句你会为它停下的价值句",
+   "visual_rule": "中景跟随，路过带道具的工位，随手势示意，焦点始终在人"
+  },
+  {
+   "name": "玩笑落点",
+   "purpose": "用停顿和直视确认观众还在，强化记忆点",
+   "script_rule": "先一句自指玩笑（如“就像这条”），走一步再短问“还在吗？”",
+   "visual_rule": "放慢脚步、扶眼镜、直视镜头，留小停顿"
+  },
+  {
+   "name": "邀请CTA",
+   "purpose": "停下靠近、音乐压低，清晰给出行动指令",
+   "script_rule": "先肯定词，再说“你的品牌下一个就是你”，最后明确联系{品牌}；台词逐字使用",
+   "visual_rule": "人停镜头停并轻微推近，短停顿后微笑，笑容保持到最后一帧"
+  }
+ ],
+ "script_rules": [
+  "总时长约28秒，分5个时间码段落，台词逐字锁定不随意改写",
+  "第二人称you/your直接对话，像带朋友参观，自信机敏、口语化",
+  "句子短，多停顿；钩子用反问，中段用三件套动宾清单，结尾明确CTA",
+  "不出现旁白式第三人称，不加字幕、插图、作品集镜头或独立片尾",
+  "品牌名与联系方式必须在结尾清晰说出，全程同一人声"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 28,
+ "editing": {
+  "avg_shot_s": 28,
+  "cut_rule": "全片单个连续镜头，零切镜，无插入无转场卡",
+  "transitions": "仅用角色手掌扫过镜头这一物理动作完成走廊到办公区的空间过渡，音乐在手离开时进入"
+ },
+ "camera": "竖屏9:16，眼平视角，机位在角色前方持续后退跟随，以腰部以上中景为主；结尾人停机停并轻微推近",
+ "character_usage": "角色全程100%出镜，中景为主、直视镜头说话；同一人同一服装同一人声，参考图锁定面部、发型、眼镜与服装，不换装；仅在走廊与开放办公区之间连续移动",
+ "settings": [
+  "明亮有设计感的创意公司走廊",
+  "带相机、笔记本等道具的开放办公工位",
+  "复古暖调室内办公空间"
+ ],
+ "lighting_palette": "柔和暖调自然光，漫射软光、暖色温，背景轻微虚化，整体明亮轻快",
+ "medium": "实拍",
+ "captions": {
+  "present": false,
+  "style": "无字幕",
+  "density": "0"
+ },
+ "graphics": {
+  "present": false,
+  "style": "无贴纸、无画中画、无文字卡、无片尾图形"
+ },
+ "audio": {
+  "voice": "年轻女性，自信轻松、自然对话感，语速中等，英文口型同步，全程同一声音",
+  "music": "轻快现代的电子流行乐，扫镜转场后进入，结尾CTA处压低让人声清晰",
+  "sfx": "可加轻微滑动屏幕音效，其余不突出"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 photorealistic keyframe of {character}, consistent face and outfit, looking directly into camera, eye-level medium shot, walking through {setting}, soft warm natural light, shallow depth of field, {action}",
+  "video": "Vertical 9:16 continuous one-shot photorealistic video, eye-level camera tracking backward, medium waist-up framing. {character} walks toward camera and speaks the line \"{line}\" directly to viewer with confident witty expression and natural hand gestures, soft warm daylight, blurred creative office background, no cuts.",
+  "negative": "cuts, montage, inserts, cutaways, captions, subtitles, end card, portfolio shots, multiple outfits, face changes, voice changes, distorted hands, extra fingers, camera shake, lookalike character, animation"
+ },
+ "higgsfield_transfer": "保留直对镜头的快节奏口播、轻快电子乐与社媒钩子；改为单镜女性walk-and-talk，弃用原片多镜剪辑、屏幕录制和西语字幕。",
+ "difficulty": "hard — 难点是28秒零切镜的后退运镜、手掌扫镜转场、口型同步、角色与服装全程一致性及自然表演。",
+ "_id": "community-691073b2",
+ "_kind": "presets",
+ "_source": {
+  "title": "Agency Walk and Talk",
+  "title_zh": "边走边聊的经纪现场",
+  "description": "A charismatic spokesperson walks through a creative office space and addresses the camera directly with a hand sweep transition.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "960x720, 34.3s, 11 镜, 平均 3.12s/镜, 17.5 切/分",
+  "generated": "600x1066, 25.4s, 1 镜, 平均 25.4s/镜, 0.0 切/分"
+ },
+ "_preset": {
+  "title": "Agency Walk and Talk",
+  "title_zh": "边走边聊的经纪现场",
+  "description": "A charismatic spokesperson walks through a creative office space and addresses the camera directly with a hand sweep transition.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 34,
+  "has_script": true
+ }
+}

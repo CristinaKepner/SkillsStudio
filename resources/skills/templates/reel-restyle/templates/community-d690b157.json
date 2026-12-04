@@ -1,0 +1,116 @@
+{
+ "format": "真人口播+节奏B-roll+逐词粗体字幕的快节奏竖屏社媒知识短片",
+ "archetype": "talking_head",
+ "structure_pattern": "强钩子/结果承诺→纯色文字卡转场→分点或步骤式论点（可替换为任意topic的N条要点）→B-roll/屏幕/比喻画面举例→主讲人回收观点并给行动建议；槽位：{topic}、{角色}、{承诺结果}、{步骤数}、{每步论点}、{案例画面}、{结尾金句/CTA}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用结果、反差或悬念立刻说明观看收益",
+   "script_rule": "第一句直接面向观众，承诺看完能获得什么，或抛出惊人数字/痛点。",
+   "visual_rule": "主讲人中近景对镜头，暗背景、浅景深；可插入一个高反差氛围镜头制造悬念。"
+  },
+  {
+   "name": "文字卡转场",
+   "purpose": "切断口播节奏并进入主题",
+   "script_rule": "用极短命令句或步骤标题，如 Let's dive in / Step one。",
+   "visual_rule": "浅灰白、橙色或酒红纯色背景，中央超粗无衬线大字，局部裁切或逐字出现。"
+  },
+  {
+   "name": "论点展开",
+   "purpose": "主讲人建立信任并解释核心观点",
+   "script_rule": "每1–3句一个观点，口语化、短句、第二人称为主；先给结论再解释。",
+   "visual_rule": "主讲人在书桌/工作室对镜头说话，固定或轻微手持，穿插近景手势、电脑前侧拍、黑白高反差段落。"
+  },
+  {
+   "name": "B-roll/案例证明",
+   "purpose": "把抽象概念视觉化，提供证据或比喻",
+   "script_rule": "用具体场景、产品、屏幕、人物案例或夸张比喻支撑当前论点。",
+   "visual_rule": "插入工作台、软件界面、课程/社媒页面、会议、户外行走、实验室等B-roll；可使用AI生成比喻镜头。"
+  },
+  {
+   "name": "回收观点与CTA",
+   "purpose": "强化记忆点并推动行动",
+   "script_rule": "用一句判断句总结规则，再给轻量行动建议，如 trust the process / keep building / follow the rule。",
+   "visual_rule": "回到主讲人中近景，表情认真或疑惑解决，虚化/暗化背景可承载大标题。"
+  }
+ ],
+ "script_rules": [
+  "第一人称经历或第二人称教学均可，但必须像对单个观众说话",
+  "句子短，平均8–14个英文词；每句只表达一个信息点",
+  "开头3秒内出现收益、惊人数字、痛点或反常识承诺",
+  "清单/步骤必须明确编号：three things、step one、number two 等",
+  "每讲一个观点后立即配一个具体案例、屏幕画面或视觉比喻",
+  "语气热情、直接、反思或自信，避免书面长从句",
+  "可使用 Here's the thing、stay with me、right? 等口语连接词",
+  "结尾用金句或行动建议收束，不强依赖按钮式CTA"
+ ],
+ "words_per_minute": 150,
+ "target_duration_s": "20–40（快节奏版约20秒，完整经验分享版约60–80秒）",
+ "editing": {
+  "avg_shot_s": 1.43,
+  "cut_rule": "按口播重音、关键词和句子节拍快切；主讲人、文字卡、B-roll交替，单镜通常0.7–3秒，重点口播可延长到5–7秒。",
+  "transitions": "纯色粗体文字卡、局部裁切大字、黑白调色、屏幕录制、闪切、虚化暗化；转场卡在关键词处出现。"
+ },
+ "camera": "以中近景和近景为主，平视固定镜头建立口播信任；穿插全景展示工作环境、俯拍桌面、侧拍电脑、轻微手持跟拍和推近屏幕；B-roll可用静态构图强化节奏。",
+ "character_usage": "角色约占55%–75%，主要为中近景对镜头说话或坐在电脑前讲解；同一角色可换装、换场景，但面部和服装需保持一致性。B-roll中可出现背影、侧脸、手部、工作状态，也可用AI配角承担比喻。",
+ "settings": [
+  "居家办公室/书桌",
+  "昏暗访谈房间",
+  "明亮现代工作室",
+  "电脑与多屏工作台",
+  "咖啡馆或公共办公空间",
+  "摄影棚/播客/录音空间",
+  "线上会议屏幕",
+  "城市街道、活动场地等生活方式场景",
+  "与topic对应的比喻场景，如实验室、霓虹街巷"
+ ],
+ "lighting_palette": "主讲人常用柔和暖调侧光、低照度暗背景和浅景深；证据段可转为黑白高反差或屏幕冷光；文字卡使用均匀平光。整体在暖暗口播、冷白屏幕光、黑白段落和高饱和纯色卡之间交替。",
+ "medium": "实拍为主，混合2D文字图形、屏幕录制、3D/AI生成比喻B-roll",
+ "captions": {
+  "present": true,
+  "style": "白色或黑色超粗无衬线大写/小写混合；通常无描边，居中偏下；文字卡用黑/米白/深红色；关键词可放大、分行或局部裁切。",
+  "density": "每屏1–4个词，跟随口播逐词或逐短语弹出"
+ },
+ "graphics": {
+  "present": true,
+  "style": "纯色背景文字卡、金额/步骤标题、社媒或课程界面、屏幕录制、输入光标、全屏虚化暗化文字底板；在段落切换、关键词强调和证据展示时出现。"
+ },
+ "audio": {
+  "voice": "年轻成年人口音，自然对话感，语速偏快，热情自信或反思激励；单人口播/旁白。",
+  "music": "轻快电子、lo-fi hip hop或柔和环境音乐，节拍清晰但不压人声。",
+  "sfx": "可在重音、文字卡或痛点词上加入impact、boom、whoosh、打字/UI声；非必需。"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 cinematic still of {character}, {action}, facing the camera in {setting}, warm soft side light, dark blurred background, shallow depth of field, realistic skin texture, casual creator style, bold negative space for subtitles, high detail",
+  "video": "Vertical 9:16, {character} speaking to camera while saying \"{line}\", medium close-up, eye-level static camera or subtle handheld movement, natural expressive face and hand gestures, {setting}, warm soft side lighting, dark background, shallow depth of field, realistic social media reel style, synchronized speech",
+  "negative": "cartoonish look, distorted face, extra fingers, bad hands, inconsistent identity, over-smoothed skin, chaotic background, unreadable subtitles, watermark, logo, low resolution, harsh frontal flash, slow pacing, long monologue shot"
+ },
+ "higgsfield_transfer": "保留口播、纯色文字卡、快切、粗体逐词字幕、暗调工作室与B-roll节奏；换成男性AI教学topic，压缩为20秒并新增AI比喻镜头。",
+ "difficulty": "medium — 难点是角色跨镜头一致性、口型同步、快节奏字幕卡点，以及实拍与AI B-roll风格统一。",
+ "_id": "community-d690b157",
+ "_kind": "presets",
+ "_source": {
+  "title": "Dynamic Creator Cut",
+  "title_zh": "动感创作者剪辑",
+  "description": "Recreate a fast-paced social media reel featuring person-to-camera segments, rhythmic B-roll transitions, and synchronized text overlays.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 76.8s, 34 镜, 平均 2.26s/镜, 25.8 切/分",
+  "generated": "600x1066, 20.0s, 14 镜, 平均 1.43s/镜, 39.0 切/分"
+ },
+ "_preset": {
+  "title": "Dynamic Creator Cut",
+  "title_zh": "动感创作者剪辑",
+  "description": "Recreate a fast-paced social media reel featuring person-to-camera segments, rhythmic B-roll transitions, and synchronized text overlays.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 20,
+  "has_script": false
+ }
+}

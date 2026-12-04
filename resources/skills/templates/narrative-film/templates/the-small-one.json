@@ -1,0 +1,824 @@
+{
+ "logline": "白垩纪最后一天，三角龙幼崽与母亲失散，在巨兽、追猎与灾变中穿越森林、水域和草原求生，最终短暂重获守护，却被灭绝灾难吞没。",
+ "theme": "弱小生命在巨兽世界中的求生、亲情牵引与白垩纪末日的无常",
+ "pov": "以三角龙幼崽的限制性视角为主，穿插掠食者主观视角与环境全知视角",
+ "structure": [
+  {
+   "act": "片头与时代建立",
+   "t0": 0,
+   "t1": 26,
+   "beat": "片名、6600万年前的史前湿地与翼龙巡游建立世界尺度。",
+   "emotion": "神秘、辽阔、未知"
+  },
+  {
+   "act": "第一幕：安全家庭",
+   "t0": 26,
+   "t1": 52.2,
+   "beat": "母三角龙与幼崽亲昵、玩耍、奔向成年龙，建立亲情与安全感。",
+   "emotion": "温柔、天真、安心"
+  },
+  {
+   "act": "第一幕转折：威胁出现",
+   "t0": 52.2,
+   "t1": 76.2,
+   "beat": "成年龙紧张奔跑，黑色覆羽掠食者的爪、尾与眼睛逐步揭示。",
+   "emotion": "警觉、压迫、恐惧"
+  },
+  {
+   "act": "第二幕：追逐与失散",
+   "t0": 76.2,
+   "t1": 132.5,
+   "beat": "幼崽被黑色羽毛恐龙追逐，经历主观逼近后独自困于黑暗洞穴。",
+   "emotion": "惊恐、窒息、孤立"
+  },
+  {
+   "act": "第二幕：伤亡与逃离洞穴",
+   "t0": 132.5,
+   "t1": 179.6,
+   "beat": "成年龙靠近倒地幼崽，翼龙逼近；幸存幼崽蹚水走向洞口微光。",
+   "emotion": "悲痛、惊惧、微弱希望"
+  },
+  {
+   "act": "第二幕：巨人世界与同伴",
+   "t0": 179.6,
+   "t1": 247.6,
+   "beat": "幼崽爬过湿洞、穿过巨型恐龙长尾，探索森林并与肿头龙幼崽建立友谊。",
+   "emotion": "求生、好奇、慰藉"
+  },
+  {
+   "act": "第二幕升级：再遭巨兽威胁",
+   "t0": 247.6,
+   "t1": 264.1,
+   "beat": "霸王龙咆哮追击，幼崽们躲藏、回望，幼角龙独自穿过岩石地带。",
+   "emotion": "紧张、慌张、危机再起"
+  },
+  {
+   "act": "第二幕高潮：水域与空中劫持",
+   "t0": 264.1,
+   "t1": 350.7,
+   "beat": "幼角龙游水、爬上浮木，被翼龙抓走，经历高速森林视角后被带至草原。",
+   "emotion": "无助、眩晕、惊险"
+  },
+  {
+   "act": "第三幕：草原奔逃与亲情重聚",
+   "t0": 350.7,
+   "t1": 388.1,
+   "beat": "幼龙呼救、穿越高草奔逃，最终与守护它的成年三角龙依偎远望。",
+   "emotion": "急迫、共情、短暂温暖"
+  },
+  {
+   "act": "尾声：末日降临",
+   "t0": 388.1,
+   "t1": 431.3,
+   "beat": "制作署名后切入灾后水域、燃烧地平线、恐龙尸体与荒芜沼泽。",
+   "emotion": "哀伤、压抑、宿命"
+  },
+  {
+   "act": "品牌尾帧",
+   "t0": 431.3,
+   "t1": 444.2,
+   "beat": "金色残缺文字与点阵动态图形收束，非剧情类型突变。",
+   "emotion": "冷寂、抽象"
+  }
+ ],
+ "motifs": [
+  "幼崽背影：弱小者被迫向前求生",
+  "雾与低照度：未知威胁和末日氛围",
+  "巨型长尾、巨兽脚边与仰拍：世界尺度压倒个体",
+  "洞口光、水面光、逆光：危险中的短暂希望",
+  "翼龙：片名母题、空中威胁与被动携带的命运",
+  "家庭触碰与依偎：安全感和归乡目标",
+  "尸体、枯木、燃烧地平线：白垩纪灭绝的不可逆"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "主角三角龙幼崽",
+   "look": "small pale tan or soft pink baby Triceratops, tiny nasal horn, delicate neck frill, large glossy eyes, short legs, spotted youthful skin, vulnerable posture"
+  },
+  {
+   "id": "c2",
+   "role": "母三角龙／成年守护者",
+   "look": "large adult Triceratops, weathered grey-brown scaled hide, broad three-horned skull, massive protective frill, low protective posture"
+  },
+  {
+   "id": "c3",
+   "role": "黑色覆羽掠食者",
+   "look": "black feathered theropod predator, wet scaly facial skin, sharp yellow eye, hooked claws, dark tail feathers, stalking silhouette"
+  },
+  {
+   "id": "c4",
+   "role": "肿头龙幼崽同伴",
+   "look": "small reddish-brown baby Pachycephalosaurus, rounded thick skull, compact body, curious gentle expression"
+  },
+  {
+   "id": "c5",
+   "role": "成年肿头龙",
+   "look": "large reddish-brown Pachycephalosaurus with massive domed head, heavy torso, calm herd-parent presence"
+  },
+  {
+   "id": "c6",
+   "role": "霸王龙",
+   "look": "colossal Tyrannosaurus rex, massive skull, tiny forelimbs, dark scaled hide, open roaring jaws, dust around feet"
+  },
+  {
+   "id": "c7",
+   "role": "翼龙",
+   "look": "large pterosaur with wide leathery wings, long beak, dark silhouette against cloudy sky, sharp grasping claws"
+  },
+  {
+   "id": "c8",
+   "role": "幼崽同伴群",
+   "look": "several tiny pale brown ceratopsian babies, similar small horns and frills, playful but frightened body language"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "史前沼泽湿地：浅水、雾气、剑龙剪影、晨昏暖光与青绿雾色"
+  },
+  {
+   "id": "l2",
+   "desc": "茂密蕨类森林：苔藓地、林间小径、穿透树冠的金色光束"
+  },
+  {
+   "id": "l3",
+   "desc": "阴暗密林与土路：冷绿色调、倒木、树冠阴影，适合追逐"
+  },
+  {
+   "id": "l4",
+   "desc": "漆黑洞穴：顶部破洞硬光、浅水水道、湿滑反光地面"
+  },
+  {
+   "id": "l5",
+   "desc": "黄昏森林：巨型恐龙长尾、强烈暖金逆光和高大植被"
+  },
+  {
+   "id": "l6",
+   "desc": "临海悬崖：岩石顶端、远处海面山峦、阴天冷雾"
+  },
+  {
+   "id": "l7",
+   "desc": "黄昏河畔：芦苇、平静水面、暖金薄雾"
+  },
+  {
+   "id": "l8",
+   "desc": "水下与开阔水面：深蓝水体、漂浮粗树干、天光穿透"
+  },
+  {
+   "id": "l9",
+   "desc": "多云高空：翼龙视角、云雾、强风与冷蓝环境光"
+  },
+  {
+   "id": "l10",
+   "desc": "辽阔干草原：高草、远山、阴云、冷灰绿色调"
+  },
+  {
+   "id": "l11",
+   "desc": "灾后水域：枯黑枝干、恐龙残骸、灰色水面、远处持续火光"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，16:9 宽画幅",
+  "medium": "写实3D动画，电影化史前生物质感，兼具纪录片式远景与类型片追逐镜头",
+  "lighting": "晨昏逆光、林间丁达尔光、洞穴单束硬光、阴天漫射光、灾后橙红冷灰对比光",
+  "palette": "青绿雾色、暖棕金色、冷灰绿、深蓝水色、黑色阴影、末日橙红",
+  "lens": "以标准镜头和轻度长焦为主；远景平视、局部特写、低角度仰拍、高速主观镜头交替，景深偏浅用于威胁特写",
+  "texture": "数字3D渲染，轻微体积雾、柔和辉光、动态模糊，低分辨率成片下保留细腻鳞皮与湿润质感"
+ },
+ "editing": {
+  "avg_shot_s": 11.39,
+  "rhythm": "前段长镜建立世界与亲情，威胁出现后追逐镜头加快，探索段回落，空中与草原段再加速，尾声转为缓慢压迫长镜",
+  "transitions": "翼龙飞掠转场、洞口逆光转场、主观高速运动转场、水下到水面、署名黑场插入、灾后远景递进"
+ },
+ "sound": {
+  "narration": "无对白、无清晰旁白，完全依靠音乐、动物声音和动作音效叙事",
+  "music": "管弦乐与史诗配乐为主，随亲情、追逐、探索、灾难在神秘、急促、空灵和宏大之间转换；个别段落加入电子节拍",
+  "sfx": "水流、滴水、兽吼、喘息、脚步、摩擦、咆哮、入水、风声、高速呼啸、爆炸、撞击、碎裂；存在明显猫叫声等非写实素材"
+ },
+ "production_guess": "Nano Banana Pro、GPT Image 2.0、Seedream 系列承担角色与场景关键帧生成和图生图一致性修整；Cinematic Studio Soul Location、Soul Cinematic 负责电影化场景与光影风格；Seedance 2.0/2.0 Unlimited/2.5/2.0 Mini 承担主要图生视频、镜头运动和短动作延伸；Kling v3.0 用于复杂追逐、奔跑或高速动作；Higgsfield Soul V2 可能用于角色动作迁移、表演质感或电影化运动；最终通过多模型轮试约330次生成筛选稳定镜头。",
+ "craft_lessons": [
+  "先拍家庭温柔，再让威胁逐格显影",
+  "用幼崽背影把观众固定在求生视角",
+  "巨兽不必全露，局部身体更有压迫感",
+  "洞口逆光可同时完成转场与希望暗示",
+  "尺度对比让平凡穿越变成冒险",
+  "无对白时用喘息和咆哮替代台词",
+  "重聚后立刻给灾后画面，制造宿命反差",
+  "用翼龙母题贯穿片名、劫持和转场"
+ ],
+ "replicate_shots": [
+  {
+   "k": 4,
+   "why": "验证亲子角色一致性、柔和林间光和轻触情感关键帧。"
+  },
+  {
+   "k": 10,
+   "why": "验证反派局部特写、硬光鳞羽质感与悬念建立。"
+  },
+  {
+   "k": 12,
+   "why": "验证掠食者主观跟拍、前景遮挡和高速紧张感。"
+  },
+  {
+   "k": 15,
+   "why": "验证洞穴逆光剪影、浅水移动与希望转场。"
+  },
+  {
+   "k": 17,
+   "why": "验证幼崽与巨型长尾的尺度对比和暖金逆光。"
+  },
+  {
+   "k": 26,
+   "why": "验证水下角色运动、体积光和求生动作。"
+  },
+  {
+   "k": 29,
+   "why": "验证翼龙抓持飞行、高空云雾和高难度动态。"
+  },
+  {
+   "k": 34,
+   "why": "验证成年龙守护幼崽的逆光亲情高潮。"
+  },
+  {
+   "k": 38,
+   "why": "验证末日环境、枯木残骸和缓慢推进的灾难氛围。"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "cinematic photoreal 3D prehistoric scene, [SUBJECT], consistent baby Triceratops design, expressive large eyes, detailed scaled skin, [LOCATION], volumetric fog, [LIGHTING], epic natural scale, shallow depth of field, grounded realism, soft filmic color, 16:9",
+  "video": "[SUBJECT] moves naturally through [LOCATION], [CAMERA MOVE], realistic creature weight, subtle breathing and muscle motion, wind in ferns and dust, volumetric light, cinematic parallax, no morphing, stable anatomy, consistent character design, dramatic but natural pacing",
+  "negative": "cartoon exaggeration, talking creature, human characters, modern objects, text artifacts, watermark, extra limbs, deformed horns, melted face, unstable body, flickering, oversaturated colors, plastic toy texture"
+ },
+ "_id": "the-small-one",
+ "_kind": "films",
+ "_source": {
+  "title": "Carried",
+  "title_zh": null,
+  "description": "Separated from his mother on the last day of the Cretaceous, a baby Triceratops must cross a world of giants to find his way home — carried ",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 444.2s, 39 镜, 平均 11.39s/镜, 5.1 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 4.622,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "深色西装人物的下半身局部，中央叠加片名",
+   "action": "人物站立或缓慢前行，衣摆垂落",
+   "setting": "青绿色朦胧城市/桥体背景，时间不明",
+   "lighting": "冷色低照度环境光，柔和散射，氛围神秘",
+   "palette": "深青绿色、暗黑色、米白色",
+   "role": "钩子/片头标题"
+  },
+  {
+   "k": 2,
+   "t0": 4.622,
+   "t1": 13.502,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "湿地中的剑龙剪影",
+   "action": "剑龙背对镜头在浅水中缓慢移动",
+   "setting": "6600万年前的史前沼泽，晨昏时分，雾气弥漫",
+   "lighting": "低角度暖黄天光与青绿色雾气相融，柔和逆光",
+   "palette": "青绿色、暖黄色、深褐色",
+   "role": "时间背景交代"
+  },
+  {
+   "k": 3,
+   "t0": 13.502,
+   "t1": 26.022,
+   "shot_size": "远景",
+   "angle": "平视偏俯",
+   "camera_guess": "跟",
+   "subject": "一只翼龙在史前森林上空飞行",
+   "action": "翼龙展开双翼滑翔掠过丛林树冠",
+   "setting": "广阔史前雨林与远山，晨昏，薄雾",
+   "lighting": null,
+   "palette": "墨绿色、灰绿色、暖褐色",
+   "role": "环境展示/转场"
+  },
+  {
+   "k": 4,
+   "t0": 26.022,
+   "t1": 33.342,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "成年三角龙与一只三角龙幼崽",
+   "action": "成年三角龙低头轻触幼崽，幼崽闭眼向前走",
+   "setting": "植被茂密的史前森林小径，白天",
+   "lighting": "柔和自然光穿过林间，绿色环境反光",
+   "palette": "棕褐色、绿色、土黄色",
+   "role": "建立亲子关系"
+  },
+  {
+   "k": 5,
+   "t0": 33.342,
+   "t1": 36.342,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "两只三角龙幼崽",
+   "action": "幼崽们闭眼相对，共同咬住一条蕨叶玩耍",
+   "setting": "林间苔藓地面，阳光穿透树冠",
+   "lighting": "温暖金色逆光/丁达尔光，柔和明亮",
+   "palette": "浅棕色、苔藓绿、金黄色",
+   "role": "情绪/表现幼崽天真"
+  },
+  {
+   "k": 6,
+   "t0": 36.342,
+   "t1": 40.342,
+   "shot_size": "近景",
+   "angle": "俯",
+   "camera_guess": "推",
+   "subject": "一只三角龙幼崽",
+   "action": "幼崽趴伏在苔藓上，睁大眼睛向前探看",
+   "setting": "茂密蕨类植物包围的林地，白天",
+   "lighting": "柔和绿色散射光，局部暖光点缀",
+   "palette": "嫩粉色、苔藓绿、深绿色",
+   "role": "角色聚焦/情绪铺垫"
+  },
+  {
+   "k": 7,
+   "t0": 40.342,
+   "t1": 52.222,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "成年三角龙与三只三角龙幼崽",
+   "action": "三只幼崽背对镜头奔向成年三角龙，成年龙低头照看",
+   "setting": "森林泥土地，周围有蕨类和落叶，白天",
+   "lighting": "自然漫射光，色调偏暖棕",
+   "palette": "土棕色、深绿色、浅褐色",
+   "role": "家庭群像/安全感建立"
+  },
+  {
+   "k": 8,
+   "t0": 52.222,
+   "t1": 61.142,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "一只成年三角龙",
+   "action": "三角龙神情紧张地在林间快速奔跑",
+   "setting": "史前丛林开阔路径，阴雾天气",
+   "lighting": "冷灰绿色散射光，动态模糊增强紧迫感",
+   "palette": "红棕色、灰绿色、暗绿色",
+   "role": "危机升级/动作推进"
+  },
+  {
+   "k": 9,
+   "t0": 61.142,
+   "t1": 74.342,
+   "shot_size": "特写",
+   "angle": "俯/局部特写",
+   "camera_guess": "固定",
+   "subject": "黑色覆羽掠食者的脚爪与尾羽局部",
+   "action": "利爪踩在树枝上，身体潜伏逼近",
+   "setting": "阴暗密林树冠间，光线昏暗",
+   "lighting": "低调硬光局部照亮爪部，周围深黑",
+   "palette": "黑色、暗绿色、枯黄色",
+   "role": "威胁揭示前的悬念"
+  },
+  {
+   "k": 10,
+   "t0": 74.342,
+   "t1": 76.182,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "黑色覆羽掠食者的半张脸和眼睛",
+   "action": "它眯眼凝视，眼神凶狠，皮肤湿润紧绷",
+   "setting": "模糊绿色丛林背景，白天阴影中",
+   "lighting": "侧硬光勾勒眼部和鳞羽质感，暗部浓重",
+   "palette": "黑色、灰绿色、暗金色",
+   "role": "反派亮相/悬念结尾"
+  },
+  {
+   "k": 11,
+   "t0": 76.182,
+   "t1": 101.422,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "两只浅棕色小角龙幼崽和后方黑色羽毛恐龙",
+   "action": "幼崽沿土路向前奔跑，黑色恐龙在后方追逐，前景幼崽神情紧张",
+   "setting": "史前蕨类丛林土路，白天，阴天",
+   "lighting": "柔和漫射自然光，冷绿色调",
+   "palette": "绿色、土棕色、浅米色",
+   "role": "冲突升级"
+  },
+  {
+   "k": 12,
+   "t0": 101.422,
+   "t1": 106.422,
+   "shot_size": "全景",
+   "angle": "主观",
+   "camera_guess": "手持跟拍",
+   "subject": "两只小角龙幼崽背影与追逐者的黑色吻部前景",
+   "action": "幼崽沿丛林小路逃跑，镜头模拟掠食者视角快速逼近",
+   "setting": "茂密史前丛林小径，黄昏暖光",
+   "lighting": "低角度暖黄色夕照，背景亮、前景暗",
+   "palette": "深绿、土黄、暖橙",
+   "role": "紧张感/追逐"
+  },
+  {
+   "k": 13,
+   "t0": 106.422,
+   "t1": 132.542,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "一只浅棕色小角龙幼崽",
+   "action": "幼崽独自站在黑暗中，警觉地望向画面左侧",
+   "setting": "漆黑洞穴内部，顶部有一处破洞透光",
+   "lighting": "顶部单束硬光斜射，四周极暗，冷色调",
+   "palette": "黑色、深灰、浅棕",
+   "role": "转场/悬念"
+  },
+  {
+   "k": 14,
+   "t0": 132.542,
+   "t1": 172.702,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "成年三角龙、两只倒地的小角龙幼崽和一只翼龙",
+   "action": "成年三角龙低头靠近倒地幼崽，右侧翼龙张嘴俯身，左侧另一只幼崽趴卧",
+   "setting": "史前丛林泥地，白天，阴天",
+   "lighting": "柔和漫射天光，整体偏暗",
+   "palette": "棕褐、灰绿、土色",
+   "role": "危机/情绪"
+  },
+  {
+   "k": 15,
+   "t0": 172.702,
+   "t1": 179.622,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "一只小角龙幼崽的背影",
+   "action": "幼崽蹚过浅水，走向洞穴出口的光亮处",
+   "setting": "洞穴内部水道，洞口外是朦胧丛林",
+   "lighting": "洞口外冷青色柔光，洞内黑暗，逆光剪影效果",
+   "palette": "黑色、青灰、暗棕",
+   "role": "转场/希望"
+  },
+  {
+   "k": 16,
+   "t0": 179.622,
+   "t1": 182.142,
+   "shot_size": "中景",
+   "angle": "俯",
+   "camera_guess": "跟",
+   "subject": "一只小角龙幼崽",
+   "action": "幼崽在昏暗潮湿的洞穴地面上向前爬行",
+   "setting": "阴暗洞穴，地面湿滑有反光",
+   "lighting": "极弱的冷色环境光，主体模糊偏暗",
+   "palette": "深灰、墨绿、暗红棕",
+   "role": "求生/情绪"
+  },
+  {
+   "k": 17,
+   "t0": 182.142,
+   "t1": 202.942,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "移",
+   "subject": "一只小角龙幼崽和巨型恐龙的长尾",
+   "action": "幼崽从巨大恐龙的长尾下方走过，抬头靠近",
+   "setting": "史前森林，黄昏时分",
+   "lighting": "强烈暖金色逆光，轮廓光明显",
+   "palette": "金橙、深褐、暗绿",
+   "role": "尺度对比/探索"
+  },
+  {
+   "k": 18,
+   "t0": 202.942,
+   "t1": 208.782,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "一只浅棕色带斑点的小角龙幼崽",
+   "action": "幼崽低头嗅闻长满苔藓的朽木，神态好奇",
+   "setting": "雾气弥漫的蕨类森林，白天",
+   "lighting": "柔和散射的林间光，冷绿色环境光",
+   "palette": "嫩绿、棕褐、浅米色",
+   "role": "舒缓/探索"
+  },
+  {
+   "k": 19,
+   "t0": 208.782,
+   "t1": 218.182,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "小角龙幼崽与红棕色肿头龙幼崽",
+   "action": "两只幼崽鼻尖相对，轻轻触碰，背景有成年肿头龙走过",
+   "setting": "针叶与蕨类混合森林，白天",
+   "lighting": "柔和均匀的自然天光",
+   "palette": "米黄、红棕、森林绿",
+   "role": "友谊/情绪"
+  },
+  {
+   "k": 20,
+   "t0": 218.182,
+   "t1": 220.422,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "小角龙幼崽与肿头龙幼崽",
+   "action": "两只幼崽并肩站在岩石顶端，神情坚定地望向前方",
+   "setting": "临海悬崖岩石上，远处是海面与山峦，阴天",
+   "lighting": "柔和冷调天光，背景雾气朦胧",
+   "palette": "灰蓝、苔绿、暖棕",
+   "role": "结尾/情绪升华"
+  },
+  {
+   "k": 21,
+   "t0": 220.422,
+   "t1": 235.902,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "一只成年肿头龙与两只幼龙，成年龙头顶有巨大圆顶、红褐身躯，幼龙体型小巧",
+   "action": "成年肿头龙低头靠近两只幼龙，幼龙围在其身旁互动",
+   "setting": "史前森林，白天，林木与蕨类植被茂密",
+   "lighting": "柔和漫射自然光，冷调阴天感",
+   "palette": "红褐、灰绿、土棕",
+   "role": "情绪"
+  },
+  {
+   "k": 22,
+   "t0": 235.902,
+   "t1": 247.622,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "三只恐龙的背影，成年肿头龙与两只幼龙排成一列",
+   "action": "三只恐龙沿水边小径向前奔跑离去",
+   "setting": "黄昏河畔，两岸长满芦苇，水面平静",
+   "lighting": "暖金色逆光，柔和夕照，空气中有薄雾",
+   "palette": "金黄、灰褐、暗绿",
+   "role": "转场"
+  },
+  {
+   "k": 23,
+   "t0": 247.622,
+   "t1": 251.142,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "一只巨大的霸王龙与前方三只奔逃的恐龙",
+   "action": "霸王龙张口咆哮追击，三只恐龙背对镜头向前奔逃，尘土飞扬",
+   "setting": "史前森林小径，白天，天色阴沉",
+   "lighting": "冷白漫射光，偏硬，尘土中光线散乱",
+   "palette": "灰绿、土褐、暗灰",
+   "role": "钩子"
+  },
+  {
+   "k": 24,
+   "t0": 251.142,
+   "t1": 257.022,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "两只幼龙，一只浅色带颈盾的幼龙躲在横木后，另一只红褐幼龙在左侧",
+   "action": "浅色幼龙探头警觉张望，红褐幼龙侧身回望，气氛紧张",
+   "setting": "雾气弥漫的幽暗森林，前景有倒木与蕨类",
+   "lighting": "昏暗侧逆光，雾气中光束柔和，整体低照度",
+   "palette": "暗绿、灰褐、暖棕",
+   "role": "情绪"
+  },
+  {
+   "k": 25,
+   "t0": 257.022,
+   "t1": 264.102,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "一只浅粉色带小颈盾的幼角龙，大眼睛、头顶有凸起",
+   "action": "幼龙在石滩上向前迈步，神情专注略带慌张",
+   "setting": "森林边的层叠岩石地带，白天",
+   "lighting": "柔和自然日光，暖调，光线均匀",
+   "palette": "浅粉、米白、灰绿",
+   "role": "情绪"
+  },
+  {
+   "k": 26,
+   "t0": 264.102,
+   "t1": 284.222,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "同一只浅粉色幼角龙在水中游动",
+   "action": "幼龙四肢划水，在深蓝色水里向上浮游",
+   "setting": "水下环境，光线从水面透下",
+   "lighting": "顶部透下的冷蓝水中光，柔和且有体积感",
+   "palette": "深蓝、青蓝、浅粉",
+   "role": "情绪"
+  },
+  {
+   "k": 27,
+   "t0": 284.222,
+   "t1": 292.102,
+   "shot_size": "中景",
+   "angle": "俯",
+   "camera_guess": "跟",
+   "subject": "浅粉色幼角龙趴在漂浮的粗树干上，天空中有翼龙飞过",
+   "action": "幼龙小心翼翼沿倾斜树干爬行，下方水中有大鱼游过，翼龙从空中掠过",
+   "setting": "开阔水面上的漂浮树干，白天，天色明亮",
+   "lighting": "明亮柔和的天光，高调，暖白偏冷",
+   "palette": "浅蓝、米白、棕褐",
+   "role": "举例"
+  },
+  {
+   "k": 28,
+   "t0": 292.102,
+   "t1": 313.182,
+   "shot_size": "远景",
+   "angle": "仰",
+   "camera_guess": "跟",
+   "subject": "一只翼龙独自在多云天空中滑翔",
+   "action": "翼龙舒展双翼平稳飞过天空",
+   "setting": "广阔多云天空，白天",
+   "lighting": "柔和漫射天光，灰白高调",
+   "palette": "灰白、浅灰、暗红褐",
+   "role": "转场"
+  },
+  {
+   "k": 29,
+   "t0": 313.182,
+   "t1": 322.022,
+   "shot_size": "中景",
+   "angle": "仰",
+   "camera_guess": "跟",
+   "subject": "浅粉色幼角龙被翼龙爪子抓着悬在空中",
+   "action": "幼龙四肢张开、嘴巴张开，呈惊慌挣扎状被带飞",
+   "setting": "高空云雾背景，风感强烈",
+   "lighting": "冷调环境光，云雾反光柔和，整体偏暗蓝",
+   "palette": "深蓝灰、浅粉、米白",
+   "role": "钩子"
+  },
+  {
+   "k": 30,
+   "t0": 322.022,
+   "t1": 344.422,
+   "shot_size": "主观",
+   "angle": "主观",
+   "camera_guess": "手持",
+   "subject": "高速穿行的森林第一视角，右侧隐约可见幼龙身影",
+   "action": "视角在林间极速向前冲刺，景物呈强烈运动放射模糊",
+   "setting": "史前森林，白天，树木飞速后退",
+   "lighting": "自然日光透过林冠，明亮且因高速产生拖影",
+   "palette": "黄绿、棕褐、灰蓝",
+   "role": "转场"
+  },
+  {
+   "k": 31,
+   "t0": 344.422,
+   "t1": 350.742,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "展开双翼的翼龙",
+   "action": "翼龙在草地上低空掠过或降落，翅膀完全展开，下方有小型动物",
+   "setting": "史前开阔草原，远处有山脉与林线，白昼",
+   "lighting": "柔和暖调自然光，低角度日光，明暗柔和",
+   "palette": "黄绿色、灰绿色、暖褐色",
+   "role": "情绪/危机铺垫"
+  },
+  {
+   "k": 32,
+   "t0": 350.742,
+   "t1": 359.462,
+   "shot_size": "特写",
+   "angle": "低角度仰拍",
+   "camera_guess": "固定",
+   "subject": "一只大眼幼龙的脸部",
+   "action": "幼龙抬头张嘴，露出惊讶或呼救神情",
+   "setting": "高草环绕的史前草原，天空阴沉，白昼",
+   "lighting": "阴天散射光，柔和偏冷，面部受光均匀",
+   "palette": "灰绿、浅褐、米黄色",
+   "role": "情绪/角色共情"
+  },
+  {
+   "k": 33,
+   "t0": 359.462,
+   "t1": 374.502,
+   "shot_size": "全景",
+   "angle": "平视略俯",
+   "camera_guess": "跟",
+   "subject": "一只幼角龙的背影",
+   "action": "幼角龙穿过高草快速向前奔跑，草叶向两侧掠过",
+   "setting": "辽阔干草原，左侧远山，阴云密布，白昼",
+   "lighting": "阴天漫射光，低反差，冷灰绿色调",
+   "palette": "枯黄色、灰绿色、棕褐色",
+   "role": "动作推进/逃亡"
+  },
+  {
+   "k": 34,
+   "t0": 374.502,
+   "t1": 388.102,
+   "shot_size": "全景",
+   "angle": "低角度平视",
+   "camera_guess": "固定",
+   "subject": "成年三角龙与幼龙",
+   "action": "成年三角龙守护在幼龙身旁，幼龙抬头依偎；二者望向远方",
+   "setting": "阳光明亮的湿地草原，远处有动物群与林线，白昼",
+   "lighting": "强烈逆光，太阳位于成年恐龙头部后方，暖白高光与青绿色环境光",
+   "palette": "青绿、棕褐、暖白",
+   "role": "情绪/亲情与守护"
+  },
+  {
+   "k": 35,
+   "t0": 388.102,
+   "t1": 400.622,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑底制作署名文字",
+   "action": "无人物动作，粒子在文字后方飘散",
+   "setting": "黑色抽象背景，无具体时间",
+   "lighting": "暗背景中白色文字自发光，颗粒带微弱高光",
+   "palette": "黑色、白色、灰色",
+   "role": "转场/制作署名"
+  },
+  {
+   "k": 36,
+   "t0": 400.622,
+   "t1": 406.142,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "灾变后的水域与远处火光",
+   "action": "水面静止，远处山体或地平线持续燃烧，右侧岸边有模糊生物残骸",
+   "setting": "被水淹没的荒芜地貌，枯黑枝干，黄昏或灾变后的红灰天空",
+   "lighting": "远处橙红火光映照水面，整体低照度，冷暖对比强烈",
+   "palette": "橙红、暗灰、黑色",
+   "role": "转场/灾难后果展示"
+  },
+  {
+   "k": 37,
+   "t0": 406.142,
+   "t1": 408.262,
+   "shot_size": "远景",
+   "angle": "高角度俯拍",
+   "camera_guess": "移",
+   "subject": "倒在浅水泥滩中的恐龙尸体",
+   "action": "尸体静止横卧，旁边有几块残骸；镜头掠过荒凉水岸",
+   "setting": "雾气弥漫的沼泽或浅滩，枯树林立，水面反射残余橙光，灾变后",
+   "lighting": "灰雾散射光为主，远处橙红反光，整体昏暗压抑",
+   "palette": "灰褐、灰白色、暗橙",
+   "role": "论点/灭绝后果"
+  },
+  {
+   "k": 38,
+   "t0": 408.262,
+   "t1": 431.262,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "燃烧后的荒芜水面与枯木",
+   "action": "镜头向灰暗水面推进，远处火焰沿地平线燃烧，烟雾弥漫",
+   "setting": "灾后沼泽或海面，枯树与残骸遍布，白昼昏暗",
+   "lighting": "远处火焰提供橙色边缘光，环境被浓烟过滤成暗灰冷调",
+   "palette": "黑灰、暗褐、橙红",
+   "role": "情绪/灾难氛围强化"
+  },
+  {
+   "k": 39,
+   "t0": 431.262,
+   "t1": 444.222,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑色背景上局部显现的金色文字",
+   "action": "文字模糊、残缺地掠过画面，仅可见部分字母；左下角有金色模糊物体",
+   "setting": "黑色点阵抽象背景，无具体时间",
+   "lighting": "金色文字带金属反光，背景近乎全黑",
+   "palette": "黑色、金色、少量白色",
+   "role": "转场/品牌标识过渡"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   40
+  ],
+  "t0": 444.222,
+  "dist": [
+   75,
+   95,
+   21
+  ]
+ }
+}

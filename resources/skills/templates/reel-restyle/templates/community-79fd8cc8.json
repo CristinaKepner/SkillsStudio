@@ -1,0 +1,97 @@
+{
+ "format": "真人口播+关键词字幕+手绘涂鸦叠加 的花园场景清单式观点短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识钩子（躺在草地抛出问题）→坐起给出N项检查清单（手绘框标注关键词）→近景金句收束；槽位：{核心论断}、{延迟风险}、{N个检查项}、{结论金句}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用躺卧松弛姿态和反常识论断抓住注意",
+   "script_rule": "一句短反常识论断+一句延迟后果，如“X不是败在A，而是败在B（12个月后）”",
+   "visual_rule": "中近景顶拍，角色仰躺草地，周围散落红苹果，双手轻抬，嘴部开合说话，画面上方空心手绘描边关键词"
+  },
+  {
+   "name": "清单展开",
+   "purpose": "坐起面向镜头逐条列出检查项",
+   "script_rule": "“Before you…, check N things”引导，并列罗列N个短名词短语，节奏均匀",
+   "visual_rule": "中景平视固定，角色盘腿坐于栅栏前石板/草地交界，手势辅助；关键词以白色手绘矩形框分布在画面上方与底部"
+  },
+  {
+   "name": "金句收束",
+   "purpose": "近景强调，留下可记忆结论",
+   "script_rule": "一句对比式金句，结构“A（可离开的）比B（离不开的）更便宜/更好”，不设CTA",
+   "visual_rule": "近景平视手持微晃，角色靠近镜头，强调式讲话，头顶红色小写粗体关键词"
+  }
+ ],
+ "script_rules": [
+  "总时长15-17秒，3-5句，口语化英语旁白",
+  "开头必须是反常识/反直觉短句，10词以内",
+  "含明确数字清单（four things），清单条目用并列名词短语，每项3-6词",
+  "结尾为对比金句，不出现品牌名、不喊关注、无CTA",
+  "第一或第三人称均可，语气沉稳专业、笃定不夸张",
+  "避免长从句，单句不超过15词"
+ ],
+ "words_per_minute": 105,
+ "target_duration_s": 16.7,
+ "editing": {
+  "avg_shot_s": 5.58,
+  "cut_rule": "按论点切镜：钩子1镜、清单1镜、金句1镜；姿态由躺→坐→靠近形成递进",
+  "transitions": "硬切，无特效转场，靠姿态与景别变化区分段落"
+ },
+ "camera": "钩子：中近景/顶拍/固定；清单：中景/平视略俯/固定；收束：近景/平视/手持微晃；全程单机位、无复杂运镜",
+ "character_usage": "同一角色全程100%出镜，不换装；三镜分别为躺、盘腿坐、靠近站立/前倾；后两段对镜头讲话；同一场地内换机位不换大场景",
+ "settings": [
+  "阳光草地（散落红苹果）",
+  "后院木栅栏前石板与草地交界",
+  "树下近景，背景木栅栏与绿植"
+ ],
+ "lighting_palette": "柔和自然散射日光，整体偏冷绿/冷蓝，低对比，面部均匀漫射；傍晚段可略暗偏蓝；关键词用白色与结尾红色点缀",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "白色小写无衬线粗体为主，钩子段用白色手绘描边空心字（线条重叠），结尾用深红色小写粗体；无描边气泡、无emoji、无逐词高亮",
+  "density": "每屏仅1-3个关键词或短语，不显示完整句"
+ },
+ "graphics": {
+  "present": true,
+  "style": "白色手绘不规则矩形框/便签框圈住关键词，框随清单出现；钩子为空心手绘描边字；无思维导图连线、无火柴人等复杂图形（简化自原片）",
+  "audio": {
+   "voice": "成年单人声，沉稳专业，语速适中，旁白式 delivery，英语",
+   "music": "轻柔商务氛围/lo-fi ambient 背景音乐，低音量铺底",
+   "sfx": "无"
+  },
+  "prompt_snippets": {
+   "keyframe": "{character}, medium close-up, lying on back on sunlit grass with scattered red apples, relaxed expression, one hand slightly raised, backyard garden with wooden fence and green trees, soft diffused natural daylight, cool green color grade, realistic live-action, vertical 9:16",
+   "video": "{shot_size} {angle} locked-off shot of {character} in a grassy garden with scattered apples and wooden fence, {action} while speaking the line: \"{line}\", natural hand gestures, soft diffused daylight, low contrast cool tones, shallow depth, realistic cinematic vertical video",
+   "negative": "cartoon, 3d render, distorted face, extra fingers, warped hands, unreadable text, captions burned in sentence-by-sentence, neon colors, studio lighting, multiple people, watermark, logo, fast cuts, drone"
+  },
+  "higgsfield_transfer": "保留躺→坐→近景的三段结构、草地苹果栅栏场景、白/红关键词与手绘框、沉稳口播；换为男性西装角色与商务话题，压缩8镜为3镜、时长缩至16.7秒，弱化复杂手绘动画。",
+  "difficulty": "medium — 难点：同一角色三镜一致性（眼镜/西装/脸型）、躺卧说话的自然口型与手部、手绘文字后期叠加需精确对位，Seedance 需控制手持段微晃不过度。"
+ },
+ "difficulty": "medium",
+ "_id": "community-79fd8cc8",
+ "_kind": "presets",
+ "_source": {
+  "title": "Garden Thought Exchange",
+  "title_zh": "花园思绪对话",
+  "description": "Showcase a talking person as they lie down and then sit up in a grassy garden, with dynamic text appearing around them.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 49.8s, 8 镜, 平均 6.22s/镜, 8.4 切/分",
+  "generated": "600x1066, 16.7s, 3 镜, 平均 5.58s/镜, 7.2 切/分"
+ },
+ "_preset": {
+  "title": "Garden Thought Exchange",
+  "title_zh": "花园思绪对话",
+  "description": "Showcase a talking person as they lie down and then sit up in a grassy garden, with dynamic text appearing around them.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 20,
+  "has_script": true
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "format": "真人口播+关键词大字字幕+商务B-roll与卡片式拼贴 的痛点-方案转化型商务路演短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "痛点提问钩子→重复场景具象化→归因反转（不是人的问题，是信息问题）→品牌/方案登场→操作流程与结果→对比金句→CTA；可替换槽位：{行业角色}、{客户等待场景}、{旧流程动作}、{信息分散位置}、{产品名}、{新流程动作}、{成交结果}、{行动号召}",
+ "beats": [
+  {
+   "name": "痛点钩子",
+   "purpose": "用直接损失提问制造紧张感，锁定企业主/管理者痛点",
+   "script_rule": "以第二人称提问，包含时间词、损失结果、具体原因和关键业务名词，一句话必须能上屏。",
+   "visual_rule": "角色中近景正对镜头，周围叠加飞散纸片/单据等隐喻图形，中央用超大红色关键词强化损失。"
+  },
+  {
+   "name": "旧流程场景重演",
+   "purpose": "把抽象问题拆成客户熟悉的连续动作，增强代入与真实感",
+   "script_rule": "按时间顺序写3到4个具体动作：等待、打电话、翻表、发消息，最后落到‘简单事变漫长等待’。",
+   "visual_rule": "口播与柜台、仓库、电话、价格表、手机、单据等B-roll交替；使用照片卡片、网格拼贴、画中画承接名词。"
+  },
+  {
+   "name": "归因反转",
+   "purpose": "把责任从员工转移到信息流程，为产品登场铺路",
+   "script_rule": "先否定表面责任人，再指出真正问题；用并列名词列出信息散落位置，并强调‘不在员工手里’。",
+   "visual_rule": "白色文字卡+音频波形强化判断；纸质表格、系统屏幕、聊天/群组相关空镜依次对应关键词，可做黑白去色。"
+  },
+  {
+   "name": "方案登场",
+   "purpose": "明确品牌/产品是信息断点的解决方案",
+   "script_rule": "用‘É aqui que entra / 这就是……登场的地方’引出{产品名}，语气从问题转为确定答案。",
+   "visual_rule": "纯色品牌标题卡居中排版，角色回到暗调办公室继续讲解，形成正式转场。"
+  },
+  {
+   "name": "新流程演示",
+   "purpose": "展示产品如何在客户面前完成查询与下单，证明可行性",
+   "script_rule": "用连续动作句写清新流程：打开手机目录、同屏看价格与库存、现场建单；再用两个‘不用/不再’排除旧痛点。",
+   "visual_rule": "角色讲解+真实柜台双人手机演示；关键词压屏；旧电话、空仓库等黑白镜头作为被否定流程的视觉对照。"
+  },
+  {
+   "name": "结果闭环",
+   "purpose": "呈现客户批准、销售成交、订单即时记录的商业结果",
+   "script_rule": "用三步短句串联‘客户批准—销售关闭—订单即时登记’，再把角色身份从查找者改写为解决者。",
+   "visual_rule": "角色编号字幕讲流程，握手/成交B-roll展示结果，办公室口播承接身份转变。"
+  },
+  {
+   "name": "金句对比与CTA",
+   "purpose": "用前后行为对比收束价值，并引导了解产品",
+   "script_rule": "先给‘停止浪费时间/别再……’的金句，再用明确短句号召‘Conheça/了解{产品名}’。",
+   "visual_rule": "蓝色文字卡展示‘旧动作 vs 新动作’的层级对比，最后回到角色中近景稳定收尾，胸口位置放句号式关键词。"
+  }
+ ],
+ "script_rules": [
+  "全片使用第二人称‘你/你的公司’与第三人称业务角色（客户、销售员）结合，直接对企业决策者说话。",
+  "文案以短陈述句和一句强钩子问题为主，每句尽量对应一个画面或关键词，避免长从句。",
+  "必须遵循‘具体痛点→错误归因纠正→产品方案→操作流程→结果→CTA’的单主线，不扩展旁支。",
+  "旧流程要写3到4个可视化动作；新流程也要写3到4个连续动作，形成前后镜像。",
+  "至少使用一次明确反转句：‘问题几乎从来不是X，而是Y’。",
+  "产品名只在方案登场和结尾CTA重点出现，避免开头硬广。",
+  "结尾必须有行动号召，句式简短，如‘认识/了解/试用{产品名}’。",
+  "数字、编号和清单只用于流程或收益，不做复杂教程；关键词要能被单独放大成字幕。",
+  "语气专业、自信、略带紧迫感，但不夸张喊叫；像顾问在指出经营漏洞。",
+  "葡萄牙语等本地化版本应保持商务口语自然，可使用‘pra’等缩读，但核心产品名保持标准写法。"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 58.7,
+ "editing": {
+  "avg_shot_s": 2.55,
+  "cut_rule": "按口播语义和关键词高频切镜，约22到24切/分；人物口播负责论点，空镜/B-roll负责名词与动作，文字卡负责转折和总结。",
+  "transitions": "硬切为主，配合卡片式画中画、圆角照片拼贴、黑白去色、纯色文字卡、画中画和局部图形转场；不依赖复杂炫技转场。"
+ },
+ "camera": "角色以中近景、平视、固定机位为主；B-roll使用中景、特写、俯拍桌面、主观手机视角和少量手持跟拍；空镜常用柜台、电话、文件、电脑、仓库通道；运镜整体克制，靠剪辑节奏产生动感。",
+ "character_usage": "同一主讲角色约占全片45%到55%，主要为办公室中近景正对镜头说话，配合摊手、看表、解释手势；不强调换装，靠同一场景不同姿态维持连续性。其余镜头由商务场景配角和无人物B-roll承担，配角不直接对镜头发言。",
+ "settings": [
+  "昏暗办公室/办公桌，带电脑、文件架、纸箱、挂钟、台灯",
+  "店铺或仓库柜台，货架、纸箱、收银机、座机",
+  "仓库通道和备货区",
+  "桌面文件、价格表、纸质表格、手机、电脑系统界面",
+  "纯色蓝/白图形卡空间"
+ ],
+ "lighting_palette": "主讲场景为低调冷暖混合：正面柔和冷光保证面部，右侧台灯暖光与电脑青绿光作点缀，背景压暗。B-roll可用暖色室内顶光、浅景深和高反差黑白处理；图形卡使用高饱和蓝、纯白和浅紫/紫色波形，整体色调商务、现代、强对比。",
+ "medium": "混合：实拍真人讲解与商务B-roll为主，辅以2D文字卡、音频波形、照片卡片拼贴和动态图形。",
+ "captions": {
+  "present": true,
+  "style": "无衬线粗体为主，关键词使用超大号白色或红色；少量手写斜体用于电话、表格等名词；白色文字常压在人物胸口、画面下方或中央，红色用于钩子核心损失词；无emoji，不依赖描边或底板。",
+  "density": "每屏通常1到4个词，多数镜头只突出一个关键词；标题卡可放1到2行完整短句。"
+ },
+ "graphics": {
+  "present": true,
+  "style": "飞散纸片/单据、圆角照片卡片、2×3图片网格、画中画、蓝色章节/品牌卡、紫色音频波形、圆形加载图标、黑白去色滤镜；图形通常在转场、列举信息来源、品牌登场和前后对比时出现。"
+ },
+ "audio": {
+  "voice": "成年男性单人旁白/广告配音，自信、有说服力、商业顾问感，语速中快，吐字清晰。",
+  "music": "现代企业/科技感背景音乐，节奏稳定、积极、轻激励，不能压过人声。",
+  "sfx": "可少量使用过渡音效、呼啸声或界面音；商务版本也可几乎不用音效，依靠配乐和切镜节奏。"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up of {character}, a confident business presenter, in {setting}, facing the camera with expressive hands, cinematic low-key corporate lighting, cool soft frontal light, warm desk lamp and teal computer glow in the background, realistic photography, vertical 9:16, professional commercial look, {action}",
+  "video": "Medium close-up, eye-level static shot of {character} speaking directly to camera in a dim office, delivering the line: {line}. Natural hand gestures, confident persuasive expression, cool frontal soft light, warm practical lamp and subtle teal monitor glow, shallow depth of field, realistic vertical video, stable camera, polished business commercial style.",
+  "negative": "cartoon, anime, exaggerated comedy, distorted hands, extra fingers, unreadable text, random subtitles, low-resolution, overexposed face, shaky camera, fantasy costume, crowded background, multiple presenters, watermark, logo artifacts"
+ },
+ "higgsfield_transfer": "保留口播+B-roll、关键词大字、卡片拼贴、蓝白图形卡、暗调工作室和快切节奏；替换角色、语言、行业场景、音乐情绪与商务痛点。",
+ "difficulty": "medium — 难点是同一主讲人多镜头一致性、葡语字幕准确排版，以及大量商务B-roll与口播语义的精准匹配。",
+ "_id": "community-914bd2dd",
+ "_kind": "presets",
+ "_source": {
+  "title": "Business Pitch Flow",
+  "title_zh": "商务路演节奏",
+  "description": "Turn talking-head footage into a professional marketing presentation featuring synchronized text overlays and dynamic b-roll transitions.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 52.8s, 22 镜, 平均 2.4s/镜, 23.9 切/分",
+  "generated": "600x1066, 58.7s, 23 镜, 平均 2.55s/镜, 22.5 切/分"
+ },
+ "_preset": {
+  "title": "Business Pitch Flow",
+  "title_zh": "商务路演节奏",
+  "description": "Turn talking-head footage into a professional marketing presentation featuring synchronized text overlays and dynamic b-roll transitions.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 52,
+  "has_script": true
+ }
+}

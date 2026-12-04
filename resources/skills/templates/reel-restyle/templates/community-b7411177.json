@@ -1,0 +1,111 @@
+{
+ "format": "真人口播+逐词字幕+纯色文字卡+工作B-roll 的三点避坑清单短视频",
+ "archetype": "listicle",
+ "structure_pattern": "反常识/痛点钩子→明确列出3个错误或要点→逐条展开（每条=口播+文字卡+工作镜头）→给出修正建议/金句收尾；槽位：{主题}、{数字N}、{错误1/2/3}、{正确做法}、{角色形象}",
+ "beats": [
+  {
+   "name": "钩子开场",
+   "purpose": "用一句话抛出主题与风险，快速建立观看理由",
+   "script_rule": "用“Three things/数字 + 反常识动词 + 具体对象”的短句直接开场，如“Three things quietly wreck…”",
+   "visual_rule": "角色中近景正对镜头讲话，叠加1-2个关键词；随后切入纯色全屏文字卡强化主题"
+  },
+  {
+   "name": "第一点",
+   "purpose": "提出第1个错误或要点",
+   "script_rule": "用“First, …”开头，一句话讲清，不解释过多背景",
+   "visual_rule": "酒红/深色超大文字卡作转场，再回到角色口播或虚化背景大标题"
+  },
+  {
+   "name": "第二点",
+   "purpose": "提出第2个错误，并用工作场景佐证",
+   "script_rule": "用“Second, …”开头，形成对比结构，如“instead of…”",
+   "visual_rule": "角色口播叠加超大标题，穿插笔记本、触控板、软件界面等俯拍/特写B-roll"
+  },
+  {
+   "name": "第三点",
+   "purpose": "提出第3个错误，保持节奏",
+   "script_rule": "用“Third, …”开头，句子短促明确；可插入单个词的黑底文字卡制造停顿",
+   "visual_rule": "回到角色中近景，穿插黑底单词卡，再切回角色"
+  },
+  {
+   "name": "修正建议/收尾",
+   "purpose": "给出可执行答案并形成记忆点",
+   "script_rule": "用祈使句并列给出3个动作或最终建议，结尾落在最后一个关键词上",
+   "visual_rule": "角色继续对镜讲述，穿插电脑/桌面工作特写，最后以角色中近景和关键词收束"
+  }
+ ],
+ "script_rules": [
+  "总文案控制在35-50个英文词，适配18-20秒短视频",
+  "必须是清晰的数字清单：钩子含Three things，主体用First/Second/Third",
+  "每一点只讲一句话，句式短、信息密度高，避免长从句",
+  "语气平静、客观、笃定，像内行在指出常见错误",
+  "优先使用具体名词和动作，如seats、workflow、customize、test、configure",
+  "结尾用3个并列祈使句给解决方案，形成“问题—纠正”闭环",
+  "不使用夸张口头禅、提问互动或明确关注/点赞CTA",
+  "逐词字幕只显示当前朗读词或短语，文字卡可显示完整关键词组"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 19,
+ "editing": {
+  "avg_shot_s": 1.7,
+  "cut_rule": "在语音关键词、序号和句间停顿处快速切镜；口播、纯色文字卡、工作特写交替出现",
+  "transitions": "以硬切为主；用全屏纯色文字卡和虚化人物大标题承担转场与强调功能"
+ },
+ "camera": "以固定中近景平视口播为骨架；B-roll多用俯拍/顶拍手部、笔记本、键盘、触控板和屏幕特写；少量轻微推镜或虚化处理，整体运镜克制",
+ "character_usage": "角色约占55%-65%，主要为中近景、坐姿、正对镜头讲话；可手持小型设备或麦克风，不强制换装；同一场景反复出现以保证一致性，其余画面为无脸工作B-roll和文字卡",
+ "settings": [
+  "室内办公桌或居家办公位",
+  "灰绿/深色墙面配简约装饰画",
+  "笔记本电脑、键盘、触控板、咖啡杯等工作台细节",
+  "抽象纯色背景的文字卡空间"
+ ],
+ "lighting_palette": "柔和侧前方正面光，低饱和冷调，背景偏暗，明暗对比明显；文字卡使用红、黑、深酒红等纯色平面背景，配白、米白或橙黄粗体字",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线粗体，通常无描边、无底板；位置在画面中下部或人物胸前；文字卡使用超大号居中粗体；无emoji",
+  "density": "口播画面每屏1-3个词或1个短词组；文字卡每屏1个关键词或1个短句"
+ },
+ "graphics": {
+  "present": true,
+  "style": "全屏纯色文字卡、黑底单词卡、酒红色超大词卡、虚化人物上的居中大标题；在序号、转折、关键词和句间停顿处出现"
+ },
+ "audio": {
+  "voice": "成年人口播，平静客观、语速中等，发音清晰；角色性别可随用户角色替换",
+  "music": "轻微ambient或低存在感电子/器乐背景音乐，不压人声",
+  "sfx": "无明显音效，主要依靠硬切和文字卡节奏"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 keyframe, {character} sitting at a desk in {setting}, looking directly into camera, {action}, muted cool-toned soft side-front lighting, shallow depth of field, realistic cinematic business creator style, dark understated background",
+  "video": "Medium close-up, eye-level static shot, {character} speaking directly to camera with calm confident expression while saying \"{line}\", holding a small device near the chest, subtle natural gesture, soft side-front light, desaturated cool indoor palette, realistic vertical video, stable framing",
+  "negative": "cartoon, anime, exaggerated acting, chaotic camera movement, wide distortion, heavy filters, unreadable subtitles, cluttered background, extra fingers, distorted hands, watermark, logo, low resolution, oversaturated colors"
+ },
+ "higgsfield_transfer": "保留口播骨架、逐词字幕、纯色文字卡、工作B-roll和三点清单节奏；替换角色、话题、场景与时长，压缩原片叙事。",
+ "difficulty": "medium",
+ "_id": "community-b7411177",
+ "_kind": "presets",
+ "_source": {
+  "title": "Business Tips Montage",
+  "title_zh": "Business 技巧蒙太奇",
+  "description": "A presenter shares business advice punctuated by bold text cards and cinematic shots of someone working.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 76.8s, 34 镜, 平均 2.26s/镜, 25.8 切/分",
+  "generated": "600x1066, 18.8s, 11 镜, 平均 1.7s/镜, 32.0 切/分"
+ },
+ "_preset": {
+  "title": "Business Tips Montage",
+  "title_zh": "Business 技巧蒙太奇",
+  "description": "A presenter shares business advice punctuated by bold text cards and cinematic shots of someone working.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 21,
+  "has_script": true
+ }
+}

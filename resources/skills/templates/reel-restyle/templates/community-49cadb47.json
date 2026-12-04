@@ -1,0 +1,100 @@
+{
+ "format": "第一人称POV视角的真人角色扮演短剧：单一角色对镜独白，用固定标题字幕营造‘你正在经历某场景’的代入感",
+ "archetype": "skit",
+ "structure_pattern": "POV情境钩子（标题+角色俯身对镜开场）→ 角色以专业/权威口吻发出连续指令并故作轻松安抚→ 抛出一个‘自制偏方’式的荒诞建议→ 结尾突然反转/惊呼推翻前文。槽位：{场景身份}、{指令动作}、{安抚话术}、{荒诞偏方}、{反转发现}",
+ "beats": [
+  {
+   "name": "POV开场指令",
+   "purpose": "用第一人称视角和连续指令立刻把观众置于患者/被支配者位置，建立情境",
+   "script_rule": "短促祈使句连发，逐步加码（再大一点/还要/别动），结尾给虚假肯定",
+   "visual_rule": "近景、角色俯身正对镜头、嘴巴张开像在对患者说话，背景为诊疗室"
+  },
+  {
+   "name": "诊断与安抚",
+   "purpose": "制造小问题但强调不严重，再引出解决方案，形成节奏",
+   "script_rule": "先轻描淡写报问题（位置+程度），再说需要某个处理，语气随意自信",
+   "visual_rule": "保持近景主观视角，角色持续对镜头表演，神情略带夸张"
+  },
+  {
+   "name": "荒诞偏方展开",
+   "purpose": "用‘自制/私房’式不合规建议制造幽默核心，三连短语收尾",
+   "script_rule": "让角色放松，宣称是‘自家秘方’，用‘小X+大Y+零Z’式三段排比",
+   "visual_rule": "近景固定，角色对镜独白，靠表情和语气承担喜剧"
+  },
+  {
+   "name": "反转惊呼",
+   "purpose": "以突然发现自己搞错了收尾，制造笑点和记忆点",
+   "script_rule": "短促惊呼+否定+揭晓‘那根本不是XX’，语气从冷静转为慌乱",
+   "visual_rule": "切中景仰拍（患者躺卧视角），角色在手术灯下仰头看镜头，眉头微蹙、嘴微张，放大压迫感"
+  }
+ ],
+ "script_rules": [
+  "全程第二人称/对患者直接说话，法语口语（魁北克腔），短句为主",
+  "开头用连续递进的祈使指令（plus grand… encore… bouge pas）",
+  "中段先淡化问题（Rien de dramatique）再引出处理",
+  "必须包含一个‘maison/mon truc’式私房偏方，配三段式排比口诀",
+  "结尾用Ah! Ah non!式惊呼反转，推翻前文诊断",
+  "无CTA、无清单编号、无提问互动，纯角色扮演独白"
+ ],
+ "words_per_minute": 125,
+ "target_duration_s": 21.7,
+ "editing": {
+  "avg_shot_s": 10.83,
+  "cut_rule": "极简切镜，前段一镜到底承载全部独白，仅在结尾反转处切一次仰拍反应镜",
+  "transitions": "硬切，无特效转场"
+ },
+ "camera": "以近景主观POV固定机位为主（角色俯身对镜头），结尾切中景仰拍（躺卧视角）固定机位；不运镜或仅轻微手持",
+ "character_usage": "单一角色全程出镜（约100%），以近景为主，全程对镜头/患者说话；不换装、不换场景，仅靠机位高低变化切换视角",
+ "settings": [
+  "牙科诊疗室（手术灯、诊疗设备、金属置物架、米色墙面）"
+ ],
+ "lighting_palette": "牙科手术灯/大型柔光箱提供明亮柔和的顶前方主光，中性偏冷到冷白色温，面部受光均匀，结尾顶光强烈、灯体高亮形成压迫感",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "粗体无衬线白色大字、黑色粗描边/阴影，画面上方居中，全程固定同一句POV标题，无逐词高亮、无emoji",
+  "density": "每屏仅1个标题短语（POV : Tu vas chez…），口播内容不上字幕"
+ },
+ "graphics": {
+  "present": true,
+  "style": "成片仅保留POV标题文字；原片另有手机录制UI（状态栏、录制红点、社交互动图标、底部账号信息、低电量弹窗），成片中基本去除"
+ },
+ "audio": {
+  "voice": "成年男性，魁北克法语，随意自信的角色扮演口吻，语速中等，结尾转为惊呼慌乱",
+  "music": "无配乐",
+  "sfx": "成片无音效（原爆款含尖叫、吞咽、喷雾声，可按需增强喜剧）"
+ },
+ "prompt_snippets": {
+  "keyframe": "Close-up POV shot, {character} leaning in toward camera, mouth open mid-speech, wearing scrubs, in {setting} with dental lamp and equipment, bright soft frontal key light, neutral-cool color, realistic live action, vertical 9:16",
+  "video": "Close-up subjective static shot of {character} speaking directly to camera as if to a patient, delivering the line “{line}”, expressive comedic acting, leaning forward, bright soft dental lamp from above-front, neutral-cool tones, realistic handheld live action, vertical 9:16; final beat cuts to low-angle medium shot from lying patient POV under large grid dental lamp, character looking down concerned",
+  "negative": "cartoon, 3d render, multiple characters, scene changes, wardrobe changes, fast cuts, kinetic transitions, word-by-word karaoke captions, emojis, warm color grade, background music, camera shake"
+ },
+ "higgsfield_transfer": "保留POV视角、固定标题字幕、冷白手术灯、近景对镜独白与结尾仰拍；改为刷手服牙医形象、按新topic重写法语独白，镜头由3个减为2个，去除手机UI与音效。",
+ "difficulty": "easy — 单角色单场景固定机位，难点在角色对镜的喜剧表演节奏、魁北克法语口型与结尾反转的自然衔接。",
+ "_id": "community-49cadb47",
+ "_kind": "presets",
+ "_source": {
+  "title": "Dentist Monologue",
+  "title_zh": "牙医独白",
+  "description": "Recreate a point-of-view scene of a man in scrubs performing a humorous dental examination and monologue directly to the camera.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "1206x2622, 21.0s, 3 镜, 平均 7.01s/镜, 5.7 切/分",
+  "generated": "600x1066, 21.7s, 2 镜, 平均 10.83s/镜, 2.8 切/分"
+ },
+ "_preset": {
+  "title": "Dentist Monologue",
+  "title_zh": "牙医独白",
+  "description": "Recreate a point-of-view scene of a man in scrubs performing a humorous dental examination and monologue directly to the camera.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 17,
+  "has_script": true
+ }
+}

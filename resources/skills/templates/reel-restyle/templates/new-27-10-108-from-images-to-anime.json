@@ -1,0 +1,142 @@
+{
+ "format": "真人口播+逐词字幕+屏幕录制/成片案例穿插 的三步式AI创作教程短视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "万能想象钩子→创作者自我介绍并展示爆款成果→承诺结尾给资料→强调分为3步且细节决定质量→步骤1生成多角度角色参考→步骤2加入场景/主体参考并生成第二段→步骤3剪辑拼接与调色→发布并评论关键词领取资料→关注CTA。可替换槽位：{topic}、{tool}、{character}、{reference_assets}、{final_scene}、{cta_keyword}、{free_assets}",
+ "beats": [
+  {
+   "name": "想象钩子",
+   "purpose": "用“任何想象都能创造/画出来”快速建立可能性，吸引创作类用户停留",
+   "script_rule": "一句短而绝对的口号，采用第二人称，直接把观众愿望与创作结果连接；不解释背景。",
+   "visual_rule": "角色正面近景或强风格化角色镜头，直视镜头，背景可暗调并带主题氛围；字幕压屏。"
+  },
+  {
+   "name": "自我介绍与成果展示",
+   "purpose": "建立可信身份并立刻展示最终爆款效果",
+   "script_rule": "用口语化招呼介绍自己，说明“我将展示我如何做出这个病毒式{topic}”，必须提到工具或方法。",
+   "visual_rule": "创作者对镜头说话，随后切到最终成片案例/网页卡片/作品画面，形成结果证明。"
+  },
+  {
+   "name": "资料承诺",
+   "purpose": "用可领取的提示词、笔刷、文件或素材提高完播率",
+   "script_rule": "明确“在结尾/评论后”发送{free_assets}，并强调观众可用自己的脸或角色复刻。",
+   "visual_rule": "回到口播，配合文件、链接、素材包或界面的图形暗示。"
+  },
+  {
+   "name": "三步总览",
+   "purpose": "降低学习门槛并建立清晰预期",
+   "script_rule": "一句话说明拆成3步，加入“质量在细节里”之类的品质主张。",
+   "visual_rule": "创作者近景讲解，可出现大号数字或步骤图形。"
+  },
+  {
+   "name": "步骤1：角色参考",
+   "purpose": "让AI理解角色长相，保证多角度一致性",
+   "script_rule": "用命令句说明打开{tool}，上传自拍/角色图，生成多个角度的脸部或角色参考；说明用途。",
+   "visual_rule": "屏幕录制展示上传图片、提示词框、模型按钮；穿插创作者讲解和悬浮参考板。"
+  },
+  {
+   "name": "步骤2：场景/主体生成",
+   "purpose": "在角色一致的基础上加入服装、道具、场景、关键主体和动作参考",
+   "script_rule": "列出新增参考素材，强调顺序正确；粘贴提示词并生成，语气保持简单直接。",
+   "visual_rule": "软件界面特写、绿色生成按钮、参考缩略图、Elements/模型栏；可悬浮角色三视图和场景图。"
+  },
+  {
+   "name": "步骤3：剪辑整合",
+   "purpose": "告诉观众如何把多段AI视频拼成完整作品",
+   "script_rule": "说明使用任意剪辑软件，上传两段素材、拼接、修剪首尾、加噪点和调色，最后渲染。",
+   "visual_rule": "横向分屏或画中画：上半部分剪辑时间线，下半部分创作者操作电脑。"
+  },
+  {
+   "name": "成果与发布",
+   "purpose": "展示最终风格化画面并推动模仿发布",
+   "script_rule": "用轻松口吻说渲染完成、发布并标记作者；展示最有记忆点的{final_scene}。",
+   "visual_rule": "切到户外/奇幻/动漫成片镜头，角色与龙、战斗、变身等核心视觉同框。"
+  },
+  {
+   "name": "评论与关注CTA",
+   "purpose": "获取互动和粉丝转化",
+   "script_rule": "让观众评论固定关键词以领取链接、教程、提示词和素材；最后一句引导关注。",
+   "visual_rule": "超大红色关键词压屏，随后回到创作者正面近景，麦克风入画。"
+  }
+ ],
+ "script_rules": [
+  "全程第二人称you/a gente式教学口吻，像朋友快速带做，不像正式课程",
+  "句子短，平均8-14个英文词；每句只讲一个动作",
+  "结构必须显式编号：Step one / Step two / Step three",
+  "先展示结果，再讲步骤；开头3秒内给出想象成真的承诺",
+  "频繁使用动作动词：open、upload、paste、generate、cut、drag、render、post",
+  "专业名词要具体：网站、模型、按钮、参考图、提示词、剪辑软件、color grading",
+  "每一步都遵循“做什么→上传什么→粘贴什么→点哪里→得到什么”",
+  "用“quality is in the details”强化可信度，但不要解释过多原理",
+  "必须承诺可领取资料：prompts、brushes、files、link、tutorial、support files",
+  "结尾必须有双重CTA：评论关键词领取资料＋关注获取更多",
+  "口播可省略完整语法，允许Yo、Here’s how、and then等口语连接",
+  "避免长旁白堆叠，单句信息密度高但步骤数量控制在3步"
+ ],
+ "words_per_minute": 155,
+ "target_duration_s": 80,
+ "editing": {
+  "avg_shot_s": 3.1,
+  "cut_rule": "口播句切、操作步骤切、界面反馈切；原爆款约3秒一切，Higgsfield成片因素材不足形成长段，但模板应恢复快节奏；每个关键动作至少给一个屏幕特写。",
+  "transitions": "whoosh呼啸转场、界面弹窗切入、口播到屏幕录制硬切、画中画/分屏、关键词图形压屏；成果镜头可做快速风格化切换"
+ },
+ "camera": "以中近景和近景为主，创作者平视镜头、固定机位；屏幕内容用俯拍或斜拍特写，浅景深；展示成果时可用手持自拍感、中景和大远景；运镜仅轻微推近，整体以固定镜头加后期缩放为主。",
+ "character_usage": "创作者/角色约占60%-70%，主要为中近景正对镜头说话；屏幕录制和界面占20%-30%；最终成果角色占10%-20%。角色可在现实工作室、生成图和动漫/奇幻成片中重复出现，通过服装、帽子、眼镜、道具保持识别；允许换装成盔甲或动漫风格，但核心面部特征一致。",
+ "settings": [
+  "夜间个人工作室/直播间",
+  "桌面麦克风、键盘、鼠标、便签、绿桌垫",
+  "暖光置物架和绿植背景",
+  "AI图像/视频生成网页与暗色软件界面",
+  "剪辑软件时间线界面",
+  "阴天草地、荒野、苔原或奇幻山坡",
+  "动漫化场景与巨龙/战斗等最终成果场景"
+ ],
+ "lighting_palette": "实拍以暖橙色侧逆光/背景光混合冷绿色环境反光，暗背景、强氛围、柔和面部光；屏幕录制为冷白、荧光绿和黑色高对比；成果段采用阴天柔和散射光或动漫化冷调，关键奇幻元素可用橙色发光点缀。",
+ "medium": "混合：真人实拍口播、电脑/手机屏幕录制、AI生成图像、AI生成视频、少量3D/动漫合成与剪辑软件界面",
+ "captions": {
+  "present": true,
+  "style": "粗体无衬线字幕，通常白色；关键词用红色或超大号强调；居中或在人物胸前，少数字带阴影；不使用复杂描边或emoji；成片转写未体现逐词高亮，但原模板适合逐词弹出。",
+  "density": "每屏2-5个词，短词组随口播快速出现；CTA关键词可独占屏幕"
+ },
+ "graphics": {
+  "present": true,
+  "style": "网页卡片、软件弹窗、参考头像缩略图、模型按钮、悬浮角色三视图、画中画、横向分屏、巨型红色步骤数字和CTA关键词；图形主要在工具操作、步骤转场和结尾互动时出现。"
+ },
+ "audio": {
+  "voice": "青年男性，能量高、语速快、亲切自信，旁白/近景口播均可；英语版本可带街头感开场，但整体保持清晰教学。",
+  "music": "快节奏upbeat电子或电子/嘻哈背景音乐，节奏鲜明但不压人声。",
+  "sfx": "whoosh转场、数字界面点击/提示音、生成按钮反馈、少量绘画笔触或魔法音效；口播教程不宜过密。"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 reference sheet of {character}, multiple angles and consistent facial features, {setting}, {action}, anime-inspired cinematic look, detailed costume, neutral soft lighting, clean background, high consistency, character turnaround, front view, side view, back view, sharp focus",
+  "video": "Vertical 9:16 {shot_size} shot of {character} in {setting}, {action}, speaking line implied: {line}, looking at camera, subtle handheld selfie camera, slow push-in, natural expressive body language, cinematic anime style, warm rim light with cool green ambient shadows, detailed background, smooth motion, consistent face and outfit",
+  "negative": "lowres, blurry, distorted face, inconsistent identity, extra fingers, bad hands, deformed hands, duplicated limbs, warped eyes, text artifacts, watermark, logo, oversaturated, flickering, jittery motion, broken anatomy, messy background, wrong outfit, sudden character change"
+ },
+ "higgsfield_transfer": "保留万能想象钩子、青年快节奏口播、三步教程、资料承诺和步骤1；改成英语手绘动漫语境，但缺失屏幕演示、后两步、成果展示与完整CTA。",
+ "difficulty": "medium — 难点是同一角色多角度一致性、真人到动漫风格统一、参考图顺序、多段动作衔接，以及口播与屏幕录制的快节奏匹配。",
+ "_id": "new-27-10-108-from-images-to-anime",
+ "_kind": "presets",
+ "_source": {
+  "title": "From Images to Anime",
+  "title_zh": "从图像到动漫",
+  "description": "An AI video creation tutorial that mixes presenter footage with anime scenes.",
+  "views": 22953,
+  "likes": 1115,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 96.6s, 31 镜, 平均 3.12s/镜, 18.6 切/分",
+  "generated": "600x1066, 81.2s, 10 镜, 平均 8.12s/镜, 6.7 切/分"
+ },
+ "_preset": {
+  "title": "From Images to Anime",
+  "title_zh": "从图像到动漫",
+  "description": "An AI video creation tutorial that mixes presenter footage with anime scenes.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 22953,
+  "likes": 1115,
+  "recreates": 6,
+  "duration_seconds": 81.168,
+  "has_script": false
+ }
+}

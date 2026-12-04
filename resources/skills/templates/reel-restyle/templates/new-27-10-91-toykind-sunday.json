@@ -1,0 +1,118 @@
+{
+ "format": "真人日常vlog开场+产品操作演示+3D玩具化结果展示+真人口播CTA 的风格转换广告短片",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "角色日常钩子→吐槽日常无聊→提出玩具化愿望→展示实拍片段→打开产品上传素材并选择风格→生成多个3D玩具版本→玩具世界治愈成片→真人口播评论CTA。槽位：{主角}、{宠物/伙伴}、{城市地点}、{周日活动}、{产品名}、{风格名}、{评论关键词}。",
+ "beats": [
+  {
+   "name": "角色与日常建立",
+   "purpose": "快速介绍主角和伙伴，建立真实生活语境",
+   "script_rule": "用“This is {角色}, and this is {伙伴}.”直接介绍，再接一个重复日常事实。",
+   "visual_rule": "真实室内中近景，角色与伙伴同框，做安静生活动作，如看书、陪伴、喝咖啡。"
+  },
+  {
+   "name": "日常厌倦与愿望",
+   "purpose": "制造轻冲突，引出风格转换需求",
+   "script_rule": "先用短句指出重复/无聊，再用祈使句提出“变成玩具世界”。",
+   "visual_rule": "切换到更开阔的城市生活场景，角色与伙伴互动，手持中景，情绪活泼。"
+  },
+  {
+   "name": "风格预览与决定",
+   "purpose": "用Like this/or this暗示可选风格，并宣布开始生成",
+   "script_rule": "短句提问或选择，随后“Okay, let's build...”承接。",
+   "visual_rule": "延续同一实拍活动，可用动作衔接镜头和轻微角度变化，不做复杂转场。"
+  },
+  {
+   "name": "产品操作演示",
+   "purpose": "说明上传片段、添加参考、选择风格的核心流程",
+   "script_rule": "一句串联完整操作：打开产品→上传视频→添加角色/场景参考→选择玩具风格。",
+   "visual_rule": "屏幕录制或混合界面，磨砂上传窗口、虚线上传框、素材缩略图、品牌标识，背景虚化实拍。"
+  },
+  {
+   "name": "玩具化结果",
+   "purpose": "展示生成后的3D玩具角色和理想生活场景",
+   "script_rule": "先说生成多个版本，再用“their little {day/event} came to life”完成情绪落点。",
+   "visual_rule": "固定3D全景，角色比例可爱、材质像塑胶/黏土玩具，展示2个左右生活场景。"
+  },
+  {
+   "name": "真人CTA",
+   "purpose": "回到真人增强可信感，引导评论获取链接",
+   "script_rule": "提问用户是否也想转换，再明确“Comment {keyword}.”。",
+   "visual_rule": "真人中近景对镜头说话，怀抱伙伴或靠近镜头，顶部品牌名，下方Comment关键词。"
+  }
+ ],
+ "script_rules": [
+  "英文口播，句子短，多用8-14词简单句",
+  "整体为第二人称广告感与第三人称故事混合，主角段用第三人称，CTA直接对观众说",
+  "语气轻松、俏皮、温暖，避免复杂技术术语",
+  "必须包含明确流程三步：上传clip、添加角色/场景参考、选择风格",
+  "必须出现一次“Like this, or this.”式风格选择句",
+  "结尾必须是评论关键词CTA，格式为Comment + 单个英文关键词",
+  "品牌名只在操作段和结尾露出，不密集重复",
+  "情绪从普通日常→无聊→兴奋→治愈→行动"
+ ],
+ "words_per_minute": 105,
+ "target_duration_s": 42,
+ "editing": {
+  "avg_shot_s": 5.96,
+  "cut_rule": "前段按叙事动作和台词切，产品段用一个较长界面镜头承载完整操作，3D结果段每个场景停留3-5秒，结尾固定真人CTA。",
+  "transitions": "实拍到界面用虚化/弹出界面，界面到3D用直接风格切换或轻微whoosh，3D回真人用直接切回。"
+ },
+ "camera": "以中景和中近景为主，少量全景展示3D玩具世界；实拍开场固定，生活段手持轻微晃动，界面和3D结果固定平视；机位基本保持眼平，偶用轻微低角度增强阳光感。",
+ "character_usage": "角色约占全片90%以上，真人与3D玩具版本均需保持同一发型、服装配色和伙伴特征；主要为中景/中近景，结尾对镜头说话；不频繁换装，主要在室内、露台、厨房等场景间切换。",
+ "settings": [
+  "温暖公寓客厅",
+  "城市屋顶露台",
+  "明亮公寓厨房",
+  "产品上传界面",
+  "白砖墙与拱形窗的纽约公寓"
+ ],
+ "lighting_palette": "实拍采用自然窗光和金色日光，暖棕、砖红、灰绿、米色调；3D段保持柔和暖阳、明亮干净、轻微玩具棚拍感；界面段为冷白UI光叠加暖色虚化背景。",
+ "medium": "混合：真人实拍+屏幕界面+3D玩具化动画",
+ "captions": {
+  "present": true,
+  "style": "白色衬线字体，常混斜体与常规体；字号大，局部文字可被人物遮挡；无明显描边或仅轻微阴影；位置以上方居中、下方居中为主；无emoji。",
+  "density": "每屏2-5个词，只显示关键词或短句，不做逐词高亮。"
+ },
+ "graphics": {
+  "present": true,
+  "style": "产品界面采用半透明磨砂窗口、蓝色文件夹图标、虚线上传框、照片缩略图和品牌标识；3D段不额外涂鸦；结尾仅品牌名与Comment文字。图形主要出现在上传操作段。"
+ },
+ "audio": {
+  "voice": "年轻活泼女声主旁白，语速中等偏快；可加入低沉轻松男声或角色本人结尾口播；英语发音清晰。",
+  "music": "轻快、俏皮、积极的电子/流行背景音乐，带卡通感但不过度幼稚。",
+  "sfx": "转场whoosh、界面点击、素材弹出pop声，数量少且短促。"
+ },
+ "prompt_snippets": {
+  "keyframe": "{character} as a charming 3D toy figurine, preserving the same hairstyle, outfit colors and facial identity, with {companion}, in a cozy miniature {setting}, playful toy-world aesthetic, soft plastic and vinyl textures, rounded shapes, warm sunlight, highly detailed diorama, vertical composition, {action}",
+  "video": "Medium shot, eye-level camera, {character} in a cozy miniature toy version of {setting}, {action}, expressive cheerful performance, subtle natural movement, soft golden daylight, gentle handheld or locked-off camera, polished 3D animation, toy-like materials, warm cinematic color. Scene line: {line}",
+  "negative": "avoid realistic human skin, horror, distorted face, extra limbs, inconsistent character identity, unlicensed logos, messy text, dark moody lighting, violent action, low-resolution textures, watermark, deformed dog, oversaturated colors"
+ },
+ "higgsfield_transfer": "保留日常钩子、嫌无聊、上传参考选风格、生成版本、结尾评论CTA；把2D动画改为3D玩具风，压缩镜头并强化人宠陪伴。",
+ "difficulty": "medium — 难点是真人与3D玩具版角色/狗的一致性、界面拟真，以及3D段自然表演和材质风格统一。",
+ "_id": "new-27-10-91-toykind-sunday",
+ "_kind": "presets",
+ "_source": {
+  "title": "Toykind Sunday",
+  "title_zh": "玩具世界的周日",
+  "description": "An everyday city vlog transformed into a miniature toy world.",
+  "views": 13473,
+  "likes": 3,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 44.0s, 14 镜, 平均 3.14s/镜, 17.7 切/分",
+  "generated": "600x1066, 41.7s, 7 镜, 平均 5.96s/镜, 8.6 切/分"
+ },
+ "_preset": {
+  "title": "Toykind Sunday",
+  "title_zh": "玩具世界的周日",
+  "description": "An everyday city vlog transformed into a miniature toy world.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 13473,
+  "likes": 3,
+  "recreates": 5,
+  "duration_seconds": 41.71,
+  "has_script": false
+ }
+}

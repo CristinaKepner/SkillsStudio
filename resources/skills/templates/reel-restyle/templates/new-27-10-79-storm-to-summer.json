@@ -1,0 +1,104 @@
+{
+ "format": "真人口播钩子+手机/软件界面实操录屏 的快节奏电影感转场教程短视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "挑战身份钩子→拍摄准备→素材拍摄→剪辑合成→最终效果展示→评论关键词CTA；槽位：挑战天数、工具/软件名、转场主题、拍摄对象/门/场景、评论关键词",
+ "beats": [
+  {
+   "name": "钩子与主题",
+   "purpose": "用人物思考表情和HOW TO DO THIS标题建立教程期待",
+   "script_rule": "用“Day X of my 30-day challenge”开场，一句话说明挑战目标、设备、时长和低成本卖点",
+   "visual_rule": "中近景固定拍角色托腮/皱眉思考，中段嵌入最终效果或关键操作画中画，右侧放HOW TO DO THIS粗体标题"
+  },
+  {
+   "name": "准备与拍摄",
+   "purpose": "交代相机设置和必须拍到的素材",
+   "script_rule": "连续祈使句：打开相机、锁定焦点、设置帧率；再说明夜景、主体动作、广角和特写各拍一条",
+   "visual_rule": "手机相机取景器UI套在实拍素材上，显示24 FPS、VIDEO模式、网格、对焦框、录制按钮和步骤标签"
+  },
+  {
+   "name": "剪辑与遮罩",
+   "purpose": "演示核心转场制作逻辑",
+   "script_rule": "按顺序说明导入、对齐、抓帧、补拍晴天镜头、遮罩、关键帧，最后用一句画面化语言强调新世界进入",
+   "visual_rule": "剪辑软件录屏风格，时间轴分SUN/NIGHT图层，荧光绿遮罩框跟随门口，关键帧菱形和进度条同步出现"
+  },
+  {
+   "name": "效果与CTA",
+   "purpose": "展示完成镜头并引导评论领取完整清单",
+   "script_rule": "先用一句短结果句命名转场效果，再用“Comment + 关键词 + and I'll send you…”索取资源",
+   "visual_rule": "最终晴天远景悬浮成圆角视频卡片，黑底中央配荧光绿发光大关键词"
+  }
+ ],
+ "script_rules": [
+  "全程英语旁白，年轻男性，自信、直接、语速快",
+  "句子以祈使句为主，每句只给一个操作，避免解释原理",
+  "开头必须包含“Day X of my 30-day challenge”和“under 20 minutes, the cheapest way possible”类低成本承诺",
+  "步骤按真实操作顺序编号推进，常用Then承接",
+  "用具体数字增强可执行性，如24 frames、one wide、one close",
+  "结尾CTA固定为“Comment + 关键词 + and I'll send you the whole…”",
+  "总口播约45秒，留1-2秒给最终效果和音效"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 52.5,
+ "editing": {
+  "avg_shot_s": 13.13,
+  "cut_rule": "按教程步骤切镜：钩子、拍摄、剪辑、最终CTA四段；界面内用进度条和步骤胶囊强化节点",
+  "transitions": "画中画嵌入、UI界面切换、开门匹配剪辑、切点闪光、雨声到晴天的声音转场"
+ },
+ "camera": "以固定机位、平视、中近景和中景为主；最终效果用固定远景；素材内部保持手机手持行走感，外层包装镜头不运镜",
+ "character_usage": "角色约占全片三分之二：开头中近景思考但不对镜头说话，后续以后背影执行拍摄和剪辑；同一服装造型跨夜景与晴天保持连续性，不换装",
+ "settings": [
+  "木质墙面复古室内",
+  "夜晚砖墙窄巷和门前",
+  "手机相机/剪辑软件UI界面",
+  "黄金时刻金色麦田或开阔晴天外景"
+ ],
+ "lighting_palette": "室内暖黄混合绿色人工光；夜景为冷蓝低调光和暗部；软件界面深黑底配荧光绿高亮；晴天使用强烈金色逆光、镜头光晕和轮廓光",
+ "medium": "混合：真人实拍、手机相机UI包装、剪辑软件录屏风格动态图形、最终实拍加后期图形",
+ "captions": {
+  "present": true,
+  "style": "白色或荧光绿圆润粗体无衬线/手写风关键词，黑底荧光绿圆角标签，无描边或轻投影；界面文字大写，CTA关键词超大发光",
+  "density": "每屏约4-10个英文词，步骤标签和关键参数以短词形式出现"
+ },
+ "graphics": {
+  "present": true,
+  "style": "深色科技UI、荧光绿步骤胶囊、进度条、手机取景网格、对焦框、时间轴、图层标签、遮罩框、关键帧菱形、圆角悬浮视频卡片；主要在操作步骤和CTA出现"
+ },
+ "audio": {
+  "voice": "年轻男性单人英语旁白，自信、有活力、节奏快",
+  "music": "可无明显配乐或使用低调戏剧化电影感背景音乐，不能压过旁白",
+  "sfx": "根据主题使用雨声、雷声、开门声、闪光声和数字界面音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "vertical cinematic reference frame, {character}, {setting}, {action}, matching wardrobe and body position, realistic lighting, shallow depth of field, high detail, 9:16",
+  "video": "medium or wide static shot, eye level, {character}, {line}, natural performance, stable framing, realistic cinematic lighting, coherent wardrobe, vertical 9:16, 24fps look",
+  "negative": "different face, changed outfit, extra limbs, distorted hands, unstable identity, warped door, flickering mask, text errors, watermark, logo, oversaturated cartoon look, shaky camera"
+ },
+ "higgsfield_transfer": "保留挑战钩子、快节奏祈使教程、荧光绿UI、步骤录屏和评论CTA；将AI生成僵尸犬改为手机拍摄、遮罩关键帧和开门天气转场。",
+ "difficulty": "medium — 难点在夜景与晴天角色位置、步幅、门口透视匹配，以及遮罩关键帧和闪光节奏对齐。",
+ "_id": "new-27-10-79-storm-to-summer",
+ "_kind": "presets",
+ "_source": {
+  "title": "Storm to Summer",
+  "title_zh": "从暴风雨到夏日",
+  "description": "A practical tutorial for a dramatic weather transition.",
+  "views": 436789,
+  "likes": 14538,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 52.8s, 2 镜, 平均 26.41s/镜, 1.1 切/分",
+  "generated": "600x1066, 52.5s, 4 镜, 平均 13.13s/镜, 3.4 切/分"
+ },
+ "_preset": {
+  "title": "Storm to Summer",
+  "title_zh": "从暴风雨到夏日",
+  "description": "A practical tutorial for a dramatic weather transition.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 436789,
+  "likes": 14538,
+  "recreates": 1,
+  "duration_seconds": 52.522,
+  "has_script": false
+ }
+}

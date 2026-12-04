@@ -1,0 +1,97 @@
+{
+ "format": "角色手持扫码枪对准镜头检测 → 屏幕特写显示结论词 → 角色垂枪面无表情收尾 的三点式旁白短视频",
+ "archetype": "voiceover_story",
+ "structure_pattern": "背景铺垫（{概念}原本的含义/状态）→ 关键转变（某群人/某事件改变了它）→ 温和升华（这是最美好/最有趣之处）；槽位：被检测的核心词、原义、转变主体与行为、收尾评价。屏幕大字固定显示核心结论词。",
+ "beats": [
+  {
+   "name": "钩子：举枪扫描",
+   "purpose": "用角色把发光扫码设备直伸镜头建立检测仪式感，同时旁白交代背景",
+   "script_rule": "用1-2句平静陈述核心词的原本含义或常见认知，句短、信息清楚，如“X used to mean Y.”",
+   "visual_rule": "全景、平视、固定；角色正面站立，右手举发光扫码枪/检测器对准镜头，地面或胸前出现横向红色激光扫描线，灰色棚拍背景"
+  },
+  {
+   "name": "揭示：屏幕结果",
+   "purpose": "用设备屏幕特写给出检测结果，形成论点/笑点锚点",
+   "script_rule": "旁白继续讲转变或定义；屏幕只显示极简结果：可加百分比与核心词，如“100% {word}”，不写长句",
+   "visual_rule": "大特写、平视或微俯、轻推；戴手套/角色手握黑色扫码枪，液晶屏居中显示像素字体结果，浅绿白屏、黑字"
+  },
+  {
+   "name": "收尾：垂枪反应",
+   "purpose": "让角色停止扫描、静止面对镜头，留给观众回味最后一句评价",
+   "script_rule": "用一句温和、反思式金句收尾，表达正面/反讽/释然态度，不设CTA",
+   "visual_rule": "回到全景、平视、固定；同一角色同一服装与灰背景，扫码枪垂在腿侧，红光消失，表情克制或轻微反应"
+  }
+ ],
+ "script_rules": [
+  "总文案3句左右，控制在25-45个英文单词",
+  "第一句讲原义/常识，第二句讲转变，第三句给温和评价",
+  "核心词必须短，适合屏幕大字展示；屏幕文案最多“100% + 核心词”",
+  "使用第三人称或客观旁白，避免叫卖、夸张感叹和互动提问",
+  "语气平静、反思、温和，可有轻微幽默但不大喊",
+  "结尾不要点赞订阅CTA，用观点金句收束",
+  "英文口播约35词以内，适配10秒左右"
+ ],
+ "words_per_minute": 165,
+ "target_duration_s": 10.8,
+ "editing": {
+  "avg_shot_s": 3.6,
+  "cut_rule": "严格3镜：全景扫描→屏幕特写→全景收尾；屏幕揭示处硬切，结尾不再加镜",
+  "transitions": "无特效转场，硬切；屏幕镜头可轻微推进"
+ },
+ "camera": "三镜头固定结构：#1全景/平视/固定，#2大特写/平视或微俯/轻推，#3全景/平视/固定；机位始终正面朝向角色或设备",
+ "character_usage": "同一角色贯穿全片，约80%时长以全景出镜；不换装、不换场景；角色主要面向镜头摆检测姿势，不直接对口播，结尾给克制表情；屏幕特写可只露手",
+ "settings": [
+  "灰色纯色摄影棚背景",
+  "无道具的极简室内棚拍空间",
+  "设备液晶屏近距离特写"
+ ],
+ "lighting_palette": "正面均匀柔和棚拍光，中性偏冷色温，明暗过渡干净；扫码枪红色激光仅第一镜出现，屏幕发出浅绿白冷光，第三镜红光消失",
+ "medium": "混合（角色镜头3D/动画，屏幕特写可做写实或实拍质感）",
+ "captions": {
+  "present": false,
+  "style": "无普通视频字幕；唯一文字是设备屏幕内的像素/液晶字体，黑色字符、浅绿白底色、无描边无底板、居中",
+  "density": "屏幕仅1-3个短词，如100%和核心词"
+ },
+ "graphics": {
+  "present": true,
+  "style": "第一镜出现红色横向激光扫描线，可在设备高度和地面附近；第二镜以液晶屏像素文字作为核心图形；无手绘贴纸、无emoji、无额外信息框"
+ },
+ "audio": {
+  "voice": "年轻至中年女性或中性旁白，平静、反思、温和，语速适中；也可按topic换成低沉平淡单人声，但必须克制",
+  "music": "无配乐或极低存在感，保持干净",
+  "sfx": "原版可加电子提示音、按键点击、衣物摩擦声；Higgsfield版可无音效，若保留则在扫描和屏幕出结果时点一下"
+ },
+ "prompt_snippets": {
+  "keyframe": "full-body 3D cartoon character, {character}, wearing consistent outfit and black gloves, standing in a seamless gray photography studio, holding a black handheld barcode scanner pointed forward toward camera, red horizontal laser scan line across frame, soft frontal lighting, neutral cold color palette, deadpan expression, minimalist clean render",
+  "video": "Wide shot, eye-level, static camera. {character} stands facing camera in a plain gray studio and raises a black handheld scanner with a glowing red laser toward the lens. The voiceover line is: {line}. Keep face calm and restrained, soft frontal studio lighting, neutral cold tones, smooth 3D animation, no camera shake. For the reveal, cut to an extreme close-up of the green-white LCD screen showing black pixel text, with a subtle push-in. Then return to a static wide shot as the character lowers the scanner to their side and the red light disappears.",
+  "negative": "不要换角色或服装，不要复杂背景、户外场景、夸张表情、快速运镜、炫技转场、花字字幕、emoji、长段屏幕文字、多个角色、强烈暖色光、低清晰度、畸形手指、设备融化、文字乱码"
+ },
+ "higgsfield_transfer": "保留三镜结构、灰棚、扫码枪、红线、屏幕结果和垂枪收尾；替换角色外观与文案，屏幕加入Gay，音频改为女性温和旁白，成片更写实。",
+ "difficulty": "medium — 结构简单，但需保持同一角色/服装/设备连贯，屏幕像素文字准确，红线时机和三镜节奏稳定。",
+ "_id": "community-209f6fa5",
+ "_kind": "presets",
+ "_source": {
+  "title": "Scanner Check",
+  "title_zh": "扫描检测",
+  "description": "Character points a scanner forward to reveal a digital screen reading.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 10.1s, 3 镜, 平均 3.37s/镜, 11.9 切/分",
+  "generated": "600x1066, 10.8s, 3 镜, 平均 3.6s/镜, 11.1 切/分"
+ },
+ "_preset": {
+  "title": "Scanner Check",
+  "title_zh": "扫描检测",
+  "description": "Character points a scanner forward to reveal a digital screen reading.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 10,
+  "has_script": true
+ }
+}

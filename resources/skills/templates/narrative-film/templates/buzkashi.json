@@ -1,0 +1,331 @@
+{
+ "logline": "一个男孩处处模仿身为传奇骑手的叔叔，想继承勇气，最终却发现自己继承的是未被言说的恐惧。",
+ "theme": "英雄崇拜与代际创伤；勇气表象下的恐惧；模仿无法真正获得力量；人与马、父名与宿命",
+ "pov": "第一人称男性回忆旁白，男孩成年后回望童年与叔叔、父亲和马背传统",
+ "structure": [
+  {
+   "act": "引子：父亲传奇与代价",
+   "t0": 0,
+   "t1": 52,
+   "beat": "以马眼和旧马具开场，叙述父亲是山谷最好的骑手，自己也曾渴望同样的名声，随后交代父亲只存在于照片中。",
+   "emotion": "宿命、神秘、忧伤"
+  },
+  {
+   "act": "沉默的叔叔",
+   "t0": 52,
+   "t1": 96,
+   "beat": "叔叔从不谈那天发生的事；他被视为最勇敢的人，却总在比赛前独自凝视地平线。",
+   "emotion": "压抑、疑惑、敬畏"
+  },
+  {
+   "act": "模仿与求认可",
+   "t0": 96,
+   "t1": 126,
+   "beat": "男孩提前备水、修补马具，复制叔叔的习惯，却始终没有得到期待中的肯定。",
+   "emotion": "卑微、执拗、失落"
+  },
+  {
+   "act": "驯服：误认的力量",
+   "t0": 126,
+   "t1": 153,
+   "beat": "马不肯屈服，叔叔只是把手放在马脸上静止等待；男孩将这种不动理解为坚强，并亲自尝试。",
+   "emotion": "紧张、温柔、顿悟"
+  },
+  {
+   "act": "赛前仪式",
+   "t0": 153,
+   "t1": 199,
+   "beat": "营地在日出前苏醒，每个人按自己的顺序束装，男孩精确复制叔叔的步骤，以为那是成功秘诀。",
+   "emotion": "专注、仪式感、不安"
+  },
+  {
+   "act": "马背游戏与恐惧显形",
+   "t1": 289,
+   "t0": 199,
+   "beat": "激烈的Buzkashi比赛中马匹相撞、嘶鸣，男孩在边线紧握缰绳，手指发麻，并在骑手间恍惚看见父亲的马。",
+   "emotion": "震撼、恐惧、眩晕"
+  },
+  {
+   "act": "余波：继承恐惧",
+   "t0": 289,
+   "t1": 367.1,
+   "beat": "他闭眼又睁开，马消失；他转向山丘，做出与叔叔相同的动作，意识到自己学会的可能不是勇气。",
+   "emotion": "空茫、悲凉、顿悟"
+  }
+ ],
+ "motifs": [
+  "马眼：宿命、见证、恐惧的镜像",
+  "马具与缰绳：传统、控制、继承的仪式",
+  "地平线：叔叔凝视的未知，也是创伤的方向",
+  "黑白旧照片：父亲神话与破碎记忆",
+  "静止不动：被误认为勇气的压抑与忍耐",
+  "荒原与阴天：孤独、传统压力和无出口的命运"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "男孩/叙述者",
+   "look": "年轻男性，深色短发，穿朴素深色传统上衣，身形清瘦，神情敏感克制，多为逆光侧脸或远景剪影"
+  },
+  {
+   "id": "c2",
+   "role": "叔叔",
+   "look": "年长男性骑手，手掌粗糙、戴戒指，穿厚重深色传统外衣，动作缓慢沉稳，寡言而有压迫感"
+  },
+  {
+   "id": "c3",
+   "role": "父亲（缺席的传奇）",
+   "look": "只存在于黑白旧照片与记忆中，传奇骑手，骑在带大块破碎斑纹的黑马上"
+  },
+  {
+   "id": "c4",
+   "role": "马",
+   "look": "深色马，眼部、缰绳、鞍具和脸部细节突出；沉静、强壮，兼具野性与驯服感"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "黑暗中的马眼与马脸局部空间，低调硬光，像记忆或梦境"
+  },
+  {
+   "id": "l2",
+   "desc": "昏暗室内/马厩，皮革鞍具、缰绳、金属扣和旧物堆叠"
+  },
+  {
+   "id": "l3",
+   "desc": "明亮窗光前的室内，人物以冷色逆光半剪影出现"
+  },
+  {
+   "id": "l4",
+   "desc": "雾气弥漫的户外备马区域，灰白散射光"
+  },
+  {
+   "id": "l5",
+   "desc": "阴天辽阔荒原或草原，视野空旷，风声明显"
+  },
+  {
+   "id": "l6",
+   "desc": "日出前的骑手营地，绳索、鞍毯、马具和人群忙碌"
+  },
+  {
+   "id": "l7",
+   "desc": "Buzkashi比赛场地，马匹冲撞、尘土飞扬、歌声与人声交织"
+  },
+  {
+   "id": "l8",
+   "desc": "黄昏或黎明的广阔荒野，人物与马面向远山和低垂云层"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，16:9 横画幅",
+  "medium": "写实实拍感，粗粝纪录片式叙事短片质感",
+  "lighting": "以低调硬光、强逆光半剪影、阴天散射光和黄昏弱光为主；大量黑色阴影与局部高光",
+  "palette": "黑白/低饱和灰褐影调，黑色、灰白、暗棕色为主，仅金色电影节标识作为点缀",
+  "lens": "中长焦特写与远景静观结合；特写浅景深突出马眼、皮革和手部，远景大景深收纳荒原",
+  "texture": "明显胶片颗粒、低照度噪点、黑白灰层次、旧照片质感和轻微手持粗粝感"
+ },
+ "editing": {
+  "avg_shot_s": 36.71,
+  "rhythm": "极慢节奏、长镜头凝视；前半以静态特写累积悬念，后半用少量比赛声音制造心理冲击",
+  "transitions": "以物件和视线匹配转场：马眼—马具—人物侧脸—手部—马；开场与结尾马眼、地平线形成首尾呼应"
+ },
+ "sound": {
+  "narration": "单一第一人称男性旁白，低沉、缓慢、怀旧、内省，像多年后坦白秘密",
+  "music": "原声吉他、低沉弦乐拨奏和传统民谣吟唱，整体忧郁苍凉；部分段落留白",
+  "sfx": "马嘶、马蹄、缰绳与皮革摩擦、营地环境、风声、鸟叫、纸张翻动、马匹碰撞和骑手呼喊"
+ },
+ "production_guess": "Nano Banana Pro占比最高，主要用于生成统一角色、马眼、马具、荒原等关键帧；Seedream 4.5、GPT Image和Image Auto辅助出图与修图；Seedance 2.5负责主要图生视频和长镜头运动；Kling v3.0处理马匹碰撞、抚摸、转头等较难动作；Cinematic Video Editor用于剪辑、字幕、调色和声音整合。",
+ "craft_lessons": [
+  "用马眼特写建立宿命，并在结尾形成呼应",
+  "让关键道具承担叙事：马具连接父辈与传统",
+  "旁白只揭示心理，画面保留沉默和悬念",
+  "把勇气写成可疑动作，结尾反转其真实含义",
+  "用极慢长镜头让恐惧在静止中累积",
+  "比赛不必拍满，重点拍主角身体的恐惧反应",
+  "黑白低饱和与硬光让回忆具有旧照片感",
+  "通过复制具体仪式表现男孩对长辈的认同"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "用单点高光和大特写快速建立神秘宿命感，适合验证眼部质感与静态张力"
+  },
+  {
+   "k": 3,
+   "why": "强逆光半剪影能低成本塑造人物压抑状态，适合验证角色一致性"
+  },
+  {
+   "k": 6,
+   "why": "手抚马脸是情感核心，可验证温柔动作、动物反应和黑白低反差光影"
+  },
+  {
+   "k": 8,
+   "why": "人与马并肩眺望荒原，适合验证远景构图、空间孤独感和氛围生成"
+  },
+  {
+   "k": 10,
+   "why": "大远景剪影收束主题，可验证弱光天空、人马比例和结尾情绪"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "cinematic photorealistic still, [SUBJECT], extreme close-up / medium shot / wide silhouette, [LOCATION], low-key hard light or overcast soft light, deep shadows, monochrome desaturated palette, film grain, 35mm documentary texture, subtle emotional tension, 16:9",
+  "video": "slow restrained camera, [SUBJECT + MICRO ACTION], minimal movement, naturalistic horse behavior, handheld subtlety or locked-off wide shot, melancholic atmospheric lighting, dust, wind, leather texture, cinematic realism, no melodramatic acting, 16:9, film grain",
+  "negative": "cartoon, anime, glossy commercial look, oversaturated color, modern clothing, distorted horse anatomy, extra limbs, wrong tack, unstable face, text artifacts, watermark, logo, fast cuts, exaggerated action, clean studio lighting"
+ },
+ "_id": "buzkashi",
+ "_kind": "films",
+ "_source": {
+  "title": "Buzkashi",
+  "title_zh": null,
+  "description": "A boy copies his uncle's every move, hoping to inherit his courage. He inherited fear instead",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 367.1s, 10 镜, 平均 36.71s/镜, 1.5 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 35.645,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "马的眼睛及周围皮肤",
+   "action": "马眼静止凝视，眼睑与睫毛细微可见",
+   "setting": "黑暗环境中的马眼局部，时间不明",
+   "lighting": "低调硬光，单点高光映在眼球上，黑白高反差",
+   "palette": "黑白灰",
+   "role": "钩子，以马眼建立凝视与宿命感"
+  },
+  {
+   "k": 2,
+   "t0": 35.645,
+   "t1": 63.603,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "叠放的深色马具或皮革鞍具",
+   "action": "皮革表面在暗光中静止，局部受光显现纹理",
+   "setting": "昏暗室内或道具近景，时间不明",
+   "lighting": "低调侧光，硬光勾勒皮革边缘，黑白高反差",
+   "palette": "黑白灰",
+   "role": "悬念铺垫，引入叔叔与往事"
+  },
+  {
+   "k": 3,
+   "t0": 63.603,
+   "t1": 66.812,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "深色头发、穿深色上衣的年轻男子侧脸剪影",
+   "action": "男子低头，眼神向下，神情沉郁",
+   "setting": "明亮窗光前的室内空间，白天",
+   "lighting": "强逆光形成半剪影，光线柔和偏冷",
+   "palette": "黑白灰",
+   "role": "人物出场，建立压抑情绪"
+  },
+  {
+   "k": 4,
+   "t0": 66.812,
+   "t1": 69.353,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "移",
+   "subject": "带金属扣的深色马具或缰绳",
+   "action": "镜头沿马具表面移动，展示缝线与金属件",
+   "setting": "昏暗近物空间，时间不明",
+   "lighting": "低调侧逆光，金属与皮革边缘有高光",
+   "palette": "黑白灰",
+   "role": "转场与物件暗示，连接人物和马"
+  },
+  {
+   "k": 5,
+   "t0": 69.353,
+   "t1": 73.27,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "深色头发年轻男子的侧脸剪影",
+   "action": "男子缓缓抬眼，目光转向侧前方，神情警觉",
+   "setting": "明亮窗光前的室内空间，白天",
+   "lighting": "强逆光半剪影，面部少量弱光，柔和高反差",
+   "palette": "黑白灰",
+   "role": "情绪推进，表现人物察觉或回忆"
+  },
+  {
+   "k": 6,
+   "t0": 73.27,
+   "t1": 199.895,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "戴戒指的年长手掌与马的脸部",
+   "action": "手掌温柔抚摸马脸，衣袖随动作轻动",
+   "setting": "昏暗室内或马厩，时间不明",
+   "lighting": "柔和侧光，低反差黑白影调",
+   "palette": "黑白灰",
+   "role": "情感核心，表现安抚、驯服与和解"
+  },
+  {
+   "k": 7,
+   "t0": 199.895,
+   "t1": 228.27,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "年轻男子与佩戴鞍具的马",
+   "action": "男子靠近马身，低头整理或依偎马具，动作克制",
+   "setting": "雾气弥漫的户外，天色阴沉",
+   "lighting": "散射柔光，低对比，灰白背景",
+   "palette": "黑白灰",
+   "role": "关系呈现，展示人与马的亲近"
+  },
+  {
+   "k": 8,
+   "t0": 228.27,
+   "t1": 249.853,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "年轻男子背影与马的耳朵",
+   "action": "男子与马并肩面向空旷原野，静止眺望",
+   "setting": "辽阔荒原或草原，阴天，视野开阔",
+   "lighting": "阴天散射光，整体灰暗柔和",
+   "palette": "黑白灰",
+   "role": "情绪延展，表现孤独、同行与远方"
+  },
+  {
+   "k": 9,
+   "t0": 249.853,
+   "t1": 287.77,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "马的眼睛",
+   "action": "马眼缓慢闭合或细微转动，眼神沉静",
+   "setting": "黑暗环境中的马眼局部，时间不明",
+   "lighting": "柔和正面弱光，眼部纹理清晰，黑白灰层次丰富",
+   "palette": "黑白灰",
+   "role": "情绪回应，与开场马眼形成呼应"
+  },
+  {
+   "k": 10,
+   "t0": 287.77,
+   "t1": 367.147,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "年轻男子与马的黑色剪影",
+   "action": "男子坐在马旁或骑在马上，面向远山与天空，长时间静止",
+   "setting": "广阔荒野，黄昏或黎明，云层低垂",
+   "lighting": "极弱自然光，人物和马呈剪影，地平线有微弱亮带",
+   "palette": "黑白灰",
+   "role": "结尾情绪，收束为孤独、自由与告别感"
+  }
+ ],
+ "_outro_removed": null
+}

@@ -1,0 +1,184 @@
+{
+ "schema": "craft_tasks/v1",
+ "skill": "craft-composition",
+ "version": "0.1.0",
+ "dim": "composition",
+ "dim_zh": "构图",
+ "theme": {
+  "fox_look": "一只手工羊毛毡小狐狸，橘棕色毛毡身体、奶白色胸口和尾尖，黑色小鼻头，圆黑豆眼，身高约20厘米，表面细密绒毛纤维与轻微手工毛茬清晰，穿一件小号明黄色雨衣",
+  "store": "一间老旧的独立书店，木质书架顶到天花板，书脊颜色杂而旧，木地板，一盏黄铜台灯，窗外下着雨的夜晚街道",
+  "style": "微缩实景定格动画质感，真实微距摄影，浅景深，柔和电影调色"
+ },
+ "tasks": [
+  {
+   "id": "comp.layered-establishing",
+   "dim": "composition",
+   "title": "分层定场关键帧",
+   "when": "新场景的第一张图；后续镜头要以它为首帧或空间参考时。",
+   "target": [
+    "一眼能读出前景 / 中景 / 背景三层，每层只放一类东西",
+    "主体落在指定的九宫格区域（三分线交点或对角线上），视线方向前方留白",
+    "景别、机位高度与角度明确，和后续镜头的首帧需求一致"
+   ],
+   "constraints": [
+    "提示词按“景别与构图 → 画面 → 光影与色调 → 参考说明”四段写（范例：《王者·锲约》）",
+    "构图法只选一种（三分法 / 对称 / 对角线 / 框架 / 留白），写出主体所在区域与留白占比",
+    "前景用可虚化的物体（窗上雨滴、书脊、栏杆），不要用第二个主体",
+    "画面内不出现文字、水印、多余角色；Seedream 5.0 Pro，16:9 2560×1440，参考图 ≤4 张"
+   ],
+   "deliverables": [
+    "定场关键帧 1 张（2K）",
+    "构图标注：主体所在九宫格、三层内容、留白方向（JSON）"
+   ],
+   "human": [
+    "视觉重心是否就是主体",
+    "这张图能否直接当后续镜头首帧"
+   ],
+   "canvas": "asset.text（构图说明）→ gen.seedream（refs：主体设定图、场景参考）→ asset.image",
+   "libtv": "image · text2image / image2image（多参考）",
+   "template": "景别与构图：{shot_size}，{composition_rule}，{subject}位于画面{cell}，{negative_space}。\n前景：{fg}；中景：{mg}；背景：{bg}。\n画面：{scene}\n光影与色调：{light}\n{style}。画面内无文字、无水印、无其他角色。",
+   "avoid": [
+    "同时写多种构图法",
+    "只写“构图精美 / 电影感构图”这类形容词",
+    "前景放第二个角色"
+   ],
+   "executor": "image",
+   "cost": "¥0.30–0.36 / 张",
+   "test": {
+    "name": "书店定场",
+    "params": {
+     "shot_size": "全景",
+     "composition_rule": "三分法",
+     "cell": "右侧三分线下交点（九宫格右下格）",
+     "negative_space": "视线朝向的画面左侧留出约40%的空间给雨夜窗户",
+     "fg": "左下角窗玻璃上的雨滴，焦外虚化",
+     "mg": "小狐狸坐在一摞旧书上低头看一本摊开的书",
+     "bg": "顶到天花板的木书架与一盏亮着的黄铜台灯",
+     "scene": "{store}。{fox_look}，小狐狸外观以图1为准（只取外观，不取背景与姿势）。",
+     "light": "台灯暖黄主光从右上方落下，窗外街灯冷蓝轮廓光，暖冷对比，暗部有层次",
+     "subject": "小狐狸"
+    },
+    "refs": [
+     "fox_sheet"
+    ],
+    "target_cell": [
+     2,
+     2
+    ]
+   },
+   "inputs": [
+    {
+     "name": "场景描述",
+     "kind": "text",
+     "required": true,
+     "note": "地点、时间、天气、关键陈设"
+    },
+    {
+     "name": "主体设定图",
+     "kind": "image",
+     "required": false,
+     "note": "角色或产品的设定图，锁外观"
+    },
+    {
+     "name": "实景 / 场景参考图",
+     "kind": "image",
+     "required": false,
+     "note": "锁建筑与空间，可多张"
+    }
+   ],
+   "auto": [
+    [
+     "judge",
+     "三层可辨、主体位置、留白方向、无多余主体"
+    ],
+    [
+     "subject_cell",
+     "主体中心落在目标九宫格（VLM 框选）"
+    ]
+   ],
+   "evidence": [
+    [
+     "composition",
+     "构图法"
+    ],
+    [
+     "composition",
+     "站位与层次"
+    ],
+    [
+     "composition",
+     "景别"
+    ]
+   ]
+  },
+  {
+   "id": "comp.multi-angle-coverage",
+   "dim": "composition",
+   "title": "同空间多机位覆盖（不越轴）",
+   "when": "一场戏需要正反打、俯仰、过肩等多个机位，且要和定场图是同一个空间。",
+   "target": [
+    "4–9 张机位图，同一空间、同一时间、同一光线",
+    "角色左右关系不越过 180° 轴线",
+    "每张都能独立当首帧"
+   ],
+   "constraints": [
+    "每张都以定场图为 image2image 空间锚，提示词写“保持场景元素与光线不变，只改变机位”",
+    "机位写成“高处斜俯拍约30° / 平视过肩 / 低机位仰拍”这种具体角度",
+    "要么逐张生成，要么一次出 9 宫格再裁切（数据里两种都有）；后者需检查格子之间的一致性"
+   ],
+   "deliverables": [
+    "机位图组",
+    "机位表（角度、景别、轴线一侧）"
+   ],
+   "human": [
+    "剪在一起时空间是否可读"
+   ],
+   "canvas": "asset.image（定场）→ N × gen.seedream（refs：定场图 + 主体设定图）；机位表放 asset.table",
+   "libtv": "image · image2image（一张底图多次改机位，或 9 宫格）",
+   "template": "以图1为空间基准，保持场景陈设、光线、色调和主体外观不变，只改变机位：{angle}，{shot_size}。主体在画面{cell}，{axis_note}。",
+   "avoid": [
+    "不给空间锚直接文生图",
+    "一张图里塞多个角度又不检查一致性"
+   ],
+   "executor": "image",
+   "cost": "¥0.30–0.38 / 张",
+   "test": null,
+   "inputs": [
+    {
+     "name": "定场关键帧",
+     "kind": "image",
+     "required": true,
+     "note": "空间锚点"
+    },
+    {
+     "name": "主体设定图",
+     "kind": "image",
+     "required": false,
+     "note": "锁外观"
+    },
+    {
+     "name": "机位表",
+     "kind": "table",
+     "required": true,
+     "note": "每行：机位角度、景别、相对定场图的位置"
+    }
+   ],
+   "auto": [
+    [
+     "judge",
+     "同一空间、光线一致、左右关系不越轴"
+    ]
+   ],
+   "evidence": [
+    [
+     "composition",
+     "机位角度"
+    ],
+    [
+     "composition",
+     "站位与层次"
+    ]
+   ]
+  }
+ ]
+}

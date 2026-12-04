@@ -1,0 +1,615 @@
+{
+ "logline": "在盒子代替头脑、AI替生者思考、替死者发声的世界，鸟首旅人Heru穿越记忆与时间，激活完整模型，与失落的爱人重逢。",
+ "theme": "记忆、爱与自我意识：真正的爱不能被数据替代，知道爱过不等于重新去爱。",
+ "pov": "第三人称限制视角，跟随Heru在现实、档案与记忆之间寻找爱人。",
+ "structure": [
+  {
+   "act": "第一幕：盒头世界建立",
+   "t0": 0,
+   "t1": 51.1,
+   "beat": "夜晚欧洲老城中，盒头人构成冷漠社会，鸟头人Heru穿行其中，与不同盒面信息体相遇。",
+   "emotion": "神秘、疏离、悬疑"
+  },
+  {
+   "act": "第二幕：身份与丧失显影",
+   "t0": 51.1,
+   "t1": 87.4,
+   "beat": "透明盒中的鸟头线框、纪念风灯与黑金隼形形象揭示Heru的身份、死亡记忆和情感执念。",
+   "emotion": "庄重、悲伤、困惑"
+  },
+  {
+   "act": "第三幕：记忆档案馆",
+   "t0": 87.4,
+   "t1": 148.4,
+   "beat": "Heru在档案馆、石像、玻璃展柜和灯箱影像间追寻古典爱人，二人隔着介质相认并质疑爱的真实性。",
+   "emotion": "深情、压抑、撕裂"
+  },
+  {
+   "act": "第四幕：激活与重逢",
+   "t0": 148.4,
+   "t1": 206.5,
+   "beat": "Heru回到街头，完成HERU MODEL并选择激活，最终与现代女子面对面重逢。",
+   "emotion": "紧张、决断、温柔释放"
+  }
+ ],
+ "motifs": [
+  "方形盒头：被技术代理的思想、身份与死亡声音",
+  "透明盒与线框：可被扫描、复制但未被真正唤醒的自我",
+  "鸟形面具/隼首：穿越时间的神话化身Heru/Horus",
+  "玻璃展柜与金色框景：被封存的记忆和生死阻隔",
+  "暖灯与冷蓝夜色：情感温度与技术异化的对立",
+  "湿润街面反光：现实与记忆边界的模糊",
+  "纪念风灯、白花与铭牌：哀悼、失去和未完成的爱",
+  "全息HUD：选择、激活与主体性回归"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "Heru / Horus，寻找爱人的鸟首时间旅人",
+   "look": "black-gold falcon-headed humanoid, black hooded jacket, black-and-gold patterned head wrap, over-ear headphones, bird pendant, black gloves, sharp golden eyes, solemn expression"
+  },
+  {
+   "id": "c2",
+   "role": "失落的爱人，古典/现代双重形态",
+   "look": "ancient Egyptian woman with golden forehead ornament, blue-green-gold drop earrings and necklace; later modern curly-haired woman in light gray top with brown shoulder bag, gentle smile"
+  },
+  {
+   "id": "c3",
+   "role": "盒头人群体",
+   "look": "ordinary city people with square box heads, screens showing avatar grids, red geometry, star maps, code, eyes, brain outlines, old monitors or transparent cubes"
+  },
+  {
+   "id": "c4",
+   "role": "记忆中的女性影像/石像",
+   "look": "classical braided female statue and luminous glass-display figure, still, mournful, separated behind glass"
+  },
+  {
+   "id": "c5",
+   "role": "透明盒身份体",
+   "look": "transparent floating cube containing a glowing white 3D wireframe human or falcon-headed profile"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "夜晚欧洲老城湿滑街道、黄色出租车、临街小店与暖黄路灯"
+  },
+  {
+   "id": "l2",
+   "desc": "人群密集的城市十字路口，盒头路人穿行，车灯形成散景"
+  },
+  {
+   "id": "l3",
+   "desc": "夜晚户外咖啡馆，石墙、木桌、纪念风灯、咖啡和白花"
+  },
+  {
+   "id": "l4",
+   "desc": "昏暗的记忆档案馆/展馆，立柱、石像、玻璃展柜与冷白陈列光"
+  },
+  {
+   "id": "l5",
+   "desc": "黄昏室内阳台或复古房间，台灯、落地灯、蓝色窗外街景与发光灯箱"
+  },
+  {
+   "id": "l6",
+   "desc": "金色竖框分隔的古埃及风格记忆空间"
+  },
+  {
+   "id": "l7",
+   "desc": "夜晚欧式老街重逢地点，湿润路面、暖黄街灯、远处紫色霓虹"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，16:9 横画幅",
+  "medium": "实拍城市基底与3D角色、盒头特效、全息UI、展柜影像高度混合；写实电影感超现实短片",
+  "lighting": "夜晚以暖黄街灯、店铺灯和烛光对抗冷蓝暮色；档案馆使用冷白展柜光与暖侧光；特写常用柔和正面光突出眼神",
+  "palette": "冷蓝、湿黑、暖琥珀、金色、黑金、深蓝，局部白色自发光与紫色霓虹点缀",
+  "lens": "以35mm-50mm等效中焦为主，大远景建立环境，中近景承载情绪；浅景深、背景散景和湿地面反光突出",
+  "texture": "低分辨率480p压缩质感、轻微数字颗粒、夜景噪点、电影化高对比与柔和辉光"
+ },
+ "editing": {
+  "avg_shot_s": 6.88,
+  "rhythm": "前半段以6-9秒中长镜缓慢铺陈世界观；情感段延长凝视与对视；结尾HUD和重逢段节奏加快后落回稳定长镜",
+  "transitions": "以场景并置、视线匹配、玻璃/金色框景、灯光转调和角色形象重复完成时空切换；少用硬特效转场"
+ },
+ "sound": {
+  "narration": "无独立旁白，依靠少量对白和跨时空问答推进叙事",
+  "music": "前段为神秘氛围感弦乐与轻打击乐，中段转为忧伤管弦，结尾短暂切入重低音Trap制造激活冲击，随后回到情绪释放",
+  "sfx": "城市车流、人群环境声、脚步、风声、烛火微动、玻璃/金属冲击、重低音撞击和全息界面操作声"
+ },
+ "production_guess": "Seedance 2.5承担约半数动态镜头，用于街头跟拍、角色运动和最终重逢；GPT Image 2.0及Unlimited生成主要关键帧、角色一致性海报感画面和盒头概念；Soul Cinematic、Cinematic Studio系列负责电影化角色与场景质感；Kling v3.0可能用于少量高动态或动作补间；Cinematic Video Editor承担剪辑、调色、HUD合成与统一镜头质感。动作迁移主要用于Heru行走、转头、按胸、凝视和指尖滑动等重复性角色动作。",
+ "craft_lessons": [
+  "先用正常街景建立现实，再植入单一异常符号",
+  "用盒面图案替代台词，快速交代社会规则",
+  "让神话造型穿现代服装，拉近象征与现实",
+  "每个情感节点都用一个可凝视物件承载",
+  "冷暖光对立可直接外化技术与情感冲突",
+  "玻璃隔层让“看见却无法触碰”可视化",
+  "HUD只在抉择点出现，避免世界观信息过载",
+  "结尾给真人微笑，完成从数据到情感的落地"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "验证低成本夜景城市基底与电影化氛围建立能力"
+  },
+  {
+   "k": 2,
+   "why": "核心超现实设定明确，适合测试盒头群像一致性"
+  },
+  {
+   "k": 8,
+   "why": "主角与盒头人群同框，考验世界规则和街头调度"
+  },
+  {
+   "k": 14,
+   "why": "纪念风灯以实物道具交代丧失，适合复刻情绪伏笔"
+  },
+  {
+   "k": 18,
+   "why": "玻璃隔层、冷暖光和伸手动作集中体现跨时空爱情"
+  },
+  {
+   "k": 24,
+   "why": "女性震惊反应是相认戏的关键表演节点"
+  },
+  {
+   "k": 28,
+   "why": "全息HUD与角色反光是抉择段的视觉高潮"
+  },
+  {
+   "k": 30,
+   "why": "最终重逢需验证角色、现代爱人、夜景和情绪收束的统一"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "Cinematic keyframe, [CHARACTER], [ACTION/POSE], [LOCATION], wet European old town at night / dim memory archive, square box-headed people or glowing glass display as story element, warm amber practical lights against cold blue sky, shallow depth of field, soft volumetric haze, realistic film still, surreal mythological sci-fi tone, detailed costume consistency, 35mm lens, muted black-gold and amber palette, subtle grain, 16:9",
+  "video": "Slow cinematic shot, [CHARACTER] [SUBTLE MOTION], camera [static / handheld follow / slow push-in], living background with [pedestrians, traffic, candle flicker, holographic UI], wet pavement reflections, warm streetlight and cold blue ambient contrast, restrained realistic performance, soft parallax and shallow depth of field, atmospheric haze, film grain, no sudden camera shake, 16:9, emotional pacing",
+  "negative": "cartoonish look, low-detail faces, inconsistent falcon mask, extra limbs, deformed hands, unreadable UI, random text, watermark, logo overload, oversaturated colors, harsh flat lighting, fast chaotic motion, broken anatomy, floating objects, distorted boxes, poor reflections"
+ },
+ "_id": "heru-out-of-his-time",
+ "_kind": "films",
+ "_source": {
+  "title": "Heru outside the feed",
+  "title_zh": null,
+  "description": "Horus travels through time as Heru to find his lost love in a world of boxes where AI boxes think for the living and speak for the dead.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 206.5s, 30 镜, 平均 6.88s/镜, 8.4 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 4.754,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "夜晚老城街角、黄色出租车、行人和临街小店",
+   "action": "车辆停在湿滑街道上，行人在街角走动，小店亮灯营业",
+   "setting": "欧洲老城狭窄街道，傍晚至夜晚，路面微湿",
+   "lighting": "暖黄色街灯与店铺灯混合，冷蓝天空，软硬光交织",
+   "palette": "暗蓝、暖黄、灰褐、黑色",
+   "role": "钩子/环境建立"
+  },
+  {
+   "k": 2,
+   "t0": 4.754,
+   "t1": 11.121,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "两个头部被方形盒子替代的人，一个盒面布满头像网格，另一个为红色几何图案",
+   "action": "两人在人群中静止或缓慢移动，盒面朝向镜头",
+   "setting": "夜晚城市人群聚集的街道",
+   "lighting": "暖色环境光，盒面有金色反光，背景虚化",
+   "palette": "棕金、红色、黑色、肤色",
+   "role": "建立超现实设定"
+  },
+  {
+   "k": 3,
+   "t0": 11.121,
+   "t1": 16.821,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "一男一女并排坐在店门外，男子头部是印蓝色女性侧影的木盒，女子头部是透明方盒",
+   "action": "两人双手放在腿上，安静端坐，女子透过透明盒直视前方",
+   "setting": "老旧咖啡馆或餐馆门口，夜晚",
+   "lighting": "室内暖光从身后溢出，正面柔和补光",
+   "palette": "黑色、棕色、米色、蓝色",
+   "role": "情绪/人物关系建立"
+  },
+  {
+   "k": 4,
+   "t0": 16.821,
+   "t1": 25.521,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "穿粉色收腰棉服、头部为头像网格方盒的成年女性，牵着卷发小孩",
+   "action": "成年女性牵着小孩穿过夜晚街道，小孩看向镜头",
+   "setting": "老城马路，夜晚，街边停有车辆",
+   "lighting": "街灯暖光，背景车灯形成散景",
+   "palette": "粉褐、黑色、暖黄、深蓝",
+   "role": "举例/扩展盒头人的世界"
+  },
+  {
+   "k": 5,
+   "t0": 25.521,
+   "t1": 29.754,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴黑色猛禽鸟形面具或兽装头套的人，穿黑色连帽衫，挂耳机和鸟形项链",
+   "action": "人物正面站立，神情严肃地看向镜头",
+   "setting": "斑驳旧墙和绿色卷帘门前，夜晚或黄昏",
+   "lighting": "暖褐色侧前方柔光，墙面有阴影",
+   "palette": "黑色、金棕、米色、暗绿",
+   "role": "主角登场"
+  },
+  {
+   "k": 6,
+   "t0": 29.754,
+   "t1": 34.454,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "鸟头人与头部为浅色星图方盒的女性并肩站立",
+   "action": "鸟头人侧头看向身旁女性，女性面向前方",
+   "setting": "老旧建筑门口，夜晚",
+   "lighting": "暖黄街灯和门口暗光，人物边缘有暖色光",
+   "palette": "黑色、金色、米色、棕色",
+   "role": "角色相遇/关系推进"
+  },
+  {
+   "k": 7,
+   "t0": 34.454,
+   "t1": 36.088,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "鸟头人与头部为黑色数据星图方盒的人面对面",
+   "action": "两人在街头对视，盒面显示代码、星盘和电影节字样",
+   "setting": "蓝调时刻的城市街道，背景车灯虚化",
+   "lighting": "冷暖混合，背景蓝调，人物受暖街灯照射",
+   "palette": "深蓝、黑色、暖橙、白色",
+   "role": "冲突/信息交换"
+  },
+  {
+   "k": 8,
+   "t0": 36.088,
+   "t1": 47.888,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "鸟头人与多名头部被老式显示器或方盒替代的路人",
+   "action": "鸟头人拿着咖啡站在湿滑街头，周围盒头人迎面走过",
+   "setting": "傍晚老城十字路口，地面潮湿反光",
+   "lighting": "蓝调环境光叠加暖色店铺和车灯，反光明显",
+   "palette": "深蓝、黑色、棕色、灰色、暖黄",
+   "role": "世界观展开/群体对照"
+  },
+  {
+   "k": 9,
+   "t0": 47.888,
+   "t1": 51.088,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "透明方盒中发光的无头连帽衫人物线框模型",
+   "action": "白色三维线框模型在透明盒中静止展示",
+   "setting": "夜晚虚化街景前",
+   "lighting": "盒内白色自发光，背景为暖色散景",
+   "palette": "透明、白色、暖橙、深蓝",
+   "role": "信息揭示/身份符号"
+  },
+  {
+   "k": 10,
+   "t0": 51.088,
+   "t1": 53.488,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "鸟头人与头顶透明盒的人，盒中显示鸟头人侧面线框模型",
+   "action": "鸟头人注视对方，透明盒中的鸟头人线框侧面站立",
+   "setting": "老旧建筑外墙前，夜晚或黄昏",
+   "lighting": "柔和暖侧光，透明盒发出冷白光",
+   "palette": "黑色、金棕、白色、暖褐色",
+   "role": "结尾揭示/身份呼应"
+  },
+  {
+   "k": 11,
+   "t0": 53.488,
+   "t1": 56.721,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑金色隼形拟人角色，戴有金色纹样的黑色头巾，穿黑金连帽外套",
+   "action": "侧脸看向画面左侧，神情严肃专注",
+   "setting": "夜晚城市街头，背景有虚化暖光路灯与模糊广告牌",
+   "lighting": "暖黄色侧逆光，背景散景柔光，明暗对比柔和",
+   "palette": "黑、金、暖棕",
+   "role": "情绪"
+  },
+  {
+   "k": 12,
+   "t0": 56.721,
+   "t1": 65.721,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑金色隼形拟人角色立于两块海报之间，海报上是其正面形象",
+   "action": "角色半张脸被前景海报遮挡，目光直视前方，神情冷峻",
+   "setting": "傍晚城市街道，背景有欧式建筑、车辆与街灯",
+   "lighting": "蓝调环境光混合暖黄街灯，冷暖对比",
+   "palette": "黑、金、蓝灰、暖橙",
+   "role": "情绪"
+  },
+  {
+   "k": 13,
+   "t0": 65.721,
+   "t1": 76.454,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "左侧是黑金色隼形角色局部，右侧是头戴蓝白花纹方盒头套、穿棕色皮衣的人物",
+   "action": "方盒头套人物双手捧着咖啡杯坐在桌前，与隼形角色相对而坐",
+   "setting": "夜晚户外咖啡馆，石质墙面，桌上有点燃的纪念风灯、两杯咖啡和一朵白花",
+   "lighting": "暖黄色烛光与环境暖光，光线柔和偏暗",
+   "palette": "棕、暖黄、蓝白、黑",
+   "role": "情绪"
+  },
+  {
+   "k": 14,
+   "t0": 76.454,
+   "t1": 78.988,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "桌上的纪念风灯，灯内有男性人像，铭牌刻有名字与生卒年份",
+   "action": "风灯内烛火晃动，光线照亮人像与铭牌，一只戴戒指的手轻扶右侧咖啡杯",
+   "setting": "夜晚户外咖啡馆桌面，背景虚化",
+   "lighting": "风灯内部暖金色烛光为主光源，光线温暖集中",
+   "palette": "暖金、米白、深棕",
+   "role": "情绪"
+  },
+  {
+   "k": 15,
+   "t0": 78.988,
+   "t1": 84.254,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑金色隼形拟人角色的面部正面，头巾上有对称金色纹样",
+   "action": "睁大眼睛正视前方，眼神从凝重转为动容，嘴角微抿",
+   "setting": "纯色深蓝色背景前",
+   "lighting": "正面均匀柔光，突出眼部金色虹膜，背景冷蓝",
+   "palette": "黑、金、米白、深蓝",
+   "role": "情绪"
+  },
+  {
+   "k": 16,
+   "t0": 84.254,
+   "t1": 87.388,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑金色隼形拟人角色，颈挂黑金耳机，戴同款项链与手套",
+   "action": "侧身站在墙前，望向左侧的“MEMORY ARCHIVE”标牌，神情沉静",
+   "setting": "老旧斑驳的米黄色建筑外墙旁，室内暖光从右侧透出，时间为夜晚",
+   "lighting": "右侧暖光勾勒轮廓，墙面反射柔和暖黄光，整体偏暗",
+   "palette": "黑、金、米黄、暖棕",
+   "role": "转场"
+  },
+  {
+   "k": 17,
+   "t0": 87.388,
+   "t1": 104.088,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑金色隼形角色与一尊古典编发女性石像侧面相对",
+   "action": "隼形角色手按胸口，凝视石像侧脸，神情郑重动容",
+   "setting": "昏暗的室内档案/展馆空间，背景为深色立柱",
+   "lighting": "暖黄色侧光打亮石像与角色面部，阴影浓重",
+   "palette": "石质米黄、黑、金、深棕",
+   "role": "情绪"
+  },
+  {
+   "k": 18,
+   "t0": 104.088,
+   "t1": 111.054,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑金色隼形角色与玻璃展柜中的古典装扮女性影像相对，背景还有同款女性石像",
+   "action": "二者隔玻璃对视，女性抬手贴近玻璃，隼形角色手按胸口注视对方",
+   "setting": "室内展馆，冷色调展柜光与暖环境光交织",
+   "lighting": "展柜内冷蓝光打亮女性，角色侧受暖光，冷暖对比强烈",
+   "palette": "黑、金、冷蓝、米白",
+   "role": "情绪"
+  },
+  {
+   "k": 19,
+   "t0": 111.054,
+   "t1": 118.588,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑金色隼形角色站在女性石像与玻璃展柜之间，展柜内是古典女性影像",
+   "action": "角色站在二者中间，目光看向展柜方向，姿态安静肃穆",
+   "setting": "宽敞的室内展馆/记忆档案馆，地面有纹路，空间深邃",
+   "lighting": "展柜冷白光与环境暖暗光结合，整体光线偏暗",
+   "palette": "黑、金、石色、冷白、深灰",
+   "role": "情绪"
+  },
+  {
+   "k": 20,
+   "t0": 118.588,
+   "t1": 122.254,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑金色隼形角色坐在椅上，面对桌上灯箱里的古典女性侧面影像",
+   "action": "角色双手交叠放在膝上，静静凝视灯箱中的女性，神情落寞沉思",
+   "setting": "黄昏时分的室内阳台边，窗外是蓝调暮色与城市灯火，旁有落地灯",
+   "lighting": "室内暖黄台灯光与窗外冷蓝暮色形成冷暖对比，灯箱自发光照亮女性影像",
+   "palette": "黑、金、暖黄、深蓝",
+   "role": "情绪"
+  },
+  {
+   "k": 21,
+   "t0": 122.254,
+   "t1": 125.988,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴黑色金纹头巾、颈挂黑金耳机的鹰形拟人角色",
+   "action": "直视镜头，神情严肃专注",
+   "setting": "室内昏暗空间，时间不明",
+   "lighting": "柔和暖侧光，低照度，背景虚化",
+   "palette": "黑、金、暖棕",
+   "role": "情绪"
+  },
+  {
+   "k": 22,
+   "t0": 125.988,
+   "t1": 130.354,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴金色额饰、蓝绿金垂坠耳环与项饰的古埃及风格女子",
+   "action": "垂眸看向下方，神情沉静克制",
+   "setting": "金色竖框的室内或镜前空间，暖光环境",
+   "lighting": "正面暖柔光，金属反光明显",
+   "palette": "金、肤色、深棕、蓝绿",
+   "role": "情绪"
+  },
+  {
+   "k": 23,
+   "t0": 130.354,
+   "t1": 133.454,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴黑色金纹头巾、颈挂黑金耳机的鹰形拟人角色",
+   "action": "透过金色竖框直视女子方向，嘴角微扬，带自信笑意",
+   "setting": "与古埃及女子场景相邻的框景空间，室内暖光",
+   "lighting": "暖光透过前景竖框形成柔化遮挡，角色面部仍以暖侧光为主",
+   "palette": "黑、金、暖棕",
+   "role": "情绪"
+  },
+  {
+   "k": 24,
+   "t0": 133.454,
+   "t1": 137.821,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴金色额饰、蓝绿金耳环与项饰的古埃及风格女子",
+   "action": "眉头皱起、嘴巴张开，露出惊讶或激动神情",
+   "setting": "金色竖框之间的室内空间，暖光环境",
+   "lighting": "正面暖柔光，面部受光均匀，金属饰品高亮",
+   "palette": "金、肤色、深棕、蓝绿",
+   "role": "情绪"
+  },
+  {
+   "k": 25,
+   "t0": 137.821,
+   "t1": 144.254,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "戴黑色金纹头巾、颈挂黑金耳机的鹰形拟人角色",
+   "action": "紧盯前方，眼神锐利，嘴角紧绷，呈现坚定或压迫感",
+   "setting": "室内昏暗空间，背景模糊",
+   "lighting": "暖色眼部高光与冷暗背景形成强对比，光源偏正面",
+   "palette": "黑、金、琥珀黄、暖棕",
+   "role": "情绪"
+  },
+  {
+   "k": 26,
+   "t0": 144.254,
+   "t1": 148.421,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "左侧坐椅上的黑金装束鹰形角色，右侧玻璃展示柜中的古埃及风格女子影像",
+   "action": "鹰形角色侧身凝望柜中女子；女子以侧面静态姿态呈现",
+   "setting": "复古室内房间，落地窗外为蓝色傍晚街景，室内台灯暖光",
+   "lighting": "台灯暖光与窗外冷蓝暮色形成冷暖对比，展示柜内部发光",
+   "palette": "深蓝、黑、金、暖黄",
+   "role": "转场"
+  },
+  {
+   "k": 27,
+   "t0": 148.421,
+   "t1": 163.488,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "穿黑金连帽衫、戴头巾和耳机的鹰形拟人角色走在街道中央，周围有头部被透明方块或模糊屏幕替代的行人",
+   "action": "角色向前行走并侧头观察，行人在周围移动",
+   "setting": "夜晚欧式老街，湿润路面反射街灯，路边停有老式轿车",
+   "lighting": "街灯与店铺暖光照明，背景天空冷蓝，地面有暖色反光",
+   "palette": "黑、金、暖黄、蓝紫、湿灰",
+   "role": "转场"
+  },
+  {
+   "k": 28,
+   "t0": 163.488,
+   "t1": 167.988,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "黑金装束鹰形拟人角色，面前悬浮全息操作界面",
+   "action": "角色注视界面，界面显示模型完成状态与激活选项",
+   "setting": "夜晚城市街道，背景灯光虚化",
+   "lighting": "环境暖光与全息界面的冷白/金色光叠加，面部有界面反光",
+   "palette": "黑、金、暖棕、冷白",
+   "role": "论点"
+  },
+  {
+   "k": 29,
+   "t0": 167.988,
+   "t1": 171.321,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑金装束鹰形拟人角色的面部与戴黑手套的手",
+   "action": "角色伸出手指向前方横向滑动，指尖出现一道亮线，像触发全息操作",
+   "setting": "夜晚城市街道，背景高度虚化",
+   "lighting": "暖色轮廓光勾勒羽毛和耳机，指尖亮线为冷白高光",
+   "palette": "黑、金、暖棕、冷白",
+   "role": "论点"
+  },
+  {
+   "k": 30,
+   "t0": 171.321,
+   "t1": 206.521,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑金装束鹰形拟人角色与穿浅灰上衣、挎棕色包的卷发现代女子",
+   "action": "两人在街边面对面站立，女子微笑看向鹰形角色，角色与她对视",
+   "setting": "夜晚欧式老街，湿润路面、暖黄街灯与远处霓虹，行人车辆虚化",
+   "lighting": "暖黄街灯为主，背景冷蓝天空和紫色霓虹点缀，地面反射形成柔和光斑",
+   "palette": "黑、金、暖黄、灰、蓝紫",
+   "role": "情绪"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   31
+  ],
+  "t0": 206.521,
+  "dist": [
+   100,
+   155,
+   21
+  ]
+ }
+}

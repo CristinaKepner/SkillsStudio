@@ -1,0 +1,135 @@
+{
+ "format": "真人口播+逐词大字字幕+手机/App操作屏录 的两点技巧清单式教学短视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "痛点钩子→承诺解法→技巧1（拍照素材→App处理→跟做→成果）→技巧2（拍照素材→App处理→跟做→成果）；槽位={topic}、{技巧1名称}、{技巧2名称}、{主体/道具}、{所用App}、{成果画面}",
+ "beats": [
+  {
+   "name": "钩子痛点",
+   "purpose": "用第二人称点出独自创作时的常见单调问题，制造共鸣",
+   "script_rule": "“If you {动作} by yourself, you keep {常见错误/局限}.” 一句话，口语化",
+   "visual_rule": "角色站在三脚架手机前对镜讲话，中景/全景，工作室实景，叠加竖排关键词字幕"
+  },
+  {
+   "name": "承诺转折",
+   "purpose": "给出可立即尝试的解决方案数量，拉高期待",
+   "script_rule": "“But we can fix that. Here are two creative {tricks/shots/methods} for way better {结果} you can try today.”",
+   "visual_rule": "2-3个快速切镜：桌前操作、三脚架拍摄、摊手疑惑、手持道具对镜讲，每镜一个大字"
+  },
+  {
+   "name": "技巧1引入",
+   "purpose": "命名第一个技巧",
+   "script_rule": "“First one, the {技巧1名称}.”",
+   "visual_rule": "角色手持相关道具/本子转头看镜头，中近景，关键词大字居中"
+  },
+  {
+   "name": "技巧1素材拍摄",
+   "purpose": "教用户拍两张起始素材",
+   "script_rule": "“Take two pictures: your {主体}, like this {示例}, and your {素材2/空白载体}.”",
+   "visual_rule": "手持手机滑相册的POV + 角色操作手机 + 俯拍手机拍摄素材，叠加REC录制框角标"
+  },
+  {
+   "name": "技巧1App操作+跟做+成果",
+   "purpose": "屏录演示App导入与参数，再展示手绘成果",
+   "script_rule": "“Import both into {App} as {A} and {B}, turn on {参数}, {动作步骤}, and the {效果} just land, like this.”",
+   "visual_rule": "深色UI屏录（双图卡片+绿色按钮+输入框）→俯拍手部实操→举起成果对镜展示"
+  },
+  {
+   "name": "技巧2引入",
+   "purpose": "命名第二个技巧，制造对比",
+   "script_rule": "“The second trick is {技巧2名称}.”",
+   "visual_rule": "角色盘腿坐地上持道具对镜讲，墙面几何硬光影，超大关键词字幕"
+  },
+  {
+   "name": "技巧2素材+App处理",
+   "purpose": "说明单张素材与滤镜参数",
+   "script_rule": "“Take one photo and {处理动作}. Upload it, set the {功能} to {参数}, and {操作指令}.”",
+   "visual_rule": "深色App屏录，双图对比（原图→处理结果）、滑块/按钮、输入文字带光标"
+  },
+  {
+   "name": "技巧2成果收尾",
+   "purpose": "展示最终效果并以“like this”收束",
+   "script_rule": "“and you get {夸张效果词} {结果}, like this.”",
+   "visual_rule": "俯拍/特写最终成品静态展示，强对比，关键词大字"
+  }
+ ],
+ "script_rules": [
+  "全程第二人称 you/your，指导性旁白，不出现主持人名字",
+  "句子短，多为祈使句：Take…/Import…/Upload…/set…/draw…",
+  "每个技巧固定四步：拍素材→导入App设参数→执行动作→展示成果",
+  "用“First one…”“The second trick is…”明确编号；用“like this”引出成果展示",
+  "数字写成单词或具体参数（two pictures、four by four grid、two tones、5）",
+  "语气热情自信、节奏快，避免长从句和专业术语堆砌",
+  "原片结尾有评论领提示词的CTA；成片未保留CTA，复刻时可加一句“If you want the prompts, comment {关键词}.”"
+ ],
+ "words_per_minute": 150,
+ "target_duration_s": 33,
+ "editing": {
+  "avg_shot_s": 1.93,
+  "cut_rule": "快切，约29切/分；按旁白关键词逐句切镜，单镜1-2.5s，屏录段可拉长到5-7s；口播、POV手机、屏录、成果特写交替",
+  "transitions": "硬切为主，配嗖嗖转场音效；实拍与屏录之间直接切换，快门声配合拍照画面"
+ },
+ "camera": [
+  "全景/中景为主的固定机位口播",
+  "近景/俯拍/顶拍的手部操作",
+  "手持手机POV主观镜头",
+  "屏录插入镜头",
+  "少量推镜靠近人物或成果",
+  "三脚架手机常作为前景入画"
+ ],
+ "character_usage": "角色约占2/3画面，贯穿全片；以中景/全景对镜讲话和近景手部操作为主；同一服装可在戴帽/不戴帽间切换；场景在工作室桌前、地上、三脚架前轮换；其余1/3为手机POV与App屏录",
+ "settings": [
+  "室内创作工作室（补光灯、三脚架手机）",
+  "桌面工作区（素描本、盆栽、软木板贴稿）",
+  "地上/地毯休闲区（橙色椅子）",
+  "手机App深色UI界面（屏录）"
+ ],
+ "lighting_palette": "大型柔光箱提供柔和主光，暖中性色温；墙面常见箭头/人字形硬投影；屏录段为深色背景+屏幕自发光+绿色高亮按钮；成果特写用高调散射光或强侧光制造对比",
+ "medium": "混合（真人实拍+手机屏幕录制）",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线粗体超大字，关键词用亮黄色高亮（如draw/film），无描边；钩子句为画面左侧竖排左对齐，其余多在画面顶部或居中；成片未见emoji",
+  "density": "每屏1个词（one/desk/fix/today/Grid/Values/NOTAN），钩子句最多3-4词竖排"
+ },
+ "graphics": {
+  "present": true,
+  "style": "实拍段在手机拍摄画面叠加白色REC录制取景框角标、红点、REC/HD/4K/30FPS标识；屏录段为深色App UI：双图卡片、交换/转换图标、滑块、开关、绿色Start/Apply按钮、输入框带光标；无手绘涂鸦"
+ },
+ "audio": {
+  "voice": "青年男性，英语，热情自信、指导性强，语速较快，单人旁白",
+  "music": "轻快电子乐，节奏感强，垫底不压人声",
+  "sfx": "相机快门声、嗖嗖转场音效、UI点击/提示音"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 photo of {character} standing in front of a smartphone on a tripod in {setting}, looking at camera and explaining, wearing layered outfit, soft large softbox key light from upper left, warm neutral color grade, subtle arrow-shaped hard shadow on wall, orange chair in background, photorealistic, bold sans-serif caption space on left",
+  "video": "{shot_size}, {camera_movement}, {character} {action} while speaking to camera in {setting}, expressive and confident, soft warm studio lighting with geometric wall shadows, shallow depth of field, photorealistic vertical video, synced to the line: \"{line}\"",
+  "negative": "卡通、动画感、变形的手、多余手指、文字乱码、过曝、冷蓝光、杂乱背景、字幕拼写错误、低分辨率、水印"
+ },
+ "higgsfield_transfer": "保留：两点清单结构、痛点钩子、拍两张图→App首尾帧/参数→成果、黑人男主工作室、逐词大字黄白字幕、REC框与深色屏录、轻快电子乐+快门/转场音效。改写：主题由Kling运镜生成改为Grid与Notan绘画技巧，屏录App与道具换成绘画相关。",
+ "difficulty": "medium — 难点在角色与服装跨镜一致性、手部持笔/持手机细节、真实可信的App屏录UI与输入文字，以及墙面几何光影的统一。",
+ "_id": "new-27-10-116-learn-to-draw",
+ "_kind": "presets",
+ "_source": {
+  "title": "Learn to Draw",
+  "title_zh": "学画画",
+  "description": "An illustrated drawing tutorial set in an art studio.",
+  "views": 997296,
+  "likes": 129181,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 38.4s, 14 镜, 平均 2.74s/镜, 20.3 切/分",
+  "generated": "600x1066, 32.8s, 17 镜, 平均 1.93s/镜, 29.3 切/分"
+ },
+ "_preset": {
+  "title": "Learn to Draw",
+  "title_zh": "学画画",
+  "description": "An illustrated drawing tutorial set in an art studio.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 997296,
+  "likes": 129181,
+  "recreates": 11,
+  "duration_seconds": 32.752,
+  "has_script": false
+ }
+}

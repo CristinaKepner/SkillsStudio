@@ -1,0 +1,507 @@
+{
+ "logline": "一名孤独猎人驾车进入雾林禁猎区，在追逐、受伤与怪物现身中逐渐从狩猎者沦为被狩猎者。",
+ "theme": "禁忌之地中的身份反转：人类对自然的暴力最终反噬自身。",
+ "pov": "以猎人第三人称限知视角为主，穿插主观窥视与雾中未知视角，制造猎人/猎物边界模糊。",
+ "structure": [
+  {
+   "act": "建立：进入荒野",
+   "t0": 0,
+   "t1": 27.3,
+   "beat": "野鹿、雨路与旧越野车建立冷湿荒野，猎人独自驾车穿过雾林抵达偏僻木屋。",
+   "emotion": "孤寂、阴冷、不安"
+  },
+  {
+   "act": "铺垫：木屋戒备",
+   "t0": 27.3,
+   "t1": 79.6,
+   "beat": "猎人在孤立木屋中布置或面对捕兽夹，持枪瞄准未知窥视者，紧张感持续升级。",
+   "emotion": "警惕、压抑、疑惧"
+  },
+  {
+   "act": "进入森林：追逐开始",
+   "t0": 79.6,
+   "t1": 110.8,
+   "beat": "猎人持枪进入雾林，看见模糊人影后追赶，巨树空镜暗示森林意志与超自然尺度。",
+   "emotion": "冲动、迷惑、恐惧"
+  },
+  {
+   "act": "反转：猎人受伤",
+   "t0": 110.8,
+   "t1": 142.4,
+   "beat": "猎人被捕兽夹困住，痛苦挣扎；鹿角神秘生物在雾中现身，狩猎关系开始倒置。",
+   "emotion": "剧痛、惊恐、无力"
+  },
+  {
+   "act": "高潮：被猎者体验",
+   "t0": 142.4,
+   "t1": 193.1,
+   "beat": "狼人状怪物逼近，猎人背靠树干屏息躲避，经历绝望的生存压迫。",
+   "emotion": "恐怖、窒息、绝望"
+  },
+  {
+   "act": "收束：逃离与禁猎警示",
+   "t0": 193.1,
+   "t1": 236,
+   "beat": "猎人逃回越野车，在雾中驾车离开；禁猎牌揭示禁忌规则，留下森林黑影与心理余悸。",
+   "emotion": "仓皇、余悸、悬疑"
+  }
+ ],
+ "motifs": [
+  "雾：遮蔽真相，制造未知猎物与未知猎人的身份混淆。",
+  "雨水泥泞：湿冷荒野与失控状态的实体化。",
+  "猎枪：人类掌控力与暴力意图的象征，随后失效。",
+  "捕兽夹：暴力陷阱的因果反噬，标记猎人变成猎物。",
+  "鹿与鹿角：自然、猎物身份及森林神性的双重符号。",
+  "木屋暖光：短暂庇护所，同时被外部冷雾包围。",
+  "禁猎牌：禁忌规则的视觉点题，也是结局反讽。",
+  "车内外剪影：文明工具与原始森林之间的脆弱边界。"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "孤独猎人/中年男性司机",
+   "look": "middle-aged bearded man, brown knit beanie, olive green jacket, reddish-brown deer-pattern shirt, rugged solitary hunter, sometimes holding a double-barrel shotgun"
+  },
+  {
+   "id": "c2",
+   "role": "鹿角神秘生物",
+   "look": "tall humanoid forest spirit with huge antlers, long hair covering body, tattered dark robe, barefoot, still and silent in fog"
+  },
+  {
+   "id": "c3",
+   "role": "狼人状怪物",
+   "look": "giant black werewolf-like beast, muscular body, exposed fangs, crouched predatory posture, glowing dark silhouette in mist"
+  },
+  {
+   "id": "c4",
+   "role": "雾中模糊人影",
+   "look": "distant blurred human silhouette standing in dense fog, identity unclear, seen from hunter's over-the-shoulder POV"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "阴雨郊外泥泞小路与路边水洼，野鹿出现。"
+  },
+  {
+   "id": "l2",
+   "desc": "湿滑山林公路、弯曲林道、雾气石桥。"
+  },
+  {
+   "id": "l3",
+   "desc": "山谷林地中的孤立木屋，旧越野车、泥地、烟囱白烟与暖窗。"
+  },
+  {
+   "id": "l4",
+   "desc": "木屋内部：木门、木地板、窗边、木桌、捕兽夹与昏暗冷光。"
+  },
+  {
+   "id": "l5",
+   "desc": "雾气弥漫的古老密林、巨树、林间泥路、蕨类与落叶。"
+  },
+  {
+   "id": "l6",
+   "desc": "雾中林间公路与三角形禁止狩猎警示牌。"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，接近16:9横画幅",
+  "medium": "以实拍感影像为主，神秘生物含混合质感，狼人怪物为3D风格，末尾含软件界面录屏插入",
+  "lighting": "阴天与浓雾中的柔和散射光；冷绿、冷灰环境光搭配木屋暖黄灯；怪物段落使用低照度轮廓光",
+  "palette": "冷灰绿、橄榄绿、泥土棕、雾青黑为主，点缀暖黄窗光、车灯与橙色内搭",
+  "lens": "全景和大远景偏广角建立环境压迫；中近景常规至轻微长焦压缩空间；浅景深突出猎人表情；末镜参数暗示f/1.4 wide open",
+  "texture": "35mm胶片感、Soviet Vintage复古影像质感、低饱和、轻微颗粒、湿润雾感与高暗部"
+ },
+ "editing": {
+  "avg_shot_s": 11.07,
+  "rhythm": "前段长镜头慢铺氛围，木屋段固定凝视累积紧张；追逐与受伤段镜头缩短、手持增强；怪物与屏息段再次拉长制造压迫",
+  "transitions": "以雾、巨树空镜、车的运动和场景匹配进行自然切转；少用花哨转场，依靠声音与视线连贯"
+ },
+ "sound": {
+  "narration": "无旁白；仅少量男性痛苦呻吟、喘息和英文喊叫Stop，叙事依靠画面与声音推进",
+  "music": "前段舒缓怀旧弦乐；进入悬疑后使用低频、大提琴、电子音效与紧张弦乐；受伤和怪物段转为压抑轰鸣",
+  "sfx": "鸟鸣、雨声、汽车引擎与驶过湿路、车门、脚步、钥匙、机械上膛、捕兽夹金属、奔跑、喘息、撞击、破碎和金属扭曲声"
+ },
+ "production_lessons": [
+  "先用地标空镜建立规则，再让人物闯入。",
+  "固定镜头凝视门口和雾影，比直接惊吓更悬疑。",
+  "捕兽夹提前出现，后续受伤形成因果回收。",
+  "冷暖光对比让木屋同时像庇护所和陷阱。",
+  "主观窥视可把观众放在未知威胁位置。",
+  "怪物不必长时间动作，静止轮廓更具想象威胁。",
+  "声音先于怪物出现，可低成本制造恐惧。",
+  "禁猎牌放结尾形成标题与主题反讽。"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "用野鹿、雨洼和冷灰散射光快速建立荒野基调。"
+  },
+  {
+   "k": 4,
+   "why": "雾、石桥与远处车辆适合验证纵深、尺度和神秘氛围。"
+  },
+  {
+   "k": 8,
+   "why": "主观窥视加举枪瞄准，能测试前景遮挡与紧张构图。"
+  },
+  {
+   "k": 12,
+   "why": "过肩雾中人影是低成本悬疑钩子，适合验证模糊目标生成。"
+  },
+  {
+   "k": 15,
+   "why": "捕兽夹受伤是身份反转关键动作，适合测试肢体与道具交互。"
+  },
+  {
+   "k": 16,
+   "why": "鹿角生物静态登场，适合验证神话感轮廓光和混合质感。"
+  },
+  {
+   "k": 17,
+   "why": "狼人怪物3D扑击预备姿势，适合测试生物设计与恐怖张力。"
+  },
+  {
+   "k": 21,
+   "why": "禁猎牌直接点题，适合复刻符号化结尾镜头。"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "Cinematic keyframe, solitary hunter in a forbidden misty forest, olive green jacket, brown knit beanie, double-barrel shotgun, wet mud road, ancient trees, dense fog, cold gray-green color palette, soft diffused overcast light, shallow depth of field, 35mm film grain, Soviet vintage lens, moody atmospheric horror, realistic, high detail",
+  "video": "Slow cinematic camera movement, handheld tension or subtle push-in, mist drifting through ancient trees, rain ripples in muddy puddles, hunter breathing heavily, cautious tracking, wet fabric and metal details, cold desaturated tones, soft overcast lighting, naturalistic motion, suspenseful forest horror, film grain, 24fps, realistic lighting",
+  "negative": "cartoon, bright cheerful colors, clean modern city, sunny beach, distorted face, extra limbs, broken hands, unreadable sign, oversaturation, sharp hard sunlight, glossy plastic skin, low-resolution artifacts, watermark, subtitles, festival logo"
+ },
+ "_id": "c47dc0f3",
+ "_kind": "films",
+ "_source": {
+  "title": "No hunting",
+  "title_zh": null,
+  "description": "A solitary hunter enters a forbidden forest, where the line between hunter and hunted begins to disappear.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 243.6s, 22 镜, 平均 11.07s/镜, 5.2 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 3.754,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "右侧一只棕色鹿，前景是泥泞积水小路",
+   "action": "鹿站在路边草丛中，低头朝向路面水洼，水面有雨滴涟漪",
+   "setting": "郊外泥泞小路，白天，阴雨天湿滑",
+   "lighting": "柔和散射自然光，冷灰调，弱反差",
+   "palette": "棕褐、灰绿、泥灰",
+   "role": "钩子，以野生动物和雨景建立荒野氛围"
+  },
+  {
+   "k": 2,
+   "t0": 3.754,
+   "t1": 12.088,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "一辆老旧军绿色越野车，车顶有行李架和四盏射灯",
+   "action": "车辆在湿滑林间道路上快速行驶，车身沾泥，背景树木因运动模糊",
+   "setting": "山林公路，白天，阴天潮湿",
+   "lighting": "阴天散射光，偏冷绿，光线柔和",
+   "palette": "军绿、灰绿、棕色",
+   "role": "推进叙事，表现主角驾车进入偏远地区"
+  },
+  {
+   "k": 3,
+   "t0": 12.088,
+   "t1": 17.154,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "留胡子的中年男性司机，穿橄榄绿外套和橙色内搭",
+   "action": "坐在驾驶座，单手扶方向盘，嘴里叼着点燃的香烟，侧脸望向前方",
+   "setting": "越野车内部，车外是模糊树林，白天",
+   "lighting": "车窗外柔和自然光从右侧照入，车内偏暗，暖冷混合",
+   "palette": "橄榄绿、橙色、暗棕",
+   "role": "人物介绍，塑造孤独、粗粝的男性形象"
+  },
+  {
+   "k": 4,
+   "t0": 17.154,
+   "t1": 27.288,
+   "shot_size": "大远景",
+   "angle": "平视略俯",
+   "camera_guess": "固定",
+   "subject": "雾气森林中的石桥和远处行驶的越野车",
+   "action": "车辆沿弯曲林道驶向石桥，画面空旷，雾气弥漫",
+   "setting": "密林小路与石桥，清晨或阴雨天，多雾潮湿",
+   "lighting": "浓雾中的柔和漫射光，低对比，冷绿色调",
+   "palette": "灰绿、墨绿、冷灰",
+   "role": "转场与氛围铺垫，强化偏僻、神秘的目的地"
+  },
+  {
+   "k": 5,
+   "t0": 27.288,
+   "t1": 42.021,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "山林中的简陋木屋与停在屋前的旧越野车",
+   "action": "越野车停在泥地，木屋烟囱冒出白烟，屋内窗户透出暖光",
+   "setting": "山谷林地木屋外，阴天或黄昏，阴冷潮湿",
+   "lighting": "环境冷绿散射光，屋内暖黄灯光形成冷暖对比",
+   "palette": "军绿、土棕、暖橙、灰绿",
+   "role": "场景揭示，车辆抵达孤立居所"
+  },
+  {
+   "k": 6,
+   "t0": 42.021,
+   "t1": 53.888,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "半开的木门边缘，门外可见模糊的绿色油桶和杂物",
+   "action": "镜头从门内或门边看向屋外，门保持静止，屋外空地空无一人",
+   "setting": "木屋门口，白天，阴冷潮湿",
+   "lighting": "门外柔和冷色自然光，门内形成暗部",
+   "palette": "原木棕、灰绿、冷青色",
+   "role": "悬念铺垫，以门内外视线制造等待与不安"
+  },
+  {
+   "k": 7,
+   "t0": 53.888,
+   "t1": 58.954,
+   "shot_size": "近景",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "木地板上的两只大型捕兽夹和一只小老鼠",
+   "action": "老鼠从张开锯齿的捕兽夹之间爬过，陷阱尚未触发",
+   "setting": "木屋内部窗边，白天，光线昏暗",
+   "lighting": "窗户冷光从上方照入，地面暗，软光低照度",
+   "palette": "暗棕、黑色、灰绿",
+   "role": "危险信号，用捕兽夹暗示屋内戒备和潜在暴力"
+  },
+  {
+   "k": 8,
+   "t0": 58.954,
+   "t1": 74.021,
+   "shot_size": "中景",
+   "angle": "主观",
+   "camera_guess": "固定",
+   "subject": "戴棕色针织帽、留胡子的中年男性，穿橄榄绿外套",
+   "action": "男子坐在木桌后，双手举枪瞄准镜头方向，神情紧张警惕",
+   "setting": "木屋内部，窗前，白天，阴冷",
+   "lighting": "窗外冷绿散射光勾出人物轮廓，室内暗部明显",
+   "palette": "橄榄绿、棕色、暗木色",
+   "role": "冲突升级，表现人物对入侵者或威胁的戒备"
+  },
+  {
+   "k": 9,
+   "t0": 74.021,
+   "t1": 78.388,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "戴棕色针织帽的胡子男性，手持长枪",
+   "action": "男子紧盯前方，眉头紧锁，表情严肃恐惧，手部紧握枪身",
+   "setting": "木屋内部，冷色窗景前，白天",
+   "lighting": "正面偏冷柔光，面部有明显阴影，低饱和冷调",
+   "palette": "橄榄绿、棕色、灰青",
+   "role": "情绪放大，突出男子的紧张与不确定性"
+  },
+  {
+   "k": 10,
+   "t0": 78.388,
+   "t1": 79.621,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴棕色针织帽的胡子男性坐在木桌旁，手持长枪",
+   "action": "男子坐在窗边把长枪横在桌上，警觉地看向画面一侧，桌上放着擦拭布",
+   "setting": "木屋内部，窗边与暖灯背景，白天或傍晚",
+   "lighting": "窗外冷光与后方暖黄灯光混合，桌面较暗，氛围压抑",
+   "palette": "暗绿、棕色、暖黄",
+   "role": "段落收束与悬念延续，保持威胁即将发生的紧张感"
+  },
+  {
+   "k": 11,
+   "t0": 79.621,
+   "t1": 93.354,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "留胡子的中年男性，戴棕色针织帽，穿橄榄绿外套与红棕色内搭，手持双管猎枪",
+   "action": "站在木屋前，双手握枪，神情警惕地直视前方",
+   "setting": "郊外林间泥地，木屋与旧越野车在身后，白天，阴沉潮湿",
+   "lighting": "柔和漫射自然光，低反差，冷绿色调",
+   "palette": "橄榄绿、棕褐、灰绿、土黄",
+   "role": "情绪"
+  },
+  {
+   "k": 12,
+   "t0": 93.354,
+   "t1": 96.654,
+   "shot_size": "中景",
+   "angle": "主观/过肩",
+   "camera_guess": "手持",
+   "subject": "戴棕色针织帽、穿橄榄绿外套的猎人背影，雾中远处有模糊人影",
+   "action": "举枪瞄准雾林里的人影",
+   "setting": "雾气弥漫的密林，白天，潮湿阴冷",
+   "lighting": "雾中散射冷光，背景高亮、人物呈剪影",
+   "palette": "灰绿、雾白、深棕",
+   "role": "钩子"
+  },
+  {
+   "k": 13,
+   "t0": 96.654,
+   "t1": 105.854,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "同一留胡子男性，棕色针织帽、橄榄绿外套、红棕色鹿纹内搭，手持猎枪",
+   "action": "在林间快速奔跑，身体前倾，神情紧张",
+   "setting": "植被茂密的森林，白天，雾气未散",
+   "lighting": "柔和漫射自然光，冷绿色环境光",
+   "palette": "橄榄绿、棕红、深绿",
+   "role": "情绪"
+  },
+  {
+   "k": 14,
+   "t0": 105.854,
+   "t1": 110.754,
+   "shot_size": "大远景",
+   "angle": "仰",
+   "camera_guess": "固定",
+   "subject": null,
+   "action": "空镜，巨树枝干交错，雾气在林间流动",
+   "setting": "古老森林，清晨或阴天，浓雾弥漫",
+   "lighting": "树冠缝隙透入柔和漫射光，雾感强，冷色温",
+   "palette": "墨绿、灰蓝、雾白、暗褐",
+   "role": "转场"
+  },
+  {
+   "k": 15,
+   "t0": 110.754,
+   "t1": 129.288,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "同一留胡子男性，棕色针织帽、橄榄绿外套，腿部被捕兽夹夹住",
+   "action": "趴在泥地上挣扎，手抓捕兽夹与铁链，惊恐地看向侧方",
+   "setting": "林间泥地，白天，阴冷潮湿",
+   "lighting": "柔和漫射自然光，面部偏暗，环境冷绿",
+   "palette": "军绿、泥褐、暗棕、灰绿",
+   "role": "钩子"
+  },
+  {
+   "k": 16,
+   "t0": 129.288,
+   "t1": 142.354,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "头戴巨大鹿角、长发遮身、穿破烂深色长袍的类人神秘生物",
+   "action": "赤脚站在雾中，静止凝视前方",
+   "setting": "雾气浓重的森林空地，白天，幽暗神秘",
+   "lighting": "背后冷青色雾光形成轮廓光，正面昏暗，低照度",
+   "palette": "青灰、暗绿、黑褐、苍白",
+   "role": "钩子"
+  },
+  {
+   "k": 17,
+   "t0": 142.354,
+   "t1": 154.354,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "巨型黑色狼人状怪物，肌肉发达、獠牙外露",
+   "action": "四肢压低伏在林间小路上，露齿低吼，准备扑击",
+   "setting": "雾气弥漫的森林，地面覆盖落叶，白天，阴森",
+   "lighting": "冷蓝灰散射光，怪物正面受光弱，周围有零星暖光粒子",
+   "palette": "黑灰、青蓝、暗绿、枯叶棕",
+   "role": "钩子"
+  },
+  {
+   "k": 18,
+   "t0": 154.354,
+   "t1": 193.121,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "同一留胡子男性，棕色针织帽、橄榄绿外套、红棕色鹿纹内搭，戴兽牙项链",
+   "action": "背靠粗大树干，闭眼仰头，神情疲惫、绝望或屏息",
+   "setting": "森林大树旁，白天，阴冷潮湿",
+   "lighting": "柔和漫射自然光，面部受光较均匀，背景虚化偏黄绿",
+   "palette": "橄榄绿、红棕、树皮灰褐",
+   "role": "情绪"
+  },
+  {
+   "k": 19,
+   "t0": 193.121,
+   "t1": 209.821,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "同一男性坐在旧越野车驾驶座，副驾座位放着双管猎枪",
+   "action": "背对镜头握方向盘，望向雾中前路，车外隐约有巨大黑影",
+   "setting": "旧越野车内部，林间道路，白天，雾气浓重",
+   "lighting": "车外冷灰绿漫射光，车内昏暗形成剪影",
+   "palette": "黑色、军绿、灰绿、暗棕",
+   "role": "情绪"
+  },
+  {
+   "k": 20,
+   "t0": 209.821,
+   "t1": 229.888,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "沾满泥污的旧款军绿色越野车",
+   "action": "亮着前灯，沿湿滑林间小路行驶或转向",
+   "setting": "密林泥路，周围蕨类与树木茂密，白天，阴湿有雾",
+   "lighting": "阴沉漫射自然光，车灯提供小面积暖白亮点，整体冷绿",
+   "palette": "军绿、锈褐、泥灰、深绿",
+   "role": "转场"
+  },
+  {
+   "k": 21,
+   "t0": 229.888,
+   "t1": 235.988,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "林间公路旁的三角形禁止狩猎警示牌，牌面有鹿形禁猎图案",
+   "action": "画面静止呈现雾中道路与警示牌，无人物动作",
+   "setting": "雾气弥漫的林间公路，清晨，潮湿阴冷",
+   "lighting": "柔和漫射的晨雾自然光，低照度，冷调",
+   "palette": "灰绿、暗绿、锈红、米白",
+   "role": "氛围铺垫/转场，用禁猎标识与雾林建立悬疑环境"
+  },
+  {
+   "k": 22,
+   "t0": 235.988,
+   "t1": 243.588,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑色界面中的三列拍摄参数选项，中间行三个选项被黄绿色描边选中",
+   "action": "界面静态展示Digital、Anamorphic、f/1.4-Wide open三项被选中状态",
+   "setting": "深色软件设置界面，无现实场景时间",
+   "lighting": "屏幕自发光，暗底低光，黄绿色高亮",
+   "palette": "黑色、深灰、黄绿、白色",
+   "role": "插入说明，展示影像风格与镜头参数设置"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   23
+  ],
+  "t0": 243.588,
+  "dist": [
+   112,
+   148,
+   21
+  ]
+ }
+}

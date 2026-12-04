@@ -1,0 +1,127 @@
+{
+ "format": "第一人称旁白驱动的真人生活蒙太奇短视频：反思式个人故事＋快切B-roll＋分层字幕与黑底文字卡",
+ "archetype": "voiceover_story",
+ "structure_pattern": "反常识钩子（我追求X，却得到相反结果）→背景交代与初步成果→矛盾升级→核心顿悟金句→自我归因→新边界/开放式结尾。槽位：{追求目标}、{相反后果}、{身份/起点时间}、{外部机会}、{失控机制}、{价值金句}、{边界规则}。",
+ "beats": [
+  {
+   "name": "反常识钩子",
+   "purpose": "用标题式反差立刻建立矛盾，吸引停留",
+   "script_rule": "两句短陈述：过去选择＋现在反结果，例如“我为了X离开，却困在Y里”；句子短、口语、第一人称。",
+   "visual_rule": "城市/办公楼/通勤等象征旧生活的镜头切入，随后用纯黑底粗体文字卡完成反转。"
+  },
+  {
+   "name": "背景与成果",
+   "purpose": "交代身份、起点和事情正在变好，让后续失控有代价感",
+   "script_rule": "说明从何时开始做某事，并用“finally paying off”类表达呈现回报；信息具体但不解释过多。",
+   "visual_rule": "角色在家、共享办公、咖啡馆等移动办公场景使用电脑，穿插咖啡、笔记、手机等生活方式细节。"
+  },
+  {
+   "name": "机会增多与无法拒绝",
+   "purpose": "把外部成功转化为内部压力，明确核心困境",
+   "script_rule": "用并列短句列举机会、项目、客户增多，再用一句情绪文字卡承认“无法拒绝”。",
+   "visual_rule": "电脑工作、项目清单、客户沟通等证据镜头；关键心理句用黑底黄字卡强化。"
+  },
+  {
+   "name": "失控机制",
+   "purpose": "展示无结构、随时在线如何自然侵蚀生活",
+   "script_rule": "先写结构性原因（独自工作/无日程），再给一个极具体时间或动作细节证明失控。",
+   "visual_rule": "同一角色在多个地点工作，白天到夜晚连续切换；深夜屏幕光、键盘特写、手机/电脑界面增强真实感。"
+  },
+  {
+   "name": "核心顿悟",
+   "purpose": "把个人遭遇提升为可共鸣的人生观点",
+   "script_rule": "用“我意识到……”引出金句，采用“不只是影响A，也塑造B”的递进句式。",
+   "visual_rule": "从工作镜头过渡到沉思、户外、海边、记账、看风景等意象；金句关键词用粉色粗体图形字幕。"
+  },
+  {
+   "name": "自我归因",
+   "purpose": "避免说教，承认自己的选择与短视",
+   "script_rule": "说明初衷并非如此，解释当时以为最安全的选择，再承认责任在自己；语气坦诚不控诉。",
+   "visual_rule": "电话、边走边工作、工作餐、疲惫扶眼镜、夜间电脑、雨天窗边等高压蒙太奇。"
+  },
+  {
+   "name": "设定边界与开放结尾",
+   "purpose": "给出小而具体的改变，同时保留真实感和后续关注空间",
+   "script_rule": "用明确规则收尾，如时间截止、休息日；最后一句轻描淡写、带不确定性，不强喊CTA。",
+   "visual_rule": "合上电脑、时钟、公园阅读、海边放松等恢复自由的画面；最后用远景留白。"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称、过去/现在混合的口语化旁白，像对朋友讲一段真实反思。",
+  "句子以短句和逗号并列句为主，每句通常承载一个画面或一个信息点。",
+  "必须有具体时间、数字或动作细节，例如开始月份、11pm/11:01、五天变七天、九点关机、周日休息。",
+  "先展示成功或回报，再展示其隐藏代价，形成情绪反转。",
+  "核心观点用一句可截图的金句表达，采用“不只是……也……”的递进结构。",
+  "不使用清单编号、教程口吻、夸张销售语或明确点赞关注CTA。",
+  "结尾要给出一个新边界，但用自嘲或不确定语气保持真实。",
+  "旁白保持平静、内省、克制，不直接对镜头演讲。"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 45,
+ "editing": {
+  "avg_shot_s": 1.04,
+  "cut_rule": "按旁白语义和关键词高频快切，几乎每个短句或意象换一个镜头；工作、物件、环境特写与人物中近景交替。",
+  "transitions": "主要为硬切；用黑底文字卡承担段落转场和情绪重音，少量用日夜/场景对比自然过渡。"
+ },
+ "camera": "以中景、中近景和近景为主，穿插手部/键盘/咖啡/时钟/笔记等特写，以及城市、海边、公园等大远景收束情绪；机位多为平视，常用固定镜头，兼用过肩、顶拍、仰拍和手持自拍；运动克制，偶有跟拍、行走和轻微手持感。",
+ "character_usage": "角色高频出镜，约占70%–80%的镜头语义主体；以不同场景中的生活/工作B-roll出现，不进行真人口播。角色需保持同一外貌特征，可穿同一套主视觉服装或少量相近穿搭，在客厅、咖啡馆、公园、办公室、卧室、海边等多场景切换；其余镜头用手、电脑、食物、风景等细节补充。",
+ "settings": [
+  "居家客厅与卧室",
+  "咖啡馆或餐厅",
+  "共享办公室/图书馆/学习空间",
+  "城市街道与办公楼外",
+  "公园长椅、草坪和步道",
+  "海边栈桥、码头或悬崖草地",
+  "陶艺/健身等兴趣生活场景作为自由意象",
+  "简洁书桌、键盘、笔记本、咖啡、时钟等物件特写"
+ ],
+ "lighting_palette": "整体为自然、柔和、生活化的暖中性色调；白天多用窗光、漫射日光和户外阳光，夜晚用电脑屏幕冷光混合暖色环境光，形成冷暖对比；黑底文字卡使用奶黄/浅黄粗体，关键情绪词使用浅粉色。",
+ "medium": "实拍为主，辅以极简2D文字卡和字幕图形叠加",
+ "captions": {
+  "present": true,
+  "style": "常规旁白用白色细体无衬线，小写或句首大写，居中偏下，半透明、无描边；钩子和转折用奶黄/浅黄色粗厚无衬线大写，带粗糙噪点边缘；核心词用浅粉色粗体大写和轻微颗粒/抖动质感。",
+  "density": "每屏通常3–8个英文词，跟随短句或语义块出现；黑底文字卡可堆叠2–4行关键词。"
+ },
+ "graphics": {
+  "present": true,
+  "style": "以纯文字图形为主：黑底奶黄色粗体文字卡用于反转和心理重音，粉色粗体关键词用于观点强调；可保留少量分屏、画中画或手机录制界面，但主体不依赖复杂插画或贴纸。"
+ },
+ "audio": {
+  "voice": "年轻成人女性，英语旁白，声音平静、真诚、反思，语速中等，带轻微自述感而非表演式口播。",
+  "music": "柔和氛围lo-fi或钢琴底乐，轻微忧郁但结尾转向希望，音量低于旁白。",
+  "sfx": "可极轻使用键盘声、环境声或消息提示增强真实感；成片也可无明显音效，保持干净旁白。"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 realistic lifestyle photo of {character} in {setting}, {action}, natural candid expression, same consistent face and outfit, soft daylight or warm practical light, shallow depth of field, authentic social-media documentary style, muted warm-neutral color grade, high detail",
+  "video": "Vertical 9:16 realistic cinematic lifestyle clip, {character} in {setting}, {action}, matching the voiceover line: \"{line}\". Medium or close shot, mostly eye-level, subtle handheld or stable camera, candid reflective mood, natural soft light, quick-cut vlog B-roll aesthetic, no lip-sync, no direct speech to camera",
+  "negative": "cartoon, anime, exaggerated acting, heavy CGI, look at camera and lip-sync, random different face, inconsistent age or outfit, cluttered subtitles burned into scene, neon fantasy lighting, vertical distortion, watermark, logo, over-saturated colors, slow montage, long static shot"
+ },
+ "higgsfield_transfer": "保留快切生活蒙太奇、第一人称反思旁白、黑底黄字卡、白细字幕和粉字金句；替换为自由职业过劳剧情、卷发新角色及相应工作/休息场景。",
+ "difficulty": "medium — 难点是同一角色跨40+镜头保持一致性、自然表演与多场景换装连续性，以及精准卡点快切和字幕层级。",
+ "_id": "freelance-freedom",
+ "_kind": "presets",
+ "_source": {
+  "title": "Freelance Freedom",
+  "title_zh": "自由职业的自由",
+  "description": "A freelancer discovers that saying yes to every project can cost the freedom they left their job for.",
+  "views": 405830,
+  "likes": 25104,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 48.1s, 47 镜, 平均 1.02s/镜, 57.4 切/分",
+  "generated": "600x1066, 44.8s, 43 镜, 平均 1.04s/镜, 56.2 切/分"
+ },
+ "_preset": {
+  "title": "Freelance Freedom",
+  "title_zh": "自由职业的自由",
+  "description": "A freelancer discovers that saying yes to every project can cost the freedom they left their job for.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 405830,
+  "likes": 25104,
+  "recreates": 6,
+  "duration_seconds": 44.835368,
+  "has_script": true
+ }
+}

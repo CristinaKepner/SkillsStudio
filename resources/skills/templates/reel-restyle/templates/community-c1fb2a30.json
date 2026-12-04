@@ -1,0 +1,127 @@
+{
+ "format": "真人口播+环境转场+极简字幕 的现代办公空间指令式独白短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "强指令钩子→破除常见误区→给出可执行方法→细化动作步骤→预判不适→描绘结果→明日行动CTA；槽位为{核心指令}、{错误做法清单}、{时间块}、{第一任务}、{最难部分}、{第一天反应}、{一周结果}",
+ "beats": [
+  {
+   "name": "钩子指令",
+   "purpose": "用直接命令立刻建立注意力和行动方向",
+   "script_rule": "一句短命令，直接对观众说，明确核心动作",
+   "visual_rule": "角色在现代客厅或办公空间中直视镜头，近景或中近景，环境干净"
+  },
+  {
+   "name": "排除误区",
+   "purpose": "连续否定无效替代方案，强化标准",
+   "script_rule": "用“不是……不是……不是……”的排比，短句递进",
+   "visual_rule": "轻微切镜或角度变化，角色保持对镜头说话，可用道具暗示错误位置"
+  },
+  {
+   "name": "原则解释",
+   "purpose": "把行为归因于环境而非意志力，制造反常识认同",
+   "script_rule": "先否定常见心理解释，再用“关键在……”给出底层原因",
+   "visual_rule": "角色靠近镜头，表情认真，背景轻微虚化，可在客厅与办公室之间转场"
+  },
+  {
+   "name": "方法框架",
+   "purpose": "给出时间、记录、起点三个可执行动作",
+   "script_rule": "每条只讲一个动作，避免抽象词，必须具体到时间、纸张、第一项任务",
+   "visual_rule": "中景展示日历、桌面、纸笔等工作元素，角色边说边操作或直视镜头"
+  },
+  {
+   "name": "情绪预判",
+   "purpose": "承认第一天不适，降低放弃率",
+   "script_rule": "描述身体反应和空落感，再用“这很正常”安抚",
+   "visual_rule": "特写角色摸口袋、停顿、环顾空房间，表演克制真实"
+  },
+  {
+   "name": "结果承诺",
+   "purpose": "用一周后的收益形成延迟回报画面",
+   "script_rule": "明确时间跨度，对比过去失去的时间与未来属于自己的时间",
+   "visual_rule": "转入明亮办公室或整洁工作区，角色状态更稳定、自信"
+  },
+  {
+   "name": "行动收束",
+   "purpose": "压缩成三步清单并邀请观众立即尝试",
+   "script_rule": "以“明天试试”开头，重复三个动作，最后留开放式自我观察问题",
+   "visual_rule": "角色直视镜头，中近景定格式收束，可在门口或办公桌前完成场景闭环"
+  }
+ ],
+ "script_rules": [
+  "全文使用第二人称“你”，像朋友给指令，不像课程宣讲",
+  "句子以短句为主，单句尽量不超过18个词",
+  "每段只表达一个动作或一个观点，避免复合解释",
+  "优先使用具体名词和空间位置：另一个房间、门、日历、纸、口袋",
+  "必须包含否定排比，用来排除观众最容易选择的折中方案",
+  "不要讲大道理，先给动作，再解释原因",
+  "清单控制在3个核心动作，结尾必须重复这3步",
+  "语气平静、笃定、指导性强，不夸张、不网络热梗",
+  "结尾用低压力CTA：明天试一次，并观察自己的感受"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 52,
+ "editing": {
+  "avg_shot_s": 2.2,
+  "cut_rule": "理想模板按口播语义和重音快切，每1.5至3秒一切；指令、否定、动作展示处切镜更密，长镜头仅用于情绪停顿",
+  "transitions": "以动作匹配、遮挡转场、空间跳切为主；客厅与办公室通过转身、推门、近景遮挡完成流转，可少量使用硬切"
+ },
+ "camera": "以平视近景和中近景为主，穿插桌面顶拍、全景建立空间；固定镜头保证口播可信，推镜用于强调关键句，跟拍用于房间或办公室转场",
+ "character_usage": "角色应占画面70%以上，主要直视镜头说话；可穿鲜艳休闲装并在客厅、办公室之间切换；允许帽子、耳机、眼镜等轻造型变化，但必须保持同一人物识别度",
+ "settings": [
+  "现代客厅",
+  "绿色沙发或休闲区",
+  "家庭工作台",
+  "开放式办公室",
+  "玻璃隔断会议室",
+  "整洁办公桌与日历区域",
+  "门口及走廊转场点"
+ ],
+ "lighting_palette": "客厅使用柔和暖调自然光，办公室使用干净冷白或中性漫射光；整体保持现代、明亮、低噪点，转场时允许冷暖对比但不要过度赛博",
+ "medium": "实拍为主，可混合少量界面或图形动画；复刻重点是真人表演与真实空间转场",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线，大号字，短句居中或分散排布；可用少量半透明文字叠在画面上，不使用花哨描边和emoji",
+  "density": "每屏3至8个词，关键词可单独成屏"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简品牌角标、短促关键词大字、轻微HUD或界面元素；图形只在核心概念和转场时出现，不覆盖人物表演"
+ },
+ "audio": {
+  "voice": "成年男性，平静、笃定、有指导感，中慢速，单人口播，可像旁白也可同期收声",
+  "music": "轻电子氛围或低节奏律动，音量低于人声，保持现代感但不激昂",
+  "sfx": "以轻微转场声、关门声、纸笔声、衣物摩擦声为主；避免夸张刀剑和撞击音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "{character}, vibrant casual outfit, direct eye contact, standing in a modern {setting}, clean contemporary interior, soft natural light, realistic skin texture, cinematic framing, shallow depth of field, high-detail lifestyle photography",
+  "video": "{medium_shot}, {camera_movement}, {character} speaks directly to camera while {action}, transitioning from a cozy living room to a modern office, natural expressive body language, lips matching the spoken line: {line}, soft directional light, realistic cinematic realism, clean background, smooth motion",
+  "negative": "卡通感，多人抢戏，夸张广告笑，脸部变形，手指错误，口型不同步，文字乱码，过度磨皮，频闪，昏暗噪点，杂乱背景，奇幻服装，慢动作过多，镜头剧烈抖动"
+ },
+ "higgsfield_transfer": "保留同一男性口播、俄语文本、轻电子氛围和现代空间基调；弱化原片快切、武士刀叙事、品牌图形与办公剧情，转为慢速指令独白。",
+ "difficulty": "medium",
+ "_id": "community-c1fb2a30",
+ "_kind": "presets",
+ "_source": {
+  "title": "Modern Office Flow",
+  "title_zh": "现代办公流转",
+  "description": "A man in a vibrant casual outfit speaks directly to the camera while transitioning between living room and office environments.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "960x720, 51.1s, 24 镜, 平均 2.13s/镜, 27.0 切/分",
+  "generated": "600x1066, 52.7s, 4 镜, 平均 13.18s/镜, 3.4 切/分"
+ },
+ "_preset": {
+  "title": "Modern Office Flow",
+  "title_zh": "现代办公流转",
+  "description": "A man in a vibrant casual outfit speaks directly to the camera while transitioning between living room and office environments.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 51,
+  "has_script": true
+ }
+}

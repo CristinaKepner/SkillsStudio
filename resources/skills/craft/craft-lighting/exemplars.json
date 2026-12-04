@@ -1,0 +1,438 @@
+{
+ "schema": "craft_exemplars/v1",
+ "skill": "craft-lighting",
+ "by_technique": {
+  "图生图改写": [
+   {
+    "tech": "图生图改写",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9607329843,
+    "group": "白泽-官方素材",
+    "libtv": "image · image2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "基于输入图，要求减轻脸部阴影，控制面部光照强度，避免阴影过重",
+    "inputs": [
+     "20261030/workflow_media/9ed9a0dcd37f41fbbd10e6c52f0339f5/images/i-ZN8Mh0e5gH_3244208baf.png",
+     "20261030/workflow_media/9ed9a0dcd37f41fbbd10e6c52f0339f5/images/i-QJgSBVyW6e_77ffa78add.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/9ed9a0dcd37f41fbbd10e6c52f0339f5/images/i-iqE3XmiX0a_f52c48e858.png"
+    ]
+   },
+   {
+    "tech": "图生图改写",
+    "event": "一场戏的诞生",
+    "tier": "A",
+    "star_pct_in_event": 0.8503649635,
+    "group": null,
+    "libtv": "image · image2image",
+    "model": "nebula-ultra",
+    "moss_node": "gen.image",
+    "recipe": "以输入楼道图为基底，保留建筑结构与机位，原位更换顶灯并指定3500K中性暖白光照。",
+    "inputs": [
+     "20261030/workflow_media/6ab4bc253ba644a6b1e2fbe0e6e7fd1e/images/50272af9-e5ea-409c-9301-2af4729bd53c_272d56d113.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/6ab4bc253ba644a6b1e2fbe0e6e7fd1e/images/aa2fcee7-1c48-4892-96d4-fb4469700cff_d8306d6110.png"
+    ]
+   },
+   {
+    "tech": "图生图改写",
+    "event": "一场戏的诞生",
+    "tier": "A",
+    "star_pct_in_event": 0.9270072993,
+    "group": "Group 7",
+    "libtv": "image · image2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "输入原图，要求保留场景结构，仅改写光照为昏暗状态，仅保留前侧微光",
+    "inputs": [
+     "20261030/workflow_media/d6a1c7b0f07d4f85816d23c61a25b0b3/images/i-yakItXTw4B_d4d7d4bc49.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/d6a1c7b0f07d4f85816d23c61a25b0b3/images/i-TQEh2rAbbS_a52be88a0e.png"
+    ]
+   },
+   {
+    "tech": "图生图改写",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.5287958115,
+    "group": null,
+    "libtv": "image · image2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "以图1为基底，保留建筑结构、元素位置不变，仅修改时间与光线氛围。",
+    "inputs": [
+     "20261030/workflow_media/988c20f8d1e14289949b14bab2946a85/images/i-OsYyl6FRIv_6504c19986.png",
+     "20261030/workflow_media/988c20f8d1e14289949b14bab2946a85/images/i-FyjOZKQmmi_621dd061ed.webp"
+    ],
+    "outputs": [
+     "20261030/workflow_media/988c20f8d1e14289949b14bab2946a85/images/i-859pnfyu2ffg_59b681e823.png"
+    ]
+   }
+  ],
+  "打光改写": [
+   {
+    "tech": "打光改写",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9332460733,
+    "group": "场景资产参考",
+    "libtv": "image · text2image",
+    "model": "mj-v8.2",
+    "moss_node": "gen.image",
+    "recipe": "输入唐代长安武场场景，指定暖调日落与火光打光，搭配深青阴影、浮尘与大气层次。",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/8b8c724a7ca3497ab6a22b3eb5f9fbe8/images/i-5vML6AjaNM_8ea7afe6d5.png",
+     "20261030/workflow_media/8b8c724a7ca3497ab6a22b3eb5f9fbe8/images/i-5vML6AjaNM_2543fefa7f.png"
+    ]
+   },
+   {
+    "tech": "打光改写",
+    "event": "X小时之后·AI短片黑客松",
+    "tier": "A",
+    "star_pct_in_event": 0.9743589744,
+    "group": "Scene 11｜滑铁卢车站候车大厅",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "基于参考图的场景调性，指定主光、暗部色调与空气透视，匹配35mm胶片质感。",
+    "inputs": [
+     "20261030/workflow_media/c6e94bfacd5a4f738813bc9e89afdcd6/images/i-K4CsgEBySb_876fa82614.png",
+     "20261030/workflow_media/c6e94bfacd5a4f738813bc9e89afdcd6/images/i-2o0S3dc48P_f70c836fdd.png",
+     "20261030/workflow_media/c6e94bfacd5a4f738813bc9e89afdcd6/images/i-7fGIxCjbN7_f3cc239ea1.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/c6e94bfacd5a4f738813bc9e89afdcd6/videos/v-YW7YUgQSSm_7f58c0c3a5.mp4"
+    ]
+   },
+   {
+    "tech": "打光改写",
+    "event": "一场戏的诞生",
+    "tier": "A",
+    "star_pct_in_event": 0.8503649635,
+    "group": null,
+    "libtv": "image · image2image",
+    "model": "nebula-ultra",
+    "moss_node": "gen.image",
+    "recipe": "以原楼道图为底图，原位替换顶灯为3500K中性暖白乳白感应灯，固定色温与灯具样式。",
+    "inputs": [
+     "20261030/workflow_media/6ab4bc253ba644a6b1e2fbe0e6e7fd1e/images/50272af9-e5ea-409c-9301-2af4729bd53c_272d56d113.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/6ab4bc253ba644a6b1e2fbe0e6e7fd1e/images/aa2fcee7-1c48-4892-96d4-fb4469700cff_d8306d6110.png"
+    ]
+   },
+   {
+    "tech": "打光改写",
+    "event": "一场戏的诞生",
+    "tier": "A",
+    "star_pct_in_event": 0.9270072993,
+    "group": "Group 7",
+    "libtv": "image · image2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "输入原图，要求将整体环境改为昏暗状态，仅保留镜头前侧微光照亮座位，模拟剧院熄灯效果",
+    "inputs": [
+     "20261030/workflow_media/d6a1c7b0f07d4f85816d23c61a25b0b3/images/i-yakItXTw4B_d4d7d4bc49.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/d6a1c7b0f07d4f85816d23c61a25b0b3/images/i-TQEh2rAbbS_a52be88a0e.png"
+    ]
+   }
+  ],
+  "光位": [
+   {
+    "tech": "光位",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9895287958,
+    "group": "Group 5",
+    "libtv": "image · text2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "输入武器特写场景，指定顶光与侧轮廓光的位置、色温、强度，塑造金属质感与层次。",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-JMHUP0bONs_64e22292f8.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-JMHUP0bONs_b5b39599a9.png"
+    ]
+   },
+   {
+    "tech": "光位",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9816753927,
+    "group": "Part3视频",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "输入mixed2video素材，明确主光方位与冷暖补光，控制人物光影结构与氛围",
+    "inputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-I0dXJmu8an_d8fd622ac0.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-mRpaGX8sPS_99b8dec9a2.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-hI2AaOJpkj_156bffcb41.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/videos/v-GUUDepLfej_84b2c428a0.mp4"
+    ]
+   },
+   {
+    "tech": "光位",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9712041885,
+    "group": "六耳历练与出山",
+    "libtv": "image · image2image",
+    "model": "lib-image-2",
+    "moss_node": "gen.image",
+    "recipe": "指定主光来自佛像方向，控制明暗过渡，营造神圣战场的光影层次",
+    "inputs": [
+     "20261030/workflow_media/fdd701b4528f4fe4b5b97de776e511fc/images/i-UznoqtGC3h_46d0f6d324.png",
+     "20261030/workflow_media/fdd701b4528f4fe4b5b97de776e511fc/images/i-pDWJ9negtS_effa38ed3f.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/fdd701b4528f4fe4b5b97de776e511fc/images/i-pKiA9xw8sm_22f44f0c20.png",
+     "20261030/workflow_media/fdd701b4528f4fe4b5b97de776e511fc/images/i-pKiA9xw8sm_b689d571fa.png"
+    ]
+   },
+   {
+    "tech": "光位",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9646596859,
+    "group": "场景资产",
+    "libtv": "image · text2image",
+    "model": "mj-v8.2",
+    "moss_node": "gen.image",
+    "recipe": "输入白日中式赛博朋克场景，指定顶光+侧光的光位，控制光影层次与体积光效果",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/774532cf2b8547fd9544da8c698009d8/images/i-htvb5x75nxne_e641436572.png",
+     "20261030/workflow_media/774532cf2b8547fd9544da8c698009d8/images/i-htvb5x75nxne_d7cd031196.png"
+    ]
+   }
+  ],
+  "影调与色温": [
+   {
+    "tech": "影调与色温",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9895287958,
+    "group": "Group 5",
+    "libtv": "image · text2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "输入武器特写场景，指定冷、暖金双光源搭配低饱和调色，控制影调与色温",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-JMHUP0bONs_64e22292f8.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-JMHUP0bONs_b5b39599a9.png"
+    ]
+   },
+   {
+    "tech": "影调与色温",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9123036649,
+    "group": "秦霜",
+    "libtv": "image · text2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "输入夜晚高层办公区场景，要求冷白室内光与赤红窗外光形成冷暖对比，控制冷调轮廓光强化人物疏离感",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/ab3b7dc500b74604a5c4f6eeb10e6578/images/i-p2wdc3p72m7h_6e4b89fb89.png"
+    ]
+   },
+   {
+    "tech": "影调与色温",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9816753927,
+    "group": "Part3视频",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "输入国风3D动画场景，指定暖主光与冷补光的搭配，控制人物面部明暗结构与冷暖对比效果。",
+    "inputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-I0dXJmu8an_d8fd622ac0.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-mRpaGX8sPS_99b8dec9a2.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-hI2AaOJpkj_156bffcb41.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/videos/v-GUUDepLfej_84b2c428a0.mp4"
+    ]
+   },
+   {
+    "tech": "影调与色温",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9712041885,
+    "group": "六耳历练与出山",
+    "libtv": "image · image2image",
+    "model": "lib-image-2",
+    "moss_node": "gen.image",
+    "recipe": "以佛像暖金圣光为核心光源，控制暖金橘黄主调与暗紫蓝阴影的影调色温对比",
+    "inputs": [
+     "20261030/workflow_media/fdd701b4528f4fe4b5b97de776e511fc/images/i-UznoqtGC3h_46d0f6d324.png",
+     "20261030/workflow_media/fdd701b4528f4fe4b5b97de776e511fc/images/i-pDWJ9negtS_effa38ed3f.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/fdd701b4528f4fe4b5b97de776e511fc/images/i-pKiA9xw8sm_22f44f0c20.png",
+     "20261030/workflow_media/fdd701b4528f4fe4b5b97de776e511fc/images/i-pKiA9xw8sm_b689d571fa.png"
+    ]
+   }
+  ],
+  "光效": [
+   {
+    "tech": "光效",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9895287958,
+    "group": "Group 5",
+    "libtv": "image · text2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "输入武器特写场景，指定冷光、暖金轮廓光与体积光，控制光效克制不夸张",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-JMHUP0bONs_64e22292f8.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-JMHUP0bONs_b5b39599a9.png"
+    ]
+   },
+   {
+    "tech": "光效",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9123036649,
+    "group": "铠",
+    "libtv": "image · image2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "输入参考图，要求转绘为真人写实竖版角色海报，控制多色发光元素与自然体积光的呈现",
+    "inputs": [
+     "20261030/workflow_media/ab3b7dc500b74604a5c4f6eeb10e6578/images/i-v7q2bdgbqbm6_da9da8d5dc.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/ab3b7dc500b74604a5c4f6eeb10e6578/images/i-xxjv3ysq9ndh_c3ef8b0d73.png"
+    ]
+   },
+   {
+    "tech": "光效",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9816753927,
+    "group": "Part3视频",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "输入夜街场景，指定冷蓝主光、暖局部反光、浅橙能量光，控制光影层次与氛围。",
+    "inputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-mRpaGX8sPS_99b8dec9a2.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-xF6c5NR3eq_5fc9d282f8.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/videos/v-jjLScutC7y_f3e455b3dd.mp4"
+    ]
+   },
+   {
+    "tech": "光效",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9738219895,
+    "group": "12-第十二幕-一念成魔A",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入参考图与角色设定，要求生成带金色护罩光晕的暴雨庭院场景，控制护罩形态与光影细节",
+    "inputs": [
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-XYHz3G0iPP_7f290b163f.png",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-FREHmrneoQ_a58b4d8f35.png",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-MY4d7iqBsX_60a6db2b19.png",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-0XwHn3mCPv_65081ec135.jpg",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-Gg1rEfUl9d_b7246919ea.jpg",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-k39LQVKAo4_ca7ec04a22.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/videos/v-WRZG9Aw0Ud_9a3815c23a.mp4"
+    ]
+   }
+  ],
+  "人造光源": [
+   {
+    "tech": "人造光源",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9895287958,
+    "group": "Group 5",
+    "libtv": "image · text2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "输入九齿钉耙的外观与场景设定，要求用侧方暖火光照明，控制明暗对比突出金属质感",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-EUzpBkwxuM_7b7101e488.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-EUzpBkwxuM_108dc65271.png"
+    ]
+   },
+   {
+    "tech": "人造光源",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9123036649,
+    "group": "秦霜",
+    "libtv": "image · text2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "输入职场御姐角色定妆需求，要求夜晚办公区场景，控制冷白办公灯光与冷调轮廓光的电影级布光效果",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/ab3b7dc500b74604a5c4f6eeb10e6578/images/i-p2wdc3p72m7h_6e4b89fb89.png"
+    ]
+   },
+   {
+    "tech": "人造光源",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.8638743455,
+    "group": "车站-逃亡",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "以输入的图像、音频为基础，在夜晚昏暗站台场景中，为蒸汽火车添加车顶圆顶灯、车厢蜡烛等人工光源，营造暖黄氛围。",
+    "inputs": [
+     "20261030/workflow_media/96c19260d4284f7b97a2c7c6e530ab6a/images/i-IHYeptmq7s_92052a848d.png",
+     "20261030/workflow_media/96c19260d4284f7b97a2c7c6e530ab6a/images/i-jUViUDLxNH_876399af78.png",
+     "20261030/workflow_media/96c19260d4284f7b97a2c7c6e530ab6a/images/i-zJ0rTBvtQA_4eb0cce319.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/96c19260d4284f7b97a2c7c6e530ab6a/videos/v-AaBLstMLK3_f25d7f1a73.mp4"
+    ]
+   },
+   {
+    "tech": "人造光源",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9816753927,
+    "group": "Part3视频",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "输入国风3D动画场景，指定残灯、街边火光为侧前上方45°暖色主光，搭配夜空冷光补暗部",
+    "inputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-I0dXJmu8an_d8fd622ac0.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-mRpaGX8sPS_99b8dec9a2.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-hI2AaOJpkj_156bffcb41.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/videos/v-GUUDepLfej_84b2c428a0.mp4"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "format": "真人口播+手绘笔记本电脑画中画+拼贴海报场景的竖屏分层风格说服短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "痛点/反常识钩子→纠正认知并给出解释→地域或场景化论据→案例/危害展示→直接行动号召。可替换槽位：{角色形象}、{痛点症状}、{错误归因}、{真实原因}、{服务/产品}、{覆盖区域}、{联系方式}。",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用具体症状和错误判断制造代入感，迅速抓住目标用户",
+   "script_rule": "用第二人称直接描述用户正在经历的问题，句短、有画面感，可加入夸张比喻",
+   "visual_rule": "角色盘腿正对镜头，上方叠加手绘笔记本电脑画中画，屏幕内同步展示痛点细节；绿色网格裁切垫背景"
+  },
+  {
+   "name": "纠正认知",
+   "purpose": "否定用户原有判断，抛出真正原因和传播途径",
+   "script_rule": "用“错误/不是……而是……”式判断句，直接给出结论",
+   "visual_rule": "白底拼贴海报，角色居中，背后放相关道具、衣物或产品元素，配超大粗体标题"
+  },
+  {
+   "name": "建立可信论据",
+   "purpose": "用身份、经验、地域或普遍性证明角色有资格解决问题",
+   "script_rule": "第一人称说明身份与服务范围，再用目标区域和常见问题强化相关性",
+   "visual_rule": "角色在城市、地图、地域照片或行业符号前讲解，加入少量贴纸化图形和倾斜大标题"
+  },
+  {
+   "name": "展开危害/案例",
+   "purpose": "展示问题如何扩散、造成什么后果，增强紧迫感",
+   "script_rule": "按时间推进或场景列举，说明侵入路径、影响对象和严重程度；可用具体年限增强经验感",
+   "visual_rule": "回到绿色网格背景和手绘电脑画中画，屏幕内展示家具、床铺、现场或结果证据；角色做解释手势"
+  },
+  {
+   "name": "结尾CTA",
+   "purpose": "给出明确行动条件、服务区域和联系方式",
+   "script_rule": "用条件句触发行动，再重复服务区域，最后单独念电话/链接/关键词",
+   "visual_rule": "角色近景靠近镜头，绿色网格背景，底部放大号手写CTA和红色下划线，形成直接呼吁"
+  }
+ ],
+ "script_rules": [
+  "总时长控制在30-32秒，约7-8个短句",
+  "全程使用第二人称“你”开场，随后第一人称“我”建立信任",
+  "语气直接、笃定、有紧迫感，像熟人快速提醒，不做冗长解释",
+  "开头必须是具体痛点，不用泛泛自我介绍",
+  "每1-3秒提供一个新信息点：症状、误判、真相、原因、范围、扩散、经验、行动",
+  "优先使用口语化短句，避免书面长从句",
+  "需要包含明确地域、服务范围或使用场景",
+  "结尾必须有强CTA，并单独强调电话、链接、关键词等行动信息",
+  "可保留少量口头禅式转折，如“Error”“Nope”“sí, pero”"
+ ],
+ "words_per_minute": 155,
+ "target_duration_s": 32,
+ "editing": {
+  "avg_shot_s": 6.36,
+  "cut_rule": "按文案信息点切镜，钩子、论点、案例、CTA各自使用不同背景；长段论据可维持同一镜头",
+  "transitions": "硬切为主，配合拼贴画面替换、手绘电脑画中画插入和轻微界面滑动感"
+ },
+ "camera": "竖屏固定机位为主，角色多为全景或中近景、平视、盘腿坐姿；结尾切近景并轻微推近，强化直接对话感",
+ "character_usage": "角色全片出镜，约占画面90%以上；多数时间盘腿坐正面对镜头说话，使用同一服装和身份，不换装；通过背景、道具和电脑画中画改变场景；结尾使用近景头部/肩部抠像",
+ "settings": [
+  "绿色网格裁切垫风格背景",
+  "手绘笔记本电脑画中画教学场景",
+  "白底几何拼贴海报场景",
+  "城市/地域照片拼贴背景",
+  "与topic相关的卧室、家具、衣物、产品或现场证据画面",
+  "结尾绿色网格CTA背景"
+ ],
+ "lighting_palette": "主体使用明亮均匀的正面柔光和干净棚拍感；绿色网格段偏冷白，白底拼贴段可偏暖或偏冷；电脑画中画使用真实室内光或高饱和主题光；角色边缘常带浅黄色描边或轮廓光",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "关键词式大标题而非全程逐词字幕；黑色或白色粗体无衬线用于主标题，白色手写体用于屏幕标注和CTA；关键句配红色手绘下划线；位置灵活，常在画面上方、屏幕角落或底部",
+  "density": "每屏2-6个词，只显示当前段落关键词，不堆满整句"
+ },
+ "graphics": {
+  "present": true,
+  "style": "手绘黑色描边笔记本电脑、绿色网格裁切垫、纸张剪贴感、人物淡黄色不规则描边、几何色块、照片底板、贴纸化道具、红色手绘下划线；图形在钩子、案例和CTA段最突出，论点段使用拼贴海报式大标题"
+ },
+ "audio": {
+  "voice": "成年人口播，语速快，语气热情或坚定可信；根据topic可在兴奋讲解与直接说服之间切换",
+  "music": "轻快、节奏感强的现代电子或社交网络背景音乐，音量低于人声",
+  "sfx": "可加入轻微界面切换、嗖嗖声、贴纸弹出声；成片也可弱化音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 mixed-media collage frame, {character} sitting cross-legged and facing camera, {setting}, hand-drawn laptop sticker with bold black outline and paper texture, green cutting mat grid background, layered cutout composition, pale yellow outline around the person, soft frontal studio light, clean social media advertisement style, high detail",
+  "video": "Vertical 9:16, {shot_size}, eye-level static camera with subtle push-in only at the ending, {character} speaking directly to camera while saying the line: {line}. Expressive hand gestures, confident fast delivery, layered hand-drawn laptop graphics or paper collage elements, green grid cutting mat or white poster background, soft frontal lighting, mixed live-action and graphic design style, realistic person with pale yellow cutout outline",
+  "negative": "横屏，低清晰度，多人混乱，复杂真实布景，角色脸部变形，手部畸形，文字乱码，字幕过多，过暗光线，强烈镜头晃动，卡通化真人，厚重3D效果，品牌logo误生成，电话号码变形"
+ },
+ "higgsfield_transfer": "保留盘腿口播、淡黄描边、绿色网格、手绘电脑、拼贴背景、大关键词和近景CTA；替换角色、西语文案、害虫案例、地域与联系方式。",
+ "difficulty": "medium — 主要难点是保持同一角色一致性、手绘电脑与真人分层融合、西语大标题准确，以及32秒内口型、节奏和画中画证据同步。",
+ "_id": "community-ac8dea1f",
+ "_kind": "presets",
+ "_source": {
+  "title": "Laptop Layering",
+  "title_zh": "笔记本电脑分层",
+  "description": "Create dynamic vertical split-screen videos featuring interactive laptop graphics and layered visual elements.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "1080x1920, 31.9s, 4 镜, 平均 7.97s/镜, 5.6 切/分",
+  "generated": "600x1066, 31.8s, 5 镜, 平均 6.36s/镜, 7.5 切/分"
+ },
+ "_preset": {
+  "title": "Laptop Layering",
+  "title_zh": "笔记本电脑分层",
+  "description": "Create dynamic vertical split-screen videos featuring interactive laptop graphics and layered visual elements.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 31,
+  "has_script": true
+ }
+}

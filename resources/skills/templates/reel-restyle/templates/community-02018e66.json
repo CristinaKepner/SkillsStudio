@@ -1,0 +1,111 @@
+{
+ "format": "真人口播+逐词字幕+UI/文档图形插入与B-roll 的三点清单式商业技巧短片",
+ "archetype": "listicle",
+ "structure_pattern": "反常识/损失型钩子→3条错误或要点逐条展开→给出3个纠正动作的总结金句；槽位为{主题}、{错误1/2/3}、{正确做法1/2/3}、{角色形象}",
+ "beats": [
+  {
+   "name": "钩子标题",
+   "purpose": "用标题卡直接抛出主题和风险，建立紧迫感",
+   "script_rule": "用一句话写成“Three things quietly wreck…”或“N个正在毁掉{目标对象}{决策}的因素”，信息密度高，不寒暄。",
+   "visual_rule": "纯色深酒红背景，居中大号米白粗体无衬线标题，可裁切为2-3行。"
+  },
+  {
+   "name": "第一点",
+   "purpose": "提出第一个常见错误，并用概念化UI或空镜辅助理解",
+   "script_rule": "“First, + 具体错误行为 + for the team/result you plan to…”句式，直接指出错误。",
+   "visual_rule": "角色中近景对镜口播，随后切到席位、团队、订阅、座位等相关UI卡片或空旷办公室B-roll。"
+  },
+  {
+   "name": "第二点",
+   "purpose": "提出第二个错误，把抽象建议落到日常流程或文档证据",
+   "script_rule": "“Second, you + 错误比较/动作 instead of + 真正该关注的核心流程/指标”。",
+   "visual_rule": "插入清单、表格、软件界面、勾选框或工作场景；画面保持静态、干净、可快速读懂。"
+  },
+  {
+   "name": "第三点",
+   "purpose": "提出第三个错误，角色回到镜头前强化观点",
+   "script_rule": "“Third, you + 过早/过度动作 before anyone has + 必要前提”。",
+   "visual_rule": "角色同一暗光办公场景中近景口播，配少量手势；字幕标出序号。"
+  },
+  {
+   "name": "纠正与收束",
+   "purpose": "给出可执行的反向建议，以短促金句结束",
+   "script_rule": "用三个祈使句并列：“Buy/Do/Test…, …, and … late/now/small.” 不额外推销。",
+   "visual_rule": "连续角色口播近景，关键词用红色大号字强调，最后停在简洁结论词上。"
+  }
+ ],
+ "script_rules": [
+  "总文案控制在35-45个英文词，适配15-19秒竖屏短片。",
+  "采用冷静、直接、诊断式语气；第一/二人称均可，但成片以“you”增强对观众指向。",
+  "结构必须是1句钩子+3个编号问题+1句三动作纠正，不展开故事案例。",
+  "每条要点只表达一个错误，句长尽量控制在8-14个英文词。",
+  "使用具体商业名词和动作，如 seats、feature lists、workflow、customize、configure，避免空泛形容词。",
+  "结尾用三个并列祈使句形成记忆点，不使用“follow me”等平台化CTA。",
+  "数字必须明确出现 Three/First/Second/Third，强化清单感。"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 17.7,
+ "editing": {
+  "avg_shot_s": 2.21,
+  "cut_rule": "按语义节点快切：标题卡→口播→概念UI/B-roll→文档证据→连续口播；每个镜头约2秒，关键句可保留3秒。",
+  "transitions": "以硬切为主，纯色文字卡作为节奏转场；不依赖复杂特效。"
+ },
+ "camera": "角色主要使用中近景、平视、固定机位；插入镜头为平视或俯拍固定特写；B-roll可用远景静态空镜，整体少运镜或轻微手持。",
+ "character_usage": "角色约占65%-75%时长，以中近景正对镜头讲话为主，手持麦克风或自然做手势；不换装，不换多个生活场景，保持同一办公/书房身份与暗光布景。",
+ "settings": [
+  "暗光家庭办公室或书房",
+  "灰色墙面配黑框装饰画的口播角落",
+  "桌面有笔记本电脑、纸张、麦克风",
+  "软件界面、订阅卡片、功能清单、文档表格等插入画面",
+  "空旷办公室、工作台等与主题相关的B-roll环境"
+ ],
+ "lighting_palette": "角色段采用正面偏硬主光、背景压暗、冷灰中性色温；图形卡使用酒红、米白、浅灰等高对比平面色；B-roll偏低调、冷色、干净商务感。",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线，无描边、无底板，通常位于胸口到画面中下；关键词可用红色大号字强调；标题为米白大写粗体。",
+  "density": "每屏2-5个词，跟随语音短句出现，不做完整长句堆叠。"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简2D/UI示意和文档特写：纯色文字卡、白色圆角卡片、彩色头像圆点、灰色按钮、勾选清单；出现在抽象概念需要解释或作为节奏转场时。"
+ },
+ "audio": {
+  "voice": "成年人口播，平稳冷静、专业可信，语速适中偏快，单人旁白/对镜讲述。",
+  "music": "轻柔、低调的电子或环境背景音乐，不压过人声。",
+  "sfx": "无明显音效，主要依靠硬切和图形卡建立节奏。"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 keyframe, {character} speaking directly to camera in a dim {setting}, holding a small microphone, business professional styling, gray wall with dark picture frames, laptop and papers on desk, hard frontal key light, dark background, cool neutral color grade, realistic documentary commercial look, centered medium close-up, {action}",
+  "video": "Vertical 9:16 realistic video, medium close-up, eye-level static camera, {character} in a dim office or study, holding a small microphone, speaking the line: {line}. Confident calm expression, subtle hand gesture, hard frontal light, dark muted background with black-framed decor, cool gray tones, natural lip sync, crisp business tutorial style, no camera shake.",
+  "negative": "cartoon, anime, exaggerated acting, crowded background, warm sunset look, neon lighting, unstable camera, heavy motion blur, unreadable subtitles, random text, watermark, logo, distorted hands, extra fingers, bad lip sync, over-smiling, costume changes, multiple characters in talking shots"
+ },
+ "higgsfield_transfer": "保留三点清单、快切、暗光口播、粗体字幕、纯色卡和UI/B-roll；压缩叙事，角色改为男性商务顾问，图形更贴合CRM主题。",
+ "difficulty": "medium — 角色一致性、口型同步和简洁UI图卡可控；难点是17秒内自然念完45词并让插入镜头语义准确。",
+ "_id": "community-02018e66",
+ "_kind": "presets",
+ "_source": {
+  "title": "Business Tips Story",
+  "title_zh": "Business 技巧短片",
+  "description": "Create a fast-paced vertical video featuring a person sharing professional advice interspersed with dynamic text, B-roll clips, and list overlays.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 76.8s, 34 镜, 平均 2.26s/镜, 25.8 切/分",
+  "generated": "600x1066, 17.7s, 8 镜, 平均 2.21s/镜, 23.8 切/分"
+ },
+ "_preset": {
+  "title": "Business Tips Story",
+  "title_zh": "Business 技巧短片",
+  "description": "Create a fast-paced vertical video featuring a person sharing professional advice interspersed with dynamic text, B-roll clips, and list overlays.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 20,
+  "has_script": true
+ }
+}

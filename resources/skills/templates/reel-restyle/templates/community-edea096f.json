@@ -1,0 +1,120 @@
+{
+ "format": "真人口播+关键词大字字幕+插入式图形/屏幕镜头的反常识钩子型教育短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识钩子→核心概念解释→机制拆解→价值放大→行动召唤；可替换槽位为{反常识事实}、{主体/角色}、{AI生成要素}、{收益}、{教程承诺}",
+ "beats": [
+  {
+   "name": "反常识钩子",
+   "purpose": "用否定常规制作条件的事实抓住注意力",
+   "script_rule": "直接抛出“没有X、没有Y、没有Z”的三连否定，句子短、语气确定",
+   "visual_rule": "角色正面中景或中近景对镜头讲话，叠加当前关键词大字，暗调工作室"
+  },
+  {
+   "name": "揭示核心对象",
+   "purpose": "说明成片只由一张照片生成，建立悬念",
+   "script_rule": "用“只有一张照片/一个{对象}”收束钩子，避免解释过多",
+   "visual_rule": "插入角色静态照片、拍立得边框或照片贴纸，与口播镜头交替"
+  },
+  {
+   "name": "机制拆解",
+   "purpose": "解释声音、口型、脚本、剪辑等均由AI完成",
+   "script_rule": "按生成要素连续列举，使用并列名词和短句，强调“全部来自静态图像”",
+   "visual_rule": "音频波形、信息卡片、手机卡片、剪辑界面、画中画等解释性图形穿插角色口播"
+  },
+  {
+   "name": "克隆对比与价值证明",
+   "purpose": "把技术结果包装成可替代真人出镜的数字克隆",
+   "script_rule": "从外貌、说话方式、节奏、眼神交流和停顿等维度描述拟真感，再强调无需真人坐镜头前",
+   "visual_rule": "照片/克隆分屏、角色长段口播、空工位、无人摄影机、暂停图标等证据镜头"
+  },
+  {
+   "name": "收益放大",
+   "purpose": "把功能升维为内容创作者的游戏规则改变者",
+   "script_rule": "使用“这改变了游戏规则”“只要有照片，就有{结果}”这类金句",
+   "visual_rule": "黑背景角色口播，红白关键词大字强化，插入照片卡片和时间图标"
+  },
+  {
+   "name": "行动召唤",
+   "purpose": "承诺后续教程并引导用户用自己的脸和声音复刻",
+   "script_rule": "明确告诉观众本视频将展示步骤，并代入“你/你的脸/你的声音”",
+   "visual_rule": "回到角色中近景讲解，穿插剪辑工作台卡片，最后以强调手势收束"
+  }
+ ],
+ "script_rules": [
+  "总时长控制在40-55秒，适合竖屏短视频",
+  "使用第二人称“você/你”增强直接对话感",
+  "开头3秒内必须出现反常识或强否定信息",
+  "每句尽量控制在6-14个词，信息密集但不绕口",
+  "多用并列三连：没有相机/麦克风/录制，脚本/语音/剪辑，脸/说话方式/节奏",
+  "关键词要能被单独抽成大字字幕，如“clone”“muda o jogo”“uma foto”",
+  "语气自信、解释性强，像创作者在揭露行业秘密",
+  "清单或流程只点到为止，详细步骤留给后续教程",
+  "结尾必须是明确CTA：展示步骤、教你用自己的脸和声音制作",
+  "避免长旁白段落，每1-3句安排一次视觉插入或切镜"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 42.4,
+ "editing": {
+  "avg_shot_s": 2.02,
+  "cut_rule": "按语句和关键词高频切镜，口播段与图形证据段交替；长句拆成多个2-3秒镜头，重点词出现时切插入镜头",
+  "transitions": "黑白运动模糊、whoosh感快速转场、纯色蓝底图形页、卡片式画中画、屏幕录制插入"
+ },
+ "camera": "以正面平视中景、中近景和近景为主；少量俯拍工作台、侧面设备镜头和空镜；多数镜头固定，个别轻微手持或推近制造临场感",
+ "character_usage": "角色约占70%-80%，主要为正面看镜头说话；中近景最多，辅以中景和特写；不换装，基本保持黑色T恤；在家庭工作室、黑背景棚拍、图文卡片场景间切换；静态照片用于与AI克隆形象对比",
+ "settings": [
+  "暗调家庭办公/内容创作工作室",
+  "黑色或深灰棚拍背景",
+  "带显示器、柔光灯、麦克风、笔记本的剪辑工作台",
+  "极简白底或蓝底图形信息页",
+  "手机竖屏卡片、拍立得照片和圆角画中画"
+ ],
+ "lighting_palette": "整体偏暗、暖色温，角色常用右侧或正面柔光；背景保留冷色屏幕光和灯具高光；插入段落使用高饱和蓝底、明亮白底或黑白高反差，形成节奏对比",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "无衬线粗体为主，关键词使用超大字号；白色最常见，红色用于核心强调，蓝色用于图文页，灰色斜体用于弱化项；部分手写/斜体衬线字；无明显描边或底板；位置多在胸口、画面中下部或上方居中",
+  "density": "每屏通常1-5个词，长句按意群拆成短字幕，关键词单独成屏"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简2D信息图、蓝色音频波形、纯色编号/图标页、圆角手机卡片、2×2信息卡片、拍立得边框、照片/克隆分屏、屏幕录制和浅投影卡片；通常在解释机制、转场或证明概念时出现"
+ },
+ "audio": {
+  "voice": "成年男性，自信、解释性、亲近直接，中快速语速；以旁白驱动但画面角色同步说话",
+  "music": "轻快、现代、电子/企业感背景音乐，低音量垫在人声下",
+  "sfx": "可加轻微whoosh转场和界面弹出声；成片也可弱化音效，依靠切镜和音乐节奏"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 keyframe of {character}, a consistent talking portrait creator, wearing a black t-shirt, sitting in a dim home studio with computer monitors and softbox lights, {action}, direct eye contact with the camera, warm soft key light from the side, cool screen glow in the background, realistic skin texture, cinematic social-video look",
+  "video": "Vertical 9:16 talking-head shot, {character} speaking directly to camera and delivering the line: {line}. Medium close-up, eye-level angle, mostly static camera with subtle handheld energy, natural synchronized mouth movement, confident instructional expression, hand gestures for emphasis, dark creator studio, warm softbox light mixed with cool monitor glow, fast-paced premium short-form video style",
+  "negative": "inconsistent face, different person, distorted eyes, bad lip sync, unnatural mouth, warped hands, extra fingers, low resolution, overexposed face, cartoon style, messy subtitles, watermark, horizontal composition, strong camera shake"
+ },
+ "higgsfield_transfer": "保留正面口播、快切、关键词大字、图形/屏幕插入、暗调工作室和反常识教育结构；替换语言、角色、话题与证据画面。",
+ "difficulty": "medium — 难点是稳定角色一致性、自然口型同步、手势与语音节奏匹配，以及静态照片到克隆人的可信对比。",
+ "_id": "community-edea096f",
+ "_kind": "presets",
+ "_source": {
+  "title": "Talking Portrait Flow",
+  "title_zh": "口型肖像动画",
+  "description": "Animate a still photo into a speaking person with synchronized mouth movements and vibrant text overlays.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 52.8s, 22 镜, 平均 2.4s/镜, 23.9 切/分",
+  "generated": "600x1066, 42.4s, 21 镜, 平均 2.02s/镜, 28.3 切/分"
+ },
+ "_preset": {
+  "title": "Talking Portrait Flow",
+  "title_zh": "口型肖像动画",
+  "description": "Animate a still photo into a speaking person with synchronized mouth movements and vibrant text overlays.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 30,
+  "has_script": true
+ }
+}

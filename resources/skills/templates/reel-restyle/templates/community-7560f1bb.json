@@ -1,0 +1,118 @@
+{
+ "format": "拟人鸭嘴兽角色口播+实拍B-roll+纯色文字卡+逐词字幕的教程式知识短视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "反常识/利益钩子→错误做法与后果→正确做法（反向操作）→补救技巧→时机/条件补充→金句总结；槽位=核心主题、常见错误、正确步骤、补救方案、最佳时机、结尾行动句",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用免费/强烈利益点抓住注意力并点题",
+   "script_rule": "一句话抛出反常识结论：最强资源就在身边且免费，下一句单独揭示主题词",
+   "visual_rule": "拟人角色在昏暗室内正对镜头讲解，手持小设备，字幕突出关键词"
+  },
+  {
+   "name": "错误做法与后果",
+   "purpose": "指出多数人的固定错误，并给出直观坏结果",
+   "script_rule": "用“错误是……结果是……”句式，描述具体视觉后果，避免抽象术语",
+   "visual_rule": "角色口播后切户外人物实拍，展示强光下眯眼、面部平、阴影重的错误状态"
+  },
+  {
+   "name": "核心正确做法",
+   "purpose": "给出可立即执行的反向操作",
+   "script_rule": "明确命令句：做相反的事；把主体放在光源后方或侧方，再描述效果",
+   "visual_rule": "插入酒红/深色纯色粗体文字卡，再切黄金时刻逆光实拍，展示头发轮廓光"
+  },
+  {
+   "name": "补救技巧",
+   "purpose": "解决光线仍太强的情况，强化免费方案",
+   "script_rule": "以“如果还……就……”结构给补救位置：树荫、墙边；解释反射光像免费反光板",
+   "visual_rule": "角色室内讲解与墙边/树荫实拍交替，用硬光、树影和墙面反射佐证"
+  },
+  {
+   "name": "时机补充",
+   "purpose": "说明时间选择对效果的决定性作用",
+   "script_rule": "给出具体时间窗口：日出后第一小时、日落前最后一小时；再对比正午的坏处",
+   "visual_rule": "老城/日落空镜、摄影师逆光拍摄、角色讲解交替，强调金色低角度光和正午硬影"
+  },
+  {
+   "name": "总结收束",
+   "purpose": "否定昂贵方案，鼓励观众立刻实践",
+   "script_rule": "用“别找贵设备/学会利用X/之后不再需要……”形成金句和行动建议",
+   "visual_rule": "角色在黄金时刻户外持相机实践，再回到室内正对镜头完成结论"
+  }
+ ],
+ "script_rules": [
+  "使用第二人称“你/你的拍摄对象”直接教学，语气像朋友纠正错误",
+  "每句只表达一个动作或结果，短句为主，单句尽量8-16个阿拉伯语词",
+  "整体遵循“错误→后果→反做→效果→补救→时机→总结”的线性教程逻辑",
+  "多用命令式动词：اعمل、خلّي、دخّله、اتعلّم",
+  "必须包含具体可视化结果，如脸平、眼下重影、头发发光、轮廓、阴影、金色光线",
+  "避免复杂理论和设备参数，强调免费、简单、可马上照做",
+  "结尾给一句可记忆的原则式金句，不需要关注、点赞等平台CTA"
+ ],
+ "words_per_minute": 102,
+ "target_duration_s": 45,
+ "editing": {
+  "avg_shot_s": 2.8,
+  "cut_rule": "按语义点和关键词快切；角色口播承担论点，实拍B-roll承担例子，纯色文字卡承担转折和重点；平均约2-4秒一镜",
+  "transitions": "硬切为主，使用纯色文字卡做节奏转场；少量镜头眩光和趣味影子作为视觉强调"
+ },
+ "camera": "角色镜头以中近景、平视、固定机位为主；B-roll使用近景手持自拍感、全景/远景固定、侧面跟拍和俯拍细节；实拍例子多为平视自然光，运镜克制",
+ "character_usage": "拟人鸭嘴兽角色约占55%-65%，主要为中近景对镜头说话，位置固定在昏暗书桌前；会在结尾换装/换至户外黄金时刻持相机实践；其余镜头用真人实拍B-roll和空镜证明知识点，不要求角色完成所有动作",
+ "settings": [
+  "昏暗室内办公室/书房，桌面有笔记本电脑、墙面有黑白相框",
+  "晴朗户外广场或开阔地",
+  "黄金时刻郊外草地、树林、公园",
+  "米色水泥墙、树荫等可形成反射或阴影的位置",
+  "清晨或傍晚老城街道、日落街道",
+  "正午水泥空地等硬光环境"
+ ],
+ "lighting_palette": "角色段为低照度、冷调、正面柔和弱光，背景暗、低饱和；实拍段强调自然日光对比：正午硬光和重阴影、黄金时刻暖金色低角度逆光、墙面反射与树荫柔光；整体在冷暗讲解与温暖明亮范例之间交替",
+ "medium": "混合：3D拟人角色+真人实拍B-roll+2D纯色文字卡",
+ "captions": {
+  "present": true,
+  "style": "阿拉伯语粗体无衬线大字，居中排布；角色段以白色为主，钩子关键词可用红色；文字卡用米白/黑等高对比纯色；无描边或仅极弱描边；无emoji",
+  "density": "每屏1-4个词，通常跟随口播关键词出现，长标题可分2-3行"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简纯色底板文字卡，酒红、米白等背景，超粗无衬线字；主要出现在核心转折、步骤强调和转场处；可加入轻微卡通影子或镜头眩光，但不使用复杂手绘贴纸"
+ },
+ "audio": {
+  "voice": "年轻成年男性，清晰教学型旁白，语速中等，阿拉伯语口语自然，语气肯定、亲切、有推动力",
+  "music": "轻快、有节奏、激励感的低音量背景音乐",
+  "sfx": "无明显音效，主要靠音乐和切镜节奏；可在文字卡处使用极轻节奏点"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 cinematic keyframe of {character}, an anthropomorphic platypus narrator with a golden afro and black-rimmed glasses, wearing a white shirt and light gray tracksuit jacket with a red stripe, sitting at a desk in a dim home office, framed pictures and laptop behind, {action}, looking directly into camera, cool soft frontal light, dark low-saturation background, high-quality 3D character, realistic fur and fabric details",
+  "video": "Vertical 9:16, {shot_size}, {camera_movement}, {character} as an anthropomorphic platypus with an afro and glasses, {action} while explaining the line: {line}. Direct eye contact, expressive hand gestures, tutorial vlog energy, dim office with laptop and framed wall, soft cool frontal light, shallow depth of field, cinematic 3D animation, stable composition",
+  "negative": "extra limbs, distorted hands, broken glasses, unreadable Arabic text, messy subtitles, flickering, overexposed face, cartoonish flat lighting, inconsistent character design, missing platypus bill, missing afro, crowded background, low-resolution textures, watermark, logo"
+ },
+ "higgsfield_transfer": "保留快切口播、关键词字幕、纯色文字卡、暗调讲解与B-roll穿插；改为鸭嘴兽角色、阿拉伯语摄影教程和45秒紧凑结构。",
+ "difficulty": "medium — 主要难点是拟人鸭嘴兽跨镜头造型一致、阿拉伯语字幕准确、3D角色与实拍光线风格统一。",
+ "_id": "community-7560f1bb",
+ "_kind": "presets",
+ "_source": {
+  "title": "Platypus Vlog",
+  "title_zh": "鸭嘴兽 Vlog",
+  "description": "Recast a speaking narrator as an anthropomorphic platypus with an afro and glasses in this dynamic tutorial-style vlog.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 76.8s, 34 镜, 平均 2.26s/镜, 25.8 切/分",
+  "generated": "600x1066, 44.7s, 16 镜, 平均 2.8s/镜, 20.1 切/分"
+ },
+ "_preset": {
+  "title": "Platypus Vlog",
+  "title_zh": "鸭嘴兽 Vlog",
+  "description": "Recast a speaking narrator as an anthropomorphic platypus with an afro and glasses in this dynamic tutorial-style vlog.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 24,
+  "has_script": true
+ }
+}

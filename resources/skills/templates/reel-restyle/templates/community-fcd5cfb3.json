@@ -1,0 +1,124 @@
+{
+ "format": "真人口播+大字幕关键词+手机/网页界面演示的竖屏操作教学短视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "痛点/结果钩子→核心方案→线上操作演示→关键步骤讲解→成功结果证明→注意事项→金句总结；可替换槽位为{订阅/服务场景}、{产品名}、{网页入口}、{支付/配置步骤}、{成功凭证}、{限制条件}、{收尾金句}",
+ "beats": [
+  {
+   "name": "结果钩子",
+   "purpose": "用用户熟悉的服务和支付痛点开场，直接给出可行结果",
+   "script_rule": "第一句必须包含具体服务名和核心收益，句式短，口语化，如“多个服务都可以用某方式完成”。",
+   "visual_rule": "角色在城市环境中边走边看手机，叠加超大品牌/关键词，下方保留小字幕。"
+  },
+  {
+   "name": "提出方案",
+   "purpose": "引出解决问题的核心产品或工具",
+   "script_rule": "用一句“产品名+线上办理/使用方式”说明方案，不展开复杂背景。",
+   "visual_rule": "角色在室内对镜头讲解，背后出现超大产品名，允许被人物头部遮挡形成版式。"
+  },
+  {
+   "name": "网页/产品演示",
+   "purpose": "证明入口真实，并展示办理、功能、适用服务和成功状态",
+   "script_rule": "按动作顺序写：打开网站、选择、填写、保留链接/凭证；可加入耗时、覆盖范围等信任信息。",
+   "visual_rule": "插入浏览器、虚拟卡片、成功通知、品牌图标和绿色对勾，界面在暖色虚化背景上推进。"
+  },
+  {
+   "name": "步骤转场",
+   "purpose": "从办理切换到手机端配置，给观众明确下一步",
+   "script_rule": "用极简标题写“下一步+功能名”，只保留两个关键词。",
+   "visual_rule": "白底图形字幕卡，常规灰字+粗体黑字，短暂留白。"
+  },
+  {
+   "name": "真人步骤讲解",
+   "purpose": "把手机端关键动作讲清楚，降低操作门槛",
+   "script_rule": "使用第二人称祈使句：进入、点加号、选择、输入、确认；每步只讲一个动作。",
+   "visual_rule": "角色坐室内持手机对镜头讲，旁边叠加巨大加号等操作符号。"
+  },
+  {
+   "name": "成功证明",
+   "purpose": "集中展示配置完成后的支付成功结果，强化可信度",
+   "script_rule": "说明设为默认、在应用内支付、几秒完成，并展示具体服务和金额；随后补充地区/银行限制。",
+   "visual_rule": "长段动态图形展示虚拟卡、支付成功通知、服务图标和金额，镜头缓慢推进。"
+  },
+  {
+   "name": "总结收束",
+   "purpose": "用一句话压缩价值，形成记忆点",
+   "script_rule": "用对比式金句结尾，如“一个工具替代十个麻烦”。",
+   "visual_rule": "角色被白色边框包成竖向卡片，在室内对镜头讲完最后一句。"
+  }
+ ],
+ "script_rules": [
+  "全程第二人称“你”导向，像朋友快速教操作，不做正式广告腔。",
+  "句子必须短，优先祈使句和动作链：打开、选择、填写、进入、点击、输入、确认。",
+  "每5-8秒给出一个明确信息点，避免长解释和抽象形容词。",
+  "开头3秒必须出现具体品牌/场景/结果，不用铺垫。",
+  "清单步骤按真实操作顺序写，步骤名要能直接对应屏幕动作。",
+  "至少展示一次具体成功凭证，如服务名、金额、已支付通知、对勾。",
+  "需要加入风险或适用条件，用一句轻提示完成，不削弱主卖点。",
+  "结尾用对比、算账或省麻烦金句，不强喊关注；如有CTA可放在最后一句。",
+  "口播与大字幕分离：口播讲完整句，画面大字只放品牌、产品、动作词或金额。"
+ ],
+ "words_per_minute": 132,
+ "target_duration_s": 38.7,
+ "editing": {
+  "avg_shot_s": 4.84,
+  "cut_rule": "按信息点切镜，真人讲解与界面证明交替；复杂支付结果段可用一个长图形镜头承载多步信息。",
+  "transitions": "硬切为主，使用白底字幕卡做流程转场；品牌词、卡片、通知和加号用动态图形衔接，保留网格/分块视觉基因。"
+ },
+ "camera": "真人主要使用中近景、近景和平视固定镜头；开场可用全景平视跟拍；界面插入为俯拍/平视固定或缓慢推进；整体机位稳定，少炫技。",
+ "character_usage": "角色约占全片45%，主要在室内坐姿对镜头讲话，开场在城市边走边看手机；不换装，仅更换城市街道与书房/办公室两个场景；角色承担信任背书和步骤讲解，界面段负责证明。",
+ "settings": [
+  "傍晚城市人行道、高楼、路灯和车流",
+  "室内书房/办公室、书架、台灯、办公椅",
+  "手机或电脑屏幕界面",
+  "虚化暖色背景上的虚拟卡与支付通知"
+ ],
+ "lighting_palette": "室外为傍晚冷蓝环境光混合暖黄路灯；室内为暖色正面柔光，背景偏暗并虚化；界面段以深色UI自发光、金色卡片高光和绿色成功对勾为主。",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "白色超粗无衬线；关键词使用超大号标题字，常规口播用左下角较小字幕；无明显描边，靠深色背景保证可读；位置随画面主体变化；不使用emoji。",
+  "density": "每屏1-4个重点词；左下角小字幕可承载半句，大标题只放品牌、产品名、动作或金额。"
+ },
+ "graphics": {
+  "present": true,
+  "style": "超大白色品牌词、被人物遮挡的文字、白底步骤卡、巨大加号、浏览器窗口、虚拟信用卡、服务图标、深色圆角支付通知、绿色对勾和白色卡片边框；在转场、步骤提示和成功证明时出现。"
+ },
+ "audio": {
+  "voice": "年轻男性，能量高、语速快、语气确定亲近，使用俄语口播；模板可换语言但保持热情教程感。",
+  "music": "节奏明快的电子beat，音量低于人声，持续推动剪辑。",
+  "sfx": "可加入轻微whoosh、点击和支付成功提示音；成片中音效可不突出，重点保持口播和音乐。"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical realistic video frame, {character} in {setting}, {action}, direct eye contact with camera, modern lifestyle tutorial aesthetic, warm indoor soft light or evening city lights, shallow depth of field, clean composition with negative space for huge bold captions, photorealistic, high detail",
+  "video": "Medium close-up or close shot, eye-level, stable camera, {character} speaking energetically to camera while {action}, matching the line: {line}. Natural hand gestures, confident friendly expression, warm practical lighting, blurred background, vertical 9:16, realistic social media tutorial style, subtle push-in only for interface shots",
+  "negative": "cartoon, low resolution, distorted hands, extra fingers, unreadable text, fake UI logos, overexposed face, chaotic camera movement, dramatic cinematic lighting, costume changes, multiple characters, watermark, subtitle typos"
+ },
+ "higgsfield_transfer": "保留年轻男口播、暖暗室内讲解、白底标题卡、粗字幕、界面演示和电子节奏；改为竖屏金融支付主题，弱化原网格转场，强化手机操作与支付成功图形。",
+ "difficulty": "medium",
+ "_id": "community-fcd5cfb3",
+ "_kind": "presets",
+ "_source": {
+  "title": "Split Grid Transition",
+  "title_zh": "分格网格转场",
+  "description": "Seamlessly transition between two scenes as the first clip fragments into a grid, revealing a second shot underneath.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "960x720, 34.3s, 11 镜, 平均 3.12s/镜, 17.5 切/分",
+  "generated": "600x1066, 38.7s, 8 镜, 平均 4.84s/镜, 10.8 切/分"
+ },
+ "_preset": {
+  "title": "Split Grid Transition",
+  "title_zh": "分格网格转场",
+  "description": "Seamlessly transition between two scenes as the first clip fragments into a grid, revealing a second shot underneath.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 34,
+  "has_script": true
+ }
+}

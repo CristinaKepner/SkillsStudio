@@ -1,0 +1,811 @@
+{
+ "logline": "逃亡的拟人母鸡迈拉在荒漠公路遭遇农夫追杀，凭借父亲拳王幻影赋予的勇气完成穿越，并以黑色幽默回答“鸡为什么过马路”。",
+ "theme": "勇气、父性精神传承、反抗压迫与自我选择",
+ "pov": "第三人称全知旁白，跟随母鸡迈拉的逃亡与心理转变，结尾转为猫乐队旁观式调侃",
+ "structure": [
+  {
+   "act": "序幕：西部荒漠建立",
+   "t0": 0,
+   "t1": 86.3,
+   "beat": "以秃鹫、公路、蜥蜴、神秘鼹鼠和公鸡反应建立荒漠世界，随后片名出现并黑场。",
+   "emotion": "荒凉、神秘、警觉"
+  },
+  {
+   "act": "背景：创伤与背叛",
+   "t0": 86.3,
+   "t1": 165.7,
+   "beat": "黑白定格段落交代拳王父亲、擂台创伤、农夫的烤鸡阴谋和迈拉逃亡。",
+   "emotion": "压迫、痛苦、悬疑"
+  },
+  {
+   "act": "对峙：公路尽头",
+   "t0": 165.7,
+   "t1": 186,
+   "beat": "迈拉逃到公路边，农夫比尔带猎犬举枪逼近，她陷入恐惧。",
+   "emotion": "紧张、威胁、孤立"
+  },
+  {
+   "act": "觉醒：父亲的力量",
+   "t0": 186,
+   "t1": 202.1,
+   "beat": "肌肉公鸡云像显现，迈拉理解擂台中缺失的勇气，转身主动穿越公路。",
+   "emotion": "震撼、坚定、传承"
+  },
+  {
+   "act": "高潮：黑色喜剧反击",
+   "t0": 202.1,
+   "t1": 236.9,
+   "beat": "农夫质问并开枪，迈拉躲开、竖起中指、留下酷话，草帽被击飞。",
+   "emotion": "戏谑、爆发、痛快"
+  },
+  {
+   "act": "尾声：爵士式谜底",
+   "t0": 236.9,
+   "t1": 274.9,
+   "beat": "三只猫乐手在沙漠演奏，并用闲聊故意误读迈拉过马路的原因。",
+   "emotion": "轻松、荒诞、幽默"
+  }
+ ],
+ "motifs": [
+  "荒漠公路：边界、选择与通往另一边的成人礼通道",
+  "黄昏冷暖光：危险与希望并存的临界时刻",
+  "猎枪与猎犬：父权/捕食者的暴力威胁",
+  "拳击腰带与肌肉公鸡幻影：父亲力量和勇气传承",
+  "公路：经典谜语被重写为自我解放行动",
+  "悬挂云朵与舞台道具：手工定格感和荒诞剧场气质",
+  "BANG毛绒拟声字：暴力的漫画化、去真实伤害化",
+  "草帽飞空：权威被击落的喜剧结果",
+  "爵士乐队：旁观者、调侃与类型片尾声"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "迈拉／拟人母鸡主角",
+   "look": "anthropomorphic hen, light yellow feathers, plaid shirt, neckerchief, canvas backpack, gray trousers, expressive eyes, confident slightly raspy attitude"
+  },
+  {
+   "id": "c2",
+   "role": "农夫比尔",
+   "look": "old white-bearded farmer, weathered face, worn straw hat, plaid shirt, blue suspenders, double-barrel shotgun, stern expression"
+  },
+  {
+   "id": "c3",
+   "role": "猎犬两只",
+   "look": "two scruffy small rat hounds, bared teeth, frantic eyes, pulled leashes, aggressive barking posture"
+  },
+  {
+   "id": "c4",
+   "role": "Boom Boom Bonetti／迈拉父亲，传奇公鸡拳王",
+   "look": "muscular anthropomorphic rooster, curly long beard, tall comb, shirtless, champion boxing belt, fierce proud expression"
+  },
+  {
+   "id": "c5",
+   "role": "瘦鸭拳手",
+   "look": "tall thin anthropomorphic duck boxer, boxing gloves, suspender trousers, championship belt, punching pose"
+  },
+  {
+   "id": "c6",
+   "role": "神秘鼹鼠",
+   "look": "anthropomorphic mole in suit, bowler hat, dark sunglasses, walking cane, sly smile, emerging from desert burrow"
+  },
+  {
+   "id": "c7",
+   "role": "灰猫低音提琴手",
+   "look": "gray anthropomorphic cat, bowler hat, white shirt, gray waistcoat, playing double bass"
+  },
+  {
+   "id": "c8",
+   "role": "虎斑猫鼓手",
+   "look": "tabby anthropomorphic cat, white shirt, loose tie, sagging suspenders, sitting behind drum kit with drumsticks"
+  },
+  {
+   "id": "c9",
+   "role": "橘猫小号手／主唱",
+   "look": "orange anthropomorphic cat, bowler hat, dark suit, holding trumpet, singing or conducting gesture"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "黄昏荒漠峡谷与风化巨岩，冷暖渐变天空"
+  },
+  {
+   "id": "l2",
+   "desc": "贯穿荒漠的破旧公路、废弃电线杆、老式汽车和长阴影"
+  },
+  {
+   "id": "l3",
+   "desc": "干裂沙地、仙人掌、牛头骨、地洞与枯树"
+  },
+  {
+   "id": "l4",
+   "desc": "昏暗木质室内拳击场，顶光、绳圈、木梁和灯泡"
+  },
+  {
+   "id": "l5",
+   "desc": "农舍室内与窗外，餐桌、烹饪书、格纹窗帘，夜间高反差"
+  },
+  {
+   "id": "l6",
+   "desc": "农场土路，BETRAYAL木牌和蓝橙黄昏天空"
+  },
+  {
+   "id": "l7",
+   "desc": "荒漠对峙开阔地，悬挂手工云朵、远山、岩石和舞台式布光"
+  },
+  {
+   "id": "l8",
+   "desc": "深蓝暮色天空，用于草帽飞旋的喜剧结果镜头"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，16:9 横画幅",
+  "medium": "AI定格动画感，拟人动物角色，3D偶动画与黑白定格插图混合",
+  "lighting": "黄昏低角度暖金逆光配冷蓝紫天光；回忆段使用黑色电影式顶部硬光和高反差",
+  "palette": "暖橙、沙黄、古铜金、蓝紫、粉紫；黑白回忆段；结尾保留爵士黄昏暖色",
+  "lens": "中景与近景为主，穿插大远景建立环境；对峙段浅景深、低角度强化威胁，幻想段仰拍",
+  "texture": "手工偶动画质感、轻微定格顿挫、木质/布料/毛绒道具感、胶片颗粒和舞台道具痕迹"
+ },
+ "editing": {
+  "avg_shot_s": 6.7,
+  "rhythm": "前段长镜缓慢铺陈；黑白回忆用极短定格镜头加速信息；对峙段近景快速交替；高潮漫画化停顿，尾声放松",
+  "transitions": "黑场、黑暗遮挡、黑白定格到3D彩色切换、主观遮挡、倒置视角、道具拟声字转场"
+ },
+ "sound": {
+  "narration": "低沉沙哑男性第三人称旁白，黑色电影式冷峻讲述；关键句由角色对白接入",
+  "music": "前期悬疑爵士与萨克斯，回忆段黑色电影铜管，高潮转轻快摇摆乐，尾声猫乐队现场爵士",
+  "sfx": "风声、脚步、呼吸、拳击、狗吠、枪响、呼啸、衣物摩擦、鸡叫；枪声与漫画BANG图形结合"
+ },
+ "production_guess": "Nano Banana 2与Nano Banana Pro主要负责角色、定格关键帧和黑白图形镜头；Seedance 2.5负责近七成动态视频生成；Cinematic Video Editor用于剪辑、节奏和镜头统一；Topaz Video仅做少量升频增强；Cinematic Studio Image补充个别图像帧。动作迁移主要用于公鸡表情变化、狗扑咬、开枪反应和草帽飞旋。",
+ "craft_lessons": [
+  "用经典谜语当终极悬念，类型反转制造记忆点",
+  "手工云朵和毛绒拟声字强化偶动画舞台感",
+  "黑白定格段落低成本交代创伤前史",
+  "冷暖黄昏光统一危险、希望与西部气质",
+  "先给恐惧反应，再给父亲幻影，觉醒更可信",
+  "高潮用喜剧符号降低暴力并提升角色酷感",
+  "尾声旁观者误读主题，形成黑色幽默余味"
+ ],
+ "replicate_shots": [
+  {
+   "k": 4,
+   "why": "角色登场信息集中，适合验证服装、表情和荒漠布光一致性"
+  },
+  {
+   "k": 8,
+   "why": "巨型悬吊木质片名能建立手工剧场风格和主题视觉"
+  },
+  {
+   "k": 12,
+   "why": "黑白定格拳击动作简洁，适合测试高反差关键帧生成"
+  },
+  {
+   "k": 18,
+   "why": "用烹饪书道具完成阴谋揭示，是高效无对白叙事镜头"
+  },
+  {
+   "k": 26,
+   "why": "全景对峙包含主角、反派、猎犬、公路和道具云，适合复杂构图验证"
+  },
+  {
+   "k": 28,
+   "why": "仰拍父亲云像承担幻想觉醒，是风格和情绪转折关键镜"
+  },
+  {
+   "k": 36,
+   "why": "毛绒BANG把枪声漫画化，适合测试图形化动作高潮"
+  },
+  {
+   "k": 40,
+   "why": "单物体飞旋镜头简单但喜剧结果明确，适合视频运动验证"
+  },
+  {
+   "k": 41,
+   "why": "三猫乐队造型、乐器和尾声氛围复杂，适合多角色一致性压测"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "handmade stop-motion style, anthropomorphic animal character, [character description], [location], dramatic desert dusk, warm low-angle rim light, cool blue-purple sky, shallow depth of field, textured fur and fabric, wooden props, cinematic composition, film grain, 16:9",
+  "video": "subtle stop-motion animation, limited puppet movement, [character action], camera [slow push-in/static/follow], dust particles in warm backlight, fabric and fur micro motion, dramatic jazz-western atmosphere, consistent character design, cinematic lighting, 24fps cadence",
+  "negative": "realistic human face, extra limbs, melted face, inconsistent costume, flickering identity, modern objects, oversaturated color, smooth CGI look, distorted hands, text errors, watermark, blurry subject"
+ },
+ "_id": "the-other-side",
+ "_kind": "films",
+ "_source": {
+  "title": "The Other Side",
+  "title_zh": null,
+  "description": "An AI stop-motion short about courage, fathers, and the answer to a question people have been asking for over a hundred years.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 274.9s, 41 镜, 平均 6.7s/镜, 8.7 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 6.978,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "停在高大仙人掌顶端的秃鹫",
+   "action": "秃鹫静立在仙人掌顶端，扭头看向画面右侧，神情警觉",
+   "setting": "荒漠峡谷，黄昏时分，天空有厚重云层，局部有雨丝垂落",
+   "lighting": "低角度暖金色夕阳光从地平线方向照射，天空上部呈冷蓝色，形成冷暖对比，光线柔和",
+   "palette": "暖橙、深蓝、墨绿、灰褐色",
+   "role": "环境建立/开场氛围铺垫"
+  },
+  {
+   "k": 2,
+   "t0": 6.978,
+   "t1": 10.145,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "荒漠中延伸的破旧公路",
+   "action": "风滚草沿公路边滚动，远处有飞鸟掠过天空，废弃电线杆向远方排列",
+   "setting": "荒漠无人区公路，黄昏，天空乌云低垂，两侧是风化巨岩",
+   "lighting": "地平线暖光与高空冷蓝色天光交织，路面有柔和长阴影",
+   "palette": "土黄、沙褐、深蓝、灰白",
+   "role": "场景拓展/交代故事发生的荒芜环境"
+  },
+  {
+   "k": 3,
+   "t0": 10.145,
+   "t1": 15.812,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "趴在牛头骨上的小蜥蜴",
+   "action": "小蜥蜴攀附在风化的白色牛头骨上，抬头望向侧方",
+   "setting": "沙漠沙地，黄昏，背景虚化",
+   "lighting": "暖金色侧逆光，光线柔和，在头骨和蜥蜴身上形成温暖轮廓光",
+   "palette": "沙金、米白、棕褐",
+   "role": "细节铺垫/烘托荒漠的荒凉与生命感"
+  },
+  {
+   "k": 4,
+   "t0": 15.812,
+   "t1": 21.853,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "从地洞探出身子的拟人化鼹鼠",
+   "action": "鼹鼠戴着礼帽与墨镜，身穿西装衬衫，嘴角带笑，一只手搭在洞口，另一只手握着拐杖",
+   "setting": "平坦干裂的荒漠，黄昏，远处可见仙人掌剪影",
+   "lighting": "正面偏暖的柔和夕照，背景天空呈紫橙渐变，人物面部光照均匀",
+   "palette": "紫、暖橙、深棕、米灰",
+   "role": "角色登场/引入神秘的西部风格角色"
+  },
+  {
+   "k": 5,
+   "t0": 21.853,
+   "t1": 25.27,
+   "shot_size": "近景",
+   "angle": "低角度平视",
+   "camera_guess": "跟",
+   "subject": "沙地上游动的响尾蛇",
+   "action": "响尾蛇贴着沙地蜿蜒滑行，头部朝向画面左侧",
+   "setting": "荒漠沙地，黄昏，左侧有枯树，右侧有巨岩",
+   "lighting": "暖调侧光在蛇身投下清晰阴影，天空呈紫到橙的渐变",
+   "palette": "土黄、棕褐、暗紫",
+   "role": "制造紧张感/铺垫潜在危险"
+  },
+  {
+   "k": 6,
+   "t0": 25.27,
+   "t1": 34.687,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "背着背包的拟人化公鸡主角",
+   "action": "公鸡睁大眼睛、嘴巴微张，露出震惊错愕的表情，站在公路边",
+   "setting": "荒漠公路旁，黄昏，背景可见蜿蜒公路、电线杆与风化岩堆",
+   "lighting": "暖金色逆光勾勒毛发轮廓，正面补光柔和，天空呈紫粉色",
+   "palette": "暖黄、红棕、紫、浅蓝",
+   "role": "主角反应镜头/推动悬念，呈现主角遭遇意外的情绪"
+  },
+  {
+   "k": 7,
+   "t0": 34.687,
+   "t1": 37.645,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "荒漠中的破旧木质导演署名标牌",
+   "action": "风化的木牌立在沙地上，背景远处有亮着灯的小屋与风车",
+   "setting": "荒漠旷野，黄昏，天空有低垂云层与流星状光痕",
+   "lighting": "暖黄夕照照亮木牌，远处小屋透出暖光，天空上部为深蓝色",
+   "palette": "旧木白、土黄、深蓝、暖橙",
+   "role": "演职员信息展示/叙事停顿"
+  },
+  {
+   "k": 8,
+   "t0": 37.645,
+   "t1": 54.978,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "悬挂在荒漠上空的立体片名标题",
+   "action": "巨大的木质立体字被细线悬吊在沙漠半空，标题静止呈现",
+   "setting": "开阔荒漠，黄昏，天空有悬吊的云朵道具，远处分布岩石",
+   "lighting": "暖金色正面光照亮立体字，背景天空由蓝过渡到暖橙，光影柔和",
+   "palette": "古铜金、沙黄、深蓝、米白",
+   "role": "片名展示/核心主题点题"
+  },
+  {
+   "k": 9,
+   "t0": 54.978,
+   "t1": 67.062,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "环绕",
+   "subject": "拟人化公鸡主角",
+   "action": "公鸡侧头看向画面左侧，嘴巴微张，神情惊讶又带着警觉，背着行囊",
+   "setting": "荒漠旷野，黄昏，背景是紫粉色渐变天空与起伏沙丘",
+   "lighting": "柔和的紫调环境光搭配暖金色轮廓光，打亮公鸡的羽毛边缘",
+   "palette": "紫、暖粉、棕黄、浅灰蓝",
+   "role": "情绪延续/强化主角的探索状态"
+  },
+  {
+   "k": 10,
+   "t0": 67.062,
+   "t1": 86.27,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "纯黑背景",
+   "action": "画面全黑，无主体动作",
+   "setting": "无场景，黑场过渡",
+   "lighting": "无光照",
+   "palette": "纯黑、浅金",
+   "role": "转场/段落收尾，制造悬念"
+  },
+  {
+   "k": 11,
+   "t0": 86.27,
+   "t1": 105.353,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "肌肉发达的拟人公鸡，留卷曲长胡须，头顶高耸鸡冠，赤裸上身，腰系冠军腰带",
+   "action": "站在拳台绳圈内，双臂前伸，神情凶狠严肃，直视镜头",
+   "setting": "室内木质拳击场，背景昏暗有立柱和顶灯，夜间",
+   "lighting": "顶部硬光直射主体，背景暗，高反差黑白影调",
+   "palette": "黑白灰",
+   "role": "情绪"
+  },
+  {
+   "k": 12,
+   "t0": 105.353,
+   "t1": 113.645,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "瘦长拟人鸭拳手与壮硕拟人公鸡拳手，均戴拳击手套、穿背带裤、系腰带",
+   "action": "鸭子出拳击中公鸡面部，公鸡侧脸承受击打",
+   "setting": "室内木质拳台，屋顶木梁悬挂灯泡，夜间",
+   "lighting": "顶部灯泡照明，明暗对比强烈，黑白影调",
+   "palette": "黑白灰",
+   "role": "举例"
+  },
+  {
+   "k": 13,
+   "t0": 113.645,
+   "t1": 140.687,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "浅黄羽毛拟人母鸡，头戴布质头巾，身穿浅色上衣",
+   "action": "紧闭双眼，翅膀扶着头巾，神情痛苦崩溃",
+   "setting": "室外，渐变蓝紫色黄昏天空背景",
+   "lighting": "柔和暖调侧光，色温偏暖",
+   "palette": "暖黄、橙、蓝紫",
+   "role": "情绪"
+  },
+  {
+   "k": 14,
+   "t0": 140.687,
+   "t1": 150.228,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴草帽白胡子老农、拟人母鸡、露尖牙的小狗，中央悬挂爆炸形木牌",
+   "action": "老农持农具站在左侧，母鸡和狗在木牌后方，木牌写着BETRAYAL!",
+   "setting": "室外农场土路，黄昏蓝橙渐变天空",
+   "lighting": "暖调黄昏柔光，明暗柔和",
+   "palette": "蓝、橙、木色、红色",
+   "role": "情绪"
+  },
+  {
+   "k": 15,
+   "t0": 150.228,
+   "t1": 153.728,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴宽檐草帽的老年农夫，面部处于虚化前景",
+   "action": "农夫面无表情直视镜头，背景窗户外有动物偷偷窥视",
+   "setting": "农舍室内窗前，格纹窗帘，夜间",
+   "lighting": "窗外暗、室内弱光，黑白高反差，浅景深",
+   "palette": "黑白灰",
+   "role": "悬念"
+  },
+  {
+   "k": 16,
+   "t0": 153.728,
+   "t1": 155.853,
+   "shot_size": "中景",
+   "angle": "过肩",
+   "camera_guess": "固定",
+   "subject": "戴草帽白胡子老农的背影，桌上有一只瞪眼的小型吉娃娃狗",
+   "action": "老农背对镜头捧读烹饪书，小狗在桌上紧张注视",
+   "setting": "农舍室内餐桌旁，顶灯照明，夜间",
+   "lighting": "顶部吊灯集中暖光（黑白呈现），四周暗，高反差",
+   "palette": "黑白灰",
+   "role": "悬念"
+  },
+  {
+   "k": 17,
+   "t0": 155.853,
+   "t1": 156.728,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "戴布头巾的拟人母鸡，从窗框中露出脸",
+   "action": "眉头紧皱，眼神凶狠愤怒，直视前方",
+   "setting": "农舍窗外，纯黑背景，夜间",
+   "lighting": "正面硬光打亮母鸡面部，背景全黑，高反差黑白",
+   "palette": "黑白灰",
+   "role": "情绪"
+  },
+  {
+   "k": 18,
+   "t0": 156.728,
+   "t1": 159.228,
+   "shot_size": "插入",
+   "angle": "俯拍",
+   "camera_guess": "固定",
+   "subject": "一双手捧着的打开的烹饪书",
+   "action": "书页左页是烤全鸡插画，右页印着CHICKEN字样",
+   "setting": "农舍室内餐桌，夜间",
+   "lighting": "集中光线照亮书页，背景虚化暗调，黑白影调",
+   "palette": "黑白灰",
+   "role": "论点"
+  },
+  {
+   "k": 19,
+   "t0": 159.228,
+   "t1": 165.728,
+   "shot_size": "大特写",
+   "angle": "主观",
+   "camera_guess": "固定",
+   "subject": "黑色圆形遮挡占据画面中心，仅露出少量粗糙纹理边缘",
+   "action": "画面几乎全黑，模拟视线被遮挡或黑暗转场",
+   "setting": "无明确场景，黑暗环境",
+   "lighting": "极弱光，近乎全黑",
+   "palette": "纯黑、深灰",
+   "role": "转场"
+  },
+  {
+   "k": 20,
+   "t0": 165.728,
+   "t1": 167.603,
+   "shot_size": "远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "背背包的拟人母鸡，背对镜头站在沙漠公路边，翅膀张开",
+   "action": "母鸡做出搭车手势，面向公路，仙人掌上站着一只秃鹫",
+   "setting": "沙漠公路，停着两辆老式皮卡，远处岩山和仙人掌，白天晴朗",
+   "lighting": "明亮强烈的日光，长阴影，暖黄色调",
+   "palette": "土黄、沙色、蓝色、棕色",
+   "role": "转场"
+  },
+  {
+   "k": 21,
+   "t0": 167.603,
+   "t1": 169.812,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿格纹衬衫、背背包、系领巾的拟人鸡",
+   "action": "站在沙漠公路边，睁大眼睛直视前方，神情惊讶",
+   "setting": "沙漠公路，黄昏，晴朗",
+   "lighting": "暖调侧光，柔和，低角度黄昏光",
+   "palette": "土黄、浅蓝、暖橙",
+   "role": "情绪/对峙铺垫"
+  },
+  {
+   "k": 22,
+   "t0": 169.812,
+   "t1": 170.895,
+   "shot_size": "全景",
+   "angle": "倒置平视",
+   "camera_guess": "固定",
+   "subject": "戴草帽、穿背带裤、持猎枪的老农夫与两只龇牙小狗",
+   "action": "画面倒置，农夫持枪站立，两只狗在两侧露齿狂吠",
+   "setting": "沙漠砾石地，黄昏，晴朗",
+   "lighting": "冷暖混合柔光，地平线粉橙渐变",
+   "palette": "蓝紫、土棕、粉橙",
+   "role": "转场/视角反转"
+  },
+  {
+   "k": 23,
+   "t0": 170.895,
+   "t1": 172.895,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "戴草帽、灰白胡须、穿格纹衬衫与背带裤的老农夫",
+   "action": "肩扛双管猎枪，神情严肃凝重，直视前方",
+   "setting": "沙漠，黄昏，晴朗",
+   "lighting": "暖橙正面柔光，背景蓝紫渐变",
+   "palette": "肤色、棕灰、蓝紫、暖橙",
+   "role": "情绪/威胁建立"
+  },
+  {
+   "k": 24,
+   "t0": 172.895,
+   "t1": 176.27,
+   "shot_size": "中景",
+   "angle": "低角度平视",
+   "camera_guess": "固定",
+   "subject": "两只毛发凌乱的小型犬与农夫的下半身",
+   "action": "两只狗龇牙咧嘴向前狂吠，被牵引绳拉住，农夫站在后方",
+   "setting": "沙漠公路旁，黄昏，晴朗",
+   "lighting": "暖黄侧光，地面投影清晰",
+   "palette": "沙黄、棕黑、蓝色",
+   "role": "冲突升级"
+  },
+  {
+   "k": 25,
+   "t0": 176.27,
+   "t1": 180.228,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴草帽、灰白胡须、持猎枪的老农夫",
+   "action": "手持猎枪，嘴角微张，神情冷峻地注视前方",
+   "setting": "沙漠旷野，黄昏，晴朗",
+   "lighting": "暖调正面光，背景蓝橙渐变",
+   "palette": "棕、蓝、暖橙",
+   "role": "情绪/对峙"
+  },
+  {
+   "k": 26,
+   "t0": 180.228,
+   "t1": 183.77,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "背对镜头的农夫、前景两只狗、对面的拟人鸡",
+   "action": "农夫举枪对准鸡，狗在前景吠叫，鸡站在公路上面对他们",
+   "setting": "沙漠公路，有复古汽车、仙人掌、电线杆和悬挂云朵，黄昏",
+   "lighting": "暖黄环境光，长阴影，舞台式布光",
+   "palette": "沙黄、深蓝、棕灰",
+   "role": "冲突高潮铺垫"
+  },
+  {
+   "k": 27,
+   "t0": 183.77,
+   "t1": 186.02,
+   "shot_size": "近景",
+   "angle": "低角度仰拍",
+   "camera_guess": "推",
+   "subject": "拟人鸡的面部",
+   "action": "抬头仰视，眼神紧张，嘴角紧绷",
+   "setting": "沙漠公路，黄昏，背景虚化",
+   "lighting": "冷紫与暖橙交织的柔光，面部偏暗",
+   "palette": "蓝紫、暖橙、肤色",
+   "role": "情绪/恐惧反应"
+  },
+  {
+   "k": 28,
+   "t0": 186.02,
+   "t1": 190.895,
+   "shot_size": "全景",
+   "angle": "仰拍",
+   "camera_guess": "固定",
+   "subject": "长着卷曲胡子、肌肉发达的拟人公鸡云形形象",
+   "action": "双臂弯曲展示肱二头肌，神情凶悍，悬浮在空中",
+   "setting": "深蓝色天空前，黄昏",
+   "lighting": "边缘暖金色轮廓光，正面偏暗",
+   "palette": "深蓝、暖金、灰白",
+   "role": "幻想/力量觉醒"
+  },
+  {
+   "k": 29,
+   "t0": 190.895,
+   "t1": 198.687,
+   "shot_size": "近景",
+   "angle": "低角度仰拍",
+   "camera_guess": "推",
+   "subject": "拟人鸡的面部",
+   "action": "眼神斜睨，嘴角紧绷，神情由紧张转为坚定",
+   "setting": "沙漠公路，黄昏，背景虚化",
+   "lighting": "暖粉与蓝紫渐变柔光，面部受光增强",
+   "palette": "粉橙、蓝紫、肤色",
+   "role": "情绪转变"
+  },
+  {
+   "k": 30,
+   "t0": 198.687,
+   "t1": 202.062,
+   "shot_size": "全景",
+   "angle": "低角度平视",
+   "camera_guess": "固定",
+   "subject": "拟人鸡、老农夫与两只小狗",
+   "action": "鸡站在最前方，农夫和两只狗跟在身后，一同面向公路前方",
+   "setting": "沙漠公路，远处有山脉、岩石和电线杆，黄昏",
+   "lighting": "暖调逆光，地面长阴影，天空蓝橙渐变",
+   "palette": "沙黄、蓝紫、暖橙",
+   "role": "结尾/关系反转与启程"
+  },
+  {
+   "k": 31,
+   "t0": 202.062,
+   "t1": 203.645,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "背向镜头的拟人鸡，穿浅格纹衬衫、灰裤，背帆布背包",
+   "action": "站在公路边缘，背对镜头向前方张望；左侧老式汽车只露出车头部分",
+   "setting": "荒漠公路，黄昏，晴朗",
+   "lighting": "低角度暖硬光，长阴影，天空冷蓝与地平线暖橙形成反差",
+   "palette": "沙黄、灰蓝、卡其、冷蓝",
+   "role": "转场/建立对峙空间"
+  },
+  {
+   "k": 32,
+   "t0": 203.645,
+   "t1": 205.728,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴破旧草帽的老年农夫，灰白胡须，面部皱纹明显",
+   "action": "正面凝视镜头，神情严肃、疲惫且带威慑感",
+   "setting": "荒漠黄昏，背景为蓝紫到橙粉渐变天空",
+   "lighting": "柔和正面光配合暮色冷暖渐变，面部明暗细腻",
+   "palette": "肤色、灰白、草帽棕、蓝紫橙",
+   "role": "情绪/强化威胁人物"
+  },
+  {
+   "k": 33,
+   "t0": 205.728,
+   "t1": 212.728,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "拟人鸡侧身站在公路上，背包、格纹衬衫、领巾、灰裤；身后是老式轿车",
+   "action": "鸡转头面向镜头微笑，像在打招呼或故作轻松；汽车从身后横向驶过",
+   "setting": "荒漠公路，黄昏，晴朗",
+   "lighting": "低角度暖硬侧光，车身与地面有明显阴影",
+   "palette": "沙黄、浅棕、卡其、冷蓝",
+   "role": "角色反应/短暂缓和紧张"
+  },
+  {
+   "k": 34,
+   "t0": 212.728,
+   "t1": 214.603,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴草帽、穿格纹衬衫和蓝色背带裤的老年农夫，持双管猎枪",
+   "action": "侧身举枪瞄准，神情专注冷峻",
+   "setting": "荒漠沙丘，黄昏，远山轮廓清晰",
+   "lighting": "暖逆光与侧面补光，天空冷蓝、地平线暖橙",
+   "palette": "草帽黄、红蓝格纹、牛仔蓝、沙黄",
+   "role": "冲突升级"
+  },
+  {
+   "k": 35,
+   "t0": 214.603,
+   "t1": 215.437,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "老年农夫正面持双管猎枪瞄准镜头",
+   "action": "双手持枪直指前方，身体微弯，表情沉默严厉",
+   "setting": "荒漠开阔地，黄昏，岩石与沙丘环绕",
+   "lighting": "正面偏暖光，背景冷暖渐变，人物轮廓清楚",
+   "palette": "牛仔蓝、格纹红棕、沙黄、蓝紫",
+   "role": "威胁/制造悬念"
+  },
+  {
+   "k": 36,
+   "t0": 215.437,
+   "t1": 216.562,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "老年农夫站在荒漠中，枪口被巨大的毛绒拟声词遮挡",
+   "action": "开枪后保持持枪姿态，巨大“BANG!”从枪口位置爆出",
+   "setting": "荒漠开阔地，黄昏，晴朗",
+   "lighting": "暖硬夕阳光，背景蓝紫到橙黄渐变",
+   "palette": "白色毛绒、牛仔蓝、沙黄、蓝紫",
+   "role": "动作高潮/漫画化枪声"
+  },
+  {
+   "k": 37,
+   "t0": 216.562,
+   "t1": 219.395,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "老年农夫一手持猎枪、一手牵两只小型犬",
+   "action": "农夫站定注视前方，两只狗分别在脚边露齿吠叫",
+   "setting": "荒漠沙地，黄昏，岩石与远山",
+   "lighting": "低角度暖光，人物和狗在沙地上投下阴影",
+   "palette": "沙黄、牛仔蓝、草帽棕、狗毛棕黑",
+   "role": "展示威胁阵营"
+  },
+  {
+   "k": 38,
+   "t0": 219.395,
+   "t1": 220.145,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "拟人鸡正面站在公路上，穿格纹衬衫、领巾、背包",
+   "action": "眯眼、抿嘴，伸出一只翅膀手指向镜头，像在警告或制止；身后轿车驶离",
+   "setting": "荒漠公路，黄昏，仙人掌与秃鹫在右侧",
+   "lighting": "正面暖光，背景冷蓝天空与黄沙地形成强对比",
+   "palette": "暖橙、浅灰、卡其、沙黄、冷蓝",
+   "role": "角色反击/情绪转折"
+  },
+  {
+   "k": 39,
+   "t0": 220.145,
+   "t1": 223.478,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "老年农夫与两只小型犬，前景有模糊物体高速冲向镜头",
+   "action": "农夫和狗同时瞪大眼、张嘴露齿，露出震惊表情；前景物体形成动态遮挡",
+   "setting": "荒漠，黄昏，天空冷暖渐变",
+   "lighting": "柔和暖光照明面部，背景冷蓝",
+   "palette": "沙黄、蓝紫、棕黑、灰白",
+   "role": "反转/喜剧惊吓"
+  },
+  {
+   "k": 40,
+   "t0": 223.478,
+   "t1": 236.937,
+   "shot_size": "大远景",
+   "angle": "仰",
+   "camera_guess": "跟",
+   "subject": "草帽在深蓝天空中翻滚飞远",
+   "action": "草帽被击飞，独自在空中旋转上升",
+   "setting": "荒漠上空，黄昏将尽，天空呈深蓝紫渐变",
+   "lighting": "暮色冷光为主，地平线残留少量暖粉色",
+   "palette": "深蓝、紫灰、草帽棕",
+   "role": "动作结果/幽默收尾"
+  },
+  {
+   "k": 41,
+   "t0": 236.937,
+   "t1": 274.853,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "三只拟人化猫乐手，左侧灰猫戴礼帽穿白衬衫灰马甲演奏低音提琴，中间虎斑猫穿白衬衫背带松垮领带、坐在架子鼓后，右侧橘猫戴礼帽穿深色西装持小号",
+   "action": "三只猫组成爵士乐队在沙漠中演奏，灰猫手扶低音提琴，虎斑猫持鼓槌，橘猫抬手做出演唱或指挥姿态",
+   "setting": "荒漠沙漠，远处分布岩石山峰，天空悬挂手工质感云朵，黄昏时分",
+   "lighting": "暖调黄昏柔光，低角度侧光，在沙面投下长阴影，天空从暖橙过渡到深蓝",
+   "palette": "沙金色、暖棕、深蓝、灰褐",
+   "role": "举例"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   42
+  ],
+  "t0": 274.853,
+  "dist": [
+   162,
+   162,
+   25
+  ]
+ }
+}

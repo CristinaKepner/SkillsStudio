@@ -1,0 +1,102 @@
+{
+ "format": "真人口播+极简左侧字幕 的单镜励志宣言短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "对比式金句钩子（A让你平庸）→反转金句（B让你卓越）→核心论点行动号召（趁年轻去拼，每天全力以赴）→收尾鼓励金句（你一定能做到）。槽位：A=负面状态，B=成功品质，核心动作=topic主张，结尾=成功承诺",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用反直觉断言制造停留",
+   "script_rule": "一句短断言，'X keeps you average'式负面警示，6词内",
+   "visual_rule": "中近景固定，角色正对镜头，神情严肃，弱光低调布光"
+  },
+  {
+   "name": "反转金句",
+   "purpose": "给出对立的成功路径",
+   "script_rule": "对仗短句，'Y makes you great'，与上句结构对称",
+   "visual_rule": "同一机位延续，角色开始抬手做手势，情绪上扬"
+  },
+  {
+   "name": "核心论点",
+   "purpose": "输出topic核心主张与行动指令",
+   "script_rule": "一个So引导的长句，含行动号召+每日承诺，可拆两小句",
+   "visual_rule": "角色双手在身前手势，认真投入，对镜讲述，字幕显示核心短语"
+  },
+  {
+   "name": "收尾鼓励",
+   "purpose": "以肯定承诺收束，激发情绪",
+   "script_rule": "极短肯定句，'You will make it'式，4词内",
+   "visual_rule": "角色坚定注视镜头，手势收住，情绪落点"
+  }
+ ],
+ "script_rules": [
+  "全片4句，总词数约25-30词",
+  "前两句必须对仗：负面状态vs正面品质，均为'X makes/keeps you Y'结构",
+  "第三句为So开头的复合句，承载topic核心行动，含时间状语（while you're young）和每日承诺（every single day）",
+  "结尾为简短第二人称肯定承诺",
+  "第二人称呼告，直接对观众说话",
+  "无口头禅、无提问、无清单数字、无外部CTA（不引导关注评论）",
+  "语言简洁有力，抽象励志词汇，不举具体事例"
+ ],
+ "words_per_minute": 125,
+ "target_duration_s": 13,
+ "editing": {
+  "avg_shot_s": 13.2,
+  "cut_rule": "零切镜，单镜头贯穿全片",
+  "transitions": "无转场"
+ },
+ "camera": "中近景，平视机位，固定镜头，无运镜",
+ "character_usage": "角色全程100%出镜，中近景，正对镜头直视观众讲话，穿西装正装，单一办公/访谈场景，不换装不换景",
+ "settings": [
+  "素色灰墙的办公空间或访谈室",
+  "精致高级的办公室（预设风格方向）"
+ ],
+ "lighting_palette": "柔和正面主光，暗调低调布光，光比较大，背景压暗，中性偏暖色温，电影感",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线字体，常规字重，无描边无底板，位于画面左侧，关键词分行排列，无emoji无逐词高亮",
+  "density": "每屏一个短语（约3词），仅核心句出现一次字幕"
+ },
+ "graphics": {
+  "present": false,
+  "style": "无任何叠加图形、贴纸或涂鸦"
+ },
+ "audio": {
+  "voice": "男声，低沉，充满激励感，语速缓慢沉稳，旁白式 delivery",
+  "music": "励志、电影感/史诗感管弦乐背景音乐，贯穿全片",
+  "sfx": "无音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up portrait of {character} in a tailored dark suit, white shirt and dark tie, facing camera directly, sophisticated office with plain grey wall, moody low-key cinematic lighting, soft frontal key light, warm neutral tones, shallow depth of field, photorealistic, {action}",
+  "video": "Static locked-off medium close-up, eye level, {character} speaking directly to camera with sincere motivational expression, hands raised gesturing in front of chest, lips moving as if delivering the line: '{line}', plain grey office wall background, soft frontal lighting, dark low-key cinematic look, high contrast, warm neutral color grade, photorealistic, no camera movement",
+  "negative": "cartoon, animation, multiple shots, camera movement, zoom, bright flat lighting, colorful background, on-screen graphics, emoji, subtitles burned in, distorted face, extra fingers, casual clothing"
+ },
+ "higgsfield_transfer": "保留单镜固定中近景、对镜励志口播、四句对仗金句结构、左侧白字字幕、低沉男声与电影感配乐；改为西装造型、灰墙办公空间、暖调低调布光，文案换成grind主题。",
+ "difficulty": "easy — 单镜固定无切换，难点在角色嘴型与英文旁白同步、自然手势表演及低调电影感布光的一致性",
+ "_id": "community-e43e9473",
+ "_kind": "presets",
+ "_source": {
+  "title": "Executive Recast",
+  "title_zh": "Executive Recast",
+  "description": "Transform a casual video into a professional in a suit delivering a motivational speech within a sophisticated office setting.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 14.2s, 1 镜, 平均 14.2s/镜, 0.0 切/分",
+  "generated": "600x1066, 13.2s, 1 镜, 平均 13.17s/镜, 0.0 切/分"
+ },
+ "_preset": {
+  "title": "Executive Recast",
+  "title_zh": "Executive Recast",
+  "description": "Transform a casual video into a professional in a suit delivering a motivational speech within a sophisticated office setting.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 13,
+  "has_script": true
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "music-video.styles/1",
+ "note": "Fragments distilled from LibTV MV-cluster prompts (ARRI / 35mm film grain, Kodak warm tones, livehouse spot light, new-Chinese minimalism). Applied to every node.",
+ "presets": {
+  "cinematic_tribute": {
+   "label": "电影感致敬",
+   "evidence": "MV 聚类视频范例：'ARRI Alexa质感，35mm胶片颗粒写实电影风格'；livehouse 追光与薄烟",
+   "character_render": "电影剧照质感的写实人物设定，逆光轮廓清晰，服装材质真实",
+   "scene_render": "电影级写实场景，ARRI Alexa 质感，35mm 胶片颗粒",
+   "image_suffix": "电影级写实摄影，35mm 胶片颗粒，低调光，冷暖对比（冷蓝环境光 + 暖金轮廓光），高级感，浅景深。",
+   "video_global": "电影感致敬 MV：ARRI Alexa 质感、35mm 胶片颗粒、低调光、冷蓝环境光与暖金轮廓光对比、薄烟中的追光与体积光、缓慢而有分量的运镜，镜头随音乐由静到燃再归于平静",
+   "negatives": "廉价CG感、过度磨皮、塑料质感、霓虹乱闪、画面抖动"
+  },
+  "neon_epic": {
+   "label": "霓虹科技史诗",
+   "evidence": "MV 聚类中的科幻战斗 / 超现实多巴胺 MV",
+   "character_render": "科技感写实人物设定，边缘霓虹轮廓光",
+   "scene_render": "未来科技感写实场景，霓虹与全息光",
+   "image_suffix": "史诗科技感，深色背景上的青绿与洋红霓虹轮廓光，光粒子，高对比，电影级构图。",
+   "video_global": "霓虹科技史诗 MV：深色空间、青绿与洋红霓虹轮廓光、光粒子与光轨、宏大的推拉与环绕运镜，节奏随电子配乐加速",
+   "negatives": "卡通感、低清、杂乱光斑、画面撕裂"
+  },
+  "ink_poetic": {
+   "label": "水墨诗意",
+   "evidence": "MV 聚类中的国风 / 新中式美学 MV（大色块、极简、留白）",
+   "character_render": "新中式水墨意境人物设定，墨色轮廓与留白",
+   "scene_render": "新中式水墨意境场景，大色块与留白",
+   "image_suffix": "新中式水墨美学，大面积留白，墨色晕染，极简构图，宣纸质感。",
+   "video_global": "水墨诗意 MV：墨色晕染、大面积留白、极简构图，镜头缓慢如卷轴展开",
+   "negatives": "照片写实、霓虹、高饱和、杂乱细节"
+  }
+ }
+}

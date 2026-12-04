@@ -1,0 +1,336 @@
+{
+ "logline": "一名因怜悯而违抗清除命令的外星/变异携带者，在冰冷审讯与神经重塑后被“净化”，最终被欢迎进入人类团队。",
+ "theme": "体制对个体良知的规训与改写；以“欢迎入职”包装的同化、暴力与身份剥夺。",
+ "pov": "受限第三人称，紧贴受审男性的主观恐惧、痛苦与最终被重塑后的释然；审讯者主要以画外音存在。",
+ "structure": [
+  {
+   "act": "建立：档案审讯",
+   "t0": 0,
+   "t1": 59.4,
+   "beat": "权威声音要求受审者陈述首次接触、接触时长、携带者状态及身体变化，尖刺组织与暗影侧脸建立异变悬疑。",
+   "emotion": "压抑、疑惑、恐惧"
+  },
+  {
+   "act": "追问：失败与怜悯",
+   "t0": 59.4,
+   "t1": 82.6,
+   "beat": "审讯者质问他为何未执行命令、任由携带者存活；受审者承认自己并非受诱惑，而是产生怀疑并认为对方无辜。",
+   "emotion": "紧张、辩解、痛苦"
+  },
+  {
+   "act": "异化：身体证据",
+   "t0": 82.6,
+   "t1": 83.9,
+   "beat": "黑色湿润尖刺的大特写具象化感染或变异，强化非人身体威胁。",
+   "emotion": "惊悚、厌恶"
+  },
+  {
+   "act": "规训：注射与重塑",
+   "t0": 83.9,
+   "t1": 138.8,
+   "beat": "受审者被绑在实验椅上，描述感官变化，确认注射完成、脉搏稳定，并被训练重复感恩表情与入职话术。",
+   "emotion": "无力、麻木、冰冷"
+  },
+  {
+   "act": "囚禁：观察舱",
+   "t0": 138.8,
+   "t1": 143.6,
+   "beat": "隔着水流纹理的观察玻璃，人物以剪影独坐，显示其仍被当作标本隔离。",
+   "emotion": "孤独、绝望"
+  },
+  {
+   "act": "崩溃：眼泪",
+   "t0": 143.6,
+   "t1": 170.8,
+   "beat": "镜头推近，人物直视镜头方向流泪，旧自我在重塑完成前作最后情绪流露。",
+   "emotion": "悲伤、隐忍、崩溃"
+  },
+  {
+   "act": "反转：进入团队",
+   "t0": 170.8,
+   "t1": 182.2,
+   "beat": "场景切到明亮办公走廊，友善员工说“Welcome to the team”，受审者含泪露出被规训后的释然微笑。",
+   "emotion": "错愕、荒诞、悲喜交加"
+  },
+  {
+   "act": "余味：裂痕意象",
+   "t0": 182.2,
+   "t1": 200.4,
+   "beat": "插入黑暗中开裂岩石的抽象画面，以裂缝暗示异变未除、心理创伤或体制裂痕。",
+   "emotion": "不安、留白、余悸"
+  }
+ ],
+ "motifs": [
+  "黑色湿润尖刺：异化、外来身份与身体失控",
+  "硬光与深黑阴影：审讯权力、真相遮蔽和心理压迫",
+  "束缚椅与观察玻璃：囚禁、实验化、个体被客体化",
+  "眼泪：残存人性、良知与旧自我的消逝",
+  "明暗场景反转：黑暗实验室到明亮办公室，凸显暴力被日常职场包装",
+  "感恩/入职话术：情感被训练、语言被收编",
+  "开裂岩石：未愈合的裂痕与结局不确定性"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "受审者／被重塑的携带者",
+   "look": "光头、中年、赤裸上身；面部和脖颈有湿润液体，肩侧或皮肤长有黑色尖刺与异常纹理；前期痛苦急促、流泪，后期含泪微笑。"
+  },
+  {
+   "id": "c2",
+   "role": "审讯者／系统声音",
+   "look": "多数时间不现身；男性，低沉、单调、机械、权威，以画外音下达记录、注射、确认和情感训练指令。"
+  },
+  {
+   "id": "c3",
+   "role": "办公室工作人员",
+   "look": "男性，穿蓝色衬衫、卡其裤，佩戴工牌；站在明亮白色走廊中，面带友善职业微笑。"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "黑暗密闭的实验观察/审讯空间：冷雾、黑色背景、硬侧逆光、湿润尖刺组织与不明生物样本。"
+  },
+  {
+   "id": "l2",
+   "desc": "全黑背景中的实验审讯室：束缚椅、顶部硬光、机械注射设备，人物上半身被孤立照亮。"
+  },
+  {
+   "id": "l3",
+   "desc": "带水流纹理玻璃的观察舱：冷色逆光、弥散雾气、人物呈剪影，营造标本展示感。"
+  },
+  {
+   "id": "l4",
+   "desc": "灯光明亮的白色办公走廊：嵌入式平板灯、冷白均匀光线、简洁职场环境。"
+  },
+  {
+   "id": "l5",
+   "desc": "无明确时空的抽象黑暗岩石空间：破碎深色岩面、深邃裂缝、顶部局部硬光。"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，16:9 宽画幅",
+  "medium": "写实实拍感，带科幻恐怖与职场讽刺质感",
+  "lighting": "前半段以冷调硬侧逆光、顶部聚光和大面积黑场制造审讯压迫；后半段办公走廊转为均匀明亮冷白光，特写面部使用柔和暖调正面光。",
+  "palette": "黑、深灰、冷蓝、湿润肉色为主；办公室段落加入白色、浅灰、蓝色与卡其色；金色电影节标识作为固定点缀。",
+  "lens": "以平视固定镜头为主，近特写和中景居多；浅景深虚化背景；第7镜缓慢推近；第10镜俯拍插入。",
+  "texture": "低照度粗颗粒、湿润黏液反光、金属/玻璃冷硬质感；暗部浓重，整体粗粝压抑。"
+ },
+ "editing": {
+  "avg_shot_s": 20.04,
+  "rhythm": "极慢节奏、长镜头滞留；前段以问答驱动，镜头时长悬殊，第1镜和第5镜承担主要信息；情绪点靠静止与推近放大。",
+  "transitions": "以硬切为主；第7至第8镜通过黑暗实验室到明亮办公室的强明暗反差完成场景与调性反转；第10镜以抽象插入镜头留白收尾。"
+ },
+ "sound": {
+  "narration": "无独立旁白；叙事信息主要由审讯式对白和画外问答提供。",
+  "music": "持续低沉的黑暗氛围嗡鸣与工业 drone，维持压迫感；部分段落可转为带工业感的强节奏电子 beat。",
+  "sfx": "沉重呼吸、吞咽、微弱尖叫、机械运转、嘶嘶气流、金属碰撞、脚步声、注射/设备提示声；静默与机械声共同强化规训感。"
+ },
+ "production_guess": "Seedream 5.0 Pro 占比最高，推测主要用于生成角色、尖刺组织、实验室与办公走廊关键帧，并承担一致性修复；GPT Image 2.0、Nano Banana Pro、Grok Image 2.0、Recraft V4.1、Topaz Image 可能用于备选概念图、道具/字幕画面、图像修整与放大。Seedance 2.5/2.0 为主力图生视频，完成静帧到慢动作、推镜、液体滴落、眼泪滑落等运动。Cinematic Studio Soul Location 与 Soul Cast 用于场景氛围和角色质感统一，Soul Cinematic、Higgsfield Soul V2 可能负责电影化镜头或表情/动作迁移；Cinematic Video Editor 用于剪辑、节奏与后期合成。",
+ "craft_lessons": [
+  "用画外问答替代解释性旁白，逐步揭露世界观",
+  "先展示怪异身体细节，再延迟揭示角色处境",
+  "固定长镜头可放大痛苦表情与权力压迫",
+  "黑暗实验段与明亮职场段形成制度暴力反差",
+  "把恐怖结局包装成礼貌入职语，增强讽刺",
+  "用感恩训练表现语言和情感被系统收编",
+  "抽象裂缝收尾，在闭合结局后保留不安",
+  "统一金色节展标识可增强伪档案/电影节感"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "验证高难度湿润生物质感、黑场层次和悬疑钩子，是全片视觉基调的关键。"
+  },
+  {
+   "k": 5,
+   "why": "验证角色一致性、束缚椅审讯构图、硬光暗部和长篇对白承载能力。"
+  },
+  {
+   "k": 7,
+   "why": "验证缓慢推镜、面部阴影、泪痕与隐忍情绪，是表演和镜头运动核心测试。"
+  },
+  {
+   "k": 8,
+   "why": "验证从恐怖空间到明亮办公走廊的类型反差，以及友善员工的职场真实感。"
+  },
+  {
+   "k": 9,
+   "why": "验证复杂微表情：含泪、悲伤、释然与被规训后的微笑。"
+  },
+  {
+   "k": 10,
+   "why": "验证抽象隐喻镜头、岩石裂缝材质和硬光凹凸质感，适合做可复用结尾模板。"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "photoreal cinematic keyframe, [shot size], [character description], [action/expression], black wet organic spikes, restrained interrogation chair or sterile office corridor, cold hard rim light, deep black shadows, volumetric fog, textured observation glass, muted desaturated palette, shallow depth of field, 16:9, gritty film grain, eerie sci-fi horror atmosphere, consistent face and wardrobe, small golden festival badge fixed at top right",
+  "video": "slow cinematic live-action video, mostly static eye-level camera, [optional slow push-in], [character breathing / tear falling / liquid dripping / floating dust particles], restrained subtle performance, cold flickering practical light, dark ambient sci-fi tension, realistic wet skin and organic texture, shallow depth of field, natural micro-movements, no sudden camera shake, 16:9, gritty photorealistic texture",
+  "negative": "cartoon, anime, illustration, low resolution, blurry face, deformed hands, extra fingers, bad anatomy, overexposed shadows, random text, subtitles, watermark, logo except small golden festival badge, fast cuts, shaky camera, over-saturated colors, plastic skin, cheap cosplay, inconsistent face, chaotic motion"
+ },
+ "_id": "welcome-to-the-team",
+ "_kind": "films",
+ "_source": {
+  "title": "Welcome to the Team",
+  "title_zh": null,
+  "description": "A subject is assessed. He failed to carry out his assignment, and his species does not tolerate failure.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 200.4s, 10 镜, 平均 20.04s/镜, 2.7 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 59.353,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑暗中带湿润光泽的黑色尖刺生物组织，左侧隐约可见人物侧脸轮廓",
+   "action": "尖刺静止呈现，人物侧脸隐于阴影中",
+   "setting": "昏暗密闭的实验观察空间，时间不明",
+   "lighting": "冷色调侧逆光，硬光勾勒尖刺边缘，大部分区域处于深黑阴影中",
+   "palette": "深黑、暗青灰",
+   "role": "钩子，以未知怪异生物组织制造悬疑惊悚感"
+  },
+  {
+   "k": 2,
+   "t0": 59.353,
+   "t1": 69.062,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "布满黑色尖刺的光头人物剪影，身处漂浮大量光点的环境中",
+   "action": "人物静立，周身光点浮动，画面配疑问台词",
+   "setting": "充满悬浮颗粒的昏暗密闭空间，冷雾氛围",
+   "lighting": "人物后方强冷逆光，人物呈全黑剪影，背景光线弥散柔和",
+   "palette": "暗青、冷白、深黑",
+   "role": "提出核心悬念，引出“携带者存活”的核心剧情疑问"
+  },
+  {
+   "k": 3,
+   "t0": 69.062,
+   "t1": 82.645,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "光头赤裸的中年男性，面部和脖颈沾有液体，肩侧露出黑色尖刺",
+   "action": "男性面露痛苦激动神情，开口辩解，液体从面部滴落",
+   "setting": "昏暗冷调的实验空间",
+   "lighting": "侧方冷硬光打亮人物半张脸，明暗对比强烈，暗部浓重",
+   "palette": "深青黑、肤色暗褐",
+   "role": "情绪表达，通过人物的激动反应强化冲突与疑点"
+  },
+  {
+   "k": 4,
+   "t0": 82.645,
+   "t1": 83.895,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "湿润肉质基底上生长的密集黑色尖锐棘刺",
+   "action": "尖刺静止，表面黏液反光清晰可见",
+   "setting": "冷调昏暗的实验观察环境",
+   "lighting": "柔和冷调侧光，突出尖刺的锋利感与组织的湿润质感",
+   "palette": "黑褐、暗青灰",
+   "role": "细节强调，具象化怪异变异特征，增强惊悚感"
+  },
+  {
+   "k": 5,
+   "t0": 83.895,
+   "t1": 138.812,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "赤裸上身的光头中年男性，双手被束缚在实验椅扶手上，皮肤带有异常纹理",
+   "action": "男性低头开口，语气平静地给出确认答复",
+   "setting": "全黑背景的密闭实验审讯空间",
+   "lighting": "顶部偏前的硬光打亮人物上半身，背景完全隐没在黑暗中，明暗反差极强",
+   "palette": "深黑、暗肤色、金属冷灰",
+   "role": "剧情推进，确认关键信息，坐实实验/变异设定"
+  },
+  {
+   "k": 6,
+   "t0": 138.812,
+   "t1": 143.603,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "被束缚在实验椅上的光头赤裸男性，隔着带纹理的观察玻璃呈现",
+   "action": "男性静坐在椅子上，身形在逆光中呈剪影",
+   "setting": "密闭实验室观察舱内，冷雾弥漫，玻璃带有水流纹理",
+   "lighting": "人物后方冷色逆光，整体光线昏暗弥散，空间氛围感强",
+   "palette": "雾青灰、深黑",
+   "role": "氛围渲染，展现人物被囚禁观察的孤立处境"
+  },
+  {
+   "k": 7,
+   "t0": 143.603,
+   "t1": 170.812,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "光头中年男性的正面面部，脸颊挂有一滴泪水",
+   "action": "男性直视镜头方向，神情凝重隐忍，眼泪滑落",
+   "setting": "布满湿滑尖刺组织的昏暗空间，背景虚化",
+   "lighting": "顶部冷硬光打亮头顶，面部大部分隐在阴影中，仅边缘有轮廓光",
+   "palette": "暗青、深黑、暗肤色",
+   "role": "情绪表达，传递人物的痛苦、绝望与隐忍"
+  },
+  {
+   "k": 8,
+   "t0": 170.812,
+   "t1": 176.395,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "画面前景是光头男性的后脑勺，对面站着穿蓝色衬衫、卡其裤、挂工牌的男性工作人员",
+   "action": "工作人员面带微笑看向光头男性，站在走廊中",
+   "setting": "灯光明亮的白色办公走廊，室内日间冷白光环境",
+   "lighting": "顶部嵌入式平板灯提供均匀柔和的冷白光，整体明亮无硬阴影",
+   "palette": "白色、浅灰、蓝色、卡其色",
+   "role": "场景转场，从黑暗实验空间切换到明亮办公区，形成强烈明暗反差"
+  },
+  {
+   "k": 9,
+   "t0": 176.395,
+   "t1": 182.187,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "光头中年男性的正面面部，眼含泪水",
+   "action": "男性露出释然又带着悲伤的微笑，眼泪停在眼眶",
+   "setting": "明亮的浅色办公走廊，背景虚化",
+   "lighting": "柔和均匀的暖调正面光，清晰照亮面部皱纹与泪痕",
+   "palette": "浅灰白、暖肤色、深黑衣色",
+   "role": "情绪落点，展现人物经历折磨后复杂的释然情绪"
+  },
+  {
+   "k": 10,
+   "t0": 182.187,
+   "t1": 200.437,
+   "shot_size": "插入",
+   "angle": "俯拍",
+   "camera_guess": "固定",
+   "subject": "开裂破碎的深色岩石表面，缝隙深邃",
+   "action": "岩石静止，裂缝在顶光下呈现强烈凹凸质感",
+   "setting": "无明确时空的黑暗抽象环境",
+   "lighting": "顶部硬光局部打亮岩石凸起处，缝隙完全隐没在黑暗中",
+   "palette": "炭黑、灰绿、暗银灰",
+   "role": "结尾意象，以破碎岩石隐喻裂痕、异变或结局的留白"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   11
+  ],
+  "t0": 200.437,
+  "dist": [
+   153,
+   98,
+   25
+  ]
+ }
+}

@@ -1,0 +1,608 @@
+{
+ "logline": "两个寻找走失猫咪的陌生人在居民区相遇，一同追入夜晚奇幻森林，遭遇骷髅怪物并彼此守护，最终带着猫平安回家。",
+ "theme": "因失去而相遇，因勇气与陪伴穿越恐惧，在共同寻猫中建立亲密关系。",
+ "pov": "第三人称限制性视角，主要跟随男性玩偶的搜寻、恐惧与牺牲行动，同时切到女性玩偶的反应和守护。",
+ "structure": [
+  {
+   "act": "开端：居民区相遇",
+   "t0": 0,
+   "t1": 32.6,
+   "beat": "男性举着三花猫寻猫启事沿路寻找，与同样找猫的女性相遇；男性躲入灌木丛，女性靠近造成尴尬与错愕。",
+   "emotion": "好奇、尴尬、轻微喜感"
+  },
+  {
+   "act": "探索：线索引向奇幻空间",
+   "t0": 32.6,
+   "t1": 80.2,
+   "beat": "两人搜查灌木丛、树后和垃圾桶，遇到浣熊等干扰；时间从白天进入夜晚，水晶树与迷你屋显现。",
+   "emotion": "疑惑、悬念、神秘"
+  },
+  {
+   "act": "发展：共同进入森林",
+   "t0": 80.2,
+   "t1": 120.4,
+   "beat": "两人并肩或牵手穿过发光铜丝水晶森林，黑色羽毛等细节暗示危险，关系在同行中升温。",
+   "emotion": "冒险、亲近、不安"
+  },
+  {
+   "act": "危机：怪物与被困",
+   "t0": 120.4,
+   "t1": 149.5,
+   "beat": "白色骷髅怪物出现，两人抱着铜树干躲避，却在高处发现两只走失的猫；男性决定主动引开怪物。",
+   "emotion": "紧张、恐惧、坚定"
+  },
+  {
+   "act": "高潮：牺牲与守护",
+   "t0": 149.5,
+   "t1": 189,
+   "beat": "女性和猫落地后被怪物逼近，男性呼喊吸引注意并被怪物攻击受伤，女性悲伤守护。",
+   "emotion": "惊恐、痛感、悲伤"
+  },
+  {
+   "act": "收束：治愈回家",
+   "t0": 189,
+   "t1": 192.7,
+   "beat": "受伤男性头部缠上绷带，与女性、两只猫在清晨卧室床上安睡，危机结束，关系得到确认。",
+   "emotion": "平静、安心、治愈"
+  }
+ ],
+ "motifs": [
+  "寻猫启事：失去、行动目标和两人相遇的契机",
+  "易拉罐：陌生人初次碰面时的生活化道具",
+  "灌木丛与树干：躲藏、窥视和胆怯心理",
+  "头顶绿叶：男性的笨拙可爱与角色连续性标记",
+  "铜丝与发光水晶树：现实向奇幻森林的视觉门槛",
+  "黑色羽毛：未知危险的前置线索",
+  "两只猫：共同目标、陪伴与最终团圆",
+  "骷髅小怪物：森林威胁和勇气考验",
+  "绷带与晨光：受伤后的疗愈和安全回归"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "寻找三花猫的男性主角",
+   "look": "crocheted male doll, reddish-brown hair and beard, black-rimmed glasses, white shirt, black vest, patterned sweater, sometimes a single green leaf on head"
+  },
+  {
+   "id": "c2",
+   "role": "寻找灰白猫的女性主角",
+   "look": "crocheted young female doll, long black hair, blue top, black pinafore dress, soft handmade texture, expressive round face"
+  },
+  {
+   "id": "c3",
+   "role": "三花猫",
+   "look": "small crocheted calico cat doll, white-orange-black patched fur, round handmade body"
+  },
+  {
+   "id": "c4",
+   "role": "灰白猫",
+   "look": "small crocheted gray-and-white cat doll, soft plush texture, compact body"
+  },
+  {
+   "id": "c5",
+   "role": "垃圾桶里的浣熊",
+   "look": "small crocheted raccoon doll, gray body, black eye mask, peeking from green trash can"
+  },
+  {
+   "id": "c6",
+   "role": "骷髅小怪物",
+   "look": "small white skeleton monster doll, hollow eyes, sharp teeth, thin limbs, clawed hands, uncanny crouched posture"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "白天晴天下的居民区人行道，黄墙红砖住宅、窗下灌木丛和街灯，暖调自然光"
+  },
+  {
+   "id": "l2",
+   "desc": "住宅旁树木与绿色垃圾桶区域，从黄昏紫蓝天空过渡到星空夜色"
+  },
+  {
+   "id": "l3",
+   "desc": "森林边缘的迷你居民区，黄墙小屋、草地、街灯与铜丝水晶装饰树"
+  },
+  {
+   "id": "l4",
+   "desc": "夜晚幽暗奇幻森林，铜丝缠绕巨树、彩色心形发光水晶、冷蓝暗调与彩色点光"
+  },
+  {
+   "id": "l5",
+   "desc": "森林中的岩石、草地与发光铜树，怪物袭击发生地"
+  },
+  {
+   "id": "l6",
+   "desc": "清晨温暖卧室，木床、窗边金色晨光，结尾治愈安睡场景"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，16:9 横画幅",
+  "medium": "钩织/毛绒玩偶定格动画感，带手工微缩布景和轻微实拍质感",
+  "lighting": "前段柔和暖色自然光；森林段以冷蓝夜光、彩色水晶点光和铜色反光构成；结尾转为金色晨光",
+  "palette": "居民区暖黄、砖红与绿色；森林段深蓝、暗绿、铜色和彩色霓虹；结尾米白与金色",
+  "lens": "以平视中近景为主，穿插特写、远景、顶拍和仰拍；浅景深用于情绪特写，固定全景展示微缩布景",
+  "texture": "毛线纤维、毛绒、钩针纹理、铜丝和水晶碎石质感明显；画面偏柔和，带轻微胶片感与低清压缩痕迹"
+ },
+ "editing": {
+  "avg_shot_s": 7.17,
+  "rhythm": "前段长镜固定、缓慢搜寻；进入森林后跟拍增多；危机段镜头变短、角度变化加快；结尾重新拉长并安定",
+  "transitions": "以时间和光线变化完成现实到奇幻森林的转场；用灌木丛、树干、水晶树等遮挡物衔接躲藏与发现；末镜软件界面属于制作界面插入，不计入剧情类型突变"
+ },
+ "sound": {
+  "narration": "无常规旁白，依赖玩偶动作、表情和少量呼喊推进叙事",
+  "music": "管弦冒险与神秘配乐主导，危机段紧张悬疑，情绪段使用舒缓钢琴，尾段出现风格突变的Trap嘻哈音乐",
+  "sfx": "脚步声、树叶摩擦、衣物摩擦、猫叫、低吼、撞击、喘息、心跳、哭泣呜咽、玻璃破碎和重物撞击声"
+ },
+ "production_guess": "约56.57%使用Seedream 4.5生成主要关键帧与场景图，保证玩偶外观、微缩布景和光影一致；约42.57%使用Seedance 2.5将关键帧图生视频，主要承担奔跑、攀爬、靠近、挣扎和怪物攻击等动作；Seedream 5.0 Lite占0.86%，推测用于少量插入图、备选帧或界面/图形补充。动作迁移最适合用于森林牵手奔跑、爬树、引怪呼喊和倒地挣扎镜头。",
+ "craft_lessons": [
+  "用寻猫启事在首镜直接交代目标与缺失",
+  "固定长镜让手工玩偶的笨拙表演形成喜感",
+  "用绿叶等小道具强化主角识别度",
+  "以白天到夜晚的光线变化完成世界转换",
+  "水晶树建立现实与奇幻空间的视觉门槛",
+  "先给羽毛等小异常，再正式放出怪物",
+  "危机前让两只猫在高处出现，重聚与危险叠加",
+  "用男性主动呼喊把内在决心转成外部动作",
+  "高潮受伤后用清晨卧室快速完成治愈收束"
+ ],
+ "replicate_shots": [
+  {
+   "k": 1,
+   "why": "首镜同时建立主角、目标、街道风格和寻人类型，适合测试角色一致性与钩子效率"
+  },
+  {
+   "k": 10,
+   "why": "用一个大远景完成现实街区到奇幻森林的世界转换，适合验证场景设计与灯光"
+  },
+  {
+   "k": 11,
+   "why": "双人背影跟拍穿过发光水晶树，是低成本建立冒险感和关系同行感的关键镜头"
+  },
+  {
+   "k": 14,
+   "why": "骷髅怪物首次登场，顶拍、冷光和强烈明暗对比适合测试反派压迫感"
+  },
+  {
+   "k": 16,
+   "why": "单镜交代主角被困、猫在高处、怪物在树下，空间关系和危机信息密度高"
+  },
+  {
+   "k": 19,
+   "why": "男性主动下树引怪，呼喊动作清晰，是角色从胆怯转向勇敢的行动转折"
+  },
+  {
+   "k": 25,
+   "why": "怪物抓住男性并导致倒地，是全片最需要动作生成稳定性的冲突镜头"
+  },
+  {
+   "k": 26,
+   "why": "浅景深、悲伤守护和受伤特写承担情绪高潮，适合测试表情与氛围控制"
+  },
+  {
+   "k": 27,
+   "why": "绷带、双猫、床和晨光在一个画面内完成团圆疗愈，适合测试结尾收束"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "handmade crocheted doll stop-motion film still, [character description], consistent costume and facial features, miniature diorama set, [location], [action and pose], soft cinematic lighting, [time of day], detailed yarn and plush texture, shallow depth of field, 16:9, warm/cool color contrast, festival badge in upper-right corner only if specified",
+  "video": "animate the handmade crocheted doll scene with subtle stop-motion movement, [character action], [camera movement], maintain consistent face, hair, glasses and outfit, physical puppet weight, miniature set, [lighting mood], soft cinematic shadows, yarn texture preserved, no morphing, no extra limbs, 16:9",
+  "negative": "real human actor, CGI plastic look, inconsistent face, changing clothes, extra limbs, distorted hands, melted yarn texture, flickering identity, unreadable props, random text, watermark, oversaturated exposure, sudden scene change"
+ },
+ "_id": "lost",
+ "_kind": "films",
+ "_source": {
+  "title": "Lost",
+  "title_zh": null,
+  "description": "Two strangers meet looking for their lost cats.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 200.7s, 28 镜, 平均 7.17s/镜, 8.1 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 1.288,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "戴黑框眼镜、红棕头发胡须的钩织男性玩偶，穿白衬衫黑背心和花纹毛衣",
+   "action": "沿人行道向前走，一手举写有MISSING的三花猫寻猫启事，另一手拿易拉罐",
+   "setting": "居民区街道，白天，晴",
+   "lighting": "柔和暖调自然光，顺光",
+   "palette": "暖棕、米白、草绿、黑色",
+   "role": "钩子"
+  },
+  {
+   "k": 2,
+   "t0": 1.288,
+   "t1": 19.021,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "红棕发戴眼镜的钩织男性玩偶与黑长发、蓝上衣黑背带裙的钩织女性玩偶",
+   "action": "两人各持易拉罐面对面站着，男性的寻猫启事掉在路面",
+   "setting": "黄墙红砖住宅前人行道，白天",
+   "lighting": "柔和暖调自然光",
+   "palette": "明黄、砖红、草绿、黑、蓝",
+   "role": "情节推进"
+  },
+  {
+   "k": 3,
+   "t0": 19.021,
+   "t1": 22.588,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "男性玩偶的下半身与头部局部，藏在绿色灌木丛后",
+   "action": "躲进灌木丛，只露出腿脚和一点头顶",
+   "setting": "住宅窗下的灌木丛，白天",
+   "lighting": "柔和暖调自然光",
+   "palette": "绿、米白、酒红、黑",
+   "role": "转场"
+  },
+  {
+   "k": 4,
+   "t0": 22.588,
+   "t1": 26.854,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "戴眼镜的红棕发男性玩偶，头顶落着一片绿叶",
+   "action": "用手推眼镜，睁大眼睛露出惊讶神情",
+   "setting": "住宅外灌木丛旁，白天",
+   "lighting": "柔和暖调自然光，面部受光均匀",
+   "palette": "肤色粉白、红棕、黑、浅绿",
+   "role": "情绪"
+  },
+  {
+   "k": 5,
+   "t0": 26.854,
+   "t1": 32.621,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑长发女性玩偶与头顶绿叶的戴眼镜男性玩偶",
+   "action": "女性闭眼噘嘴凑近男性，男性睁眼看向前方神情错愕",
+   "setting": "居民区街道，白天",
+   "lighting": "柔和暖调自然光",
+   "palette": "蓝、黑、红棕、草绿",
+   "role": "情绪"
+  },
+  {
+   "k": 6,
+   "t0": 32.621,
+   "t1": 36.921,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑长发女性玩偶",
+   "action": "俯身凑近灌木丛，睁大眼睛向树丛里张望",
+   "setting": "住宅旁灌木丛边，白天",
+   "lighting": "柔和暖调侧光",
+   "palette": "黑、粉白、草绿、蓝",
+   "role": "悬念"
+  },
+  {
+   "k": 7,
+   "t0": 36.921,
+   "t1": 42.054,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "头顶绿叶的戴眼镜男性玩偶",
+   "action": "站在灌木丛旁，神情凝重地看向树丛",
+   "setting": "黄墙住宅外，白天",
+   "lighting": "柔和暖调自然光",
+   "palette": "红棕、黑、橙、草绿、明黄",
+   "role": "情绪"
+  },
+  {
+   "k": 8,
+   "t0": 42.054,
+   "t1": 57.121,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴眼镜的红棕发男性玩偶",
+   "action": "躲在树干后，半张脸被树枝挡住，悄悄向外窥视",
+   "setting": "树上，黄昏紫蓝色天空",
+   "lighting": "冷暖混合的黄昏柔光",
+   "palette": "棕、紫蓝、红棕、黄",
+   "role": "悬念"
+  },
+  {
+   "k": 9,
+   "t0": 57.121,
+   "t1": 62.121,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "戴眼镜男性玩偶与绿色垃圾桶里的浣熊玩偶",
+   "action": "男性凑近垃圾桶，桶里的浣熊探出头与他对视",
+   "setting": "居民区街道，夜晚，星空",
+   "lighting": "冷蓝色夜环境光，暖路灯补光",
+   "palette": "深蓝、绿、红棕、白",
+   "role": "情节推进"
+  },
+  {
+   "k": 10,
+   "t0": 62.121,
+   "t1": 80.188,
+   "shot_size": "大远景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "几棵缠绕铜线、缀满彩色水晶碎石的装饰树，旁边是黄墙迷你小屋",
+   "action": "水晶树静止立在屋前草地上，街灯亮着",
+   "setting": "森林边缘的迷你居民区，夜晚",
+   "lighting": "冷蓝夜色环境光，暖黄色街灯局部照明",
+   "palette": "深蓝、紫、黄、彩色水晶点缀",
+   "role": "结尾转场"
+  },
+  {
+   "k": 11,
+   "t0": 80.188,
+   "t1": 101.854,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "黑发钩织女孩与棕发戴眼镜钩织男孩的背影",
+   "action": "两个玩偶并肩向前奔跑，穿行在发光水晶树之间",
+   "setting": "夜晚幽暗森林，地面为草地，分布铜丝缠绕树干、彩色心形发光水晶装饰树",
+   "lighting": "彩色水晶灯提供点状彩色光源，环境为冷暗蓝调，光线柔和偏暗",
+   "palette": "深蓝黑、铜棕、多彩霓虹色",
+   "role": "叙事推进，展现主角进入奇幻森林的行动"
+  },
+  {
+   "k": 12,
+   "t0": 101.854,
+   "t1": 109.421,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑发钩织女孩的脸部特写，右侧露出棕发戴眼镜男孩的半张脸",
+   "action": "女孩面带微笑，一根黑色羽毛横在她的双眼前，男孩在旁侧看向她",
+   "setting": "夜晚森林，背景虚化",
+   "lighting": "柔和正面补光，冷调环境光，面部光线均匀柔和",
+   "palette": "肤色粉白、黑色、深蓝灰",
+   "role": "情绪/细节铺垫，羽毛元素暗示危险或奇幻线索"
+  },
+  {
+   "k": 13,
+   "t0": 109.421,
+   "t1": 120.354,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "棕发戴眼镜男孩与黑发女孩的背影",
+   "action": "两人手牵手向前奔跑，绕过一根粗壮的铜丝缠绕树干",
+   "setting": "夜晚幽暗森林，高大铜丝树分布四周，远处有零星发光装饰",
+   "lighting": "冷蓝环境光为主，铜树干反射微弱暖光，整体光线昏暗",
+   "palette": "深蓝黑、铜棕、黑色",
+   "role": "叙事推进，主角继续深入森林"
+  },
+  {
+   "k": 14,
+   "t0": 120.354,
+   "t1": 122.421,
+   "shot_size": "中景",
+   "angle": "顶拍",
+   "camera_guess": "固定",
+   "subject": "白色骷髅外形的小怪物玩偶",
+   "action": "小怪物四肢撑地、双手扶着脸，抬头朝向镜头方向，露出尖牙，姿态诡异地趴在铜丝结构上",
+   "setting": "夜晚森林的草地，周围散落发光水晶小树",
+   "lighting": "顶侧冷光打亮白色怪物，暗绿色草地背景，明暗对比强烈",
+   "palette": "惨白、暗绿、铜棕、零星彩光",
+   "role": "冲突引入，登场反派/怪物制造危机悬念"
+  },
+  {
+   "k": 15,
+   "t0": 122.421,
+   "t1": 128.188,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "棕发戴眼镜有胡须的钩织男孩与黑发钩织女孩",
+   "action": "两人分别躲在粗壮铜树干两侧，面对面伸出手扶住树干，神情紧张地对视",
+   "setting": "夜晚森林，巨型铜丝缠绕树干旁",
+   "lighting": "铜树干反射暖铜色光泽，环境冷蓝，侧光勾勒玩偶轮廓",
+   "palette": "铜棕、黑色、肤色、冷蓝",
+   "role": "情绪/冲突，表现主角遭遇怪物后的躲藏与紧张"
+  },
+  {
+   "k": 16,
+   "t0": 128.188,
+   "t1": 130.421,
+   "shot_size": "全景",
+   "angle": "顶拍",
+   "camera_guess": "拉",
+   "subject": "抱在铜树干上的男女主角玩偶，树枝上的灰猫、三花猫玩偶，地面的白色骷髅怪物",
+   "action": "两个主角紧紧抱住铜树干悬在半空，两只猫趴在上方树枝低头看，地面的小怪物在树下徘徊",
+   "setting": "夜晚奇幻森林，巨型铜丝树高处，地面草地与发光水晶树环绕",
+   "lighting": "整体冷暗环境光，彩色水晶灯散景，顶光微弱照亮角色",
+   "palette": "铜棕、暗绿、黑、白、橙黑花色",
+   "role": "冲突升级，展现主角被困树上、怪物在下方的危急处境"
+  },
+  {
+   "k": 17,
+   "t0": 130.421,
+   "t1": 133.088,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "棕发戴眼镜男孩与黑发女孩，男孩头顶落着一片绿叶",
+   "action": "男孩神情低落凝重，女孩在旁温柔看向他，背景可见三花猫玩偶",
+   "setting": "夜晚铜丝树的树枝上",
+   "lighting": "暖铜色反光打在角色侧脸，环境冷暗，光线柔和",
+   "palette": "铜棕、肤色、黑色、绿色、蓝色",
+   "role": "情绪，展现困境中主角的低落与同伴的陪伴"
+  },
+  {
+   "k": 18,
+   "t0": 133.088,
+   "t1": 135.754,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "棕发戴眼镜有胡须的钩织男孩，右侧露出女孩的半张脸",
+   "action": "男孩眼神坚定，嘴角微抿，露出下定决心的表情，女孩在旁注视他",
+   "setting": "夜晚铜丝树上",
+   "lighting": "正面柔光打亮男孩面部，铜色暖光从侧后方打来，背景虚化",
+   "palette": "肤色、棕褐、黑色、铜色",
+   "role": "情绪转折，表现男孩做出应对危机的决定"
+  },
+  {
+   "k": 19,
+   "t0": 135.754,
+   "t1": 137.521,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "棕发戴眼镜、穿花纹毛衣黑背心的钩织男孩",
+   "action": "男孩站在草地上，一只手抬起挥动，双腿呈迈步姿态，神情笃定，像是主动吸引怪物注意",
+   "setting": "夜晚森林草地，背景是模糊的灰色巨石",
+   "lighting": "环境冷调柔光，正面光打亮男孩，背景昏暗虚化",
+   "palette": "草绿、黑、橙紫花纹、灰色",
+   "role": "行动转折，男孩主动下树直面危险、实施计划"
+  },
+  {
+   "k": 20,
+   "t0": 137.521,
+   "t1": 141.154,
+   "shot_size": "中景",
+   "angle": "仰拍",
+   "camera_guess": "固定",
+   "subject": "扒在铜树干上的棕发戴眼镜钩织男孩",
+   "action": "男孩双手张开、身体贴在倾斜的粗壮铜树干上，表情紧张用力，正在攀爬/滑下树干，背景是成片发光水晶树",
+   "setting": "夜晚奇幻森林，巨型铜丝树旁，四周环绕彩色发光水晶树",
+   "lighting": "彩色散景灯光环绕，铜树干反射暖光，仰拍角度让角色背后布满彩光",
+   "palette": "铜棕、黑色、多彩霓虹色、深蓝夜色",
+   "role": "高潮动作，展现男孩冒险行动的紧张瞬间"
+  },
+  {
+   "k": 21,
+   "t0": 141.154,
+   "t1": 149.454,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑发女孩毛绒玩偶与灰白猫、三花猫",
+   "action": "女孩抱着铜色树枝，神情紧张，两只猫在树枝上相伴",
+   "setting": "夜晚奇幻森林的铜丝发光大树上",
+   "lighting": "冷色环境光搭配暖色串灯，柔和梦幻",
+   "palette": "深蓝、铜棕、灰白、橙黑",
+   "role": "情绪"
+  },
+  {
+   "k": 22,
+   "t0": 149.454,
+   "t1": 152.721,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑发女孩毛绒玩偶与灰白猫、三花猫",
+   "action": "三者紧挨坐在草地上，女孩微笑，猫咪安静陪伴",
+   "setting": "夜晚森林岩石旁的草地",
+   "lighting": "柔和冷暗光，环境偏暗",
+   "palette": "灰绿、黑色、灰白、橙黑",
+   "role": "情绪"
+  },
+  {
+   "k": 23,
+   "t0": 152.721,
+   "t1": 157.821,
+   "shot_size": "中景",
+   "angle": "略仰",
+   "camera_guess": "固定",
+   "subject": "骷髅怪物、黑发女孩毛绒玩偶与两只猫",
+   "action": "骷髅怪物从岩石后探出身体、张开利爪逼近，女孩和猫在前景受惊",
+   "setting": "夜晚铜丝发光大树与岩石旁",
+   "lighting": "冷色夜光与彩色串灯交织，骷髅处有阴影",
+   "palette": "铜棕、灰白、墨绿、深蓝",
+   "role": "冲突升级"
+  },
+  {
+   "k": 24,
+   "t0": 157.821,
+   "t1": 158.788,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "戴眼镜、棕色胡须的男性毛绒玩偶",
+   "action": "伸出手臂，神情紧张地向前靠近",
+   "setting": "夜晚发光铜树附近的草地",
+   "lighting": "背景彩色散景灯光，主体正面柔光",
+   "palette": "棕色、肤色、黑色、白色",
+   "role": "转折"
+  },
+  {
+   "k": 25,
+   "t0": 158.788,
+   "t1": 168.388,
+   "shot_size": "中近景",
+   "angle": "略俯",
+   "camera_guess": "手持",
+   "subject": "骷髅怪物与戴眼镜胡须男性毛绒玩偶",
+   "action": "骷髅怪物俯身抓住男性，男性闭眼挣扎、倒地",
+   "setting": "夜晚森林草地，背景有蓝色光点",
+   "lighting": "冷色暗光，局部蓝粉色光点点缀",
+   "palette": "灰白、深蓝、黑色、棕橙",
+   "role": "冲突"
+  },
+  {
+   "k": 26,
+   "t0": 168.388,
+   "t1": 188.954,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑发女孩毛绒玩偶与受伤的戴眼镜男性玩偶",
+   "action": "女孩贴近男性，男性闭眼、嘴角带血，女孩悲伤守护",
+   "setting": "森林中，背景虚化",
+   "lighting": "柔和自然光，浅景深，氛围哀伤",
+   "palette": "黑色、肤色、棕色、暗红",
+   "role": "情绪高潮"
+  },
+  {
+   "k": 27,
+   "t0": 188.954,
+   "t1": 192.688,
+   "shot_size": "全景",
+   "angle": "略俯",
+   "camera_guess": "固定",
+   "subject": "黑发女孩、头部缠绷带的男性玩偶与两只猫",
+   "action": "众人一起在床上安睡，两只猫卧在床脚，氛围平静治愈",
+   "setting": "清晨温暖卧室，木床与窗边",
+   "lighting": "窗外金色晨光斜射，暖调柔和",
+   "palette": "暖黄、木色、白色、橙黑、灰色",
+   "role": "情绪收束"
+  },
+  {
+   "k": 28,
+   "t0": 192.688,
+   "t1": 200.654,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "摄影风格参数选择界面",
+   "action": "界面显示多组镜头、镜头风格和光圈选项，Anamorphic与f/1.4-Wide open被选中",
+   "setting": "黑色软件界面",
+   "lighting": "深色界面光，选中项有黄绿色描边",
+   "palette": "黑色、深灰、黄绿、白色",
+   "role": "转场"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   29
+  ],
+  "t0": 200.654,
+  "dist": [
+   97,
+   143,
+   23
+  ]
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "format": "真人口播+逐词字幕+手绘涂鸦叠加 的草地热舞式观点教育短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识/拟人化钩子→承诺一分钟讲清→用3个日常例子拆解→金句升华→创作者承诺/感谢→强CTA；槽位：核心观点、3个生活化例子、金句、感谢对象、订阅指令",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用夸张比喻立刻抓住注意",
+   "script_rule": "一句反常识或拟人化判断，直接对观众说",
+   "visual_rule": "角色仰躺草地顶拍，身体放松或小幅舞动，散落苹果"
+  },
+  {
+   "name": "承诺",
+   "purpose": "说明短时间收益并建立轻松人设",
+   "script_rule": "‘不到一分钟+你今晚就能用/做到’的明确承诺，加入跳舞/发疯式表达",
+   "visual_rule": "侧躺或坐起看手机，俯拍手持，制造反应感"
+  },
+  {
+   "name": "日常例子拆解",
+   "purpose": "去掉术语，用熟悉例子降低理解门槛",
+   "script_rule": "连续给3个观众已知的具体例子，短名词并列",
+   "visual_rule": "坐姿对镜讲解，食指强调，手绘框标注关键词"
+  },
+  {
+   "name": "观点升华",
+   "purpose": "把例子收束成易记金句",
+   "script_rule": "‘当你理解X做Y，而你做Z，恐惧/问题就消失’的对照句",
+   "visual_rule": "全景站立跳跃或扭动，手绘圆圈、线圈和连线连接关键词"
+  },
+  {
+   "name": "创作者承诺",
+   "purpose": "展示负责态度，增强信任",
+   "script_rule": "用第一人称承认表达责任，承诺简化重试，句子短促",
+   "visual_rule": "蹲下靠近镜头，一手指镜头，保持手机等道具"
+  },
+  {
+   "name": "感谢/社群",
+   "purpose": "维系老观众并引导评论互动",
+   "script_rule": "真诚感谢在场者、评论者和提问者，口语重复感谢",
+   "visual_rule": "盘腿坐草地，手持手机和青苹果，对镜夸张说话"
+  },
+  {
+   "name": "强CTA",
+   "purpose": "催促立刻订阅，用情绪笑点收尾",
+   "script_rule": "连续祈使句：现在、一秒、一个点击；结尾拉长音或夸张喊叫",
+   "visual_rule": "前倾手持近景，手臂展开，红色关键词压屏，情绪爆发"
+  }
+ ],
+ "script_rules": [
+  "全片约45–55秒，第一人称‘我’直接对‘你’说话",
+  "句子短，口语化，平均每句8–14个词，适合快语速",
+  "必须有一个强比喻或反常识判断作为开场",
+  "中段用3个观众熟悉的日常例子并列，避免专业术语",
+  "至少一句可截图传播的对照式金句",
+  "语气高能量、真诚、略带滑稽和煽动性",
+  "结尾必须有明确即时CTA，如订阅、评论、点击，并用夸张尾句收束",
+  "文案按口播断句，字幕只显示当前短语而非整段"
+ ],
+ "words_per_minute": 155,
+ "target_duration_s": 52,
+ "editing": {
+  "avg_shot_s": 7.38,
+  "cut_rule": "按口播意群和情绪变化切镜，7–8镜；例子、金句、CTA处优先切镜",
+  "transitions": "硬切为主，依靠角色姿势、景别和机位变化完成转场，不做复杂特效"
+ },
+ "camera": "以固定镜头为主，结尾和反应段加入手持；顶拍躺姿开场，随后俯拍、平视中景/全景交替，结尾近景前倾；景别覆盖全景、中景、中近景、近景",
+ "character_usage": "同一角色全程100%出镜，保持固定造型和道具；多数时间对镜头直接口播，配合躺、坐、蹲、跳、前倾等夸张肢体动作；不换装，在同一后院草地、石板路、木栅栏附近换机位和姿势",
+ "settings": [
+  "白天后院草地",
+  "散落红苹果/青苹果的草坪",
+  "石板路与草地交界",
+  "浅色木栅栏或木墙板前",
+  "树木环绕的户外庭院"
+ ],
+ "lighting_palette": "柔和自然散射光，阴天感明显，整体冷灰绿色调，阴影弱；面部受光均匀，局部天空冷色反光",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线大字，通常无描边或极弱描边；结尾关键词用深红色；位置随人物胸前、下方、上方或左上角变化；无emoji",
+  "density": "每屏2–4个词，只显示当前口播短语，近似逐词/逐短语跟随"
+ },
+ "graphics": {
+  "present": true,
+  "style": "白色手绘不规则矩形、圆角框、圆圈、线圈、箭头、火柴人和连线；在提出关键词、解释关系和举例时出现，线条随性，像现场涂鸦；CTA段减少图形"
+ },
+ "audio": {
+  "voice": "成人单人直接口播，能量高、语速快、热情有说服力，可带夸张喜剧感",
+  "music": "轻快有节奏的电子流行或积极律动配乐，配合舞蹈感",
+  "sfx": "无明显音效，主要靠人声和背景音乐"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 realistic live-action frame, {character} lying or sitting on a grassy backyard lawn scattered with red and green apples, near a stone path and light wooden fence, {action}, holding a smartphone, natural overcast daylight, soft cool green color grade, candid social video look, high detail",
+  "video": "Vertical realistic handheld social video, {character} in a backyard with grass, apples, stone path and wooden fence, performing {action} while speaking directly to camera with energetic expressive body language, shot in {shot_size} with {camera_move}, soft diffused overcast daylight, cool muted green tones, dynamic dance-like gestures, synchronized with the line: {line}",
+  "negative": "cartoon, 3D render, anime, extra characters, clean studio, warm sunset, heavy CGI, glossy commercial look, unreadable subtitles, multiple outfits, distorted hands, deformed face, broken smartphone, crowded location, dramatic neon lighting"
+ },
+ "higgsfield_transfer": "保留草地苹果、顶拍开场、近距口播、关键词字幕和手绘图解；更换角色、语言、快节奏配乐、话题与动作强度，场景更冷调统一。",
+ "difficulty": "medium — 难点在同一角色多姿势一致性、夸张口型与舞蹈动作、自然手持感、苹果庭院场景连续及字幕涂鸦时序匹配。",
+ "_id": "community-f9672eda",
+ "_kind": "presets",
+ "_source": {
+  "title": "Grassland Dance",
+  "title_zh": "草地热舞",
+  "description": "A character lies on the grass and performs energetic dance moves for the camera from a top-down perspective.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 49.8s, 8 镜, 平均 6.22s/镜, 8.4 切/分",
+  "generated": "600x1066, 51.7s, 7 镜, 平均 7.38s/镜, 7.0 切/分"
+ },
+ "_preset": {
+  "title": "Grassland Dance",
+  "title_zh": "草地热舞",
+  "description": "A character lies on the grass and performs energetic dance moves for the camera from a top-down perspective.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 49,
+  "has_script": true
+ }
+}

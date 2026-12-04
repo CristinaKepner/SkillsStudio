@@ -1,0 +1,89 @@
+{
+ "format": "真人口播钩子 + 画中画氛围场景 + 深色科技UI信息卡 的两段式紧迫资讯短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "强钩子口播（抛出核心变化+截止日期）→ UI信息卡逐条解释关键数字/限制 → 悬而未决的紧迫感收尾；槽位：{核心事件}、{日期}、{当前价格/规则}、{变更后价格/规则}、{隐藏成本}、{行动截止日}",
+ "beats": [
+  {
+   "name": "钩子口播",
+   "purpose": "用人物直视镜头+醒目大字和氛围画中画，第一时间抛出事件与截止日期制造紧迫",
+   "script_rule": "1-2句直给：谁发生了什么变化、何时生效；包含具体日期与倍数等强数字",
+   "visual_rule": "中近景固定机位，角色在复古室内对镜头说话并手持道具；画面中段/下半部横向插入与topic情绪一致的暗调氛围场景画中画；右侧叠加粗体白字描边大标题"
+  },
+  {
+   "name": "UI信息卡解释",
+   "purpose": "用深色科技界面卡片承载数字、对比和限制条件，强化可信度与信息密度",
+   "script_rule": "用3-4个短句依次给出：当前数值→变更后数值→隐藏计费/例外条款→催促行动；末句以because…留白收尾",
+   "visual_rule": "固定特写展示深色UI信息卡，荧光黄绿高亮关键数字与词，圆角描边卡片、开关/标签、星点暗背景；随文案逐条切换卡片内容，关键词用黑字荧光黄绿底板高亮"
+  }
+ ],
+ "script_rules": [
+  "总句数5句左右，每句对应一个信息点，单句尽量一屏读完",
+  "第二人称you视角直接对话，语气紧迫、信息量大、语速中等偏快",
+  "必须含具体数字与日期：当前价、变更后价、生效日、截止日",
+  "至少一个隐藏陷阱条款（如计费方式、免费层不包含）",
+  "结尾用祈使句催促行动（run…before…），并以because…开放式悬停收尾，不设明确CTA问句",
+  "英语口播，句子短促陈述，避免从句堆叠"
+ ],
+ "words_per_minute": 155,
+ "target_duration_s": 20.7,
+ "editing": {
+  "avg_shot_s": 10.35,
+  "cut_rule": "仅2镜：口播钩子整段不切，约9秒处硬切到UI信息卡；卡内随信息点做局部动效而非换镜",
+  "transitions": "口播到UI为直接硬切；卡内元素用淡入/高亮切换，无花哨转场"
+ },
+ "camera": "两段均为平视固定机位；第一段中近景拍人物，第二段特写拍界面卡片；全程无运镜",
+ "character_usage": "角色仅在第一段出镜约43%，中近景、直视镜头说话、手持手机道具；不换装、不换场景；第二段完全不出镜，由UI图形承载",
+ "settings": [
+  "复古室内房间（装饰画、老式绿屏电视机、顶灯）",
+  "深色抽象科技UI空间（细微星点/粒子背景）"
+ ],
+ "lighting_palette": "口播段顶部荧光灯暖黄主光、面部均匀柔和、整体暖调；UI段暗调冷色，界面自发光，荧光黄绿色为唯一高亮强调色，预览/画中画用冷蓝绿环境光",
+ "medium": "混合（实拍人物 + 后期图像合成画中画 + 2D动态图形/屏幕录制风格UI）",
+ "captions": {
+  "present": true,
+  "style": "粗圆体无衬线白色大字带深色描边/阴影，无底板；UI内辅以灰白等宽小字与荧光黄绿等宽标题；关键词黑字配荧光黄绿高亮底板",
+  "density": "标题2-4词/屏；正文信息按句成卡，每屏一个数字或一个要点"
+ },
+ "graphics": {
+  "present": true,
+  "style": "横向插入式画中画（暗调氛围场景）+ 深色科技风圆角描边信息卡、iOS风格荧光绿开关、进度/标签、星点背景；荧光黄绿Generate式高亮色；钩子段出大标题，解释段全程UI卡"
+ },
+ "audio": {
+  "voice": "青年男性，英语，语气紧迫自信、信息量大，语速中等偏快，旁白/口播",
+  "music": "轻微电子/科技感配乐，营造紧张氛围（原片为悬疑电影感，成片弱化）",
+  "sfx": "以无明显音效为主；可保留轻微转场/UI音，原片含狗低吼、呼啸、转场音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "medium close-up of {character} looking at camera, holding a phone, in a retro room with vintage green-screen TV and framed pictures, warm overhead fluorescent light, centered composition with empty middle area for picture-in-picture overlay about {setting}, {action}, photorealistic, vertical 9:16",
+  "video": "static eye-level medium close-up of {character} speaking directly to camera with urgent expression, holding phone, slight hand gesture, warm indoor lighting, retro room background, gloomy atmospheric picture-in-picture scene inserted in middle frame illustrating: {line}, no camera movement, vertical",
+  "negative": "camera shake, motion blur on face, distorted hands, extra fingers, text artifacts, changing character identity, wide-angle distortion, bright oversaturated colors, multiple cuts"
+ },
+ "higgsfield_transfer": "保留2镜结构、固定平视、复古室口播+暗调画中画、荧光黄绿科技UI卡与高亮字、紧迫数字口播；把丧尸犬教程换成Gemini涨价资讯，时长52.8s压到20.7s，去掉多步骤操作演示。",
+ "difficulty": "medium — 难点在角色与画中画的合成一致性、UI信息卡动效精度，以及荧光黄绿高亮与原片字体排版的还原；实拍口播部分较易。",
+ "_id": "community-ed973aac",
+ "_kind": "presets",
+ "_source": {
+  "title": "Landscape Recast",
+  "title_zh": "风景 Recast",
+  "description": "Transform a gloomy scene into a bright afternoon landscape while maintaining the original camera motion and perspective.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 52.8s, 2 镜, 平均 26.41s/镜, 1.1 切/分",
+  "generated": "600x1066, 20.7s, 2 镜, 平均 10.35s/镜, 2.9 切/分"
+ },
+ "_preset": {
+  "title": "Landscape Recast",
+  "title_zh": "风景 Recast",
+  "description": "Transform a gloomy scene into a bright afternoon landscape while maintaining the original camera motion and perspective.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 20,
+  "has_script": true
+ }
+}

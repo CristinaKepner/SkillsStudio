@@ -1,0 +1,116 @@
+{
+ "format": "真人口播讲解+粗体大写关键词字幕+界面式信息图形/分屏叠加 的反常识教学短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识钩子（你以为A，其实B）→ 差距承诺（只需X秒/零成本）→ 3个可执行动作逐条示范（每个含错误做法+原因）→ 额外加分技巧 → 三步快速回顾 → 金句收尾；槽位：核心观点、差距数字、动作1/2/3、加分项、收尾金句",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用反常识对比抓住注意力，制造认知落差",
+   "script_rule": "一句强观点断言（你的X已经比Y强，但你还在抗拒），紧跟一个量化差距承诺（只差X秒设置）",
+   "visual_rule": "角色中近景对镜讲话，超大粗体标题压在灰/深色底板上，叠加对比图标（一个被绿框选中、一个被红杠划掉）"
+  },
+  {
+   "name": "动作1示范",
+   "purpose": "给出第一个最关键操作并解释原因",
+   "script_rule": "Before…，祈使句操作+then下一步+so that原因，口语化带具体细节（小太阳滑块、走过窗户）",
+   "visual_rule": "嵌入矩形示范画面+模糊放大背景，面部叠加对焦框/刻度/曝光图标等界面元素，关键词字幕压底"
+  },
+  {
+   "name": "动作2（错误示范）",
+   "purpose": "展示常见错误及其后果，再给正确做法",
+   "script_rule": "Next，turn/do X instead of Y，because+画面化后果（脸变剪影）",
+   "visual_rule": "换人物/换场景拍错误示范，手机圆角卡片包裹画面，红色警告标签+绿色手绘圈高亮问题点"
+  },
+  {
+   "name": "动作3+加分技巧",
+   "purpose": "补充第二个动作与一个进阶参数建议",
+   "script_rule": "Then…because+幽默/扎心后果；And+专业参数建议（4K）+so that收益",
+   "visual_rule": "切回主讲角色中近景，简洁关键词字幕，无复杂图形"
+  },
+  {
+   "name": "三步回顾",
+   "purpose": "压缩记忆点，强化可执行感",
+   "script_rule": "用数字+名词短语复述：X秒的A，一次B，一次C；That's the whole upgrade",
+   "visual_rule": "上下分屏：上方示例画面（带对焦框），下方主讲人手势总结；多层字幕（黄底黑字+超大黑字+白底）"
+  },
+  {
+   "name": "金句收尾",
+   "purpose": "留下可传播的一句话观点",
+   "script_rule": "一句反转归因金句（问题从来不是X），无CTA",
+   "visual_rule": "纯文字卡，浅色背景+黑色超粗大写两行排版，无人物"
+  }
+ ],
+ "script_rules": [
+  "全程第二人称you/your直接对话，像朋友纠正你的做法",
+  "句子短，多用祈使句（tap, turn, bring, film），每句只讲一个动作",
+  "每个建议必须配'because/so that+画面化后果'，后果要具体甚至带点幽默（shooting up someone's nose）",
+  "数字必须出现且具体：3秒、4K/1080、1次",
+  "用Before/Next/Then/And串联步骤，结尾用短语清单回顾",
+  "开头是强断言反常识，结尾是归因金句，不设评论/点赞CTA",
+  "口语化，允许省略和指代词（that little sun slider）"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 53,
+ "editing": {
+  "avg_shot_s": 7.63,
+  "cut_rule": "按论点/动作步骤切镜，每镜承载一个观点；示范段用嵌入画中画代替硬切，错误示范换人拍",
+  "transitions": "硬切为主；画中画/分屏/模糊放大底板做段落内视觉变化，无花哨转场"
+ },
+ "camera": "全程固定机位、平视、水平；主讲人中近景/近景，示范段中景；无运镜，靠分屏和嵌入画面制造动态",
+ "character_usage": "主讲角色约占70%，中近景对镜头说话并配手势，同服装同主场景；约30%插入配角/示例人物演示错误与正确做法（窗边逆光者、厨房示例女性），不换装但换场景",
+ "settings": [
+  "室内深绿色/深色墙面前的桌播位（音箱、电脑、相框、台灯、黑胶唱片）",
+  "窗边沙发（逆光错误示范）",
+  "明亮厨房/家居环境（正确示例）",
+  "纯文字结尾卡"
+ ],
+ "lighting_palette": "主讲位：暖色柔和正面主光+暗背景+粉蓝屏幕环境光；示范位：明亮自然窗光或强烈逆光（用于演示错误）；整体暖调为主，高对比文字卡收尾",
+ "medium": "实拍为主（约90%）+2D图形文字卡收尾，界面叠加图形为后期",
+ "captions": {
+  "present": true,
+  "style": "白色/黑色无衬线超粗大写，关键词级短句而非全句；常压在灰色渐变、深色半透明、红色或黄色圆角底板上；带黑描边/阴影；位置随画面在顶部、胸口或下方；无emoji、无逐词高亮（卡拉OK）",
+  "density": "每屏2-5个词，只显示当前短语关键词"
+ },
+ "graphics": {
+  "present": true,
+  "style": "界面式信息图形：手机/相机图标配绿框红杠、对焦框与太阳曝光图标、手绘绿色圈、红色警告标签、圆角手机卡片、上下分屏画中画、模糊放大背景、黄底黑字标签；在每个动作步骤出现，用于可视化操作点和对错对比"
+ },
+ "audio": {
+  "voice": "年轻成年女性，自信、指导性、语速中等偏快，单人旁白式配音",
+  "music": "轻快现代电子/Lo-fi背景音乐，节奏感强但不压人声",
+  "sfx": "无明显音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up of {character} speaking directly to camera, {action}, seated at a desk in a cozy indoor room with dark green wall, framed photos, speaker and computer screen in background, warm soft frontal key light with subtle pink-blue screen glow, shallow depth of field, vertical 9:16, realistic talking-head YouTube style",
+  "video": "Locked-off static eye-level {shot_size} shot of {character}, {action} while delivering the line '{line}', natural hand gestures, warm soft frontal lighting, dark blurred indoor background with faint screen glow, photorealistic, vertical 9:16, no camera movement",
+  "negative": "camera movement, handheld shake, dutch angle, wide establishing shots, costumes changes, on-screen subtitles baked in, cartoon style, multiple cuts, distorted hands, overexposed face"
+ },
+ "higgsfield_transfer": "保留口播+大写字幕+界面图形+分屏画中画+纯文字收尾的结构与节奏；换女性主讲、新场景与话题，图形从频道数据改为手机拍摄UI，去掉CTA改金句。",
+ "difficulty": "medium — 难点在界面叠加图形（对焦框、图标、分屏、模糊底板）的后期合成，以及配角错误示范镜头与主讲人的光线/风格统一；纯口播部分易生成。",
+ "_id": "community-a5c87254",
+ "_kind": "presets",
+ "_source": {
+  "title": "Viral Narrative Layout",
+  "title_zh": "病毒式叙事布局",
+  "description": "Capture attention with dynamic overlay graphics and a split-screen aesthetic to tell your story in a professional, engaging format.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 48.5s, 9 镜, 平均 5.38s/镜, 9.9 切/分",
+  "generated": "600x1066, 53.4s, 7 镜, 平均 7.63s/镜, 6.7 切/分"
+ },
+ "_preset": {
+  "title": "Viral Narrative Layout",
+  "title_zh": "病毒式叙事布局",
+  "description": "Capture attention with dynamic overlay graphics and a split-screen aesthetic to tell your story in a professional, engaging format.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 29,
+  "has_script": true
+ }
+}

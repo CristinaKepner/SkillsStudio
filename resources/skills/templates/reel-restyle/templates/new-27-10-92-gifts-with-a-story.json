@@ -1,0 +1,103 @@
+{
+ "format": "真人口播讲解+剪纸拼贴图形+手绘UI界面 的四步清单式创意教程短视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "钩子（从一个核心爱好切入）→ 举例锚定（围绕爱好选3件小物）→ 操作演示（配色/包装/留言/排版）→ 评论CTA；槽位：核心爱好、3件搭配物、包装色、留言金句、评论关键词。",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用一句话点出方法论起点，建立‘从所爱之物出发’的送礼思路",
+   "script_rule": "两句短促祈使句：先让观众选一个对方热爱的事物，再说围绕它搭建礼物",
+   "visual_rule": "中景固定，角色盘腿用笔记本，上方手绘电脑贴纸内展示主题商品，绿色网格纸背景"
+  },
+  {
+   "name": "举例锚定",
+   "purpose": "用具体爱好和三件小物把抽象方法变可模仿",
+   "script_rule": "用‘Say they love X’假设场景，再用‘Pick A, B, and C’列三件物品，最后一句总结它们彼此呼应",
+   "visual_rule": "全景固定，角色坐于画面下方做强调手势，身后是放大的核心产品剪贴图，白底配浅绿与橙红色几何块，出现粗体大标题"
+  },
+  {
+   "name": "操作演示",
+   "purpose": "演示定制礼盒的关键决策：配色、包装、留言、摆放留白",
+   "script_rule": "连续祈使步骤句：选颜色、简化包装、写选择理由；嵌入一句手写留言金句；再讲摆放与留白原则",
+   "visual_rule": "中景固定，角色身前放笔记本，身后手绘电脑屏幕展示礼品板/分类标签/商品缩略图/包装色点/便签，绿色网格纸背景"
+  },
+  {
+   "name": "结尾CTA",
+   "purpose": "引导观众评论关键词以获取链接/清单",
+   "script_rule": "一句直接指令‘Comment +关键词’，关键词短促好记",
+   "visual_rule": "特写固定，仅抠出角色头部悬浮于网格背景中央，配白色手写斜体字与红色手绘双下划线"
+  }
+ ],
+ "script_rules": [
+  "全部使用英语短句，多为祈使句和口语化说明",
+  "每句控制在5–13个词，信息单一，便于快节奏卡点",
+  "第一人称极少，主要以第二人称指令式带观众操作",
+  "必须包含一个明确‘三件小物’清单，用A, B, and C结构",
+  "必须包含一句可写在便签上的情感金句",
+  "结尾CTA固定为‘Comment +关键词’，关键词与主题相关",
+  "语气亲切、兴奋、实用，不讲品牌或复杂背景"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 24,
+ "editing": {
+  "avg_shot_s": 5.95,
+  "cut_rule": "按4个功能段落硬切，每段1镜；段落内靠图形弹出、界面切换和手部/手势变化制造节奏，不随意换机位",
+  "transitions": "以拼贴图形遮挡、UI界面切换、商品图放大和背景色块切换完成转场，保持无花哨特效的平面拼贴感"
+ },
+ "camera": "全程平视、固定机位；景别按‘中景→全景→中景→特写’推进，无运镜，靠人物位置和图形层级变化形成节奏",
+ "character_usage": "角色全片4镜均出镜，占比约100%；中景多盘腿坐并使用笔记本，全景位于画面下方做手势，结尾为悬浮头部特写；始终面向镜头说话，不换装、不切换现实场景，仅通过拼贴背景区分段落",
+ "settings": [
+  "绿色坐标网格纸/切割垫质感的拼贴虚拟空间",
+  "纯白底搭配浅绿与橙红色几何色块的产品展示空间",
+  "手绘笔记本电脑屏幕内的礼品板/网页界面空间"
+ ],
+ "lighting_palette": "正面均匀柔和棚拍光，高调干净，无硬阴影；色温中性偏暖；主色为绿色网格、白色底、浅绿与橙红色块，人物带淡黄色发光贴纸描边",
+ "medium": "混合（实拍抠像人物+手绘剪纸图形+商品实拍/界面录屏风格素材）",
+ "captions": {
+  "present": true,
+  "style": "标题用黑色超大粗体无衬线大写；界面小字用黑色无衬线；CTA用白色手写斜体并配红色手绘下划线；无统一字幕条，文字作为海报图形分层出现",
+  "density": "标题每屏2–4词；界面标签每屏1–3词；不使用逐词高亮或emoji"
+ },
+ "graphics": {
+  "present": true,
+  "style": "手绘剪纸/拼贴风格：巨型手绘笔记本电脑、放大产品剪贴图、几何色块、分类标签、商品缩略图、包装色选圆点、便签、鼠标指针、红色手绘下划线；人物外轮廓有淡黄色发光描边。图形在每段论点或操作步骤出现时弹出，承担信息可视化",
+  "audio": {
+   "voice": "年轻女性，亲切自然、语速中等偏快，单人英语旁白/口播",
+   "music": "轻快、积极、节奏干净的电子或原声背景音乐，音量低于人声",
+   "sfx": "纸张翻动声、物品放置声，可辅以轻微UI点击/切换声"
+  },
+  "prompt_snippets": {
+   "keyframe": "Mixed-media collage scene, {character} sitting cross-legged and facing camera with a silver laptop, {action}, green gridded cutting mat background, giant hand-drawn cut-paper laptop sticker, product photo inside the screen with mouse cursor, pale yellow glowing outline around the person, flat soft frontal lighting, warm neutral color, vertical 9:16, high-key clean composition",
+   "video": "Medium eye-level static locked-off shot, {character} speaking directly to camera while {action}, expressive hand gestures, layered hand-drawn collage graphics and product cutouts appearing around her, green grid paper background, even soft frontal studio light, warm neutral tone, subtle paper and UI sound design, line delivery: {line}",
+   "negative": "no camera movement, no handheld shake, no realistic room environment, no dark shadows, no 3D render look, no glossy cinematic lighting, no costume changes, no multiple real locations, no dense subtitles, no emoji"
+  },
+  "higgsfield_transfer": "保留四镜结构、盘腿角色、网格/白底拼贴、淡黄描边、手绘电脑与评论CTA；将AI海报功能演示替换为个性化礼盒教程，UI音效改为纸张/物品声。",
+  "difficulty": "medium — 难点在角色跨镜一致性、实拍人物与手绘剪纸/界面素材的统一描边和分层合成，以及固定镜头下图形卡点节奏。"
+ },
+ "_id": "new-27-10-92-gifts-with-a-story",
+ "_kind": "presets",
+ "_source": {
+  "title": "Gifts with a Story",
+  "title_zh": "有故事的礼物",
+  "description": "A creative gift tutorial with animated cutouts and layered graphics.",
+  "views": 13587,
+  "likes": 3,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 31.9s, 4 镜, 平均 7.97s/镜, 5.6 切/分",
+  "generated": "600x1066, 23.8s, 4 镜, 平均 5.95s/镜, 7.6 切/分"
+ },
+ "_preset": {
+  "title": "Gifts with a Story",
+  "title_zh": "有故事的礼物",
+  "description": "A creative gift tutorial with animated cutouts and layered graphics.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 13587,
+  "likes": 3,
+  "recreates": 3,
+  "duration_seconds": 23.793,
+  "has_script": false
+ }
+}

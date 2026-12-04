@@ -1,0 +1,136 @@
+{
+ "format": "真人口播+关键词大字+编号转场卡+作品/流程B-roll插入 的两点清单式专业避坑教育短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识价格钩子→创作者自我介绍与资历→低价陷阱后果→编号转场→N条支柱（选风格/重设计/查资质）逐条展开→蓝色总结卡→长期价值金句；槽位：行业、价格数字、资历年限、N条建议、总结三短语、未来年限",
+ "beats": [
+  {
+   "name": "反常识钩子",
+   "purpose": "用最便宜反而最贵制造矛盾，立刻抓住目标客户",
+   "script_rule": "一句断言：The cheapest X you'll ever get is usually the most expensive one.",
+   "visual_rule": "角色中近景对镜讲话，悬浮行业元素贴纸环绕，下方单个关键词大字"
+  },
+  {
+   "name": "自我介绍+资历",
+   "purpose": "建立信任与身份标签",
+   "script_rule": "What's up, my name is __, and I've been __ since I was barely [年龄].",
+   "visual_rule": "角色口播切空镜氛围，再插入作品网格与早期成果特写佐证资历"
+  },
+  {
+   "name": "行业痛点与低价陷阱",
+   "purpose": "呈现价格对比与劣质后果，制造问题张力",
+   "script_rule": "好从业者收费数字 vs 街边低价数字，接一句尖锐后果句（that's how __ get made）",
+   "visual_rule": "角色口播为主，头顶悬浮画中画展示反面/早年场景"
+  },
+  {
+   "name": "过渡句",
+   "purpose": "从问题转向方法",
+   "script_rule": "So here's what you actually need to do instead.",
+   "visual_rule": "顶拍手写笔记本或桌面道具，暖色聚光"
+  },
+  {
+   "name": "支柱一",
+   "purpose": "第一条建议：选人/风格而非就近",
+   "script_rule": "First, choose __ for __, not __. 紧接反向条件句 If…, keep looking.",
+   "visual_rule": "编号no.1图形卡→作品特写→空店情绪空镜→角色解释"
+  },
+  {
+   "name": "支柱二",
+   "purpose": "第二条建议：从给参考升级为给理念，强调专业工艺",
+   "script_rule": "And second, stop __ and start __. 说明应传达的意义，交给专家定制。",
+   "visual_rule": "蓝色no.2卡→黑白手绘/制作过程特写组接→角色讲解"
+  },
+  {
+   "name": "支柱三/核查清单",
+   "purpose": "下单前的具体核查项，强化专业可信",
+   "script_rule": "Before you book, look at __. Make sure __, check __, pay attention to __.",
+   "visual_rule": "角色中近景长镜，叠加1./2.列表文字，关键词逐行强调"
+  },
+  {
+   "name": "总结金句卡",
+   "purpose": "浓缩为三条可记忆行动",
+   "script_rule": "So remember this: 动词短语1, 动词短语2, and 动词短语3.",
+   "visual_rule": "角色强调手势后切全屏纯蓝底白文总结卡"
+  },
+  {
+   "name": "长期价值收尾",
+   "purpose": "升华到远期结果，留下认同",
+   "script_rule": "That's how you end up with __ you'll still be proud of when you're [年龄] years old.",
+   "visual_rule": "角色放松对镜口播，暖色工作室背景，胸口关键词"
+  }
+ ],
+ "script_rules": [
+  "第一句必须是反常识断言，3秒内出现，不寒暄",
+  "全片第二人称you直接对话，第一人称my name/is建立人设",
+  "口语化短句，多用actually、instead、So remember this等口播连接词",
+  "必须含具体数字：价格对比、起始年龄、未来年龄，增强真实感",
+  "清单用First / And second / Before you book / So remember this显式编号",
+  "每条建议先给命令句，再给反向条件或解释",
+  "结尾无硬CTA，用长期价值金句收束",
+  "总句数约12-14句，每句对应1-2个镜头"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 55,
+ "editing": {
+  "avg_shot_s": 3,
+  "cut_rule": "口播句与B-roll按语义短句交替，长论点保留角色连续出镜，每讲完一个要点切图形卡或特写",
+  "transitions": "纯色编号卡（no.1/no.2）、蓝色总结卡、黑白片段、画中画悬浮、顶拍道具转场，节奏点硬切"
+ },
+ "camera": "以中近景平视固定机位口播为骨架；穿插特写（作品/手部工艺）、俯拍顶拍（桌面/笔记本）、全景空镜（店铺/工作室）；偶有仰拍逆光成果镜头；基本无运镜，靠剪辑推进",
+ "character_usage": "角色约占60%-65%，以中近景对镜说话为主，同一服装与同一工作室贯穿；少量黑白段落可换装；不换核心场景；B-roll为手部、作品、空间，不露脸或仅局部",
+ "settings": [
+  "专业工作室/店铺室内（椅子、工作台、置物架、相框、暖灯）",
+  "深色渐变摄影棚背景",
+  "桌面创作区（笔记本、墨水、工具）",
+  "作品展示网格界面",
+  "夜晚临街空店/城市空间作情绪空镜"
+ ],
+ "lighting_palette": "整体低照度电影感：暖调主光+冷暗侧影，背景偏暗；口播柔和正面或侧暖光；B-roll用高反差黑白硬光、暖色聚光、日落逆光；图形卡为纯蓝/米白平光",
+ "medium": "混合（真人实拍为主，约75%；2D图形编号卡/总结卡与作品网格合成约25%）",
+ "captions": {
+  "present": true,
+  "style": "无衬线粗体白色关键词，常带黑色描边或投影；序号页用衬线/手写风；位置多在画面中下或胸口；总结卡为蓝底白衬线字；无emoji",
+  "density": "每屏1-3个词，仅显示关键词而非全句，列表页可显示整行"
+ },
+ "graphics": {
+  "present": true,
+  "style": "悬浮行业元素贴纸、圆角画中画、圆角作品卡片网格、no.1/no.2极简编号卡、全屏蓝色总结卡；多在转场与列举要点时出现"
+ },
+ "audio": {
+  "voice": "青年男性，自信、建议性、像懂行朋友，语速适中，口播直出",
+  "music": "Lo-fi hip hop舒缓节拍，低音量铺底",
+  "sfx": "可加轻微转场呼啸/节奏点音效，也可省略"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 medium close-up of {character}, talking directly to camera with expressive hand gesture, inside {setting}, warm soft key light from one side, dark moody background with practical lamps and subtle cool fill, realistic skin texture, cinematic documentary look, bold sans-serif keyword caption area at lower center",
+  "video": "Medium close-up, eye-level static locked-off camera, {character} speaking the line \"{line}\" directly to lens, natural confident delivery and hand gestures, in {setting}, warm cinematic side lighting, dark background, shallow depth of field, subtle floating design-paper stickers around subject, realistic vertical video, no camera movement",
+  "negative": "卡通感, 变形的手与手指, 面部融化, 文字乱码, 多余肢体, 过曝, 强烈广角畸变, 镜头晃动, 水印, logo, 字幕拼写错误, 不自然眼神"
+ },
+ "higgsfield_transfer": "保留口播骨架、反常识钩子、编号卡、蓝底总结、低价对比与长期价值收尾；替换为纹身人设、工作室场景、 healed work等专业要点及作品/手绘B-roll。",
+ "difficulty": "medium",
+ "_id": "new-27-10-3-your-first-tattoo",
+ "_kind": "presets",
+ "_source": {
+  "title": "Your First Tattoo",
+  "title_zh": "你的第一个纹身",
+  "description": "A tattoo studio story about quality, trust, and choosing the right artist.",
+  "views": 177546,
+  "likes": 10109,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 52.8s, 22 镜, 平均 2.4s/镜, 23.9 切/分",
+  "generated": "600x1066, 56.9s, 19 镜, 平均 3.0s/镜, 19.0 切/分"
+ },
+ "_preset": {
+  "title": "Your First Tattoo",
+  "title_zh": "你的第一个纹身",
+  "description": "A tattoo studio story about quality, trust, and choosing the right artist.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 177546,
+  "likes": 10109,
+  "recreates": 34,
+  "duration_seconds": 56.918,
+  "has_script": false
+ }
+}

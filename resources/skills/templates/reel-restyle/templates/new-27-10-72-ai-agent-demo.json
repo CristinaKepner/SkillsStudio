@@ -1,0 +1,122 @@
+{
+ "format": "真人口播+屏幕演示上下分屏+逐词大字幕+UI图形叠加的快节奏AI工具测评演示视频",
+ "archetype": "tutorial_demo",
+ "structure_pattern": "反常识钩子（一句话+产品界面）→惊讶反应→核心能力演示链（规划→生成→运行→自修）→产品事实背书（发布日期/性能/价格/效率）→质疑转折→多场景用例逐条验证（编码/游戏/收据/落地页等）→互动提问+社群CTA；槽位：{工具名}、{核心能力}、{演示任务}、{数据点}、{用例清单}、{CTA渠道}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用一句话和产品界面立刻抛出工具与惊人结果",
+   "script_rule": "“{工具名}，一条消息。”直接点题，不铺垫",
+   "visual_rule": "角色中近景对镜讲话，上方悬浮工具聊天窗口，显示任务输入"
+  },
+  {
+   "name": "情绪反应",
+   "purpose": "用夸张表情建立可信度与好奇心",
+   "script_rule": "“真正惊到我的是：它居然自己{意外能力}。”",
+   "visual_rule": "手持中景，角色前倾、张嘴惊讶，无图形"
+  },
+  {
+   "name": "核心能力演示",
+   "purpose": "屏幕录制式展示完整自动化闭环",
+   "script_rule": "用连续动词短句列出它自主完成的步骤：规划→写代码→运行→修补",
+   "visual_rule": "上下分屏，上方依次出现模型菜单、代码编辑器、3D游戏运行画面，下方角色讲解"
+  },
+  {
+   "name": "产品事实背书",
+   "purpose": "用发布日期、性能排名、降价幅度、步骤数建立理性依据",
+   "script_rule": "给出具体日期与百分比数据，先立预期再反转",
+   "visual_rule": "悬浮日历卡、发布说明窗口、数据对比信息图，穿插角色走动口播"
+  },
+  {
+   "name": "质疑转折",
+   "purpose": "抛出常识怀疑制造张力",
+   "script_rule": "一句短反论：“更便宜通常意味着更笨。”",
+   "visual_rule": "角色中景口播，无图形"
+  },
+  {
+   "name": "多场景用例",
+   "purpose": "用topic中的每个任务做屏幕演示，证明通用性",
+   "script_rule": "“我给它{混乱输入}，它就做出了{整洁产出}”，每用例一句，覆盖编码、游戏、收据、日常任务",
+   "visual_rule": "每个用例一组上下分屏：上方UI/成品界面，下方角色反应；可插入纯演示特写"
+  },
+  {
+   "name": "收尾互动+CTA",
+   "purpose": "提问引导评论并导流社群",
+   "script_rule": "“你会用它做什么？评论区告诉我，完整案例在我免费{社群}。”",
+   "visual_rule": "角色回到固定中近景对镜讲话，结尾出现社群宣传手机样机卡"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称I，像朋友快速安利，语气兴奋、带叙事感",
+  "句子短，多为简单句和连续动词并列，每句≤12词",
+  "每10-20秒抛一个钩子或反转：crazy part / hear me out / here's the catch / cheaper usually means",
+  "必须包含具体数字与日期：版本号、日期、百分比、步骤数、金额",
+  "用例段统一句式：I gave it… / I described…，it built/made…",
+  "口头禅式连接：Here's what got me / So what can it actually do / Now the catch",
+  "结尾必须有评论互动提问+社群/链接CTA",
+  "英文口播，约140-160词/分钟快语速"
+ ],
+ "words_per_minute": 150,
+ "target_duration_s": 119,
+ "editing": {
+  "avg_shot_s": 3.1,
+  "cut_rule": "原版每2-4秒随口播关键词硬切，在人物镜头与屏幕分屏间交替；成片实际偏慢（8.5s）应向原版靠拢",
+  "transitions": "硬切为主，上下分屏插入、UI窗口弹出/滑入，无花哨转场"
+ },
+ "camera": "以中近景、中景为主，平视固定镜头打底，穿插手持轻微晃动和推镜强调情绪；屏幕演示用固定上下分屏或特写",
+ "character_usage": "角色约占60-70%画面，几乎全程出镜，固定同一服装与场景，正对镜头说话并做手势；不换装；演示时退居下半屏",
+ "settings": [
+  "白砖墙/落地窗的现代家居工作区",
+  "书架、电脑、植物、桌面道具的创作者空间",
+  "上方留给UI/屏幕录制的纯黑或深色图形区"
+ ],
+ "lighting_palette": "人物为柔和正面自然光，暖中性色温、明亮均匀；UI区为深色高对比冷光，点缀荧光绿；整体暖实拍+冷界面双色调",
+ "medium": "混合（真人实拍+拟UI屏幕录制+少量3D/2D动态图形）",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线粗体关键词+白色斜体衬线大字强调，常置于画面中下部，配黑色半透明圆角底板；无描边；界面内文字用等宽/原生字体",
+  "density": "每屏2-6个词，随口播逐句出现，关键词放大"
+ },
+ "graphics": {
+  "present": true,
+  "style": "拟真软件窗口（三色按钮、聊天/代码/菜单界面）、荧光绿鼠标光标与高亮标签、圆角数据卡片、日历卡、手绘闪电/下划线贴纸、上下分屏画中画；在提到具体功能、数据、证据时即时弹出"
+ },
+ "audio": {
+  "voice": "单人男性，青年至中年，语速快、兴奋、带叙事感的旁白/口播",
+  "music": "快节奏 upbeat 电子乐，科技感，贯穿全片",
+  "sfx": "键盘打字、鼠标点击、界面弹出/数字音效，配合切镜的呼啸与机械音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 medium close-up of {character} speaking directly to camera in {setting}, warm soft frontal daylight, white brick wall and desk with computer behind, a floating semi-transparent AI chat window hovering above showing code, neon-green cursor accent, hybrid live-action and UI overlay, high detail",
+  "video": "Medium shot, eye-level, handheld slight shake, {character} in {setting} talking to camera with excited expression and hand gesture, saying \"{line}\", warm natural frontal light, shallow depth of field, floating UI panel slides in above, fast-paced tech explainer style, 9:16 vertical",
+  "negative": "no costume changes, no multiple characters, no slow pacing, no static long takes, no dim noisy image, no distorted hands, no unreadable text, no horizontal framing, no cartoonish look"
+ },
+ "higgsfield_transfer": "保留口播+上下分屏屏幕演示、荧光绿UI、大字幕、快节奏电子乐与数据背书；换成新角色/白砖场景和Claude主题，但镜头数大减、后半段缺失。",
+ "difficulty": "medium — 角色一致性与口型可控，难点在大量拟真UI/代码/游戏画面的清晰文字、上下分屏合成及39镜快剪节奏。",
+ "_id": "new-27-10-72-ai-agent-demo",
+ "_kind": "presets",
+ "_source": {
+  "title": "AI Agent Demo",
+  "title_zh": "AI 智能体演示",
+  "description": "A fast-paced AI tools explainer with screen demonstrations.",
+  "views": 589627,
+  "likes": 10420,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x1066, 119.2s, 39 镜, 平均 3.06s/镜, 19.1 切/分",
+  "generated": "600x1066, 119.0s, 14 镜, 平均 8.5s/镜, 6.6 切/分"
+ },
+ "_preset": {
+  "title": "AI Agent Demo",
+  "title_zh": "AI 智能体演示",
+  "description": "A fast-paced AI tools explainer with screen demonstrations.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 589627,
+  "likes": 10420,
+  "recreates": 20,
+  "duration_seconds": 118.968,
+  "has_script": false
+ }
+}

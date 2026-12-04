@@ -1,0 +1,117 @@
+{
+ "format": "真人口播+逐词字幕+主题B-roll穿插 的五要素清单式权威建议短视频",
+ "archetype": "listicle",
+ "structure_pattern": "反常识/安慰式钩子（你的X不糟，只是缺方向）→主题宣告（Five lessons of…）→个人资历背书（我做了N年…）→提炼5个支柱并点名最爱项→用Without排比强调各要素后果→免费资料CTA（评论关键词领取）。槽位：{topic}、{资历年限/领域}、{五要素清单}、{最爱项}、{资料名}、{评论关键词}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "否定观众的负面自我判断，制造继续看的理由",
+   "script_rule": "用This is your reminder that your {topic} is not {负面词}，紧接It probably just needs…给出希望",
+   "visual_rule": "角色仰躺或放松坐在沙发上，顶拍/俯拍固定镜头，居家场景，对镜头说话"
+  },
+  {
+   "name": "主题陈述",
+   "purpose": "明确这是一节/五条经验的清单内容",
+   "script_rule": "Five lessons of {动名词短语}，可加Lesson one",
+   "visual_rule": "角色坐起面对镜头，中景平视，竖一根手指；叠加花体大标题字幕"
+  },
+  {
+   "name": "资历背书",
+   "purpose": "用年限和成果建立可信度，引出真正关键不是表面因素",
+   "script_rule": "I spent {数字} years {做相关事} people still {正向反应}，and I learned it's never {常见误区} that makes the {结果}",
+   "visual_rule": "连续4-5个主题相关B-roll短镜（餐桌、烛光、拥抱、碰杯、场地大景），手持或固定，暖调氛围镜头"
+  },
+  {
+   "name": "五要素拆解",
+   "purpose": "亮出清单框架并制造悬念（最爱项留待下期）",
+   "script_rule": "So I split it into five: A, B, C, D, and E. {E} are my favorite, and honestly the most overlooked. I'll talk about that another time. Each one needs the same attention.",
+   "visual_rule": "回到角色中近景，坐在桌前或沙发上，固定机位，手边可有笔记本道具"
+  },
+  {
+   "name": "Without排比论证",
+   "purpose": "用缺失后果逐条证明五要素必要性，节奏加快",
+   "script_rule": "Without A, {后果}. Without B, {后果}. Without C, {后果}. And D? {后果}. 每句一个短镜或一个重音切镜",
+   "visual_rule": "角色全景/中近景站或坐，认真前倾对镜头讲；可在要素处插入对应B-roll"
+  },
+  {
+   "name": "免费资料CTA",
+   "purpose": "引导评论关键词领取资料，临门一脚强调免费",
+   "script_rule": "I put all of it into one {guide/pack} for your {受众目标}. Comment {keyword} below, and I'll send it to you. And one more thing: it's completely free.",
+   "visual_rule": "角色中近景对镜头，食指指向镜头，强调手势，固定机位收尾"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称I/your，直接对观众说话，语气自信、有说服力、略带营销感",
+  "英语口播，句子短，多为简单句和碎片化短句，每句约5-12个词",
+  "必须出现具体数字：年限（eight years）和清单数（five）",
+  "清单用五个并列名词短语：the A, the B, the C, the D, and the E",
+  "固定句式：This is your reminder… / Five lessons of… / I spent N years… / Without X,… / Comment X below / it's completely free",
+  "最爱要素单独点名并说another time，制造系列感和回访钩子",
+  "结尾CTA三段式：给资料→评论关键词→强调免费",
+  "口播与字幕几乎逐词对应，关键词做斜体或变色强调"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 46,
+ "editing": {
+  "avg_shot_s": 4.14,
+  "cut_rule": "口播段落按语句重音和清单项切镜；背书段用3-5个1-2秒的快切主题B-roll；钩子和CTA用较长的固定镜头",
+  "transitions": "硬切为主，B-roll之间随音乐节拍直切，无花哨转场；可配合快门/转场音效"
+ },
+ "camera": {
+  "character_usage": "角色出镜约70%，以中近景和中景为主，全程直视镜头说话；钩子用顶拍/俯拍，陈述与CTA用平视固定机位；同套服装贯穿，仅在同色系内加颈饰等小变化；在2-3个居家/欧式客厅场景间切换，不换装",
+  "settings": [
+   "复古或欧式风格客厅（浅色沙发、抱枕、雕花壁炉、装饰画）",
+   "明亮居家房间（护墙板、纱帘、书桌笔记本）",
+   "与topic强相关的氛围B-roll场景（宴会餐桌、烛光、户外晚宴、人群）"
+  ],
+  "lighting_palette": "角色段：柔和漫射自然光，暖白/暖中性色温，低对比，面部受光均匀，偏橄榄绿与米色调；B-roll段：暖色逆光、烛光、金色散景，蓝调时刻冷暖混合，整体高级温馨",
+  "medium": "实拍",
+  "captions": {
+   "present": true,
+   "style": "白色衬线体为主，标题处用白色或浅金色花体斜体；无描边无底板；关键词（not/details/night）用浅金色斜体强调；居中偏下",
+   "density": "每屏2-4个词，随口播逐词/逐短语出现"
+  },
+  "graphics": {
+   "present": false,
+   "style": "无独立图形包或贴纸，信息全部由字幕承担；原片风格也仅用文字叠加"
+  },
+  "audio": {
+   "voice": "年轻成人性别随角色，自信、有说服力，语速中等偏快，营销口吻的旁白/口播",
+   "music": "轻快、有节奏感的现代电子或律动背景音乐，贯穿全片",
+   "sfx": "相机快门声，可加少量转场音效，不压人声"
+  },
+  "prompt_snippets": {
+   "keyframe": "Vertical 9:16 realistic photo of {character} in {setting}, {action}, looking directly into camera, soft warm natural window light, olive green and cream tones, shallow depth of field, cozy elegant interior, high detail, photorealistic",
+   "video": "{shot_size}, {camera_angle}, {camera_move}, realistic handheld footage of {character} speaking to camera and saying '{line}', natural expressive gestures and lip movement, soft diffused daylight, warm neutral color grade, shallow depth of field, 9:16 vertical, cinematic realism",
+   "negative": "cartoon, 3d render, distorted face, extra fingers, warped hands, unreadable text, hard shadows, oversaturated colors, watermark, logo, subtitles burned in by model, multiple characters, costume change"
+  },
+  "higgsfield_transfer": "保留五段式脚本、五要素清单、Without排比、资历背书与免费评论CTA及字幕风格；角色换为女性，B-roll从泛品牌素材换成派对主题，字体由粗无衬线改为优雅衬线花体，色调更暖更高级。",
+  "difficulty": "medium — 角色一致性与对嘴表演可控，主要难点是4-5个主题B-roll的氛围统一、字幕逐词排版与花体关键词，以及B-roll与口播节拍的快切衔接"
+ },
+ "_id": "an-unforgettable-party",
+ "_kind": "presets",
+ "_source": {
+  "title": "An Unforgettable Party",
+  "title_zh": "难忘的派对",
+  "description": "Five essentials that make a party memorable: music, lighting, timing, food, and thoughtful details.",
+  "views": 452992,
+  "likes": 39240,
+  "url": null
+ },
+ "_measured": {
+  "source": "360x640, 50.9s, 10 镜, 平均 5.09s/镜, 10.6 切/分",
+  "generated": "600x1066, 45.6s, 11 镜, 平均 4.14s/镜, 13.2 切/分"
+ },
+ "_preset": {
+  "title": "An Unforgettable Party",
+  "title_zh": "难忘的派对",
+  "description": "Five essentials that make a party memorable: music, lighting, timing, food, and thoughtful details.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 452992,
+  "likes": 39240,
+  "recreates": 24,
+  "duration_seconds": 45.583659,
+  "has_script": true
+ }
+}

@@ -1,0 +1,169 @@
+{
+ "schema": "craft_tasks/v1",
+ "skill": "craft-transition",
+ "version": "0.1.0",
+ "dim": "transition",
+ "dim_zh": "转场",
+ "theme": {
+  "fox_look": "一只手工羊毛毡小狐狸，橘棕色毛毡身体、奶白色胸口和尾尖，黑色小鼻头，圆黑豆眼，身高约20厘米，表面细密绒毛纤维与轻微手工毛茬清晰，穿一件小号明黄色雨衣",
+  "store": "一间老旧的独立书店，木质书架顶到天花板，书脊颜色杂而旧，木地板，一盏黄铜台灯，窗外下着雨的夜晚街道",
+  "style": "微缩实景定格动画质感，真实微距摄影，浅景深，柔和电影调色"
+ },
+ "tasks": [
+  {
+   "id": "trans.first-last",
+   "dim": "transition",
+   "title": "首尾帧转场",
+   "when": "从场景 A 到场景 B 要一个可控的连续过渡（穿入画面、遮挡、变形、光吞没）。",
+   "target": [
+    "第一帧严格是图1，最后一帧严格是图2",
+    "中间是一个连续运动，没有硬切",
+    "转场载体清楚可见"
+   ],
+   "constraints": [
+    "提示词写“图片1作为严格首帧，图片2作为严格尾帧，一镜到底，全程正常速度”（范例原文）",
+    "写清载体如何运动：“镜头穿进书页 / 前景人物走出露出图2 / 电视雪花逐渐变成真正的雪花”",
+    "两帧的主体位置、景别尽量接近，减少模型硬造过程",
+    "Seedance 2.0 Fast 首尾帧模式，5 秒"
+   ],
+   "deliverables": [
+    "转场片段",
+    "与前后段拼接后的预览"
+   ],
+   "human": [
+    "转场是否服务叙事，而不是炫技"
+   ],
+   "canvas": "asset.image（A 末帧）+ asset.image（B 首帧）→ gen.i2v（keyframe, last_frame）",
+   "libtv": "video · frames2video",
+   "template": "图片1作为严格首帧，图片2作为严格尾帧，一镜到底，全程正常速度。{carrier}。保持主体身份、服装与材质一致。",
+   "avoid": [
+    "两帧差异过大又不给载体",
+    "在转场里加对白"
+   ],
+   "executor": "first_last",
+   "cost": "¥4.03 / 5 秒 + 首尾帧图片",
+   "test": {
+    "name": "穿入书页",
+    "frame_a": {
+     "from_task": "comp.layered-establishing",
+     "prompt": "以图1为基准，镜头推近为特写：{fox_look}，双爪捧着一本摊开的旧书，书页上是一幅水彩插画——月光下的松林小路。插画占据画面中央约一半面积，小狐狸的脸在画面下沿。保持台灯暖光与书店背景虚化。{style}。"
+    },
+    "frame_b": {
+     "prompt": "全景，{fox_look}，站在月光下的松林小路上，回头望向镜头。画面是水彩插画质感与毛毡实物结合，松林、月光、薄雾与书页插画中的构图一致，小路在画面中央向远处延伸。画面内无文字。"
+    },
+    "carrier": "镜头从书页插画正中缓慢推进并穿入插画，书页纸面的边缘向四周退出画面，插画中的松林逐渐变得立体真实，小狐狸出现在松林小路上回头"
+   },
+   "inputs": [
+    {
+     "name": "首帧 = A 的结束画面",
+     "kind": "image",
+     "required": true,
+     "note": ""
+    },
+    {
+     "name": "尾帧 = B 的开始画面",
+     "kind": "image",
+     "required": true,
+     "note": ""
+    },
+    {
+     "name": "转场载体",
+     "kind": "enum",
+     "required": true,
+     "note": "穿入 / 遮挡 / 形态匹配 / 光吞没"
+    }
+   ],
+   "auto": [
+    [
+     "frame_match",
+     "首帧 / 尾帧与输入图相似度"
+    ],
+    [
+     "no_cut",
+     "切点数 = 0"
+    ],
+    [
+     "judge",
+     "转场载体是否出现、过程是否连续"
+    ]
+   ],
+   "evidence": [
+    [
+     "transition",
+     "首尾帧生成"
+    ],
+    [
+     "transition",
+     "变形转场"
+    ],
+    [
+     "transition",
+     "匹配与遮挡"
+    ],
+    [
+     "transition",
+     "无缝衔接"
+    ]
+   ]
+  },
+  {
+   "id": "trans.match-cut",
+   "dim": "transition",
+   "title": "匹配剪辑对",
+   "when": "两个不同时空的镜头靠相同动作 / 形状 / 位置衔接（掀兜帽 → 掀车帘）。",
+   "target": [
+    "切点两侧景别相同、主体位置相同、运动方向相同"
+   ],
+   "constraints": [
+    "B 的首帧由 A 的尾帧 image2image 得到：保留构图与主体位置，只换时空",
+    "提示词写“同一景别、同一人物头部位置、同一手部位置、同一向上运动方向”（范例原文）"
+   ],
+   "deliverables": [
+    "A + B 拼接片段",
+    "切点帧对"
+   ],
+   "human": [
+    "匹配是否有意义"
+   ],
+   "canvas": "gen.i2v(A) → last_frame → gen.seedream（换时空）→ gen.i2v(B) → edit.clip",
+   "libtv": "video · image2video + image · image2image",
+   "template": "本段必须直接通过这一动作完成匹配剪辑：{a} → {b}。同一景别，同一{anchor}位置，同一{direction}运动方向。",
+   "avoid": [
+    "匹配点只在描述里、画面上看不出"
+   ],
+   "executor": "i2v",
+   "cost": "¥4.03 + ¥0.30",
+   "test": null,
+   "inputs": [
+    {
+     "name": "镜头 A",
+     "kind": "video",
+     "required": true,
+     "note": ""
+    },
+    {
+     "name": "匹配点",
+     "kind": "text",
+     "required": true,
+     "note": "动作、形状或位置"
+    }
+   ],
+   "auto": [
+    [
+     "cut_align",
+     "切点前后主体位置差"
+    ],
+    [
+     "judge",
+     "匹配点是否成立"
+    ]
+   ],
+   "evidence": [
+    [
+     "transition",
+     "匹配与遮挡"
+    ]
+   ]
+  }
+ ]
+}

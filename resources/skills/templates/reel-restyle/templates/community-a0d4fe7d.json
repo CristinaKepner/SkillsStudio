@@ -1,0 +1,130 @@
+{
+ "format": "真人口播+逐词大字字幕+办公B-roll与2D文字卡穿插的三点清单式商业技巧混剪",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识/否定式钩子→章节标题卡→N条误区逐条破除（错误说法→真实做法→证据/细节）→总结立场→轻量CTA；槽位：{核心判断}、{误区数量}、{每条误区}、{真实流程/案例}、{承诺边界}、{行动号召}",
+ "beats": [
+  {
+   "name": "钩子与立场",
+   "purpose": "用争议问题和明确否定抓住目标客户，立即给出态度",
+   "script_rule": "先抛出受众最担心或最常听到的断言，再用短句否定，可追加情绪化评价；例如“{极端说法}？{否定答案}。{态度补充}。”",
+   "visual_rule": "主讲人正面中近景开场，随后切纯色2D文字卡强化否定词，暗背景与高饱和色块形成强节奏"
+  },
+  {
+   "name": "章节预告",
+   "purpose": "告诉观众将获得几条清晰观点，建立预期",
+   "script_rule": "用数字概括内容：“{数字}个误区/方法/事实，以及背后的真相”，一句话讲完",
+   "visual_rule": "酒红/橙色等品牌色全屏标题卡，粗体大写或大字号标题，可接一个空镜办公场景铺垫"
+  },
+  {
+   "name": "误区一：错误说法",
+   "purpose": "复述受众熟悉的误解，制造认同",
+   "script_rule": "以“误区一：{错误认知}”直接引入，句子短，像当面说话",
+   "visual_rule": "回到主讲人中近景，叠加编号字幕；可用手持或固定镜头，人物直视镜头"
+  },
+  {
+   "name": "误区一：真实做法与细节",
+   "purpose": "用具体任务和工作流证明观点，避免空泛",
+   "script_rule": "先否定或纠正，再连续给出2-3个可视觉化动作/名词；最后落到人际、信任或客户感受",
+   "visual_rule": "快速切键盘、整理文件、手写笔记、软件界面、报价卡片等近景/俯拍B-roll；核心结论可让主讲人虚化并用超大字幕强调"
+  },
+  {
+   "name": "误区二：成本/难度误解",
+   "purpose": "消除实施门槛焦虑，给出低风险路径",
+   "script_rule": "用“不是大项目/高成本，而是从一个小流程开始”；给出起点、周期、衡量方式和扩展原则",
+   "visual_rule": "主讲人讲观点，穿插网页表单、笔记本电脑、打电话、会议协作等场景；用界面勾选和时间词字幕表现进度"
+  },
+  {
+   "name": "误区三：失控/自动化担忧",
+   "purpose": "处理信任与安全顾虑，强调人工审批",
+   "script_rule": "先描述极端错误做法，再明确“我们不这样做”；按“AI起草→人阅读→人修改→人发送”的顺序写",
+   "visual_rule": "用群发弹窗与AI草稿卡片对比，再拍主讲人侧看电脑、阅读、修改；审批关键词用大字幕压在人物胸前"
+  },
+  {
+   "name": "总结与边界",
+   "purpose": "把产品价值从替代转为赋能，并建立可信感",
+   "script_rule": "使用“不是X，而是Y”的对照金句；再主动说明不适合也会告知，降低销售防备",
+   "visual_rule": "切团队走廊、会议笑声、客户会谈、握手等商务B-roll，表现减负、合作和真实人际沟通"
+  },
+  {
+   "name": "结尾CTA",
+   "purpose": "回到主讲人发出低门槛行动号召",
+   "script_rule": "用一个直接问题引出免费/短时/低承诺动作，明确链接位置或下一步；避免强硬推销",
+   "visual_rule": "主讲人固定中近景直视镜头，持续较长一段，字幕只保留关键词，建立信任感"
+  }
+ ],
+ "script_rules": [
+  "口播必须是第一人称/品牌方对“您”的直接对话，语气专业、自信、像顾问当面解释",
+  "每句尽量短，优先8-18个词；复杂流程拆成连续短句，方便2-3秒切镜",
+  "结构固定为强钩子+三点误区；每条都按“错误认知→真实情况→具体例子→结论”推进",
+  "每条至少包含2-3个可拍摄的具体名词或动作，如文件、CRM、报价单、表单、邮件、会议、电话",
+  "多用否定—修正句式：“不是……而是……”“Auch nicht”“Bei uns nicht”，形成观点节奏",
+  "数字要具体且低风险：3个误区、几周见效、15分钟咨询；避免夸张收益承诺",
+  "结尾必须有轻量CTA，写清免费、时长、链接位置或下一步",
+  "不要写长旁白段落，不要使用抽象空话；每个观点都要能被办公B-roll或界面图形证明"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 67,
+ "editing": {
+  "avg_shot_s": 2.41,
+  "cut_rule": "口播观点句切回主讲人，具体名词和动作立即切近景B-roll或界面卡；每2-3秒一切，关键词变化时切镜，清单任务可连续快切",
+  "transitions": "硬切为主；用纯色2D文字卡、黑底/米白底单词卡、局部大字号文字作为节奏转场；少量失焦人物承接情绪"
+ },
+ "camera": "主讲以中近景、平视、固定正面为主；B-roll多用近景、特写、俯拍桌面和过肩会谈；空镜用固定全景，团队场景可用平视跟拍；整体少用复杂运镜，靠剪辑产生节奏",
+ "character_usage": "角色约占55%-65%，主要为暗调桌前中近景并直视镜头；承担钩子、观点、否定、总结和CTA。角色可更换外套但保持同一身份与发型；B-roll可使用手、同事、客户或配角，不必始终由主角完成",
+ "settings": [
+  "昏暗家庭办公室或顾问工作室",
+  "现代办公室走廊与会议室",
+  "木质办公桌、笔记本电脑、文件、咖啡杯",
+  "视频会议/CRM/邮件/网页表单界面",
+  "客户会谈桌、白板、团队协作空间"
+ ],
+ "lighting_palette": "主讲场景为低调冷暗光线，正面柔和弱光，背景压暗，局部硬光勾勒轮廓；B-roll在白天办公室使用自然柔光，可穿插高反差黑白去色片段；图形卡采用米白、橙黄、酒红、黑色的企业品牌配色",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "无衬线粗体；白色为主，关键词用红色、酒红或米白；常放在画面中部、胸前或下方；大字号、短词，无明显描边；不使用emoji；标题卡可使用大写",
+  "density": "每屏1-4个词或一个关键短语；编号和核心名词单独成屏"
+ },
+ "graphics": {
+  "present": true,
+  "style": "纯色2D文字卡、圆角报价单/邮件草稿卡片、网页表单进度条、勾选圆点、群发邮件弹窗；品牌色为米白、橙、酒红、黑；在提到数字、流程、软件、邮件、报价时出现"
+ },
+ "audio": {
+  "voice": "成年男性或女性均可，要求专业、自信、对话感强，像商业顾问；中等偏快语速，发音清晰，使用口播而非戏剧化配音",
+  "music": "低调、中性、企业感电子或轻节奏背景音乐，不压过人声",
+  "sfx": "基本无拟音；可依赖硬切和图形卡节奏，不加入夸张音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 keyframe of {character}, confident business presenter, sitting at a desk in a dim modern office, looking directly into camera, wearing smart casual outfit, laptop and papers on desk, dark wall with subtle framed decor, soft frontal key light, cool low-key cinematic lighting, realistic photography, sharp face, high-end corporate style",
+  "video": "Vertical 9:16, medium close-up, eye-level locked-off shot of {character} speaking directly to camera and delivering the line: {line}. Subtle hand gesture, confident conversational expression, dim office desk with laptop, soft frontal light, cool dark background, realistic cinematic corporate video, stable camera, natural lip movement. For b-roll: close-up or top-down shot of {action}, shallow depth of field, natural office light, fast-paced documentary style",
+  "negative": "cartoon, anime, exaggerated acting, messy unreadable text, distorted hands, extra fingers, warped face, unstable camera, overexposed scene, random subtitles, long paragraphs on screen, logo watermark, low-resolution, fantasy costume, theatrical stage"
+ },
+ "higgsfield_transfer": "保留暗调主讲、快切办公B-roll、粗体短字幕、纯色文字卡和三点结构；替换为男性角色、德语AI销售主题及界面化案例。",
+ "difficulty": "medium — 角色与口播氛围易复刻，难点在稳定人物一致性、德语口型、多镜头办公细节，以及清晰可读的界面/字幕图形。",
+ "_id": "community-a0d4fe7d",
+ "_kind": "presets",
+ "_source": {
+  "title": "Business Tips Montage",
+  "title_zh": "Business 技巧混剪",
+  "description": "Create an engaging talking-head presentation with fast-paced cuts to office scenes, close-up details, and dynamic onscreen text.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 76.8s, 34 镜, 平均 2.26s/镜, 25.8 切/分",
+  "generated": "600x1066, 67.4s, 28 镜, 平均 2.41s/镜, 24.0 切/分"
+ },
+ "_preset": {
+  "title": "Business Tips Montage",
+  "title_zh": "Business 技巧混剪",
+  "description": "Create an engaging talking-head presentation with fast-paced cuts to office scenes, close-up details, and dynamic onscreen text.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 76,
+  "has_script": true
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "format": "真人口播+动态文字+手绘涂鸦叠加 的花园松弛感观点输出短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识/共鸣钩子→个人发现与问题→提出框架或方法→逐条拆解→情绪强化与举例→产品/方案揭示→金句收束CTA；槽位：{话题痛点}、{核心框架}、{N个支柱/步骤}、{方案或产品}、{结尾记忆点}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用观众熟悉的经历或反常识判断抓住注意",
+   "script_rule": "用第二人称直接提问或指出观众刚经历的瞬间，句子短，制造‘说的就是我’感",
+   "visual_rule": "角色在草地/花园中以放松姿态出镜，中近景，手持手机或道具，轻微生活化动作"
+  },
+  {
+   "name": "问题与转折",
+   "purpose": "建立痛点，再给出认知转折",
+   "script_rule": "先说旧做法/困惑，再用‘问题不是……而是……’或‘后来我发现’引出真正原因",
+   "visual_rule": "保持同一场景或切到坐姿讲解，角色面向镜头，配少量关键词字幕"
+  },
+  {
+   "name": "核心框架",
+   "purpose": "抛出可记忆的结构、支柱或流程",
+   "script_rule": "明确说出数量词和并列名词，形成3-4个可复用标签；每个标签一句话解释",
+   "visual_rule": "全景固定机位，角色做讲解手势；手绘圆圈、方框、连线把关键词组成思维图"
+  },
+  {
+   "name": "强化与视觉举例",
+   "purpose": "把抽象概念变得有力量、可识别",
+   "script_rule": "用‘这会创造……’、‘关键是……’强化结果，可用一个具体物件作比喻",
+   "visual_rule": "加入同心波纹、箭头、火柴人等手绘图形；角色拿起苹果/手机等道具举例"
+  },
+  {
+   "name": "方案揭示",
+   "purpose": "引出产品、服务、方法或创作者给出的答案",
+   "script_rule": "用‘所以我做了/这就是为什么……’引出{方案}，说明它能帮谁完成什么转变",
+   "visual_rule": "角色仍在同一花园环境，品牌/方案标题覆盖画面上方或下方，保持真实口播"
+  },
+  {
+   "name": "金句收束",
+   "purpose": "留下可转发的观点和行动方向",
+   "script_rule": "否定常见目标，再给出更高阶价值；结尾落在观众应记住的核心词",
+   "visual_rule": "近景或轻微仰拍手持，角色靠近镜头，情绪更亲近，屏幕只保留一个主题词"
+  }
+ ],
+ "script_rules": [
+  "以第二人称‘你’或第一人称‘我’讲述，像朋友对镜头解释，不像广告硬念",
+  "句子短，口语化，每句通常8-18个词；每1-3句形成一个可切镜的信息点",
+  "开头3秒必须是提问、共鸣场景或反常识断言",
+  "中段必须出现明确数字框架，如3个关键词、4个支柱、5个步骤",
+  "每个清单项目用‘关键词+它说明/帮助/展示什么’的平行句式解释",
+  "避免书面长从句和专业术语堆叠，优先使用‘问题不是……而是……’等清晰转折",
+  "结尾要有可记忆金句，否定低价值目标并给出真正目标",
+  "CTA不强行喊关注，落在‘记住你/你也可以/只需要知道你要讲什么’这类观点收束"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 49,
+ "editing": {
+  "avg_shot_s": 6.22,
+  "cut_rule": "按句子和论点切分，钩子可给长镜头建立氛围；进入框架后每3-9秒随新概念、关键词或图示切换",
+  "transitions": "以自然直切为主，同场景同角色保持连贯；图形出现/消失承担视觉转场，不用炫技转场"
+ },
+ "camera": "以中近景和全景为主，前半段顶拍/俯拍躺卧，后半段平视固定坐姿讲解，结尾近景仰拍手持；运镜轻微生活化，偶有推近强调关键词",
+ "character_usage": "角色几乎全程出镜，占比约95%；前期躺草地松弛开场，中后期坐地面对镜头讲解，结尾靠近镜头；不换装，通过姿态、景别和道具形成变化；必须保持同一脸部特征、发型、服装与光线连续",
+ "settings": [
+  "阳光充足的后院草地",
+  "散落苹果或水果的草坪",
+  "木围栏、树木、陶盆构成的花园",
+  "落果的水泥地或树下自然区域"
+ ],
+ "lighting_palette": "柔和自然日光，整体暖调；下午或傍晚侧逆光，背景有树影；肤色自然，明暗过渡柔和；结尾可略偏冷白天光",
+ "medium": "实拍质感真人视频，叠加白色手绘2D图形与动态文字",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线小写为主，关键词大号居中或位于人物身前下方；品牌标题可用白色衬线体；结尾关键词可用暗红色；无明显描边，依靠画面留白保证可读；不使用emoji",
+  "density": "每屏1-4个词，关键词单独成屏；解释性长句可出现一行短句，核心词随说话节奏弹出"
+ },
+ "graphics": {
+  "present": true,
+  "style": "白色手绘不规则方框、圆圈、连线、同心波纹、箭头和火柴人；在提出清单、梳理关系、强化情绪和举例时出现，线条松散、像现场笔记，不做精致UI"
+ },
+ "audio": {
+  "voice": "年轻成人声，平静、真诚、带反思或教学感；语速适中，像旁白式对镜头讲述，情绪不过度夸张",
+  "music": "柔和Lo-fi嘻哈或轻松电子背景音乐，节奏可跟随短视频剪辑，但不压过人声",
+  "sfx": "通常无强音效；可在手绘图形弹出时使用极轻的装饰音"
+ },
+ "prompt_snippets": {
+  "keyframe": "vertical 9:16 realistic talking-head video frame, {character} relaxing in a sunlit garden lawn, scattered apples and natural greenery, wooden fence and trees in background, {action}, candid relaxed expression, natural warm daylight, soft shadows, handmade white doodle overlay aesthetic, shallow environmental detail, photorealistic",
+  "video": "vertical 9:16 photorealistic handheld talking-head shot, {character} in the same garden setting, {action}, speaking to camera with natural lip sync and expressive hand gestures, line context: {line}, medium close-up / wide seated angle as specified, subtle handheld movement, warm soft daylight, apples scattered around, consistent face, hair, outfit and lighting, casual lifestyle commercial look",
+  "negative": "cartoonish face, different person, face distortion, inconsistent identity, extra fingers, mutated hands, over-smoothed skin, heavy CGI look, studio backdrop, harsh flash, chaotic subtitles, unreadable text, dense paragraphs, aggressive transitions, logo clutter, changed outfit, changed hairstyle, oversaturated colors"
+ },
+ "higgsfield_transfer": "保留口播、话题驱动、旁白和动态字幕；改为土耳其语、男声电子乐，角色与花园视觉未落实，8镜结构被压成2镜。",
+ "difficulty": "hard — 主要难点是同一角色跨8镜脸妆发服一致、自然口型、花园场景连续、手绘图形与逐词语义精准同步。",
+ "_id": "community-4e57c5c4",
+ "_kind": "presets",
+ "_source": {
+  "title": "Garden Chat Sequence",
+  "title_zh": "花园对话序列",
+  "description": "Create an engaging talking-head video with a person relaxing on a lawn surrounded by fruit as dynamic text overlays appear.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 49.8s, 8 镜, 平均 6.22s/镜, 8.4 切/分",
+  "generated": "600x1066, 43.4s, 2 镜, 平均 21.68s/镜, 1.4 切/分"
+ },
+ "_preset": {
+  "title": "Garden Chat Sequence",
+  "title_zh": "花园对话序列",
+  "description": "Create an engaging talking-head video with a person relaxing on a lawn surrounded by fruit as dynamic text overlays appear.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 49,
+  "has_script": true
+ }
+}

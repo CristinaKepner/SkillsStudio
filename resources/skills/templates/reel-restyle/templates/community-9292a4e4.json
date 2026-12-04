@@ -1,0 +1,118 @@
+{
+ "format": "真人口播+逐词弹出粗体字幕+概念隐喻插入镜头 的高节奏短教育/观点视频",
+ "archetype": "talking_head",
+ "structure_pattern": "强承诺钩子→第一秒规则→3秒变化规则→句子衔接与循环规则→AI身份反转→真实性质问收尾；槽位为{核心承诺}、{时间规则}、{变化元素}、{结构规则}、{隐藏反转}、{观众自问}",
+ "beats": [
+  {
+   "name": "钩子承诺",
+   "purpose": "第一时间说明视频能给观众带来的具体改变，并用本视频自身作示范",
+   "script_rule": "用“这个视频教你{结果}，例子就是它自己”直接承诺价值。",
+   "visual_rule": "角色在固定室内场景正对镜头说话，可先用一个高反差隐喻插入物开场，再切到人物。"
+  },
+  {
+   "name": "第一秒规则",
+   "purpose": "建立第一条可执行原则：开头必须承诺变化，否则观众离开",
+   "script_rule": "用第二人称指出错误或规则，句子短、判断明确，包含具体时间“第一秒”。",
+   "visual_rule": "角色前倾或靠近镜头强调，字幕逐词压在面部/胸前，镜头轻推。"
+  },
+  {
+   "name": "三秒变化规则",
+   "purpose": "给出可复制的剪辑节奏：每隔约3秒加入视觉变化",
+   "script_rule": "用数字+并列元素列出{corte/zoom/texto}等变化，再用一句短金句解释原因。",
+   "visual_rule": "人物全景与近景交替，插入与关键词对应的物件或版画图形，如剪刀、打字机、眼睛。"
+  },
+  {
+   "name": "循环叙事规则",
+   "purpose": "说明句与句之间要持续牵引，并让结尾回到开头",
+   "script_rule": "每条规则像下一条的原因；用抽象金句表达闭环结构。",
+   "visual_rule": "回到角色口播，穿插衔尾蛇、圆环等循环符号，字幕可沿图形排列。"
+  },
+  {
+   "name": "隐藏反转",
+   "purpose": "揭露人物、声音、房间等均为AI生成，制造记忆点和可信度反差",
+   "script_rule": "用“你没料到的是…”引出反转，逐项列举面孔、声音、空间，再一句“全部由AI制作”。",
+   "visual_rule": "用黑白拼贴/目录卡片展示角色头像、全身、声波、房间，再切回彩色真人感口播。"
+  },
+  {
+   "name": "真实性质问",
+   "purpose": "把问题抛给观众，形成余味、循环思考和评论动机",
+   "script_rule": "以直接问句收尾，不问互动口令，而是问观众今天看过多少内容有真人。",
+   "visual_rule": "角色微笑继续对镜头说话，最后切极简文字版式，用超大问号和错位排版收束。"
+  }
+ ],
+ "script_rules": [
+  "全程使用第二人称或直接对观众说话，语气自信、果断、像在揭露行业秘密",
+  "每句只表达一个观点，优先短句；每2到4秒必须能形成一次切镜或字幕变化",
+  "开头0.5到3秒内必须给出明确收益或改变承诺",
+  "内容以可执行规则推进，必须出现具体数字、时间或清单元素",
+  "相邻句子要有因果或递进关系，避免松散旁白",
+  "用“你没料到的是”式反转制造记忆点",
+  "结尾用开放式质问或回扣开头，不依赖传统点赞关注口令",
+  "整片可按4到7个短段落重写，每段对应一个视觉母题"
+ ],
+ "words_per_minute": 155,
+ "target_duration_s": 27.7,
+ "editing": {
+  "avg_shot_s": 1.98,
+  "cut_rule": "平均约2秒一切；口播句、关键词、隐喻物件和图形卡片之间快速切换，每3秒内至少出现景别、字幕、物件或图形变化。",
+  "transitions": "硬切为主，辅以运动模糊、呼啸转场、故障闪烁、推入和图形插入；不用冗长渐变。"
+ },
+ "camera": "以平视中景、中近景、近景和特写为主；人物口播多用固定镜头或轻微手持，强调时轻推；插入镜头采用顶拍、平视固定或微距；全景用于交代同一室内环境。",
+ "character_usage": "角色约占60%到70%，主要在同一客厅/工作室中坐沙发对镜头说话；景别在中景、中近景、近景间切换；不换装或仅外套/层次保持一致；其余约30%到40%为概念物件、版画插画、拼贴卡片和文字版式。",
+ "settings": [
+  "复古客厅或工作室",
+  "绿色沙发与密集装饰画墙",
+  "桌面纯色产品摄影背景",
+  "米色纸张质感版画空间",
+  "米白极简平面排版空间"
+ ],
+ "lighting_palette": "人物段落为柔和暖色正面光，低饱和、暗部微绿，红色台灯做点缀；插入图形使用高反差黑白或均匀无影棚光；整体追求专业、快速、科技感与复古印刷质感并存。",
+ "medium": "混合：真人感实拍角色口播 + 2D蚀刻版画插画 + 平面拼贴版式 + 少量物件实拍/产品式镜头",
+ "captions": {
+  "present": true,
+  "style": "白色超粗无衬线大写或小写混排，常压在人物面部、胸前、画面左右或下方；关键词可放大、变红、加白描边或横向运动模糊；无emoji。",
+  "density": "每屏约1到4个词，常逐词或逐短语弹出，长句拆成多屏。"
+ },
+ "graphics": {
+  "present": true,
+  "style": "高对比黑白蚀刻版画、极简拼贴卡片、声波线条、IA圆形徽章、故障错位文字和概念符号；在抽象规则、反转说明、片尾质问时出现。"
+ },
+ "audio": {
+  "voice": "青年单人声音，自信果断、语速快、能量高，以旁白/直接口播方式呈现。",
+  "music": "明快电子、科技感或轻摇滚背景音乐，节奏积极并贴合约每秒一拍以上的剪辑。",
+  "sfx": "呼啸声、点击声、故障声、短促冲击声、转场声，配合每次硬切和图形出现。"
+ },
+ "prompt_snippets": {
+  "keyframe": "{character} sitting in a {setting}, facing the camera, confident expressive face, minimalist viral short film style, green sofa, dense framed posters, warm soft frontal light, muted low-saturation colors, bold graphic composition, high-contrast black-and-white insert elements, cinematic realistic look",
+  "video": "{action}, {character} speaking directly to camera with line: {line}; medium close-up, eye-level angle, subtle push-in or handheld movement, confident fast delivery, warm soft frontal lighting, green sofa and decorated wall in background, quick cinematic cut, minimalist high-contrast social video style",
+  "negative": "blurry face, distorted eyes, extra fingers, unnatural mouth movement, long slow scene, crowded composition, cartoonish main character, inconsistent outfit, shaky uncontrolled camera, soft low-energy acting, long paragraphs on screen, watermark, logo clutter"
+ },
+ "higgsfield_transfer": "保留快切、口播、粗体逐词字幕、概念插入和AI反转；换成西语女性角色与竖屏9:16，删去原产品叙事，强化版画拼贴。",
+ "difficulty": "medium — 难点在稳定角色一致性、约2秒快切节奏、字幕与口型同步，以及统一实拍、版画和拼贴混合风格。",
+ "_id": "community-9292a4e4",
+ "_kind": "presets",
+ "_source": {
+  "title": "Minimalist Frame Cut",
+  "title_zh": "极简帧切",
+  "description": "Apply a high-contrast style with sharp cuts and stylized close-ups to your video for a professional, fast-paced cinematic look.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "960x720, 51.1s, 24 镜, 平均 2.13s/镜, 27.0 切/分",
+  "generated": "600x1066, 27.7s, 14 镜, 平均 1.98s/镜, 28.1 切/分"
+ },
+ "_preset": {
+  "title": "Minimalist Frame Cut",
+  "title_zh": "极简帧切",
+  "description": "Apply a high-contrast style with sharp cuts and stylized close-ups to your video for a professional, fast-paced cinematic look.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 2,
+  "duration_seconds": 22,
+  "has_script": true
+ }
+}

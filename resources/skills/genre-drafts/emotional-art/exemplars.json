@@ -1,0 +1,80 @@
+{
+ "character": [
+  {
+   "n_ref": 1,
+   "n_consumers": 85,
+   "model": "lib-image-2.5-s",
+   "score": 171.61
+  },
+  {
+   "n_ref": 0,
+   "n_consumers": 22,
+   "model": "lib-image-2.5-s",
+   "score": 47.66
+  },
+  {
+   "n_ref": 0,
+   "n_consumers": 23,
+   "model": "lib-image-2.5-s",
+   "score": 46
+  },
+  {
+   "n_ref": 1,
+   "n_consumers": 22,
+   "model": "nebula-ultra",
+   "score": 45.39
+  }
+ ],
+ "scene": [
+  {
+   "n_ref": 0,
+   "n_consumers": 18,
+   "model": "doubao-seedream-5-0-pro",
+   "score": 37.1
+  },
+  {
+   "n_ref": 0,
+   "n_consumers": 13,
+   "model": "lib-image-2.5-s",
+   "score": 26.69
+  },
+  {
+   "n_ref": 0,
+   "n_consumers": 8,
+   "model": "nebula-ultra",
+   "score": 19.26
+  },
+  {
+   "n_ref": 0,
+   "n_consumers": 9,
+   "model": "lib-image-2.5-s",
+   "score": 18
+  }
+ ],
+ "video": [
+  {
+   "n_ref": 3,
+   "n_consumers": 6,
+   "model": "star-video2.5",
+   "score": 12
+  },
+  {
+   "n_ref": 6,
+   "n_consumers": 3,
+   "model": "star-video2.5",
+   "score": 9.22
+  },
+  {
+   "n_ref": 12,
+   "n_consumers": 2,
+   "model": "star-video2.5-draft",
+   "score": 7.66
+  },
+  {
+   "n_ref": 5,
+   "n_consumers": 3,
+   "model": "star-video2",
+   "score": 7.61
+  }
+ ]
+}

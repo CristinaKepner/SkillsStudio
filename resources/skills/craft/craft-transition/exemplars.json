@@ -1,0 +1,313 @@
+{
+ "schema": "craft_exemplars/v1",
+ "skill": "craft-transition",
+ "by_technique": {
+  "首尾帧生成": [
+   {
+    "tech": "首尾帧生成",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9123036649,
+    "group": "镜头组",
+    "libtv": "video · frames2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "以图1为首帧，控制镜头巡航推进，结尾用人物、龙灯、幡旗完全遮挡画面作为末帧。",
+    "inputs": [
+     "20261030/workflow_media/2ffd9c37669e40a2a593822369af1f27/images/i-PyFrTTuCW6_3929e08b4a.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/2ffd9c37669e40a2a593822369af1f27/videos/v-6v8rQb2KgD_25d00335d1.mp4"
+    ]
+   },
+   {
+    "tech": "首尾帧生成",
+    "event": "百变雪王杯AI创意大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.8873517787,
+    "group": "石匠场景情节",
+    "libtv": "video · frames2video",
+    "model": "wanx3.0-prime",
+    "moss_node": "gen.i2v",
+    "recipe": "输入两张参考图作为视频首尾帧，仅修改人物表情，其余元素保持不变",
+    "inputs": [
+     "20261030/workflow_media/60e3edb935ed49f99b218e3cc95e0690/images/i-x0axH9RsAA_c54c39a7e7.png",
+     "20261030/workflow_media/60e3edb935ed49f99b218e3cc95e0690/images/i-8jUh2XAOtJ_4c4a493e0b.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/60e3edb935ed49f99b218e3cc95e0690/videos/v-o0RgUWjQ8I_a8b7a65fb6.mp4"
+    ]
+   },
+   {
+    "tech": "首尾帧生成",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.7696335079,
+    "group": "视频素材",
+    "libtv": "video · frames2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "以Image2为起始帧、Image1为结束帧，控制人物转身动作完成两图间的转场。",
+    "inputs": [
+     "20261030/workflow_media/b9299fbac54143cb95ebc86e4189ae0a/images/i-UU6VPpvB3Z_1769819a69.png",
+     "20261030/workflow_media/b9299fbac54143cb95ebc86e4189ae0a/images/i-OcwKmHscDs_4d9f7ae6d7.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/b9299fbac54143cb95ebc86e4189ae0a/videos/v-hSZXTawDdM_b8b204528c.mp4"
+    ]
+   },
+   {
+    "tech": "首尾帧生成",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.5287958115,
+    "group": null,
+    "libtv": "video · frames2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "输入两张指定画面，要求首帧匹配图1、尾帧匹配图2，控制摄影机连续后退完成转场。",
+    "inputs": [
+     "20261030/workflow_media/a4a3427f153245a5a46bfd67825cfc91/images/i-FkW7LrAFv2_d7cb6ff804.png",
+     "20261030/workflow_media/a4a3427f153245a5a46bfd67825cfc91/images/i-u5zpPMAG0h_a71ecfa6b4.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/a4a3427f153245a5a46bfd67825cfc91/videos/v-ow8MvKaZfO_90abcf4705.mp4"
+    ]
+   }
+  ],
+  "变形转场": [
+   {
+    "tech": "变形转场",
+    "event": "百变雪王杯AI创意大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.9486166008,
+    "group": null,
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "输入写实客厅电视雪花画面，要求将电视雪花渐变为真实雪花，控制镜头穿进屏幕完成转场。",
+    "inputs": [
+     "20261030/workflow_media/8ed84f803a4a4e8c8c71eba3df9089b0/images/i-TRzMhEmIDu_e349871dad.png",
+     "20261030/workflow_media/8ed84f803a4a4e8c8c71eba3df9089b0/images/i-dJvhUjpP6m_c45d1ffcee.png",
+     "20261030/workflow_media/8ed84f803a4a4e8c8c71eba3df9089b0/images/i-Roc693T0yA_6176a04525.png",
+     "20261030/workflow_media/8ed84f803a4a4e8c8c71eba3df9089b0/images/i-aNdK8dDNgC_68e9e64928.png",
+     "20261030/workflow_media/8ed84f803a4a4e8c8c71eba3df9089b0/images/i-ICpMz1TtOe_eb9be3cab2.png",
+     "20261030/workflow_media/8ed84f803a4a4e8c8c71eba3df9089b0/images/i-Pt0mTPaRam_ff7ba3be17.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/8ed84f803a4a4e8c8c71eba3df9089b0/videos/v-lsgvhkEu49_4750ccdbb2.mp4"
+    ]
+   },
+   {
+    "tech": "变形转场",
+    "event": "X小时之后·AI短片黑客松",
+    "tier": "A",
+    "star_pct_in_event": 0.7179487179,
+    "group": null,
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "以白光、顶灯、刀锋等元素的形态渐变衔接不同场景，实现变形转场",
+    "inputs": [
+     "20261030/workflow_media/61133c3c591948a6a14295b5366a7acd/images/i-hKXXxmsv62_4f06b8df10.png",
+     "20261030/workflow_media/61133c3c591948a6a14295b5366a7acd/images/i-fBGDlXdPao_e502bcef63.png",
+     "20261030/workflow_media/61133c3c591948a6a14295b5366a7acd/images/i-Hpbk0OTmHj_fc1c657c5d.png",
+     "20261030/workflow_media/61133c3c591948a6a14295b5366a7acd/images/i-KTMIBPEexF_80c5721572.png",
+     "20261030/workflow_media/61133c3c591948a6a14295b5366a7acd/images/i-bgntfhOgQC_7a16c940f6.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/61133c3c591948a6a14295b5366a7acd/videos/v-Ry2Yq3rdrE_ceecea0915.mp4"
+    ]
+   },
+   {
+    "tech": "变形转场",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.2054973822,
+    "group": "场景测试",
+    "libtv": "image · image2image",
+    "model": "nebula-ultra",
+    "moss_node": "gen.image",
+    "recipe": "输入写实办公场景，要求将现代办公元素变形为东方幻想元素，控制暖金基调与体积光。",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/06f804043c9249809e00873e3786cd8b/images/i-udDyiP4DZ3_7d5c4da032.png"
+    ]
+   },
+   {
+    "tech": "变形转场",
+    "event": "王者无界剧场计划",
+    "tier": "B",
+    "star_pct_in_event": 0.5287958115,
+    "group": null,
+    "libtv": "video · mixed2video",
+    "model": "star-video2",
+    "moss_node": "gen.i2v",
+    "recipe": "输入多段图像素材，要求角色化作黑雾消散，控制转场衔接与画面质感。",
+    "inputs": [
+     "20261030/workflow_media/6ce257627840420e9e064088bdb8e7f3/images/i-4iKdqtZ6TS_8b39f0d881.png",
+     "20261030/workflow_media/6ce257627840420e9e064088bdb8e7f3/images/i-owH3rKQxpq_7e8d2d1702.png",
+     "20261030/workflow_media/6ce257627840420e9e064088bdb8e7f3/images/i-sP0kzD2Boa_8eb2310810.png",
+     "20261030/workflow_media/6ce257627840420e9e064088bdb8e7f3/images/i-IBB8TzWe8Y_79c88cd111.png",
+     "20261030/workflow_media/6ce257627840420e9e064088bdb8e7f3/images/i-Pqm5bOC7XG_d33d99c7c9.png",
+     "20261030/workflow_media/6ce257627840420e9e064088bdb8e7f3/images/i-PnwWsLZkju_80e3e86646.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/6ce257627840420e9e064088bdb8e7f3/videos/v-VU654HBdYv_8f3eb2198e.mp4"
+    ]
+   }
+  ],
+  "匹配与遮挡": [
+   {
+    "tech": "匹配与遮挡",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.7696335079,
+    "group": null,
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "承接上一镜掀兜帽动作，匹配剪辑为掀车帘，统一景别、人物位置、手部位置与运动方向。",
+    "inputs": [
+     "20261030/workflow_media/06bf8238ff254527afd606ca0706819f/images/i-svpH8VwRD6_c36a79bdd7.png",
+     "20261030/workflow_media/06bf8238ff254527afd606ca0706819f/images/i-QAk6QSSfu3_8336621d4d.png",
+     "20261030/workflow_media/06bf8238ff254527afd606ca0706819f/images/i-CmH4x7ybqq_453331ff93.png",
+     "20261030/workflow_media/06bf8238ff254527afd606ca0706819f/images/i-VramBmJAIa_eaf71a17fc.png",
+     "20261030/workflow_media/06bf8238ff254527afd606ca0706819f/images/i-ho1QOHanWG_92bf084b9e.png",
+     "20261030/workflow_media/06bf8238ff254527afd606ca0706819f/images/i-A97U6GI4iv_cee1ff3110.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/06bf8238ff254527afd606ca0706819f/videos/v-aRLuNaCMlv_7b1686d42f.mp4"
+    ]
+   },
+   {
+    "tech": "匹配与遮挡",
+    "event": "百变雪王杯AI创意大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.9486166008,
+    "group": null,
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "以电视雪花与真实雪花的形态匹配为转场锚点，镜头穿进屏幕完成场景切换。",
+    "inputs": [
+     "20261030/workflow_media/8ed84f803a4a4e8c8c71eba3df9089b0/images/i-TRzMhEmIDu_e349871dad.png",
+     "20261030/workflow_media/8ed84f803a4a4e8c8c71eba3df9089b0/images/i-dJvhUjpP6m_c45d1ffcee.png",
+     "20261030/workflow_media/8ed84f803a4a4e8c8c71eba3df9089b0/images/i-Roc693T0yA_6176a04525.png",
+     "20261030/workflow_media/8ed84f803a4a4e8c8c71eba3df9089b0/images/i-aNdK8dDNgC_68e9e64928.png",
+     "20261030/workflow_media/8ed84f803a4a4e8c8c71eba3df9089b0/images/i-ICpMz1TtOe_eb9be3cab2.png",
+     "20261030/workflow_media/8ed84f803a4a4e8c8c71eba3df9089b0/images/i-Pt0mTPaRam_ff7ba3be17.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/8ed84f803a4a4e8c8c71eba3df9089b0/videos/v-lsgvhkEu49_4750ccdbb2.mp4"
+    ]
+   },
+   {
+    "tech": "匹配与遮挡",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.5287958115,
+    "group": null,
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "以镜片金光作为转场帧，与下一段出剑画面形成匹配剪辑，实现场景自然衔接。",
+    "inputs": [
+     "20261030/workflow_media/8d48fe97631d44c28189f007e4833287/images/i-ZYZFLgYL7p_0f864ce461.png",
+     "20261030/workflow_media/8d48fe97631d44c28189f007e4833287/images/i-8MzfDYWehc_3102568242.png",
+     "20261030/workflow_media/8d48fe97631d44c28189f007e4833287/images/i-XqDoyBw0HD_52ac1dd576.png",
+     "20261030/workflow_media/8d48fe97631d44c28189f007e4833287/images/i-pjLjfde8ca_706b22985f.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/8d48fe97631d44c28189f007e4833287/videos/v-Cuti0hpGF0_5e89414a7f.mp4"
+    ]
+   }
+  ],
+  "无缝衔接": [
+   {
+    "tech": "无缝衔接",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9188481675,
+    "group": "第八场 醒悟",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入上一段视频的结尾状态，要求新视频无缝承接，保持构图、人物、场景状态连贯。",
+    "inputs": [
+     "20261030/workflow_media/71727f80d80746bbb70228271691009e/images/i-wfzAipm0uk_0d353410da.png",
+     "20261030/workflow_media/71727f80d80746bbb70228271691009e/images/i-uOGBNXUoAr_7d9f39b2f8.png",
+     "20261030/workflow_media/71727f80d80746bbb70228271691009e/images/i-oSqwHCNJ9W_81e2770e83.png",
+     "20261030/workflow_media/71727f80d80746bbb70228271691009e/images/i-ZUy8mhqTkP_f52d2ef905.png",
+     "20261030/workflow_media/71727f80d80746bbb70228271691009e/images/i-ep81wxwxM2_34d4746ec1.png",
+     "20261030/workflow_media/71727f80d80746bbb70228271691009e/videos/v-09JpcK5Erd_9a90524807.mp4"
+    ],
+    "outputs": [
+     "20261030/workflow_media/71727f80d80746bbb70228271691009e/videos/v-Tr5VYUqzbz_d4dec798ba.mp4"
+    ]
+   },
+   {
+    "tech": "无缝衔接",
+    "event": "X小时之后·AI短片黑客松",
+    "tier": "A",
+    "star_pct_in_event": 0.9743589744,
+    "group": null,
+    "libtv": "video · image2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入多阶段分镜提示词，要求阶段间承接衔接，控制镜头连续无切断实现无缝转场",
+    "inputs": [
+     "20261030/workflow_media/c6e94bfacd5a4f738813bc9e89afdcd6/images/i-PtEJ20Xh4C_28b70aa913.png",
+     "20261030/workflow_media/c6e94bfacd5a4f738813bc9e89afdcd6/images/i-ALaOERwobk_397d270ec8.png",
+     "20261030/workflow_media/c6e94bfacd5a4f738813bc9e89afdcd6/images/i-PxSi2WOnrx_081b937704.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/c6e94bfacd5a4f738813bc9e89afdcd6/videos/v-gXlZ49Ydb5_ce8a450133.mp4"
+    ]
+   },
+   {
+    "tech": "无缝衔接",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.8429319372,
+    "group": null,
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入上一段结尾画面，要求同场景同光位同机位，锁定空间方向与运镜连续，实现无缝衔接",
+    "inputs": [
+     "20261030/workflow_media/b5649522d1444009a793c9f5fa1eebbc/images/i-guzeyg3nsrh2_fc12aec6bc.png",
+     "20261030/workflow_media/b5649522d1444009a793c9f5fa1eebbc/images/i-Z6iSo8deD1_b28b884999.png",
+     "20261030/workflow_media/b5649522d1444009a793c9f5fa1eebbc/images/i-d8MfJm48Gw_89dc206639.png",
+     "20261030/workflow_media/b5649522d1444009a793c9f5fa1eebbc/images/i-8Gm3yXl6NN_c1b425b314.png",
+     "20261030/workflow_media/b5649522d1444009a793c9f5fa1eebbc/images/i-RweK17gS7G_861c308f04.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/b5649522d1444009a793c9f5fa1eebbc/videos/v-fvq4h3h5swua_86bcd51265.mp4"
+    ]
+   },
+   {
+    "tech": "无缝衔接",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.8102094241,
+    "group": "Group 2",
+    "libtv": "video · mixed2video",
+    "model": "wanx3.0",
+    "moss_node": "gen.i2v",
+    "recipe": "输入上一镜人物特写与场景参考图，要求同场景同机位衔接，控制镜头从特写缓推至双人近景",
+    "inputs": [
+     "20261030/workflow_media/8bd38b7e42b44fd98cfa18b594f8e0e8/images/i-22s4d4226y5a_3ed85a1048.png",
+     "20261030/workflow_media/8bd38b7e42b44fd98cfa18b594f8e0e8/images/i-kg2dqs4ywu69_fccdc7ee72.png",
+     "20261030/workflow_media/8bd38b7e42b44fd98cfa18b594f8e0e8/images/i-gn3yfz82agp3_9c29ae41e2.png",
+     "20261030/workflow_media/8bd38b7e42b44fd98cfa18b594f8e0e8/images/i-j876mbv9fft8_3bc9582ff5.png",
+     "20261030/workflow_media/8bd38b7e42b44fd98cfa18b594f8e0e8/images/i-uf2qdzu3a5e3_2fdaa39363.png",
+     "20261030/workflow_media/8bd38b7e42b44fd98cfa18b594f8e0e8/images/i-5wxwg6b42ghp_6ce6a70dcb.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/8bd38b7e42b44fd98cfa18b594f8e0e8/videos/v-hf4wcznyzw2z_e1e95a5787.mp4"
+    ]
+   }
+  ]
+ }
+}

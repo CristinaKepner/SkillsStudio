@@ -1,0 +1,130 @@
+{
+ "format": "真人口播独白+逐词字幕+主题B-roll插入+高饱和纯色文字卡 的第一人称反思型短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "自嘲式钩子（我有个问题：对某件事永远不满意）→否定式转场（不，听我说完）→具体情境再现（每次做X都觉得能更好）→连续细节吐槽（3-4个可替换的具体毛病）→勉强接受并发布/提交→时间跳跃（两个月后回看）→反转金句（那其实超酷）→自豪落点（是我做的/我穿的）。槽位：不满意的对象、审视场景、3-4个具体缺点、发布动作、时间跨度、结尾名词。",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用自嘲式坦白立刻建立共鸣",
+   "script_rule": "第一人称短句：'So I have a problem. I'm never happy with [我的X].'",
+   "visual_rule": "角色正面近景对镜头说话，暖色生活化室内，配亮粉色粗体字幕"
+  },
+  {
+   "name": "否定转场",
+   "purpose": "打断预期，制造口语真实感",
+   "script_rule": "口语化犹豫：'Um, no. Hear me out.'",
+   "visual_rule": "全屏高饱和洋红色文字卡，白字小字，极简"
+  },
+  {
+   "name": "情境再现",
+   "purpose": "建立反复发生的个人场景",
+   "script_rule": "'Every time I [做X], it doesn't matter how long [付出], I always think I could've done this better.'",
+   "visual_rule": "角色对镜讲述+情境B-roll（镜前审视/工作过程），中景与近景交替"
+  },
+  {
+   "name": "细节吐槽",
+   "purpose": "用3-4个具体可替换的缺点堆叠不满情绪",
+   "script_rule": "短句并列：'The A is off, the B looks weird, I should've picked a different C, I could've D differently, like there's always something more.'",
+   "visual_rule": "主题相关静物/场景B-roll快切，穿插洋红色文字卡强化内心独白"
+  },
+  {
+   "name": "勉强发布",
+   "purpose": "表现不完美但还是行动",
+   "script_rule": "'So then I [发布/提交] it anyway, and I'm kind of like, eh, whatever.'",
+   "visual_rule": "手机界面/发布动作的屏幕录制或实拍，展示具体行为结果"
+  },
+  {
+   "name": "时间跳跃与回看",
+   "purpose": "明确时间流逝，引出反转",
+   "script_rule": "'I feel okay about it, and then [时间] go by, and I look back and I go,'",
+   "visual_rule": "白天生活空间空镜表时间流逝+相册/作品回看界面"
+  },
+  {
+   "name": "反转金句",
+   "purpose": "核心观点反转，情绪高点",
+   "script_rule": "'So that was like the coolest [thing/outfit] ever?'带疑问语气",
+   "visual_rule": "高饱和蓝色背景+照片/作品堆叠突出，粗体字幕"
+  },
+  {
+   "name": "自豪落点",
+   "purpose": "第一人称确认价值，干净收束",
+   "script_rule": "极短句：'I made that.' / 'I wore that.'",
+   "visual_rule": "角色近景强调一句，再切洋红色文字卡定格收尾"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称口语独白，像对朋友说话",
+  "句子短，多用碎片句和插入语（um, like, kind of, eh, whatever）",
+  "必须包含一句带引号的内心独白（'I could've done this better'）",
+  "缺点清单3-4个，每个都是具体名词而非抽象评价",
+  "结尾不用CTA，用自豪短句收束，无互动引导",
+  "整体语气从自嘲苦恼→反思→惊喜反转",
+  "英文口播，约120-140词"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 36,
+ "editing": {
+  "avg_shot_s": 1.88,
+  "cut_rule": "快切为主，平均1.9秒一镜；口播句与B-roll按语义节奏交替，吐槽段切镜最密，纯色文字卡作为节奏标点",
+  "transitions": "硬切为主；用全屏洋红/蓝色纯色文字卡充当情绪转场，无花哨转场特效"
+ },
+ "camera": "以平视固定中景/近景口播为骨架；B-roll用俯拍静物、全景环境、插入特写；少量手持近景表现情绪，结尾蓝色照片卡有轻微推镜",
+ "character_usage": "角色约占40-50%镜头，主要为正面/侧面中近景对镜头口播；同一套服装贯穿（条纹吊带），不换装；其余为角色相关的物品、场景和手机界面B-roll；结尾回到角色强调金句",
+ "settings": [
+  "夜晚暖色公寓/衣帽间（串灯、落地灯、城市夜景窗）",
+  "镜前更衣区",
+  "服装店橱窗",
+  "白天高层公寓窗边",
+  "手机社交/相册界面",
+  "抽象纯色图形空间"
+ ],
+ "lighting_palette": "口播为暖色柔和室内光+背景散景（暖黄串灯、城市灯光）；B-roll混合高调柔和自然光与夜景冷色城市光；图形卡为高饱和洋红（#FF0099类）和高饱和蓝色平光；整体暖调生活感点缀冷色与荧光色",
+ "medium": "混合（真人实拍口播+实拍静物/场景B-roll+手机屏幕录制+2D纯色图形文字卡）",
+ "captions": {
+  "present": true,
+  "style": "无衬线体；钩子用亮粉/荧光黄绿超粗大写混排，常规字幕为白色常规字重居中，部分带深色描边或轻微阴影；内心独白带英文引号；无emoji",
+  "density": "每屏3-8个词，跟随口播逐句/逐短语出现，钩子关键词可超大号压屏"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简2D纯色文字卡：洋红底白字/黑字、蓝底白字，用于转场、否定、内心吐槽和结尾落点；手机界面UI（发帖、点赞、相册网格）作为信息插入；照片堆叠卡片用于回忆反转"
+ },
+ "audio": {
+  "voice": "年轻女性，英语，自然口语，略带自嘲和反思，语速中等，从苦恼情绪过渡到惊喜",
+  "music": "轻柔有氛围感的背景音乐（成片），原片为节奏较强的流行/摇滚；保留连贯背景乐",
+  "sfx": "无"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 realistic selfie-style video still of {character}, a young woman with short brown bob haircut, blunt bangs, thin oval glasses, nose stud, layered silver necklaces, striped camisole top, speaking directly to camera with a slightly helpless expression, in a cozy night apartment with warm floor lamp, fairy lights bokeh and city lights through window, warm soft frontal fill light, {setting}, {action}, photorealistic, candid TikTok aesthetic",
+  "video": "Medium close-up, eye-level, static or slight handheld, {character} talking directly to camera mid-sentence, natural candid expression and subtle hand gesture, warm cozy indoor lighting with soft bokeh background, shallow depth of field, realistic vertical vlog footage, lip-sync to the line: \"{line}\"",
+  "negative": "cartoonish, over-saturated skin, distorted hands, extra fingers, warped text, misspelled captions, watermark, logo, low resolution, stiff posed mannequin look, wide-angle distortion, multiple people"
+ },
+ "higgsfield_transfer": "保留：第一人称自嘲独白结构、洋红/蓝色文字卡、内心引语、两月后反转金句、口播+B-roll+图形卡混剪。改：横版改竖版、创作主题换穿搭、城市空镜换服饰/手机界面、切镜更快、配乐更柔。",
+ "difficulty": "medium — 难点在角色口型与英语台词同步、同一角色形象跨镜头一致性、手机界面与照片堆叠图形的后期合成，以及快节奏B-roll与字幕卡点",
+ "_id": "outfit-second-thoughts",
+ "_kind": "presets",
+ "_source": {
+  "title": "Outfit Second Thoughts",
+  "title_zh": "穿搭的再思考",
+  "description": "Why an outfit you doubt today can become a favorite when you look back.",
+  "views": 942439,
+  "likes": 100755,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x450, 37.2s, 13 镜, 平均 2.86s/镜, 19.3 切/分",
+  "generated": "600x1066, 35.7s, 19 镜, 平均 1.88s/镜, 30.3 切/分"
+ },
+ "_preset": {
+  "title": "Outfit Second Thoughts",
+  "title_zh": "穿搭的再思考",
+  "description": "Why an outfit you doubt today can become a favorite when you look back.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 942439,
+  "likes": 100755,
+  "recreates": 12,
+  "duration_seconds": 35.666667,
+  "has_script": true
+ }
+}

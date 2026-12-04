@@ -1,0 +1,125 @@
+{
+ "format": "真人口播+逐词大字幕+情绪空镜穿插的倒计时式人生反思短视频",
+ "archetype": "voiceover_story",
+ "structure_pattern": "反常识数字钩子（你还剩X）→ 让步缓冲（不精确但听我说）→ 看似充足的总量 → 逐项扣减清单 → 得出残酷真实数字 → 金句归因（没人夺走，是你自己浪费）→ 点破观众正在消耗 → 命令式CTA。槽位：核心数字X、总存量、扣减项清单、被浪费的时间单位、结尾行动。",
+ "beats": [
+  {
+   "name": "数字钩子",
+   "purpose": "用具体倒计时数字瞬间抓住注意力",
+   "script_rule": "开场即抛出与topic相关的剩余次数/天数，口语化'maybe X more...'",
+   "visual_rule": "强情绪意象空镜或角色背影，黑色超粗字幕错落压在上半区"
+  },
+  {
+   "name": "让步缓冲",
+   "purpose": "降低说教感，建立对话感",
+   "script_rule": "'All right, not exactly, but stay with me.'类口语缓冲",
+   "visual_rule": "角色对镜头说话，近景，暖逆光"
+  },
+  {
+   "name": "抛出总量",
+   "purpose": "先给一个听起来很多的数字制造反差铺垫",
+   "script_rule": "'On average, you've got something like...' 听起来充裕",
+   "visual_rule": "旅途框景空镜（车窗/舷窗）或角色讲述"
+  },
+  {
+   "name": "转折扣减",
+   "purpose": "用并列清单逐项偷走时间，累积压迫感",
+   "script_rule": "'but then you start subtracting'后用then...then...串联3-5个具体扣减项",
+   "visual_rule": "每个扣减项配一个对应空镜（工作、出行、未接来电等），与角色口播交替"
+  },
+  {
+   "name": "得出真实数字",
+   "purpose": "回扣开场数字，完成论证闭环",
+   "script_rule": "'you're down to around X... That's the real number. That's what you're working with.'",
+   "visual_rule": "角色恳切讲述或走向某处的主观视角"
+  },
+  {
+   "name": "金句归因",
+   "purpose": "情绪最高点，把责任归于观众自身的无意识",
+   "script_rule": "'nobody's taking... from you. You're giving them away... without noticing.'",
+   "visual_rule": "角色手放胸口、伸手，近景情绪强化；穿插静物空镜"
+  },
+  {
+   "name": "点破当下+CTA",
+   "purpose": "让观众意识到正在看视频也是消耗，给出立即行动",
+   "script_rule": "'X...and you just spent a minute of one watching this.' + 极简命令式CTA（Go call them / Go do something）",
+   "visual_rule": "回到开场呼应意象（黄昏暖光），角色安静注视镜头收尾"
+  }
+ ],
+ "script_rules": [
+  "全片约130-150词，短句为主，大量口语碎片（all right, stay with me, sounds like a lot）",
+  "第二人称为主（you/your），像朋友私下劝说而非演讲",
+  "必须包含一个具体核心数字并在开头与结尾各出现一次形成闭环",
+  "扣减段用then...then...排比清单，每项是极具体的生活场景",
+  "保留固定口头禅：not exactly but stay with me / That's the real number / without noticing",
+  "结尾CTA为3词以内的祈使句，与topic直接相关",
+  "语气平静、反思、略带忧郁，不喊口号",
+  "数字用阿拉伯数字呈现（200、30 years、twice a year）"
+ ],
+ "words_per_minute": 175,
+ "target_duration_s": 47,
+ "editing": {
+  "avg_shot_s": 2.94,
+  "cut_rule": "口播句与空镜快速交替，平均约3秒一切；清单扣减项每项一切，节奏随排比加快；情绪金句处给略长镜头",
+  "transitions": "硬切为主，靠角色口播与空镜的内容匹配转场；旅途画面（车窗/舷窗/步道）承担时间流逝式过渡"
+ },
+ "camera": "角色镜头：中近景/近景，平视，手持微晃，正面或微侧；空镜：大远景、插入特写、俯视、主观POV混用，固定与手持交替；以景别反差（大远景孤独感+近景亲密感）制造情绪",
+ "character_usage": "角色约占40-45%，均为同一人、同一服装（黑色连帽衫）、同一住宅门廊场景，近景对镜头说话，有手势（摊手、手放胸口、伸手）；其余为空镜与主观视角；角色在成片中替代了原片的徒步者第一人称，成为明确出镜讲述者",
+ "settings": [
+  "住宅门廊/门前台阶（角色固定讲述位）",
+  "山坡长椅与开阔山谷",
+  "飞机舷窗/火车车窗框景",
+  "搬家空房间、工作桌面",
+  "行驶中车窗外、高空俯瞰",
+  "黄昏小路、温馨厨房静物"
+ ],
+ "lighting_palette": "角色：低角度暖金色侧逆光/逆光，发丝轮廓光，面部柔和补光；空镜：青绿冷调自然光与暖金色调交替，复古胶片颗粒感，低饱和；情绪收束用黄昏暖光",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "超粗无衬线字体，白色为主（开场钩子用黑色），无描边无底板，开场句大小层级错落排版，其余居中或中下；无emoji",
+  "density": "每屏1-3个词或一个关键数字，随语音逐词/逐短语切换"
+ },
+ "graphics": {
+  "present": false,
+  "style": "无额外贴纸涂鸦；仅利用环境自带画框（舷窗、车窗）做构图"
+ },
+ "audio": {
+  "voice": "年轻成年女声（可随角色替换性别），平静、严肃、反思、略带忧郁，中等语速，旁白式但像直面观众",
+  "music": "轻柔、氛围感、略带忧伤的器乐，成片偏情感钢琴，原片为氛围器乐曲",
+  "sfx": "无"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up of {character}, wearing black hoodie, sitting on front porch steps beside a dark green door, looking directly at camera with sincere reflective expression, warm golden-hour side-backlight rim lighting hair, soft fill on face, shallow depth of field, photorealistic, film grain, vertical 9:16",
+  "video": "{shot_size} {angle}, {camera_movement}, {character} in {setting}, {action} while speaking the line '{line}' directly to camera, hand gestures, earnest melancholic expression, warm low-angle backlight with rim light on hair, handheld subtle shake, photorealistic, cinematic, film grain, 9:16",
+  "negative": "卡通、3D渲染感、字幕描边或底板、emoji、夸张表演、笑容过度、棚拍感、多人物混乱、高清锐化过度、logo水印"
+ },
+ "higgsfield_transfer": "保留数字倒计时结构、逐词大字幕、扣减清单、固定口头禅与冷暖交替空镜；改为女性角色出镜口播、9:16竖屏、钢琴乐，空镜从徒步风景换成离家/工作/探亲意象。",
+ "difficulty": "medium — 难点在角色一致性（同一服装门廊多镜头）、口型与台词同步、手持真实感，以及空镜与口播的情绪匹配和复古色调统一",
+ "_id": "time-with-your-parents",
+ "_kind": "presets",
+ "_source": {
+  "title": "Time with Your Parents",
+  "title_zh": "陪伴父母的时光",
+  "description": "A reminder to stop postponing time with the people who matter.",
+  "views": 2041658,
+  "likes": 212615,
+  "url": null
+ },
+ "_measured": {
+  "source": "600x600, 45.5s, 13 镜, 平均 3.5s/镜, 15.8 切/分",
+  "generated": "600x1066, 47.0s, 16 镜, 平均 2.94s/镜, 19.1 切/分"
+ },
+ "_preset": {
+  "title": "Time with Your Parents",
+  "title_zh": "陪伴父母的时光",
+  "description": "A reminder to stop postponing time with the people who matter.",
+  "list_source": "official",
+  "source_platform": "instagram",
+  "views": 2041658,
+  "likes": 212615,
+  "recreates": 23,
+  "duration_seconds": 47,
+  "has_script": true
+ }
+}

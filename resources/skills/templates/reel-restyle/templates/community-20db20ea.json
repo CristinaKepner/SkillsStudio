@@ -1,0 +1,145 @@
+{
+ "format": "真人口播独白+关键词大字字幕+隐喻插入镜头与图形卡片 的竖屏第一人称反思叙事视频",
+ "archetype": "talking_head",
+ "structure_pattern": "强钩子个人事件→长期困惑与认知转折→自我模式归因→具体习惯/场景证据→顿悟真相→清单化揭示情绪需求→面向观众的反问式收束；槽位为{触发事件}、{代价/时间}、{错误问题}、{更好问题}、{可改变模式}、{强迫习惯}、{使用场景}、{真正追求的感觉}、{观众反问}、{遗憾金句}。",
+ "beats": [
+  {
+   "name": "钩子事件",
+   "purpose": "用第一人称冲突和明确目标迅速建立故事悬念",
+   "script_rule": "一句话交代行为动机，句式为“我做X，因为我在寻找Y”，信息直白、可被立刻理解。",
+   "visual_rule": "角色正面中景对镜头说话，居家/工作室背景，中下位置叠加2-3个关键词。"
+  },
+  {
+   "name": "代价与后果",
+   "purpose": "用时间、金钱、次数等具体数字放大冲击",
+   "script_rule": "用“一段时间+金钱/次数+负面结果”呈现代价，数字必须具体。",
+   "visual_rule": "口播后切黑底金钱/主题物件漂浮素材，再回到深色背景角色讲述。"
+  },
+  {
+   "name": "错误问题",
+   "purpose": "展示低谷期的自我怀疑，让观众进入情绪",
+   "script_rule": "用“几个月里，我唯一的问题是……”提出自责式问题。",
+   "visual_rule": "角色在黑背景中近景讲述，顶部放整句衬线字幕，胸口放小关键词。"
+  },
+  {
+   "name": "认知转折",
+   "purpose": "把自我否定转为可分析的问题，形成观点转折",
+   "script_rule": "用“然后我开始问一个更好的问题”引出3个并列动作或选择维度。",
+   "visual_rule": "先切米白/浅色平面文案卡和音频波形，再回角色；三项关键词中最后一项用红色强调。"
+  },
+  {
+   "name": "责任边界与模式归因",
+   "purpose": "区分他人选择和自己可改变的部分，建立成熟反思",
+   "script_rule": "两句短对句：他人的责任归他人；我的模式/选择才是我能改变的部分。",
+   "visual_rule": "角色近景口播，中央用大号斜体衬线词突出“模式/Patterns”等抽象核心词。"
+  },
+  {
+   "name": "强迫习惯暴露",
+   "purpose": "把抽象问题落到可见、可感的日常行为",
+   "script_rule": "先承认它变成习惯，再连续列举床上、工作、糟糕一天后、固定时长、再来一次等具体场景。",
+   "visual_rule": "使用悬浮圆角视频卡片承接观点，再切黑白纪实感手机/床铺/手部特写，用超大数字量化行为。"
+  },
+  {
+   "name": "顿悟",
+   "purpose": "推翻表面目标，揭示真实动机",
+   "script_rule": "用“然后我突然意识到……我不再寻找X，我在寻找一种感觉”完成转折。",
+   "visual_rule": "回到黑背景稳定中景角色，画面减少图形，让表演和关键词承担情绪。"
+  },
+  {
+   "name": "感觉清单",
+   "purpose": "把模糊感觉拆成三项，让观点清晰可分享",
+   "script_rule": "列出3个名词或短语，第2项作为最醒目的情绪核心，最后一项可延展来源。",
+   "visual_rule": "纯蓝底2D文字列表，三项中一项高亮，其余低对比弱化；可插入空办公室等空镜证明第三项。"
+  },
+  {
+   "name": "循环机制与观众反问",
+   "purpose": "说明行为为何重复，并把故事转向观众",
+   "script_rule": "先解释“感觉不持久→继续追求下一次刺激”，再用“如果你现在正在……”直接提问。",
+   "visual_rule": "角色中近景对镜头，胸口放小字幕；最后用大号花体/斜体词强调真正动作。"
+  },
+  {
+   "name": "遗憾金句",
+   "purpose": "用简短后悔句收束，制造回味和转发",
+   "script_rule": "一句话表达“我真希望早一点问自己”，不安排销售型CTA。",
+   "visual_rule": "保持角色正面口播或轻微停顿，暗背景、柔和面光，让结尾克制有力。"
+  }
+ ],
+ "script_rules": [
+  "全程第一人称独白，像真实复盘而非讲课；语气平静、坦诚、反思，不夸张喊口号。",
+  "句子以短句和自然口语停顿为主，每句通常8-18个英文词；复杂观点拆成多个短句。",
+  "前3秒必须给出个人冲突或反常识行为，句中包含明确目标。",
+  "至少使用2个具体数字，如时间、金额、次数、分钟数，增强可信度。",
+  "中段必须出现一次“错误问题→更好问题”的认知转折。",
+  "抽象洞察必须跟具体生活场景证据配对，不能只讲大道理。",
+  "清单控制在3项，使用名词或动宾短语；其中一项高亮为核心。",
+  "避免专业术语、导师腔、命令式销售话术；可以直接向观众提问，但结尾不硬喊关注。",
+  "结尾用遗憾、警告或自省金句完成情绪收束。",
+  "字幕只提炼关键词或短分句，不必逐字铺满全句。"
+ ],
+ "words_per_minute": 128,
+ "target_duration_s": 50,
+ "editing": {
+  "avg_shot_s": 3.6,
+  "cut_rule": "以口播语义停顿、关键词变化和证据插入驱动切镜；角色讲述镜头较长，清单/隐喻/物证处快速插入；平均每3-4秒一切。",
+  "transitions": "硬切为主，辅以黑底主题素材转场、音频波形图形卡、纯色章节卡、圆角画中画卡片、黑白照片化插入；少用花哨炫技。"
+ },
+ "camera": "角色镜头以中景、中近景、近景为主，正面平视、固定机位；插入镜头使用俯拍桌面/床铺、特写手部和屏幕、空镜全景；运镜几乎不运动，偶有轻微推近或手持纪实感。",
+ "character_usage": "角色约占70%-75%，主要为正面中景/中近景对镜头独白；可在同一角色形象下更换工作室、黑棚、居家办公等2-3个场景，服装基本保持一致以维持记忆点；剩余25%-30%用手部、屏幕、场景空镜和图形卡承担证据与节奏。",
+ "settings": [
+  "深色摄影棚黑背景",
+  "居家工作室/办公角落",
+  "夜间剪辑或电脑工作台",
+  "卧室床铺",
+  "昏暗开放式办公室",
+  "纯黑、米白、蓝色图形背景"
+ ],
+ "lighting_palette": "整体暗调、低饱和、冷暖混合；角色以柔和正面主光和暖色轮廓光为主，背景压暗；屏幕提供冷色边缘光；回忆/证据段落使用黑白高反差；图形卡使用高饱和蓝、米白等纯色平面光。",
+ "medium": "混合",
+ "captions": {
+  "present": true,
+  "style": "白色无衬线粗体与白色衬线/斜体混排；关键词常放大到胸口或画面中央，少量红色词做重点；无描边或仅极轻阴影；位置以中下、胸口、顶部为主；不使用emoji；不做逐词跳动式高亮，而是按关键词/短语整组出现。",
+  "density": "每屏通常1-4个词；整句卡可到8-12个词，常规口播屏只显示核心词。"
+ },
+ "graphics": {
+  "present": true,
+  "style": "叠加黑底漂浮钞票或主题物件、紫色音频波形、纯色文字列表卡、圆角悬浮竖屏视频卡片、信箱遮幅、黑白照片卡片；图形主要在转场、列点、量化、抽象隐喻时出现。"
+ },
+ "audio": {
+  "voice": "青年至中年男性，第一人称独白，平静、克制、反思、可信，语速适中，允许轻微停顿和情绪重量。",
+  "music": "轻柔、略带忧郁的氛围钢琴或Lo-fi，低音量托底，随顿悟和结尾略微增强。",
+  "sfx": "可少量使用whoosh和转场音效，但情绪题材中应克制；本例成片基本无明显音效。"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical cinematic portrait of {character} speaking directly to camera in {setting}, {action}, moody low-key lighting, soft warm key light from front-side, subtle cold screen glow in background, shallow depth of field, realistic skin texture, modern social documentary style, 9:16, high detail.",
+  "video": "Medium close-up, locked-off eye-level shot of {character} in a dark studio or workspace, speaking the line: {line}. Direct eye contact with camera, subtle hand gesture, calm reflective expression, soft frontal light, warm rim light, dark blurred background with faint screen glow, realistic vertical social video, stable composition, natural lip movement, cinematic documentary tone.",
+  "negative": "cartoon, anime, exaggerated acting, over-smiling, sales presenter posture, fast camera shake, distorted face, extra fingers, unreadable text, random subtitles, logo watermark, oversaturated colors, harsh frontal flash, chaotic background, costume inconsistency, multiple characters"
+ },
+ "higgsfield_transfer": "保留正面口播、关键词大字、隐喻插入、纯色清单卡、圆角画中画和暗调工作室；替换角色、故事主题、音乐情绪与证据镜头，节奏放慢。",
+ "difficulty": "medium",
+ "_id": "community-20db20ea",
+ "_kind": "presets",
+ "_source": {
+  "title": "Dynamic Narrative Reel",
+  "title_zh": "动态叙事 Reel",
+  "description": "Create a professional social media video featuring synchronized text animations and dramatic cutaway scenes to emphasize your spoken message.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 52.8s, 22 镜, 平均 2.4s/镜, 23.9 切/分",
+  "generated": "600x1066, 50.4s, 14 镜, 平均 3.6s/镜, 15.5 切/分"
+ },
+ "_preset": {
+  "title": "Dynamic Narrative Reel",
+  "title_zh": "动态叙事 Reel",
+  "description": "Create a professional social media video featuring synchronized text animations and dramatic cutaway scenes to emphasize your spoken message.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 52,
+  "has_script": true
+ }
+}

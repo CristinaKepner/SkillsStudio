@@ -1,0 +1,104 @@
+{
+ "format": "纯色摄影棚真人口播短片：固定中景人物对镜讲述，配合极简动态文字关键词叠加",
+ "archetype": "talking_head",
+ "structure_pattern": "反常识/变化钩子→名称或事实澄清→规模与背景补充→核心变化解释→行动提醒；可替换槽位为【旧名称/旧认知】【新名称或新事实】【时间】【用户规模】【核心变化】【适用人群】【结尾提醒】。",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用“某物不存在了/认知已过时”制造停顿与注意",
+   "script_rule": "第一句直接给出反常识判断，短句、现在时、口语化；第二句立刻交代新名称和日期。",
+   "visual_rule": "角色正面端坐导演椅，中景固定，纯色棚拍背景；屏幕中央偏上出现短关键词。"
+  },
+  {
+   "name": "身份澄清与规模背书",
+   "purpose": "消除误解，并用用户规模建立可信度",
+   "script_rule": "用一句话说明本质未变，再加入明确数字或权威事实；避免解释过细。",
+   "visual_rule": "可切到黑白去色版本，角色轻微侧身或跷腿；只放2-3个短词形成节奏强调。"
+  },
+  {
+   "name": "核心变化解释",
+   "purpose": "说明真正更新点、功能机制和可用人群",
+   "script_rule": "用“What changed?”发起问题，再用一句信息密度较高的话回答：功能+作用对象+开放范围。",
+   "visual_rule": "恢复彩色棚拍，角色正面讲述并用摊手、解释手势；关键词压在胸腹前方。"
+  },
+  {
+   "name": "结尾提醒",
+   "purpose": "收束信息并给观众记忆点/行动提示",
+   "script_rule": "以“if you're still... remember:”类句式收尾，短促、可接CTA或金句。",
+   "visual_rule": "保持同一中景，角色抬手强调；屏幕仅显示结尾短语，画面不换场。"
+  }
+ ],
+ "script_rules": [
+  "总脚本控制在60-85个英文词，适合15-25秒快节奏口播。",
+  "句子以短句为主，每句只承载一个信息点；最长解释句可包含功能、对象和人群，但不超过30词。",
+  "统一第二人称面向观众，语气清晰、平稳、可信，像主播直接解释新闻。",
+  "开头必须是强钩子：否定旧认知或宣布变化；前3秒内出现主题关键词。",
+  "必须包含具体事实锚点：日期、数字、版本/人群至少两类。",
+  "用一个自问自答“What changed?”承担段落转折。",
+  "结尾使用提醒式句式，可自然接CTA，但不需要夸张销售口吻。",
+  "字幕只提炼口播中的关键词或短语，不全屏堆满整句。"
+ ],
+ "words_per_minute": 165,
+ "target_duration_s": 18.8,
+ "editing": {
+  "avg_shot_s": 4.7,
+  "cut_rule": "按信息节点硬切，每4-7秒一切；钩子、黑白强调、功能解释、结尾提醒各成一段。",
+  "transitions": "以直接硬切为主；第二段使用黑白去色滤镜形成视觉强调，随后切回彩色，无复杂转场。"
+ },
+ "camera": "全程中景、平视机位、固定镜头；人物保持居中或近似居中，不使用推拉摇移。",
+ "character_usage": "同一角色100%出镜，均为中景，始终面向镜头说话；不换装，仅通过坐姿、手势和黑白/彩色滤镜制造变化；场景基本不换。",
+ "settings": [
+  "米色或浅灰纯色摄影棚背景",
+  "简洁导演椅坐姿场景",
+  "浅绿地面与柔和棚灯的极简演播室"
+ ],
+ "lighting_palette": "柔和均匀正面光，中性偏暖，阴影轻；黑白段采用高反差但整体干净的去色影调。",
+ "medium": "实拍",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线为主，关键词可混大号斜体衬线；少量红色小字用于强调；无明显描边，居中叠加，位置随语义在偏上或胸腹前变化；不使用emoji。",
+  "density": "每屏2-4个词，只显示当前句的关键短语。"
+ },
+ "graphics": {
+  "present": true,
+  "style": "极简动态文字叠加，无插画或复杂图形；第二段使用黑白去色滤镜；文字随口播节点出现。"
+ },
+ "audio": {
+  "voice": "单人青年男性，清晰平稳、中等语速、直接对镜讲述；可替换为同性别或同气质角色，但必须保持可信新闻播报感。",
+  "music": "成片可无配乐或使用极轻的氛围垫底；不应盖过人声。",
+  "sfx": "无明显音效；依靠硬切和滤镜完成节奏。"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium shot of {character}, seated on a director chair in a minimal solid-color studio, {action}, facing the camera, clean beige backdrop, subtle light green floor, soft frontal lighting, polished podcast reel look, realistic photography, vertical composition",
+  "video": "Locked-off medium shot, eye level, {character} speaking directly to camera while saying '{line}', subtle natural hand gestures, seated in a director chair in a minimal beige studio, soft even frontal light, neutral warm tone, realistic vertical video, stable framing, clean podcast aesthetic",
+  "negative": "wide shot, moving camera, shaky footage, distorted hands, extra fingers, unnatural face, busy background, outdoor scene, costume changes, multiple characters, heavy makeup, cartoon style, exaggerated acting, dense paragraph subtitles, logos, watermarks"
+ },
+ "higgsfield_transfer": "保留单人对镜口播、纯色棚拍、短关键词字幕和沉思讲述感；改为英语科技新闻，压缩时长，增加黑白滤镜与更快剪辑。",
+ "difficulty": "easy",
+ "_id": "community-5007852b",
+ "_kind": "presets",
+ "_source": {
+  "title": "Podcast Reel",
+  "title_zh": "播客短片",
+  "description": "Recreate a polished studio scene with a talking subject and dynamic text overlays on a solid backdrop.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "1080x1920, 90.7s, 4 镜, 平均 22.67s/镜, 2.0 切/分",
+  "generated": "600x1066, 18.8s, 4 镜, 平均 4.7s/镜, 9.6 切/分"
+ },
+ "_preset": {
+  "title": "Podcast Reel",
+  "title_zh": "播客短片",
+  "description": "Recreate a polished studio scene with a talking subject and dynamic text overlays on a solid backdrop.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 5,
+  "duration_seconds": 20,
+  "has_script": true
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "format": "真人口播讲解+三层优先级图文拼贴叠加 的观点说服类短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "三层优先级清单（Très important / Kinda important / Pas important）重复三轮：每轮先列高优先级项，再列次要项，最后否定低优先级项；槽位为【话题领域】【高价值行为/支出】【次要项】【浪费项/误区】【结尾金句】",
+ "beats": [
+  {
+   "name": "钩子与第一层分类",
+   "purpose": "用熟悉的日常开销切入，建立三层优先级框架，抛出被忽视的问题",
+   "script_rule": "用地域化口语（À Montréal…）给出具体数字对比，点出高频小额支出累计成大额（5刀/天=1800刀/年）",
+   "visual_rule": "中近景固定镜头，角色对镜头讲解，双手在胸前做分层手势；画面悬浮三层信息图，配房租、杂货、咖啡、储蓄罐等方形照片图标"
+  },
+  {
+   "name": "类比转场",
+   "purpose": "从消费取舍过渡到核心主张（牙齿健康被拖延）",
+   "script_rule": "追加浪费项（外卖、无用订阅），用pis口语转折引出真正被推迟的重要事项",
+   "visual_rule": "可切全景展示角色摊手手势，同一居家环境；三层图叠加牙齿模型、冰敷脸颊、外卖袋、流媒体界面等图标"
+  },
+  {
+   "name": "论点强化与金句收尾",
+   "purpose": "给出低成本解决方案并升华价值观",
+   "script_rule": "给出具体行动剂量（半小时、每年两次）→ 承诺收益（避免最坏情况）→ 金句重定义（笑容不是开支）",
+   "visual_rule": "回到中近景，角色认真强调，双手做压低手势；叠加候诊区、日历、笑容、牙具、牙科诊室图片，否定层用PAS大写强调"
+  }
+ ],
+ "script_rules": [
+  "魁北克法语口语，第二人称ton/tes直接对话观众",
+  "必须含具体数字（金额、时长、频率），用日常小额累计制造冲击",
+  "用pis等口语连接词，语气平静说服而非叫卖",
+  "三段式：现象数字→被忽视的真正优先级→行动方案+金句",
+  "结尾用一句重定义式金句（X, c'est pas une dépense）收束，不硬喊关注",
+  "每段对应一个三层优先级图文组"
+ ],
+ "words_per_minute": 105,
+ "target_duration_s": 14.8,
+ "editing": {
+  "avg_shot_s": 4.93,
+  "cut_rule": "3个镜头对应文案三个意群，每段一镜，靠图文内容切换而非快切",
+  "transitions": "固定镜头间硬切，场景在同一居家空间内微调景别，图文拼贴持续更新"
+ },
+ "camera": "中近景为主（第二段可切全景），平视机位，全程固定无运镜",
+ "character_usage": "角色全程出镜（约100%），中近景正对镜头说话，第二镜可切全景；不换装（黑色连帽衫+毛绒外套），同一居家场景，面部常被前景图文部分遮挡",
+ "settings": [
+  "居家室内：木质墙面/门框、百叶门、浅色墙面，白天，可有沙发绿植"
+ ],
+ "lighting_palette": "正面柔和室内光，暖色温，人物受光均匀，背景稳定，明暗过渡自然",
+ "medium": "实拍真人+后期图文拼贴混合",
+ "captions": {
+  "present": true,
+  "style": "白色粗体无衬线字+黑色描边；三层标题居中大号，图片下方小号说明标签；无逐词高亮，无emoji",
+  "density": "每屏1个层级标题+2-4个短标签词"
+ },
+ "graphics": {
+  "present": true,
+  "style": "三层优先级信息图（Très/Kinda/Pas important），每层下方悬浮2-3张方形照片或截图图标，叠加在人物前方；随每段文案更换整组图片，否定层可用大写强调"
+ },
+ "audio": {
+  "voice": "成年男性，魁北克法语，语气平静、沉稳、有说服力，语速中等偏慢，单人旁白/独白",
+  "music": "无配乐或极轻氛围键盘（成片无音乐）",
+  "sfx": "无音效"
+ },
+ "prompt_snippets": {
+  "keyframe": "{character} standing in a warm cozy home interior with wooden wall and louvered door, soft frontal indoor daylight, wearing dark hoodie, gesturing with both hands at chest level as if ranking layered categories, calm persuasive expression, medium close-up, eye level, photorealistic, floating three-tier priority photo collage overlay",
+  "video": "Medium close-up, locked-off static camera at eye level. {character} speaks directly to camera delivering the line: {line}. Both hands raised at chest sides making tiered/layering gestures, lips moving, calm serious tone. Warm soft frontal indoor lighting, wooden home background, photorealistic. Three-tier priority infographic with square photo icons floats over the foreground, partially covering face. No camera movement."
+ },
+ "negative": "卡通风格, 夸张表演, 快速运镜, 冷色调, 逐词卡拉OK字幕, emoji, 花哨转场, 多角色, 换装, 户外场景, 抖动手持",
+ "_id": "community-7c024e42",
+ "_kind": "presets",
+ "_source": {
+  "title": "Priority Tiered Layout",
+  "title_zh": "优先级分层布局",
+  "description": "Present a three-level hierarchy of information while a speaker gestures toward ranked categories of text and images.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 12.6s, 3 镜, 平均 4.21s/镜, 9.5 切/分",
+  "generated": "600x1066, 14.8s, 3 镜, 平均 4.93s/镜, 8.1 切/分"
+ },
+ "_preset": {
+  "title": "Priority Tiered Layout",
+  "title_zh": "优先级分层布局",
+  "description": "Present a three-level hierarchy of information while a speaker gestures toward ranked categories of text and images.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 12,
+  "has_script": true
+ }
+}

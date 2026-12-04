@@ -1,0 +1,686 @@
+{
+ "logline": "女孩Lora不断购物并丢弃包装与小票，神秘熊猫玩偶Yoki以消费残余为食，逐渐膨胀成吞噬她生活的巨型饥饿怪物。",
+ "theme": "超现实寓言：过度消费、欲望循环、废弃物反噬与都市孤独。",
+ "pov": "第三人称限制视角，主要跟随Lora，偶尔切到Yoki的偷食视角与分屏对照。",
+ "structure": [
+  {
+   "act": "开场：都市消费流",
+   "t0": 0,
+   "t1": 8.3,
+   "beat": "雨夜街市、人群脚步与橱窗商品建立消费环境",
+   "emotion": "流动、诱惑、疏离"
+  },
+  {
+   "act": "触发：获得Yoki",
+   "t0": 8.3,
+   "t1": 40.4,
+   "beat": "Lora买下粉色包，熊猫玩偶出现并随她乘地铁回家",
+   "emotion": "喜爱、孤独、微妙不安"
+  },
+  {
+   "act": "发展：居家喂食",
+   "t0": 40.4,
+   "t1": 67.8,
+   "beat": "Lora拆购物袋，Yoki偷吃小票和包装纸，被她温柔纵容",
+   "emotion": "轻松、亲密、怪诞"
+  },
+  {
+   "act": "升级：反复购物",
+   "t0": 67.8,
+   "t1": 120,
+   "beat": "商场促销与居家囤积交替，Yoki在杂物中变得阴沉巨大",
+   "emotion": "冲动、焦虑、压迫"
+  },
+  {
+   "act": "并置：消费与后果",
+   "t0": 120,
+   "t1": 183.5,
+   "beat": "促销信息触发再次出门，分屏对照Lora抢购与Yoki吞食垃圾",
+   "emotion": "失控、紧张、讽刺"
+  },
+  {
+   "act": "高潮：怪物显形",
+   "t0": 183.5,
+   "t1": 227.1,
+   "beat": "Yoki变成巨型类人猿怪物，Lora被迫塞布喂食并陷入惊恐",
+   "emotion": "恐惧、绝望、窒息"
+  },
+  {
+   "act": "尾声：循环回到城市",
+   "t0": 227.1,
+   "t1": 250.4,
+   "beat": "街市人群继续流动，制作界面插入，暗示消费循环未结束",
+   "emotion": "冷峻、余悸、抽离"
+  }
+ ],
+ "motifs": [
+  "粉色包与SALE招牌：消费欲望的诱饵",
+  "小票、包装纸、购物袋：消费残余，也是Yoki的食物",
+  "熊猫玩偶：从可爱陪伴到欲望债务的化身",
+  "冷绿荧光灯：都市消费空间的非自然压迫感",
+  "潮湿反光街道：繁华背后的冰冷与污染",
+  "堆满杂物的房间：内在欲望的外化",
+  "分屏对照：购买行为与囤积后果同步发生",
+  "巨型阴影：消费冲动失控后的吞噬感"
+ ],
+ "characters": [
+  {
+   "id": "c1",
+   "role": "Lora，都市年轻女性/持续购物者",
+   "look": "young East Asian woman, slim face, blunt bangs, changing hairstyles from twin tails to short bob, star or cherry hair clips, neon green jacket early, later blue or burgundy outerwear, soft but anxious expression"
+  },
+  {
+   "id": "c2",
+   "role": "Yoki，熊猫玩偶/消费残余化身",
+   "look": "small black-and-white panda mascot with oversized round head and glossy eyes; later grows into a huge black ape-like monster with round belly, reflective glasses, shadowy fur and enormous mouth"
+  },
+  {
+   "id": "c3",
+   "role": "男店员",
+   "look": "young male shop clerk behind a crowded grocery counter, reaching to show products, dim neon-green fluorescent lighting"
+  },
+  {
+   "id": "c4",
+   "role": "都市人群",
+   "look": "rainy-night market pedestrians, office workers with briefcases, shoppers carrying bags, umbrellas, crowded anonymous bodies"
+  }
+ ],
+ "locations": [
+  {
+   "id": "l1",
+   "desc": "雨后夜间城市斑马线与狭窄霓虹街市，潮湿地面反光"
+  },
+  {
+   "id": "l2",
+   "desc": "拥挤杂货店，柜台、橱窗、粉色包、彩色鞋和小饰品"
+  },
+  {
+   "id": "l3",
+   "desc": "冷白荧光灯地铁车厢，窗外暗光流动"
+  },
+  {
+   "id": "l4",
+   "desc": "老旧公寓走廊，狭长、冷绿顶灯、房门密集"
+  },
+  {
+   "id": "l5",
+   "desc": "狭小公寓玄关、厨房与客厅，逐渐被购物杂物堆满"
+  },
+  {
+   "id": "l6",
+   "desc": "多层购物中心和服装店，SALE招牌、衣架、扶梯、冷色商场灯"
+  },
+  {
+   "id": "l7",
+   "desc": "昏暗空旷房间，落地灯暖光，巨型怪物藏身于阴影中"
+  },
+  {
+   "id": "l8",
+   "desc": "手机拍摄软件深色参数界面"
+  }
+ ],
+ "visual_style": {
+  "aspect": "854x480，16:9 横画幅",
+  "medium": "实拍感写实影像与3D玩偶/怪物结合，少量屏幕录制；整体像低保真夜间都市短片",
+  "lighting": "低照度冷绿荧光灯为主，店铺霓虹和橱窗暖光点缀；高潮用单一暖黄硬光制造巨大阴影",
+  "palette": "冷绿、青黑、湿灰、霓虹粉，辅以荧光绿、酒红、暖黄局部对比",
+  "lens": "多为35mm-50mm观感的固定中全景；特写偏浅景深，俯拍和高角度建立空间压迫",
+  "texture": "低光噪点、潮湿反光、轻微手持粗粝感，部分3D镜头融入暗部和虚焦"
+ },
+ "editing": {
+  "avg_shot_s": 7.37,
+  "rhythm": "前半段固定长镜缓慢累积，中段购物循环加快，28-29分屏形成论点，高潮手持近景压迫，平均约7.9切/分钟",
+  "transitions": "以空间相似物和动作顺接：商店到地铁、公寓到商场、手机促销信息到再次出门；分屏并置替代传统转场"
+ },
+ "sound": {
+  "narration": "无旁白，依靠动作、表情、音乐和少量对白叙事",
+  "music": "前期Lo-fi hip hop轻松疏离，中段转入低沉氛围与电子悬疑，高潮紧张配乐，尾声Trap/Hip-hop强化循环讽刺",
+  "sfx": "脚步、火车轰鸣、纸张和包装袋摩擦、商场环境声、粗重喘息、野兽低吼、布料拉扯、玻璃破碎与重物撞击"
+ },
+ "production_guess": "Seedream 5.0 Pro大概率生成高质量关键帧与场景概念图，Seedance 2.5承担主要图生视频和镜头运动；Nano Banana Pro系列用于角色一致性修图、道具与分屏合成；Cin ematic Studio Soul Cast可能用于少量角色面部或表演统一；实拍感素材作为参考，3D怪物镜头由关键帧扩展成手持视频。",
+ "craft_lessons": [
+  "用可爱物件偷吃票据，把抽象消费具象化",
+  "冷绿商场与暖黄居家光区分诱惑和安慰",
+  "分屏让购买与垃圾后果同时发生",
+  "道具逐幕增多，可视化欲望失控",
+  "怪物先小后大，延迟揭示制造惊异",
+  "固定镜头积累日常，高潮改手持施压",
+  "结尾回到人群，形成系统性循环批判"
+ ],
+ "replicate_shots": [
+  {
+   "k": 3,
+   "why": "验证橱窗商品、霓虹反射与欲望触发的关键帧质感"
+  },
+  {
+   "k": 6,
+   "why": "验证包内熊猫玩偶的主观特写与超现实引入"
+  },
+  {
+   "k": 17,
+   "why": "验证Yoki吃小票的核心高概念动作和喜剧怪诞感"
+  },
+  {
+   "k": 23,
+   "why": "验证促销短信作为低成本但有效的转场触发器"
+  },
+  {
+   "k": 28,
+   "why": "验证垂直分屏论点镜头：购物与囤积后果同步对照"
+  },
+  {
+   "k": 31,
+   "why": "验证小型玩偶进化成巨型阴影怪物的视觉回报"
+  },
+  {
+   "k": 32,
+   "why": "验证主观近景、手部喂食和恐惧高潮的压迫感"
+  }
+ ],
+ "prompt_snippets": {
+  "keyframe": "cinematic surreal keyframe, [CHARACTER], [LOCATION], [ACTION], small panda mascot or giant shadowy ape-like panda monster, consumer goods and receipts scattered, cold green fluorescent light, warm neon accents, low-key lighting, wet urban texture, shallow depth of field, 16:9, realistic film still, subtle grain, eerie but emotional",
+  "video": "slow [camera_move] shot, realistic cinematic motion, [CHARACTER_ACTION], natural micro-expressions, panda creature moving subtly, flickering fluorescent lights, drifting crowd or shopping motion, shallow depth of field, cold green and warm amber palette, handheld only in climax, surreal atmosphere, continuous action, no text, no watermark",
+  "negative": "cartoonish style, clean bright sitcom lighting, modern glossy commercial look, extra limbs, distorted hands, broken face, unstable identity, floating objects, unmotivated camera shake, subtitles, logo, watermark, oversaturated colors"
+ },
+ "_id": "hunger-ai-short-film",
+ "_kind": "films",
+ "_source": {
+  "title": "HUNGER",
+  "title_zh": null,
+  "description": "A surreal short film about hyperconsumption. As Lora keeps buying, Yoki feeds on what she discards — growing larger and hungrier.",
+  "views": null,
+  "likes": null
+ },
+ "_measured": {
+  "final": "854x480, 250.4s, 34 镜, 平均 7.37s/镜, 7.9 切/分"
+ },
+ "_shotlist": [
+  {
+   "k": 1,
+   "t0": 0,
+   "t1": 2.895,
+   "shot_size": "特写",
+   "angle": "低角度",
+   "camera_guess": "固定",
+   "subject": "多名行人的下半身与脚步",
+   "action": "行人正穿过斑马线，前景一只鞋抬起迈步",
+   "setting": "城市路口斑马线，傍晚或夜间，街灯与店铺灯光",
+   "lighting": "低照度环境光，偏冷绿色，背景灯光散景",
+   "palette": "暗绿、黑色、灰白",
+   "role": "开场钩子，以脚步建立城市流动感"
+  },
+  {
+   "k": 2,
+   "t0": 2.895,
+   "t1": 6.853,
+   "shot_size": "大远景",
+   "angle": "高角度俯拍",
+   "camera_guess": "固定",
+   "subject": "拥挤商业街中的行人和两侧摊位",
+   "action": "人群沿湿滑小巷向前行走，部分人撑伞，店铺前有人停留",
+   "setting": "狭窄夜市商业街，夜间，雨后或下雨，地面潮湿反光",
+   "lighting": "两侧霓虹与店铺灯混合，冷暖交错，整体偏暗绿",
+   "palette": "深绿、黑色、暖黄、红色点缀",
+   "role": "环境建立，展示繁华潮湿的都市街巷"
+  },
+  {
+   "k": 3,
+   "t0": 6.853,
+   "t1": 8.312,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "橱窗内的粉色链条包、彩色运动鞋和小饰品",
+   "action": "商品静止陈列，玻璃反射街景灯光",
+   "setting": "街边小店橱窗，夜间",
+   "lighting": "橱窗内柔和顶光，外部霓虹反射，冷暖混合",
+   "palette": "粉色、青绿色、透明高光",
+   "role": "引入关键物品与消费欲望"
+  },
+  {
+   "k": 4,
+   "t0": 8.312,
+   "t1": 19.02,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿荧光绿外套的女孩与店内男店员，前景是虚化的粉色包",
+   "action": "女孩站在柜台前与店员交流，店员伸手展示或取物",
+   "setting": "拥挤杂货店内，夜间，荧光灯照明",
+   "lighting": "顶部荧光灯偏绿，门口有强逆光，室内反差明显",
+   "palette": "荧光绿、暗绿、粉色、黑色",
+   "role": "叙事推进，女孩进入商店并接触商品"
+  },
+  {
+   "k": 5,
+   "t0": 19.02,
+   "t1": 23.062,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "齐刘海双马尾女孩，发间有星星和樱桃发饰",
+   "action": "女孩低头看着粉色包，嘴角露出轻微笑意",
+   "setting": "杂货店内，夜间",
+   "lighting": "荧光灯正面柔光，偏冷绿色",
+   "palette": "肤色、黑色、荧光绿、粉色",
+   "role": "情绪强调，表现女孩对包的喜爱"
+  },
+  {
+   "k": 6,
+   "t0": 23.062,
+   "t1": 25.978,
+   "shot_size": "大特写",
+   "angle": "主观视角",
+   "camera_guess": "固定",
+   "subject": "粉色包内部露出的熊猫玩偶耳朵和头顶",
+   "action": "包被打开或查看，熊猫玩偶藏在包内",
+   "setting": "杂货店内，夜间",
+   "lighting": "近距离柔光，包内偏暗，背景绿色虚化",
+   "palette": "粉色、黑色、米色",
+   "role": "关键细节揭示，制造玩偶与包的关联"
+  },
+  {
+   "k": 7,
+   "t0": 25.978,
+   "t1": 28.978,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "女孩、男店员和站在地面上的熊猫玩偶",
+   "action": "女孩在柜台前结账或接过包，熊猫玩偶站在她脚边",
+   "setting": "狭窄杂货店内部，夜间",
+   "lighting": "顶部荧光灯冷绿，门口强逆光形成轮廓",
+   "palette": "暗绿、荧光绿、黑色、粉色",
+   "role": "情节转折，玩偶以独立形象出现"
+  },
+  {
+   "k": 8,
+   "t0": 28.978,
+   "t1": 33.52,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿荧光绿外套的女孩抱着熊猫玩偶坐在地铁座位上",
+   "action": "女孩望向侧方，神情疏离，身旁放着购物袋",
+   "setting": "地铁车厢内，夜间或室内通勤时段",
+   "lighting": "车厢冷白荧光灯，窗外有流动暗光",
+   "palette": "灰绿、紫色、荧光绿、白色",
+   "role": "空间转场，从商店进入返程的都市交通"
+  },
+  {
+   "k": 9,
+   "t0": 33.52,
+   "t1": 37.895,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "双马尾女孩的面部和上半身",
+   "action": "女孩低头看向侧下方，表情低落或若有所思",
+   "setting": "地铁车厢内",
+   "lighting": "冷色顶光，面部柔和但整体偏暗绿",
+   "palette": "荧光绿、黑色、肤色、灰绿",
+   "role": "情绪沉淀，表现孤独或沉思"
+  },
+  {
+   "k": 10,
+   "t0": 37.895,
+   "t1": 40.437,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "大眼熊猫玩偶的脸",
+   "action": "玩偶被女孩抱在怀里，静止地直视镜头",
+   "setting": "地铁车厢内",
+   "lighting": "冷绿环境光，玩偶面部有柔和反光",
+   "palette": "黑色、米色、灰绿、荧光绿",
+   "role": "结尾情绪焦点，以玩偶凝视强化奇幻与孤独感"
+  },
+  {
+   "k": 11,
+   "t0": 40.437,
+   "t1": 44.27,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "穿荧光绿外套、红内搭的短发女子与黑色熊猫头套小玩偶",
+   "action": "女子手提购物袋站在公寓门前，低头准备开门，玩偶站在她身后",
+   "setting": "狭长老旧公寓走廊，夜间，冷绿荧光灯照明",
+   "lighting": "顶部荧光灯直射，冷绿色硬光，走廊深处昏暗",
+   "palette": "暗绿、灰黑、荧光黄绿",
+   "role": "叙事承接，表现女子带玩偶回到住所"
+  },
+  {
+   "k": 12,
+   "t0": 44.27,
+   "t1": 49.27,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "绿衣女子与黑色熊猫玩偶",
+   "action": "女子弯腰在玄关换鞋，玩偶站在她身后看向她",
+   "setting": "狭小公寓玄关与开放式厨房，夜间室内",
+   "lighting": "室内冷绿顶光，光线偏暗柔和",
+   "palette": "暗绿、米黄、黑色",
+   "role": "叙事推进，进入居家空间"
+  },
+  {
+   "k": 13,
+   "t0": 49.27,
+   "t1": 53.603,
+   "shot_size": "全景",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "绿衣女子与黑色熊猫玩偶",
+   "action": "女子盘腿坐在地板上翻购物袋，玩偶站在一旁注视，地面散落鞋子、包包、化妆品和杂志",
+   "setting": "拥挤的公寓客厅，背景有沙发、旧电视、书架和厨房",
+   "lighting": "暖黄台灯光与冷绿环境光混合，整体柔和偏暗",
+   "palette": "黄绿、暖黄、深棕、黑色",
+   "role": "叙事展开，呈现拆购物袋的日常互动"
+  },
+  {
+   "k": 14,
+   "t0": 53.603,
+   "t1": 56.562,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "女子的双手",
+   "action": "双手捏着一张白色小票/纸片，从袋中取出查看",
+   "setting": "公寓客厅地板旁，背景虚化",
+   "lighting": "柔和室内光，偏暖黄与暗绿混合",
+   "palette": "肤色、荧光绿、米白",
+   "role": "细节强调，引出小票这一关键物品"
+  },
+  {
+   "k": 15,
+   "t0": 56.562,
+   "t1": 59.395,
+   "shot_size": "近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "齐刘海扎低马尾、穿荧光绿外套的女子",
+   "action": "女子手持镜子，神情专注地看向镜面，手放在脖颈处",
+   "setting": "公寓客厅内，背景可见窗户、台灯与厨房门",
+   "lighting": "暖黄侧光打亮面部，背景冷绿昏暗",
+   "palette": "荧光绿、暖黄、深褐",
+   "role": "情绪刻画，表现女子沉静专注的状态"
+  },
+  {
+   "k": 16,
+   "t0": 59.395,
+   "t1": 64.103,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑色熊猫头套小玩偶",
+   "action": "玩偶蹲坐在地板上，伸手摆弄地上的包装纸和小票，背景女子虚化坐在远处",
+   "setting": "公寓客厅地板，周围散落购物杂物",
+   "lighting": "冷绿环境光，柔和昏暗",
+   "palette": "黑色、米白、暗绿",
+   "role": "视角转移，聚焦玩偶偷偷接触小票"
+  },
+  {
+   "k": 17,
+   "t0": 64.103,
+   "t1": 65.853,
+   "shot_size": "大特写",
+   "angle": "平视",
+   "camera_guess": "推",
+   "subject": "黑色熊猫玩偶的脸部与双手",
+   "action": "玩偶用双手把白色小票塞进嘴里啃咬",
+   "setting": "公寓室内，背景完全虚化",
+   "lighting": "柔和正面光，突出玩偶面部，冷暖混合",
+   "palette": "米白、黑色、暗绿",
+   "role": "趣味转折，制造玩偶吃掉小票的喜剧冲突"
+  },
+  {
+   "k": 18,
+   "t0": 65.853,
+   "t1": 67.77,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "扎双马尾、别发夹、穿荧光绿外套的女子",
+   "action": "女子低头看向画面前方的玩偶，嘴角带笑，神情温柔无奈",
+   "setting": "公寓室内，背景是挂包、置物架与厨房",
+   "lighting": "冷绿室内光，正面柔光，整体偏暗",
+   "palette": "荧光绿、酒红、暗绿",
+   "role": "情绪反应，表现女子对玩偶行为的包容"
+  },
+  {
+   "k": 19,
+   "t0": 67.77,
+   "t1": 70.52,
+   "shot_size": "大远景",
+   "angle": "仰",
+   "camera_guess": "固定",
+   "subject": "夜晚多层商场中庭与往来人群",
+   "action": "人群在商场各层穿行，自动扶梯运行，店铺灯光通明",
+   "setting": "高层购物中心中庭，夜间，玻璃顶棚外是黑夜",
+   "lighting": "商场多层人工照明，冷绿与暖黄店铺光交错",
+   "palette": "冷绿、暖黄、深黑",
+   "role": "转场，从居家场景切换到公共商场"
+  },
+  {
+   "k": 20,
+   "t0": 70.52,
+   "t1": 74.895,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "穿蓝色短外套、粉色内搭、黑裙的短发女子与黑色熊猫玩偶",
+   "action": "女子走在商场店铺橱窗前，转头看向店内SALE招牌，玩偶跟在她身侧",
+   "setting": "商场临街店铺走廊，夜间，周围有行人",
+   "lighting": "店铺暖黄灯光从侧面照来，环境冷绿，明暗对比明显",
+   "palette": "宝蓝、粉红、暖黄、黑色",
+   "role": "新场景叙事，开启女子与玩偶逛街情节"
+  },
+  {
+   "k": 21,
+   "t0": 74.895,
+   "t1": 86.937,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "齐刘海短发女子，蓝色发夹、蓝色外套、粉色内搭；旁边有熊猫头玩偶",
+   "action": "站在衣架间，低头端详手中的玫红色帽子",
+   "setting": "服装店/商场货架区，室内，灯光密集",
+   "lighting": "顶部荧光灯，偏冷绿色调，柔光",
+   "palette": "蓝绿、玫红、深色",
+   "role": "举例"
+  },
+  {
+   "k": 22,
+   "t0": 86.937,
+   "t1": 120.02,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "红衣绿围裙女子与黑色熊猫玩偶",
+   "action": "女子坐在堆满购物杂物的地上看书，熊猫玩偶站在房间中央，神情阴沉",
+   "setting": "杂乱公寓房间，夜晚，窗外黑暗",
+   "lighting": "绿色环境光与暖色台灯光混合，低照度",
+   "palette": "暗绿、黑色、暖黄、杂物彩色",
+   "role": "情绪"
+  },
+  {
+   "k": 23,
+   "t0": 120.02,
+   "t1": 122.895,
+   "shot_size": "特写",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "银色老式按键手机",
+   "action": "手机屏幕显示促销信息，静置在深色平面上",
+   "setting": "室内桌面，时间不明",
+   "lighting": "柔和侧光，冷绿色调",
+   "palette": "银灰、黑色、淡绿",
+   "role": "转场"
+  },
+  {
+   "k": 24,
+   "t0": 122.895,
+   "t1": 130.478,
+   "shot_size": "全景",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "齐耳短发女子、浅色上衣长裙，与巨大黑色熊猫玩偶",
+   "action": "女子站在门口拿起一件深色衣服查看，熊猫玩偶在她身后靠近",
+   "setting": "被纸箱和衣物塞满的公寓房间，白天",
+   "lighting": "室内自然光偏绿，整体昏暗",
+   "palette": "暗绿、米白、黑色、杂色",
+   "role": "情绪"
+  },
+  {
+   "k": 25,
+   "t0": 130.478,
+   "t1": 132.353,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑色熊猫玩偶背影",
+   "action": "玩偶背对镜头站在门口，似乎正随前方人物离开房间",
+   "setting": "公寓门口与厨房附近，室内昏暗",
+   "lighting": "门外透入暖光，室内呈冷绿色",
+   "palette": "黑色、冷绿、米白",
+   "role": "转场"
+  },
+  {
+   "k": 26,
+   "t0": 132.353,
+   "t1": 139.478,
+   "shot_size": "中景",
+   "angle": "俯",
+   "camera_guess": "固定",
+   "subject": "齐耳短发女子，深色上衣，手持小包",
+   "action": "站在公寓走廊门前，侧脸看向房门",
+   "setting": "狭长老旧公寓走廊，室内，尽头有冷光",
+   "lighting": "走廊尽头冷白逆光，环境昏暗偏绿",
+   "palette": "灰绿、黑色、米色",
+   "role": "转场"
+  },
+  {
+   "k": 27,
+   "t0": 139.478,
+   "t1": 147.52,
+   "shot_size": "中近景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "齐耳短发女子，酒红外套、白色内搭、斜挎包",
+   "action": "在商场通道中侧头看向店铺橱窗，缓慢行走",
+   "setting": "商场走廊，室内营业时段",
+   "lighting": "店铺灯光与顶部荧光灯，冷绿色调，背景虚化",
+   "palette": "酒红、白色、青绿、暗黄",
+   "role": "举例"
+  },
+  {
+   "k": 28,
+   "t0": 147.52,
+   "t1": 160.645,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "左侧为抱衣物的短发女子，右侧为站在杂物中的黑色熊猫玩偶",
+   "action": "女子在衣架间挑选衣服并抱着盒子；熊猫玩偶低头站在垃圾堆般的房间里",
+   "setting": "左半屏服装店，右半屏杂乱公寓，室内/夜晚",
+   "lighting": "左侧冷白荧光灯，右侧暗绿灯光与暖台灯混合",
+   "palette": "暗绿、黑色、酒红、米白",
+   "role": "论点"
+  },
+  {
+   "k": 29,
+   "t0": 160.645,
+   "t1": 175.395,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "左侧为抱着多件衣物和购物袋的短发女子，右侧为俯身的黑色熊猫玩偶",
+   "action": "女子在商场里继续抓取衣物，购物袋堆满手臂；熊猫玩偶在杂乱房间里俯身翻找",
+   "setting": "左半屏商场服装区，右半屏杂乱公寓房间",
+   "lighting": "左侧明亮冷色商场灯，右侧暗绿顶光，反差明显",
+   "palette": "酒红、黑色、纸袋米黄、暗绿",
+   "role": "论点"
+  },
+  {
+   "k": 30,
+   "t0": 175.395,
+   "t1": 183.478,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "跟",
+   "subject": "齐耳短发女子，酒红色上衣，怀抱纸箱和多个购物袋",
+   "action": "站在公寓门前，一手拿钥匙开门，身体被购物袋和纸箱占满",
+   "setting": "老旧公寓走廊，夜晚或昏暗室内",
+   "lighting": "顶部冷白灯，墙面泛青绿色",
+   "palette": "青绿、酒红、纸袋棕、塑料袋白蓝",
+   "role": "情绪"
+  },
+  {
+   "k": 31,
+   "t0": 183.478,
+   "t1": 200.062,
+   "shot_size": "全景",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑暗中呈类人猿外形的黑色巨型怪物，腹部圆鼓，面部有反光眼镜",
+   "action": "怪物站在落地灯旁，双手抬到嘴边，姿态警觉地蜷缩身体",
+   "setting": "空旷昏暗的室内房间，夜间，无明显天气",
+   "lighting": "落地灯发出暖黄色硬光，从画面右侧照亮墙面，怪物大部分处于逆光阴影中",
+   "palette": "暗黄绿色、暖黄色、黑色",
+   "role": "情绪"
+  },
+  {
+   "k": 32,
+   "t0": 200.062,
+   "t1": 227.062,
+   "shot_size": "近景",
+   "angle": "主观",
+   "camera_guess": "手持",
+   "subject": "黑色类人猿怪物的面部特写，嘴部被塞入浅色布状物，两侧是人类的手",
+   "action": "两只人手分别拉扯蓝布和浅色布，将布状物塞进怪物嘴中，怪物直视镜头",
+   "setting": "极暗的室内近景空间，夜间",
+   "lighting": "正面微弱硬光局部照亮怪物面部和布料，背景几乎全黑，冷暖光混杂",
+   "palette": "黑色、浅黄白色、酒红色、蓝绿色",
+   "role": "情绪"
+  },
+  {
+   "k": 33,
+   "t0": 227.062,
+   "t1": 242.103,
+   "shot_size": "中景",
+   "angle": "平视",
+   "camera_guess": "手持",
+   "subject": "夜晚街市人群，包含穿黑西装提公文包的男子、深色服装女子、穿浅色连衣裙提购物袋的女子及灰色卫衣男子",
+   "action": "多名行人在狭窄街市中向前行走或交错穿行",
+   "setting": "夜晚的城市临街市场，两侧摊位密集，灯光偏绿，环境拥挤",
+   "lighting": "摊位荧光灯形成偏绿色环境光，整体低照度、光线杂乱柔和",
+   "palette": "暗绿色、灰黑色、米白色",
+   "role": "转场"
+  },
+  {
+   "k": 34,
+   "t0": 242.103,
+   "t1": 250.437,
+   "shot_size": "插入",
+   "angle": "平视",
+   "camera_guess": "固定",
+   "subject": "黑色半透明拍摄软件界面，三列圆角胶囊按钮，显示镜头、光圈等选项",
+   "action": "界面静止展示镜头与曝光参数选项，无明显操作动作",
+   "setting": "手机应用内的深色参数选择界面，无现实场景时间",
+   "lighting": "界面自身发出微弱灰白亮光，背景纯黑",
+   "palette": "黑色、深灰色、灰白色",
+   "role": "论点"
+  }
+ ],
+ "_outro_removed": {
+  "shots": [
+   35
+  ],
+  "t0": 250.437,
+  "dist": [
+   108,
+   139,
+   21
+  ]
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "format": "肌肉角色对镜口播+关键词大字字幕+动作演示与App界面插入的竖屏健身/知识激励短视频",
+ "archetype": "talking_head",
+ "structure_pattern": "痛点钩子→利益承诺→机制解释→公式化行动清单→观念强化→明日行动CTA；槽位为{痛点}、{每日时长}、{收益}、{3个动作/要点}、{重复次数}、{核心信念}、{下一步行动}。",
+ "beats": [
+  {
+   "name": "痛点钩子",
+   "purpose": "用第二人称直接指出观众困境，快速建立相关感",
+   "script_rule": "一句短判断：『你没有时间做X，我知道』，口语、直接、带停顿。",
+   "visual_rule": "角色全身或中近景正面站立，看向镜头说话；暗调现代室内，保留三脚架手机和几何投影。"
+  },
+  {
+   "name": "利益承诺",
+   "purpose": "给出低成本解决方案和改变结果",
+   "script_rule": "用『好消息：每天只需{N}分钟』+『这{N}分钟会改变你的整天』两句递进。",
+   "visual_rule": "连续切近景/中景，角色对手机镜头解释，手势辅助，关键词大字压屏。"
+  },
+  {
+   "name": "机制解释",
+   "purpose": "解释为什么有效，降低怀疑并描绘即时感受",
+   "script_rule": "说明时间点、动作带来的生理变化和前后状态对比；句子可稍长但保持口播节奏。",
+   "visual_rule": "角色站姿口播与等待/展示姿态交替，穿插否定或强调手势；背景保持同一工作室。"
+  },
+  {
+   "name": "公式化清单与演示",
+   "purpose": "把方案压缩成易执行的三项动作和轮数",
+   "script_rule": "『公式很简单：1分钟A，1分钟B，1分钟C。做N轮，结束。』数字必须清晰。",
+   "visual_rule": "角色实际演示深蹲、平板等动作；插入计时器/训练计划App界面，配合REC取景框装饰。"
+  },
+  {
+   "name": "观念强化",
+   "purpose": "从方法上升到信念，强调持续比强度重要",
+   "script_rule": "使用对比句：『真正秘密不是X，而是Y』；每日短练习胜过每周一次长练习。",
+   "visual_rule": "回到角色正面口播，可用3D质感镜头、竖屏卡片边框和模糊背景制造节奏变化。"
+  },
+  {
+   "name": "行动召唤",
+   "purpose": "给明天早上的即时行动并引导关注",
+   "script_rule": "明确触发场景+禁止旧习惯+立即动作；结尾以『关注，继续分享……』收束。",
+   "visual_rule": "角色坐或站在录制手机前，对镜认真号召；最后停在创作者自拍/录制状态。"
+  }
+ ],
+ "script_rules": [
+  "全程第二人称『sen/senin』式直接对话，中文复刻时用『你』。",
+  "句子短，口语化，强节奏；每句只表达一个观点。",
+  "开头3秒必须点破痛点，随后立刻给低门槛承诺。",
+  "数字明确：10分钟、1分钟、3轮、3个动作；适合屏幕强调。",
+  "使用三段式清单和重复排比：没有装备、没有健身房、没有借口。",
+  "中段必须有『不是A，而是B』的反直觉信念句。",
+  "结尾给具体时间触发和下一步动作，并加关注/追更CTA。",
+  "语气 energetic、motivational、笃定，不使用学术解释或复杂术语。"
+ ],
+ "words_per_minute": 145,
+ "target_duration_s": 40.8,
+ "editing": {
+  "avg_shot_s": 2.72,
+  "cut_rule": "按口语句群和关键词高频硬切，约20切/分钟；口播、动作演示、App界面三类镜头交替。",
+  "transitions": "以直切为主；用手机录制框、App卡片、竖屏轮播卡片和界面插入承担转场，少用花哨特效。"
+ },
+ "camera": "以竖屏正面固定机位为主，全景、中景、近景交替；少量手持近景增强临场感；动作演示用全景/中景完整收纳身体，界面插入为平视特写；整体不依赖复杂运镜。",
+ "character_usage": "角色约80%时间出镜，绝大多数正面看向镜头口播；同一服装和身份贯穿，少量3D质感镜头；不真正换装，主要通过景别、站姿、手势、训练动作和坐桌前录制形成变化。",
+ "settings": [
+  "暗调现代客厅/工作室",
+  "带飞镖盘、几何投影、橙色椅子、地毯的室内拍摄空间",
+  "三脚架手机和补光灯构成的自拍录制区",
+  "花纹地毯上的无器械训练区",
+  "深色手机App计时器/训练计划界面"
+ ],
+ "lighting_palette": "暗调室内人工光，角色正面柔和补光；背景偏暗，墙面有冷白锐利几何投影，橙色家具提供暖色点缀，整体冷暖混合、高对比但面部清晰。",
+ "medium": "混合：实拍风格角色口播/训练为主，辅以3D角色镜头和屏幕录制式App界面。",
+ "captions": {
+  "present": true,
+  "style": "粗体无衬线大写/常规大字，白色为主，单个关键词用荧光黄或橙色高亮；常置于画面上方、右侧或中部偏下，部分多行排版；无明显描边，依靠暗背景对比。",
+  "density": "每屏1到6个词，多为关键词或短语，不做完整逐词字幕；关键句可分两到三行。"
+ },
+ "graphics": {
+  "present": true,
+  "style": "手机相机REC取景框、四角白线、红点、HD/声波图标；深色圆角App卡片、绿色播放按钮与进度条、橙色当前项；竖屏轮播卡片边框和点阵背景；主要在动作演示、训练计划和操作说明时出现。"
+ },
+ "audio": {
+  "voice": "年轻男性，高能量、激励感、语速较快，贴耳口播，发音笃定。",
+  "music": "轻快、有推动力的电子背景音乐，保持短视频节奏。",
+  "sfx": "成片可弱化音效；可保留轻微过渡、快门或界面点击声，但不压过人声。"
+ },
+ "prompt_snippets": {
+  "keyframe": "Vertical 9:16 cinematic frame, {character} standing in a moody modern creator studio with dartboard, orange chair, patterned rug, tripod phone and geometric light projections, {action}, looking directly at camera, stylish athletic outfit, soft frontal key light, dark background, realistic skin and fabric, high contrast warm-cool palette, sharp focus.",
+  "video": "Vertical 9:16, {shot_size}, eye-level, mostly static or subtle handheld camera. {character} speaks directly to camera with confident energetic expression, delivering the line: \"{line}\". Action: {action}. Moody modern studio, tripod phone, orange chair, geometric projections on dark wall, soft frontal lighting, warm-cool contrast, realistic video, natural lip sync, bold sans-serif keyword caption space reserved.",
+  "negative": "blurry face, distorted hands, extra limbs, bad anatomy, unreadable text, long paragraphs, watermark, logo, low resolution, overexposed face, chaotic background, cartoonish style, multiple characters, costume changes, wide horizontal composition, shaky camera, dramatic lens flare."
+ },
+ "higgsfield_transfer": "保留暗调工作室、对镜口播、高频切镜、大字关键词、录制框/App插入；替换角色、语言、主题为健身训练，软件教程改为计时器与动作演示。",
+ "difficulty": "medium",
+ "_id": "community-1d9b01f9",
+ "_kind": "presets",
+ "_source": {
+  "title": "Gym Studio Presentation",
+  "title_zh": "健身影棚展示",
+  "description": "A muscular character presents to a camera and performs exercises in a stylish studio with dynamic camera transitions.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "720x1280, 38.4s, 14 镜, 平均 2.74s/镜, 20.3 切/分",
+  "generated": "600x1066, 40.8s, 15 镜, 平均 2.72s/镜, 20.6 切/分"
+ },
+ "_preset": {
+  "title": "Gym Studio Presentation",
+  "title_zh": "健身影棚展示",
+  "description": "A muscular character presents to a camera and performs exercises in a stylish studio with dynamic camera transitions.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 0,
+  "duration_seconds": 38,
+  "has_script": true
+ }
+}

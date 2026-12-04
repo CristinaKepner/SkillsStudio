@@ -1,0 +1,113 @@
+{
+ "format": "真人口播讲解+产品动态广告插片+逐词大字幕+UI/复古版画图形叠加 的快节奏产品/课程宣传短视频",
+ "archetype": "montage",
+ "structure_pattern": "痛点/好奇钩子（要不要把X变成Y？）→方案/品牌名→3-4项价值点逐条展开（学习成果、作品集、UGC增收、社区支持）→金句对比→评论关键词CTA；槽位：{产品/主题}、{品牌或课程名}、{价值点列表}、{CTA关键词}",
+ "beats": [
+  {
+   "name": "钩子",
+   "purpose": "用直接提问制造需求，承诺把普通素材升级成广告级成果",
+   "script_rule": "一句第二人称提问：“你想把{输入素材}转成{理想成果}吗？”",
+   "visual_rule": "复古影像母题或概念性插片开场，随后切主讲人对镜头比框/展示"
+  },
+  {
+   "name": "方案与品牌",
+   "purpose": "给出品牌/课程/工具作为解决方案并建立可信度",
+   "script_rule": "用1句话说明在{品牌名}中可按步骤掌握{核心技能}",
+   "visual_rule": "主讲人口播，品牌名以超大字幕压屏；穿插产品棚拍或艺术化广告镜头"
+  },
+  {
+   "name": "价值点展开",
+   "purpose": "用连续短镜头呈现学习成果、作品集、商业提案、UGC服务等收益",
+   "script_rule": "每条价值点写成动宾结构短句，避免解释过多；每条对应一个画面证明",
+   "visual_rule": "主讲人、作品卡、手机录制界面、产品广告效果、UI流程卡快速交替"
+  },
+  {
+   "name": "社区与赋能金句",
+   "purpose": "强调训练、直播、社区支持，并用身份转变金句激发行动",
+   "script_rule": "先列资源，再用“不再问他们怎么做，而是说这是我做的”式对比句",
+   "visual_rule": "可用主讲人正面/侧面口播与社群、作品、创作过程类插片组合"
+  },
+  {
+   "name": "CTA",
+   "purpose": "引导评论私信关键词获取详情",
+   "script_rule": "明确指令：“想要详情，给我留言/回复{关键词}”",
+   "visual_rule": "人物或品牌/UI卡片收束，关键词大字居中或下方突出"
+  }
+ ],
+ "script_rules": [
+  "总文案控制在6-8句，适合25-35秒",
+  "全程第二人称“你”，语气年轻、鼓励、直接、带营销感",
+  "开头必须是一句强钩子提问",
+  "品牌名只在方案段重点露出一次，避免重复硬广",
+  "价值点用动宾短句：学习技能、建立作品集、向品牌提案、拓展服务、加入社区",
+  "每句尽量8-16个土耳其语词；一个字幕词组对应一个镜头",
+  "结尾必须给明确评论关键词CTA"
+ ],
+ "words_per_minute": 135,
+ "target_duration_s": 34.3,
+ "editing": {
+  "avg_shot_s": 2.29,
+  "cut_rule": "按语义词组和口播节拍快切；人物口播与产品、UI、手机界面、动画插片交替，前10秒镜头最短以制造钩子",
+  "transitions": "硬切为主，辅以推近、画中画、手机界面嵌套、图形遮罩和产品镜头动效转场"
+ },
+ "camera": "主讲以中近景、近景、平视固定镜头为主；产品用特写平视或微仰，配合缓慢推近；UI用俯视插入镜头；整体少复杂运镜，靠剪辑提速",
+ "character_usage": "角色约占55%-65%，主要在现代工作室/沙发场景对镜头讲话；景别为中景、中近景、近景；不换装，通过坐姿、手势和机位变化区分段落；其余镜头由产品、手机UI、动画图形承担",
+ "settings": [
+  "现代室内工作室",
+  "深绿色沙发与艺术挂画背景",
+  "极简浅灰产品摄影棚",
+  "黑色反光广告摄影棚",
+  "手机录制/UGC界面",
+  "极简UI卡片界面",
+  "复古蚀刻版画幻想空间"
+ ],
+ "lighting_palette": "人物为柔和均匀正面室内光，暖中性色温，背景略暗；产品棚拍为干净浅暖侧前光；广告化产品镜头使用高反差金色逆光；UI界面明亮无影；复古插画为暖单色硬边明暗",
+ "medium": "混合（真人实拍+3D产品广告+2D复古版画/UI动画+手机画中画）",
+ "captions": {
+  "present": true,
+  "style": "白色超大粗体无衬线，常压在人物或画面下半部；黑色/红色用于UI标题；无明显描边，位置随构图左右分布；未见emoji",
+  "density": "每屏2-5个词，按口播语义词组拆分"
+ },
+ "graphics": {
+  "present": true,
+  "style": "小型录制圆点、REC标识、手机框、充电线、圆角信息卡、上传按钮、作品卡、复古蚀刻线条、放射光、金色水花粒子；在产品转化、UGC录制、流程说明和转场时出现"
+ },
+ "audio": {
+  "voice": "年轻成年女性，旁白式配音，能量高、鼓励感强，中快语速，土耳其语；可替换为同性别/同气质角色口播",
+  "music": "动感、激励型电子或流行背景音乐，节奏适合快切",
+  "sfx": "成片几乎无写实音效；可保留轻微UI、转场、粒子音效，不压人声"
+ },
+ "prompt_snippets": {
+  "keyframe": "Medium close-up of {character} speaking to camera in a modern studio with deep green sofa and framed art wall, white shirt and beige pants, confident friendly expression, soft frontal lighting, warm neutral tones, realistic vertical video, clean commercial aesthetic",
+  "video": "{line} Cinematic medium close-up, eye-level, static or subtle push-in, {character} in {setting}, {action}, talking directly to camera with energetic encouraging expression, soft frontal studio light, warm neutral color grade, realistic commercial footage, vertical 9:16, fast-paced promo edit",
+  "negative": "模糊面部、多余手指、畸形手部、低清晰度、过度曝光、强烈噪点、文字乱码、水印、夸张卡通脸、复杂场景抢主体、角色服装或脸型不一致"
+ },
+ "higgsfield_transfer": "保留快节奏口播、强钩子、逐词大字和产品/讲解交替；改为竖屏、女性主讲、土耳其课程主题，增加UI、UGC手机界面与3D/版画插片。",
+ "difficulty": "medium",
+ "_id": "community-978b9dee",
+ "_kind": "presets",
+ "_source": {
+  "title": "Product Promo Cut",
+  "title_zh": "产品宣传剪辑",
+  "description": "Showcase products with fast-paced transitions between dynamic product shots and a presenter explaining features in a modern studio setting.",
+  "views": null,
+  "likes": null,
+  "url": null
+ },
+ "_measured": {
+  "source": "960x720, 51.1s, 7 镜, 平均 7.29s/镜, 7.1 切/分",
+  "generated": "600x1066, 34.3s, 15 镜, 平均 2.29s/镜, 24.5 切/分"
+ },
+ "_preset": {
+  "title": "Product Promo Cut",
+  "title_zh": "产品宣传剪辑",
+  "description": "Showcase products with fast-paced transitions between dynamic product shots and a presenter explaining features in a modern studio setting.",
+  "list_source": "community",
+  "source_platform": null,
+  "views": null,
+  "likes": null,
+  "recreates": 2,
+  "duration_seconds": 30,
+  "has_script": true
+ }
+}

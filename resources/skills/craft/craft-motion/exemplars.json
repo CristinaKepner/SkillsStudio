@@ -1,0 +1,263 @@
+{
+ "schema": "craft_exemplars/v1",
+ "skill": "craft-motion",
+ "by_technique": {
+  "物理与表演约束": [
+   {
+    "tech": "物理与表演约束",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9895287958,
+    "group": "Group 3",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入角色动作需求，要求符合真实人体生物运动规律，控制动作流程、武器惯性与运动方向。",
+    "inputs": [
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-r95zRkZdAg_4750d66a83.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-tb4grCcCga_ca6102e1ad.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-egXTQOW3wi_d38a91dfd0.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-w22LIHAaQi_b4115f4da5.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-yD2mB2NEjI_9836efd9c7.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-xgLhUnc8GK_76967a69ee.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/videos/v-iOi6ofAnYX_b8a1c44434.mp4"
+    ]
+   },
+   {
+    "tech": "物理与表演约束",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9816753927,
+    "group": "part2视频",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "输入角色动作与场景环境，要求动作符合物理规律，控制衣摆、发梢的动态细节。",
+    "inputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-I0dXJmu8an_d8fd622ac0.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-YDusggydxr_2f234ff1c0.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-35l8nKjhln_1f49f8d85c.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-hdembCt1Rn_2144de3ef4.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-L802bTGkn3_4bf51fca3f.jpg",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-c2EdU2sgk6_87bff809bc.jpg"
+    ],
+    "outputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/videos/v-J73UJq8Ck2_0941a51781.mp4"
+    ]
+   },
+   {
+    "tech": "物理与表演约束",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9738219895,
+    "group": "12-第十二幕-一念成魔A",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入参考图与分镜，要求特效遵循真实物理动力学，控制重量、速度与空间尺度的真实感。",
+    "inputs": [
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-XYHz3G0iPP_7f290b163f.png",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-FREHmrneoQ_a58b4d8f35.png",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-MY4d7iqBsX_60a6db2b19.png",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-0XwHn3mCPv_65081ec135.jpg",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-Gg1rEfUl9d_b7246919ea.jpg",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-k39LQVKAo4_ca7ec04a22.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/videos/v-WRZG9Aw0Ud_9a3815c23a.mp4"
+    ]
+   },
+   {
+    "tech": "物理与表演约束",
+    "event": "百变雪王杯AI创意大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.9644268775,
+    "group": "视频组",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "输入雪王角色参考，要求用指定肢体动作、视线变化表现傲娇心软的情绪，控制动作幅度自然不夸张",
+    "inputs": [
+     "20261030/workflow_media/91f53560bb424f8ba2160ac931bbbc9b/images/i-0rahzD664g_2a4a4628bd.png",
+     "20261030/workflow_media/91f53560bb424f8ba2160ac931bbbc9b/images/i-3lPGbuYtTI_90399c9338.png",
+     "20261030/workflow_media/91f53560bb424f8ba2160ac931bbbc9b/images/i-3ZZjzvBMLE_25e6233b8f.png",
+     "20261030/workflow_media/91f53560bb424f8ba2160ac931bbbc9b/images/i-5BCf1j8Id4_51127152fc.png",
+     "20261030/workflow_media/91f53560bb424f8ba2160ac931bbbc9b/images/i-0gGEMAi4l4_8145c711fa.png",
+     "20261030/workflow_media/91f53560bb424f8ba2160ac931bbbc9b/images/i-45wTbCnkAE_9b1b2e8a7a.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/91f53560bb424f8ba2160ac931bbbc9b/videos/v-WNXytkHIKD_e14cefa20d.mp4"
+    ]
+   }
+  ],
+  "次级运动": [
+   {
+    "tech": "次级运动",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9123036649,
+    "group": "沈恪",
+    "libtv": "image · text2image",
+    "model": "lib-image-2.5-s",
+    "moss_node": "gen.image",
+    "recipe": "为静态角色定妆照添加擦拭眼镜的细微手部动作，强化人物斯文腹黑的气质。",
+    "inputs": [],
+    "outputs": [
+     "20261030/workflow_media/ab3b7dc500b74604a5c4f6eeb10e6578/images/i-9xaGz3eLBZ_d05c84b850.png"
+    ]
+   },
+   {
+    "tech": "次级运动",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 1,
+    "group": "分镜资产3",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入午夜主宰坑场景图，要求全程雾气、沙尘随风飘动，环境物体同步随风动，烘托战斗氛围。",
+    "inputs": [
+     "20261030/workflow_media/974e4a0dd24a491987eb29657198302e/images/i-2C38LIingI_bfded93541.jpg",
+     "20261030/workflow_media/974e4a0dd24a491987eb29657198302e/images/i-bEWcViNehW_2b34d9598b.jpg",
+     "20261030/workflow_media/974e4a0dd24a491987eb29657198302e/images/i-cJLoRROpgF_a8356f4ed8.jpg",
+     "20261030/workflow_media/974e4a0dd24a491987eb29657198302e/images/i-cdvoTNY670_466c495d7f.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/974e4a0dd24a491987eb29657198302e/videos/v-n7GmXNbqLM_06ad954f66.mp4"
+    ]
+   },
+   {
+    "tech": "次级运动",
+    "event": "百变雪王杯AI创意大赛",
+    "tier": "A",
+    "star_pct_in_event": 0.9920948617,
+    "group": "第一段定稿",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入雪王弹跳的主运动，要求添加飘带、花瓣的次级运动，控制其随主运动气流联动",
+    "inputs": [
+     "20261030/workflow_media/7f04fb819b944c93848bd4ad05d46147/images/i-1KDmRhVrIW_47f0f98a5d.png",
+     "20261030/workflow_media/7f04fb819b944c93848bd4ad05d46147/images/i-6q3t1TFceP_d1be11035c.png",
+     "20261030/workflow_media/7f04fb819b944c93848bd4ad05d46147/images/i-89OEfwUVnk_a6bec93ebb.png",
+     "20261030/workflow_media/7f04fb819b944c93848bd4ad05d46147/videos/v-5Zn0e5pX1i_f1c2931cd3.mp4"
+    ],
+    "outputs": [
+     "20261030/workflow_media/7f04fb819b944c93848bd4ad05d46147/videos/v-blryk3abAR_8fd7ccf584.mp4"
+    ]
+   },
+   {
+    "tech": "次级运动",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9816753927,
+    "group": "Part3视频",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "以主动作（送伞脱手）为核心，要求袖口延迟半拍滑动，控制次级动作的滞后节奏。",
+    "inputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-I0dXJmu8an_d8fd622ac0.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-YDusggydxr_2f234ff1c0.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-hdembCt1Rn_2144de3ef4.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-bYtTIhvLUl_47dfca771f.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-9zrHis9j4W_ff8c46e0cf.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-bHIyhNoQvZ_3da0d2c9b4.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/videos/v-QEJciNBkII_8d77f77c63.mp4"
+    ]
+   }
+  ],
+  "打斗与特技": [
+   {
+    "tech": "打斗与特技",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9895287958,
+    "group": "Group 3",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入孙悟空角色与战场场景，要求生成高速俯冲砸击的打斗动作，控制动作符合物理规律。",
+    "inputs": [
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-r95zRkZdAg_4750d66a83.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-tb4grCcCga_ca6102e1ad.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-egXTQOW3wi_d38a91dfd0.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-w22LIHAaQi_b4115f4da5.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-yD2mB2NEjI_9836efd9c7.png",
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/images/i-xgLhUnc8GK_76967a69ee.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/8a8fe0fb83aa4bf186a764d59f9cd66f/videos/v-iOi6ofAnYX_b8a1c44434.mp4"
+    ]
+   },
+   {
+    "tech": "打斗与特技",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 1,
+    "group": "分镜资产3",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入双角色持械设定与午夜天坑场景，要求设计连贯打斗动作与匹配运镜，控制战斗节奏与视觉张力",
+    "inputs": [
+     "20261030/workflow_media/974e4a0dd24a491987eb29657198302e/images/i-2C38LIingI_bfded93541.jpg",
+     "20261030/workflow_media/974e4a0dd24a491987eb29657198302e/images/i-bEWcViNehW_2b34d9598b.jpg",
+     "20261030/workflow_media/974e4a0dd24a491987eb29657198302e/images/i-cJLoRROpgF_a8356f4ed8.jpg",
+     "20261030/workflow_media/974e4a0dd24a491987eb29657198302e/images/i-cdvoTNY670_466c495d7f.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/974e4a0dd24a491987eb29657198302e/videos/v-n7GmXNbqLM_06ad954f66.mp4"
+    ]
+   },
+   {
+    "tech": "打斗与特技",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9816753927,
+    "group": "Part3视频",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5-draft",
+    "moss_node": "gen.i2v",
+    "recipe": "输入国风3D动画场景参考图，要求设计抛伞、踩灯、攻防受击的连贯打斗动作，控制动作受力与连续性。",
+    "inputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-I0dXJmu8an_d8fd622ac0.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-YDusggydxr_2f234ff1c0.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-hdembCt1Rn_2144de3ef4.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-bYtTIhvLUl_47dfca771f.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-9zrHis9j4W_ff8c46e0cf.png",
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/images/i-bHIyhNoQvZ_3da0d2c9b4.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/e2e0500f624a40ab94d422e89539c61c/videos/v-QEJciNBkII_8d77f77c63.mp4"
+    ]
+   },
+   {
+    "tech": "打斗与特技",
+    "event": "王者无界剧场计划",
+    "tier": "A",
+    "star_pct_in_event": 0.9738219895,
+    "group": "12-第十二幕-一念成魔A",
+    "libtv": "video · mixed2video",
+    "model": "star-video2.5",
+    "moss_node": "gen.i2v",
+    "recipe": "输入参考图与角色设定，要求在关键击打帧加入冲击线、速度帧与子弹时间，控制动作节奏与特效表现。",
+    "inputs": [
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-XYHz3G0iPP_7f290b163f.png",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-FREHmrneoQ_a58b4d8f35.png",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-MY4d7iqBsX_60a6db2b19.png",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-0XwHn3mCPv_65081ec135.jpg",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-Gg1rEfUl9d_b7246919ea.jpg",
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/images/i-k39LQVKAo4_ca7ec04a22.png"
+    ],
+    "outputs": [
+     "20261030/workflow_media/73fe2db55fa048929ae58fa5b2c80a91/videos/v-WRZG9Aw0Ud_9a3815c23a.mp4"
+    ]
+   }
+  ]
+ }
+}
