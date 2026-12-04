@@ -39,7 +39,7 @@ xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
 **From source** (any platform; the scout and the pipeline work on Linux and Windows too):
 
 ```sh
-git clone https://github.com/OWNER/skillslab-studio.git
+git clone https://github.com/jjjzzzjjj/skillslab-studio.git
 cd skillslab-studio
 npm install
 npm start
@@ -88,6 +88,7 @@ The bundled library was built from the SkillsLab research workspace with `script
 
 ## Docs
 
+- [docs/SHARED_LIBRARY.md](docs/SHARED_LIBRARY.md) — publish a skill library for your team (Aliyun OSS, a CDN, or any HTTPS host)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — how the pieces fit, and where to change things
 - [docs/SECURITY.md](docs/SECURITY.md) — threat model, the gates, what to check in a review
 - [CONTRIBUTING.md](CONTRIBUTING.md) — tests, the self test, adding a library skill

@@ -29,9 +29,9 @@
   "author": "SkillsLab Studio contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/skillslab-studio.git"
+    "url": "https://github.com/jjjzzzjjj/skillslab-studio.git"
   },
-  "homepage": "https://github.com/OWNER/skillslab-studio",
+  "homepage": "https://github.com/jjjzzzjjj/skillslab-studio",
   "engines": {
     "node": ">=20"
   },

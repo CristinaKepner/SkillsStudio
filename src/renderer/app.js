@@ -73,7 +73,7 @@
     document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
     document.querySelectorAll('#rail .nav').forEach((b) => b.classList.toggle('active', b.dataset.page === state.page));
     document.documentElement.lang = window.i18n.lang;
-    const pages = { scout: renderScout, cands: renderCands, skills: renderSkills, library: renderLibrary, settings: renderSettings };
+    const pages = { scout: renderScout, cands: renderCands, skills: renderSkills, library: state.libTab === 'remote' ? renderRemote : renderLibrary, settings: renderSettings };
     (pages[state.page] || renderScout)();
   }
 
@@ -401,9 +401,42 @@
     };
     q.addEventListener('input', draw);
     draw();
-    put($view, h('header', { class: 'pagehead' }, h('h1', {}, t('lib.title')), h('p', {}, t('lib.sub'))), q, h('div', { class: 'split lib' }, h('aside', { class: 'list' }, grid), detail));
+    const tabs = h('div', { class: 'row tabs' },
+      h('button', { class: `chip ${state.libTab !== 'remote' ? 'on' : ''}`, onclick: () => { state.libTab = 'local'; renderLibrary(); } }, t('lib.title')),
+      h('button', { class: `chip ${state.libTab === 'remote' ? 'on' : ''}`, onclick: () => { state.libTab = 'remote'; renderRemote(); } }, t('lib.remote')));
+    put($view, h('header', { class: 'pagehead' }, h('h1', {}, t('lib.title')), h('p', {}, t('lib.sub'))), tabs, q, h('div', { class: 'split lib' }, h('aside', { class: 'list' }, grid), detail));
     const sel = state.libSel && cat.skills.find((s) => s.path === state.libSel);
     if (sel) showLib(sel);
+  }
+
+  // Shared libraries published by you or your team (an OSS bucket, a CDN, a raw GitHub path).
+  async function renderRemote() {
+    const tabs = h('div', { class: 'row tabs' },
+      h('button', { class: 'chip', onclick: () => { state.libTab = 'local'; renderLibrary(); } }, t('lib.title')),
+      h('button', { class: 'chip on' }, t('lib.remote')));
+    const body = h('div', {}, h('p', { class: 'muted' }, '…'));
+    put($view, h('header', { class: 'pagehead' }, h('h1', {}, t('lib.remote')), h('p', {}, t('lib.remoteSub'))), tabs, body);
+    const feeds = (await guard(() => api['lib:remote']())) || [];
+    const installed = new Set((await guard(() => api['lib:installedNames']())) || []);
+    const cards = feeds.map((f) => {
+      if (!f.ok) return h('div', { class: 'card' }, h('h3', {}, f.url), h('p', { class: 'warn' }, f.error));
+      const c = f.catalog;
+      return h('div', { class: 'card' },
+        h('div', { class: 'row' }, h('h3', {}, c.title), h('small', { class: 'muted' }, `${c.built || ''} · ${c.skills.length}`), h('div', { class: 'grow' }), h('small', { class: 'muted' }, new URL(f.url).hostname)),
+        c.note ? h('p', { class: 'muted' }, c.note) : null,
+        h('div', { class: 'libgrid' }, c.skills.map((s) => h('div', { class: 'libitem' },
+          h('div', { class: 'row' }, h('b', {}, s.name), s.version ? h('span', { class: 'badge' }, s.version) : null, installed.has(s.name) ? h('span', { class: 'badge ok' }, t('lib.installedBadge')) : null, h('div', { class: 'grow' }),
+            s.zip ? h('button', { class: 'ghost small', onclick: () => guard(async () => { const r = await api['lib:remoteInstall']({ url: s.zip, name: s.name, sha256: s.sha256, into: 'mine' }); toast(`${t('lib.fork')}: ${r.dir}`); }) }, t('lib.fork')) : null,
+            s.zip ? h('button', { class: 'primary small', onclick: () => guard(async () => { const r = await api['lib:remoteInstall']({ url: s.zip, name: s.name, sha256: s.sha256, into: 'claude' }); toast(`${t('skills.installed')} ${r.dir}`); renderRemote(); }) }, t('lib.install')) : null),
+          h('small', {}, s.description.slice(0, 220)),
+          h('small', { class: 'muted' }, [s.files ? `${s.files} files` : '', s.size ? `${Math.round(s.size / 1024)} kB` : '', s.sha256 ? 'sha256 ✓' : t('lib.noDigest')].filter(Boolean).join(' · '))))),
+      );
+    });
+    const urls = h('textarea', { rows: 2 });
+    urls.value = (state.settings && state.settings.registryUrls || []).join('\n');
+    put(body, cards.length ? cards : h('p', { class: 'muted' }, '—'),
+      h('div', { class: 'card' }, field(t('lib.feeds'), urls),
+        h('div', { class: 'row' }, h('div', { class: 'grow' }), h('button', { class: 'ghost', onclick: () => guard(async () => { state.settings = await api['settings:set']({ registryUrls: urls.value.split(/\s+/).filter(Boolean) }); renderRemote(); }) }, t('set.save')))));
   }
 
   // ---------- Settings ----------

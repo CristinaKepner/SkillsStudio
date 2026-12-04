@@ -14,6 +14,7 @@ import { fetchVideo, importLocalFile, isXPost, canonicalXUrl } from './media/fet
 import { analyzeVideo } from './media/analyze.mjs';
 import { reverseCandidate, renderSkillDraft } from './reverse/reverse.mjs';
 import { distillSkill, writeSkillFolder, installSkill, zipDir, copyDir } from './distill/distill.mjs';
+import { fetchCatalog, fetchZip, installZipBuffer } from './registry.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -503,14 +504,20 @@ function registerIpc() {
     const out = [];
     for (const u of settings.get('registryUrls') || []) {
       try {
-        const r = await net.fetch(u);
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        out.push({ url: u, ok: true, catalog: await r.json() });
+        out.push({ url: u, ok: true, catalog: await fetchCatalog((x, i) => net.fetch(x, i), u) });
       } catch (e) {
         out.push({ url: u, ok: false, error: e.message });
       }
     }
     return out;
+  });
+  handle('lib:remoteInstall', async ({ url, name, sha256, into }) => {
+    // into: 'mine' (the workspace, so it can be edited and re-distilled) or 'claude'
+    const buf = await fetchZip((x, i) => net.fetch(x, i), url);
+    const root = into === 'claude' ? settings.get('skillsInstallDir') : store.skillsRoot();
+    fs.mkdirSync(root, { recursive: true });
+    const r = installZipBuffer({ buf, name, destRoot: root, expectSha256: sha256 || null });
+    return { dir: r.dir, files: r.files.length };
   });
 }
 

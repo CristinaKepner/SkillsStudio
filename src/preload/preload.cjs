@@ -6,7 +6,7 @@ const CALLS = [
   'scout:open', 'scout:start', 'scout:stop', 'scout:answer', 'scout:status',
   'cand:list', 'cand:get', 'cand:addUrl', 'cand:addFile', 'cand:run', 'cand:stop', 'cand:note', 'cand:review', 'cand:remove', 'cand:reveal',
   'skill:distill', 'skill:list', 'skill:install', 'skill:export', 'skill:reveal', 'skill:delete',
-  'lib:catalog', 'lib:read', 'lib:files', 'lib:install', 'lib:fork', 'lib:installedNames', 'lib:remote',
+  'lib:catalog', 'lib:read', 'lib:files', 'lib:install', 'lib:fork', 'lib:installedNames', 'lib:remote', 'lib:remoteInstall',
 ];
 
 const api = {};

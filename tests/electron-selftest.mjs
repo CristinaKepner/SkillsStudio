@@ -116,6 +116,14 @@ async function phaseUi(ctx) {
     if (page === 'library') {
       await win.webContents.executeJavaScript(`(document.querySelector('.libitem')||{click(){}}).click()`);
       await sleep(700);
+      await win.webContents.executeJavaScript(`[...document.querySelectorAll('.tabs .chip')].pop().click()`);
+      await sleep(2500);
+      const img2 = await win.webContents.capturePage();
+      fs.writeFileSync(path.join(OUT, 'ui-library-remote.png'), img2.toPNG());
+      const body = await win.webContents.executeJavaScript(`document.querySelector('#view').innerText.slice(0,400)`);
+      shots.push({ page: 'library-remote', text: body });
+      await win.webContents.executeJavaScript(`document.querySelectorAll('.tabs .chip')[0].click()`);
+      await sleep(600);
     }
     if (page === 'cands') {
       await win.webContents.executeJavaScript(`(document.querySelector('.item')||{click(){}}).click()`);

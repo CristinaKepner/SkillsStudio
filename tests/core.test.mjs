@@ -173,3 +173,53 @@ test('skill folder, path safety and zip', () => {
   }
   fs.rmSync(root, { recursive: true, force: true });
 });
+
+test('remote catalog validation', async () => {
+  const { normalizeCatalog } = await import('../src/main/registry.mjs');
+  const c = normalizeCatalog(
+    {
+      title: 'Team skills',
+      skills: [
+        { name: 'portal-push', description: 'd', zip: 'packages/portal-push.zip', sha256: 'A'.repeat(64), files: 3, size: 900 },
+        { name: 'evil', zip: 'http://insecure.example/x.zip' },
+        { name: '../escape', zip: 'packages/x.zip' },
+        { name: 'nozip' },
+      ],
+    },
+    'https://cdn.example.com/lib/catalog.json',
+  );
+  assert.equal(c.skills.length, 3);
+  assert.equal(c.skills[0].zip, 'https://cdn.example.com/lib/packages/portal-push.zip');
+  assert.equal(c.skills[0].sha256, 'a'.repeat(64));
+  assert.equal(c.skills[1].zip, null, 'http zip dropped');
+  assert.equal(c.skills[2].name, 'nozip');
+  assert.throws(() => normalizeCatalog({ skills: 'no' }, 'https://x/y.json'));
+});
+
+test('remote package install is sandboxed', async () => {
+  const { installZipBuffer, zipMemberPath } = await import('../src/main/registry.mjs');
+  const crypto = await import('node:crypto');
+  assert.equal(zipMemberPath('portal-push/SKILL.md', 'portal-push'), 'SKILL.md');
+  assert.equal(zipMemberPath('portal-push/templates/', 'portal-push'), null);
+  assert.throws(() => zipMemberPath('../../etc/passwd', 'portal-push'));
+  assert.throws(() => zipMemberPath('portal-push/run.sh', 'portal-push'));
+  assert.throws(() => zipMemberPath('portal-push/a/b/c/d/e.md', 'portal-push'));
+
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sslab-reg-'));
+  const src = path.join(root, 'src', 'portal-push');
+  fs.mkdirSync(path.join(src, 'templates'), { recursive: true });
+  fs.writeFileSync(path.join(src, 'SKILL.md'), '---\nname: portal-push\ndescription: "x"\n---\n\nbody\n');
+  fs.writeFileSync(path.join(src, 'templates', 'p.json'), '{"a":1}');
+  const zip = zipDir(src, path.join(root, 'p.zip'));
+  const buf = fs.readFileSync(zip);
+  const digest = crypto.createHash('sha256').update(buf).digest('hex');
+  assert.throws(() => installZipBuffer({ buf, name: 'portal-push', destRoot: path.join(root, 'dest'), expectSha256: 'b'.repeat(64) }), /digest/);
+  const r = installZipBuffer({ buf, name: 'portal-push', destRoot: path.join(root, 'dest'), expectSha256: digest });
+  assert.deepEqual(r.files.sort(), ['SKILL.md', 'templates/p.json']);
+  assert.ok(fs.existsSync(path.join(r.dir, 'templates', 'p.json')));
+  assert.ok(!fs.existsSync(path.join(root, 'dest', 'portal-push.incoming-' + process.pid)));
+  // reinstall keeps a backup of the previous copy
+  installZipBuffer({ buf, name: 'portal-push', destRoot: path.join(root, 'dest') });
+  assert.ok(fs.readdirSync(path.join(root, 'dest')).some((n) => n.startsWith('portal-push.bak-')));
+  fs.rmSync(root, { recursive: true, force: true });
+});

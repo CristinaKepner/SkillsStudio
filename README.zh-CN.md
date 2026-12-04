@@ -37,7 +37,7 @@ xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
 **从源码运行**（Linux / Windows 同样可用）：
 
 ```sh
-git clone https://github.com/OWNER/skillslab-studio.git
+git clone https://github.com/jjjzzzjjj/skillslab-studio.git
 cd skillslab-studio
 npm install
 npm start
@@ -80,6 +80,7 @@ App 自带一份 ffmpeg 作为兜底；X 以外的站点才需要 `yt-dlp`。
 
 ## 文档
 
+- [docs/SHARED_LIBRARY.md](docs/SHARED_LIBRARY.md) — 给团队发布共享技能库（阿里云 OSS / CDN / 任意 HTTPS 站点）
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — 结构与改动入口
 - [docs/SECURITY.md](docs/SECURITY.md) — 威胁模型与各道门禁
 - [CONTRIBUTING.md](CONTRIBUTING.md) — 测试、自检、怎么加一个库内技能

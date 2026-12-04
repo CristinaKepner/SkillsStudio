@@ -164,3 +164,6 @@ a { color: var(--accent2); }
 .cols.top { flex-wrap: wrap; }
 .cols.top > .grow { min-width: 440px; }
 .cols.top > .side { flex: 1 1 300px; max-width: 400px; width: auto; }
+.tabs { margin-bottom: 10px; }
+.libgrid .libitem { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; }
+.libitem .badge { margin-left: 6px; }
