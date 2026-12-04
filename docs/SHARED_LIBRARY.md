@@ -36,7 +36,9 @@ node scripts/publish-oss.mjs --from "$HOME/Library/Application Support/SkillsLab
 
 The script zips every folder that has a `SKILL.md` (text files only), uploads each one, and writes a catalog with each package's size, file count and sha256. It prints the catalog URL to paste into the app. The prefix has to be readable by whoever installs from it — public-read on that prefix, or served through the CDN.
 
-If OSS answers `SignatureDoesNotMatch`, the response body names the string it expected; check the clock on the machine and that `region` matches the bucket.
+The signing follows OSS V4 as documented: `x-oss-content-sha256: UNSIGNED-PAYLOAD` (OSS rejects a real payload hash), `host` as the only entry in `AdditionalHeaders`, and the `aliyun_v4` → date → region → `oss` → `aliyun_v4_request` key chain.
+
+If OSS answers `SignatureDoesNotMatch`, its response body contains the `CanonicalRequest` and `StringToSign` it computed — compare them with what the script sent (they are the first thing it prints with `--dry-run`). If both match byte for byte, the request shape is right and the problem is the key itself: an Alibaba Cloud `AccessKeySecret` is 30 characters, so a short one has been truncated somewhere. A `403` with a *different* canonical request usually means a clock skew or a `region` that does not match the bucket.
 
 ## Any other host
 

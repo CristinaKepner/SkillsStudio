@@ -47,7 +47,9 @@ function sign(c, { method, key, body, contentType }) {
   const iso = now.toISOString().replace(/[-:]|\.\d{3}/g, '');
   const day = iso.slice(0, 8);
   const host = new URL(c.endpoint).host;
-  const payload = sha256(body || Buffer.alloc(0));
+  // OSS V4 accepts only UNSIGNED-PAYLOAD here; the body is still protected by TLS and by the
+  // header signature. The catalog publishes each package's sha256 for the client to check.
+  const payload = 'UNSIGNED-PAYLOAD';
   const headers = {
     host,
     'x-oss-content-sha256': payload,
@@ -55,14 +57,20 @@ function sign(c, { method, key, body, contentType }) {
   };
   if (contentType) headers['content-type'] = contentType;
   if (c.securityToken) headers['x-oss-security-token'] = c.securityToken;
-  const signedNames = Object.keys(headers).sort();
-  const canonicalHeaders = signedNames.map((h) => `${h}:${String(headers[h]).trim()}\n`).join('');
+  // In OSS V4 the canonical headers are content-type, content-md5 and every x-oss-* header,
+  // plus whatever is listed in AdditionalHeaders — which is where `host` belongs, not the
+  // x-oss-* ones.
+  const additional = ['host'];
+  const canonicalNames = Object.keys(headers)
+    .filter((h) => h.startsWith('x-oss-') || h === 'content-type' || h === 'content-md5' || additional.includes(h))
+    .sort();
+  const canonicalHeaders = canonicalNames.map((h) => `${h}:${String(headers[h]).trim()}\n`).join('');
   const canonicalRequest = [
     method,
     '/' + c.bucket + '/' + key.split('/').map(encodeURIComponent).join('/'),
     '',
     canonicalHeaders,
-    signedNames.join(';'),
+    additional.join(';'),
     payload,
   ].join('\n');
   const scope = `${day}/${c.region}/oss/aliyun_v4_request`;
@@ -70,7 +78,7 @@ function sign(c, { method, key, body, contentType }) {
   let k = hmac(Buffer.from('aliyun_v4' + c.accessKeySecret), day);
   for (const part of [c.region, 'oss', 'aliyun_v4_request']) k = hmac(k, part);
   const signature = crypto.createHmac('sha256', k).update(stringToSign).digest('hex');
-  headers.Authorization = `OSS4-HMAC-SHA256 Credential=${c.accessKeyId}/${scope},AdditionalHeaders=,Signature=${signature}`;
+  headers.Authorization = `OSS4-HMAC-SHA256 Credential=${c.accessKeyId}/${scope},AdditionalHeaders=${additional.join(';')},Signature=${signature}`;
   return headers;
 }
 
