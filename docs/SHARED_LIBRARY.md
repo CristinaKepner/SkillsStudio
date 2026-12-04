@@ -40,6 +40,16 @@ The signing follows OSS V4 as documented: `x-oss-content-sha256: UNSIGNED-PAYLOA
 
 If OSS answers `SignatureDoesNotMatch`, its response body contains the `CanonicalRequest` and `StringToSign` it computed — compare them with what the script sent (they are the first thing it prints with `--dry-run`). If both match byte for byte, the request shape is right and the problem is the key itself: an Alibaba Cloud `AccessKeySecret` is 30 characters, so a short one has been truncated somewhere. A `403` with a *different* canonical request usually means a clock skew or a `region` that does not match the bucket.
 
+### A private bucket
+
+If the bucket must stay private (a production bucket you would rather not open to the public), publish with presigned URLs instead of changing its ACL:
+
+```sh
+node scripts/publish-oss.mjs --from resources --prefix skillslab/library/ --presign 180
+```
+
+Every package URL in the catalog, and the catalog URL the script prints at the end, are then signed GET URLs valid for that many days. Paste the printed catalog URL into the app. The URLs carry the AccessKeyId but never the secret; anyone holding one can download that object until it expires, so treat the catalog URL as semi-private and re-publish before the expiry date.
+
 ## Any other host
 
 The catalog is plain JSON, so a GitHub raw path, S3, or a static site works the same way:

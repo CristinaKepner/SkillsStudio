@@ -25,6 +25,9 @@ const FROM = path.resolve(args.from || 'resources');
 const PREFIX = String(args.prefix || 'skillslab/library/').replace(/^\/+/, '');
 const TITLE = args.title || 'SkillsLab shared skills';
 const DRY = !!args['dry-run'];
+// Days a presigned package URL stays valid. With --presign the catalog carries signed GET
+// URLs, so a private bucket works without opening the prefix to the public.
+const PRESIGN_DAYS = args.presign === true ? 180 : Number(args.presign) || 0;
 
 function conf() {
   if (!fs.existsSync(CONF)) {
@@ -91,6 +94,21 @@ async function put(c, key, body, contentType) {
   const res = await fetch(`${c.endpoint}/${key.split('/').map(encodeURIComponent).join('/')}`, { method: 'PUT', headers, body });
   if (!res.ok) throw new Error(`PUT ${key} -> ${res.status} ${(await res.text()).slice(0, 400)}`);
   console.log(`put ${key} (${body.length} B)`);
+}
+
+/**
+ * A presigned GET URL (signature version 1: unlike V4 it has no 7-day ceiling, so a catalog
+ * stays valid for as long as you choose). The AccessKeyId appears in the URL; the secret does
+ * not. Anyone with the URL can download that object until it expires.
+ */
+function presign(c, key, days) {
+  const expires = Math.floor(Date.now() / 1000) + Math.round(days * 86400);
+  const resource = `/${c.bucket}/${key}`;
+  const stringToSign = ['GET', '', '', String(expires), resource].join('\n');
+  const sig = crypto.createHmac('sha1', c.accessKeySecret).update(stringToSign).digest('base64');
+  const q = new URLSearchParams({ OSSAccessKeyId: c.accessKeyId, Expires: String(expires), Signature: sig });
+  if (c.securityToken) q.set('security-token', c.securityToken);
+  return `${c.endpoint}/${key.split('/').map(encodeURIComponent).join('/')}?${q}`;
 }
 
 // ---- zip writer (deflate), same shape the app's exporter produces ----
@@ -210,7 +228,7 @@ async function main() {
       files,
       size: buf.length,
       sha256: digest,
-      zip: `packages/${name}.zip`,
+      zip: PRESIGN_DAYS ? presign(c, key, PRESIGN_DAYS) : `packages/${name}.zip`,
     });
   }
   const catalog = {
@@ -224,7 +242,13 @@ async function main() {
   await put(c, `${PREFIX}catalog.json`, body, 'application/json; charset=utf-8');
   const base = c.publicBase ? c.publicBase.replace(/\/*$/, '/') : `${c.endpoint}/`;
   console.log(`\n${skills.length} skills published.\nCatalog URL for the app's Shared libraries page:\n  ${base}${PREFIX}catalog.json`);
-  console.log('If the bucket is private, make this prefix publicly readable or serve it through the CDN.');
+  if (PRESIGN_DAYS) {
+    const until = new Date(Date.now() + PRESIGN_DAYS * 86400e3).toISOString().slice(0, 10);
+    console.log(`\nPrivate bucket? Use this presigned catalog URL instead — it needs no public read:\n  ${presign(c, `${PREFIX}catalog.json`, PRESIGN_DAYS)}`);
+    console.log(`\nEverything presigned expires on ${until}; re-run this script before then.`);
+  } else {
+    console.log('If the bucket is private, make this prefix publicly readable or serve it through the CDN.');
+  }
 }
 
 main().catch((e) => {
