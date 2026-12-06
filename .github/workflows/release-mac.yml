@@ -111,3 +111,5 @@ jobs:
         with:
           files: out/*
           body_path: docs/RELEASE_NOTES_TEMPLATE.md
+          # v0.4.0-beta.1 and the like are internal test builds.
+          prerelease: ${{ contains(github.ref_name, '-') }}
