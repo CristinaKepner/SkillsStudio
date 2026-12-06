@@ -31,7 +31,7 @@ const DEFAULTS = {
   extraHosts: [],
   workspace: '',
   skillsInstallDir: path.join(os.homedir(), '.claude', 'skills'),
-  registryUrls: ['https://raw.githubusercontent.com/jjjzzzjjj/skillslab-studio/main/resources/catalog.json'],
+  registryUrls: ['https://raw.githubusercontent.com/CristinaKepner/SkillsStudio/main/resources/catalog.json'],
   ffmpegPath: '',
   ytdlpPath: '',
   // Lab: image / video / sound generation through a MossHub-style gateway.

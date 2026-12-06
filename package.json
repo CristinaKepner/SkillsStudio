@@ -35,9 +35,9 @@
   "author": "SkillsLab Studio contributors",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jjjzzzjjj/skillslab-studio.git"
+    "url": "https://github.com/CristinaKepner/SkillsStudio.git"
   },
-  "homepage": "https://github.com/jjjzzzjjj/skillslab-studio",
+  "homepage": "https://github.com/CristinaKepner/SkillsStudio",
   "engines": {
     "node": ">=20"
   },

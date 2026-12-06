@@ -39,7 +39,7 @@ Pipeline and storage: [docs/SKILL_LIBRARY.md](docs/SKILL_LIBRARY.md).
 2. Open it, pick a model provider (MossHub, Anthropic, OpenAI-compatible or Gemini) and paste a key; it is stored in the system keychain. With a model gateway such as MossHub, enter its /v1 address once under Settings → Generation and the same key also drives image, video and sound generation in the Lab; with another provider add a gateway key there. X scouting needs Anthropic. `ant auth login` or `ANTHROPIC_API_KEY` work too. For segment screening, add an OpenAI-compatible endpoint that accepts video (Settings → Segment screening); without one, videos are analysed whole.
 3. Optional: `brew install yt-dlp` for YouTube and Bilibili links. ffmpeg ships with the app.
 
-From source, on any platform: `git clone https://github.com/jjjzzzjjj/skillslab-studio && cd skillslab-studio && npm install && npm start`.
+From source, on any platform: `git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm start`.
 
 ## What you get
 

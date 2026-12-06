@@ -675,7 +675,7 @@ function buildMenu() {
       { role: 'editMenu' },
       { label: 'Scout', submenu: [{ label: 'Open scout browser', accelerator: 'CmdOrCtrl+Shift+B', click: () => browser.show() }] },
       { role: 'windowMenu' },
-      { role: 'help', submenu: [{ label: 'GitHub', click: () => shell.openExternal('https://github.com/jjjzzzjjj/skillslab-studio') }] },
+      { role: 'help', submenu: [{ label: 'GitHub', click: () => shell.openExternal('https://github.com/CristinaKepner/SkillsStudio') }] },
     ]),
   );
 }

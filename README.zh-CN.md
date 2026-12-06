@@ -39,7 +39,7 @@
 2. 打开后选择对话模型提供方（MossHub、Anthropic、OpenAI 兼容或 Gemini）并填入 Key，它会存进系统钥匙串。选「MossHub 等模型网关」时，在「设置 → 生成」填一次网关的 /v1 地址，同一个 Key 也用于实验台的图像、视频和声音生成；其他提供方需要在那里另填一个网关 Key。X 侦察需要 Anthropic。也可以用 `ant auth login` 或 `ANTHROPIC_API_KEY`。要启用片段筛选，在「设置 → 视频筛选」里填一个兼容 OpenAI、能接收视频的接口；不填就整段分析。
 3. 可选：`brew install yt-dlp`，用来下载 YouTube、B 站链接。ffmpeg 已随 App 附带。
 
-从源码运行（任何平台）：`git clone https://github.com/jjjzzzjjj/skillslab-studio && cd skillslab-studio && npm install && npm start`。
+从源码运行（任何平台）：`git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm start`。
 
 ## 得到什么
 
