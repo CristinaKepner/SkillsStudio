@@ -17,7 +17,7 @@ If the repository is private, the default shared-library URL in Settings (`raw.g
 ```sh
 npm test
 npm run build:catalog              # only when the research workspace changed
-git tag v0.1.0 && git push --tags  # triggers .github/workflows/release-mac.yml on macos-14
+git tag v0.1.0 && git push --tags  # triggers .github/workflows/release-mac.yml on macos-15
 ```
 
 The workflow builds `.dmg` and `.zip` for arm64 and x64 and attaches them to the release. The build is unsigned unless you add the secrets below, so the release notes tell users to run `xattr -dr com.apple.quarantine`.
