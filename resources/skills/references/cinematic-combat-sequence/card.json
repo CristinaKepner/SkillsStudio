@@ -1,0 +1,148 @@
+{
+ "title": "废墟天台双人近身搏击",
+ "one_line": "通过手持动态运镜与近景到特写的衔接，在夕阳逆光下展现强烈的肉搏冲突张力。",
+ "format": {
+  "aspect": "2.35:1",
+  "duration_s": 14.93,
+  "shot_count": 3,
+  "pace": "中等节奏，约12剪辑/分钟"
+ },
+ "hook": "手持晃动镜头直切双人天台肉搏，迅速建立冲突。",
+ "structure": [
+  "激烈肉搏",
+  "受击特写",
+  "角力僵持",
+  "扑倒终结"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0.2,
+   "end_s": 8.21,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "handheld push in",
+   "subject_action": "两人激烈缠斗，一人被击中，镜头随之推进至其受伤流血的面部特写。",
+   "lighting": "暖色夕阳，强逆光",
+   "transition_in": "open",
+   "purpose": "建立物理冲突并展示直接伤害结果。",
+   "reconstruction_prompt": "Two men fighting intensely on a ruined rooftop, sunset backlight, one gets punched, camera dynamically pushes in to a close-up of his bruised bloody face, cinematic, handheld camera, dust in the air."
+  },
+  {
+   "idx": 2,
+   "start_s": 8.21,
+   "end_s": 14.25,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "handheld orbit",
+   "subject_action": "两人双臂互锁，力量僵持，其中一人表情狰狞带有笑意。",
+   "lighting": "夕阳逆光，边缘光",
+   "transition_in": "cut",
+   "purpose": "通过力量对抗的僵持状态推高紧张感。",
+   "reconstruction_prompt": "Medium close-up of two men grappling on a rooftop, arms locked in a tense struggle, intense facial expressions, sunset backlight, city skyline, cinematic, subtle handheld camera drift."
+  },
+  {
+   "idx": 3,
+   "start_s": 14.25,
+   "end_s": 15.13,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "pan down",
+   "subject_action": "一人将另一人猛烈扑倒在废墟地面。",
+   "lighting": "夕阳逆光",
+   "transition_in": "cut",
+   "purpose": "打破僵持，以爆发动作结束段落。",
+   "reconstruction_prompt": "Wide shot of a man tackling another man to the ground on a dusty ruined rooftop, camera pans down to follow the action, sunset, cinematic."
+  }
+ ],
+ "style": {
+  "palette": "暖色调，废土灰，橙黄",
+  "lighting": "夕阳逆光，高对比度，侧逆光强化轮廓",
+  "lens_and_texture": "电影宽银幕，手持晃动，空气粉尘颗粒感",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "沉重的拳击声、急促呼吸声、废墟风声、紧张的低频环境音（基于画面推测）。",
+ "techniques": [
+  {
+   "name": "手持动态跟拍与景别推进",
+   "how": "在提示词中强调“handheld camera”和“push in to close-up”，引导AI在生成连续动作的同时完成从近景到特写的空间压迫感运镜。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "逆光角力氛围塑造",
+   "how": "使用“sunset backlight”配合“grappling, arms locked”的动作描述，利用逆光强化角色肢体轮廓，放大僵持状态的视觉张力。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Seedance (已知)",
+   "Midjourney (可能的垫图来源)"
+  ],
+  "pipeline": "大概率先生成高质量的对峙起始帧，再输入图生视频模型，附加强烈的运镜和动作提示词生成动态。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定高对比度逆光场景与两名对立角色。",
+  "编写起始帧提示词，强调光影和中景构图，生成垫图。",
+  "使用图生视频工具，加入动作（挥拳、缠斗）与运镜（手持推进）提示词生成视频。",
+  "按动作爆发、僵持、终结的逻辑进行剪辑拼合。"
+ ],
+ "skill_draft": {
+  "name": "cinematic-combat-sequence",
+  "description": "生成具有电影质感、手持运镜和逆光环境的近身肉搏视频片段。适用于表现强烈物理冲突和角色情绪反应。",
+  "when_to_use": [
+   "需要生成双人打斗场景",
+   "需要手持镜头的临场感",
+   "需要逆光或剪影强化动作张力"
+  ],
+  "inputs": [
+   "角色A外观",
+   "角色B外观",
+   "战斗环境",
+   "光线条件"
+  ],
+  "workflow": [
+   "根据环境和光线设定整体视觉基调（推荐高对比逆光）。",
+   "生成镜头1（动作爆发）：手持运镜，从两人缠斗推进至受击方特写。",
+   "生成镜头2（角力僵持）：中近景，表现双方力量对抗与面部表情细节。",
+   "生成镜头3（动作终结）：全景，交代两人倒地或动作结束的空间关系。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "动作爆发与推进特写",
+    "template": "Medium shot of {character_A} and {character_B} fighting intensely in {environment}, one gets punched, camera dynamically pushes in to a close-up of the receiver's bruised face, {lighting_conditions}, cinematic, handheld camera, dust particles."
+   },
+   {
+    "name": "僵持角力",
+    "template": "Medium close-up of {character_A} and {character_B} grappling in {environment}, arms locked in a tense struggle, intense facial expressions, {lighting_conditions}, cinematic, subtle handheld camera drift."
+   },
+   {
+    "name": "扑倒终结",
+    "template": "Wide shot of {character_A} tackling {character_B} to the ground in {environment}, dust kicking up, camera pans to follow the action, {lighting_conditions}, cinematic."
+   }
+  ],
+  "qa_checklist": [
+   "是否具有明显的手持晃动感？",
+   "逆光是否突出了人物轮廓？",
+   "动作连贯性与力量感是否达标？",
+   "景别是否包含推镜头的特写变化？"
+  ],
+  "pitfalls": [
+   "激烈动作易导致AI生成肢体融合或变形。",
+   "推镜头过程中面部特征可能发生偏移。",
+   "分镜间角色一致性难以保持，需固定种子或使用相同参考图。"
+  ]
+ },
+ "uncertainties": [
+  "Seedance平台具体调用的底层模型未知。",
+  "是否使用了Video-to-Video进行动作控制无法确认。",
+  "原视频无声，无法反推实际的视听节奏设计。"
+ ]
+}

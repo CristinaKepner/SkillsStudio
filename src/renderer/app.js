@@ -63,6 +63,9 @@
     }
   });
 
+  // Helpers shared with lab.js.
+  const S = { h, put, api, guard, toast, $view, state, setPage: (p) => setPage(p) };
+
   // ---------- navigation ----------
   function setPage(p) {
     state.page = p;
@@ -82,11 +85,11 @@
 
   function render() {
     applyMode();
-    if (!isDev() && !['home', 'settings', 'library'].includes(state.page)) state.page = 'home';
+    if (!isDev() && !['home', 'settings', 'library', 'lab'].includes(state.page)) state.page = 'home';
     document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
     document.querySelectorAll('#rail .nav').forEach((b) => b.classList.toggle('active', b.dataset.page === state.page));
     document.documentElement.lang = window.i18n.lang;
-    const pages = { home: renderHome, scout: renderScout, cands: renderCands, skills: renderSkills, library: state.libTab === 'remote' ? renderRemote : renderLibrary, settings: renderSettings };
+    const pages = { home: renderHome, scout: renderScout, cands: renderCands, skills: renderSkills, library: state.libTab === 'remote' ? renderRemote : renderLibrary, settings: renderSettings, lab: () => window.renderLab(S) };
     (pages[state.page] || renderHome)();
   }
 
@@ -114,9 +117,11 @@
     let main;
     if (noKey) {
       const keyInput = h('input', { type: 'password', placeholder: t('set.keyPh'), autocomplete: 'off', 'aria-label': t('set.key') });
+      const prov = h('select', { 'aria-label': 'Provider' }, Object.entries(s.providers || {}).map(([id, p]) => h('option', { value: id, selected: id === s.provider }, p.label)));
+      prov.addEventListener('change', () => guard(async () => { const pv = s.providers[prov.value] || {}; state.settings = await api['settings:set']({ provider: prov.value, baseURL: pv.base || '', model: pv.model || s.model }); }));
       main = h('div', { class: 'keycard' },
         h('b', {}, t('home.keyTitle')),
-        h('div', { class: 'row' }, keyInput, h('button', { class: 'primary', onclick: () => guard(async () => { state.settings = await api['settings:setKey'](keyInput.value); renderHome(); }) }, t('set.saveKey'))),
+        h('div', { class: 'row' }, prov, keyInput, h('button', { class: 'primary', onclick: () => guard(async () => { state.settings = await api['settings:setKey'](keyInput.value); renderHome(); }) }, t('set.saveKey'))),
         h('small', {}, t('set.keyHint')));
     } else {
       const box = h('textarea', { id: 'homeinput', rows: 1, placeholder: t('home.placeholder'), 'aria-label': t('home.placeholder') });
@@ -160,6 +165,7 @@
         h('span', { class: 'wordmark' }, 'SkillsLab'),
         h('nav', { class: 'topnav', 'aria-label': 'SkillsLab' },
           h('button', { class: 'linkish', onclick: () => setPage('library') }, t('nav.library')),
+          h('button', { class: 'linkish', onclick: () => setPage('lab') }, t('nav.lab')),
           h('button', { class: 'linkish', onclick: () => guard(async () => { state.settings = await api['settings:set']({ devMode: !isDev() }); render(); }) }, isDev() ? t('home.devOn') : t('home.devOff')),
           h('button', { class: 'linkish', onclick: () => setPage('settings') }, t('nav.settings')))),
       h('main', { class: 'homemain' },
@@ -616,64 +622,114 @@
   // ---------- Library ----------
   // A short display title from a skill description: the part before the first ：/（/。.
   const skillTitle = (s) => {
+    if (s.title) return s.title;
     const d = String(s.description || '').replace(/^（草稿）/, '');
     const m = d.match(/^(.{2,40}?)(?:\s\/\s|（|：|:|。)/);
     return (m ? m[1] : d.slice(0, 24)).trim() || s.name;
   };
-  const skillBlurb = (s) => String(s.description || '').replace(/^[^：:]{0,60}[：:]/, '').replace(/当用户提到.*$/, '').trim().slice(0, 120);
+  const skillBlurb = (s) => s.blurb || String(s.description || '').replace(/^[^：:]{0,60}[：:]/, '').replace(/当用户提到.*$/, '').trim().slice(0, 120);
 
   async function renderLibrary() {
     const [cat, installed] = await Promise.all([guard(() => api['lib:catalog']()), guard(() => api['lib:installedNames']())]);
     if (!cat) return;
     const inst = new Set(installed || []);
     const lang = window.i18n.lang;
-    const q = h('input', { type: 'search', placeholder: t('lib.search'), value: state.libQuery || '', 'aria-label': t('lib.search') });
+    const tr = (zh, en) => (lang === 'en' ? en : zh);
+    const res = (p) => `sslab://res/${p}`;
+    state.libFacet = state.libFacet || {};
+    const q = h('input', { type: 'search', placeholder: tr('搜技能、技法或效果，例如：子弹时间、口播钩子、BGM 卡点', t('lib.search')), value: state.libQuery || '', 'aria-label': t('lib.search') });
     const tabsRow = h('div', { class: 'packtabs', role: 'tablist' });
-    const grid = h('div', { class: 'skillgrid' });
+    const facetRow = h('div', { class: 'facets' });
+    const grid = h('div', { class: 'skillgrid previewgrid' });
     const detail = h('aside', { class: 'skilldetail', 'aria-label': t('lib.files') });
+    const more = h('div', { class: 'moregrid' });
+    let limit = 60;
     const packName = (id) => {
       const p = cat.packs.find((x) => x.id === id);
       return p ? (p.title[lang] || p.title.en).replace(/（.*$|\s\(.*$/, '') : id;
     };
-    const draw = () => {
+    const tax = cat.taxonomy || {};
+    const facetKeys = ['use', 'craft', 'look', 'pipe'].filter((k) => tax[k]);
+    const matches = (x, skip) => {
       const needle = q.value.trim().toLowerCase();
+      const pack = state.libPack || 'all';
+      if (pack !== 'all' && x.pack !== pack) return false;
+      if (needle && !`${x.title || ''} ${x.blurb || ''} ${x.name} ${x.description}`.toLowerCase().includes(needle)) return false;
+      for (const k of facetKeys) if (k !== skip && state.libFacet[k] && !(x.labels && (x.labels[k] || []).includes(state.libFacet[k]))) return false;
+      return true;
+    };
+    const card = (x) => {
+      const pv = x.preview;
+      let vid = null;
+      const thumb = h('div', { class: `thumb ${pv && pv.ratio === '9:16' ? 'tall' : ''}` },
+        pv && pv.image ? h('img', { src: res(pv.image), alt: '', loading: 'lazy' }) : h('div', { class: 'ph' }, skillTitle(x).slice(0, 2)),
+        pv && pv.video ? h('span', { class: 'badge play' }, tr('视频', 'video')) : null);
+      const el = h('button', {
+        class: `skillcard pcard ${state.libSel === x.path ? 'sel' : ''}`,
+        onclick: () => { state.libSel = x.path; grid.querySelectorAll('.pcard').forEach((c) => c.classList.toggle('sel', c === el)); showLib(x); },
+        onmouseenter: () => { if (pv && pv.video && !vid) { vid = h('video', { src: res(pv.video), muted: true, loop: true, autoplay: true, playsinline: true }); vid.muted = true; thumb.append(vid); } },
+        onmouseleave: () => { if (vid) { vid.remove(); vid = null; } },
+      },
+        thumb,
+        h('span', { class: 'kind' }, packName(x.pack), x.level === '进阶' ? ' · ' + tr('进阶', 'advanced') : ''),
+        h('b', {}, skillTitle(x)),
+        h('span', { class: 'blurb' }, skillBlurb(x)),
+        h('span', { class: 'tags' }, [...((x.labels && x.labels.use) || []), ...((x.labels && x.labels.craft) || [])].slice(0, 3).map((g) => h('span', {}, g)),
+          inst.has(x.name) ? h('span', { class: 'installed' }, '✓') : null));
+      return el;
+    };
+    const draw = () => {
       state.libQuery = q.value;
       const pack = state.libPack || 'all';
       const counts = { all: cat.skills.length };
       cat.skills.forEach((x) => { counts[x.pack] = (counts[x.pack] || 0) + 1; });
       put(tabsRow, [['all', t('lib.all')], ...[...cat.packs].sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0)).map((p) => [p.id, packName(p.id)])].map(([id, label]) =>
-        h('button', { role: 'tab', 'aria-selected': String(pack === id), class: pack === id ? 'on' : '', onclick: () => { state.libPack = id; draw(); } }, label, ' ', h('span', {}, String(counts[id] || 0)))));
-      const list = cat.skills.filter((x) => (pack === 'all' || x.pack === pack) && (!needle || `${x.name} ${x.description}`.toLowerCase().includes(needle)));
-      put(grid, list.slice(0, 240).map((x) => h('button', { class: `skillcard ${state.libSel === x.path ? 'sel' : ''}`, onclick: () => { state.libSel = x.path; draw(); showLib(x); } },
-        h('span', { class: 'kind' }, packName(x.pack)),
-        h('b', {}, skillTitle(x)),
-        h('span', { class: 'blurb' }, skillBlurb(x)),
-        h('span', { class: 'sname' }, x.name, inst.has(x.name) ? h('span', { class: 'installed' }, ' ✓') : null))),
-      list.length ? null : h('p', { class: 'muted' }, '—'));
+        h('button', { role: 'tab', 'aria-selected': String(pack === id), class: pack === id ? 'on' : '', onclick: () => { state.libPack = id; limit = 60; draw(); } }, label, ' ', h('span', {}, String(counts[id] || 0)))));
+      const shown = state.libFacetOpen ? facetKeys : facetKeys.filter((k) => k === 'use' || state.libFacet[k]);
+      put(facetRow, shown.map((k) => {
+        const n = {};
+        cat.skills.forEach((x) => { if (matches(x, k)) ((x.labels && x.labels[k]) || []).forEach((v) => { n[v] = (n[v] || 0) + 1; }); });
+        const vals = tax[k].values.filter((v) => n[v] || state.libFacet[k] === v);
+        if (!vals.length) return null;
+        return h('div', { class: 'facet' }, h('span', { class: 'flabel' }, tax[k].zh),
+          vals.map((v) => h('button', { class: `chip small ${state.libFacet[k] === v ? 'on' : ''}`, title: String(n[v] || 0), onclick: () => { state.libFacet[k] = state.libFacet[k] === v ? null : v; limit = 60; draw(); } }, v)));
+      }), h('button', { class: 'chip small more', onclick: () => { state.libFacetOpen = !state.libFacetOpen; draw(); } }, state.libFacetOpen ? tr('收起', 'Less') : tr('更多筛选', 'More filters')));
+      const list = cat.skills.filter((x) => matches(x)).sort((a, b) => (b.preview && b.preview.video ? 2 : b.preview ? 1 : 0) - (a.preview && a.preview.video ? 2 : a.preview ? 1 : 0));
+      put(grid, list.slice(0, limit).map(card), list.length ? null : h('p', { class: 'muted' }, '—'));
+      put(more, list.length > limit ? h('button', { class: 'ghost', onclick: () => { limit += 60; draw(); } }, tr(`再看 ${Math.min(60, list.length - limit)} 个（共 ${list.length}）`, `Show more (${list.length})`)) : null);
     };
     const showLib = async (x) => {
       const [mdText, files] = await Promise.all([guard(() => api['lib:read'](`${x.path}/SKILL.md`)), guard(() => api['lib:files'](x.path))]);
+      const pv = x.preview;
+      const labels = x.labels || {};
       put(detail,
+        pv && pv.video ? h('video', { class: 'pvideo', src: res(pv.video), poster: pv.image ? res(pv.image) : null, controls: true, loop: true, autoplay: true, muted: true })
+          : pv && pv.image ? h('img', { class: 'pvideo', src: res(pv.image), alt: '' }) : null,
         h('span', { class: 'kind' }, packName(x.pack)),
         h('h2', {}, skillTitle(x)),
+        x.blurb ? h('p', { class: 'lead' }, x.blurb) : null,
+        h('div', { class: 'tags' }, Object.entries(labels).flatMap(([k, vs]) => (vs || []).map((v) => h('span', {}, k === 'stage' && cat.stageNames ? cat.stageNames[v] || v : v)))),
         h('span', { class: 'sname' }, x.name),
         h('div', { class: 'detailactions' },
-          inst.has(x.name) ? h('span', { class: 'installed' }, '✓ ' + t('home.installedLong')) : h('button', { class: 'primary', onclick: () => guard(async () => { await api['lib:install'](x.path); toast(t('home.installedToast')); renderLibrary(); }) }, t('skills.install')),
+          h('button', { class: 'primary', onclick: () => guard(async () => { const msg = await window.labAdd(S, x); toast(msg); }) }, tr('放进实验台', 'Add to Lab')),
+          inst.has(x.name) ? h('span', { class: 'installed' }, '✓ ' + t('home.installedLong')) : h('button', { class: 'ghost', onclick: () => guard(async () => { await api['lib:install'](x.path); toast(t('home.installedToast')); renderLibrary(); }) }, t('skills.install')),
           h('button', { class: 'ghost', onclick: () => guard(async () => { await api['lib:fork'](x.path); toast(t('common.done')); }) }, t('lib.fork'))),
-        h('details', {}, h('summary', {}, `${t('lib.files')} · ${(files || []).length}`), h('ul', { class: 'files' }, (files || []).map((f) => h('li', {}, f)))),
-        h('div', { class: 'md', html: window.md.render(mdText || '') }));
+        h('details', { class: 'fullmd' }, h('summary', {}, tr('完整说明', 'Full skill'), h('span', { class: 'muted' }, ` · ${(files || []).length} ${tr('个文件', 'files')}`)), h('div', { class: 'md', html: window.md.render(mdText || '') })));
     };
-    q.addEventListener('input', draw);
+    q.addEventListener('input', () => { limit = 60; draw(); });
     draw();
     const tabs = h('div', { class: 'row tabs' },
       h('button', { class: `chip ${state.libTab !== 'remote' ? 'on' : ''}`, onclick: () => { state.libTab = 'local'; renderLibrary(); } }, t('lib.title')),
       h('button', { class: `chip ${state.libTab === 'remote' ? 'on' : ''}`, onclick: () => { state.libTab = 'remote'; renderRemote(); } }, t('lib.remote')));
+    const nPrev = cat.skills.filter((x) => x.preview).length;
     put($view, h('div', { class: 'libpage' },
       isDev() ? null : h('button', { class: 'linkish back', onclick: () => setPage('home') }, '← ' + t('home.back')),
-      h('div', { class: 'libhead' }, h('div', {}, h('h1', {}, t('lib.title')), h('p', {}, t('lib.sub'))), h('label', { class: 'searchbox' }, q)),
-      tabs, tabsRow,
-      h('div', { class: 'libbody' }, grid, detail)));
-    const sel = (state.libSel && cat.skills.find((x) => x.path === state.libSel)) || cat.skills.find((x) => x.pack === 'director') || cat.skills[0];
+      h('div', { class: 'libhead' }, h('div', {}, h('h1', {}, t('lib.title')),
+        h('p', {}, tr(`${cat.skills.length} 个视频技能 · 悬停看预览`, `${cat.skills.length} video skills · hover to preview`))),
+        h('label', { class: 'searchbox' }, q)),
+      tabs, tabsRow, facetRow,
+      h('div', { class: 'libbody' }, h('div', {}, grid, more), detail)));
+    const sel = (state.libSel && cat.skills.find((x) => x.path === state.libSel)) || cat.skills.find((x) => x.preview && x.preview.video) || cat.skills[0];
     if (sel) { state.libSel = sel.path; draw(); showLib(sel); }
   }
 
@@ -736,14 +792,39 @@
     });
     const ws = inp('workspace');
     const sd = inp('skillsInstallDir');
+    const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);
+    const provider = sel('provider', Object.entries(s.providers || {}).map(([id, p]) => [id, p.label]));
+    provider.addEventListener('change', () => guard(async () => {
+      const pv = (s.providers || {})[provider.value] || {};
+      state.settings = await api['settings:set']({ provider: provider.value, baseURL: pv.base || '', model: pv.model || s.model });
+      renderSettings();
+    }));
+    const mediaKey = h('textarea', { rows: 2, placeholder: tr('MossHub Key，可以填多个（每行一个），每个 Key 能用的模型不同时会自动分配', 'MossHub keys, one per line; calls are routed to a key that can use the model'), autocomplete: 'off', class: 'secret' });
+    const genCard = h('div', { class: 'card form' },
+      h('h3', {}, tr('生成（实验台、技能预览）', 'Generation (Lab, previews)')),
+      h('p', { class: 'muted' }, tr('图像、视频、对白音效和 BGM 都通过 MossHub 风格的接口生成。对话模型提供方选 MossHub 时，主 Key 会自动用于生成。', 'Images, video, dialogue/SFX and BGM are generated through a MossHub-style gateway. With MossHub as the provider, the main key is used here too.')),
+      field(tr('生成用 Key', 'Media keys'), h('div', { class: 'row' }, mediaKey,
+        h('button', { class: 'primary', onclick: () => guard(async () => { state.settings = await api['settings:setMediaKey'](mediaKey.value); mediaKey.value = ''; toast(t('common.saved')); renderSettings(); }) }, t('set.saveKey')),
+        h('button', { class: 'ghost', onclick: () => guard(async () => { const m = await api['media:models'](); toast(tr(`可用模型 ${m.length} 个：`, `${m.length} models: `) + m.slice(0, 8).join(', ')); }) }, t('set.test'))),
+        s.mediaKeyCount ? `✓ ${s.mediaKeyCount} ${tr('个 Key', 'key(s)')}${s.mediaKeyShared ? tr('（使用主 Key）', ' (main key)') : ''}` : '✕'),
+      h('div', { class: 'grid2' },
+        field(tr('接口地址', 'Endpoint'), inp('mediaBaseURL', 'text', { placeholder: tr('网关的 /v1 地址', 'The gateway /v1 address') })),
+        field(tr('图像模型', 'Image model'), inp('imageModel')),
+        field(tr('视频模型（含原生音频）', 'Video model (native audio)'), inp('videoModel')),
+        field(tr('视频分辨率', 'Video resolution'), sel('videoResolution', [['1080p', '1080p'], ['720p', '720p'], ['480p', '480p']])),
+        field(tr('听音检查模型', 'Listening model'), inp('listenModel')),
+        field(tr('实验预算', 'Lab budget'), inp('labBudget', 'number')),
+        field(tr('单张图价格（可选，用于估算）', 'Price per image (optional)'), inp('priceImage', 'number', { step: '0.01' })),
+        field(tr('每秒视频价格（可选）', 'Price per video second (optional)'), inp('priceVideoSecond', 'number', { step: '0.01' }))));
     const form = h(
       'div',
       { class: 'card form' },
+      field(tr('对话模型提供方', 'Model provider'), provider, tr('X 侦察需要 Anthropic；逆向、蒸馏和实验台的导演 Agent 可以用任何一家。', 'X scouting needs Anthropic; reverse engineering, distilling and the Lab agent work with any.')),
       field(t('set.key'), h('div', { class: 'row' }, key, h('button', { class: 'primary', onclick: () => guard(async () => { state.settings = await api['settings:setKey'](key.value); key.value = ''; toast(t('common.saved')); renderSettings(); }) }, t('set.saveKey')), h('button', { class: 'ghost', onclick: () => guard(async () => { const r = await api['settings:testKey'](); toast(`${r.model}: ${r.text}`); }) }, t('set.test'))), `${s.hasApiKey ? '✓ ' + s.keySource : '✕'} — ${t('set.keyHint')}`),
       h('div', { class: 'grid2' },
         field(t('set.base'), inp('baseURL', 'text', { placeholder: 'https://api.anthropic.com' })),
         field(t('set.auth'), sel('authMode', [['x-api-key', 'x-api-key'], ['bearer', 'Authorization: Bearer']])),
-        field(t('set.model'), sel('model', s.models.map((m) => [m.id, m.label]))),
+        field(t('set.model'), (() => { const el = inp('model', 'text', { list: 'modelids' }); return h('div', {}, el, h('datalist', { id: 'modelids' }, ['claude-opus-5-5', 'claude-sonnet-5-5', 'gpt-6.1-sol', 'gemini-3.1-pro-preview', 'gemini-3.8-flash'].map((m) => h('option', { value: m })))); })()),
         field(t('set.language'), sel('language', [['Chinese', '中文'], ['English', 'English'], ['Japanese', '日本語']])),
         field(t('set.scoutEffort'), sel('scoutEffort', efforts)),
         field(t('set.analysisEffort'), sel('analysisEffort', efforts)),
@@ -772,7 +853,7 @@
         class: 'primary',
         onclick: () => guard(async () => {
           const patch = {};
-          form.querySelectorAll('[data-k]').forEach((el) => {
+          [...form.querySelectorAll('[data-k]'), ...genCard.querySelectorAll('[data-k]')].filter((el) => el.dataset.k !== 'provider').forEach((el) => {
             const k = el.dataset.k;
             patch[k] = el.type === 'checkbox' ? el.checked : el.type === 'number' ? Number(el.value) : el.value;
           });
@@ -788,7 +869,9 @@
     const devCard = h('div', { class: 'card' }, h('label', { class: 'check' }, dev, h('b', {}, t('set.dev'))), h('p', { class: 'muted devhint' }, t('set.devHint')));
     put($view,
       isDev() ? null : h('button', { class: 'linkish back', onclick: () => setPage('home') }, '← ' + t('home.back')),
-      h('header', { class: 'pagehead' }, h('h1', {}, t('set.title'))), devCard, form);
+      h('header', { class: 'pagehead' }, h('h1', {}, t('set.title'))), devCard, form, genCard);
+    // Both cards are saved together; the generation card gets its own button.
+    genCard.append(h('div', { class: 'row' }, h('div', { class: 'grow' }), h('button', { class: 'primary', onclick: () => form.querySelector('.row:last-child button.primary').click() }, t('set.save'))));
   }
 
   // ---------- events from main ----------
@@ -839,6 +922,7 @@
       candRefresh = setTimeout(renderCands, 300);
     }
     if (e.type === 'error' && e.scope !== 'scout') toast(e.text, 'error');
+    if (e.type === 'lab' && window.labOnEvent) window.labOnEvent(S, e);
   });
 
   (async () => {

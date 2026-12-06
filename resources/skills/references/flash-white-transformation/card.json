@@ -1,0 +1,132 @@
+{
+ "title": "过曝闪白无缝变身转场",
+ "one_line": "通过主体发光导致的强烈过曝作为转场点，实现从普通形态到英雄形态的无缝切换与机位调度。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 11.25,
+  "shot_count": 2,
+  "pace": "缓慢，利用特效衔接长镜头"
+ },
+ "hook": "男孩伸手触碰散发幽蓝色光芒的神秘水晶。",
+ "structure": [
+  "触碰能量源",
+  "能量爆发致画面过曝",
+  "强光消退显露新形态",
+  "英雄姿态展示"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 4,
+   "end_s": 8.83,
+   "shot_size": "CU到MS",
+   "angle": "eye level",
+   "camera_move": "pull out",
+   "subject_action": "男孩伸手触碰水晶，水晶光芒激增，最终强光将人物和画面完全吞没。",
+   "lighting": "高对比度底部冷光，结尾极度过曝全白。",
+   "transition_in": "open",
+   "purpose": "积蓄能量，为形态转变提供合理逻辑与视觉遮挡层。",
+   "reconstruction_prompt": "{subject} reaching out to touch a glowing {energy_source} in {setting}. The {energy_source} emits a blinding bright light that gradually explodes and engulfs the screen, overexposed."
+  },
+  {
+   "idx": 2,
+   "start_s": 8.83,
+   "end_s": 15.25,
+   "shot_size": "WS到MCU",
+   "angle": "low",
+   "camera_move": "tilt up & push in",
+   "subject_action": "从刺眼的白光中，一名身穿战衣的超级英雄逐渐显现，披风飘扬。",
+   "lighting": "冷色环境光，主体受柔和顶光，起幅极亮。",
+   "transition_in": "match cut",
+   "purpose": "揭示变身结果，通过低仰角强化英雄的高大力量感。",
+   "reconstruction_prompt": "Low angle shot, push in. {transformed_subject} standing majestically in {setting}. Emerging from a fading blinding white light, heroic pose, flowing cape."
+  }
+ ],
+ "style": {
+  "palette": "冷色调（深蓝、青色）为主，伴随高亮纯白。",
+  "lighting": "戏剧性点光源与全局强光交替。",
+  "lens_and_texture": "电影感，带有辉光（Glow）和镜头光晕（Lens flare）。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "推测包含低沉环境音、能量涌动音效、剧烈轰鸣声及变身后的史诗感管弦乐。",
+ "techniques": [
+  {
+   "name": "闪白无缝变身",
+   "how": "前一镜头结尾让光源亮度急剧增加至画面全白；后一镜头开头以全白画面起幅，光芒迅速消退显露新形态。在剪辑时硬切对齐高光帧。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "仰拍机位强化气场",
+   "how": "变身或升级后的镜头采用低视角仰拍，配合缓慢推镜头，使人物在视觉上显得更具压迫感与力量感。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2",
+   "CapCut"
+  ],
+  "pipeline": "生成首尾关键帧 -> 图生视频并附加强光过曝提示词 -> 剪辑软件中硬切拼接并叠加闪白过渡层。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "生成变身前镜头，提示词强调主体触碰能量源，并加入'blinding light, overexposed'等描述使画面结尾变白。",
+  "生成变身后镜头，采用相同背景，主体替换为新形态，提示词加入'low angle, emerging from bright light'。",
+  "在剪辑软件中将前镜头的最亮帧与后镜头的最亮帧对齐剪切。",
+  "如AI生成的过曝不足，可在剪辑处叠加全白纯色图层，并添加透明度快速淡入淡出关键帧以完美掩盖切点。"
+ ],
+ "skill_draft": {
+  "name": "flash-white-transformation",
+  "description": "当用户需要表现角色变身、能量爆发或形态升级时触发。通过生成首尾带有强光过曝的两个连续镜头，并在后期拼接，实现无缝的主体形态与机位视角切换。",
+  "when_to_use": [
+   "角色变身",
+   "武器/机甲升级",
+   "魔法能量爆发转场"
+  ],
+  "inputs": [
+   "变身前的人物与动作",
+   "触发变身的能量源",
+   "变身后的人物形态与环境"
+  ],
+  "workflow": [
+   "根据用户输入，构建变身前人物触碰能量源的场景提示词，加入结尾过曝指令。",
+   "构建变身后的场景提示词，保持环境一致，替换主体，加入低仰角和强光消退指令。",
+   "分别生成两段视频素材。",
+   "指导用户或通过脚本，将两段视频的高光（全白）帧进行拼接对齐。",
+   "可选择性添加闪白特效增强过渡的平滑度。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "pre_transform_shot",
+    "template": "{pre_transform_subject} touching a {energy_source} in {environment}. Cinematic lighting, the {energy_source} emits a blinding bright light that gradually explodes and engulfs the entire screen, completely overexposed."
+   },
+   {
+    "name": "post_transform_shot",
+    "template": "Low angle shot, push in. {post_transform_subject} standing majestically in {environment}. Emerging from a fading blinding white light, cinematic, epic."
+   }
+  ],
+  "qa_checklist": [
+   "镜头一结尾是否达到足够的全白高亮？",
+   "镜头二起幅是否也是由全白高亮渐隐？",
+   "两段视频的背景环境风格是否保持连贯？"
+  ],
+  "pitfalls": [
+   "前后镜头的光源方向不一致，导致光影穿帮。",
+   "过曝或闪白的时间过长，引发视觉疲劳。",
+   "AI生成的过曝程度不够，未能完全遮挡主体，导致硬切痕迹明显。"
+  ]
+ },
+ "uncertainties": [
+  "确切的视频生成模型。",
+  "强光过曝效果完全由AI生成还是依赖剪辑软件的后期特效叠加。",
+  "原始视频的音效配合细节。"
+ ]
+}

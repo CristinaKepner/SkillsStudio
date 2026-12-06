@@ -1,0 +1,173 @@
+{
+ "title": "电影感悬疑逃亡混剪",
+ "one_line": "通过前排人物与背景威胁的景深调度，结合关键道具特写，快速建立紧张悬念并完成逃逸。",
+ "format": {
+  "aspect": "2.33:1",
+  "duration_s": 12.07,
+  "shot_count": 4,
+  "pace": "较慢，约15剪/分钟"
+ },
+ "hook": "主体在荒野惊恐回头，利用画面纵深展现背景中正卷起尘土逼近的车辆，瞬间拉满危机感。",
+ "structure": [
+  "危机逼近",
+  "核心道具揭示",
+  "紧急应对",
+  "加速逃离"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 4.87,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子在给汽车加油，突然惊恐地转头看向身后，背景中一辆车正加速驶来并卷起沙尘。",
+   "lighting": "黄昏/日落自然光，暖色调侧光",
+   "transition_in": "open",
+   "purpose": "交代环境，建立危机感与核心悬念。",
+   "reconstruction_prompt": "Cinematic medium close-up, a woman refueling a blue car at a desert gas station, looking back in fear. In the distant background, a car is approaching leaving a trail of dust, golden hour lighting, 2.35:1."
+  },
+  {
+   "idx": 2,
+   "start_s": 4.87,
+   "end_s": 6.12,
+   "shot_size": "CU",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "展示敞开的汽车后备箱，里面装满成捆的美元和一把突击步枪。",
+   "lighting": "自然顶光，带有阴影",
+   "transition_in": "cut",
+   "purpose": "交代危机的原因，揭示人物背景与动机。",
+   "reconstruction_prompt": "Close-up, top-down angle, car trunk filled with stacks of hundred-dollar bills and a black assault rifle, highly detailed, realistic textures."
+  },
+  {
+   "idx": 3,
+   "start_s": 6.12,
+   "end_s": 8.37,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "handheld",
+   "subject_action": "女子动作急促地将后备箱重重关上。",
+   "lighting": "黄昏/日落自然光",
+   "transition_in": "cut",
+   "purpose": "动作承接，表现人物面对危机的紧急反应。",
+   "reconstruction_prompt": "Medium shot, a woman hurriedly slamming a blue car trunk shut, desert background, tense atmosphere, golden hour."
+  },
+  {
+   "idx": 4,
+   "start_s": 8.37,
+   "end_s": 12,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "pan",
+   "subject_action": "镜头从车窗处横移拉开，蓝色汽车在荒野公路上加速驶离，卷起大量尘土进入远景。",
+   "lighting": "黄昏逆光，低对比度",
+   "transition_in": "cut",
+   "purpose": "释放前置紧张感，完成逃逸收尾。",
+   "reconstruction_prompt": "Wide shot, tracking pan, a blue sedan speeding away on a dusty desert dirt road towards mountains, leaving a massive trail of dust, cinematic sunset."
+  }
+ ],
+ "style": {
+  "palette": "大地色系，沙漠黄与蓝色汽车形成冷暖对比",
+  "lighting": "电影感黄昏光效，侧光与逆光结合",
+  "lens_and_texture": "2.33:1 宽银幕，具有浅景深与轻微胶片颗粒感",
+  "graphics_and_text": "右上角有水印"
+ },
+ "sound_guess": "原片无声。推测适合搭配低频风声、引擎轰鸣声、后备箱沉重的关门音效以及紧张节奏的悬疑低音配乐。",
+ "techniques": [
+  {
+   "name": "纵深危机调度",
+   "how": "在同一个画面中，将清晰的主体置于前景（如MCU），将模糊但具动态威胁的元素（如扬尘的车）置于背景，通过主体的视线引导观众发现危机。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "麦高芬道具特写",
+   "how": "在危机逼近的镜头后，硬切一个静态的道具特写（如钱、武器、机密文件），直接交代人物被追击的动机，无需对白即可完成叙事。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "经典逃逸收尾",
+   "how": "人物上车（或准备动作）切至远景中载具加速离去的镜头，通过视角的拉远和扬起的尘土/尾气表现速度感与逃亡结果。",
+   "evidence_shots": [
+    3,
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Seedance"
+  ],
+  "pipeline": "Midjourney 生成具有一致性的电影感关键帧 -> Seedance 进行图生视频（分别控制背景车辆动态与主体动作） -> 剪辑软件组接",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定故事要素：谁（主体）、什么危机（背景威胁）、为什么（关键道具）、如何逃（载具）。",
+  "使用文生图工具生成4张关键帧：前景人物回头+背景危机、道具特写、人物应对动作、载具远景，确保色调一致。",
+  "将关键帧导入视频生成工具，第一镜添加轻微机位运镜并让背景动起来，第二镜保持静态，第三镜强调动作幅度，第四镜使用摄像机跟随与物理特效（扬尘）。",
+  "在剪辑软件中按1-2-3-4顺序拼接，匹配动作节奏点。"
+ ],
+ "skill_draft": {
+  "name": "suspenseful-escape-sequence",
+  "description": "生成一段电影感悬疑逃亡短片，通过前景反应、背景危机、核心道具特写及远景逃离四个镜头，快速建立并释放紧张感。",
+  "when_to_use": [
+   "需要制作悬疑犯罪类短片开场",
+   "表现人物遭遇突发危机并紧急撤离的场景",
+   "需要无对白交代剧情悬念"
+  ],
+  "inputs": [
+   "主体描述 (Subject)",
+   "背景环境 (Environment)",
+   "逼近的威胁 (Threat)",
+   "关键道具 (Prop)",
+   "逃亡载具/方式 (Vehicle)"
+  ],
+  "workflow": [
+   "生成主镜头：{Subject} 在 {Environment} 中惊恐回头，背景中 {Threat} 正在逼近。",
+   "生成特写镜头：硬切至 {Prop} 的近景特写，交代悬念。",
+   "生成动作镜头：{Subject} 做出急促的准备动作（如关门、打包）。",
+   "生成逃离镜头：全景展示 {Subject} 驾驶 {Vehicle} 在 {Environment} 中快速驶离的背影。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "shot_1_threat",
+    "template": "Cinematic medium shot, {Subject} at {Environment}, looking back in fear. In the distant background, {Threat} is approaching, tense atmosphere, cinematic lighting."
+   },
+   {
+    "name": "shot_2_prop",
+    "template": "Close-up macro shot, {Prop} revealed, highly detailed, matching the lighting of {Environment}, realistic textures."
+   },
+   {
+    "name": "shot_3_action",
+    "template": "Medium shot, {Subject} hurriedly taking action to conceal {Prop} or prepare to escape at {Environment}, dynamic movement."
+   },
+   {
+    "name": "shot_4_escape",
+    "template": "Wide tracking shot, {Vehicle} speeding away rapidly from {Environment}, motion blur, leaving the scene, cinematic sunset composition."
+   }
+  ],
+  "qa_checklist": [
+   "镜头1的背景威胁是否清晰可见且不喧宾夺主？",
+   "镜头2的道具是否直接解释了逃亡动机？",
+   "全片色调与光影是否保持连贯？"
+  ],
+  "pitfalls": [
+   "主体特征与载具外观在不同镜头中容易发生AI幻觉导致不一致。",
+   "开关车门等复杂物理交互在图生视频中容易形变，需尽量拆分为简单动作或静态起幅。"
+  ]
+ },
+ "uncertainties": [
+  "具体的Seedance控制参数设置",
+  "原作者是否在 Midjourney 阶段使用了角色一致性控制(CREF)",
+  "关后备箱动作是一次生成还是通过局部重绘微调出来的"
+ ]
+}

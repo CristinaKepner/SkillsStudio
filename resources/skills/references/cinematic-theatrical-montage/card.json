@@ -1,0 +1,212 @@
+{
+ "title": "剧场感高反差叙事蒙太奇",
+ "one_line": "结合舞台化构图、高反差逆光特写与暴力闪剪，营造极致压迫感与戏剧张力。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 21.06,
+  "shot_count": 7,
+  "pace": "约20剪/分钟，快慢交替"
+ },
+ "hook": "灰烬覆盖的死者面部特写，镜头缓缓拉出并翻转，瞬间奠定诡异基调。",
+ "structure": [
+  "悬念引入",
+  "权力展示",
+  "暴力闪剪",
+  "情绪爆发与转场"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 35,
+   "end_s": 41.44,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "pull out",
+   "subject_action": "镜头从单片眼镜拉出并180度翻转，展露布满灰烬的死者面孔。",
+   "lighting": "冷色调，低对比度漫反射光。",
+   "transition_in": "open",
+   "purpose": "制造视觉奇观与死亡悬念。",
+   "reconstruction_prompt": "Cinematic macro shot of an ash-covered face with a gold monocle, camera pulling back and rotating 180 degrees, dusty atmosphere."
+  },
+  {
+   "idx": 2,
+   "start_s": 41.44,
+   "end_s": 42.4,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "pull out",
+   "subject_action": "白衣女子穿过由白衣军官组成的观众席通道。",
+   "lighting": "暖色舞台光，有一定体积感。",
+   "transition_in": "cut",
+   "purpose": "展示角色的绝对统治力。",
+   "reconstruction_prompt": "A woman in a futuristic white dress walking fiercely down an aisle, audience of men in white uniforms seated around, cinematic stage lighting."
+  },
+  {
+   "idx": 3,
+   "start_s": 59.35,
+   "end_s": 62.94,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "白衣女子抓着绳索在舞台中央被缓缓放下。",
+   "lighting": "强烈的顶部聚光灯，高反差。",
+   "transition_in": "fade",
+   "purpose": "赋予行刑或仪式强烈的剧场感。",
+   "reconstruction_prompt": "A woman in a white scaled dress suspended by ropes over water, dramatic top spotlight, symmetrical theatrical composition, audience silhouettes in foreground."
+  },
+  {
+   "idx": 4,
+   "start_s": 62.94,
+   "end_s": 63.48,
+   "shot_size": "MCU",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "重物坠入黑暗深水中的水下视角。",
+   "lighting": "暗调，顶部微弱透光。",
+   "transition_in": "cut",
+   "purpose": "快速交代物理结果（落水）。",
+   "reconstruction_prompt": "Underwater shot of a body plunging into dark water, bubbles and turbulence, moody lighting."
+  },
+  {
+   "idx": 5,
+   "start_s": 63.48,
+   "end_s": 64.19,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "水下深色双腿周围炸开大片血雾。",
+   "lighting": "暗调，高饱和度红黑色对比。",
+   "transition_in": "cut",
+   "purpose": "暴力元素的直观展现。",
+   "reconstruction_prompt": "Dark underwater shot, dark silhouette of legs, bright red blood blooming rapidly in the water."
+  },
+  {
+   "idx": 6,
+   "start_s": 64.19,
+   "end_s": 68.02,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子在舞台上开口吟唱或宣判。",
+   "lighting": "极强烈的逆光/顶光，人物边缘发亮。",
+   "transition_in": "cut",
+   "purpose": "将暴力动作接回仪式化场景，强化冷酷感。",
+   "reconstruction_prompt": "Woman in an avant-garde white dress standing on a dark stage, strong volumetric backlight illuminating her, dark silhouettes of an audience in the foreground."
+  },
+  {
+   "idx": 7,
+   "start_s": 68.02,
+   "end_s": 73.01,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子面部隐于阴影，单眼发光并咆哮；闪现指挥家挥舞指挥棒的画面。",
+   "lighting": "极端的高反差轮廓光，面部无补光。",
+   "transition_in": "cut",
+   "purpose": "情绪顶点爆破，无缝衔接时空跳跃转场。",
+   "reconstruction_prompt": "Extreme close-up of a woman's face, heavy shadow, bright rim light, one glowing eye, roaring expression, cinematic dark tone."
+  }
+ ],
+ "style": {
+  "palette": "冷峻黑白为主，点缀猩红与暗金。",
+  "lighting": "剧场式打光：顶光、强逆光、高反差轮廓光。",
+  "lens_and_texture": "电影级景深，微距锐化，水下光斑与粒子感。",
+  "graphics_and_text": "右下角极简的无衬线倒叙字幕与右上角角标。"
+ },
+ "sound_guess": "猜测包含宏大的管弦乐、低音轰鸣、水下沉闷音效及突发的女声嘶吼。",
+ "techniques": [
+  {
+   "name": "剧场式逆光轮廓塑造",
+   "how": "将主光源置于主体正后方或正上方，关闭正面补光，使主体面部陷入阴影，仅留明亮的边缘轮廓。",
+   "evidence_shots": [
+    3,
+    6,
+    7
+   ],
+   "transferable": true
+  },
+  {
+   "name": "微距倒置运镜",
+   "how": "使用微距特写起幅，在拉出镜头的同时沿Z轴旋转180度，打破常规重力感知。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "时空穿插蒙太奇",
+   "how": "在连续的舞台场景中，快速插入1秒以内的异空间动作（如水下），随后硬切回舞台。",
+   "evidence_shots": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2",
+   "CapCut"
+  ],
+  "pipeline": "Midjourney生成高一致性美术资产（如白衣军团、剧场），导入视频模型生成细微动作，在剪辑软件中完成高频硬切与音效匹配。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "构思核心空间（如法庭/剧场）与动作空间（如火中/坠落）。",
+  "生成强逆光、对称构图的场景关键帧。",
+  "生成对应动作瞬间的特写（如流血、破碎）。",
+  "使用视频模型为关键帧添加缓慢推拉或微表情动效。",
+  "将缓慢的场景与极短的动作特写混合剪辑，在情绪最高点插入黑屏或倒叙字幕。"
+ ],
+ "skill_draft": {
+  "name": "cinematic-theatrical-montage",
+  "description": "Creates a tense, theatrical video sequence by alternating symmetrical, high-contrast backlit stage shots with rapid, violent macro inserts. Trigger when user asks for an oppressive, dramatic, or operatic visual style.",
+  "when_to_use": [
+   "I want a dramatic, dark showdown.",
+   "Make an operatic villain introduction.",
+   "Create a tense execution montage."
+  ],
+  "inputs": [
+   "subject (e.g., a villain, a judge)",
+   "environment (e.g., a dark theater, an empty cathedral)",
+   "insert_action (e.g., glass shattering, blood in water)"
+  ],
+  "workflow": [
+   "Generate a slow, upside-down macro shot to set an eerie tone.",
+   "Establish the {environment} with a symmetrical wide shot of the {subject} using stark top/backlight.",
+   "Insert 1-2 rapid, dark close-ups showing {insert_action}.",
+   "Return to the wide shot of the {subject} to re-establish control.",
+   "End with an extreme close-up of the {subject} obscured in shadow with bright rim light, culminating in an emotional peak."
+  ],
+  "prompt_templates": [
+   {
+    "name": "establishing_backlight",
+    "template": "Symmetrical wide shot of {subject} in {environment}, strong volumetric backlight, face hidden in shadows, dramatic operatic lighting, cinematic."
+   },
+   {
+    "name": "violent_insert",
+    "template": "Macro close-up of {insert_action}, dark and moody, high contrast, high speed photography."
+   },
+   {
+    "name": "rimlight_climax",
+    "template": "Extreme close up of {subject}'s face, pitch black shadow on face, very bright rim light highlighting the silhouette, intense expression, dark cinematic tone."
+   }
+  ],
+  "qa_checklist": [
+   "Are the stage shots perfectly symmetrical?",
+   "Is the subject primarily lit from behind/above?",
+   "Are the action inserts less than 1 second long?"
+  ],
+  "pitfalls": [
+   "Overlighting the subject's face, destroying the silhouette effect.",
+   "Making the action inserts too long, losing the jarring montage pace."
+  ]
+ },
+ "uncertainties": [
+  "无法确定具体的音频设计细节（配乐类型、音效层级）。",
+  "无法确切得知是使用图像到视频(I2V)还是纯文本到视频(T2V)流程。"
+ ]
+}

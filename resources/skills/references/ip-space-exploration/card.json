@@ -1,0 +1,143 @@
+{
+ "title": "IP太空漫游与互动",
+ "one_line": "通过远景出场、中景交互到特写情感建立的三镜头递进，展现IP角色在太空的奇妙探索。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 10.54,
+  "shot_count": 3,
+  "pace": "舒缓平稳，约12剪辑/分钟"
+ },
+ "hook": "太空舱门开启，IP角色失重飘出，迅速建立科幻童话的世界观。",
+ "structure": [
+  "环境交代与出场",
+  "科幻交互探索",
+  "特写情感接触"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 4.54,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "太空舱门打开，角色失重飘出。",
+   "lighting": "高对比度电影光，背景星系发光。",
+   "transition_in": "open",
+   "purpose": "交代太空环境，引出主体角色。",
+   "reconstruction_prompt": "3D animation style, deep space background with planets, a white sci-fi spaceship pod. The circular door opens and a {character_description} wearing a spacesuit floats out."
+  },
+  {
+   "idx": 2,
+   "start_s": 4.54,
+   "end_s": 6.88,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "角色面向左侧，伸手点击全息界面。",
+   "lighting": "全息界面的蓝色冷光源照亮角色侧脸。",
+   "transition_in": "cut",
+   "purpose": "展示角色的探索行为与科幻设定。",
+   "reconstruction_prompt": "3D animation style, {character_description} floating in space, touching a futuristic glowing blue holographic interface."
+  },
+  {
+   "idx": 3,
+   "start_s": 6.88,
+   "end_s": 10.54,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "角色微笑着伸出手指，触碰一颗带表情的发光星星。",
+   "lighting": "星星的暖黄色强光照亮角色面部。",
+   "transition_in": "cut",
+   "purpose": "拉近距离，通过可爱互动建立情感共鸣。",
+   "reconstruction_prompt": "3D animation style, close up of {character_description} in space, smiling and reaching out to touch a small glowing {object_to_interact}."
+  }
+ ],
+ "style": {
+  "palette": "深蓝与紫色星空背景，对比亮白、暖黄与青蓝色光源。",
+  "lighting": "光源驱动的电影感打光，强调发光物（全息屏、星星）对角色的面部反射。",
+  "lens_and_texture": "干净的3D渲染质感，特写带有浅景深与发光泛晕(Bloom)效果。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "猜测包含深空环境底噪、全息UI滴答声、星星发光的魔法音效及治愈系轻音乐。",
+ "techniques": [
+  {
+   "name": "标准三段式景别递进",
+   "how": "按“远景（环境与出场） -> 中景（动作与探索） -> 特写（情绪与互动）”的逻辑串联镜头，完成基础叙事。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "发光光源引导视线与情绪",
+   "how": "在提示词中加入强发光物体（如glowing holographic interface, glowing star），利用光源照亮角色面部，并将角色动作（伸手）指向光源。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Kling / Gen-2"
+  ],
+  "pipeline": "Midjourney生成强一致性的角色与场景关键帧 -> 图生视频工具生成动态 -> 剪映拼接并添加音效。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定IP角色的特征描述词（如材质、配饰、服装）。",
+  "按远、中、近景别分别编写图生图提示词，强调一致的背景与角色特征。",
+  "将生成的关键帧送入AI视频工具，可使用局部运动笔刷控制舱门打开或角色伸手。",
+  "在剪辑软件中按景别由远及近排列，配合音效强化互动感。"
+ ],
+ "skill_draft": {
+  "name": "ip-space-exploration",
+  "description": "生成一段IP角色在太空探索的短视频，包含出舱、科幻交互、接触发光物体的三镜头递进。",
+  "when_to_use": [
+   "制作IP形象宣传片",
+   "需要生成科幻可爱风的叙事短片"
+  ],
+  "inputs": [
+   "character_description",
+   "object_to_interact"
+  ],
+  "workflow": [
+   "生成远景：太空舱开门，角色飘出。",
+   "生成中景：角色与全息UI界面交互。",
+   "生成特写：角色伸手触碰发光的{object_to_interact}。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "shot_1_ws",
+    "template": "3D animation style, deep space background with planets, a sci-fi spaceship pod. The door opens and a {character_description} floats out."
+   },
+   {
+    "name": "shot_2_ms",
+    "template": "3D animation style, {character_description} floating in space, interacting with a futuristic glowing holographic interface."
+   },
+   {
+    "name": "shot_3_cu",
+    "template": "3D animation style, close up of {character_description} in space, smiling and reaching out to touch a glowing {object_to_interact}."
+   }
+  ],
+  "qa_checklist": [
+   "角色特征在三个镜头中是否保持一致？",
+   "特写镜头中，发光物体是否正确照亮了角色的脸部？",
+   "景别是否按照远景、中景、特写的顺序递进？"
+  ],
+  "pitfalls": [
+   "角色在不同镜头中发生严重变形（需固定特征词或使用垫图）。",
+   "背景星空在特写时过于杂乱，抢夺视觉焦点。"
+  ]
+ },
+ "uncertainties": [
+  "视频是否使用了专门的IP角色Lora模型维持一致性。",
+  "具体的环境音效与音乐风格设计。"
+ ]
+}

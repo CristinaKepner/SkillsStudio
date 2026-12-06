@@ -1,0 +1,235 @@
+{
+ "title": "爆款口播与闪回蒙太奇",
+ "one_line": "通过暗调悬念口播与高对比度数字动效开场，用快节奏的黑白与彩色蒙太奇构建专业故事感。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 11.88,
+  "shot_count": 9,
+  "pace": "快节奏，平均镜头短于1.5秒，约45剪辑/分钟"
+ },
+ "hook": "昏暗口播引入悬念，紧接着全屏高对比度数字跳出，制造强烈财务反差。",
+ "structure": [
+  "悬念口播",
+  "数字视觉冲击",
+  "成就展示",
+  "历程闪回蒙太奇"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 4.84,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女性在昏暗房间内对着微型麦克风讲话。",
+   "lighting": "低调光，暗部压实，侧面轮廓光",
+   "transition_in": "open",
+   "purpose": "建立悬念与专业基调",
+   "reconstruction_prompt": "Cinematic portrait of a woman speaking into a small microphone, dark moody lighting, 9:16."
+  },
+  {
+   "idx": 2,
+   "start_s": 4.84,
+   "end_s": 5.6,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "纯白背景出现黑色文字“$3,”。",
+   "lighting": "纯色平面",
+   "transition_in": "cut",
+   "purpose": "用极简数字视觉打断口播，建立期待",
+   "reconstruction_prompt": "Minimalist graphic, black text '$3,' on pure white background, 9:16."
+  },
+  {
+   "idx": 3,
+   "start_s": 5.6,
+   "end_s": 6.56,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "纯黄背景出现红色文字“$3,7”。",
+   "lighting": "纯色平面",
+   "transition_in": "cut",
+   "purpose": "升级数字信息，强化视觉刺激",
+   "reconstruction_prompt": "Minimalist graphic, red text '$3,7' on mustard yellow background, 9:16."
+  },
+  {
+   "idx": 4,
+   "start_s": 62.36,
+   "end_s": 63.48,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "pan",
+   "subject_action": "女性在舞台上走动并演讲，背景有幻灯片。",
+   "lighting": "明亮室内光，彩色",
+   "transition_in": "cut",
+   "purpose": "展示权威与高光时刻",
+   "reconstruction_prompt": "Woman in white suit walking on stage giving a presentation, presentation screen in background, indoor lighting, 9:16."
+  },
+  {
+   "idx": 5,
+   "start_s": 63.48,
+   "end_s": 64.68,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "tracking",
+   "subject_action": "女性在户外快速行走。",
+   "lighting": "明亮自然光，彩色",
+   "transition_in": "cut",
+   "purpose": "展现行动力与生活状态",
+   "reconstruction_prompt": "Profile tracking shot of a young woman walking briskly outdoors on a sunny day, 9:16."
+  },
+  {
+   "idx": 6,
+   "start_s": 64.68,
+   "end_s": 65.4,
+   "shot_size": "OTS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "过肩视角，女性在笔记本电脑上打字。",
+   "lighting": "暖色室内光，彩色",
+   "transition_in": "cut",
+   "purpose": "展现努力工作的常态",
+   "reconstruction_prompt": "Over-the-shoulder shot of a woman typing on a laptop, dark UI on screen, cozy cafe lighting, 9:16."
+  },
+  {
+   "idx": 7,
+   "start_s": 65.4,
+   "end_s": 66.08,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "片场幕后，三人围绕着三脚架上的摄像机交谈。",
+   "lighting": "柔和窗光，黑白",
+   "transition_in": "cut",
+   "purpose": "通过幕后视角增加真实感与厚度",
+   "reconstruction_prompt": "Black and white video, behind the scenes of a video shoot, people standing around a professional camera on a tripod, 9:16."
+  },
+  {
+   "idx": 8,
+   "start_s": 66.08,
+   "end_s": 66.68,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女性对着手持麦克风讲话。",
+   "lighting": "平光，黑白",
+   "transition_in": "cut",
+   "purpose": "切入个人反思与亲密感",
+   "reconstruction_prompt": "Black and white video, close up portrait of a woman speaking directly into a handheld microphone, 9:16."
+  },
+  {
+   "idx": 9,
+   "start_s": 66.68,
+   "end_s": 67.68,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女性坐在书桌前，面对播客麦克风闭目准备或深呼吸。",
+   "lighting": "侧光，黑白",
+   "transition_in": "cut",
+   "purpose": "巩固专业身份与沉淀感",
+   "reconstruction_prompt": "Black and white video, woman sitting at a desk with a broadcast microphone, bookshelf in background, 9:16."
+  }
+ ],
+ "style": {
+  "palette": "暗黑/纯色高对比度，后半段黑白与自然鲜艳色彩交替。",
+  "lighting": "口播部分压暗以突出人物轮廓；蒙太奇部分自然光与棚光结合。",
+  "lens_and_texture": "高清数字质感，黑白画面略带颗粒感增强纪实属性。",
+  "graphics_and_text": "居中、粗体、无衬线英文字幕，部分使用极简全屏排版。"
+ },
+ "sound_guess": "沉浸式人声旁白主导，配有数字跳动/打字音效，底层有节奏感极强的励志类背景乐（推测）。",
+ "techniques": [
+  {
+   "name": "全屏数字动效断点",
+   "how": "用纯色背景和巨大数字画面硬切打断口播，按色彩进阶（如白到黄）增强数据冲击力。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "黑白与彩色交叉蒙太奇",
+   "how": "将“高光时刻”保留彩色，“幕后/工作/沉思”处理为黑白，通过色彩区分情绪和时间线进行快剪。",
+   "evidence_shots": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney (生成排版元素与背景)",
+   "Runway / Pika (图生视频)",
+   "CapCut (剪辑与自动字幕)"
+  ],
+  "pipeline": "实拍或AI生成口播视频 -> 制作纯色大字卡 -> 生成/搜集相关的彩色与黑白B-roll -> 在剪辑软件中完成高频快剪及粗体字幕添加。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "撰写包含巨大数字反差的口播文案。",
+  "拍摄或生成一段暗调、具有神秘/权威感的口播画面。",
+  "制作两张极简、对比强烈的数字图卡（如白底黑字、黄底红字）。",
+  "搜集或生成4-6段展现工作历程的B-roll，半数设为彩色，半数设为黑白。",
+  "在剪辑软件中导入素材，将数字卡插在前3秒内，每张卡留存约0.8秒。",
+  "将B-roll素材进行快剪（每段0.6-1.2秒），黑白与彩色穿插搭配旁白节奏。",
+  "添加居中粗体动效字幕及必要音效。"
+ ],
+ "skill_draft": {
+  "name": "viral-hook-flashback-montage",
+  "description": "Generates a dynamic social media reel structure. Uses a dark talking-head hook, breaks it with full-screen bold numbers, and follows with a fast B&W and color B-roll montage.",
+  "when_to_use": [
+   "展示财务/数据反差",
+   "分享个人创业或奋斗历程",
+   "打造强有力的专家IP背书短片"
+  ],
+  "inputs": [
+   "核心数据/数字",
+   "代表高光时刻的彩色场景描述",
+   "代表幕后努力的黑白场景描述"
+  ],
+  "workflow": [
+   "生成暗黑氛围的主人物口播镜头。",
+   "生成纯色背景上的高对比度巨型数字卡片镜头。",
+   "根据高光描述生成彩色B-roll镜头。",
+   "根据幕后描述生成黑白纪录片质感B-roll镜头。",
+   "组合镜头：口播起手 -> 数字卡硬切冲击 -> 旁白铺底下快速交叉剪辑彩色与黑白B-roll。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "talking-head",
+    "template": "Cinematic portrait of a {subject} speaking into a microphone, dark moody lighting, 9:16."
+   },
+   {
+    "name": "number-card",
+    "template": "Minimalist graphic, bold text '{number}' on a pure {color} background, 9:16."
+   },
+   {
+    "name": "b-roll-bw",
+    "template": "Black and white video, documentary style, {behind_the_scenes_action}, professional lighting, 9:16."
+   }
+  ],
+  "qa_checklist": [
+   "前3秒是否出现了全屏数字卡片打断？",
+   "后半段蒙太奇是否有黑白与彩色镜头的交替？",
+   "单镜头时长是否有效控制在1.5秒以内？"
+  ],
+  "pitfalls": [
+   "口播光线过亮，导致起步缺乏悬念。",
+   "数字图卡停留时间过长，拖慢节奏。",
+   "黑白与彩色镜头的主题脱节，未形成互补。"
+  ]
+ },
+ "uncertainties": [
+  "确切的背景音乐风格（静音无法判定，仅靠视觉推测）。",
+  "画面完全是AI生成还是包含了部分实拍素材（毛发与动作极其自然）。"
+ ]
+}

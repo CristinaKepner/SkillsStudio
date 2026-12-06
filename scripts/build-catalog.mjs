@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TAXONOMY, STAGE_ZH } from './library/taxonomy.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(HERE, '..', 'resources');
@@ -21,7 +22,7 @@ const SOURCES = [
   { pack: 'craft', title: { zh: '工艺技能（构图 / 镜头 / 光照 / 材质 / 运动 / 时序 / 转场）', en: 'Craft skills (composition, camera, light, material, motion, timing, transitions)' }, dir: `${JZ}/libtv_batch4_analysis/skills/craft`, only: /^craft-/ },
   { pack: 'genre', title: { zh: '题材工作流（旅行 vlog、MV）', en: 'Genre workflows (travel vlog, music video)' }, dir: `${JZ}/libtv_batch4_analysis/skills`, only: /^(travel-vlog|music-video)$/ },
   { pack: 'genre-drafts', title: { zh: '题材技能草稿（13 个聚类）', en: 'Genre skill drafts (13 clusters)' }, dir: `${JZ}/libtv_batch4_analysis/skills/drafts`, only: /./ },
-  { pack: 'templates', title: { zh: '模板引擎（短视频模板迁移、叙事短片拉片）', en: 'Template engines (short-form restyle, narrative film breakdown)' }, dir: `${JZ}/higgsfield_replicate/skills`, only: /^(reel-restyle|narrative-film)$/ },
+  { pack: 'templates', title: { zh: '模板引擎（短视频模板迁移、叙事短片拉片）', en: 'Template engines (short-form restyle, narrative film breakdown)' }, dir: `${process.env.SSLAB_HF_DIR || `${JZ}/higgsfield_replicate`}/skills`, only: /^(reel-restyle|narrative-film)$/ },
   { pack: 'tools', title: { zh: '工具技能（技能推荐与安装）', en: 'Tool skills (skill advisor)' }, dir: `${JZ}/libtv_batch4_analysis/skills`, only: /^skill-advisor$/ },
 ];
 
@@ -251,9 +252,12 @@ function buildDirectorSkills(entries) {
 // Batch reverse-engineering results (scripts/batch-reverse.mjs) become a "reverse examples" pack:
 // one draft skill per reference video, with its template card. No media is copied.
 // Skills distilled from those batches (scripts/batch-distill.mjs) become a "distilled" pack.
-const DATASET_ZH = { 'higgsfield-presets': '爆款短视频', 'higgsfield-films': 'AI 叙事短片', libtv: '赛事作品' };
+const DATASET_ZH = { 'higgsfield-presets': '爆款短视频', 'higgsfield-films': 'AI 叙事短片', libtv: '赛事作品', atlas: 'Seedance 示例视频', youmind: '社区 Seedance 视频' };
+// The skill-library workspace (scripts/library/*): reverse runs, open-source skills, distilled
+// skills, labels and previews. SSLAB_BATCH_DIR still works for an older batch folder.
+const LIBRARY = process.env.SSLAB_LIBRARY_DIR || path.resolve(HERE, '..', '..', 'skillslab_library');
 function buildFromBatch(entries, packs) {
-  const dir = process.env.SSLAB_BATCH_DIR;
+  const dir = process.env.SSLAB_BATCH_DIR || LIBRARY;
   if (!dir || !fs.existsSync(dir)) return;
   const runs = path.join(dir, 'runs');
   const used = new Set();
@@ -273,7 +277,8 @@ function buildFromBatch(entries, packs) {
       const out = path.join(OUT, 'skills', 'references', name);
       fs.mkdirSync(out, { recursive: true });
       const md = fs.readFileSync(draftPath, 'utf8').replace(/^name: .*$/m, `name: ${name}`);
-      fs.writeFileSync(path.join(out, 'SKILL.md'), cleanMarkdown(md));
+      const lic = item.meta && item.meta.license ? `\n\n## 来源\n\n逆向自一条${DATASET_ZH[ds] || '参考视频'}${/CC BY/.test(item.meta.license) ? `（素材许可：${item.meta.license}）` : ''}。只保留我们自己的拉片分析与可迁移做法，不含原视频、原提示词与作者信息。\n` : '';
+      fs.writeFileSync(path.join(out, 'SKILL.md'), cleanMarkdown(md) + lic);
       fs.writeFileSync(path.join(out, 'card.json'), JSON.stringify(card, null, 1));
       entries.push({ id: name, pack: 'references', name, path: `skills/references/${name}`, description: `${card.title}（逆向自一条${DATASET_ZH[ds] || '参考视频'}）：${card.one_line || ''}`.slice(0, 600), files: 2, installable: true, dataset: ds });
       n++;
@@ -293,6 +298,71 @@ function buildFromBatch(entries, packs) {
     }
   }
   if (m) packs.push({ id: 'distilled', title: { zh: `批量蒸馏（${m} 个）`, en: `Distilled from batches (${m})` } });
+}
+
+// Open-source techniques (scripts/library/oss-extract.mjs): our rewrites of permissively licensed
+// prompting guides. Each SKILL.md already carries its repo and license; THIRD_PARTY.md lists them.
+function buildOss(entries, packs) {
+  const dir = path.join(LIBRARY, 'oss');
+  if (!fs.existsSync(dir)) return;
+  const repos = new Map();
+  let n = 0;
+  for (const name of fs.readdirSync(dir).sort()) {
+    const src = path.join(dir, name);
+    if (name.startsWith('_') || !fs.existsSync(path.join(src, 'SKILL.md'))) continue;
+    const dst = path.join(OUT, 'skills', 'oss', name);
+    fs.mkdirSync(dst, { recursive: true });
+    fs.writeFileSync(path.join(dst, 'SKILL.md'), scrubString(fs.readFileSync(path.join(src, 'SKILL.md'), 'utf8')));
+    let meta = {};
+    try { meta = JSON.parse(fs.readFileSync(path.join(src, 'skill.json'), 'utf8')); } catch {}
+    for (const p of meta.provenance || []) repos.set(p.repo, p.license);
+    const fm = frontmatter(fs.readFileSync(path.join(dst, 'SKILL.md'), 'utf8'));
+    entries.push({ id: `oss-${name}`, pack: 'oss', name, path: `skills/oss/${name}`, description: fm.description || '', files: 1, installable: true, kind: meta.kind || null, sources: (meta.provenance || []).map((p) => p.repo) });
+    n++;
+  }
+  if (!n) return;
+  packs.push({ id: 'oss', title: { zh: `开源技法（${n} 个）`, en: `Open-source techniques (${n})` } });
+  const lines = ['# Third-party sources of the open-source techniques pack', '', 'Each skill in skills/oss is our own rewrite of a technique described in one of these repositories; no prompt text is copied. Attribution as their licenses require:', ''];
+  for (const [repo, lic] of [...repos].sort()) lines.push(`- https://github.com/${repo} — ${lic}`);
+  fs.writeFileSync(path.join(OUT, 'skills', 'oss', 'THIRD_PARTY.md'), lines.join('\n') + '\n');
+}
+
+// Labels (scripts/library/classify.mjs) and previews (scripts/library/previews.mjs) are keyed by
+// entry id. Previews are copied as small files: previews/<id>.jpg and previews/<id>.mp4.
+function attachLabelsAndPreviews(entries) {
+  let labels = {};
+  try { labels = JSON.parse(fs.readFileSync(path.join(LIBRARY, 'labels', 'labels.json'), 'utf8')); } catch {}
+  const pdir = path.join(OUT, 'previews');
+  fs.rmSync(pdir, { recursive: true, force: true });
+  fs.mkdirSync(pdir, { recursive: true });
+  const n = { images: 0, videos: 0, labelled: 0 };
+  for (const e of entries) {
+    const l = labels[e.id];
+    if (l) {
+      Object.assign(e, { title: l.title, blurb: l.blurb, labels: l.labels, level: l.level });
+      n.labelled++;
+    }
+    const src = path.join(LIBRARY, 'previews', e.id);
+    const safe = e.id.replace(/[^a-z0-9_-]/gi, '_');
+    const preview = {};
+    if (fs.existsSync(path.join(src, 'poster.jpg'))) {
+      fs.copyFileSync(path.join(src, 'poster.jpg'), path.join(pdir, `${safe}.jpg`));
+      preview.image = `previews/${safe}.jpg`;
+      n.images++;
+    }
+    if (fs.existsSync(path.join(src, 'preview.mp4'))) {
+      fs.copyFileSync(path.join(src, 'preview.mp4'), path.join(pdir, `${safe}.mp4`));
+      preview.video = `previews/${safe}.mp4`;
+      n.videos++;
+    }
+    try {
+      const spec = JSON.parse(fs.readFileSync(path.join(src, 'spec.json'), 'utf8'));
+      preview.ratio = spec.ratio;
+      preview.generated = true;
+    } catch {}
+    if (preview.image) e.preview = preview;
+  }
+  return n;
 }
 
 function main() {
@@ -321,9 +391,12 @@ function main() {
   packs.push({ id: 'playbook', title: { zh: '导演手册（149 条规则）', en: 'Director playbook (149 rules)' } });
   buildPlaybook(entries);
   buildFromBatch(entries, packs);
+  buildOss(entries, packs);
   const nd = buildDirectorSkills(entries);
   if (nd) packs.push({ id: 'director', title: { zh: `导演技能（${nd} 条，可单独安装）`, en: `Director skills (${nd}, install one at a time)` } });
-  const catalog = { schema: 'sslab.catalog/1', built: new Date().toISOString().slice(0, 10), packs, skills: entries };
+  const np = attachLabelsAndPreviews(entries);
+  const catalog = { schema: 'sslab.catalog/2', built: new Date().toISOString().slice(0, 10), packs, taxonomy: TAXONOMY, stageNames: STAGE_ZH, skills: entries };
+  console.log(`previews: ${np.images} stills, ${np.videos} videos; labels: ${np.labelled}/${entries.length}`);
   fs.writeFileSync(path.join(OUT, 'catalog.json'), JSON.stringify(catalog, null, 2));
   console.log(`catalog: ${entries.length} skills in ${packs.length} packs; files ${stats.files}, dropped keys ${stats.droppedKeys}, dropped quote lines ${stats.droppedLines}, scrubbed strings ${stats.scrubbed}`);
 }

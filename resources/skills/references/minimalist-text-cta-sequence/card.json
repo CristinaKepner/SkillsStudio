@@ -1,0 +1,127 @@
+{
+ "title": "极简高转化CTA字卡序列",
+ "one_line": "通过高对比度的极简纯文本字卡配合明确的指令，引导观众评论并向长视频平台引流。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 6.2,
+  "shot_count": 2,
+  "pace": "慢速，约10次剪辑/分钟"
+ },
+ "hook": "画面瞬间跳切至纯色背景与超大粗体字，用极简的视觉反差打破常规视频画面，强制集中注意力。",
+ "structure": [
+  "跨平台引流指示",
+  "评论区互动指令"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 41.8,
+   "end_s": 44.71,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "在浅色背景上显示黑色的超粗体文本'FULL BREAKDOWN ON YOUTUBE'，并带有一个红色的YouTube图标。",
+   "lighting": "平面无光影的纯色背景",
+   "transition_in": "open",
+   "purpose": "明确告知观众去哪里可以观看完整版或深度内容。",
+   "reconstruction_prompt": "Solid light grey background. Heavy bold sans-serif text in black reading 'FULL BREAKDOWN' on the first line, 'ON YOUTUBE' on the second line with a red YouTube play button icon next to it. Centered, taking up the middle third of a 9:16 vertical frame."
+  },
+  {
+   "idx": 2,
+   "start_s": 44.71,
+   "end_s": 48,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "背景切换为黑色，显示白色的超粗体文本'COMMENT [KEYWORD] FOR THE LINK'。",
+   "lighting": "平面无光影的纯色背景",
+   "transition_in": "cut",
+   "purpose": "提供低门槛的互动方式（评论特定词），便于利用自动化工具（如ManyChat）发放链接，推高互动率。",
+   "reconstruction_prompt": "Solid black background. Heavy bold sans-serif text in white reading 'COMMENT \"ZACK\"' on the first line, 'FOR THE LINK' on the second line. Centered, taking up the middle third of a 9:16 vertical frame."
+  }
+ ],
+ "style": {
+  "palette": "黑、白极简对比色，辅以平台标志性的单点亮色（如YouTube红）。",
+  "lighting": "纯色扁平化设计，无三维光影。",
+  "lens_and_texture": "干净锐利的矢量排版风格，无噪点或复古滤镜。",
+  "graphics_and_text": "居中排版，超大且紧凑的无衬线粗体字（如Helvetica Black或Impact），全大写，字间距较小，占满屏幕核心宽度。"
+ },
+ "sound_guess": "极有可能配合了充满激情的口播（Voiceover）逐字或逐句朗读字卡内容，字卡切换时可能伴有低沉的音效（如Swoosh或Whoosh）以增强打击感。",
+ "techniques": [
+  {
+   "name": "高反差黑白字卡切换",
+   "how": "1. 准备两段CTA文案，第一段为去向（如：看完整版去YT），第二段为行动（如：评论XX获取链接）。\n2. 第一张字卡使用浅色背景配深色文字；第二张字卡使用深色背景配浅色文字。\n3. 在剪辑软件中硬切这两张字卡，利用瞬间的明暗反差刺激视觉。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "极简指令型排版",
+   "how": "1. 弃用任何复杂的背景或花哨的动画。\n2. 选择最粗的无衬线字体，字号调整到几乎顶住屏幕左右边缘（留出安全区即可）。\n3. 将长句截断为2-3行，每行仅保留最核心的动词或名词（如COMMENT, FULL BREAKDOWN）。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "CapCut",
+   "Premiere Pro",
+   "After Effects"
+  ],
+  "pipeline": "无需AI生成，完全是在常规剪辑软件中利用文本工具（Text Tool）和图形层（Solid layers）排版完成的硬切序列。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定视频结尾的转化目标：向哪里引流，以及用户需要回复什么关键词。",
+  "在剪辑软件中创建一明一暗两个纯色背景图层（例如浅灰底与纯黑底）。",
+  "在第一个背景上输入引流提示文案（如“完整教程在B站”），使用超特粗字体居中排版，如果有平台Logo可作点缀。",
+  "在第二个背景上输入互动指令（如“评论【指令】获取链接”），同样顶格粗体居中。",
+  "录制两句话的口播音频，并在软件中将音频与两张字卡的切换点精确对齐。",
+  "配置好社交媒体的自动回复机器人（如ManyChat等），以便承接互动。"
+ ],
+ "skill_draft": {
+  "name": "minimalist-text-cta-sequence",
+  "description": "设计一套适用于短视频结尾的高转化率极简文字卡片，通过强反差背景跳切和超大粗体字，引导观众评论并触发自动化链接回复。",
+  "when_to_use": [
+   "视频需要一个强有力的结尾呼吁（CTA）",
+   "希望通过评论特定关键词来发放资料或链接",
+   "需要为主账号或长视频平台引流时"
+  ],
+  "inputs": [
+   "引流目的地 (如YouTube, B站, 公众号)",
+   "交付的具体价值 (如完整版, 模板库, 拆解)",
+   "评论区触发关键词 (如ZACK, 资料, LINK)"
+  ],
+  "workflow": [
+   "1. 分析输入参数，构建两步走策略：首先告知去哪里看【交付的具体价值】，其次告知在此处如何获取链接。",
+   "2. 生成第一屏画面文案配置：设定为浅色背景+深色字体，文案强调【交付的具体价值】与【引流目的地】。",
+   "3. 生成第二屏画面文案配置：设定为深色背景+浅色字体，文案强调执行动作“评论【触发关键词】以获取链接”。",
+   "4. 制定视觉排版规范：要求使用全大写/超大粗体/无衬线字体，字间距紧凑，分行排列，居中对齐占满重心区域。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "cta_copy_generation",
+    "template": "Create a punchy, 2-part textual CTA for a short video. Part 1 informs the viewer where to find the {value_prop} on {destination}. Part 2 asks them to comment '{keyword}' to get the link directly. Format the text to be split into 2-3 lines per part, using only essential uppercase words (max 4 words per line) suitable for massive, bold fonts on screen."
+   }
+  ],
+  "qa_checklist": [
+   "文案是否足够简短，能够以超大字号完整显示在9:16屏幕的中间？",
+   "两步指令是否分为明暗对比的两张卡片？",
+   "触发词（keyword）是否醒目且容易输入？"
+  ],
+  "pitfalls": [
+   "在一屏内塞入过多的文字，导致不得不缩小字号，失去视觉冲击力。",
+   "选用了花哨的字体或添加了复杂的背景动画，分散了观众对CTA指令的注意力。",
+   "触发关键词设置得太复杂或容易拼写错误，导致自动回复无法触发。"
+  ]
+ },
+ "uncertainties": [
+  "无法确定字卡切换时是否有细微的动画（如缓慢放大或弹性缩放），由于是关键帧分析，看起来像是硬切（Hard Cut）。",
+  "因为音频无法听见，不确定背景是否带有能增加紧张感的环境音效或鼓点节拍。"
+ ]
+}

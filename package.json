@@ -1,8 +1,8 @@
 {
   "name": "skillslab-studio",
   "productName": "SkillsLab Studio",
-  "version": "0.3.0",
-  "description": "Find AI-video techniques on X with a Claude browser agent, reverse-engineer them into template cards, and distill the ones you like into installable Claude skills.",
+  "version": "0.4.0-beta.1",
+  "description": "Find AI-video techniques, reverse-engineer them into template cards, distil them into installable skills with generated previews, and combine videos and skills in a Lab that plans and generates films with dialogue, SFX and music.",
   "main": "src/main/main.mjs",
   "type": "module",
   "license": "MIT",
@@ -12,7 +12,13 @@
     "build:catalog": "node scripts/build-catalog.mjs",
     "dist:mac": "electron-builder --mac --publish never",
     "selftest": "SKILLSLAB_SELFTEST=$PWD/tests/electron-selftest.mjs electron .",
-    "dist:mac:universal": "electron-builder --mac --universal --publish never"
+    "dist:mac:universal": "electron-builder --mac --universal --publish never",
+    "lib:ingest": "node scripts/library/ingest.mjs --download",
+    "lib:reverse": "node scripts/batch-reverse.mjs --manifest $SSLAB_LIBRARY_DIR/sources/reverse-manifest.jsonl --out $SSLAB_LIBRARY_DIR/runs",
+    "lib:oss": "node scripts/library/oss-extract.mjs",
+    "lib:distill": "node scripts/library/distill-clusters.mjs",
+    "lib:classify": "node scripts/library/classify.mjs",
+    "lib:previews": "node scripts/library/previews.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

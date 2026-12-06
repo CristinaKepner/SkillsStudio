@@ -21,6 +21,13 @@ Paste a link, drop a video, or say what you want to learn. Get back a <code>SKIL
 
 That is the whole app. Everything else sits in [developer mode](#developer-mode).
 
+## Skill library and Lab
+
+- **Library**: 400+ video-generation skills, reverse-engineered from Higgsfield, LibTV competition entries and open-source Seedance videos, distilled per technique cluster, rewritten from open-source prompting guides (MIT / CC BY 4.0, see `resources/skills/oss/THIRD_PARTY.md`), plus director and craft rules. Every skill has an AI-generated preview still or a preview clip with sound, and filters by use, craft, look and pipeline.
+- **Lab**: pick a few videos and skills as a recipe (each lends its structure, camera, lighting, sound or look). The director agent plans direction, shots, camera, lighting and sound (dialogue, SFX, BGM), generates references, keyframes and clips with native audio, makes the BGM separately, and cuts the film: transitions, BGM ducked under speech, loudness normalised. Every cell of the shot list is editable; any step can branch into a new experiment. Paid generation runs only when you press a button.
+
+Pipeline and storage: [docs/SKILL_LIBRARY.md](docs/SKILL_LIBRARY.md).
+
 ## Install
 
 1. Download the `.dmg` for your chip from [Releases](../../releases/latest) and drag the app to Applications. The build is not notarised yet, so run this once:
@@ -29,7 +36,7 @@ That is the whole app. Everything else sits in [developer mode](#developer-mode)
    xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
    ```
 
-2. Open it and paste an Anthropic API key. It is stored in the macOS keychain. `ant auth login` or `ANTHROPIC_API_KEY` work too. For segment screening, add an OpenAI-compatible endpoint that accepts video (Settings → Segment screening); without one, videos are analysed whole.
+2. Open it, pick a model provider (MossHub, Anthropic, OpenAI-compatible or Gemini) and paste a key; it is stored in the system keychain. With a model gateway such as MossHub, enter its /v1 address once under Settings → Generation and the same key also drives image, video and sound generation in the Lab; with another provider add a gateway key there. X scouting needs Anthropic. `ant auth login` or `ANTHROPIC_API_KEY` work too. For segment screening, add an OpenAI-compatible endpoint that accepts video (Settings → Segment screening); without one, videos are analysed whole.
 3. Optional: `brew install yt-dlp` for YouTube and Bilibili links. ffmpeg ships with the app.
 
 From source, on any platform: `git clone https://github.com/jjjzzzjjj/skillslab-studio && cd skillslab-studio && npm install && npm start`.

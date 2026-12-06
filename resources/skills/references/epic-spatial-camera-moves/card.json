@@ -1,0 +1,149 @@
+{
+ "title": "盛唐大空间运镜与视觉一致性",
+ "one_line": "通过大范围平滑运镜、前景遮挡与统一的暖调灯火，展现宏伟古风奇观与空间纵深。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 23.2,
+  "shot_count": 3,
+  "pace": "舒缓大气，长镜头调度，约7.5刀/分钟"
+ },
+ "hook": "镜头贴近水面莲花灯穿行，借红色纱幔前景遮挡平滑过渡至人物回眸，代入感极强。",
+ "structure": [
+  "环境铺垫与人物引出",
+  "空间后退展现宏大体量",
+  "高空环绕推向奇观高潮"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 20,
+   "end_s": 28,
+   "shot_size": "WS to CU",
+   "angle": "eye level",
+   "camera_move": "push in and pan",
+   "subject_action": "镜头越过河面花灯，穿过前景纱幔，定格于持杯轻笑的唐代仕女。",
+   "lighting": "暖橘色灯笼主光与冷蓝色月光补光，冷暖对比强烈。",
+   "transition_in": "open",
+   "purpose": "建立夜游场景，利用前景遮挡无缝引出核心人物。",
+   "reconstruction_prompt": "Nighttime ancient Chinese city, tracking shot over a river with glowing lotus lanterns, moving past a red silk foreground curtain to reveal a beautiful Tang dynasty woman smiling with a cup, warm lantern lighting, cinematic cool moonlight."
+  },
+  {
+   "idx": 2,
+   "start_s": 36,
+   "end_s": 43.2,
+   "shot_size": "MS to EWS",
+   "angle": "low to eye level",
+   "camera_move": "fast pull out",
+   "subject_action": "舞女在桥上挥舞水袖，镜头快速向后上方拉远，展现庞大环形多层建筑全貌。",
+   "lighting": "全局金黄色调，顶部带有强烈的体积光（耶稣光）投射。",
+   "transition_in": "cut",
+   "purpose": "制造视觉冲击，通过极端的由近及远运镜展现建筑的宏大体量。",
+   "reconstruction_prompt": "Fast zoom out, starting from Tang dynasty dancers in flowing silk dresses, pulling back to reveal a massive multi-tiered circular ancient Chinese wooden architecture, glorious golden god rays, hundreds of glowing lanterns, epic scale."
+  },
+  {
+   "idx": 3,
+   "start_s": 72,
+   "end_s": 80,
+   "shot_size": "WS to MCU",
+   "angle": "high",
+   "camera_move": "orbit",
+   "subject_action": "女子坐在高空花朵秋千上，镜头绕其360度环绕，背景满天烟花与孔明灯。",
+   "lighting": "高对比度，城市暖光映衬深蓝夜空。",
+   "transition_in": "cut",
+   "purpose": "结合高空危险感与绝美夜景，将情绪推至高潮。",
+   "reconstruction_prompt": "High altitude shot, camera orbits around a beautiful Tang dynasty woman on a floral swing, floating above an ancient glowing Chinese city at night, fireworks and flying lanterns in the deep blue sky, dramatic warm city lights."
+  }
+ ],
+ "style": {
+  "palette": "红金暖调为主，深蓝/青色夜空为辅（经典冷暖互补色）。",
+  "lighting": "强光源属性，大量灯笼点光源与丁达尔效应体积光。",
+  "lens_and_texture": "画面干净细腻，近景具有浅景深，布料与光影质感逼真。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "气势恢宏且空灵的国风交响配乐，辅以缓慢诗意的女声旁白（基于文本推测）。",
+ "techniques": [
+  {
+   "name": "前景遮挡转场运镜 (Foreground Wipe)",
+   "how": "1. 生成带明确前景（如布料、柱子）的基础图像。2. 提示词中强制指定“穿过前景（move past foreground）”。3. 利用AI视频生成的物理延展性完成遮挡后的视觉替换。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "大范围退移展现体量 (Mega Pull-Out)",
+   "how": "1. 构图以人物或局部细节居中。2. 使用支持大幅度运动的AI模型（如Kling），输入“fast zoom out, reveal massive scale”指令。3. 确保背景具有分层嵌套的建筑结构以体现纵深。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "高空环绕奇观 (High-Altitude Orbit)",
+   "how": "1. 设定主体悬空于庞大背景之上（如山顶、天空）。2. 视频生成时指定“360 orbit around subject”或配合相机控制笔刷。3. 增加粒子特效（烟花、孔明灯）丰富空间动态。",
+   "evidence_shots": [
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Kling",
+   "CapCut"
+  ],
+  "pipeline": "Midjourney生成高质感一致性首尾帧 -> 导入Kling（或类似支持大动态长镜头的模型）进行图生视频并添加运镜提示词 -> 延长至8秒 -> 剪映拼接并配乐。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定新主题（如赛博朋克都市、奇幻精灵森林），规划由微观至宏观的镜头结构。",
+  "使用MJ生成首帧：需包含明显的前景层、中景主体与深远背景。",
+  "在视频大模型中分别使用穿梭（push in）、拉远（pull out）和环绕（orbit）指令生成5-8秒的长镜头。",
+  "剪辑时保留运镜最流畅的中间段，配以宏大慢节奏音乐进行卡点踩音。"
+ ],
+ "skill_draft": {
+  "name": "epic-spatial-camera-moves",
+  "description": "生成具有极强空间纵深感与大运镜（穿透、后撤、环绕）的史诗级视频片段，适用于宏大场景与奇观展示。当用户要求“展现宏大体量”或“震撼的长镜头”时触发。",
+  "when_to_use": [
+   "需要展现建筑/环境巨大尺度的震撼感时",
+   "需要通过流畅长镜头提升视频大片感时"
+  ],
+  "inputs": [
+   "subject",
+   "environment",
+   "camera_move",
+   "lighting_style"
+  ],
+  "workflow": [
+   "解析用户需求，拆分前景、中景（主体）和远景。",
+   "选择合适的大空间运镜策略（拉宽、穿透、环绕）。",
+   "组装提示词，强调尺度感、光影对比与镜头运动的连贯性。",
+   "要求视频生成模型输出5秒以上的时长以确保运镜充分展开。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "空间后撤展现宏大",
+    "template": "Fast zoom out, starting from {subject} in the foreground, pulling back rapidly to reveal a massive {environment}, {lighting_style}, cinematic, epic scale, high detail."
+   },
+   {
+    "name": "高空环绕",
+    "template": "High altitude shot, camera 360 orbits around {subject}, floating above a vast {environment}, dynamic background elements, {lighting_style}, dramatic perspective."
+   }
+  ],
+  "qa_checklist": [
+   "运镜是否流畅且具有明显的空间位移？",
+   "后撤或环绕时主体是否发生严重的形变崩坏？",
+   "背景是否展现了足够的纵深与宏大感？"
+  ],
+  "pitfalls": [
+   "AI在大幅度后撤时容易失去对主体的焦点，导致主体模糊或变异。",
+   "提示词缺乏前景设定会导致运镜显得平庸，缺乏参照物。"
+  ]
+ },
+ "uncertainties": [
+  "具体的音频配乐和旁白音色（音频为静音数据）。",
+  "确切的视频生成模型版本（长运镜极佳，疑似Kling 1.0或Minimax）。",
+  "部分复杂运镜（如前景遮挡）是否通过了关键帧首尾插帧或AE辅助合成。"
+ ]
+}

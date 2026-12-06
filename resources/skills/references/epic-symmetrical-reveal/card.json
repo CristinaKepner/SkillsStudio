@@ -1,0 +1,110 @@
+{
+ "title": "对称史诗构图与局部动态浮现",
+ "one_line": "通过对称构图、缓慢推进运镜与局部发光元素的动态浮现，营造宏大的神话史诗感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 8,
+  "shot_count": 1,
+  "pace": "缓慢平稳，无剪辑"
+ },
+ "hook": "巨龟背负山峰与巨蛇的宏大对称构图瞬间抓住眼球。",
+ "structure": [
+  "展示宏大对峙场景",
+  "左侧浮现发光金罐",
+  "右侧浮现暗色陶罐"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 4,
+   "end_s": 12,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "两队人马拉扯巨蛇，海浪翻涌；画面左前方的海水中浮现出一个发光的金罐，随后右前方浮现出一个冒着黑气的暗罐。",
+   "lighting": "高对比度，强烈的顶光/逆光，云层透出的神圣光束（丁达尔效应）。",
+   "transition_in": "open",
+   "purpose": "展现神话高潮瞬间及关键道具的诞生过程。",
+   "reconstruction_prompt": "Symmetrical wide shot, epic fantasy. A giant mountain on a massive turtle shell in the ocean. A colossal snake wraps the mountain. Two groups of warriors pull the snake from opposite sides. Crashing waves. Dramatic lighting, sunrays through dark clouds. Slow camera push in. A glowing golden pot emerges from water on the left, a dark pot emerges on the right."
+  }
+ ],
+ "style": {
+  "palette": "暗调背景，冷灰色海水，金黄色强光对比。",
+  "lighting": "戏剧性自然光，神圣光束，局部特效发光。",
+  "lens_and_texture": "广角镜头，电影级画质，水波纹与岩石细节丰富。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "猜测配有宏大的管弦乐、低沉号角声及海浪翻滚的环境音效（基于画面氛围推断）。",
+ "techniques": [
+  {
+   "name": "对称构图与局部元素演变",
+   "how": "1. 提示词中强调对称构图与中心巨物。2. 设置推镜头（Push in）增强沉浸感。3. 利用视频模型的动态控制，让特定物品（如发光罐子）在前景左右依次浮现。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Seedance"
+  ],
+  "pipeline": "先用 Midjourney 或类似模型生成高品质对称构图静态图，再导入 Seedance 进行图生视频，并添加运镜与局部动态提示词。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "构思一个具有对称性和对立冲突的史诗场景。",
+  "撰写提示词生成静态图像，确保中心有视觉焦点，两侧平衡，预留前景空间。",
+  "将图像导入视频生成工具（如 Seedance）。",
+  "设置平稳的推进（Push in）运镜。",
+  "在提示词中描述前景海浪的翻涌以及左右两侧物品的依次浮现。"
+ ],
+ "skill_draft": {
+  "name": "epic-symmetrical-reveal",
+  "description": "生成对称构图的宏大史诗场景，并在缓慢推进中使局部关键物品依次从前景浮现，适用于神话或奇幻题材展示。",
+  "when_to_use": [
+   "展示宏大对峙场景",
+   "表现史诗感和神圣感",
+   "画面中需要戏剧性地出现新元素"
+  ],
+  "inputs": [
+   "中心主体",
+   "两侧对峙元素",
+   "环境与光影",
+   "左侧浮现物",
+   "右侧浮现物"
+  ],
+  "workflow": [
+   "构建包含中心巨型主体和两侧对立元素的对称构图提示词，设定史诗级光影。",
+   "生成静态参考图，检查构图平衡及前景空间。",
+   "使用图生视频模型，设定轻微推进运镜。",
+   "添加前景动态演变提示，使物品依次浮现。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "静态图生成",
+    "template": "Cinematic wide shot, fantasy epic. {中心主体} in the center, surrounded by {环境与光影}. On the left and right, {两侧对峙元素} are engaged in struggle. Symmetrical composition. Dramatic lighting, hyper-realistic, 8k."
+   },
+   {
+    "name": "视频生成",
+    "template": "Slow camera push in. {环境与光影} moving naturally. In the foreground, a {左侧浮现物} emerges from the surface on the left, followed by a {右侧浮现物} emerging on the right."
+   }
+  ],
+  "qa_checklist": [
+   "构图是否严格对称",
+   "主体是否具史诗感",
+   "运镜是否平稳",
+   "前景物品是否成功浮现并带光效"
+  ],
+  "pitfalls": [
+   "画面过度拥挤失去重点",
+   "两侧动作幅度过大破坏对称",
+   "浮现物品与环境融合度差"
+  ]
+ },
+ "uncertainties": [
+  "不确定前景宝物是模型一次性自然生成还是后期合成的。",
+  "无音频，无法确认实际音效配合情况。"
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "title": "超现实仙侠科幻无缝转场",
+ "one_line": "通过一致的向前运镜实现雪山到都市的时空转场，并用满屏飞剑形成视觉透视线营造奇观。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 8.85,
+  "shot_count": 4,
+  "pace": "中速，约27剪/分钟"
+ },
+ "hook": "冷峻的航拍雪山视角迅速向前推进，配合阴沉压抑的云层建立神秘宏大的开场。",
+ "structure": [
+  "场景建立 (雪山)",
+  "无缝转场 (赛博都市)",
+  "主体爆发 (人物引剑)",
+  "奇观定格 (剑指都市)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 3.15,
+   "end_s": 5.48,
+   "shot_size": "WS",
+   "angle": "high",
+   "camera_move": "push in",
+   "subject_action": "航拍视角下，云层压顶，镜头持续飞过连绵的雪山。",
+   "lighting": "冷峻暗蓝调，阴郁高对比度。",
+   "transition_in": "open",
+   "purpose": "建立开阔神秘的环境，为后续转场提供动势。",
+   "reconstruction_prompt": "Aerial shot, pushing forward over snow-capped mountains, dark cloudy sky, cinematic lighting, epic scale, 8k."
+  },
+  {
+   "idx": 2,
+   "start_s": 5.48,
+   "end_s": 7.15,
+   "shot_size": "WS",
+   "angle": "high",
+   "camera_move": "push in",
+   "subject_action": "镜头延续向前的动势，画面变为现代都市夜景，天空垂直悬浮/落下发光的光束与剑影。",
+   "lighting": "赛博冷蓝调，点缀城市霓虹光。",
+   "transition_in": "cut",
+   "purpose": "完成时空转换，利用一致的运镜掩盖硬切，引入科幻元素。",
+   "reconstruction_prompt": "Aerial forward push, modern cyberpunk city at night, glowing vertical light beams falling from the dark sky, cinematic, 8k."
+  },
+  {
+   "idx": 3,
+   "start_s": 7.15,
+   "end_s": 8.78,
+   "shot_size": "MS",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "黑衣墨镜男子向前指，无数飞剑从他身后爆发式地向前飞射。",
+   "lighting": "高光从背景打入，突出主体轮廓，冷色调。",
+   "transition_in": "cut",
+   "purpose": "引入主体人物与动作高潮，交代特效（飞剑）的来源。",
+   "reconstruction_prompt": "Medium shot, low angle, a stylish man in black trench coat and sunglasses pointing forward, thousands of flying swords shooting forward from behind him, snow mountains background, dramatic lighting."
+  },
+  {
+   "idx": 4,
+   "start_s": 8.78,
+   "end_s": 12,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子背影站在雪山巅俯视现代都市，漫天飞剑形成透视线指向城市中心，天空降下耶稣光。",
+   "lighting": "史诗级高对比度，强烈的丁达尔效应(耶稣光)。",
+   "transition_in": "cut",
+   "purpose": "融合前三个镜头的元素（人物、雪山、都市、飞剑），打造终极视觉奇观定格。",
+   "reconstruction_prompt": "Wide shot, behind the character, a man standing on a snowy peak looking down at a modern city, thousands of glowing swords forming a vortex pointing towards the city center, majestic god rays breaking through dark clouds, epic surreal composition."
+  }
+ ],
+ "style": {
+  "palette": "冷色调为主，暗青蓝与灰白形成强烈对比。",
+  "lighting": "极具戏剧性的高对比度布光，带有强烈的丁达尔效应（耶稣光）。",
+  "lens_and_texture": "广角镜头增强空间纵深，CG电影级质感，微量动态模糊。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "原片无声。推测适合搭配史诗交响乐(Epic Orchestral)，在转场和万剑齐发时加入呼啸声(Whoosh)和金属摩擦音效。",
+ "techniques": [
+  {
+   "name": "穿透式动势转场",
+   "how": "保持前后两个镜头（如雪山、都市）具有完全一致的向前推进速度与居中构图，在剪辑时直接硬切，利用视觉惯性形成穿越时空的错觉。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "透视线引导奇观构图",
+   "how": "将满屏的飞行物体（如飞剑）按放射状排列，其运动轨迹与朝向形成强烈的透视线，指向画面中心的焦点（都市地标），结合背影构图提升史诗感。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Kling",
+   "Runway Gen-3"
+  ],
+  "pipeline": "Midjourney生成四张风格一致的高质量关键帧 -> 导入AI视频工具生成动态运镜（指定持续推进或特效发射方向） -> 剪辑软件拼接转场。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "设定主题，选择两个反差强烈但色调可统一的场景（如荒漠与未来星港）。",
+  "使用AI绘图工具生成场景A与场景B的广角全景图，以及带有主体和满屏特效粒子（如飞船、魔法阵）的中景与背影图。",
+  "用AI视频工具生成运镜：对场景图使用“持续向前推进”提示词；对人物图使用“特效向前发射”提示词。",
+  "在剪辑软件中按“场景A推进 -> 场景B推进 -> 人物正脸爆发 -> 人物背影奇观”顺序排列镜头。",
+  "在场景A和B之间匹配运镜速度并硬切，添加宏大配乐与音效增强冲击力。"
+ ],
+ "skill_draft": {
+  "name": "surreal-spectacle-transition",
+  "description": "创建一个带有穿透式时空转场和满屏粒子飞射特效的超现实视觉奇观序列。适用于表现震撼时空交错或主角释放大招的史诗感场景。",
+  "when_to_use": [
+   "需要制作震撼的视觉奇观",
+   "展现时空穿梭或大招释放",
+   "结合两种截然不同的场景风格"
+  ],
+  "inputs": [
+   "场景A描述 (如：雪山)",
+   "场景B描述 (如：现代都市)",
+   "特效元素 (如：飞剑)",
+   "主角描述"
+  ],
+  "workflow": [
+   "生成场景A的航拍推进镜头，建立开阔视野。",
+   "生成场景B的同机位、同方向推进镜头，保持构图动势一致以实现无缝转场。",
+   "生成主角正面的中景镜头，配合强烈的特效元素向前发射动作。",
+   "生成主角背影的全景镜头，主角站在场景A的高处俯视场景B，特效元素形成透视引导线指向中心。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "shot1_push_A",
+    "template": "Aerial shot, pushing forward over {Scene_A}, dramatic lighting, epic scale, cinematic, 8k"
+   },
+   {
+    "name": "shot2_push_B",
+    "template": "Aerial shot, pushing forward over {Scene_B}, glowing {Effect_Element} falling from the sky, surreal, dark cinematic, 8k"
+   },
+   {
+    "name": "shot3_subject_action",
+    "template": "Medium low angle shot, {Subject_Description} pointing forward, thousands of {Effect_Element} shooting forward from the background of {Scene_A}, high contrast, dramatic"
+   },
+   {
+    "name": "shot4_spectacle",
+    "template": "Wide shot, behind the {Subject_Description} standing on a peak of {Scene_A} looking down at {Scene_B}, thousands of {Effect_Element} forming a vortex pointing towards the center, majestic god rays, epic surreal composition"
+   }
+  ],
+  "qa_checklist": [
+   "前两个镜头是否有连贯一致的向前推进运镜？",
+   "场景A与场景B是否形成了反差但色调统一？",
+   "特效元素是否构成了指向画面中心的视觉引导线？"
+  ],
+  "pitfalls": [
+   "前后镜头推进速度不一致，导致转场出现强烈的断裂感。",
+   "两组场景的色调完全不匹配，破坏了整体超现实氛围的沉浸感。",
+   "画面元素过多导致构图杂乱，没有视觉焦点。"
+  ]
+ },
+ "uncertainties": [
+  "原视频使用的具体AI视频模型（如Kling或Runway），因为各家模型对复杂群体特效（如万剑齐发）的生成一致性和形变控制表现不同。"
+ ]
+}

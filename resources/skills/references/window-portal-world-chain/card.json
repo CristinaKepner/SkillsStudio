@@ -1,0 +1,197 @@
+{
+ "title": "框景穿窗:一镜串起五个世界",
+ "one_line": "以车窗、水流、格窗这类\"框\"作为画中画入口,镜头持续前推穿过框体,用横向光流做遮罩,把五个互不相干的参考图世界串成一条不中断的旅程。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 16.83,
+  "shot_count": 2,
+  "pace": "极慢,约 7 剪/分钟;两个长镜头内部靠连续推镜与光流遮罩换景,基本没有硬切,节奏由推进速度而非剪辑点控制"
+ },
+ "hook": "前 3 秒:近乎全黑的列车车厢里唯一亮部是一扇圆角金属框车窗,窗外黄绿树林高速横掠并在玻璃上拖出横纹;镜头已经开始向窗框中心推进,观众立刻产生\"穿过去会到哪\"的预期。",
+ "structure": [
+  "暗场框景建立(车窗=唯一光源的画中画)",
+  "推进并穿过窗框,整帧被横向光流吞没",
+  "奇幻森林揭示:丁达尔光束+水面花瓣倒影",
+  "沿水面前推,水面纹理加速成为下一个转场介质",
+  "深海段落:半透明发光水母群与沉没石造遗迹",
+  "回到人造框景:八角格纹窗透进斜射光,室内逆光收尾"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 4.07,
+   "shot_size": "MS 起,推进到窗框 CU 直至满帧",
+   "angle": "眼平,正对车窗,近乎对称构图",
+   "camera_move": "缓慢推近(dolly in),末段加速穿过窗面",
+   "subject_action": "深色车厢内壁包裹一扇圆角金属框车窗,窗外黄绿色树林极速横掠,玻璃上留下横向拉丝;镜头持续向窗心推进,窗框边缘逐渐被推出画外,最后一帧整屏都是绿色横向光流。",
+   "lighting": "实用光逻辑:窗外高亮漫射日光为唯一光源,车厢内压到近黑,形成强剪影和大光比;整体偏黄绿冷调。",
+   "transition_in": "open",
+   "purpose": "建立\"框=入口\"的视觉语法,并用明确的前进矢量把观众推向转场点。",
+   "reconstruction_prompt": "Dark train carriage interior, the only visible element a rounded rectangular metal-framed window; yellow-green forest rushing past outside with heavy horizontal motion blur; slow dolly push toward the window centre until the frame edges leave the image and the whole frame fills with streaking green light; cinematic, high contrast, teal-amber grade, 35mm anamorphic look, shallow depth of field."
+  },
+  {
+   "idx": 2,
+   "start_s": 4.07,
+   "end_s": 16.83,
+   "shot_size": "EWS 起,逐渐降为 WS 与 CU 交替的滑行视角",
+   "angle": "低机位贴水面,平视水母群,末段略仰视窗洞",
+   "camera_move": "连续前推+滑行(glide/dolly),中段水流转场时短暂加速与翻滚",
+   "subject_action": "绿色光流散开,浮现奇幻森林:高耸树干间垂下数道体积光束,水面漂满粉红花瓣,镜头沿水面缓慢前推;水纹逐渐加速扭曲成流体隧道,镜头钻入水中转为深海:成片半透明发光水母悬停漂浮,更深处有沉没的石造遗迹;再一次水流冲刷后,切到昏暗厅堂——八角格纹窗透进一束斜射阳光,窗前一盆红花,前景是家具与栏杆的黑色剪影。",
+   "lighting": "三段光性:森林为强逆光体积光,暖金+青绿;深海为低照度青蓝环境光+水母自发光点光;室内为单束侧逆光,尘埃可见,暗部极深。",
+   "transition_in": "速度匹配的光流擦除(上一镜的横向拉丝直接变成本镜的水面纹理)",
+   "purpose": "在同一个长镜头里完成两次\"世界切换\",用连续运动掩盖跳变,同时给出森林—深海—室内三段色彩与尺度递进。",
+   "reconstruction_prompt": "Continuous forward glide: from a streaking green light tunnel resolving into an enchanted forest with god rays through tall trunks and pink petals floating on still water; water surface accelerates into a swirling liquid tunnel, camera plunges underwater to a deep-sea scene of translucent glowing jellyfish drifting above sunken stone ruins; a final wash of water reveals a dim hall where an octagonal lattice window casts a single slanted sunbeam on a potted red flower, furniture silhouettes in foreground; continuous single take, volumetric light, teal-orange grade."
+  }
+ ],
+ "style": {
+  "palette": "三色段落制:黄绿(车厢/森林) → 青蓝+荧光橙(深海) → 暖金与铅灰(室内);整体低饱和高对比,暗部压得很深,高光留一点过曝。",
+  "lighting": "全部逆光逻辑:光源永远在框的另一侧,主体多为剪影;靠体积光(丁达尔光束、水下光柱、窗洞斜光)承担画面层次,暗部占比 60% 以上。",
+  "lens_and_texture": "广角到标准焦段混合,轻微球面畸变与边缘暗角;运动模糊刻意夸张成横向拉丝,玻璃/水面有细腻雾面与色散;整体带胶片颗粒与轻微柔焦。",
+  "graphics_and_text": "none,画面内无字幕、无水印、无片头标题"
+ },
+ "sound_guess": "纯属推测(未听到):连续氛围音乐+电影感配乐,无明显人声;每次穿框/转场处配 whoosh 与低频下潜的 riser,深海段换成气泡与水压低频,末段收到单一环境音收尾。整体响度饱满(均值 -15 dB,峰值 -1.3 dB,全程无静音),说明音乐是垫满的连续铺底而非留白设计。",
+ "techniques": [
+  {
+   "name": "框景穿窗转场(portal transition)",
+   "how": "先给一个\"框\"(车窗、门洞、格窗、洞口)占据画面中央,周围留大面积暗部把框凸显成唯一亮部;然后让镜头沿垂直于框平面的方向匀速前推,推到框边被推出画外、画面只剩框内内容,再接下一个场景的第一帧作为同色/同运动方向的延续。关键是框内外的亮度差要在 2 档以上,且推进速度在穿过瞬间略加速。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "运动模糊遮罩换景",
+   "how": "在镜头内部把横向拉伸的模糊纹理(树影拉丝、水流、光带)做成一条\"幕布\":上个镜头结尾让画面 100% 被这种纹理填满,下个镜头开头用同方向同速度的纹理起手,再把纹理\"揭开\"露出新场景。观众的眼睛被运动方向带着走,不认为是切点。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "参考图分段锚定+连续镜头缝合",
+   "how": "把 5 张参考图各当作一个\"站点\",为每站写清三件事:入场介质(从什么纹理进入)、内部唯一运动(推/滑/升)、出场介质(从什么纹理离开)。相邻两站的出场介质与入场介质必须同色同向,这样即便图与图毫无关系,长镜头也能连贯。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "单一光性贯穿全片",
+   "how": "所有场景都用同一种光逻辑:主光来自画面深处或框外,主体多为剪影,层次全靠体积光。这样不同世界(森林/深海/室内)在观感上属于同一个宇宙,色彩可以变但光的方向和对比度不变。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "首尾同框的闭环结构",
+   "how": "开场用一个\"从暗处朝亮框内看\"的镜头,结尾再回到\"从暗室内朝窗口看\"的同构画面(同样是暗室内壁+亮框+一朵花/一簇光),形成出发与抵达的呼应,让抽象旅程有落点。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "速度驱动的节奏而非剪辑节奏",
+   "how": "全片只有极少的剪辑点,节奏由推进速度曲线控制:进入新世界时放慢,换世界前 6-10 帧加速。适合把\"慢\"变成期待感,而不是靠频繁切换制造刺激。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Seedance(即梦)系列视频生成",
+   "图像关键帧生成模型(如 Midjourney / Nano Banana 一类)"
+  ],
+  "pipeline": "先用 5 张参考图确定各\"世界\"的视觉基准;分别做图生视频(每个世界 4-8 秒),提示词里统一指定\"镜头持续前推\"和前一段的结束纹理作为起始帧;再用同一个运镜母题剪辑时用光流/甩镜过渡缝合,使段与段之间看起来像一条长镜头。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "定主题:选一个\"穿越 N 个世界\"的概念,并列出 N 个站点(如森林—深海—古厅—雪原—星空)。",
+  "为每站准备一张参考图,统一画幅、色调区间和光的方向;把其中一站的\"框\"(窗/门/洞口)确定为主入口。",
+  "给每一站写下三件事:入场介质、站内唯一运动、出场介质;并让相邻站的出场/入场介质同色同向。",
+  "用图像模型生成各站首帧,再用视频模型做图生视频,每条 4-8 秒,提示词固定\"持续前推、无剪辑、运动模糊\"。",
+  "对第一条额外生成一段\"从暗处推向框\"的开场镜头,末帧刻意做成满屏光流拉丝作为转场素材。",
+  "剪辑:按站序排列,在每处接缝叠加 4-8 帧同向模糊/光流过渡,让上一条的末帧纹理与下一条的首帧对齐。",
+  "调色:统一暗部与高光曲线,只让中间调换色,保证不同世界仍属同一\"宇宙\"。",
+  "音效:每个转场点放 whoosh+低频下潜,垫一条连续氛围音乐,不做静音留白。",
+  "出片前检查:每个接缝是否能在暂停时看出是两段素材;若能,加长模糊过渡并让两侧运动矢量更接近。"
+ ],
+ "skill_draft": {
+  "name": "window-portal-world-chain",
+  "description": "把多个互不相干的场景用\"框中框+持续前推+运动模糊擦除\"缝成一条看似不间断的长镜头。当用户要求\"穿过窗户/门/洞口进入不同世界\"、\"一条镜头串起 N 个场景\"、\"参考图驱动的一镜到底概念片\"、\"多个世界平滑转场\"或\"不用硬切做时空切换\"时使用。适用于品牌概念片、梦境/旅行串烧、产品多场景展示。",
+  "when_to_use": [
+   "用户提供多张风格不同的参考图,希望合成一支连贯短片",
+   "要求\"穿窗/穿门/钻入洞口\"进入另一个世界的转场",
+   "想要一镜到底的观感但实际由多段生成视频拼接",
+   "多场景品牌概念片需要统一的转场语法"
+  ],
+  "inputs": [
+   "N 个目标世界(站点)及其视觉描述",
+   "每个世界的一张参考图或首帧",
+   "主入口\"框\"的形态(车窗/门洞/格窗/洞口等)",
+   "画幅、时长与整体色调方向"
+  ],
+  "workflow": [
+   "1. 列出站点清单,为每站确定入场介质、站内唯一运动、出场介质。",
+   "2. 校验相邻站点的出场/入场介质同色同向,不满足则改其中一站的水面/雾/光带颜色。",
+   "3. 生成各站首帧图,统一画幅、光位与对比度。",
+   "4. 逐站图生视频,提示词统一写:持续前推、单镜头、无剪辑、强横向运动模糊。",
+   "5. 单独生成开场\"暗处推向亮框\"镜头,末帧做成满屏拉丝。",
+   "6. 剪辑对齐接缝:上段末帧纹理与下段首帧纹理方向、速度、颜色匹配,叠加 4-8 帧过渡。",
+   "7. 统一调色曲线,只改中间调色相,暗部与高光保持一致。",
+   "8. 铺连续音乐与转场 whoosh,检查暂停时接缝是否暴露。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "入口框镜头",
+    "template": "Dark enclosed interior, the only light source is a {frame_shape} {frame_object} in the centre of frame; outside it {departure_texture} rushes past with heavy horizontal motion blur. Slow dolly push toward the frame centre until the frame edges exit the image and the whole picture fills with streaking {texture_colour} light. Cinematic, high contrast, deep shadows, {colour_grade}."
+   },
+   {
+    "name": "世界站点镜头",
+    "template": "Single continuous take, camera glides forward through {world_name}. {key_light_source} creates volumetric beams through {atmosphere_element}; {hero_element} in the foreground, {background_element} fading into haze. Entering from {incoming_texture}, exiting into {outgoing_texture}. No cuts, no camera shake, {lens_look}."
+   },
+   {
+    "name": "流体转场段",
+    "template": "The surface of {transition_medium} accelerates and distorts into a swirling tunnel, camera plunges through it; on the far side the texture opens into {next_world_name}. Same direction and speed of motion across the transition, heavy motion blur, continuous single take."
+   },
+   {
+    "name": "闭环收尾镜头",
+    "template": "Dim {interior_type}, a single {frame_shape} window in the back wall lets one slanted sunbeam cut through dust; {hero_object} sits in the beam, foreground furniture reduced to black silhouettes. Static or barely drifting camera, deep shadow, warm highlight, {colour_grade}."
+   }
+  ],
+  "qa_checklist": [
+   "暂停在任意接缝处,能否一眼看出是两段素材(应看不出或需要反复找)",
+   "相邻镜头的运动方向是否一致(都在前推,没有反向)",
+   "每站是否只有一个明确的运动,而不是推+摇+转同时发生",
+   "全片光位是否统一(主光都来自框外/画面深处)",
+   "暗部占比是否足够(≥50%),框/入口是否被暗部凸显",
+   "首帧与末帧是否构成\"暗处看向亮框\"的呼应",
+   "是否有任何字卡、水印或转场花字破坏沉浸"
+  ],
+  "pitfalls": [
+   "站内运动太多:一镜里同时推、摇、旋转会让转场无处藏身,每站只保留一个运动",
+   "相邻站颜色断层:出场是绿色光流、入场却是蓝色水雾,观众立刻感知到剪切",
+   "框内外亮度差不足:框不亮就无法形成\"入口\",观众不会期待穿过去",
+   "转场过渡太短(少于 3 帧):接缝暴露;太长(超过 15 帧)又会变成廉价的叠化",
+   "把参考图当作风格拼贴而非站点:缺少入场/出场介质设计,只能硬切",
+   "提示词里写\"多镜头\"或\"镜头切换\":模型会自己剪,长镜头感消失"
+  ]
+ },
+ "uncertainties": [
+  "听不到音频:音乐类型、是否有旁白、音效位置全部是推测",
+  "正片全长 28.73 s、平均镜长 2.21 s(约 25 剪/分钟),与筛选片段中仅 2 个长镜头不一致,说明未展示的段落里还有更碎的镜头或内部剪辑点",
+  "5 张参考图的具体内容与生成顺序未知,无法判断是否用参考视频(reference video)驱动",
+  "无法确认是单条图生视频直出,还是多段生成后剪辑缝合;接缝处是否有后期光流处理不可考",
+  "末段\"八角格窗+红花+斜射光\"与开场车窗的呼应是有意设计还是巧合,无法从文本判断",
+  "高光过曝与横向拉丝的强度是否包含后期调色/模糊处理,单看帧无法确认"
+ ]
+}

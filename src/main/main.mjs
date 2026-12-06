@@ -8,7 +8,8 @@ import { Settings } from './settings.mjs';
 import { Store } from './store.mjs';
 import { ScoutBrowser, scoutSession } from './scout/driver.mjs';
 import { runScout } from './scout/agent.mjs';
-import { makeClient, MODELS } from './llm.mjs';
+import { makeClient, MODELS, PROVIDERS } from './llm.mjs';
+import { registerLab } from './lab/ipc.mjs';
 import { findTools } from './media/tools.mjs';
 import { fetchVideo, importLocalFile, isXPost, canonicalXUrl } from './media/fetch.mjs';
 import { analyzeVideo, extractFrames, pickFrames } from './media/analyze.mjs';
@@ -45,9 +46,11 @@ function emit(ev) {
 }
 
 function client() {
+  const provider = settings.get('provider') || 'anthropic';
   return makeClient({
+    provider,
     apiKey: settings.apiKey(),
-    baseURL: settings.get('baseURL'),
+    baseURL: settings.get('baseURL') || (PROVIDERS[provider] && PROVIDERS[provider].base) || (provider === 'gateway' ? settings.get('mediaBaseURL') : '') || '',
     authMode: settings.get('authMode'),
     fetchImpl: (url, init) => net.fetch(url, init),
   });
@@ -283,7 +286,11 @@ function handle(name, fn) {
 }
 
 function registerIpc() {
-  handle('settings:get', () => ({ ...settings.public(), models: MODELS }));
+  handle('settings:get', () => ({ ...settings.public(), models: MODELS, providers: PROVIDERS }));
+  handle('settings:setMediaKey', (key) => {
+    settings.setMediaKey(String(key || '').trim());
+    return settings.public();
+  });
   handle('settings:set', (patch) => {
     const before = settings.get('workspace');
     const r = settings.set(patch);
@@ -312,7 +319,7 @@ function registerIpc() {
     return { model: j.model || cfg.model, text: (j.choices?.[0]?.message?.content || '').slice(0, 60) };
   });
   handle('settings:testKey', async () => {
-    const m = await client().messages.create({ model: settings.get('model'), max_tokens: 64, messages: [{ role: 'user', content: 'Reply with the single word: ready' }] });
+    const m = await client().messages.create({ model: settings.get('model'), max_tokens: 2000, messages: [{ role: 'user', content: 'Reply with the single word: ready' }] });
     return { model: m.model, text: (m.content.find((b) => b.type === 'text') || {}).text || '' };
   });
   handle('tools:status', () => {
@@ -335,6 +342,7 @@ function registerIpc() {
   });
   const startScout = async ({ brief, maxCandidates }) => {
     if (scoutRun) throw new Error('A scouting session is already running.');
+    if ((settings.get('provider') || 'anthropic') !== 'anthropic') throw new Error('X 侦察需要 Claude 的浏览器工具：在设置里把对话模型提供方切到 Anthropic。其余功能（逆向、蒸馏、实验台）可以用任何提供方。');
     if (!brief || !String(brief).trim()) throw new Error('Write a brief first.');
     const ac = new AbortController();
     scoutRun = { ac, waiting: null };
@@ -678,6 +686,18 @@ app.whenReady().then(() => {
   browser = new ScoutBrowser({ allowedHosts: () => settings.allowedHosts(), confirm, onEvent: (e) => emit({ ...e, scope: 'scout' }) });
   registerProtocol();
   registerIpc();
+  registerLab({
+    handle, settings, net, emit, client, tools, dialog, shell, resources: RESOURCES,
+    win: () => win,
+    candStore: () => store,
+    importVideo: async (src) => {
+      const { candidate } = store.upsert({ file: src, source_label: path.basename(src), user_note: '实验台参考视频' }, { origin: 'file' });
+      const m = await importLocalFile(src, store.candDir(candidate.id));
+      store.update(candidate.id, (x) => ({ ...x, media: { file: path.basename(m.file), method: 'local' }, status: 'downloaded' }));
+      runJob(candidate.id, pipelineSteps(store.read(candidate.id))).catch(() => {});
+      return store.read(candidate.id);
+    },
+  });
   buildMenu();
   createWindow();
   if (process.env.SKILLSLAB_SELFTEST) import(pathToFileURL(process.env.SKILLSLAB_SELFTEST).href).then((m) => m.selftest({ win, browser, settings, store, emit, client, stepAnalyze, stepReverse, tools })).catch((e) => {

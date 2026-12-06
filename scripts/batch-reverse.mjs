@@ -22,7 +22,7 @@ const MODEL = args.model || 'claude-opus-5-5';
 const LANG = args.language || 'Chinese';
 const items = fs.readFileSync(args.manifest, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 const read = (f) => fs.readFileSync(f, 'utf8').trim();
-const client = makeClient({ apiKey: process.env.SKILLSLAB_API_KEY_FILE ? read(process.env.SKILLSLAB_API_KEY_FILE) : undefined, baseURL: process.env.SKILLSLAB_BASE_URL || '' });
+const client = makeClient({ provider: process.env.SKILLSLAB_PROVIDER || 'anthropic', apiKey: process.env.SKILLSLAB_API_KEY_FILE ? read(process.env.SKILLSLAB_API_KEY_FILE) : undefined, baseURL: process.env.SKILLSLAB_BASE_URL || '' });
 const screenCfg = process.env.SKILLSLAB_SCREEN_BASE_URL && process.env.SKILLSLAB_SCREEN_KEY_FILE
   ? { baseURL: process.env.SKILLSLAB_SCREEN_BASE_URL, key: read(process.env.SKILLSLAB_SCREEN_KEY_FILE), model: args['screen-model'] || 'gemini-3.8-flash', window: 8, stride: 4, topK: 3, maxWindows: Number(args['max-windows'] || 60) }
   : null;
@@ -54,7 +54,7 @@ async function one(item) {
       cardAnalysis = { ...analysis, shots, shot_count: shots.length, frames, focus };
     }
   }
-  const { card, usage, model } = await reverseCandidate({ client, model: MODEL, dir, candidate: { source_label: item.label, user_note: item.note || '', post_text: item.text || '' }, analysis: cardAnalysis, language: LANG, effort: 'high' });
+  const { card, usage, model } = await reverseCandidate({ client, model: MODEL, dir, candidate: { source_label: item.label, user_note: item.note || '', post_text: item.text || '' }, analysis: cardAnalysis, language: LANG, effort: 'high', maxTokens: Number(args['max-tokens'] || 32000) });
   fs.writeFileSync(path.join(dir, 'card.json'), JSON.stringify(card, null, 2));
   fs.writeFileSync(path.join(dir, 'SKILL.draft.md'), renderSkillDraft(card, {}));
   fs.writeFileSync(path.join(dir, 'item.json'), JSON.stringify({ ...item, model, usage, focus, seconds: Math.round((Date.now() - t0) / 1000) }, null, 2));

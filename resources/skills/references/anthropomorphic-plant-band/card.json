@@ -1,0 +1,168 @@
+{
+ "title": "拟物角色乐队与开口演唱",
+ "one_line": "将真实场景中的植物通过拟人化处理，赋予人类面部特征与动作，营造超现实的趣味感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 15.04,
+  "shot_count": 4,
+  "pace": "舒缓，每分钟约12切"
+ },
+ "hook": "阳光下的向日葵前立着麦克风，预示着反常规的表演即将开始。",
+ "structure": [
+  "悬念设置 (麦克风建立期待)",
+  "核心展示 (向日葵开口唱歌)",
+  "场景扩展 (向日葵乐队全景)",
+  "趣味收尾 (绿叶遮面谢幕)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 3.21,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "麦克风立在向日葵前，向日葵随微风轻摆。",
+   "lighting": "逆光，暖色调，夕阳",
+   "transition_in": "open",
+   "purpose": "建立场景与悬念。",
+   "reconstruction_prompt": "A sunflower in a field at sunset, a microphone stand placed directly in front of the center sunflower, cinematic lighting, shallow depth of field, gentle breeze."
+  },
+  {
+   "idx": 2,
+   "start_s": 3.21,
+   "end_s": 9,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "向日葵花盘中心长出嘴巴并开始唱歌。",
+   "lighting": "逆光，高对比度",
+   "transition_in": "cut",
+   "purpose": "展现拟人化核心特征。",
+   "reconstruction_prompt": "Close up of a sunflower, its center morphs into a smiling singing mouth, a microphone next to it, warm sunset light, photorealistic, animated expression."
+  },
+  {
+   "idx": 3,
+   "start_s": 9,
+   "end_s": 12.38,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "pan",
+   "subject_action": "多株向日葵组成乐队，分别佩戴手鼓、吉他、长笛等乐器。",
+   "lighting": "暖调逆光，柔和",
+   "transition_in": "cut",
+   "purpose": "扩展世界观，丰富画面元素。",
+   "reconstruction_prompt": "A band of sunflowers in a field, one sunflower has a djembe drum in front of it, another has a guitar strapped to its stem, another has a flute, sunset lighting, realistic textures."
+  },
+  {
+   "idx": 4,
+   "start_s": 12.38,
+   "end_s": 15.04,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "向日葵用两片宽大的绿叶像双手一样合拢遮住花盘，完成谢幕动作。",
+   "lighting": "逆光，边缘光",
+   "transition_in": "cut",
+   "purpose": "拟人化动作收尾，增加趣味性。",
+   "reconstruction_prompt": "Close up of a sunflower, it uses two large green leaves to cover its center face like a curtain or hands, a microphone in the foreground, sunset backlight."
+  }
+ ],
+ "style": {
+  "palette": "暖黄、金棕、自然绿",
+  "lighting": "电影级夕阳逆光，带有镜头光晕",
+  "lens_and_texture": "浅景深，柔和散景，植物纹理写实",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "欢快的乡村音乐或阿卡贝拉人声，配有拟人化的角色配音（基于原贴推测）。",
+ "techniques": [
+  {
+   "name": "拟物角色开口 (Anthropomorphic Lip-sync)",
+   "how": "1. 生成物体与麦克风的静态特写。2. 使用AI对口型工具或视频生成模型的面部控制功能，在非人脸区域映射嘴部动画。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "植物肢体化动作 (Plant Limb Articulation)",
+   "how": "通过提示词强制将植物的器官（如叶片、枝干）描述为具有人类关节功能的肢体（如“用叶子像手一样捂住脸”）。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "跨物种乐器演奏融合",
+   "how": "在图像生成阶段，使用ControlNet或精确的结构提示词，将人类乐器（吉他、鼓）挂载或放置在植物的特定结构上。",
+   "evidence_shots": [
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Kling",
+   "Runway Gen-3",
+   "Hedra"
+  ],
+  "pipeline": "Midjourney生成带道具的植物静帧 -> 视频模型生成基础动态与全景 -> 专用Lip-sync模型处理特写镜头的嘴部动画 -> 剪辑软件组合",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定主体（如仙人掌、苹果）和人类动作（如脱口秀、弹钢琴）。",
+  "使用图像模型生成主体与道具互动的多景别静帧（特写、全景）。",
+  "将静帧导入视频模型，添加物理动态（微风、光影变化）。",
+  "利用对口型工具为特写镜头添加五官和唱歌/说话动画。",
+  "将素材导入剪辑软件，按照“悬念-展示-扩展-收尾”的结构剪辑，并配以同步音效。"
+ ],
+ "skill_draft": {
+  "name": "anthropomorphic-plant-band",
+  "description": "将植物或无生命物体转化为具有人类动作、表情并使用人类道具的角色，适合奇幻、幽默题材。",
+  "when_to_use": [
+   "需要让植物或水果唱歌",
+   "想让非生物组建乐队",
+   "制作超现实趣味短片"
+  ],
+  "inputs": [
+   "主体植物或物体",
+   "人类行为和道具",
+   "场景与光影"
+  ],
+  "workflow": [
+   "生成带有道具（如麦克风/乐器）的主体静态特写与全景图像。",
+   "利用图生视频工具生成基础物理动态（风吹、摆动）。",
+   "对特写镜头使用面部融合或提示词，让主体长出嘴巴并模拟发声。",
+   "生成主体利用自身结构（如叶片、果皮）模仿人类动作（如捂脸、挥手）的收尾镜头。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "主唱开口特写",
+    "template": "Close up of a {subject} in {environment}, a {prop} in front of it, its center morphs into a singing mouth, cinematic lighting, {lighting_style}."
+   },
+   {
+    "name": "乐队全景",
+    "template": "A group of {subject}s acting as a band in {environment}, one has a {instrument_1}, another is holding a {instrument_2}, photorealistic, {lighting_style}."
+   },
+   {
+    "name": "拟人化收尾动作",
+    "template": "Close up of a {subject}, it uses its {body_part} to cover its face like human hands, a {prop} in the foreground, {lighting_style}."
+   }
+  ],
+  "qa_checklist": [
+   "主体是否保留了原有物种的质感？",
+   "面部特征（如嘴巴）与主体的融合是否自然？",
+   "道具的位置是否符合逻辑？"
+  ],
+  "pitfalls": [
+   "AI可能会生成过度人类化、带有真人的肢体，失去拟物的趣味性。",
+   "非人脸区域的对口型可能识别失败，需要后期合成或多次抽卡。"
+  ]
+ },
+ "uncertainties": [
+  "具体使用的对口型模型是否为第三方独立工具（如Hedra），还是视频模型原生的提示词控制能力。",
+  "原始视频的音频内容及是否使用了AI配音技术。"
+ ]
+}

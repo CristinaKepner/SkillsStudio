@@ -1,0 +1,133 @@
+{
+ "title": "航海纪念馆多语言讲解",
+ "one_line": "虚拟讲解员在博物馆场景中无缝切换多语言，配合平滑空间运镜展示展品细节与宏观意境。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 12.93,
+  "shot_count": 2,
+  "pace": "舒缓，长镜头为主"
+ },
+ "hook": "特写发光的微缩船模，神秘且吸引眼球。",
+ "structure": [
+  "细节引入",
+  "宏观环境展示",
+  "文物特写平移",
+  "人物情感交融"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 5,
+   "end_s": 12.27,
+   "shot_size": "CU to WS",
+   "angle": "eye level",
+   "camera_move": "pull out",
+   "subject_action": "镜头从发光的微缩帆船拉远，展现讲解员站在星空背景前自然讲述。",
+   "lighting": "暖色点光源与深蓝色环境光对比",
+   "transition_in": "open",
+   "purpose": "完成从展品细节到宏大叙事空间的自然过渡。",
+   "reconstruction_prompt": "Pull out shot, from a glowing miniature wooden boat on a dark map to a wide shot of an elegant Asian female guide standing behind a large illuminated ship model display, glowing star constellations on the background wall, cinematic lighting."
+  },
+  {
+   "idx": 2,
+   "start_s": 29.47,
+   "end_s": 35.13,
+   "shot_size": "CU to MCU",
+   "angle": "eye level",
+   "camera_move": "pan right",
+   "subject_action": "镜头缓慢右移掠过皮箱与信件，焦点从前景物品转移至隔着玻璃柜微笑注视展品的讲解员。",
+   "lighting": "柔和暖光，玻璃反射",
+   "transition_in": "cut",
+   "purpose": "建立历史文物与人物的深层情感连接。",
+   "reconstruction_prompt": "Slow truck right, close up of vintage suitcase and letters on a display table, shifting focus to an Asian female guide smiling warmly behind a glass cabinet, warm ambient lighting, glass reflections, cinematic depth of field."
+  }
+ ],
+ "style": {
+  "palette": "深蓝冷调与复古暖金的强对比",
+  "lighting": "暗调环境下的柔和点光源与屏幕光",
+  "lens_and_texture": "电影感浅景深，清晰的玻璃反射与木质纹理",
+  "graphics_and_text": "底部居中多语言白字字幕"
+ },
+ "sound_guess": "猜测包含女声多语言配音与静谧的博物馆环境音，使用了AI唇形同步。",
+ "techniques": [
+  {
+   "name": "由微观拉远揭示全貌 (Pull-out reveal)",
+   "how": "使用图生视频模型的缩放运镜功能，以局部特写作为首帧，描述全景作为提示词，生成平滑后退的视觉效果。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "隔物透视与焦点转移",
+   "how": "在提示词中强调“玻璃展柜反射”与“浅景深”，配合横移运镜（pan/truck），模拟电影摄影机的焦点切换。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Kling/Runway Gen-2",
+   "Seedance (或类似唇形同步)"
+  ],
+  "pipeline": "图像生成 -> 图生视频(控制拉远与平移) -> 生成多语言音频 -> 唇形同步合成 -> 剪辑加字幕",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定展品细节与讲解场景的对应关系。",
+  "编写提示词生成特写与包含讲解员的场景图像。",
+  "使用视频模型生成拉远与平移运镜镜头。",
+  "准备或生成多语言讲解音频。",
+  "使用唇形同步工具将音频驱动视频中的人物口型。",
+  "在后期软件中组接镜头，添加环境音与对应语种的字幕。"
+ ],
+ "skill_draft": {
+  "name": "museum-guide-dynamic-showcase",
+  "description": "适用于文博展览或产品介绍。通过拉远运镜与焦点转移展现展品细节，引入讲解员，配合口型同步技术实现多语种自然播报。",
+  "when_to_use": [
+   "需要从微观细节过渡到全景",
+   "制作多语言虚拟讲解视频",
+   "增强产品展示的情感连结"
+  ],
+  "inputs": [
+   "微观细节描述",
+   "宏观场景描述",
+   "讲解员外观",
+   "多语言音频"
+  ],
+  "workflow": [
+   "根据描述生成首尾关键帧图像",
+   "使用视频生成大模型制作拉远与横移运镜",
+   "合成目标语言的语音并运用唇形同步模型处理人物面部",
+   "将处理后的视频片段拼合并添加字幕与氛围音"
+  ],
+  "prompt_templates": [
+   {
+    "name": "pull_out_reveal",
+    "template": "Pull out shot, from a close-up of {detail_object} to a wide shot of {guide_appearance} standing in {grand_environment}, cinematic lighting, 8k resolution."
+   },
+   {
+    "name": "slider_focus_shift",
+    "template": "Slow truck right, close up of {foreground_items}, shifting focus to {guide_appearance} smiling behind a glass display cabinet, glass reflections, shallow depth of field."
+   }
+  ],
+  "qa_checklist": [
+   "空间拉远是否平滑且背景无明显畸变？",
+   "焦点从前景到后景人物的转移是否自然？",
+   "人物口型与多语言音频是否准确同步？"
+  ],
+  "pitfalls": [
+   "拉远幅度过大导致人物脸部崩坏",
+   "玻璃反射生成出逻辑错误的残影",
+   "唇形同步削弱了人物原有的微表情"
+  ]
+ },
+ "uncertainties": [
+  "具体使用的视频生成大模型",
+  "口型同步工具处理侧脸或运动镜头时的稳定性",
+  "原声音频的具体音色与语调"
+ ]
+}

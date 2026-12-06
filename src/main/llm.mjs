@@ -6,6 +6,17 @@ import Anthropic from '@anthropic-ai/sdk';
 
 const unsupported = new Map(); // baseURL -> Set(feature)
 
+// Providers the app can talk to. Everything except the X scout (which needs Claude's browser
+// tool) works with all of them: Anthropic-shaped requests are translated on the way out.
+export const PROVIDERS = {
+  // An OpenAI-compatible model gateway (e.g. MossHub): one key for chat and for image/video
+  // generation. Its address is the user's "Generation endpoint" setting.
+  gateway: { label: 'MossHub 等模型网关（一个 Key 同时用于对话与生成）', base: '', model: 'claude-opus-5-5' },
+  anthropic: { label: 'Anthropic (Claude)', base: '', model: 'claude-opus-5-5' },
+  openai: { label: 'OpenAI 兼容 (ChatGPT)', base: 'https://api.openai.com/v1', model: 'gpt-6.1-sol' },
+  gemini: { label: 'Google Gemini', base: 'https://generativelanguage.googleapis.com', model: 'gemini-3.1-pro-preview' },
+};
+
 export const MODELS = [
   { id: 'claude-opus-5-5', label: 'Claude Opus 5.5 (default)' },
   { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5' },
@@ -17,6 +28,13 @@ export const MODELS = [
  * @param {object} cfg {apiKey, baseURL, authMode: 'x-api-key'|'bearer', fetchImpl}
  */
 export function makeClient(cfg) {
+  const provider = cfg.provider || 'anthropic';
+  if (provider !== 'anthropic') {
+    const base = (cfg.baseURL || PROVIDERS[provider]?.base || '').replace(/\/+$/, '');
+    const c = { __provider: provider, __sslabBase: base, __key: cfg.apiKey, __fetch: cfg.fetchImpl || fetch };
+    c.messages = { create: (p, o) => createMessage(c, p, o) };
+    return c;
+  }
   const opts = { maxRetries: 3, timeout: 10 * 60 * 1000 };
   if (cfg.baseURL) opts.baseURL = cfg.baseURL.replace(/\/+$/, '').replace(/\/v1$/, '');
   if (cfg.apiKey) {
@@ -101,6 +119,7 @@ function present(p, f) {
  * stripped, `message.__structuredStripped` is true so the caller parses JSON from text.
  */
 export async function createMessage(client, params, { signal } = {}) {
+  if (client.__provider && client.__provider !== 'anthropic') return compatCreate(client, params, { signal });
   const base = client.__sslabBase;
   if (!unsupported.has(base)) unsupported.set(base, new Set());
   const bad = unsupported.get(base);
@@ -234,4 +253,68 @@ export function refusalText(message) {
   if (message.stop_reason !== 'refusal') return null;
   const d = message.stop_details || {};
   return `Claude declined this request${d.category ? ` (${d.category})` : ''}.${d.explanation ? ' ' + d.explanation : ''}`;
+}
+
+// ---------- non-Anthropic providers ----------
+// Anthropic-shaped params (system, messages with text/image blocks, output_config.format) are
+// translated to OpenAI chat/completions or Gemini generateContent. The reply comes back as an
+// Anthropic-shaped message with text blocks, so callers (reverse, distill, Lab agent) need no change.
+function systemText(p) {
+  const sys = Array.isArray(p.system) ? p.system.map((b) => b.text || '').join('\n') : p.system || '';
+  return [sys, p.__jsonHint || ''].filter(Boolean).join('\n\n');
+}
+const blocks = (content) => (typeof content === 'string' ? [{ type: 'text', text: content }] : content || []);
+
+async function compatCreate(client, params, { signal } = {}) {
+  const wantsJson = !!(params.output_config && params.output_config.format) || !!params.__jsonHint;
+  const max = Math.min(params.max_tokens || 16000, 64000);
+  const f = client.__fetch;
+  const sig = signal ? AbortSignal.any([signal, AbortSignal.timeout(15 * 60000)]) : AbortSignal.timeout(15 * 60000);
+  let text = '';
+  let stop = 'end_turn';
+  let usage = {};
+  let model = params.model;
+  if (client.__provider === 'gemini') {
+    const contents = params.messages.map((m) => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: blocks(m.content).map((b) => (b.type === 'image' ? { inline_data: { mime_type: b.source.media_type, data: b.source.data } } : { text: b.text || '' })).filter((x) => x.inline_data || x.text),
+    }));
+    const body = { contents, systemInstruction: { parts: [{ text: systemText(params) }] }, generationConfig: { maxOutputTokens: max, ...(wantsJson ? { responseMimeType: 'application/json' } : {}) } };
+    const r = await f(`${client.__sslabBase}/v1beta/models/${encodeURIComponent(params.model)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': client.__key }, body: JSON.stringify(body), signal: sig });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}: ${JSON.stringify(d).slice(0, 300)}`), { status: r.status });
+    const cand = d.candidates?.[0];
+    text = (cand?.content?.parts || []).filter((x) => !x.thought).map((x) => x.text || '').join('');
+    stop = cand?.finishReason === 'MAX_TOKENS' ? 'max_tokens' : 'end_turn';
+    usage = { input_tokens: d.usageMetadata?.promptTokenCount, output_tokens: d.usageMetadata?.candidatesTokenCount };
+  } else {
+    const messages = [{ role: 'system', content: systemText(params) }];
+    for (const m of params.messages) {
+      const bs = blocks(m.content);
+      const hasImage = bs.some((b) => b.type === 'image');
+      if (m.role === 'assistant' || !hasImage) messages.push({ role: m.role, content: bs.filter((b) => b.type === 'text').map((b) => b.text).join('\n') });
+      else messages.push({ role: 'user', content: bs.map((b) => (b.type === 'image' ? { type: 'image_url', image_url: { url: `data:${b.source.media_type};base64,${b.source.data}` } } : { type: 'text', text: b.text || '' })) });
+    }
+    const body = { model: params.model, messages, max_tokens: max, ...(wantsJson ? { response_format: { type: 'json_object' } } : {}) };
+    let last;
+    for (let i = 0; i < 3; i++) {
+      const r = await f(`${client.__sslabBase}/chat/completions`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${client.__key}` }, body: JSON.stringify(body), signal: sig });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok) {
+        const c = d.choices?.[0];
+        text = c?.message?.content || '';
+        stop = c?.finish_reason === 'length' ? 'max_tokens' : 'end_turn';
+        usage = { input_tokens: d.usage?.prompt_tokens, output_tokens: d.usage?.completion_tokens };
+        model = d.model || model;
+        last = null;
+        break;
+      }
+      last = Object.assign(new Error(`HTTP ${r.status}: ${JSON.stringify(d).slice(0, 300)}`), { status: r.status });
+      if (r.status === 400 && body.response_format) { delete body.response_format; continue; }
+      if (r.status < 500 && r.status !== 429) break;
+      await new Promise((ok) => setTimeout(ok, 3000 * (i + 1)));
+    }
+    if (last) throw last;
+  }
+  return { role: 'assistant', model, content: [{ type: 'text', text }], stop_reason: stop, usage, __structuredStripped: wantsJson };
 }

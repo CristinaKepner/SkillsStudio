@@ -1,0 +1,173 @@
+{
+ "title": "跨时空反差喜剧叙事",
+ "one_line": "通过原始人与未来机器人的同框并置与同机位匹配剪辑，营造强烈的荒诞感与幽默张力。",
+ "format": {
+  "aspect": "2.33:1",
+  "duration_s": 23.83,
+  "shot_count": 4,
+  "pace": "舒缓稳健，利用长镜头内部的动静对比和匹配剪辑制造节奏，约10 cuts/min。"
+ },
+ "hook": "原始人在海边专心堆沙船，极具未来感的银色机器人在旁安静旁观，超现实画面瞬间建立反差设定。",
+ "structure": [
+  "同框铺垫",
+  "情绪展现",
+  "匹配反差",
+  "互动对抗"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 37.9,
+   "end_s": 44,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "野人在沙滩上专心建造沙船，银色机器人在背景中呈坐姿静静旁观，两者互不干涉。",
+   "lighting": "暖色逆光，高对比度夕阳。",
+   "transition_in": "open",
+   "purpose": "交代双角色截然不同的身份与荒诞的共存关系。",
+   "reconstruction_prompt": "Medium shot, a primitive caveman building a boat out of sand on a beach, a sleek silver humanoid robot sits resting on the sand in the background, warm sunset backlighting, high contrast, cinematic."
+  },
+  {
+   "idx": 2,
+   "start_s": 84,
+   "end_s": 88.73,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "野人在洞穴外显得焦躁愤怒，用力向下挥舞双臂。",
+   "lighting": "阴天自然漫反射光，低饱和度。",
+   "transition_in": "cut",
+   "purpose": "展现原始人情绪化、野性的一面，为后续剪辑做铺垫。",
+   "reconstruction_prompt": "Medium close up, a primitive caveman with messy hair acts angry and frustrated, throwing his arms down forcefully, standing in front of a stone cave with animal skins on a rack, overcast daylight."
+  },
+  {
+   "idx": 3,
+   "start_s": 88.73,
+   "end_s": 93.73,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "银色机器人在完全相同的场景中，盘腿静坐，纹丝不动。",
+   "lighting": "阴天自然漫反射光，与上个镜头一致。",
+   "transition_in": "match cut",
+   "purpose": "通过硬切制造时间或主体的跳跃，对比野人的狂躁与机器人的禅定，产生喜剧效果。",
+   "reconstruction_prompt": "Medium close up, a sleek silver humanoid robot sits cross-legged perfectly still in meditation, standing in front of a stone cave with animal skins on a rack, overcast daylight."
+  },
+  {
+   "idx": 4,
+   "start_s": 156,
+   "end_s": 164,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "野人与机器人在倒木上扳手腕。野人咬牙切齿极度用力，机器人则毫无波澜，最终轻松将野人手臂压倒。",
+   "lighting": "森林中的斑驳自然光（Dappled light）。",
+   "transition_in": "cut",
+   "purpose": "将两者的力量与状态差异具象化为物理对抗，推向荒诞高潮。",
+   "reconstruction_prompt": "Medium shot, a primitive caveman intensely arm wrestling a sleek silver robot on a mossy log in a forest. The caveman has a strained expression, the robot is completely motionless and effortless, eventually pinning the caveman's arm down, dappled forest lighting."
+  }
+ ],
+ "style": {
+  "palette": "低饱和度大地色系（棕、绿、灰）与机器人高反光银色的强烈对比。",
+  "lighting": "写实自然光，包含逆光轮廓与森林斑驳光影。",
+  "lens_and_texture": "电影感实拍画质，适中景深，粗糙皮肤与光滑金属材质刻画细腻。",
+  "graphics_and_text": "右上角有Higgsfield Global Film Festival金色桂冠标志。"
+ },
+ "sound_guess": "伪纪录片风格的冷幽默旁白，配合海浪和森林环境音。野人有粗重的呼吸与低吼，机器人运动时可能有轻微伺服电机声（推测，音频极小声）。",
+ "techniques": [
+  {
+   "name": "同构图匹配剪辑 (Match Cut)",
+   "how": "在提示词中固定环境描述、景别和机位，仅替换画面主体角色。在后期剪辑时，将两个单人镜头直接硬切，利用背景的连贯性凸显角色的状态反差。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "极端动静对比表演",
+   "how": "为同框的两个角色设定截然相反的动作指令：一方极度情绪化且发力（挣扎、咆哮），另一方绝对静止无表情。通过图生视频工具的局部运动控制（如Motion Brush）分别控制两者幅度。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "超现实元素并置",
+   "how": "将分属不同时代、画风迥异的角色放置在日常自然环境中，通过极端的材质差异（粗糙有机物 vs 光滑无机物）建立视觉奇观。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney v6",
+   "Higgsfield"
+  ],
+  "pipeline": "使用Midjourney生成具备一致性的双角色关键帧 -> 导入Higgsfield或其他AI视频工具进行图生视频，控制动静幅度 -> 剪辑软件中对齐匹配剪辑镜头并配音。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "设计两个特征反差极大的角色（如魔法师与宇航员）以及一个互动事件。",
+  "使用文生图工具生成包含两人的全景铺垫镜头，一动一静。",
+  "固定提示词中的场景参数，分别生成角色A狂躁和角色B安静的特写关键帧，转化为视频。",
+  "生成两人互动的对抗镜头，强调一方吃力一方轻松的肢体表现。",
+  "在剪辑软件中按顺序组接，对齐匹配剪辑镜头。"
+ ],
+ "skill_draft": {
+  "name": "surreal-contrast-narrative",
+  "description": "用于生成具有荒诞喜剧色彩的双角色对比视频。通过同框并置、同构图匹配剪辑和极端的动静动作对比，强化两个截然不同角色间的戏剧张力。",
+  "when_to_use": [
+   "需要展现两个角色的巨大差异时",
+   "制作荒诞喜剧短片",
+   "构建跨时空或跨维度的视觉反差"
+  ],
+  "inputs": [
+   "角色A描述（情绪化/多动）",
+   "角色B描述（绝对冷静/静止）",
+   "共同场景",
+   "互动事件"
+  ],
+  "workflow": [
+   "确定场景和两个特征反差极大的角色。",
+   "生成同框铺垫镜头：角色A在进行某项费力活动，角色B在旁静观。",
+   "生成匹配剪辑组：使用相同的场景提示词和机位参数，分别生成角色A激烈活动的单人镜头和角色B安静不动的单人镜头。",
+   "生成高潮镜头：两人同框对抗，角色A面部扭曲发力，角色B轻松无表情制胜。",
+   "在后期软件中硬切匹配剪辑组，完成视频。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "同框铺垫",
+    "template": "Medium shot, {角色A} is intensely {互动事件} in {共同场景}, while {角色B} sits motionless in the background observing, high contrast, cinematic."
+   },
+   {
+    "name": "匹配剪辑-角色A",
+    "template": "Medium close up, eye level, {角色A} acts extremely agitated and throws arms down forcefully in {共同场景}, natural lighting."
+   },
+   {
+    "name": "匹配剪辑-角色B",
+    "template": "Medium close up, eye level, {角色B} sits perfectly still and calm in the exact same spot in {共同场景}, natural lighting."
+   },
+   {
+    "name": "互动高潮",
+    "template": "Medium shot, {角色A} and {角色B} are engaged in {互动事件} in {共同场景}. {角色A} has a strained, struggling expression, while {角色B} is completely effortless and still, easily winning."
+   }
+  ],
+  "qa_checklist": [
+   "两名角色的材质、外观和动作状态是否形成了鲜明对比？",
+   "匹配剪辑的两个镜头，其背景环境、景别和光影是否高度一致？",
+   "AI是否错误地将两者的视觉特征融合？"
+  ],
+  "pitfalls": [
+   "AI概念污染：模型可能会给角色A加上角色B的元素（如给原始人穿金属装甲）。",
+   "匹配剪辑背景漂移：如果两次生成的背景细节差异过大，硬切时会产生严重的跳跃感。"
+  ]
+ },
+ "uncertainties": [
+  "具体的音频设计无法从静音文件验证，伪纪录片的旁白文案未知。",
+  "视频右上角带有Higgsfield标志，不确定是纯使用该平台生成还是作为参赛作品提交。"
+ ]
+}

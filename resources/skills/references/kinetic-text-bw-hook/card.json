@@ -1,0 +1,174 @@
+{
+ "title": "卡点数字大字报与黑白纪实钩子",
+ "one_line": "视频通过高对比度的纯色大字报递进抛出吸睛数字，随后快速切入黑白画面的口播与工作台，以强烈的视觉反差建立专业与真实感。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 6.96,
+  "shot_count": 5,
+  "pace": "快节奏，约43次剪辑/分钟"
+ },
+ "hook": "前两秒利用高饱和的白、黄纯色背景快速切换，将一个具体的金钱数字拆解展现，制造悬念抓住眼球。",
+ "structure": [
+  "数字递进悬念",
+  "引出核心主题",
+  "黑白人物背书",
+  "工作台空镜证实"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 4.84,
+   "end_s": 5.6,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "白底黑字显示数字的前半部分。",
+   "lighting": "平面白光",
+   "transition_in": "open",
+   "purpose": "引发对数字的悬念。",
+   "reconstruction_prompt": "Solid white background with bold black text reading $3,"
+  },
+  {
+   "idx": 2,
+   "start_s": 5.6,
+   "end_s": 6.56,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "黄底红字显示数字的进一步补充。",
+   "lighting": "平面黄光",
+   "transition_in": "cut",
+   "purpose": "推进悬念，色彩反差刺激视觉。",
+   "reconstruction_prompt": "Solid yellow background with bold red text reading $3,7"
+  },
+  {
+   "idx": 3,
+   "start_s": 6.56,
+   "end_s": 10.12,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "黑底白字展示完整数字，随后大段标题文字砸下充满屏幕。",
+   "lighting": "平面无光",
+   "transition_in": "cut",
+   "purpose": "揭示完整数字并点明视频核心痛点主题。",
+   "reconstruction_prompt": "Solid black background with bold white text animating to fill the screen."
+  },
+  {
+   "idx": 4,
+   "start_s": 10.12,
+   "end_s": 10.92,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "戴眼镜的年轻女性直视镜头说话。",
+   "lighting": "室内自然光，黑白滤镜",
+   "transition_in": "cut",
+   "purpose": "引入讲述者，黑白画风营造纪实感与信任感。",
+   "reconstruction_prompt": "Black and white video of a young woman with glasses and a dark hoodie speaking directly to the camera in a room, medium close up."
+  },
+  {
+   "idx": 5,
+   "start_s": 10.92,
+   "end_s": 11.8,
+   "shot_size": "WS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "展示无人的双屏电脑办公桌面。",
+   "lighting": "屏幕环境光，黑白滤镜",
+   "transition_in": "cut",
+   "purpose": "展示工作环境，侧面印证专业身份。",
+   "reconstruction_prompt": "Black and white video of a modern minimalist desk setup with dual monitors and a laptop in a dark room, wide shot."
+  }
+ ],
+ "style": {
+  "palette": "白、黄、黑高饱和纯色，辅以实拍画面的黑白灰度。",
+  "lighting": "文字段平面无光影，实拍段为室内自然光与屏幕光。",
+  "lens_and_texture": "干净数字图形与带有写实质感的标准镜头画面对比。",
+  "graphics_and_text": "粗体无衬线居中大字，全大写；口播带居中逐字跟随字幕。"
+ },
+ "sound_guess": "推测包含快节奏的电子节拍（配合文字切换），文字砸下时的重低音效，以及清晰的人声口播。",
+ "techniques": [
+  {
+   "name": "递进式数字钩子",
+   "how": "将核心数据拆分为三段，使用高对比度纯色背景图（白、黄、黑），配合音频节拍每0.8-1秒切换一张，逐步拼出完整数字。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "黑白纪实风格反差",
+   "how": "在色彩强烈的文字钩子后，突然切入应用了高对比度黑白滤镜的真人实拍口播与环境空镜，利用色彩断崖建立严肃、纪实的专业感。",
+   "evidence_shots": [
+    4,
+    5
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "CapCut",
+   "Premiere"
+  ],
+  "pipeline": "在剪辑软件中制作纯色背景与文字动画，导入实拍素材添加黑白滤镜，最后生成居中单字字幕。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "在剪辑软件制作三张极简纯色背景的大字卡，配合音乐节拍递进展现核心数字。",
+  "为第三个画面的痛点标题制作动态下落或放大填充全屏的动画。",
+  "拍摄一段直视镜头的口播视频和一段工作台或相关场景的空镜。",
+  "将实拍素材导入轨道，应用高对比度的黑白滤镜。",
+  "使用语音识别功能，在画面中心添加粗体无衬线的逐字动态字幕。"
+ ],
+ "skill_draft": {
+  "name": "kinetic-text-bw-hook",
+  "description": "通过纯色卡点递进展示核心数字，转接黑白口播与空镜建立专业信任感的开头结构。用于知识分享、教程类短视频。",
+  "when_to_use": [
+   "制作干货教程开头",
+   "需要数字钩子吸引注意力",
+   "提升视频专业纪实感"
+  ],
+  "inputs": [
+   "core_number",
+   "pain_point_title",
+   "narrator_video",
+   "workspace_b_roll"
+  ],
+  "workflow": [
+   "创建文字序列：白底黑字展示 {core_number} 第一部分，黄底红字展示第二部分，黑底白字展示完整数字，单张持续约0.8秒。",
+   "在黑底画面后半段，动画呈现 {pain_point_title} 充满屏幕。",
+   "切入讲述者实拍片段 {narrator_video} 并添加黑白滤镜。",
+   "切入环境空镜 {workspace_b_roll}，同样应用黑白滤镜。",
+   "在黑白素材上添加居中、粗体、与语音同步的逐字字幕。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "text_graphics",
+    "template": "Sequence of minimalist solid background graphics: 1. White with '{part1}', 2. Yellow with '{part2}', 3. Black with '{core_number}' and '{pain_point_title}'."
+   },
+   {
+    "name": "bw_filter_captions",
+    "template": "Apply high-contrast black and white filter. Add center-aligned, bold sans-serif caption: '{caption_word}'."
+   }
+  ],
+  "qa_checklist": [
+   "前三个画面色彩是否有强对比且切换节奏快？",
+   "数字是否悬念递进呈现？",
+   "实拍画面是否已转为清晰的黑白单色调？",
+   "字幕是否居中且逐字跟随？"
+  ],
+  "pitfalls": [
+   "文字卡片停留时间过长导致拖沓",
+   "黑白滤镜缺乏对比度显得画面灰暗",
+   "空镜与口播内容毫无关联"
+  ]
+ },
+ "uncertainties": [
+  "原帖提及的'鸭嘴兽'AI形象未在此片段中出现，无法确认具体AI工具的使用位置。",
+  "具体的背景音乐节奏与音效设计仅为根据画面的推测。"
+ ]
+}

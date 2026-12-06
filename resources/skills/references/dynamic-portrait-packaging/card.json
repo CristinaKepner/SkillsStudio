@@ -1,0 +1,182 @@
+{
+ "title": "动态字效与闪切口播包装",
+ "one_line": "通过暗调布光、高频微距闪切和强视觉冲击的动态大字效，将静态口播转化为高留存的视觉流。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 15.76,
+  "shot_count": 5,
+  "pace": "快节奏，高频闪切与动态字效强同步"
+ },
+ "hook": "开场即降下金钱粒子特效，配合占据画面核心的绿色加粗大字直击痛点。",
+ "structure": [
+  "特效钩子",
+  "微距闪切",
+  "画中画空间转换",
+  "痛点铺垫与大字效"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 3.72,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物面向镜头讲述，背景变暗并落下钞票特效，胸前弹出巨大绿色字体。",
+   "lighting": "中心面部光，背景暗调",
+   "transition_in": "open",
+   "purpose": "建立悬念，利用特效和醒目文字抓住注意力。",
+   "reconstruction_prompt": "Medium portrait shot, young man with glasses speaking, dark studio background, cinematic lighting, sharp focus."
+  },
+  {
+   "idx": 2,
+   "start_s": 3.72,
+   "end_s": 4.44,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "展示100美元钞票上本杰明·富兰克林的眼睛微距特写。",
+   "lighting": "平光",
+   "transition_in": "cut",
+   "purpose": "视觉中断，打破单一构图的疲劳感。",
+   "reconstruction_prompt": "Extreme close up, macro photography of Benjamin Franklin's eye on a 100 dollar bill, highly detailed."
+  },
+  {
+   "idx": 3,
+   "start_s": 4.44,
+   "end_s": 5.12,
+   "shot_size": "WS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "男子深夜在窗前用笔记本电脑打字，窗外是城市夜景。",
+   "lighting": "屏幕冷光与城市夜景环境光",
+   "transition_in": "cut",
+   "purpose": "提供场景上下文，强化“努力工作”的视觉暗示。",
+   "reconstruction_prompt": "High angle shot, young man typing on laptop at night, glowing screen, dark room, city lights through window."
+  },
+  {
+   "idx": 4,
+   "start_s": 5.12,
+   "end_s": 8.72,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物比出两根手指，画面突然缩小为画中画并配以文字，随后切换到眺望迪拜天际线的背影。",
+   "lighting": "室内中心光转室外逆光夕阳",
+   "transition_in": "cut",
+   "purpose": "利用空间缩放转场带来新奇感，并展示令人向往的愿景。",
+   "reconstruction_prompt": "Medium shot of young man / Back view of man looking at Dubai skyline at sunset."
+  },
+  {
+   "idx": 5,
+   "start_s": 8.72,
+   "end_s": 15.76,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物在极简暗背景前讲述，身前不断弹出巨大的红色和白色对比字幕。",
+   "lighting": "左侧单光源渐变，强对比度",
+   "transition_in": "cut",
+   "purpose": "核心信息传递，通过超大字体强化论点。",
+   "reconstruction_prompt": "Medium shot, young man speaking, solid dark background with light gradient on the left, cinematic portrait lighting."
+  }
+ ],
+ "style": {
+  "palette": "黑灰暗调为主，点缀高饱和度的绿、红、紫作为强调色。",
+  "lighting": "人物中心布光，背景极简暗角处理。",
+  "lens_and_texture": "清晰锐利的数字视频质感。",
+  "graphics_and_text": "超大加粗无衬线字体，动态颜色对比，画中画白底排版，金钱粒子特效。"
+ },
+ "sound_guess": "节奏感强的背景节拍音乐，清晰的男声口播，辅以金钱掉落和打字音效（基于视觉推测）。",
+ "techniques": [
+  {
+   "name": "动态超大对比字效",
+   "how": "在画面中心或人物胸前添加占据画面1/3以上的无衬线粗体字，关键数据或痛点使用红/绿等高饱和度对比色，随语音逐字弹出。",
+   "evidence_shots": [
+    1,
+    5
+   ],
+   "transferable": true
+  },
+  {
+   "name": "极短视觉中断闪切",
+   "how": "在连续的口播画面中，突然插入时长小于1秒的微距特写（如钞票局部）或全景B-roll，迅速切回主画面。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "画中画空间重构",
+   "how": "将全屏的口播画面瞬间缩小至画面中央，背景变为纯白，利用四周的留白空间添加新的辅助文字。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "HeyGen或SadTalker (照片转口播)",
+   "Midjourney (生成微距与B-roll素材)",
+   "CapCut或After Effects (剪辑、粒子与字效)"
+  ],
+  "pipeline": "先用AI工具将人像照片驱动为口播视频并抠像，AI生成补充B-roll，最后在剪辑软件中合成暗背景、添加粒子特效与动态排版。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "提取文案关键词，准备一张高质量人物正面照片及配音音频。",
+  "使用数字人工具（如HeyGen）生成带同步口型的口播视频，并导出透明通道或在后期抠像。",
+  "生成与主题相关的微距特写图像及场景B-roll。",
+  "在剪辑软件中搭建左侧微亮的纯黑渐变背景，将人物置于核心。",
+  "在文案情绪高点插入粒子特效及极短的B-roll闪切。",
+  "制作画中画缩放动画，并添加超大号、高对比色的逐字出现字幕。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-portrait-packaging",
+  "description": "将静态照片转化为带有高频视觉闪切、画中画转场和超大动态字幕的口播视频，通过极简暗调与强对比字效提升完播率。",
+  "when_to_use": [
+   "需要大幅提升口播视频的视觉吸引力",
+   "希望通过图文包装掩盖AI生成口播的单调感",
+   "制作具有强情绪渲染力的商业短视频"
+  ],
+  "inputs": [
+   "人物正面高清照片",
+   "口播音频或带时间戳的文案",
+   "核心关键词列表"
+  ],
+  "workflow": [
+   "利用音频驱动照片生成基础口播视频，并进行主体抠像。",
+   "替换为带有单侧光晕的极简暗背景。",
+   "识别音频节奏点，插入<1秒的微距特写或环境B-roll进行闪切。",
+   "在过渡段落应用画中画缩小转场，利用留白添加文本。",
+   "为核心关键词叠加占据画面大比例的高饱和度（红/绿）粗体字幕。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "核心口播人物",
+    "template": "Medium portrait shot, {subject_description}, looking directly at camera, solid dark background, cinematic lighting, sharp focus."
+   },
+   {
+    "name": "视觉中断微距",
+    "template": "Extreme close up, macro photography of {thematic_object}, highly detailed, 8k."
+   }
+  ],
+  "qa_checklist": [
+   "字幕尺寸是否足够大且使用了高对比度颜色？",
+   "是否包含至少一次少于1秒的素材闪切？",
+   "背景是否保持了极简的暗调，没有喧宾夺主？"
+  ],
+  "pitfalls": [
+   "字幕颜色与背景融合，缺乏冲击力",
+   "闪切素材与口播主题脱节",
+   "口播动作幅度过大导致抠像边缘穿帮"
+  ]
+ },
+ "uncertainties": [
+  "具体的音频驱动模型（HeyGen还是其他）",
+  "背景音乐的具体流派",
+  "金钱特效是AE粒子生成还是现成绿幕素材"
+ ]
+}

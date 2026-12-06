@@ -1,0 +1,116 @@
+{
+ "title": "子弹时间与微距景深反转",
+ "one_line": "通过极慢动作微距特写与环绕运镜，展现冷兵器劈开子弹的超现实张力与视角反转。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 5.63,
+  "shot_count": 2,
+  "pace": "缓急交错，约21剪/分钟"
+ },
+ "hook": "武僧挥剑动作瞬间定格，紧接子弹破空而来的微距慢动作特写。",
+ "structure": [
+  "动作蓄势",
+  "微距子弹时间",
+  "劈弹火花",
+  "环绕视角反转"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 209.82,
+   "end_s": 210.49,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "武僧挥舞长剑，红色僧袍扬起，背景有一名持枪士兵。",
+   "lighting": "阴天漫反射自然光",
+   "transition_in": "open",
+   "purpose": "建立动作起势与人物空间关系。",
+   "reconstruction_prompt": "Tibetan warrior in maroon robes swinging sword, dynamic pose, flying fabric, soldier in vintage uniform in background, rocky mountain setting."
+  },
+  {
+   "idx": 2,
+   "start_s": 210.49,
+   "end_s": 215.45,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "orbit",
+   "subject_action": "飞行子弹呈微距清晰特写，背景武僧模糊；子弹被劈开爆出火花，镜头环绕武僧转至过肩视角，露出后方防御姿态的士兵。",
+   "lighting": "阴天漫反射自然光",
+   "transition_in": "cut",
+   "purpose": "呈现高潮动作，通过运镜完成攻防视角的转换。",
+   "reconstruction_prompt": "Macro shot of flying bullet in mid-air, extreme slow motion, shallow depth of field, sharp focus on bullet, blurred warrior in background. Bullet shatters with sparks. Orbit camera around warrior to over-the-shoulder view showing terrified soldier."
+  }
+ ],
+ "style": {
+  "palette": "大地色系，暗红与灰褐交织",
+  "lighting": "柔和的阴天自然光",
+  "lens_and_texture": "电影级微距，极浅景深，高速摄影慢动作质感",
+  "graphics_and_text": "右上角金色电影节桂冠Logo"
+ },
+ "sound_guess": "猜测包含低频重音（Bass Drop）、子弹呼啸声与金属碎裂声，无对白。",
+ "techniques": [
+  {
+   "name": "微距子弹时间与景深控制",
+   "how": "1. 生成常规动作起势镜头。2. 用图生视频生成微距特写，提示词强调'shallow depth of field'与焦点位置。3. 结合'orbit camera'提示词，在慢动作中强制AI改变物理视角，实现景深与主客体的反转。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Kling / Runway Gen-2"
+  ],
+  "pipeline": "MJ生成关键帧 -> 图生视频（配合运镜与微距提示词） -> 局部重绘或后期特效添加火花 -> 剪辑变速",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "设计并生成对决双方的起势关键帧。",
+  "生成第一镜：常规中景攻击动作。",
+  "生成第二镜：强调微距、浅景深、飞行物特写及环绕运镜的慢动作视频。",
+  "在剪辑软件中拼接，对第二镜使用光流法变速（Speed Ramp）放大子弹时间效果。",
+  "叠加重低音效与金属撞击声效。"
+ ],
+ "skill_draft": {
+  "name": "macro-bullet-time-orbit",
+  "description": "生成带有微距焦点、浅景深和环绕运镜的极慢动作镜头，用于表现超现实格挡或闪避瞬间。",
+  "when_to_use": [
+   "刻画飞行武器交锋瞬间",
+   "表现角色极速反应",
+   "需要强视觉冲击力的动作高潮"
+  ],
+  "inputs": [
+   "projectile_desc",
+   "subject_desc",
+   "outcome_event"
+  ],
+  "workflow": [
+   "确定飞行物作为视觉焦点",
+   "构建包含微距、浅景深、环绕运镜的提示词",
+   "生成慢动作视频并检查焦点转换"
+  ],
+  "prompt_templates": [
+   {
+    "name": "子弹时间环绕",
+    "template": "Macro shot of flying {projectile_desc}, slow motion. Shallow DoF, sharp focus on {projectile_desc}, blurred {subject_desc} in background. {projectile_desc} shatters. Orbit camera to reveal {outcome_event}."
+   }
+  ],
+  "qa_checklist": [
+   "焦点是否准确落在飞行物上？",
+   "是否具有明显的浅景深？",
+   "环绕运镜是否连贯揭示了新视角？"
+  ],
+  "pitfalls": [
+   "AI环绕运镜易导致背景空间崩坏",
+   "飞行物破裂瞬间可能不够清晰，需多次重试或后期辅助"
+  ]
+ },
+ "uncertainties": [
+  "劈开子弹的火花是AI原生生成还是后期VFX特效叠加",
+  "具体使用的视频大模型版本",
+  "精确的声音设计层次"
+ ]
+}

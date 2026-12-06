@@ -8,6 +8,8 @@ import { app, safeStorage } from 'electron';
 import { DEFAULT_ALLOWED_HOSTS } from './scout/policy.mjs';
 
 const DEFAULTS = {
+  // Which API the language model calls go to: gateway | anthropic | openai | gemini.
+  provider: 'anthropic',
   baseURL: '',
   authMode: 'x-api-key',
   model: 'claude-opus-5-5',
@@ -32,6 +34,15 @@ const DEFAULTS = {
   registryUrls: ['https://raw.githubusercontent.com/jjjzzzjjj/skillslab-studio/main/resources/catalog.json'],
   ffmpegPath: '',
   ytdlpPath: '',
+  // Lab: image / video / sound generation through a MossHub-style gateway.
+  mediaBaseURL: '', // e.g. the MossHub gateway's /v1 address
+  imageModel: 'gpt-image-2.5-sunburst',
+  videoModel: 'doubao-seedance-2-5-260628',
+  videoResolution: '1080p',
+  listenModel: 'gemini-3.8-flash', // checks generated sound (dialogue, SFX, BGM) by listening
+  labBudget: 80, // a soft limit shown in the Lab, in the user's currency
+  priceImage: 0, // optional unit prices for the Lab's estimates; 0 = show counts only
+  priceVideoSecond: 0,
 };
 
 export class Settings {
@@ -40,6 +51,7 @@ export class Settings {
     this.file = path.join(this.dir, 'settings.json');
     this.secretFile = path.join(this.dir, 'api-key.bin');
     this.screenSecretFile = path.join(this.dir, 'screen-key.bin');
+    this.mediaSecretFile = path.join(this.dir, 'media-key.bin');
     this.values = { ...DEFAULTS };
     try {
       Object.assign(this.values, JSON.parse(fs.readFileSync(this.file, 'utf8')));
@@ -56,7 +68,7 @@ export class Settings {
   }
 
   public() {
-    return { ...this.values, hasApiKey: this.hasApiKey(), keySource: this.keySource(), hasScreenKey: !!this.screenKey() };
+    return { ...this.values, hasApiKey: this.hasApiKey(), keySource: this.keySource(), hasScreenKey: !!this.screenKey(), mediaKeyCount: this.mediaKeys().length, mediaKeyShared: !this.readSecret(this.mediaSecretFile) && this.mediaKeys().length > 0 };
   }
 
   set(patch) {
@@ -72,6 +84,11 @@ export class Settings {
     this.values.screenStride = clampInt(this.values.screenStride, 1, this.values.screenWindow, 4);
     this.values.screenTopK = clampInt(this.values.screenTopK, 1, 6, 3);
     this.values.screenBaseURL = String(this.values.screenBaseURL || '').trim();
+    if (!['gateway', 'anthropic', 'openai', 'gemini'].includes(this.values.provider)) this.values.provider = 'anthropic';
+    this.values.mediaBaseURL = String(this.values.mediaBaseURL || '').trim();
+    this.values.labBudget = clampInt(this.values.labBudget, 0, 100000, 80);
+    this.values.priceImage = Math.max(0, Number(this.values.priceImage) || 0);
+    this.values.priceVideoSecond = Math.max(0, Number(this.values.priceVideoSecond) || 0);
     this.values.extraHosts = (this.values.extraHosts || []).map((h) => String(h).trim().toLowerCase()).filter((h) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h));
     fs.mkdirSync(this.dir, { recursive: true });
     fs.writeFileSync(this.file, JSON.stringify(this.values, null, 2));
@@ -138,6 +155,24 @@ export class Settings {
       } catch {}
     }
     return this.readSecret(this.screenSecretFile);
+  }
+
+  setMediaKey(key) {
+    this.writeSecret(this.mediaSecretFile, key);
+  }
+
+  /**
+   * Media keys (one per line or comma separated; each may unlock different models). With none
+   * set, a gateway main key doubles as the media key.
+   */
+  mediaKeys() {
+    let raw = '';
+    if (process.env.SKILLSLAB_MEDIA_KEY_FILES) {
+      raw = process.env.SKILLSLAB_MEDIA_KEY_FILES.split(',').map((f) => { try { return fs.readFileSync(f.trim(), 'utf8').trim(); } catch { return ''; } }).join('\n');
+    } else raw = this.readSecret(this.mediaSecretFile);
+    const keys = raw.split(/[\s,;，；]+/).map((k) => k.trim()).filter(Boolean);
+    if (!keys.length && this.values.provider === 'gateway' && this.apiKey()) keys.push(this.apiKey());
+    return [...new Set(keys)];
   }
 
   /** The screening endpoint, or null when it is off or not set up. */

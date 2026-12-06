@@ -1,0 +1,116 @@
+{
+ "title": "连续推拉长镜头交互",
+ "one_line": "通过一镜到底的推近至特写再拉出的运镜，流畅展现机器人从准备到烹饪的连贯动作，增强真实感与沉浸感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 15.14,
+  "shot_count": 1,
+  "pace": "极慢，一镜到底"
+ },
+ "hook": "极简风格的类人机器人站在明亮的厨房灶台前，平稳地拿起水壶，立刻建立起近未来科幻的日常感。",
+ "structure": [
+  "动作起手与场景交代",
+  "镜头推进至微观细节",
+  "镜头拉回与动作收尾"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 4,
+   "end_s": 19.14,
+   "shot_size": "MS 到 ECU 再到 MS",
+   "angle": "eye level",
+   "camera_move": "push in 然后 pull out",
+   "subject_action": "机器人单手持金属壶；随后镜头平滑推进至平底锅内的煎蛋特写；接着镜头缓缓拉出，机器人正使用木质锅铲煎蛋。",
+   "lighting": "明亮柔和的自然光，高调，带有侧面窗户的柔和光影。",
+   "transition_in": "open",
+   "purpose": "利用无缝的推拉运镜，将宏观的机器人形态与微观的烹饪细节结合，展现模型处理复杂连续动作和机位变化的能力。",
+   "reconstruction_prompt": "A continuous one-take shot in a bright modern kitchen. A sleek white humanoid robot stands at a gas stove holding a metal pitcher. The camera smoothly pushes in to an extreme close-up of a sunny-side-up egg frying in a black pan. Then the camera slowly pulls back out to reveal the robot now holding a wooden spatula, cooking the egg. Cinematic lighting, photorealistic, smooth camera movement."
+  }
+ ],
+ "style": {
+  "palette": "暖白、浅灰、原木色为主，配合平底锅的黑色和煎蛋的亮黄色形成视觉焦点。",
+  "lighting": "模拟早晨或午后的厨房自然光，光线投射形成柔和的阴影，质感干净高级。",
+  "lens_and_texture": "推近特写时呈现浅景深，整体具备清晰锐利的数字商业广告摄影质感。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "根据文本提示“拟真ASMR音效”，推测配有厨房环境音、机器人关节轻微的伺服声，以及特写时极为明显的煎蛋滋滋声，可能没有背景音乐以突出写实感。",
+ "techniques": [
+  {
+   "name": "丝滑推拉长镜头 (Smooth Push-and-Pull Long Take)",
+   "how": "在视频生成提示词中明确指定“一镜到底”（continuous one-take）以及运镜轨迹：“镜头先推进至特写，再拉出至中景”（camera pushes in to extreme close-up, then pulls out to medium shot）。可结合视频模型的首尾帧控制功能，或使用多次延长（Extend）生成来确保镜头有足够时间完成复杂的空间穿梭。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "反差感焦点转移",
+   "how": "在同一个镜头中，将画面的视觉中心从冷硬的科幻主体（如无脸机器人）转移到具有烟火气的日常微观细节（如滋滋作响的煎蛋），然后再拉回。通过提示词分别细致描写这两个阶段的核心物体材质，利用反差建立真实感。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Kling",
+   "Luma Dream Machine",
+   "Sora"
+  ],
+  "pipeline": "很可能是由一张高质量的中景图片作为起点（Midjourney或同类模型生成），导入到支持复杂运镜的视频大模型中。通过强大的文本提示词控制推拉运镜，或者使用了提供首中尾关键帧生成的技术。音效为后期在剪辑软件中匹配的ASMR高保真素材。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "构思场景：选择一个具有反差感的组合（如：赛博朋克修理工与精细的古董怀表，或宇航员与一株幼苗）。",
+  "准备起点图像：生成一张包含人物全貌和环境的中景图片。",
+  "撰写运镜提示词：明确场景布局、人物特征，最核心的是设定运镜轨迹——'中景（展示人物和环境） -> 镜头平滑推进至物品特写（展示细节状态） -> 镜头拉出回中景（人物进行下一步动作）'。",
+  "视频生成：将起点图像和提示词输入到Kling、Gen-3等支持复杂运镜的模型中。如模型生成时长受限，可使用视频延长（Extend）功能，在延长时的提示词中改变运镜方向（由推入改为拉出）。",
+  "后期音效：在剪辑软件中加入高品质的ASMR环境音效（如机械转动声、特写物体的摩擦/烹饪声）以增强逼真感。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-push-pull-long-take",
+  "description": "创建一个一镜到底的视频，包含镜头从人物中景推进至物品细节特写，再拉出至操作完成中景的连续运镜，用于展现精细动作与环境的互动。",
+  "when_to_use": [
+   "我想展示一个连贯的复杂动作",
+   "先看全貌再看细节然后再拉出来",
+   "一镜到底的推拉特写"
+  ],
+  "inputs": [
+   "主体描述 (Subject)",
+   "环境场景 (Environment)",
+   "微观特写对象 (Macro object)",
+   "初始动作 (Initial action)",
+   "结束动作 (Ending action)"
+  ],
+  "workflow": [
+   "根据用户提供的主体和环境，设定起始的中景画面。",
+   "规划运镜路径：中景(Medium Shot) -> 极微特写(Extreme Close-Up) -> 中景(Medium Shot)。",
+   "将动作拆解：初始动作对应推进前，物品状态对应特写阶段，结束动作对应拉出后。",
+   "组合成详细的视频生成提示词，强调'连续镜头'、'平滑推进'和'缓慢拉出'。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "continuous_push_pull_shot",
+    "template": "A continuous one-take cinematic shot. In a {Environment}, a {Subject} is {Initial action}. The camera smoothly pushes in from a medium shot to an extreme close-up of the {Macro object}, showing highly detailed textures. Then, the camera slowly pulls back out to a medium shot, revealing the {Subject} now {Ending action}. Photorealistic, smooth camera movement, shallow depth of field during the close-up."
+   }
+  ],
+  "qa_checklist": [
+   "镜头是否为一镜到底没有剪辑切画？",
+   "是否成功推近到了微观细节特写？",
+   "镜头最后是否拉出并展示了主体新的动作状态？",
+   "主体在推拉前后是否保持外观一致没有发生严重形变？"
+  ],
+  "pitfalls": [
+   "模型可能在推进或拉出时发生主体形变或幻觉（AI变身）。",
+   "运镜速度过快导致画面模糊或观众晕眩。",
+   "单次生成的视频长度不足以容纳完整的推入和拉出过程，可能需要分段生成或使用Extend功能。"
+  ]
+ },
+ "uncertainties": [
+  "不确定视频是一次性生成15秒以上的长镜头，还是通过多次Extend功能拼接而成。",
+  "未明确使用的具体底层视频生成模型（如Kling, Luma, 等）。",
+  "无法确定特写中打鸡蛋和油煎的具体动作细节是模型自然涌现还是通过视频引导(Video-to-Video)实现。"
+ ]
+}

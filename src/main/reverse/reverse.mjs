@@ -46,7 +46,7 @@ export function cardPrompt({ candidate, analysis, feedback, previousCard, langua
   return parts.filter((x) => x !== '').join('\n');
 }
 
-export async function reverseCandidate({ client, model, dir, candidate, analysis, feedback, previousCard, language = 'Chinese', effort = 'high', signal }) {
+export async function reverseCandidate({ client, model, dir, candidate, analysis, feedback, previousCard, language = 'Chinese', effort = 'high', signal, maxTokens = 32000 }) {
   const content = [{ type: 'text', text: cardPrompt({ candidate, analysis, feedback, previousCard, language }) }];
   for (const f of analysis.frames) {
     const p = path.join(dir, f.file);
@@ -56,15 +56,22 @@ export async function reverseCandidate({ client, model, dir, candidate, analysis
   }
   const params = {
     ...baseParams(model, { effort }),
-    max_tokens: 32000,
+    max_tokens: maxTokens,
     system: SYSTEM,
     messages: [{ role: 'user', content }],
     output_config: { effort, format: { type: 'json_schema', schema: CARD_SCHEMA } },
     __jsonHint: `${JSON_HINT}\nSchema:\n${JSON.stringify(CARD_SCHEMA)}`,
   };
   let msg = await createMessage(client, params, { signal });
+  // A gateway without structured outputs sometimes returns a fragment of the card; treat a card
+  // without its required parts like a non-JSON reply and ask once more.
+  const complete = (m) => {
+    const c = parseJsonReply(m);
+    if (!c || !c.skill_draft || !Array.isArray(c.shots) || !Array.isArray(c.techniques)) throw new Error('incomplete card');
+    return c;
+  };
   try {
-    parseJsonReply(msg);
+    complete(msg);
   } catch {
     // One retry with the contract repeated at the end of the conversation.
     const again = { ...params, messages: [...params.messages, { role: 'assistant', content: msg.content }, { role: 'user', content: 'That reply was not a JSON object. Send the same content again as one JSON object matching the schema, with no prose and no code fence.' }] };
@@ -74,7 +81,7 @@ export async function reverseCandidate({ client, model, dir, candidate, analysis
   if (refusal) throw new Error(refusal);
   let card;
   try {
-    card = parseJsonReply(msg);
+    card = complete(msg);
   } catch (e) {
     const raw = textOf(msg);
     throw new Error(`${e.message} (stop_reason=${msg.stop_reason}, ${raw.length} chars: ${raw.slice(0, 160)}…${raw.slice(-160)})`);

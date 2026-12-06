@@ -1,0 +1,177 @@
+{
+ "title": "3D动画正反打与情绪转折",
+ "one_line": "通过全景交代环境后快速切入特写正反打，并用精细的面部表情和肢体接触完成角色关系的转折。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 15.13,
+  "shot_count": 5,
+  "pace": "中等节奏，约12剪辑/分钟"
+ },
+ "hook": "广角空镜开场交代暗调环境，两只形态各异的动物随即同框对峙。",
+ "structure": [
+  "环境与角色交代",
+  "特写正反打对峙",
+  "情绪变化",
+  "肢体接触达成同盟"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 5.07,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "空镜头开始，体型较大的角色进入画面并环顾，随后体型较小的角色在另一侧出现，两人对视。",
+   "lighting": "暗调，冷蓝色背景与暖色顶光对比",
+   "transition_in": "open",
+   "purpose": "交代故事发生的空间位置、氛围及双方角色的体型差异。",
+   "reconstruction_prompt": "3D animation style, wide shot of a dimly lit {scene} with boxes and cages. Cool blue background, warm spotlight. {character_A} appears and looks around, then {character_B} appears on the other side. They face each other."
+  },
+  {
+   "idx": 2,
+   "start_s": 5.07,
+   "end_s": 7.13,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "体型较大角色显得惊讶和紧张，前景为另一角色的模糊背影。",
+   "lighting": "面部柔和面光",
+   "transition_in": "cut",
+   "purpose": "利用过肩镜头建立对话轴线，展现被动方的情绪反应。",
+   "reconstruction_prompt": "3D animation style, over the shoulder shot, close up of {character_A} looking surprised and nervous. Blurred back of {character_B} in the foreground."
+  },
+  {
+   "idx": 3,
+   "start_s": 12.08,
+   "end_s": 14.8,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "体型较大角色表情变得严肃/愤怒，张嘴说话。",
+   "lighting": "面部柔光，保留背景暗调",
+   "transition_in": "cut",
+   "purpose": "展现角色的反抗或强调某事，推进冲突。",
+   "reconstruction_prompt": "3D animation style, close up of {character_A}, angry and serious expression, mouth open as if talking loudly. Dark background."
+  },
+  {
+   "idx": 4,
+   "start_s": 14.8,
+   "end_s": 17.73,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "体型较小角色露出狡黠、自信的微笑。",
+   "lighting": "面部高光突出眼部",
+   "transition_in": "cut",
+   "purpose": "给出对手的反应，暗示局势尽在掌握。",
+   "reconstruction_prompt": "3D animation style, close up of {character_B}, showing a confident and sinister smile. Focus on the eyes."
+  },
+  {
+   "idx": 5,
+   "start_s": 17.73,
+   "end_s": 20.08,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "两人同框，表情放松/满意，较小角色将手搭在较大角色的手上。",
+   "lighting": "均匀柔光",
+   "transition_in": "cut",
+   "purpose": "通过肢体动作和一致的表情，宣告同盟达成，为片段收尾。",
+   "reconstruction_prompt": "3D animation style, medium shot, {character_A} and {character_B} standing together, both smiling in agreement. {character_B} puts a hand on {character_A}'s hand."
+  }
+ ],
+ "style": {
+  "palette": "暗色调为主，高饱和的冷蓝与暖黄撞色",
+  "lighting": "戏剧性局部聚光，强调角色面部和眼神",
+  "lens_and_texture": "高质量3D渲染，皮克斯/梦工厂风格质感，浅景深虚化背景",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "带有悬疑色彩的管弦配乐，配合角色对话配音及细微的环境音效（基于文案中的'台词'与'越狱会议'猜测）。",
+ "techniques": [
+  {
+   "name": "经典对话正反打 (Shot/Reverse Shot)",
+   "how": "1. 确定对话轴线。2. 分别以两名角色的视角或过肩视角生成特写镜头。3. 剪辑时交替出现，确保视线方向相对。",
+   "evidence_shots": [
+    2,
+    3,
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "微表情与肢体互动转折",
+   "how": "1. 冲突阶段使用紧张、愤怒的夸张表情。2. 转折时切换到微笑等放松表情。3. 使用手部搭触等具象化的肢体动作来表现关系的拉近或同盟的建立。",
+   "evidence_shots": [
+    3,
+    4,
+    5
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-3 / Kling"
+  ],
+  "pipeline": "Midjourney生成连贯的3D角色与场景关键帧 -> 图像转视频模型（如Kling）生成表情变化与肢体动作 -> 后期软件剪辑并配音。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "设定场景与两位对比鲜明的角色形象。",
+  "生成一张包含空镜和两人相遇的宽画幅起幅图并转视频。",
+  "基于角色形象，分别生成带过肩视角的惊讶/愤怒特写图及微笑特写图，转为对话视频。",
+  "生成一张两人同框且手部互动的图像，使用图生视频工具让手部动作连贯。",
+  "按照“全景交代-正反打对峙-同框和解”的逻辑进行剪辑，添加台词和音效。"
+ ],
+ "skill_draft": {
+  "name": "3d-animated-dialogue-scene",
+  "description": "构建一个3D动画风格的对话场景，包含环境交代、正反打特写冲突以及通过肢体互动达成共识的收尾。适用于生成谈判、对峙或密谋类剧情片段。",
+  "when_to_use": [
+   "需要展现两个角色之间的谈判或对话",
+   "需要通过表情和动作体现角色关系的转变",
+   "制作带有戏剧冲突的3D动画短片"
+  ],
+  "inputs": [
+   "scene_description",
+   "character_A_description",
+   "character_B_description"
+  ],
+  "workflow": [
+   "生成包含{scene_description}的广角镜头，让{character_A}和{character_B}先后入画并对视。",
+   "生成{character_A}的特写过肩镜头，表现出紧张或惊讶的表情。",
+   "生成{character_A}的正面特写，表现激动的陈述或愤怒。",
+   "生成{character_B}的正面特写，表现自信或狡黠的反应。",
+   "生成两人的中景同框，表情放松，{character_B}对{character_A}做出友好的肢体接触（如拍手、搭肩）。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "establishing_shot",
+    "template": "3D animation style, wide shot of {scene_description}. {character_A} appears, then {character_B} is revealed. They look at each other. Cinematic lighting, deep shadows."
+   },
+   {
+    "name": "reaction_shot_A",
+    "template": "3D animation style, over the shoulder shot from {character_B}'s perspective, focusing on {character_A}'s surprised and nervous face. {character_B}'s back is blurred in the foreground."
+   },
+   {
+    "name": "resolution_shot",
+    "template": "3D animation style, medium shot. {character_A} and {character_B} are standing together, smiling in agreement. {character_B} touches {character_A}'s hand in a friendly gesture."
+   }
+  ],
+  "qa_checklist": [
+   "角色在不同镜头中是否保持了视觉上的一致性？",
+   "正反打镜头中两人的视线方向是否正确相对？",
+   "收尾镜头是否成功表现了物理的肢体接触？"
+  ],
+  "pitfalls": [
+   "AI生成过肩镜头时容易导致前景角色变形或喧宾夺主。",
+   "肢体接触（特别是手部互动）在生成时容易出现肢体融合或手指畸变。",
+   "正反打的视线不匹配会破坏空间感。"
+  ]
+ },
+ "uncertainties": [
+  "无法确定具体的视频生成模型，肢体接触的连贯性可能是通过多次抽卡或首尾帧控制实现的。",
+  "原视频的具体台词和音效设计未知。"
+ ]
+}

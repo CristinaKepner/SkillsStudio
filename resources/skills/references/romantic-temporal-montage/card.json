@@ -1,0 +1,219 @@
+{
+ "title": "AI国风微电影前世今生转场与借物传情",
+ "one_line": "通过跨时空的角色变装剪辑与特写镜头的细腻动作，营造东方古典浪漫的情感拉扯与宿命感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 15.73,
+  "shot_count": 8,
+  "pace": "舒缓浪漫，约30剪切/分钟"
+ },
+ "hook": "男女主角在古风庭院中唯美对视，瞬间确立国风唯美的基调。",
+ "structure": [
+  "日常情境铺垫",
+  "跨时空婚礼蒙太奇",
+  "回归日常与动作细节",
+  "借物抒情与留白余韵"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 3.28,
+   "end_s": 4.78,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男女主角身穿古装在庭院连廊下相向站立，女子撑着纸伞。",
+   "lighting": "Soft diffused daylight",
+   "transition_in": "open",
+   "purpose": "建立初遇的场景与人物关系。",
+   "reconstruction_prompt": "Wide shot, a young Chinese man and woman in Hanfu standing in a traditional courtyard. The woman holds a paper umbrella. Soft lighting, romantic atmosphere."
+  },
+  {
+   "idx": 2,
+   "start_s": 4.78,
+   "end_s": 6.18,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子撑伞看向画外（男主方向），眼神温柔。",
+   "lighting": "Soft daylight",
+   "transition_in": "cut",
+   "purpose": "将视觉焦点集中在女子的情感表达上。",
+   "reconstruction_prompt": "Close up, over the shoulder shot of a beautiful Chinese woman in pink Hanfu holding a paper umbrella, looking tenderly at someone off-screen. Soft bokeh."
+  },
+  {
+   "idx": 3,
+   "start_s": 6.18,
+   "end_s": 8.28,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子头戴华丽凤冠，身穿中式红色嫁衣，双手拿着红色的唇纸轻抿。",
+   "lighting": "Warm indoor lighting",
+   "transition_in": "cut",
+   "purpose": "跨时空跳转至婚礼准备时刻，展现极致的华丽与期待。",
+   "reconstruction_prompt": "Close up, a beautiful Chinese bride wearing a traditional red wedding dress and ornate gold headdress, gently biting a piece of red lip paper. Warm rich lighting."
+  },
+  {
+   "idx": 4,
+   "start_s": 8.28,
+   "end_s": 11.68,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "pan",
+   "subject_action": "镜头起初展现身穿红嫁衣的女子，随后画面转变为身穿红色婚服的男子拿着卷轴。",
+   "lighting": "Warm indoor lighting",
+   "transition_in": "cut",
+   "purpose": "展示婚服细节并引出男主在同一时空的存在。",
+   "reconstruction_prompt": "Medium shot, a Chinese bride in red wedding dress, then revealing a Chinese groom in traditional red wedding attire with dragon embroidery, holding a red scroll in a decorated traditional room."
+  },
+  {
+   "idx": 5,
+   "start_s": 28.85,
+   "end_s": 30.25,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男女主角并肩走在古风连廊中，男子微微转头看女子。",
+   "lighting": "Soft daylight",
+   "transition_in": "cut",
+   "purpose": "画面回到日常时空，表现两人同行的画面。",
+   "reconstruction_prompt": "Wide shot, a Chinese man in blue Hanfu and woman in pink Hanfu walking side by side in a traditional wooden corridor."
+  },
+  {
+   "idx": 6,
+   "start_s": 30.25,
+   "end_s": 33.65,
+   "shot_size": "CU",
+   "angle": "high",
+   "camera_move": "tilt",
+   "subject_action": "一朵粉色落花掉在青石板上，男子的手伸入画面将花捡起。",
+   "lighting": "Soft daylight",
+   "transition_in": "cut",
+   "purpose": "用落花的特写打断行走的节奏，赋予物品情感象征意义。",
+   "reconstruction_prompt": "Close up, a delicate pink flower falls onto a stone floor, a man's hand in blue long sleeves reaches down to pick it up."
+  },
+  {
+   "idx": 7,
+   "start_s": 33.65,
+   "end_s": 34.98,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子手持落花，眼神注视着前方。",
+   "lighting": "Soft daylight",
+   "transition_in": "cut",
+   "purpose": "展现男子对落花（及女主）的珍视与若有所思。",
+   "reconstruction_prompt": "Close up, a handsome Chinese man in a black scholar hat and blue Hanfu, holding a pink flower, looking forward affectionately."
+  },
+  {
+   "idx": 8,
+   "start_s": 34.98,
+   "end_s": 36.18,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子背影（过肩镜头）目送女子在连廊中渐行渐远。",
+   "lighting": "Soft daylight",
+   "transition_in": "cut",
+   "purpose": "营造离别与不舍的余韵，强化宿命感。",
+   "reconstruction_prompt": "Medium shot, over the shoulder from a man in blue Hanfu holding a flower, watching a woman in pink Hanfu walk away down a traditional corridor."
+  }
+ ],
+ "style": {
+  "palette": "日常场景以柔和的粉色、蓝色和灰色为主；婚礼场景以高饱和度的正红色和金色为主。",
+  "lighting": "日常场景为柔和的自然漫反射光；婚礼场景为温暖、浓郁的室内暖光。",
+  "lens_and_texture": "浅景深（背景虚化），具有电影感的柔和画质与极其细腻的服饰纹理。",
+  "graphics_and_text": "底部居中的白色黑边综艺体字幕。"
+ },
+ "sound_guess": "推测配有舒缓、深情的古风纯音乐（如古筝、笛子或弦乐），以及带有情感起伏的男声旁白朗读诗意文案。由于音频静音比例为0%，应有持续的背景音。",
+ "techniques": [
+  {
+   "name": "跨时空情感蒙太奇",
+   "how": "将角色在不同人生阶段（如初遇的素衣与成婚的华服）的画面直接剪辑在一起。利用相似的景别（如两人都是特写）或连贯的情感流露（凝视 -> 咬唇纸），在保持情感线条不断的情况下实现时空的跳跃。",
+   "evidence_shots": [
+    2,
+    3,
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "落花特写与动作顺剪",
+   "how": "在常规的中全景走动镜头中，突然切入一个微小物品（如落花）掉落的特写镜头。随后通过角色的手入画捡起该物品，再接回角色看着物品的特写反应镜头。以此来拉长叙事时间，制造情绪顿点。",
+   "evidence_shots": [
+    5,
+    6,
+    7
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "LibTV",
+   "Midjourney",
+   "CapCut"
+  ],
+  "pipeline": "极大概率是先用 Midjourney 生成具备面部一致性的角色和不同服饰场景的静帧，然后导入 LibTV（或类似图生视频大模型）通过提示词控制细微动作（如抿唇纸、捡花），最后在 CapCut 中进行剪辑并添加字幕与配音。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定两个具有对比感的场景或时间线（例如：平凡日常与隆重仪式）。",
+  "使用图像模型（如Midjourney）生成同一对主角在这两个场景下的基础图像，确保面孔特征的一致性。",
+  "针对需要表现情感的段落，生成专门的细节动作图像（如：深情的注视、抚摸信物、捡起掉落的物品）。",
+  "使用AI视频模型将这些图像转化为微动视频，提示词需重点强调细微的面部表情和缓慢的动作，避免动作幅度过大导致画面崩坏。",
+  "在剪辑软件中，利用情绪或视线的连贯性，将两个时空的镜头进行硬切对比；在日常段落中插入物品互动的特写镜头来调节节奏。",
+  "添加符合视频氛围的音乐、旁白配音和字幕。"
+ ],
+ "skill_draft": {
+  "name": "romantic-temporal-montage",
+  "description": "生成一段跨越时空的浪漫蒙太奇视频，通过角色眼神交汇、特写动作（如拾物）和服装场景的对比转换，营造前世今生或岁月流转的情感深度。",
+  "when_to_use": [
+   "想做一个具有前世今生宿命感的视频",
+   "需要制作婚礼预告或概念片",
+   "希望展现人物不同人生阶段的情感连接"
+  ],
+  "inputs": [
+   "人物外貌描述",
+   "场景A（如：初遇的庭院）及服装",
+   "场景B（如：盛大的婚礼）及服装",
+   "核心意象物品（如：落花、信物）"
+  ],
+  "workflow": [
+   "根据人物描述，生成在场景A和场景B下的角色基础图像，确保面部特征一致。",
+   "针对场景A，生成两人同框的全景、单人看向对方的特写、以及与{核心意象物品}互动的特写（如花落、捡起）。",
+   "针对场景B，生成角色进行仪式性准备动作的特写（如穿戴华服、整理妆容）。",
+   "使用图生视频模型将图像转为微动视频，控制动作幅度以求细腻。",
+   "将视频片段按“场景A相遇 -> 场景B仪式特写 -> 场景A物品互动与凝视”的逻辑进行剪辑，配合抒情文案。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "scene-a-look",
+    "template": "Close up, a {character_appearance} wearing {outfit_a} in {scene_a}, looking tenderly off-screen, soft daylight, cinematic lighting, photorealistic."
+   },
+   {
+    "name": "scene-b-ritual",
+    "template": "Close up, a {character_appearance} wearing grand {outfit_b} in {scene_b}, performing a delicate preparation action, warm rich lighting, highly detailed, cinematic."
+   },
+   {
+    "name": "object-interaction",
+    "template": "Close up, a hand wearing {outfit_a} gently picking up a {symbolic_object} from the ground in {scene_a}, shallow depth of field, delicate movement."
+   }
+  ],
+  "qa_checklist": [
+   "两个场景的人物面部特征是否保持一致？",
+   "时空转换的剪辑点是否有眼神或情绪的连贯性？",
+   "是否包含了至少一个物品特写镜头来调节节奏？"
+  ],
+  "pitfalls": [
+   "AI生成不同服装时人物长相偏移过大，失去同一角色的连贯感。",
+   "视频生成时动作幅度过大导致画面崩坏（如手部结构变形）。",
+   "缺乏环境光影对比，导致两个时空视觉差异不明显。"
+  ]
+ },
+ "uncertainties": [
+  "镜头4中从新娘变为新郎的转换，无法确切判断是AI生成时发生的形变（morph）特效，还是两个独立镜头的快速硬切或遮罩转场未被系统识别拆分。",
+  "具体的音频内容（对白和背景音乐的具体旋律）只能根据字幕和画面氛围推测。"
+ ]
+}

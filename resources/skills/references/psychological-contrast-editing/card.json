@@ -1,0 +1,172 @@
+{
+ "title": "迷幻悬疑视听手法解析",
+ "one_line": "通过倒置构图、人物视角匹配剪辑与极端光影空间的硬切，营造悬疑与心理错位感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 21.09,
+  "shot_count": 4,
+  "pace": "慢节奏，以长镜头和凝视感为主"
+ },
+ "hook": "镜头倒置，人物面部自画面上方缓缓滑入，打破常规重力与视觉习惯。",
+ "structure": [
+  "失重入场",
+  "身份镜像",
+  "幽闭沉思",
+  "开阔疏离"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 332.72,
+   "end_s": 339.69,
+   "shot_size": "CU",
+   "angle": "dutch",
+   "camera_move": "static",
+   "subject_action": "空镜头开始，女人面部倒置自上方缓缓入画，睁眼环顾。",
+   "lighting": "柔和暖调室内光",
+   "transition_in": "open",
+   "purpose": "制造失重感与意识混乱的心理前摇。",
+   "reconstruction_prompt": "Upside down camera angle, close up of a woman's face slowly entering the frame from top to bottom, blank expression, soft warm indoor lighting, cinematic."
+  },
+  {
+   "idx": 2,
+   "start_s": 616.94,
+   "end_s": 623,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "戴颈托的男人直视镜头，随后在相同构图下突变为白衣女人。",
+   "lighting": "明亮自然日光",
+   "transition_in": "cut",
+   "purpose": "打破第四面墙，通过视觉重合暗示两人命运的交集。",
+   "reconstruction_prompt": "Medium close up, person standing on an empty beach looking directly at camera, daylight, symmetrical composition."
+  },
+  {
+   "idx": 3,
+   "start_s": 644.94,
+   "end_s": 650.02,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "西装男静立于暗室，前景虚化珊瑚遮挡，中景水族箱发光。",
+   "lighting": "暗调低光，冷蓝环境光",
+   "transition_in": "cut",
+   "purpose": "营造幽闭、压抑的内心世界。",
+   "reconstruction_prompt": "Wide shot, man in a suit standing in a dark aquarium hall, glowing fish tanks in background, out of focus coral in extreme foreground, low-key lighting, moody."
+  },
+  {
+   "idx": 4,
+   "start_s": 650.02,
+   "end_s": 653,
+   "shot_size": "EWS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "海滨剧场全景，两人相隔极远静坐，水面微波荡漾。",
+   "lighting": "高亮自然日光，强对比度",
+   "transition_in": "cut",
+   "purpose": "通过极端的空间与亮度反差，释放压抑情绪，强化疏离感。",
+   "reconstruction_prompt": "Extreme wide shot, high angle, outdoor seaside amphitheater, two figures sitting far apart in empty rows of seats, bright sunny day, ocean in background, symmetrical."
+  }
+ ],
+ "style": {
+  "palette": "暖棕色与冷蓝色交替",
+  "lighting": "反差极大：暗调室内与高亮室外硬切",
+  "lens_and_texture": "电影感，浅景深，画面柔和",
+  "graphics_and_text": "右上角电影节节徽水印"
+ },
+ "sound_guess": "低沉缓慢的氛围环境音或悬疑配乐（推测，因静音且情绪压抑）。",
+ "techniques": [
+  {
+   "name": "倒置入画",
+   "how": "机位倒置（或提示词强调upside down），让人物从画幅边缘缓缓进入，利用重力错觉制造陌生感。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "对称凝视与身份匹配",
+   "how": "保持背景、景别、人物站位完全一致，仅替换主体人物，在剪辑中硬切或溶解，形成视觉镜像。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "极端空间影调反差切",
+   "how": "将极暗、幽闭、拥挤的场景，直接硬切至极亮、开阔、对称的空旷场景，推动情绪断崖式转换。",
+   "evidence_shots": [
+    3,
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2",
+   "CapCut"
+  ],
+  "pipeline": "Midjourney生成高一致性构图的关键帧 -> 图生视频工具添加微动态 -> 剪辑软件中对齐匹配并硬切",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "设计倒置构图，生成人物失重入场素材。",
+  "构图锁定，分别生成人物A与人物B在同一场景的正面凝视图，转为视频。",
+  "设计并生成一个极度压抑的暗调内景视频。",
+  "设计并生成一个极度开阔的明亮外景视频。",
+  "在剪辑中将A/B凝视画面对齐硬切，再将暗景与亮景直接硬切相连。"
+ ],
+ "skill_draft": {
+  "name": "psychological-contrast-editing",
+  "description": "通过倒置构图、人物镜像匹配剪辑与极端明暗空间反差，营造悬疑与心理错位感，适用于惊悚或犯罪题材。",
+  "when_to_use": [
+   "需表现角色内心混乱时",
+   "制造强烈的视觉情绪转折",
+   "暗示两角色命运交集"
+  ],
+  "inputs": [
+   "角色A描述",
+   "角色B描述",
+   "幽闭暗调场景描述",
+   "开阔明亮场景描述"
+  ],
+  "workflow": [
+   "生成角色A倒置入画的特写视频。",
+   "生成角色A与B在同背景下中心对称凝视的视频。",
+   "生成幽闭暗调场景下的孤立远景视频。",
+   "生成开阔明亮场景下的极远景视频。",
+   "将A/B凝视镜头硬切匹配，将暗调镜头硬切至明亮镜头。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "倒置入画",
+    "template": "Upside down camera angle, close up of {subject}'s face slowly entering the frame from top to bottom, blank expression, {lighting} lighting, cinematic."
+   },
+   {
+    "name": "幽闭暗调",
+    "template": "Wide shot, {subject} standing in a dark {claustrophobic_location}, glowing elements in background, out of focus foreground objects, low-key lighting, moody."
+   },
+   {
+    "name": "开阔明亮",
+    "template": "Extreme wide shot, high angle, outdoor {open_location}, {subject} sitting far away, bright sunny day, symmetrical composition."
+   }
+  ],
+  "qa_checklist": [
+   "起幅是否具备倒置失重感？",
+   "匹配剪辑的人物构图是否完全对齐？",
+   "暗/亮场景切变的视觉反差是否足够强烈？"
+  ],
+  "pitfalls": [
+   "倒置镜头移动过快导致晕眩",
+   "匹配剪辑时两张图的机位或焦距不一致",
+   "反差场景缺乏情绪关联"
+  ]
+ },
+ "uncertainties": [
+  "确切的配乐风格和音效细节",
+  "镜头2是生成工具内部的morph还是剪辑软件的硬切",
+  "具体使用的AI视频生成模型"
+ ]
+}

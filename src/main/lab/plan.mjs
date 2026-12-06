@@ -1,0 +1,142 @@
+// Planning stations of the Lab: director → shots → camera → lighting → sound.
+// One call drafts the whole plan from the brief and the recipe (videos + skills the user picked);
+// a stage can then be re-planned alone, keeping every other stage as it is.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createMessage, baseParams, parseJsonReply } from '../llm.mjs';
+import { PLAN_SCHEMA, PLAN_STAGES } from './schema.mjs';
+
+const STAGE_FIELDS = {
+  shots: ['act', 'seconds', 'what', 'shot_size', 'transition', 'characters', 'setting', 'skills'],
+  camera: ['camera'],
+  lighting: ['lighting'],
+  sound: ['dialogue', 'sfx', 'music_cue'],
+};
+const STAGE_ZH = { director: '导演规划', shots: '镜头规划', camera: '运镜规划', lighting: '光效', sound: '声音（对白、音效、BGM）' };
+
+const ROLE_HINT = {
+  结构: 'borrow its beat structure, act lengths and pacing',
+  运镜: 'borrow its camera language',
+  光效: 'borrow its lighting and colour',
+  声音: 'borrow its sound design and music use',
+  风格: 'borrow its look: medium, palette, texture',
+  节奏: 'borrow its editing rhythm and hooks',
+  题材: 'borrow its genre conventions',
+  表演: 'borrow its acting and character direction',
+  转场: 'borrow its transitions',
+};
+
+/** Text describing one recipe item for the planner: skill text or a reverse card digest. */
+export function ingredientText(ing, resources) {
+  const base = ing.path ? path.join(resources, ing.path) : null;
+  let out = `### [${ing.id}] ${ing.title}（借：${ing.role} — ${ROLE_HINT[ing.role] || 'use what fits'}）\n`;
+  if (ing.note) out += `用户说明：${ing.note}\n`;
+  const card = ing._card || (base && readJson(path.join(base, 'card.json')));
+  if (card) {
+    out += `参考视频拆解：${card.one_line}\n格式：${card.format?.aspect} · ${card.format?.duration_s}s · ${card.format?.shot_count} 镜 · ${card.format?.pace}\n钩子：${card.hook}\n结构：${(card.structure || []).join(' → ')}\n`;
+    out += `镜头轨：\n${(card.shots || []).slice(0, 24).map((s) => `- ${s.start_s}–${s.end_s}s ${s.shot_size} ${s.camera_move}｜${s.subject_action}｜光：${s.lighting}｜入：${s.transition_in}`).join('\n')}\n`;
+    out += `风格：${card.style?.palette}；${card.style?.lighting}；${card.style?.lens_and_texture}\n声音：${card.sound_guess}\n技法：${(card.techniques || []).map((t) => `${t.name}：${t.how}`).join('；').slice(0, 1500)}\n`;
+    return out;
+  }
+  if (ing.kind === 'video' && ing.analysis) {
+    out += `用户自己的参考视频：${ing.analysis}\n`;
+    return out;
+  }
+  try {
+    const md = fs.readFileSync(path.join(base, 'SKILL.md'), 'utf8').replace(/^---[\s\S]*?---/, '').replace(/\n{3,}/g, '\n\n');
+    out += md.slice(0, 5000);
+  } catch {}
+  return out;
+}
+
+/** A short menu of library skills per station, so the planner can cite ones the user did not pick. */
+export function skillMenu(catalog, brief, limit = 5) {
+  const words = new Set(String(brief).toLowerCase().split(/[\s，。,.;；、]+/).filter((w) => w.length > 1));
+  const score = (s) => {
+    const text = `${s.title || ''} ${s.blurb || ''} ${s.description || ''}`.toLowerCase();
+    let n = 0;
+    for (const w of words) if (text.includes(w)) n++;
+    return n + (s.preview ? 0.2 : 0);
+  };
+  const lines = [];
+  for (const st of PLAN_STAGES) {
+    const pick = catalog.skills.filter((s) => s.labels?.stage?.includes(st)).map((s) => [score(s), s]).sort((a, b) => b[0] - a[0]).slice(0, limit).map(([, s]) => s);
+    if (pick.length) lines.push(`${STAGE_ZH[st]}：${pick.map((s) => `[${s.id}] ${s.title || s.name}——${s.blurb || String(s.description).slice(0, 60)}`).join('；')}`);
+  }
+  return lines.join('\n');
+}
+
+function readJson(f) {
+  try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; }
+}
+
+const SYSTEM = `你是一位 AI 视频导演兼制片，为生成式视频（Seedance 2.5 这类能同步生成对白、音效和环境声的模型）做完整的制作规划。
+规划要能直接拿去生成：每一镜只做一件事，画面写可观察的东西，不写抽象形容词；运镜一镜一种主运镜；光效与相邻镜头保持连续；对白短到能在这一镜说完；BGM 单独生成，镜头里的声音只写对白、音效和环境声。
+字段各管各的：风格锚点只写在 director.style_anchor（生成时会自动拼进每一镜），shots[].what 只写这一镜的主体、动作和场景，不要重复画幅、镜头型号、胶片颗粒这类风格描述；运镜只写在 camera，光只写在 lighting。
+镜头语言要有设计：景别和运镜随情绪曲线变化（建立 → 推进 → 高潮 → 收束），除非配方或需求明确要求，不要整片都用固定机位；转场按段落和节奏选（切、溶、匹配剪辑、甩镜）。
+配方里的每个参考视频和技能都要用上，按它的「借」角色取用，并在 director.notes 里说明各自贡献了什么；技能菜单里的技能可以引用（写进 shots[].skills）。
+镜头总时长要等于目标时长（±2 秒）；单镜 2–15 秒；角色和场景都给 id 并写清外观，保证一致性。
+不要出现真实名人、品牌标识和受版权保护的角色；画面里不要字幕和文字，除非需求明确要。
+用与需求相同的语言写所有可读内容。`;
+
+function planContext(p, catalog, resources) {
+  const recipe = (p.ingredients || []).map((i) => ingredientText(i, resources)).join('\n\n') || '（没有配方，按需求自由规划）';
+  const ledger = (p.ledger || []).filter((l) => l.state !== '已作废').map((l) => `- [${l.state}] ${l.text}`).join('\n') || '（暂无）';
+  return `## 需求\n${p.brief}\n目标时长：${p.duration} 秒 · 画幅：${p.ratio} · 语言：${p.language}\n\n## 需求账本（必须遵守「生效」项；「待定」项按最合理的假设处理）\n${ledger}\n\n## 配方\n${recipe}\n\n## 技能菜单\n${skillMenu(catalog, p.brief)}`;
+}
+
+async function ask(client, model, system, user, schema) {
+  const params = {
+    ...baseParams(model, { effort: 'high' }),
+    max_tokens: 32000,
+    system,
+    messages: [{ role: 'user', content: user }],
+    output_config: { effort: 'high', format: { type: 'json_schema', schema } },
+    __jsonHint: `Reply with one JSON object only, no prose and no code fence, matching this schema:\n${JSON.stringify(schema)}`,
+  };
+  let msg = await createMessage(client, params);
+  try {
+    return parseJsonReply(msg);
+  } catch {
+    msg = await createMessage(client, { ...params, messages: [...params.messages, { role: 'assistant', content: msg.content }, { role: 'user', content: 'Send the same content again as one valid JSON object matching the schema.' }] });
+    return parseJsonReply(msg);
+  }
+}
+
+function normalizeShots(shots) {
+  return (shots || []).map((s, i) => ({ ...s, n: i + 1, seconds: Math.max(2, Math.min(15, Number(s.seconds) || 5)), characters: s.characters || [], skills: s.skills || [], transition: s.transition || 'cut' }));
+}
+
+export async function planAll({ client, model, project, catalog, resources }) {
+  const out = await ask(client, model, SYSTEM, `${planContext(project, catalog, resources)}\n\n请输出完整制作规划。`, PLAN_SCHEMA);
+  if (!out.director || !Array.isArray(out.shots) || !out.shots.length) throw new Error('The planner returned an incomplete plan.');
+  return { director: out.director, shots: normalizeShots(out.shots) };
+}
+
+/** Re-plan one station. Director re-plans everything below it; other stations touch only their fields. */
+export async function replanStage({ client, model, project, catalog, resources, stage, instruction }) {
+  if (stage === 'director' || !project.plan) {
+    const p = { ...project, brief: `${project.brief}\n\n修改要求：${instruction || '重新规划'}` };
+    return planAll({ client, model, project: p, catalog, resources });
+  }
+  if (!PLAN_STAGES.includes(stage)) throw new Error('unknown stage ' + stage);
+  const fields = STAGE_FIELDS[stage];
+  const user = `${planContext(project, catalog, resources)}\n\n## 当前规划\n${JSON.stringify(project.plan)}\n\n只重做「${STAGE_ZH[stage]}」这一环节${instruction ? `，要求：${instruction}` : ''}。${stage === 'shots' ? '可以增删和调整镜头（运镜、光效、声音字段先沿用或按新镜头补齐）。' : `只改每一镜的 ${fields.join(' / ')} 字段，其他字段原样保留，镜头数量不变。`}输出完整规划（director 原样保留，除非要求涉及 director.music）。`;
+  const out = await ask(client, model, SYSTEM, user, PLAN_SCHEMA);
+  if (!Array.isArray(out.shots) || !out.shots.length) throw new Error('The planner returned no shots.');
+  if (stage === 'shots') return { director: { ...project.plan.director, ...(out.director || {}) }, shots: normalizeShots(out.shots) };
+  const shots = project.plan.shots.map((s, i) => {
+    const o = out.shots.find((x) => x.n === s.n) || out.shots[i] || {};
+    const patch = {};
+    for (const f of fields) if (o[f] !== undefined) patch[f] = o[f];
+    return { ...s, ...patch };
+  });
+  const director = stage === 'sound' && out.director?.music ? { ...project.plan.director, music: out.director.music } : project.plan.director;
+  return { director, shots };
+}
+
+/** Which stations a change invalidates. */
+export function staleAfter(stage) {
+  const order = ['director', 'shots', 'camera', 'lighting', 'sound', 'generate', 'edit'];
+  return order.slice(order.indexOf(stage) + 1);
+}

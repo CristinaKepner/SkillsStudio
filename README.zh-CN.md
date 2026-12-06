@@ -19,6 +19,13 @@
 2. **Claude 逐镜看完**，用两行话告诉你这条视频好在哪。长视频会先按固定窗口滑动切分，由视频模型（默认 gemini-3.8-flash）粗筛加精筛，按电影语言、情绪与叙事作用、截取是否完整、辨识度、可复刻性打分，只把最值得学的片段交给 Claude。
 3. **输出**：觉得对，点「满意，生成技能」，就得到一个技能文件夹，一键装进 Claude Code。觉得不对，用一句话说哪里不对，它会重新分析。
 
+## 技能库与实验台
+
+- **技能库**：400 多个以生成视频为导向的技能，来自 Higgsfield、LibTV 赛事作品和开源 Seedance 视频的逆向、聚类蒸馏、开源提示词仓库的改写（MIT / CC BY 4.0，见 `resources/skills/oss/THIRD_PARTY.md`），以及导演和工艺规则。每个技能都有 AI 生成的预览图或带声音的预览视频，可以按用途、工艺、风格、生成管线筛选。
+- **实验台**：挑几个视频和技能当配方（每一项标明借它的结构、运镜、光效、声音还是风格），导演 Agent 依次做导演规划、镜头规划、运镜、光效和声音（对白、音效、BGM），再生成参考图、关键帧和带原生音频的镜头，单独生成 BGM，最后剪辑合成：切点与转场、对白时压低 BGM、响度标准化。分镜表里每一格都能直接改；任何一步都可以分支成新实验对比。花钱的生成只在你点按钮后执行。
+
+管线和存储见 [docs/SKILL_LIBRARY.md](docs/SKILL_LIBRARY.md)。
+
 整个 App 就这些。其余的都在[开发者模式](#开发者模式)里。
 
 ## 安装
@@ -29,7 +36,7 @@
    xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
    ```
 
-2. 打开后填入 Anthropic API Key，它会存进 macOS 钥匙串。也可以用 `ant auth login` 或 `ANTHROPIC_API_KEY`。要启用片段筛选，在「设置 → 视频筛选」里填一个兼容 OpenAI、能接收视频的接口；不填就整段分析。
+2. 打开后选择对话模型提供方（MossHub、Anthropic、OpenAI 兼容或 Gemini）并填入 Key，它会存进系统钥匙串。选「MossHub 等模型网关」时，在「设置 → 生成」填一次网关的 /v1 地址，同一个 Key 也用于实验台的图像、视频和声音生成；其他提供方需要在那里另填一个网关 Key。X 侦察需要 Anthropic。也可以用 `ant auth login` 或 `ANTHROPIC_API_KEY`。要启用片段筛选，在「设置 → 视频筛选」里填一个兼容 OpenAI、能接收视频的接口；不填就整段分析。
 3. 可选：`brew install yt-dlp`，用来下载 YouTube、B 站链接。ffmpeg 已随 App 附带。
 
 从源码运行（任何平台）：`git clone https://github.com/jjjzzzjjj/skillslab-studio && cd skillslab-studio && npm install && npm start`。

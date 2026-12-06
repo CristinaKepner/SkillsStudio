@@ -15,7 +15,7 @@ const SYSTEM = `You write Agent Skills (SKILL.md folders) for AI video creation.
 - never paste long verbatim text from the source authors; credit sources in a references file instead (handles and URLs are given);
 - keep it model-agnostic where possible, and name concrete models only as examples.`;
 
-export async function distillSkill({ client, model, cards, existing, userNote, language = 'Chinese', effort = 'high', signal }) {
+export async function distillSkill({ client, model, cards, existing, userNote, language = 'Chinese', effort = 'high', signal, maxTokens = 48000 }) {
   const blocks = cards.map((c, i) => {
     const review = c.review || {};
     return [
@@ -36,7 +36,7 @@ export async function distillSkill({ client, model, cards, existing, userNote, l
     .join('\n\n');
   const params = {
     ...baseParams(model, { effort }),
-    max_tokens: 48000,
+    max_tokens: maxTokens,
     system: SYSTEM,
     messages: [{ role: 'user', content: text }],
     output_config: { effort, format: { type: 'json_schema', schema: SKILL_SCHEMA } },

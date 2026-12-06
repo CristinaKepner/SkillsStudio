@@ -1,0 +1,224 @@
+{
+ "title": "末日惊悚蒙太奇与破壁视听",
+ "one_line": "通过夸张鱼眼破壁、诡异正反打与声画对位的灾难蒙太奇，构建极具压迫感的心理恐怖体验。",
+ "format": {
+  "aspect": "2.39:1",
+  "duration_s": 21.98,
+  "shot_count": 8,
+  "pace": "快慢结合，约21.8次/分钟"
+ },
+ "hook": "夸张鱼眼特写下，反派直视镜头打破第四面墙，诡异微笑带来强烈压迫感。",
+ "structure": [
+  "铺垫（反派宣读规则）",
+  "恐吓（屏幕交互与碎裂）",
+  "高潮（末日降临与绝望倒计时）",
+  "余韵（诡异反差反应）"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 25.34,
+   "end_s": 29.18,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "戴眼镜的西装男逼近镜头，面部畸变并诡异微笑。",
+   "lighting": "复古暖调，戏剧性打光",
+   "transition_in": "open",
+   "purpose": "确立反派主导地位并打破第四面墙。",
+   "reconstruction_prompt": "Extreme close-up, fish-eye lens, a man in a suit and vintage glasses leaning into the camera, creepy smile, vintage theater background, warm cinematic lighting."
+  },
+  {
+   "idx": 2,
+   "start_s": 29.18,
+   "end_s": 31.39,
+   "shot_size": "MCU",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "男子站在布满时钟的圆形机器前，居高临下俯视镜头。",
+   "lighting": "环境暖光与轮廓光",
+   "transition_in": "cut",
+   "purpose": "强化反派的权力地位与压迫感。",
+   "reconstruction_prompt": "Low angle shot, a man in a suit smiling looking down at the camera, a circular machine with clocks in the background, theatrical warm lighting."
+  },
+  {
+   "idx": 3,
+   "start_s": 160,
+   "end_s": 168,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "pan",
+   "subject_action": "女子绝望哭泣，画面转至电视屏幕中白眼男子微笑，随后屏幕突然爆裂碎开。",
+   "lighting": "冷色环境光与屏幕高光对比",
+   "transition_in": "cut",
+   "purpose": "利用屏中屏制造强烈的跳跃惊吓（Jump Scare）。",
+   "reconstruction_prompt": "Over the shoulder shot, a woman crying looking at a TV screen, the TV shows a creepy man with white eyes smiling, the screen glass shatters violently."
+  },
+  {
+   "idx": 4,
+   "start_s": 255.07,
+   "end_s": 256.53,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "handheld",
+   "subject_action": "人群在昏暗的走廊中惊恐地尖叫爬行。",
+   "lighting": "昏暗夜景，红色应急灯光",
+   "transition_in": "cut",
+   "purpose": "展现灾难降临时的群体恐慌。",
+   "reconstruction_prompt": "Panicking people crawling and screaming on a dark outdoor balcony, terrified expressions, red emergency light."
+  },
+  {
+   "idx": 5,
+   "start_s": 256.53,
+   "end_s": 258.03,
+   "shot_size": "WS",
+   "angle": "low",
+   "camera_move": "push in",
+   "subject_action": "人物背对镜头仰望天空中巨大的火流星坠落。",
+   "lighting": "炽烈的暖色火光照亮夜空",
+   "transition_in": "cut",
+   "purpose": "呈现宏大的末日灾难奇观。",
+   "reconstruction_prompt": "Back view of a person looking up at a massive glowing fiery meteor covering the night sky, raining burning debris, apocalyptic lighting."
+  },
+  {
+   "idx": 6,
+   "start_s": 258.03,
+   "end_s": 260.66,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子用双手捂住眼睛，面露绝望。",
+   "lighting": "面部有强烈的暖色火光反射",
+   "transition_in": "cut",
+   "purpose": "表达个体面对毁灭时的无力感。",
+   "reconstruction_prompt": "Close-up of a woman's face covering her eyes with both hands in despair, warm fiery lighting reflecting on her skin."
+  },
+  {
+   "idx": 7,
+   "start_s": 260.66,
+   "end_s": 262.24,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "小男孩直视镜头，露出与灾难背景极不协调的诡异微笑。",
+   "lighting": "幽暗冷光，脸部微亮",
+   "transition_in": "cut",
+   "purpose": "通过情绪反差制造心理恐怖。",
+   "reconstruction_prompt": "Close-up of a little boy looking at the camera with a creepy, unsettling smile, dark background, cinematic lighting."
+  },
+  {
+   "idx": 8,
+   "start_s": 262.24,
+   "end_s": 263,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "眼镜男透过破裂的屏幕孔洞向外凝视。",
+   "lighting": "屏幕冷光与内部暗影",
+   "transition_in": "cut",
+   "purpose": "回收伏笔，给出最后的定格惊吓。",
+   "reconstruction_prompt": "A creepy man with round glasses peering through a bullet hole in a shattered glass screen, eerie expression, dark aesthetic."
+  }
+ ],
+ "style": {
+  "palette": "暖黄火光与幽暗蓝绿冷调的强烈对比。",
+  "lighting": "戏剧性顶光与底光交替，灾难场景带有高强度环境光。",
+  "lens_and_texture": "极广角鱼眼畸变，带有电影质感的噪点与景深。",
+  "graphics_and_text": "底部居中字幕，部分画面配有倒计时数字叠加。"
+ },
+ "sound_guess": "沉重的心跳声、玻璃瞬间爆裂的高频音、陨石坠落的低频轰鸣，以及带节奏感的倒计时滴答声。（高置信度猜想）",
+ "techniques": [
+  {
+   "name": "鱼眼畸变破壁",
+   "how": "使用带有 'fish-eye lens' 或 'extreme wide angle' 的提示词，让人物直视并逼近镜头，利用畸变放大面部特征以制造不安感。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "屏中屏惊吓互动",
+   "how": "先展示角色观看屏幕的背影或特写，再切入屏幕内部视角的诡异画面，最后加入屏幕碎裂的物理破坏效果（可能需后期合成）。",
+   "evidence_shots": [
+    3,
+    8
+   ],
+   "transferable": true
+  },
+  {
+   "name": "情绪反差蒙太奇",
+   "how": "在宏大灾难或极度恐慌的镜头中，穿插一秒左右人物极其冷静或诡异微笑的特写，打破常规情绪反应预期。",
+   "evidence_shots": [
+    4,
+    5,
+    7
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney v6",
+   "Runway Gen-2",
+   "CapCut"
+  ],
+  "pipeline": "Midjourney生成高质感关键帧 -> 图生视频模型让人物微表情动起来 -> CapCut进行快速交叉剪辑并添加碎屏特效与重低音效。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "设定反派形象、受害者形象及灾难类型（如海啸、异形入侵等）。",
+  "利用图像模型生成反派的鱼眼畸变特写，及受害者与屏幕互动的关键帧。",
+  "生成宏大灾难场景及逃生人群的全景素材。",
+  "用视频模型处理关键帧，确保反派逼近动作和灾难动画平滑。",
+  "在非线编软件中，将灾难大场面与人物表情特写快速交剪，并在关键拍点加入碎屏转场与爆破音效。"
+ ],
+ "skill_draft": {
+  "name": "eerie-apocalyptic-montage",
+  "description": "生成具有压迫感的末日惊悚片段，通过鱼眼畸变打破第四面墙，并利用正反打碎屏特效与反差反应制造心理恐怖。",
+  "when_to_use": [
+   "需要制作惊悚悬疑类短片",
+   "表现反派压迫感或世界末日奇观",
+   "希望通过视听反差制造Jump Scare"
+  ],
+  "inputs": [
+   "反派形象设定",
+   "灾难元素设定",
+   "受害者反应"
+  ],
+  "workflow": [
+   "生成反派带有鱼眼畸变的逼近镜头，作为情绪铺垫。",
+   "生成受害者面对屏幕的背影，以及屏幕内反派的诡异特写。",
+   "生成灾难大场面（如陨石、爆炸）和群体恐慌镜头。",
+   "生成与灾难氛围不符的诡异面部特写（如微笑），用于蒙太奇穿插。",
+   "剪辑中加入心跳节拍与碎裂特效声，完成高潮构建。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "fisheye_villain",
+    "template": "Extreme close-up, fish-eye lens, {villain} leaning into the camera with a creepy smile, {background}, dramatic lighting."
+   },
+   {
+    "name": "epic_disaster",
+    "template": "Back view of a person looking up at {disaster_element} filling the sky, widespread destruction, apocalyptic lighting."
+   },
+   {
+    "name": "screen_shatter",
+    "template": "{villain} peering through a hole in a violently shattered glass screen, dark eerie aesthetic."
+   }
+  ],
+  "qa_checklist": [
+   "反派特写是否产生了明显的广角畸变压迫感？",
+   "宏大灾难与人物微表情之间是否有明显的节奏反差？",
+   "碎屏效果的转场是否足够突兀以产生惊吓？"
+  ],
+  "pitfalls": [
+   "鱼眼提示词可能导致AI生成的人物五官彻底崩坏，需多次抽卡控制畸变程度。",
+   "AI视频直出复杂的物理破碎（如玻璃碎裂）极不稳定，建议依赖后期特效素材覆盖。"
+  ]
+ },
+ "uncertainties": [
+  "Shot 3中的镜头运动与碎屏效果是原生视频模型生成，还是通过多段素材与AE后期抠像合成。",
+  "具体的音频设计细节，因为实际无声音频无法确证。"
+ ]
+}

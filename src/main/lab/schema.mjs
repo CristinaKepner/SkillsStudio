@@ -1,0 +1,60 @@
+// JSON shapes of the Lab: the production plan (director → shots → camera → lighting → sound) and
+// the agent's reply. Strict-output friendly: every object lists all keys as required.
+const str = (description) => ({ type: 'string', description });
+const num = (description) => ({ type: 'number', description });
+const arr = (items, description) => ({ type: 'array', items, ...(description ? { description } : {}) });
+const obj = (properties, description) => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties, ...(description ? { description } : {}) });
+
+export const STAGES = ['director', 'shots', 'camera', 'lighting', 'sound', 'generate', 'edit'];
+export const PLAN_STAGES = ['director', 'shots', 'camera', 'lighting', 'sound'];
+
+const SHOT = obj({
+  n: { type: 'integer' },
+  act: str('Which act of the director plan this shot belongs to.'),
+  seconds: num('Planned length on the timeline, 2–15.'),
+  what: str('What is seen: subject, action, setting — observable, concrete, one main action.'),
+  shot_size: str('ECU/CU/MCU/MS/WS/EWS'),
+  camera: str('One main camera move with start/end framing and speed, e.g. "slow push-in from MS to CU". Static is allowed.'),
+  lighting: str('Key light direction, quality, colour temperature, practicals, mood; keep continuity with neighbours.'),
+  dialogue: str('Exact spoken line(s) with speaker, in the video language, or "" for none. Short: it must fit the shot.'),
+  sfx: str('Diegetic sounds and ambience in this shot, or "".'),
+  music_cue: str('What the BGM does here: in, out, swell, drop, hit on cut, or "continue".'),
+  transition: { type: 'string', enum: ['cut', 'dissolve', 'fade', 'match-cut', 'whip'], description: 'Transition INTO this shot (shot 1: "fade" or "cut").' },
+  characters: arr({ type: 'string' }, 'ids of characters that appear'),
+  setting: str('id of the setting'),
+  skills: arr({ type: 'string' }, 'ids of recipe items or library skills this shot applies'),
+});
+
+export const PLAN_SCHEMA = obj({
+  director: obj({
+    title: str('Working title.'),
+    logline: str('One sentence.'),
+    mood_curve: str('How the feeling moves, e.g. "quiet → anticipation → warmth".'),
+    acts: arr(obj({ name: str(''), seconds: num(''), purpose: str('') })),
+    style_anchor: str('Look shared by every shot: medium, lens, grain, palette, era. Reused verbatim in every prompt.'),
+    characters: arr(obj({ id: str('short ascii id'), name: str(''), look: str('Face, age, hair, wardrobe, props — specific enough to stay consistent.') })),
+    settings: arr(obj({ id: str('short ascii id'), name: str(''), look: str('Place, time of day, materials, colours.') })),
+    music: obj({ brief: str('Instrumentation, genre, mood; instrumental.'), bpm: { type: 'integer' }, arc: str('How it develops across acts.') }),
+    notes: str('What each recipe item contributes and any assumption you made.'),
+  }),
+  shots: arr(SHOT),
+});
+
+export const AGENT_SCHEMA = obj({
+  reply: str('What you tell the user now, in their language, short and concrete.'),
+  ask: {
+    anyOf: [
+      { type: 'null' },
+      obj({ question: str(''), options: arr(obj({ label: str('2–10 words'), why: str('consequence: what changes, what it costs') })) }),
+    ],
+  },
+  ledger: arr(obj({ op: { type: 'string', enum: ['add', 'update', 'drop'] }, id: str('existing id for update/drop, "" for add'), text: str(''), state: { type: 'string', enum: ['生效', '待定', '已作废'] } })),
+  edits: arr(obj({
+    type: { type: 'string', enum: ['replan', 'set_shot', 'set_brief', 'add_skill', 'remove_shot'] },
+    stage: str('for replan: director|shots|camera|lighting|sound; else ""'),
+    instruction: str('for replan: what to change; else ""'),
+    n: { type: 'integer', description: 'shot number for set_shot/remove_shot, else 0' },
+    fields: str('for set_shot: JSON object text with any of what, shot_size, camera, lighting, dialogue, sfx, music_cue, seconds, transition; for set_brief: JSON with brief/duration/ratio; for add_skill: JSON {"id":"<catalog id>","role":"…"}; else ""'),
+  })),
+  proposals: arr(obj({ what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'all'] }, shots: arr({ type: 'integer' }), label: str('button text, e.g. "先出 12 张关键帧"') })),
+});
