@@ -12,6 +12,12 @@ Electron, no build step and no framework: `src/main` is ES modules loaded straig
 | Scout window (`src/main/scout/driver.mjs`) | A separate `BaseWindow` holding one `WebContentsView` per tab, sandboxed, context-isolated, in the `persist:scout` partition. Driven over CDP. |
 | Renderer (`src/renderer/app.js`) | UI only. Sandboxed, no Node, CSP without `unsafe-inline`. It can call just the names listed in the preload. |
 
+## Two modes
+
+The renderer starts in **simple mode**: `renderHome()` is one textarea and a list of result cards. Everything goes through one IPC call, `app:start`: a URL becomes a candidate (download → analyse → reverse), a dropped file is imported (`webUtils.getPathForFile` in the preload), and any other text starts the X scout with at most three candidates. A result card shows the card's one-line summary and three technique names; **Make the skill** calls `skill:fromCandidate`, which approves the candidate and distils a skill from that single card; **Not quite** re-runs `reverse` with the user's sentence as feedback.
+
+**Developer mode** (`settings.devMode`) brings back the rail and the full pages: scout log, candidates with the shot track and template card, multi-card distillation, library, all settings. Pages other than home and settings redirect to home while it is off.
+
 ## The pipeline
 
 ```
@@ -48,4 +54,4 @@ scout/agent.mjs ── browser_toolset_20260801 ──▶ scout/driver.mjs ─�
 
 `npm test` covers the pure logic: URL policy, the risky-action gate, CDP key mapping, probe and shot maths, HLS variant choice, skill rendering, path safety, the zip writer, and that both schemas are strict.
 
-`tests/electron-selftest.mjs` runs inside the real app (`SKILLSLAB_SELFTEST=$PWD/tests/electron-selftest.mjs npm start`, phases in `SELFTEST_PHASES`): `driver` drives a fixture page that imitates X and asserts that a like is gated and refused; `live` drives real x.com; `ui` screenshots every page; `media` analyses a local video; `llm` runs a real reverse-engineering and distillation; `scout` runs a real scouting session. The LLM phases cost money.
+`tests/electron-selftest.mjs` runs inside the real app (`SKILLSLAB_SELFTEST=$PWD/tests/electron-selftest.mjs npm start`, phases in `SELFTEST_PHASES`): `driver` drives a fixture page that imitates X and asserts that a like is gated and refused; `live` drives real x.com; `ui` screenshots every page; `media` analyses a local video; `home` types a link into the home screen, waits for the result card, presses **Make the skill** and checks a skill comes out; `addvideo` and `readme` produce the README screenshots; `llm` runs a real reverse-engineering and distillation; `scout` runs a real scouting session. The LLM phases cost money.

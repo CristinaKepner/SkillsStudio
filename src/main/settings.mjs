@@ -19,6 +19,7 @@ const DEFAULTS = {
   maxTurns: 40,
   maxFrames: 24,
   autoReverse: true,
+  devMode: false,
   extraHosts: [],
   workspace: '',
   skillsInstallDir: path.join(os.homedir(), '.claude', 'skills'),

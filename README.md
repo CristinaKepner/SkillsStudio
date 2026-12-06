@@ -1,96 +1,91 @@
-# SkillsLab Studio
+<p align="center"><img src="build/icon.png" width="88" alt=""></p>
 
-**A Mac app that learns AI-video craft from the open web.** Claude searches X in a browser window you can watch, saves posts worth studying, downloads each video, cuts it into shots, reverse-engineers it into a template card — and when you are happy with the result, distills your approved cards into an installable Claude skill.
+<h1 align="center">SkillsLab</h1>
 
-中文说明见 [README.zh-CN.md](README.zh-CN.md)。
+<p align="center">
+<b>Turn a great video into a skill Claude can use.</b><br>
+Paste a link, drop a video, or say what you want to learn. Get back a <code>SKILL.md</code>.
+</p>
 
-```
-  brief ──▶ 01 Scout ──▶ 02 Candidate ──▶ 03 Template card ──▶ your review ──▶ 04 Skill
-            (Claude in     (download,       (shot list, techniques,   ★ ratings    (SKILL.md +
-             your browser)  shots, frames)   prompts, plan)           and notes     templates)
-```
+<p align="center">
+<a href="../../releases/latest">Download for macOS</a> · <a href="README.zh-CN.md">中文</a>
+</p>
 
-| | |
-|---|---|
-| ![Scout](docs/img/scout.png) **01 Scout** — a brief, a browser you can watch, a running log | ![Candidate](docs/img/candidate.png) **02 Candidate** — the video, its shots, your review |
-| ![Template card](docs/img/card.png) **03 Template card** — hook, beats, transferable techniques | ![Shot table](docs/img/shots-table.png) …and a shot-by-shot table with reconstruction prompts |
-| ![Skill](docs/img/skill.png) **04 Skill** — distilled, versioned, installable | ![Library](docs/img/library.png) **Library** — 27 skills that ship with the app |
+![SkillsLab: one input, one list of results](docs/img/home-en.png)
 
-## What it does
+## How it works
 
-**01 · Scout.** Write a brief ("one-take camera moves with Seedance 2.5", "transitions for AI product ads"). Claude drives a real browser through Anthropic's [browser use toolset](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool): it searches X, reads threads, and calls `save_candidate` on posts that show or explain a technique. You watch it work and can take over the window at any time.
+1. **Input.** A link (X, YouTube, Bilibili, any `.mp4`), a video file dropped on the window, or one sentence such as *"one-take transitions made with Seedance"*. A sentence sends Claude to search X for you, in a browser window you can watch.
+2. **Claude watches it** shot by shot, and tells you in two lines what makes it work.
+3. **Output.** Looks right? Press **Make the skill** and you get a skill folder you can install into Claude Code with one click. Not quite? Say what is off in one sentence, and it redoes the analysis.
 
-**02 · Candidates.** Each saved post (or any link or local file you add yourself) is downloaded, measured with ffmpeg, cut into shots, and sampled into keyframes.
-
-**03 · Reverse engineering.** The keyframes, the shot timing and the author's own words go to Claude, which returns a **template card**: hook, beats, a shot-by-shot table (size, angle, camera move, lighting, transition, a reconstruction prompt), the transferable techniques with the shots that evidence them, a guess at the tools, a reproduction plan — and what it could not tell. You rate it, write notes, and press *Revise with my notes* until it is right.
-
-**04 · Distillation.** Pick the cards you approved; Claude merges them into one skill: `SKILL.md`, prompt templates, a QA checklist, pitfalls, and a `references/sources.md` crediting the original creators. Install it into `~/.claude/skills` for Claude Code, or export a zip.
-
-**Library.** The app ships with the skills distilled from the SkillsLab research workspace: seven craft dimensions (composition, camera, lighting, material, motion, timing, transitions), genre workflows (travel vlog, music video, 13 genre drafts), two template engines (short-form restyle, narrative film), a skill advisor, and a 149-rule director playbook. Install any of them, or copy one into *My skills* and re-distill it with your own findings.
+That is the whole app. Everything else sits in [developer mode](#developer-mode).
 
 ## Install
 
-**From a release.** Download the `.dmg` for your chip from [Releases](../../releases). The build is not notarised, so the first launch needs one command:
+1. Download the `.dmg` for your chip from [Releases](../../releases/latest) and drag the app to Applications. The build is not notarised yet, so run this once:
 
-```sh
-xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
+   ```sh
+   xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
+   ```
+
+2. Open it and paste an Anthropic API key. It is stored in the macOS keychain. `ant auth login` or `ANTHROPIC_API_KEY` work too.
+3. Optional: `brew install yt-dlp` for YouTube and Bilibili links. ffmpeg ships with the app.
+
+From source, on any platform: `git clone https://github.com/jjjzzzjjj/skillslab-studio && cd skillslab-studio && npm install && npm start`.
+
+## What you get
+
+A normal [Agent Skill](https://code.claude.com/docs/en/skills). This one came from the cat video in the screenshot:
+
+```text
+plush-mascot-city-switch/
+├── SKILL.md                         when to use it, the workflow, QA checklist, pitfalls
+├── templates/prompts.md             prompts with {placeholders}, not the creator's text
+├── references/consistency-playbook.md
+├── references/source-notes.md
+├── references/sources.md            credits: who made the reference and where it was posted
+└── provenance.json                  version, model, your rating and notes
 ```
 
-**From source** (any platform; the scout and the pipeline work on Linux and Windows too):
+After **Install into Claude Code** it lives in `~/.claude/skills/`, and Claude loads it whenever a request matches its description. Skills hold documents and data only; SkillsLab never writes scripts generated from web content into one.
 
-```sh
-git clone https://github.com/jjjzzzjjj/skillslab-studio.git
-cd skillslab-studio
-npm install
-npm start
-```
+## Developer mode
 
-**Also install:**
+Settings → Developer mode shows what the home screen hides:
 
-```sh
-brew install ffmpeg     # required: shot detection and keyframes
-brew install yt-dlp     # optional: YouTube, Bilibili and other sites
-```
+- the scout's live log: every search, every click, every action it was not allowed to take;
+- each video's shot track, keyframes and full template card: hook, beats, techniques with the shots that show them, a reconstruction prompt per shot, the likely tools, and what it could not tell;
+- versions, ratings and review notes, and distilling several cards into one skill;
+- the bundled library of 27 skills (seven craft dimensions, genre workflows, two template engines, a 149-rule director playbook) and shared team libraries over HTTPS or Aliyun OSS;
+- every setting: model, effort, keyframes per video, the sites the scout may open.
 
-A copy of ffmpeg ships with the app as a fallback; `yt-dlp` is only needed for sites other than X.
+![Developer mode: shot track, keyframes and review](docs/img/dev-candidate.png)
 
-## Set up
+## Safety, briefly
 
-1. Open **Settings**, paste an Anthropic API key (stored in the macOS keychain through `safeStorage`, never in a file in plain text), and press *Test connection*. `ANTHROPIC_API_KEY` and a custom gateway (`baseURL` + `Authorization: Bearer`) also work.
-2. Open **X Scout → Open scout browser** and log in to X once. The session persists in the app's own browser profile; the app never sees or stores your password.
-3. Write a brief and press *Start scouting*.
+- The scout is read-only. A click that would like, repost, reply, follow or post is intercepted and needs your yes; the default is no.
+- It opens x.com, twitter.com, t.co and twimg.com, and nothing else unless you add a site.
+- Videos stay on your Mac. A skill carries technique descriptions, your own generalised prompts and a credits file, never the creator's media or their prompt text copied word for word.
 
-Cost, roughly, at Claude Opus 5.5 list prices: a scouting run of 20–40 turns is a few cents to about $1 (screenshots dominate); one reverse-engineering pass with 24 keyframes is about $0.10–0.30; a distillation about $0.10. Use Settings → effort to trade quality for cost, and prefer `read_page` over screenshots by saying so in the brief.
+Details: [docs/SECURITY.md](docs/SECURITY.md).
 
-## What the scout may and may not do
+## Related projects
 
-The scout is **read-only research**. It is not an automation bot and it will not act on your account.
+SkillsLab stands on ideas from these. Stars as of 2026-12-06.
 
-- Allowlist: `x.com`, `twitter.com`, `t.co`, `twimg.com`. Other sites (YouTube, Bilibili, GitHub, …) are opt-in in Settings. Anything else, and every non-`http(s)` scheme, private IP or `localhost` address, is refused in the navigation handler and in the window-open handler.
-- Every click that would like, repost, reply, follow, bookmark, block, delete or post, and every keystroke into a compose box, is intercepted before it runs and shown to you as a dialog. Deny is the default button; a denial is reported back to Claude as an error.
-- Downloads initiated by pages are blocked; the app downloads only the video of a candidate you saved.
-- `javascript_exec`, `file_upload`, `read_console` and `read_network` are not implemented at all.
-- Page content is untrusted input. Tab titles and URLs are sanitised before they reach the model, page reads come from the rendered accessibility tree rather than raw HTML, and the system prompt tells Claude to ignore instructions found in posts. Anthropic's prompt-injection classifiers also run on browser results.
+| Project | What it does | What we took |
+|---|---|---|
+| [rea-video](https://github.com/JuneYaooo/rea-video) · 16.5k★ | Reverse-engineers any video shot by shot; a report for you and a VIDEO.md for your AI | Two outputs: a short summary for you, a SKILL.md for Claude; saying plainly what cannot be told |
+| [video-prompt-reverse](https://github.com/LunarXuan/video-prompt-reverse) · 109★ | Video → shot specs, evidence frames, prompts per target model | A reconstruction prompt per shot, with keyframes as evidence |
+| [Popost](https://github.com/PopostAI/popost) · [HyperFrames](https://github.com/heygen-com/hyperframes) 96.4k★ | Remake a viral video with your own content | Keep the structure and the hook, swap the content |
+| [screenshot-to-code](https://github.com/abi/screenshot-to-code) 81.6k★ · [ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) 40.7k★ · [open-lovable](https://github.com/firecrawl/open-lovable) 29.0k★ · [GitReverse](https://github.com/filiksyos/gitreverse) 2.1k★ | One screenshot, URL or repo in; one rebuilt thing out | A single input box and nothing else on the first screen |
+| [Skill Seekers](https://github.com/yusufkaraaslan/Skill_Seekers) 15.4k★ · [anthropics/skills](https://github.com/anthropics/skills) 204.9k★ | Docs, repos, PDFs → skills; the SKILL.md format and skill-creator | Skills as the output format |
 
-Your videos, frames, cards and skills stay on your Mac. What leaves it: your prompts, keyframes and page text go to the Anthropic API (or the gateway you configure); the scout's requests go to X as your logged-in browser.
+Notes on how each one works, and what we have not borrowed yet: [docs/PRIOR_ART.md](docs/PRIOR_ART.md).
 
-## Using what it makes
+## More
 
-A distilled skill is a normal [Agent Skill](https://code.claude.com/docs/en/skills). After *Install into Claude Code*, start a session and ask for the thing the skill is about — Claude loads it when the description matches. The folder is yours to edit; `provenance.json` records which references it came from, your ratings, and the model that wrote it.
-
-Skills contain documents and data only. The app never writes executable scripts generated from web material into a skill folder; if you want one, add it yourself after reading it.
-
-## Credit and copyright
-
-The app helps you **learn from** other people's work; it does not republish it. Videos are downloaded for local analysis and never re-uploaded. A distilled skill carries technique descriptions, your own generalised prompt templates and a credits file with the creators' handles and post URLs — not their media, and not their prompt text copied verbatim. Respect each platform's terms and each creator's rights; if someone asks you not to study their work this way, delete the candidate.
-
-The bundled library was built from the SkillsLab research workspace with `scripts/build-catalog.mjs`, which strips third-party prompt text, work titles, creator handles and source URLs before anything is published here. See [NOTICE.md](NOTICE.md).
-
-## Docs
-
-- [docs/SHARED_LIBRARY.md](docs/SHARED_LIBRARY.md) — publish a skill library for your team (Aliyun OSS, a CDN, or any HTTPS host)
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — how the pieces fit, and where to change things
-- [docs/SECURITY.md](docs/SECURITY.md) — threat model, the gates, what to check in a review
-- [CONTRIBUTING.md](CONTRIBUTING.md) — tests, the self test, adding a library skill
+[Architecture](docs/ARCHITECTURE.md) · [Shared skill libraries](docs/SHARED_LIBRARY.md) · [Contributing](CONTRIBUTING.md) · [Notice and credits](NOTICE.md)
 
 MIT licensed. Not affiliated with Anthropic, X, or any model provider.

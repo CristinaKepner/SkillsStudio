@@ -6,7 +6,10 @@
   const $view = document.getElementById('view');
 
   const state = {
-    page: localStorage.getItem('sslab.page') || 'scout',
+    page: localStorage.getItem('sslab.page') || 'home',
+    cardCache: {},
+    feedbackFor: null,
+    homeDraft: '',
     settings: null,
     scout: { running: false, log: [], found: [], ask: null, usage: null },
     selected: null,
@@ -20,6 +23,8 @@
     for (const [k, v] of Object.entries(attrs || {})) {
       if (v == null || v === false) continue;
       if (k === 'class') el.className = v;
+      // CSP forbids inline style attributes; CSSOM assignment is allowed.
+      else if (k === 'style') el.style.cssText = v;
       else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
       else if (k === 'html') el.innerHTML = v; // only used with md.render output
       else el.setAttribute(k, v === true ? '' : v);
@@ -69,13 +74,192 @@
     render();
   });
 
+  const isDev = () => !!(state.settings && state.settings.devMode);
+  function applyMode() {
+    document.body.classList.toggle('simple', !isDev());
+  }
+
   function render() {
+    applyMode();
+    if (!isDev() && !['home', 'settings'].includes(state.page)) state.page = 'home';
     document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
     document.querySelectorAll('#rail .nav').forEach((b) => b.classList.toggle('active', b.dataset.page === state.page));
     document.documentElement.lang = window.i18n.lang;
-    const pages = { scout: renderScout, cands: renderCands, skills: renderSkills, library: state.libTab === 'remote' ? renderRemote : renderLibrary, settings: renderSettings };
-    (pages[state.page] || renderScout)();
+    const pages = { home: renderHome, scout: renderScout, cands: renderCands, skills: renderSkills, library: state.libTab === 'remote' ? renderRemote : renderLibrary, settings: renderSettings };
+    (pages[state.page] || renderHome)();
   }
+
+  // ---------- Home (simple mode): one input, a list of results ----------
+  const ICON_CLIP = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 5.5 6.8 11.2a1.6 1.6 0 0 0 2.3 2.3l6-6a3.2 3.2 0 0 0-4.5-4.5l-6.2 6.2a4.8 4.8 0 0 0 6.8 6.8l5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  const ICON_GO = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const STAGE = { new: 'home.st.queued', downloading: 'home.st.download', downloaded: 'home.st.analyze', analyzing: 'home.st.analyze', analyzed: 'home.st.reverse', reversing: 'home.st.reverse' };
+
+  async function submitHome(payload) {
+    const r = await guard(() => api['app:start'](payload));
+    if (!r) return;
+    if (r.kind === 'scout') {
+      state.scout.running = true;
+      state.scout.brief = payload.text;
+      state.scout.lastLine = t('home.scoutStarting');
+    }
+    refreshHome();
+  }
+
+  function renderHome() {
+    const s = state.settings || {};
+    const noKey = !s.hasApiKey && s.keySource === 'none';
+    let main;
+    if (noKey) {
+      const keyInput = h('input', { type: 'password', placeholder: t('set.keyPh'), autocomplete: 'off', 'aria-label': t('set.key') });
+      main = h('div', { class: 'keycard' },
+        h('b', {}, t('home.keyTitle')),
+        h('div', { class: 'row' }, keyInput, h('button', { class: 'primary', onclick: () => guard(async () => { state.settings = await api['settings:setKey'](keyInput.value); renderHome(); }) }, t('set.saveKey'))),
+        h('small', {}, t('set.keyHint')));
+    } else {
+      const box = h('textarea', { id: 'homeinput', rows: 1, placeholder: t('home.placeholder'), 'aria-label': t('home.placeholder') });
+      box.value = state.homeDraft;
+      const grow = () => {
+        box.style.height = 'auto';
+        box.style.height = Math.min(220, box.scrollHeight) + 'px';
+      };
+      const go = async () => {
+        const text = box.value.trim();
+        if (!text) return;
+        state.homeDraft = '';
+        box.value = '';
+        grow();
+        await submitHome({ text });
+      };
+      box.addEventListener('input', () => {
+        state.homeDraft = box.value;
+        grow();
+      });
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+          e.preventDefault();
+          go();
+        }
+      });
+      main = h('div', { class: 'composer' },
+        h('button', { class: 'icon', 'aria-label': t('home.attach'), title: t('home.attach'), html: ICON_CLIP, onclick: () => guard(async () => { const c = await api['cand:addFile']({}); if (c) refreshHome(); }) }),
+        box,
+        h('button', { class: 'primary send', 'aria-label': t('home.go'), title: t('home.go'), html: ICON_GO, onclick: go }));
+      setTimeout(() => {
+        grow();
+        if (!document.activeElement || document.activeElement === document.body) box.focus();
+      }, 0);
+    }
+    put($view, h('div', { class: 'home' },
+      h('header', { class: 'homehead' },
+        h('div', { class: 'brandline' }, h('span', { class: 'logo' }, 'S'), h('b', {}, 'SkillsLab')),
+        h('h1', {}, t('home.title')),
+        h('p', {}, t('home.sub'))),
+      main,
+      noKey ? null : h('p', { class: 'hint' }, t('home.hint')),
+      h('div', { id: 'homedyn' }),
+      h('footer', { class: 'homefoot' },
+        h('button', { class: 'linkish', onclick: () => setPage('settings') }, t('nav.settings')),
+        h('span', { class: 'sep', 'aria-hidden': 'true' }),
+        h('button', { class: 'linkish', onclick: () => guard(async () => { state.settings = await api['settings:set']({ devMode: !isDev() }); render(); }) }, isDev() ? t('home.devOn') : t('home.devOff')))));
+    refreshHome();
+  }
+
+  async function refreshHome() {
+    const dyn = document.getElementById('homedyn');
+    if (!dyn || state.page !== 'home') return;
+    const [list, installedNames] = await Promise.all([guard(() => api['cand:list']()), guard(() => api['lib:installedNames']())]);
+    const installed = new Set(installedNames || []);
+    await Promise.all((list || []).filter((c) => c.cards && c.cards.length).map(async (c) => {
+      const key = c.id + ':' + c.cards.length;
+      if (state.cardCache[key]) return;
+      const d = await guard(() => api['cand:get'](c.id));
+      if (!d) return;
+      const last = d.cardsData && d.cardsData[d.cardsData.length - 1];
+      const f = d.analysisData && d.analysisData.frames && d.analysisData.frames[0];
+      state.cardCache[key] = { card: last && last.card, frame: f && f.file };
+    }));
+    const sc = state.scout;
+    const scoutRow = sc.running
+      ? h('div', { class: 'scoutline', role: 'status' }, h('span', { class: 'dot on' }),
+        h('span', { class: 'grow' }, h('b', {}, t('home.scouting')), ' ', sc.brief ? `「${sc.brief}」` : '', h('small', {}, sc.lastLine || '')),
+        h('button', { class: 'ghost small', onclick: () => guard(() => api['scout:open']()) }, t('home.showBrowser')),
+        h('button', { class: 'ghost small', onclick: () => guard(() => api['scout:stop']()) }, t('scout.stop')))
+      : null;
+    const askRow = sc.ask
+      ? h('div', { class: 'askline', role: 'alert' }, h('span', { class: 'grow' }, sc.ask),
+        h('button', { class: 'ghost small', onclick: () => guard(() => api['scout:open']()) }, t('home.showBrowser')),
+        h('button', { class: 'primary small', onclick: () => guard(async () => { await api['scout:answer']('done'); sc.ask = null; refreshHome(); }) }, t('scout.answer')))
+      : null;
+    const items = (list || []).map((c) => resultCard(c, installed));
+    put(dyn, scoutRow, askRow, items.length ? h('section', { class: 'results', 'aria-label': t('home.results') }, items) : null);
+  }
+
+  function resultCard(c, installed) {
+    const cache = c.cards && c.cards.length ? state.cardCache[c.id + ':' + c.cards.length] : null;
+    const card = cache && cache.card;
+    const src = c.source || {};
+    const title = (card && card.title) || c.title || (src.author_handle ? '@' + src.author_handle : src.source_label || src.post_url || src.url || c.id);
+    const thumb = cache && cache.frame ? h('img', { class: 'thumb', src: media(c.id, cache.frame), alt: '' }) : h('div', { class: 'thumb empty', 'aria-hidden': 'true' });
+    let body;
+    let actions = [];
+    if (c.skill) {
+      body = h('p', { class: 'done' }, t('home.skillReady'), ' ', h('code', {}, c.skill));
+      actions = [
+        installed.has(c.skill)
+          ? h('span', { class: 'badge ok' }, t('home.installed'))
+          : h('button', { class: 'primary small', onclick: () => guard(async () => { await api['skill:install'](c.skill); toast(t('home.installedToast')); refreshHome(); }) }, t('skills.install')),
+        h('button', { class: 'ghost small', onclick: () => guard(async () => { const p = await api['skill:export'](c.skill); if (p) toast(p); }) }, t('skills.export')),
+      ];
+    } else if (c.distilling) {
+      body = h('p', { class: 'progress' }, h('span', { class: 'spin' }), t('home.distilling'));
+    } else if (c.status === 'error') {
+      body = h('p', { class: 'err' }, c.error || t('common.error'));
+      actions = [h('button', { class: 'ghost small', onclick: () => guard(async () => { await api['cand:run']({ id: c.id }); refreshHome(); }) }, t('home.retry'))];
+    } else if (card && !c.busy) {
+      body = h('div', {}, h('p', { class: 'oneline' }, card.one_line), h('div', { class: 'tags' }, (card.techniques || []).slice(0, 3).map((x) => h('span', { class: 'tag' }, x.name))));
+      actions = state.feedbackFor === c.id ? [feedbackForm(c)] : [
+        h('button', { class: 'primary small', onclick: (ev) => { ev.currentTarget.disabled = true; guard(async () => { await api['skill:fromCandidate']({ id: c.id }); refreshHome(); }); } }, t('home.approve')),
+        h('button', { class: 'ghost small', onclick: () => { state.feedbackFor = c.id; refreshHome(); } }, t('home.notRight')),
+      ];
+    } else if (c.busy) {
+      body = h('p', { class: 'progress' }, h('span', { class: 'spin' }), t(STAGE[c.status] || 'home.st.queued'));
+    } else {
+      body = h('p', { class: 'progress' }, t('home.waiting'));
+      actions = [h('button', { class: 'ghost small', onclick: () => guard(async () => { await api['cand:run']({ id: c.id }); refreshHome(); }) }, t('cand.reverse'))];
+    }
+    if (isDev()) actions.push(h('button', { class: 'ghost small', onclick: () => { state.selected = c.id; setPage('cands'); } }, t('home.details')));
+    return h('article', { class: 'result' }, thumb, h('div', { class: 'rbody' }, h('div', { class: 'rtitle' }, title), body, actions.length ? h('div', { class: 'ractions' }, actions) : null));
+  }
+
+  function feedbackForm(c) {
+    const inp = h('input', { type: 'text', placeholder: t('home.feedbackPh'), 'aria-label': t('home.feedbackPh') });
+    const submit = () => guard(async () => {
+      if (!inp.value.trim()) return;
+      await api['cand:run']({ id: c.id, steps: ['reverse'], feedback: inp.value.trim() });
+      state.feedbackFor = null;
+      refreshHome();
+    });
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) submit(); });
+    setTimeout(() => inp.focus(), 0);
+    return h('div', { class: 'feedback' }, inp, h('button', { class: 'primary small', onclick: submit }, t('home.redo')), h('button', { class: 'ghost small', onclick: () => { state.feedbackFor = null; refreshHome(); } }, t('home.cancel')));
+  }
+
+  // Drop a video anywhere on the home screen.
+  document.addEventListener('dragover', (e) => {
+    if (state.page !== 'home') return;
+    e.preventDefault();
+    document.body.classList.add('dragging');
+  });
+  document.addEventListener('dragleave', (e) => {
+    if (e.relatedTarget === null) document.body.classList.remove('dragging');
+  });
+  document.addEventListener('drop', (e) => {
+    document.body.classList.remove('dragging');
+    if (state.page !== 'home') return;
+    e.preventDefault();
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) submitHome({ filePath: api.pathForFile(f) });
+  });
 
   // ---------- Scout ----------
   function renderScout() {
@@ -172,7 +356,7 @@
       h(
         'button',
         { class: `item ${state.selected === c.id ? 'sel' : ''}`, onclick: () => { state.selected = c.id; renderCands(); } },
-        h('div', { class: 'row' }, h('b', {}, c.source.author_handle ? `@${c.source.author_handle}` : c.source.source_label || c.id), h('div', { class: 'grow' }), c.review.approved ? h('span', { class: 'badge ok' }, '✓') : null, h('span', { class: `badge s-${c.status}` }, t('status.' + c.status))),
+        h('div', { class: 'row' }, h('b', {}, c.title || (c.source.author_handle ? `@${c.source.author_handle}` : c.source.source_label || c.id)), h('div', { class: 'grow' }), c.review.approved ? h('span', { class: 'badge ok' }, '✓') : null, h('span', { class: `badge s-${c.status}` }, t('status.' + c.status))),
         h('small', {}, (c.source.summary || c.source.user_note || c.source.post_url || '').slice(0, 120)),
       ),
     );
@@ -500,7 +684,13 @@
         }),
       }, t('set.save'))),
     );
-    put($view, h('header', { class: 'pagehead' }, h('h1', {}, t('set.title'))), form);
+    const dev = h('input', { type: 'checkbox' });
+    dev.checked = !!s.devMode;
+    dev.addEventListener('change', () => guard(async () => { state.settings = await api['settings:set']({ devMode: dev.checked }); render(); }));
+    const devCard = h('div', { class: 'card' }, h('label', { class: 'check' }, dev, h('b', {}, t('set.dev'))), h('p', { class: 'muted devhint' }, t('set.devHint')));
+    put($view,
+      isDev() ? null : h('button', { class: 'linkish back', onclick: () => setPage('home') }, '← ' + t('home.back')),
+      h('header', { class: 'pagehead' }, h('h1', {}, t('set.title'))), devCard, form);
   }
 
   // ---------- events from main ----------
@@ -531,6 +721,13 @@
           if (st && s.usage) st.textContent = ` · in ${fmt(s.usage.input + s.usage.cache_read + s.usage.cache_write)} / out ${fmt(s.usage.output)} tokens`;
         } else renderScout();
       }
+    }
+    if (e.scope === 'scout' && ['action', 'text', 'candidate'].includes(e.type)) {
+      state.scout.lastLine = e.type === 'action' ? e.name : e.type === 'candidate' ? '★ ' + (e.candidate.summary || '') : String(e.text || '').slice(0, 120);
+    }
+    if (state.page === 'home' && (e.type === 'cand' || (e.scope === 'scout' && e.type !== 'usage'))) {
+      clearTimeout(candRefresh);
+      candRefresh = setTimeout(refreshHome, 250);
     }
     if (e.type === 'cand' && state.page === 'cands') {
       clearTimeout(candRefresh);

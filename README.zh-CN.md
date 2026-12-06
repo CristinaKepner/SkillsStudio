@@ -1,88 +1,91 @@
-# SkillsLab Studio
+<p align="center"><img src="build/icon.png" width="88" alt=""></p>
 
-**一个在公开网络上学 AI 视频手艺的 Mac App。** Claude 在一个你看得见的浏览器窗口里搜 X，把值得研究的帖子存成候选，App 下载视频、切镜头、逆向成「模板卡」；你满意了，就把认可的卡片蒸馏成一个能直接安装的 Claude 技能。
+<h1 align="center">SkillsLab</h1>
 
-```
-  需求 ──▶ 01 侦察 ──▶ 02 候选 ──▶ 03 模板卡 ──▶ 你的评审 ──▶ 04 技能
-           (Claude 开    (下载、切镜、   (分镜表、技法、    ★ 评分     (SKILL.md ＋
-            你的浏览器)   抽关键帧)      提示词、复刻步骤)   和意见      模板)
-```
+<p align="center">
+<b>把一条好视频，变成 Claude 会用的技能。</b><br>
+贴一个链接、拖进一个视频，或者写一句想学什么，拿回一个 <code>SKILL.md</code>。
+</p>
 
-| | |
-|---|---|
-| ![侦察](docs/img/scout.png) **01 侦察** — 一句需求、一个看得见的浏览器、一条实时日志 | ![候选](docs/img/candidate.png) **02 候选** — 成片、镜头条、你的评审 |
-| ![模板卡](docs/img/card.png) **03 模板卡** — 钩子、节拍、可迁移技法 | ![逐镜表](docs/img/shots-table.png) …以及带复刻提示词的逐镜表 |
-| ![技能](docs/img/skill.png) **04 技能** — 蒸馏、带版本、可安装 | ![资源库](docs/img/library.png) **资源库** — 随 App 附带的 27 个技能 |
+<p align="center">
+<a href="../../releases/latest">下载 macOS 版</a> · <a href="README.md">English</a>
+</p>
 
-## 四个阶段
+![SkillsLab：一个输入框，一列结果](docs/img/home-zh.png)
 
-**01 · 侦察。** 写一句需求（「Seedance 2.5 的一镜到底运镜」「AI 产品广告的转场」）。Claude 通过 Anthropic 的 [browser use toolset](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) 操作一个真实浏览器：搜索 X、读推文串，对展示或讲解了技法的帖子调用 `save_candidate`。整个过程你都看得见，随时可以自己接管这个窗口。
+## 怎么用
 
-**02 · 候选。** 每条存下来的帖子（以及你自己粘贴的链接、导入的本地视频）会被下载，用 ffmpeg 测时长分辨率、做镜头切分、抽关键帧。
+1. **输入**：一个链接（X、YouTube、B 站或任意 `.mp4`）、拖进窗口的视频文件，或者一句话，比如「用 Seedance 做的一镜到底转场」。写一句话时，Claude 会在一个你看得见的浏览器窗口里替你去 X 上找。
+2. **Claude 逐镜看完**，用两行话告诉你这条视频好在哪。
+3. **输出**：觉得对，点「满意，生成技能」，就得到一个技能文件夹，一键装进 Claude Code。觉得不对，用一句话说哪里不对，它会重新分析。
 
-**03 · 逆向。** 关键帧、镜头时间轴和作者自己的说明一起交给 Claude，产出**模板卡**：钩子、节拍、逐镜表（景别 / 机位 / 运镜 / 光 / 转场 / 复刻提示词）、可迁移技法及其证据镜头、工具推测、复刻步骤，以及「看不出来的地方」。你打分、写意见，点「按意见重新逆向」直到满意。
-
-**04 · 蒸馏。** 勾选认可的卡片，Claude 合成一个技能：`SKILL.md`、提示词模板、验收清单、坑、以及标注原作者的 `references/sources.md`。可以安装进 `~/.claude/skills` 给 Claude Code 用，也可以导出 zip。
-
-**资源库。** App 自带从 SkillsLab 研究工作区蒸馏出的技能：七个工艺维度（构图 / 镜头 / 光照 / 材质 / 运动 / 时序 / 转场）、题材工作流（旅行 vlog、MV、13 个题材草稿）、两个模板引擎（短视频模板迁移、叙事短片拉片）、技能推荐器，以及 149 条规则的导演手册。可以直接安装，也可以复制到「我的技能」后用你自己的发现重新蒸馏。
+整个 App 就这些。其余的都在[开发者模式](#开发者模式)里。
 
 ## 安装
 
-**下载成品。** 到 [Releases](../../releases) 下载对应芯片的 `.dmg`。构建未做公证，首次打开需要执行一次：
+1. 到 [Releases](../../releases/latest) 下载对应芯片的 `.dmg`，把 App 拖进「应用程序」。目前还没做公证，首次打开前执行一次：
 
-```sh
-xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
+   ```sh
+   xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
+   ```
+
+2. 打开后填入 Anthropic API Key，它会存进 macOS 钥匙串。也可以用 `ant auth login` 或 `ANTHROPIC_API_KEY`。
+3. 可选：`brew install yt-dlp`，用来下载 YouTube、B 站链接。ffmpeg 已随 App 附带。
+
+从源码运行（任何平台）：`git clone https://github.com/jjjzzzjjj/skillslab-studio && cd skillslab-studio && npm install && npm start`。
+
+## 得到什么
+
+一个标准的 [Agent Skill](https://code.claude.com/docs/en/skills)。下面这个来自截图里那条小猫视频：
+
+```text
+plush-mascot-city-switch/
+├── SKILL.md                         什么时候用、操作流程、验收清单、常见坑
+├── templates/prompts.md             带 {占位符} 的提示词，不是原作者的原文
+├── references/consistency-playbook.md
+├── references/source-notes.md
+├── references/sources.md            致谢：参考视频是谁做的、发在哪
+└── provenance.json                  版本、模型、你的评分和意见
 ```
 
-**从源码运行**（Linux / Windows 同样可用）：
+点「安装到 Claude Code」后它放在 `~/.claude/skills/`，只要请求和技能描述对得上，Claude 就会加载它。技能里只有文档和数据，SkillsLab 不会把从网页内容生成的脚本写进去。
 
-```sh
-git clone https://github.com/jjjzzzjjj/skillslab-studio.git
-cd skillslab-studio
-npm install
-npm start
-```
+## 开发者模式
 
-**另需：**
+设置 → 开发者模式，首页藏起来的东西都在这里：
 
-```sh
-brew install ffmpeg     # 必需：镜头切分与抽帧
-brew install yt-dlp     # 可选：YouTube、B 站等站点
-```
+- 侦察的实时过程：每一次搜索、每一次点击，以及每一个被拦下的操作；
+- 每条视频的镜头轨、关键帧和完整模板卡：钩子、节拍、可迁移技法及其证据镜头、逐镜复刻提示词、可能的工具，以及看不出来的地方；
+- 版本、评分和评审意见，以及把多张卡片合成一个技能；
+- 自带的 27 个技能（七个工艺维度、题材工作流、两个模板引擎、149 条导演规则），以及通过 HTTPS 或阿里云 OSS 发布的团队共享技能库；
+- 全部设置：模型、effort、每条视频的关键帧数、侦察允许访问的网站。
 
-App 自带一份 ffmpeg 作为兜底；X 以外的站点才需要 `yt-dlp`。
+![开发者模式：镜头轨、关键帧与评审](docs/img/dev-candidate.png)
 
-## 配置
+## 安全
 
-1. 打开**设置**，填 Anthropic API Key（通过 `safeStorage` 存进 macOS 钥匙串，不会明文落盘），点「测试连接」。也支持 `ANTHROPIC_API_KEY` 和自建网关（自定义 baseURL ＋ `Authorization: Bearer`）。
-2. 打开 **X 侦察 → 打开侦察浏览器**，在里面登录一次 X。登录态保存在 App 自己的浏览器 profile 里，App 不接触你的密码。
-3. 写需求，点「开始侦察」。
+- 侦察只读：会点赞、转发、回复、关注或发帖的点击都会被拦下来问你，默认拒绝。
+- 只访问 x.com、twitter.com、t.co、twimg.com，其他网站要你自己加。
+- 视频留在你的 Mac 上。技能里是技法描述、你自己的通用提示词和一份致谢，不含原作者的媒体，也不逐字照搬对方的提示词。
 
-成本参考（Claude Opus 5.5 官方价）：一次 20–40 轮的侦察大约几分钱到 1 美元（主要是截图）；一条视频 24 张关键帧的逆向约 0.1–0.3 美元；一次蒸馏约 0.1 美元。可以在设置里调 effort，也可以在需求里要求「优先用 read_page，少截图」。
+详见 [docs/SECURITY.md](docs/SECURITY.md)。
 
-## 侦察能做什么、不能做什么
+## 相关项目
 
-侦察是**只读的调研**，不是养号机器人，不会动你的账号。
+SkillsLab 借鉴了下面这些项目的思路。星标数为 2026-12-06 的数据。
 
-- 允许的站点：`x.com`、`twitter.com`、`t.co`、`twimg.com`；YouTube、B 站、GitHub 等需要在设置里自己勾选。其余站点，以及所有非 `http(s)` 协议、内网地址和 `localhost`，在导航处理和新窗口处理两处都会被拒绝。
-- 任何会点赞、转发、回复、关注、收藏、拉黑、删除、发帖的点击，以及向输入框打字，都会在执行前弹窗问你，默认按钮是「拒绝」；拒绝会作为错误结果告诉 Claude。
-- 页面发起的下载一律阻止；只有你存下的候选才由 App 去下载视频。
-- `javascript_exec`、`file_upload`、`read_console`、`read_network` 根本没有实现。
-- 页面内容一律视为不可信输入：标签标题和 URL 做过清洗才给模型，页面读取走渲染后的无障碍树而不是原始 HTML，系统提示词明确要求忽略帖子里的指令，Anthropic 的提示词注入分类器也会扫描浏览器返回的内容。
+| 项目 | 做什么 | 我们借鉴了什么 |
+|---|---|---|
+| [rea-video](https://github.com/JuneYaooo/rea-video) · 16.5k★ | 逐镜逆向任意视频；给人看的报告 + 给 AI 读的 VIDEO.md | 两份输出：给你的简短结论，给 Claude 的 SKILL.md；明确写出看不出来的地方 |
+| [video-prompt-reverse](https://github.com/LunarXuan/video-prompt-reverse) · 109★ | 视频 → 逐镜规格、证据帧、按目标模型编译的提示词 | 逐镜复刻提示词，用关键帧作证据 |
+| [Popost](https://github.com/PopostAI/popost) · [HyperFrames](https://github.com/heygen-com/hyperframes) 96.4k★ | 用自己的内容复刻爆款视频 | 保留结构和钩子，换掉内容 |
+| [screenshot-to-code](https://github.com/abi/screenshot-to-code) 81.6k★ · [ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) 40.7k★ · [open-lovable](https://github.com/firecrawl/open-lovable) 29.0k★ · [GitReverse](https://github.com/filiksyos/gitreverse) 2.1k★ | 输入一张截图、一个网址或一个仓库，输出一个复刻结果 | 首屏只有一个输入框 |
+| [Skill Seekers](https://github.com/yusufkaraaslan/Skill_Seekers) 15.4k★ · [anthropics/skills](https://github.com/anthropics/skills) 204.9k★ | 文档、仓库、PDF → 技能；SKILL.md 格式与 skill-creator | 用技能作为输出格式 |
 
-视频、帧、模板卡和技能都留在你的电脑上。会离开本机的只有：发给 Anthropic API（或你配置的网关）的提示词、关键帧和页面文本；以及侦察浏览器以你的登录身份向 X 发出的请求。
+每个项目怎么做的、我们还没借鉴哪些：[docs/PRIOR_ART.md](docs/PRIOR_ART.md)。
 
-## 关于版权
+## 更多
 
-这个 App 帮你**从别人的作品里学**，不替你转载。视频只在本地分析，不会被重新上传。蒸馏出的技能里是技法描述、你自己的通用提示词模板，以及一份记着作者 handle 和帖子链接的致谢文件——不含对方的媒体文件，也不原样复制对方的提示词全文。请遵守各平台条款和创作者的意愿；如果有人不希望自己的作品被这样研究，删掉那个候选。
-
-自带资源库由 `scripts/build-catalog.mjs` 从 SkillsLab 研究工作区生成，发布前会剔除第三方提示词原文、作品名、创作者 handle 和来源链接，详见 [NOTICE.md](NOTICE.md)。
-
-## 文档
-
-- [docs/SHARED_LIBRARY.md](docs/SHARED_LIBRARY.md) — 给团队发布共享技能库（阿里云 OSS / CDN / 任意 HTTPS 站点）
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — 结构与改动入口
-- [docs/SECURITY.md](docs/SECURITY.md) — 威胁模型与各道门禁
-- [CONTRIBUTING.md](CONTRIBUTING.md) — 测试、自检、怎么加一个库内技能
+[架构](docs/ARCHITECTURE.md) · [共享技能库](docs/SHARED_LIBRARY.md) · [参与贡献](CONTRIBUTING.md) · [声明与致谢](NOTICE.md)
 
 MIT 许可。与 Anthropic、X 及任何模型厂商无从属关系。

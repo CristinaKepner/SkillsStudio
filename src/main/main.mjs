@@ -185,6 +185,7 @@ async function stepReverse(id, { feedback } = {}, signal) {
   return store.update(id, (x) => ({
     ...x,
     status: 'reversed',
+    title: card.title,
     cards: [...x.cards, { v, file, draft: `SKILL.draft-v${v}.md`, created: new Date().toISOString(), model, feedback: feedback || null, usage }],
   }));
 }
@@ -264,7 +265,7 @@ function registerIpc() {
     browser.show();
     return true;
   });
-  handle('scout:start', async ({ brief, maxCandidates }) => {
+  const startScout = async ({ brief, maxCandidates }) => {
     if (scoutRun) throw new Error('A scouting session is already running.');
     if (!brief || !String(brief).trim()) throw new Error('Write a brief first.');
     const ac = new AbortController();
@@ -334,7 +335,8 @@ function registerIpc() {
       }
     })();
     return true;
-  });
+  };
+  handle('scout:start', startScout);
   handle('scout:stop', () => {
     if (scoutRun) scoutRun.ac.abort();
     return true;
@@ -350,7 +352,18 @@ function registerIpc() {
   handle('scout:status', () => ({ running: !!scoutRun, waiting: !!(scoutRun && scoutRun.waiting), windowOpen: browser.isOpen() }));
 
   // candidates
-  handle('cand:list', () => store.list().map((c) => ({ ...c, busy: jobs.has(c.id) })));
+  handle('cand:list', () =>
+    store.list().map((c) => {
+      // Older records have no title field: take it from the latest card once.
+      if (!c.title && c.cards && c.cards.length) {
+        try {
+          const title = store.readJson(c.id, c.cards[c.cards.length - 1].file).title;
+          if (title) c = store.update(c.id, (x) => ({ ...x, title }));
+        } catch {}
+      }
+      return { ...c, busy: jobs.has(c.id) };
+    }),
+  );
   handle('cand:get', (id) => {
     const c = store.read(id);
     let analysis = null;
@@ -376,6 +389,58 @@ function registerIpc() {
     runJob(candidate.id, pipelineSteps(candidate)).catch(() => {});
     return candidate;
   });
+  const addLocalFile = async (src, note = '') => {
+    if (!/\.(mp4|mov|m4v|webm|mkv)$/i.test(src)) throw new Error('Drop a video file (mp4, mov, m4v, webm, mkv).');
+    const { candidate } = store.upsert({ file: src, source_label: path.basename(src), user_note: note }, { origin: 'file' });
+    const m = await importLocalFile(src, store.candDir(candidate.id));
+    store.update(candidate.id, (x) => ({ ...x, media: { file: path.basename(m.file), method: 'local' }, status: 'downloaded' }));
+    runJob(candidate.id, pipelineSteps(store.read(candidate.id))).catch(() => {});
+    return store.read(candidate.id);
+  };
+  const addLink = (u, note = '') => {
+    const x = canonicalXUrl(u);
+    const { candidate } = store.upsert(x ? { post_url: x, user_note: note } : { url: u, source_label: new URL(u).hostname, user_note: note }, { origin: 'manual' });
+    runJob(candidate.id, pipelineSteps(candidate)).catch(() => {});
+    return candidate;
+  };
+
+  // The one entry point of the simple mode: a link, a dropped file, or a sentence.
+  handle('app:start', async ({ text, filePath } = {}) => {
+    if (filePath) return { kind: 'video', id: (await addLocalFile(filePath)).id };
+    const t = String(text || '').trim();
+    if (!t) throw new Error('Paste a link, drop a video, or describe what you want to learn.');
+    const urlMatch = t.match(/https?:\/\/\S+/);
+    if (urlMatch) {
+      const note = t.replace(urlMatch[0], '').trim();
+      return { kind: 'video', id: addLink(urlMatch[0].replace(/[),.;!?]+$/, ''), note).id };
+    }
+    if (!settings.hasApiKey()) throw new Error('Add your Anthropic API key in Settings first.');
+    await startScout({ brief: t, maxCandidates: Math.min(3, settings.get('maxCandidates')) });
+    return { kind: 'scout' };
+  });
+  handle('cand:addPath', ({ path: p, note }) => addLocalFile(String(p || ''), note || ''));
+
+  // Happy with a result: approve it and distill a skill from that one card.
+  handle('skill:fromCandidate', async ({ id, notes }) => {
+    const c = store.read(id);
+    if (!c.cards.length) throw new Error('This video has not been reverse-engineered yet.');
+    store.update(id, (x) => ({ ...x, review: { ...x.review, approved: true, notes: notes != null ? String(notes) : x.review.notes, updated: new Date().toISOString() }, distilling: true }));
+    emit({ type: 'cand', id });
+    try {
+      const cur = store.read(id);
+      const cards = [{ card: store.readJson(id, cur.cards[cur.cards.length - 1].file), source: cur.source, review: cur.review }];
+      const { skill, model } = await distillSkill({ client: client(), model: settings.get('model'), cards, userNote: cur.review.notes || cur.source.user_note || '', language: settings.get('language'), effort: settings.get('analysisEffort') });
+      const dir = writeSkillFolder({ root: store.skillsRoot(), skill, cards, model });
+      store.update(id, (x) => ({ ...x, distilling: false, skill: skill.name }));
+      emit({ type: 'cand', id });
+      return { name: skill.name, dir };
+    } catch (err) {
+      store.update(id, (x) => ({ ...x, distilling: false, error: String(err.message || err).slice(0, 2000) }));
+      emit({ type: 'cand', id });
+      throw err;
+    }
+  });
+
   handle('cand:addFile', async ({ note } = {}) => {
     const r = await dialog.showOpenDialog(win, { properties: ['openFile'], filters: [{ name: 'Video', extensions: ['mp4', 'mov', 'm4v', 'webm', 'mkv'] }] });
     if (r.canceled) return null;

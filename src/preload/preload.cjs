@@ -1,8 +1,9 @@
 // Bridge between the sandboxed renderer and the main process. Only named calls cross it.
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
 const CALLS = [
   'settings:get', 'settings:set', 'settings:setKey', 'settings:testKey', 'tools:status', 'app:openExternal', 'app:pickDir',
+  'app:start', 'cand:addPath', 'skill:fromCandidate',
   'scout:open', 'scout:start', 'scout:stop', 'scout:answer', 'scout:status',
   'cand:list', 'cand:get', 'cand:addUrl', 'cand:addFile', 'cand:run', 'cand:stop', 'cand:note', 'cand:review', 'cand:remove', 'cand:reveal',
   'skill:distill', 'skill:list', 'skill:install', 'skill:export', 'skill:reveal', 'skill:delete',
@@ -23,5 +24,7 @@ api.onEvent = (fn) => {
   return () => ipcRenderer.removeListener('event', h);
 };
 api.platform = process.platform;
+// Dropped files: the renderer gets a File object; only the preload can turn it into a path.
+api.pathForFile = (file) => webUtils.getPathForFile(file);
 
 contextBridge.exposeInMainWorld('sslab', api);
