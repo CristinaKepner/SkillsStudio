@@ -1,0 +1,236 @@
+{
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 13.54,
+  "pace": "钩子段极快：约每 1.2–2.2 秒一切，换算约 31 次/分钟，图形卡与真人镜头交替；收尾段放慢成一条 5.5 秒的长镜头，只靠逐词字幕跳动维持节奏。全片实测平均 23.15 次/分钟。",
+  "shot_count": 5
+ },
+ "hook": "第 4.5 秒起，先用纯白底上的洋红粗体大字「FUTURE」制造视觉冲击。随后切到真人手持迷你麦闭眼说话，旁边弹出「NO PROMOTION」；再切到绿色代码雨上的白字「algorithm」，接着是洋红底巨字「FURTHER」叠社交平台手机界面。约 7.7 秒里换了四种视觉语言，观众没机会划走，而且这几个关键词一出现就点明了话题：不靠推广，靠算法，走得更远。",
+ "one_line": "一条真人口播加动态大字包装的励志短视频：开头用关键词大字卡、代码雨和手机 UI 贴图高频轮换，抢住注意力；结尾回到手持迷你麦的直视口播，配逐词弹出字幕，收成走心的说服。",
+ "reproduction_plan": [
+  "先写完口播稿，从钩子段挑 3–4 个最有冲击力的关键词（名词或动词各一个最好），作为大字卡素材。",
+  "拍真人口播：16:9 横屏，中景，人物居中，用暖色室内场景做背景，两侧留出空白放字；手持一支迷你麦当道具，全程直视镜头。",
+  "制作大字卡：A. 纯白底配品牌主色粗体大写字；B. 主题相关的动态素材底（如代码雨、城市延时）配白色小写字；C. 主色底配超大白字，前景叠一个手机/平台界面截图。",
+  "钩子段剪辑：把大字卡和口播镜头交替排列，每段 1.2–2.2 秒，按口播重音点切。口播镜头里同步弹出一个大写白色关键词。",
+  "收尾段剪辑：用一条 5 秒左右的口播长镜头不切，字幕改成逐词或短语弹出，左右交替放在人物头部两侧的空白处，重点词放大加粗。",
+  "统一包装：全片只用一个品牌强调色（如洋红）加黑白，字体统一用无衬线粗体；最后检查字幕不遮脸、节奏贴合重音。"
+ ],
+ "shots": [
+  {
+   "angle": "正面平视（图形卡）",
+   "camera_move": "静止，文字有弹出/缩放动效（推测）",
+   "end_s": 6.77,
+   "idx": 1,
+   "lighting": "纯白底平光，无阴影，洋红文字高对比",
+   "purpose": "开场视觉重击，抛出主题词「未来」，建立品牌强调色",
+   "reconstruction_prompt": "Kinetic typography title card, pure white background, single bold uppercase sans-serif word '{KEYWORD}' in vivid magenta centered, clean flat design, quick scale-in pop animation, 16:9",
+   "shot_size": "全屏图形卡",
+   "start_s": 4.53,
+   "subject_action": "白底中央出现洋红粗体大写「FUTURE」",
+   "transition_in": "cut"
+  },
+  {
+   "angle": "平视",
+   "camera_move": "近乎静止，略带手持感",
+   "end_s": 8.97,
+   "idx": 2,
+   "lighting": "暖色室内顶灯加侧窗自然光，木质背景呈暖橙色，中等对比，背景轻微虚化",
+   "purpose": "引出真人口播者，用「NO PROMOTION」点出痛点或卖点，增加真实感",
+   "reconstruction_prompt": "Medium shot of a young woman with long hair sitting in a warm wood-paneled hotel lobby, holding a small fuzzy mini microphone near her mouth, eyes closed mid-sentence, warm recessed ceiling lights, soft background blur, bold white uppercase caption '{PHRASE}' appearing to the right of her, 16:9 vlog style",
+   "shot_size": "MS",
+   "start_s": 6.77,
+   "subject_action": "女子坐在酒店大堂，手持迷你麦闭眼说话，右侧弹出白色大写字「NO PROMOTION」",
+   "transition_in": "cut"
+  },
+  {
+   "angle": "正面（图形卡）",
+   "camera_move": "背景代码雨持续下落，文字静止",
+   "end_s": 10.17,
+   "idx": 3,
+   "lighting": "黑底配荧光绿字符，自发光感，高对比",
+   "purpose": "用大众熟悉的「黑客帝国」式意象具象化「算法」，切换视觉语言刺激注意力",
+   "reconstruction_prompt": "Full-screen falling green digital code rain on black background, glowing katakana characters, white bold lowercase word '{KEYWORD}' centered on top, cinematic tech mood, 16:9",
+   "shot_size": "全屏图形卡",
+   "start_s": 8.97,
+   "subject_action": "绿色代码雨背景上居中出现白色小写「algorithm」",
+   "transition_in": "cut"
+  },
+  {
+   "angle": "正面（图形合成）",
+   "camera_move": "静止，手机界面可能有上滑滚动（推测）",
+   "end_s": 12.2,
+   "idx": 4,
+   "lighting": "洋红纯色底平光，白字高对比",
+   "purpose": "展示社交平台成果作为社会证明，用巨字「更远」完成钩子句意",
+   "reconstruction_prompt": "Solid vivid magenta background, giant white bold uppercase word '{KEYWORD}' spanning full width behind a centered smartphone mockup showing a social media feed with video posts, layered motion graphics, flat design, 16:9",
+   "shot_size": "全屏图形合成",
+   "start_s": 10.17,
+   "subject_action": "洋红底上横跨一个白色巨字「FURTHER」，前景居中叠竖屏社交平台界面截图，里面是她自己的帖子",
+   "transition_in": "cut"
+  },
+  {
+   "angle": "平视，直视镜头",
+   "camera_move": "静止长镜头",
+   "end_s": 64,
+   "idx": 5,
+   "lighting": "与镜头 2 相同的暖色室内光，人脸柔和偏暖，背景暖橙",
+   "purpose": "收尾的走心说服：长镜头建立亲近感，逐词字幕强调「I know」「capable」等情绪关键词",
+   "reconstruction_prompt": "Medium shot of a young woman in a warm wood-paneled lobby holding a small fuzzy mini microphone, speaking sincerely directly to camera with gentle hand gestures, word-by-word white sans-serif captions popping up in the empty space left and right of her head, key word '{KEY_WORD}' larger and bolder, single continuous take, 16:9",
+   "shot_size": "MS",
+   "start_s": 58.53,
+   "subject_action": "同一场景直视镜头说话，配手势；字幕逐词出现在头部两侧空白处：「I know」→ 放大加粗的「capable」→「it all comes down」「to what you」左右分开",
+   "transition_in": "cut（跳到片尾段）"
+  }
+ ],
+ "skill_draft": {
+  "description": "把口播类短视频包装成爆款结构：开头用关键词大字卡、动态素材底和平台界面贴图，与真人口播高频交替作钩子；结尾用直视镜头长镜头配逐词弹出字幕，收成走心号召。用户说“做个有冲击力的口播开头”“大字动效钩子”“逐词字幕收尾”“学爆款口播包装”“kinetic typography 口播”时使用。",
+  "inputs": [
+   "口播稿或主题（用于提炼 3–4 个钩子关键词和结尾号召句）",
+   "真人口播素材，或用于生成口播人物的描述",
+   "品牌强调色（单色）",
+   "可选：社交平台成果截图、主题相关的动态背景素材"
+  ],
+  "name": "kinetic-keyword-hook-talking-head",
+  "pitfalls": [
+   "强调色太多会显得廉价，全片只保留一个强调色加黑白。",
+   "大字卡停留超过 2.5 秒钩子就会拖，短于 1 秒又读不完。",
+   "字幕压在脸或麦克风上，会破坏收尾的亲近感。",
+   "钩子关键词互相无关，观众接不住主题，几个词应能串成一句话。",
+   "收尾也频繁切镜头，会失去走心感；收尾应放慢。",
+   "贴图里出现他人账号或真实人物信息，需要换成自己的素材。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "纯色底关键词大字卡",
+    "template": "Kinetic typography title card, solid {BG_COLOR} background, single bold uppercase sans-serif word '{KEYWORD}' in {ACCENT_COLOR} centered, flat clean design, fast scale-in pop animation, 16:9"
+   },
+   {
+    "name": "动态素材底意象字卡",
+    "template": "Full-screen {MOTION_BACKGROUND} (e.g. falling green code rain / city timelapse), white bold lowercase word '{KEYWORD}' centered on top, high contrast, cinematic, 16:9"
+   },
+   {
+    "name": "巨字加平台界面合成",
+    "template": "Solid {ACCENT_COLOR} background, giant white bold uppercase word '{KEYWORD}' spanning the full width behind a centered smartphone mockup showing {SCREEN_CONTENT}, layered motion graphics, 16:9"
+   },
+   {
+    "name": "手持迷你麦口播镜头",
+    "template": "Medium shot of {PRESENTER} sitting in {WARM_LOCATION}, holding a small fuzzy mini microphone, speaking directly to camera with {EMOTION} expression and natural hand gestures, warm interior lighting, soft background blur, space on both sides for captions, 16:9"
+   },
+   {
+    "name": "逐词字幕规则",
+    "template": "字幕：白色无衬线，逐词或按短语弹出，位置放在 {PRESENTER} 头部左/右侧空白处交替；关键词 '{KEY_WORD}' 放大 1.5–2 倍并加粗；每词跟随口播重音出现"
+   }
+  ],
+  "qa_checklist": [
+   "前 3 秒内是否已出现至少一张全屏大字卡和一个真人镜头？",
+   "钩子段每个镜头是否在 1.2–2.2 秒之间，且至少用了三种不同的视觉底（纯色、动态素材、真人）？",
+   "几个钩子关键词连起来是否能读成一句主题句？",
+   "全片强调色是否只有一种，且字体统一？",
+   "收尾是否为一条 4 秒以上的直视口播长镜头？",
+   "收尾字幕是否逐词出现、不遮挡人脸，且重点词被放大？"
+  ],
+  "when_to_use": [
+   "知识类或励志类口播视频需要强钩子开场",
+   "个人品牌、创作者教学、课程推广的横屏视频",
+   "已有平淡口播素材，想通过包装提升完播率",
+   "想用关键词串起观点、做高信息密度开头"
+  ],
+  "workflow": [
+   "1. 读口播稿，提炼 3–4 个能串成一句话的钩子关键词，再从结尾挑 1–2 个情绪重点词。",
+   "2. 为每个钩子词指定一种字卡类型：纯色底大字、动态素材底，或巨字加界面贴图。",
+   "3. 准备或生成口播镜头：中景，暖色室内，手持迷你麦，直视镜头，两侧留白。",
+   "4. 用模板生成字卡和背景素材，统一使用强调色和无衬线粗体。",
+   "5. 剪辑钩子段：字卡与口播交替，每段 1.2–2.2 秒，按重音切换，口播镜头内同步弹出大写关键词。",
+   "6. 剪辑收尾段：一条约 5 秒的长镜头，字幕逐词弹出并左右交替，重点词放大。",
+   "7. 配节奏感强的音乐或音效，与切点对齐，然后按 QA 清单自检。"
+  ]
+ },
+ "sound_guess": "听不到音频，以下为推测。音频全程无静音，均值 -17.1 dB、峰值 -2.5 dB，符合「人声口播全程铺满加背景音乐」的混音。钩子段的字卡切换很可能配了 whoosh/pop 音效或卡点音乐；收尾为温和的口播人声，音乐可能压低。",
+ "structure": [
+  "钩子：关键词大字卡轮番轰炸（FUTURE → NO PROMOTION → algorithm → FURTHER）",
+  "真人身份植入：口播镜头穿插在字卡之间",
+  "社会证明：手机界面里展示自己的社交平台帖子",
+  "（中段口播内容，未入选）",
+  "收尾：直视镜头长镜头加逐词字幕的走心说服（I know… capable… it all comes down to what you…）"
+ ],
+ "style": {
+  "graphics_and_text": "无衬线粗体（类似 Helvetica/Inter Bold）。钩子用全大写的洋红或白色巨字，「algorithm」用小写；口播镜头上配白色大写关键词。收尾为白色小写逐词字幕，重点词「capable」放大加粗，字幕放在人物头部两侧空白处。另有竖屏社交平台界面贴图和代码雨动态背景。",
+  "lens_and_texture": "口播为中景，类似 35mm 等效焦距，背景轻度虚化。画面清晰度一般（源文件 600x338，有压缩），呈真实 vlog 质感，看不出明显的 AI 生成痕迹。",
+  "lighting": "口播：暖色顶部筒灯加窗外自然侧光，脸部柔和；图形卡：纯色平光，高对比。",
+  "palette": "洋红（#FF1FB0 左右）为主强调色，配纯白与黑；口播场景为暖橙木色；代码雨卡为黑底荧光绿。人物的粉色包带呼应了洋红主色。"
+ },
+ "techniques": [
+  {
+   "evidence_shots": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "how": "把口播钩子句拆成 3–4 个关键词，每个词做成一张全屏字卡。字卡在纯色底、动态意象底、巨字加贴图三种形式间轮换，并与真人口播镜头交替。每段 1.2–2.2 秒，按口播重音切。",
+   "name": "关键词大字卡高频轮换钩子",
+   "transferable": true
+  },
+  {
+   "evidence_shots": [
+    1,
+    4,
+    5
+   ],
+   "how": "全片只用一个高饱和强调色（这里是洋红），其余为黑白。人物服装或道具上也带一点同色（粉色包带），让真人画面和图形卡显得是一个整体。",
+   "name": "单一品牌强调色统一包装",
+   "transferable": true
+  },
+  {
+   "evidence_shots": [
+    5
+   ],
+   "how": "收尾不再切镜头，保留一条约 5 秒的直视长镜头。字幕逐词或按短语出现，左右交替放在人物头部两侧空白处，情绪重点词放大加粗。",
+   "name": "收尾逐词字幕加长镜头的走心说服",
+   "transferable": true
+  },
+  {
+   "evidence_shots": [
+    3
+   ],
+   "how": "抽象概念用大众熟悉的视觉符号表现，例如算法用代码雨，增长用上升曲线，作为字卡背景，几乎不需要读字就能理解。",
+   "name": "抽象概念意象化背景",
+   "transferable": true
+  },
+  {
+   "evidence_shots": [
+    4
+   ],
+   "how": "在纯色底巨字前面叠一个手机界面，里面放自己的帖子或数据，同时完成社会证明和关键词强调。",
+   "name": "平台界面贴图作社会证明",
+   "transferable": true
+  },
+  {
+   "evidence_shots": [
+    2,
+    5
+   ],
+   "how": "让说话者手持迷你无线麦入镜，并直视镜头。这个道具能立刻传达「我在跟你说话」的创作者身份和亲近感。",
+   "name": "手持迷你麦道具",
+   "transferable": true
+  }
+ ],
+ "title": "关键词大字卡轰炸钩子 + 逐词字幕口播收尾",
+ "tool_guess": {
+  "confidence": "low",
+  "models": [
+   "真人实拍（看起来不是 AI 生成）",
+   "CapCut / Premiere Pro / After Effects（动态文字与合成）",
+   "代码雨等库存动态素材"
+  ],
+  "pipeline": "推测流程：先实拍真人口播，再在剪辑软件里加动态大字字卡和库存动态背景（代码雨），叠加手机界面截图做合成，最后用自动字幕或手动逐词字幕做收尾。若要用 AI 复刻，可以用图像模型生成字卡背景，用图生视频模型生成口播人物，再在剪辑软件里加字。"
+ },
+ "uncertainties": [
+  "听不到音频，无法确认音乐类型、音效和口播内容，字幕只能看到片段。",
+  "帖子标题「Your First Solo Weekend」与画面内容（算法、无推广、社交增长）不一致，可能是元数据错配。",
+  "不确定是否用了 AI 工具；画面看起来更像真人实拍加后期包装。",
+  "大字卡的具体入场动效（缩放、打字、弹跳）无法从单帧判断。",
+  "中段 12.2–58.1 秒未入选，整体叙事结构只能推断。",
+  "手机界面是否有滚动动画无法确认。"
+ ]
+}

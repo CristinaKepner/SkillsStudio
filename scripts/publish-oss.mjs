@@ -16,6 +16,9 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
+import { conf, put, presign, setOptions } from './oss-lib.mjs';
+
+const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, arr) => (a.startsWith('--') ? [...acc, [a.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]] : acc), []),
@@ -25,91 +28,10 @@ const FROM = path.resolve(args.from || 'resources');
 const PREFIX = String(args.prefix || 'skillslab/library/').replace(/^\/+/, '');
 const TITLE = args.title || 'SkillsLab shared skills';
 const DRY = !!args['dry-run'];
+setOptions({ config: CONF, dry: DRY });
 // Days a presigned package URL stays valid. With --presign the catalog carries signed GET
 // URLs, so a private bucket works without opening the prefix to the public.
 const PRESIGN_DAYS = args.presign === true ? 180 : Number(args.presign) || 0;
-
-function conf() {
-  if (!fs.existsSync(CONF)) {
-    console.error(`No credentials at ${CONF}. Create it (chmod 600) with region, bucket, accessKeyId, accessKeySecret.`);
-    process.exit(2);
-  }
-  const c = JSON.parse(fs.readFileSync(CONF, 'utf8'));
-  for (const k of ['region', 'bucket', 'accessKeyId', 'accessKeySecret']) if (!c[k]) throw new Error(`${CONF} is missing ${k}`);
-  c.region = c.region.replace(/^oss-/, '');
-  c.endpoint = c.endpoint || `https://${c.bucket}.oss-${c.region}.aliyuncs.com`;
-  return c;
-}
-
-const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
-const hmac = (key, msg) => crypto.createHmac('sha256', key).update(msg).digest();
-
-/** OSS V4 signature (same scheme as AWS SigV4, with OSS4-HMAC-SHA256). */
-function sign(c, { method, key, body, contentType }) {
-  const now = new Date();
-  const iso = now.toISOString().replace(/[-:]|\.\d{3}/g, '');
-  const day = iso.slice(0, 8);
-  const host = new URL(c.endpoint).host;
-  // OSS V4 accepts only UNSIGNED-PAYLOAD here; the body is still protected by TLS and by the
-  // header signature. The catalog publishes each package's sha256 for the client to check.
-  const payload = 'UNSIGNED-PAYLOAD';
-  const headers = {
-    host,
-    'x-oss-content-sha256': payload,
-    'x-oss-date': iso,
-  };
-  if (contentType) headers['content-type'] = contentType;
-  if (c.securityToken) headers['x-oss-security-token'] = c.securityToken;
-  // In OSS V4 the canonical headers are content-type, content-md5 and every x-oss-* header,
-  // plus whatever is listed in AdditionalHeaders — which is where `host` belongs, not the
-  // x-oss-* ones.
-  const additional = ['host'];
-  const canonicalNames = Object.keys(headers)
-    .filter((h) => h.startsWith('x-oss-') || h === 'content-type' || h === 'content-md5' || additional.includes(h))
-    .sort();
-  const canonicalHeaders = canonicalNames.map((h) => `${h}:${String(headers[h]).trim()}\n`).join('');
-  const canonicalRequest = [
-    method,
-    '/' + c.bucket + '/' + key.split('/').map(encodeURIComponent).join('/'),
-    '',
-    canonicalHeaders,
-    additional.join(';'),
-    payload,
-  ].join('\n');
-  const scope = `${day}/${c.region}/oss/aliyun_v4_request`;
-  const stringToSign = ['OSS4-HMAC-SHA256', iso, scope, sha256(Buffer.from(canonicalRequest))].join('\n');
-  let k = hmac(Buffer.from('aliyun_v4' + c.accessKeySecret), day);
-  for (const part of [c.region, 'oss', 'aliyun_v4_request']) k = hmac(k, part);
-  const signature = crypto.createHmac('sha256', k).update(stringToSign).digest('hex');
-  headers.Authorization = `OSS4-HMAC-SHA256 Credential=${c.accessKeyId}/${scope},AdditionalHeaders=${additional.join(';')},Signature=${signature}`;
-  return headers;
-}
-
-async function put(c, key, body, contentType) {
-  if (DRY) {
-    console.log(`DRY put ${key} (${body.length} B, ${contentType})`);
-    return;
-  }
-  const headers = sign(c, { method: 'PUT', key, body, contentType });
-  const res = await fetch(`${c.endpoint}/${key.split('/').map(encodeURIComponent).join('/')}`, { method: 'PUT', headers, body });
-  if (!res.ok) throw new Error(`PUT ${key} -> ${res.status} ${(await res.text()).slice(0, 400)}`);
-  console.log(`put ${key} (${body.length} B)`);
-}
-
-/**
- * A presigned GET URL (signature version 1: unlike V4 it has no 7-day ceiling, so a catalog
- * stays valid for as long as you choose). The AccessKeyId appears in the URL; the secret does
- * not. Anyone with the URL can download that object until it expires.
- */
-function presign(c, key, days) {
-  const expires = Math.floor(Date.now() / 1000) + Math.round(days * 86400);
-  const resource = `/${c.bucket}/${key}`;
-  const stringToSign = ['GET', '', '', String(expires), resource].join('\n');
-  const sig = crypto.createHmac('sha1', c.accessKeySecret).update(stringToSign).digest('base64');
-  const q = new URLSearchParams({ OSSAccessKeyId: c.accessKeyId, Expires: String(expires), Signature: sig });
-  if (c.securityToken) q.set('security-token', c.securityToken);
-  return `${c.endpoint}/${key.split('/').map(encodeURIComponent).join('/')}?${q}`;
-}
 
 // ---- zip writer (deflate), same shape the app's exporter produces ----
 function listFiles(dir, base = '') {

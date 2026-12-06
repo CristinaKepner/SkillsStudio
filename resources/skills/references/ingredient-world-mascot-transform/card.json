@@ -1,0 +1,250 @@
+{
+ "title": "饮品原料世界观 + 魔法少女式口味变装（品牌IP动画）",
+ "one_line": "把饮品原料做成冒险世界（珍珠河、果冻台阶、水果树），让品牌IP每闯过一关就像魔法少女一样换上对应口味的服装；水彩手绘质感和暖色光效让产品卖点变成角色成长的节点。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 26.43,
+  "shot_count": 6,
+  "pace": "中快节奏：检测到6个镜头，按选段总长约13.6次切换/分钟（全片15.69次/分钟）。镜头1内部有多次机位变化（爆炸近景→船头正面→船尾背面），疑似是检测漏掉的快切或生成片段内部的跳切，所以实际体感更快；变身镜头和特写镜头会适当放慢。"
+ },
+ "hook": "选段开头是一个爆炸冲击近景：白色圆形角色从棕色烟尘和黑色珍珠堆里被抛出来，随后立刻落在小木船上划桨，前3秒就交代了「被抛射→落水→追逐开始」的动作链。",
+ "structure": [
+  "抛射起落：角色被爆炸抛起，落到珍珠河的小船上",
+  "追逐：多机位划船，背景是火山、滚落的珍珠和熔岩",
+  "转折：小船靠上果冻方块，场景从棕褐色切到粉橙色晚霞",
+  "游戏关卡：横版视角，角色跳上果冻台阶，台阶顶上放着西柚片",
+  "变身1：水果飞散、光束放射，角色换上水果图案披肩",
+  "新章节：秋日梨树和雪山，角色落进雪堆",
+  "特写：角色睁眼微笑，头冠挂件换成对应水果",
+  "变身2：抱住梨，闪光中换成印有梨图案的薄荷绿卫衣"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 31.47,
+   "end_s": 38.97,
+   "shot_size": "CU→MS→MS（镜头内多次换机位）",
+   "angle": "平视、正面低角度→背后跟拍",
+   "camera_move": "冲击震动后跟随前推，结尾是背后跟拍并带速度线",
+   "subject_action": "白色雪人角色从烟尘和黑色珍珠中被抛射出来；接着正面划木船，背景有火山熔岩；最后背面视角划向巨大的黑珍珠，围巾随风飘动",
+   "lighting": "暖棕色漫射光，熔岩提供橙色点光，对比中等",
+   "transition_in": "cut",
+   "purpose": "作为过渡，把角色从上一场景带进水上追逐，用动作连续性维持节奏",
+   "reconstruction_prompt": "watercolor hand-drawn anime style, a round white snowman mascot with a small crown and brown scarf rowing a wooden rowboat across a milky brown river, giant glossy black tapioca pearls and amber jelly balls floating around, erupting volcano with lava waterfall in background, warm sepia palette, splashing water, dynamic motion lines, 16:9"
+  },
+  {
+   "idx": 2,
+   "start_s": 38.97,
+   "end_s": 44.08,
+   "shot_size": "WS→MS",
+   "angle": "低角度仰拍→侧面平视",
+   "camera_move": "前景珍珠遮挡下的低机位，角色冲进画面；后段切成侧面静态构图",
+   "subject_action": "前景堆满巨大的黑色和橙色珍珠，背景是红岩山峰；角色咬牙划船冲进画面；随后小船停在一块巨大的橙色果冻方块旁，天空变成粉色晚霞",
+   "lighting": "前段是棕红色烟尘光，后段是粉橙色晚霞柔光",
+   "transition_in": "cut",
+   "purpose": "给追逐一个紧张的高点，再借果冻方块完成色调和世界的转折",
+   "reconstruction_prompt": "low angle watercolor anime shot, huge glossy black and orange tapioca pearls in the foreground, red rocky mountain and billowing cream clouds behind, a determined white snowman mascot with crown rowing a wooden boat into frame, then side view of the boat docking beside a giant translucent orange jelly cube under a pink sunset sky"
+  },
+  {
+   "idx": 3,
+   "start_s": 44.08,
+   "end_s": 45.83,
+   "shot_size": "MS",
+   "angle": "平视侧面（横版游戏视角）",
+   "camera_move": "横向跟随平移",
+   "subject_action": "角色在阶梯状的橙色果冻方块之间跳跃，最高一块上放着西柚片，致敬平台跳跃游戏的关卡设计",
+   "lighting": "晚霞逆光，果冻呈半透明发光感",
+   "transition_in": "cut",
+   "purpose": "用观众熟悉的游戏语法（台阶、问号箱式撞击）制造趣味记忆点",
+   "reconstruction_prompt": "side-scrolling platformer composition, watercolor anime style, round white snowman mascot with crown and brown scarf jumping between staircase blocks made of glossy orange jelly, a grapefruit slice sitting on the top block, pink and blue sunset clouds, horizontal tracking camera"
+  },
+  {
+   "idx": 4,
+   "start_s": 45.83,
+   "end_s": 48.4,
+   "shot_size": "MS",
+   "angle": "略低角度正面",
+   "camera_move": "静态居中，光束放射",
+   "subject_action": "角色悬浮在果冻台上方，西柚、橙子、芒果块和珍珠向四周飞散，光束放射；角色换上印有水果图案的半透明披肩，系着蝴蝶结",
+   "lighting": "中心爆发光，金色光束，粒子闪光，高光饱和",
+   "transition_in": "cut",
+   "purpose": "变身高光：把产品口味直接变成服装，强化卖点记忆",
+   "reconstruction_prompt": "magical girl transformation moment, watercolor anime style, cute round white snowman mascot floating above a jelly pedestal, wearing a translucent cape printed with {fruit} slices and a ribbon bow, slices of {fruit} and pearls bursting outward in a radial ring, golden light rays and sparkles, pastel sunset sky, symmetrical centered composition"
+  },
+  {
+   "idx": 5,
+   "start_s": 55.43,
+   "end_s": 58.83,
+   "shot_size": "WS→CU",
+   "angle": "倾斜俯拍→平视",
+   "camera_move": "从远景推进到面部特写（或切到特写）",
+   "subject_action": "角色落在雪坡上，旁边是挂满黄梨的秋叶枝条，远处是雪山；随后特写角色睁开蓝色大眼睛微笑，头冠挂着西柚片挂件",
+   "lighting": "金黄色秋日暖光，有飘落的光斑叶片",
+   "transition_in": "cut",
+   "purpose": "进入新的口味章节，用面部特写重新建立观众和角色的情感连接",
+   "reconstruction_prompt": "watercolor anime style, a round white snowman mascot nestled in fresh snow beside an autumn branch heavy with golden pears and orange leaves, snowy mountain peak under a glowing golden sky, falling leaves, then close-up of the mascot's face with big glossy blue eyes, carrot nose, rosy cheeks, small crown with a fruit charm, gentle smile"
+  },
+  {
+   "idx": 6,
+   "start_s": 58.83,
+   "end_s": 64.93,
+   "shot_size": "MCU",
+   "angle": "平视",
+   "camera_move": "轻微推近，结尾加闪光",
+   "subject_action": "角色在梨树下眯眼笑，接着抱住一颗梨；闪光中换装，变成印有梨图案的薄荷绿连帽卫衣配飘带，头冠挂件也换成梨",
+   "lighting": "金色暖光，结尾有星点闪光",
+   "transition_in": "cut",
+   "purpose": "第二次变身形成重复结构，落点在新品口味上",
+   "reconstruction_prompt": "watercolor anime style medium close-up, round white snowman mascot with crown hugging a ripe {fruit} under an autumn tree, then transformed wearing a mint green hoodie with a {fruit} print and a flowing ribbon, crown charm shaped like {fruit}, golden sky, snowy mountain behind, twinkling sparkles"
+  }
+ ],
+ "style": {
+  "palette": "每个章节用一套主色：珍珠河段是棕褐/焦糖+黑色珍珠，果冻段是粉橙晚霞+半透明橙黄，梨段是金黄秋色+薄荷绿点缀；角色始终保持纯白，作为视觉锚点。",
+  "lighting": "大面积暖色漫射光，变身时用中心放射光束和粒子闪光，果冻、珍珠表面有明显的高光反射。",
+  "lens_and_texture": "水彩手绘质感，带墨线描边和纸张晕染，二维动画感；运动镜头会叠加速度线和烟尘笔触；画面略软，有一定插帧感。",
+  "graphics_and_text": "选段内的关键帧没有看到字幕或标题，看不出是否有其他片段的文字。"
+ },
+ "sound_guess": "推测：全片几乎没有静音（0%），平均-17.4 dB，峰值接近0 dB，应该是持续的配乐加音效。追逐段可能是节奏较快的冒险配乐，变身段可能有魔法闪光、叮铃音效，抛射段可能有爆炸冲击声。以上都是推测，无法确认。",
+ "techniques": [
+  {
+   "name": "产品原料世界观化",
+   "how": "把产品成分逐一换成场景元素：珍珠→巨石或漂浮障碍，奶茶→河流，果冻→台阶方块，水果→树上的果实或道具。每个场景只围绕一种原料展开，主色跟着原料定。",
+   "evidence_shots": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "transferable": true
+  },
+  {
+   "name": "口味即变装（魔法少女式变身）",
+   "how": "每个章节结尾，让角色接触该章节的代表原料，触发变身：原料碎片放射状飞散，加光束和粒子，角色换上印有该原料图案的服装，配件（如头冠挂件）也同步换成该原料。用同一个身体加不同服装，表现不同的口味。",
+   "evidence_shots": [
+    4,
+    6
+   ],
+   "transferable": true
+  },
+  {
+   "name": "借用游戏关卡语法",
+   "how": "把镜头切成横版平视，用原料做阶梯平台，并在终点放上奖励道具（水果片），让观众立刻读懂「闯关→奖励」，同时为变身做铺垫。",
+   "evidence_shots": [
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "抛射起落 + 多机位动作链转场",
+   "how": "用爆炸或冲击把角色抛起，下一个画面落在新场景的载具上，再换正面、背面机位切几次，让场景切换靠动作连续性完成，而不是靠淡入淡出。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "道具作为色调转折点",
+   "how": "在追逐段结尾放一个属于下一章节的道具（果冻方块），在同一个镜头里把背景色从棕红换成粉橙，完成章节交接。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "特写重建情感",
+   "how": "每次进入新章节，先给角色的大眼睛特写和微笑，再进行变身，让观众的情绪在高光之前先有一个停顿。",
+   "evidence_shots": [
+    5,
+    6
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney / Niji 或类似的动漫风图像模型（用于角色设定和关键帧）",
+   "可灵 Kling / 海螺 Hailuo / Vidu 等图生视频模型",
+   "剪映/CapCut 或 Premiere 剪辑"
+  ],
+  "pipeline": "推测流程：先固定IP角色设定图（多套服装版本）→按章节生成水彩风关键帧（首帧和尾帧，变身前后各一张）→用图生视频或首尾帧生成补间和变身→剪辑时加光效、粒子和配乐，输出60fps可能经过插帧。",
+  "confidence": "low"
+ },
+ "reproduction_plan": [
+  "选定IP角色，并列出3~4个产品原料或口味",
+  "为每个原料设计一个场景（原料变成地形或障碍）和一套对应服装（原料图案加配件）",
+  "先出角色基础设定图，再出每套服装的设定图，保证脸、比例和头饰一致",
+  "每章按「进入动作→闯关/追逐→接触原料→变身→特写」拆成4~6个镜头",
+  "生成关键帧时统一使用水彩手绘描边风格，每章一个主色调",
+  "用首尾帧图生视频做变身镜头：首帧是原服装，尾帧是新服装，中间提示原料放射飞散和光束",
+  "章节之间用抛射、跳跃等动作链衔接，或用下一章节的道具转色",
+  "剪辑时动作段快切（2秒左右），变身段放慢到2.5~6秒，叠加闪光和粒子，配冒险风音乐和变身音效"
+ ],
+ "skill_draft": {
+  "name": "ingredient-world-mascot-transform",
+  "description": "为品牌IP或吉祥物制作「原料世界冒险+口味变装」短动画：把产品成分做成关卡场景，角色闯关后以魔法少女式变身换上对应口味的服装。当用户说「做个吉祥物新品动画」「让IP变装展示口味」「原料冒险风广告」「魔法少女变身式产品片」「水彩风品牌动画」时使用。",
+  "when_to_use": [
+   "饮品、零食、甜品等有多种口味或原料的产品宣传",
+   "品牌IP或吉祥物需要展示新品或联名款",
+   "赛事或创意短片中需要把卖点融进叙事",
+   "需要重复结构（多章节变身）来串起多个SKU"
+  ],
+  "inputs": [
+   "IP角色设定图或描述（外形、固定配件）",
+   "2~4个原料或口味，以及各自代表色",
+   "目标时长和画幅",
+   "风格偏好（默认水彩手绘动漫）"
+  ],
+  "workflow": [
+   "1. 为每个原料确定场景隐喻（地形、障碍、载具）和主色",
+   "2. 为每个原料设计服装：原料图案、颜色和配件挂饰",
+   "3. 生成角色基础设定图和各服装版本，锁定脸部和比例",
+   "4. 每章写镜头表：进入动作→闯关→接触原料→变身→特写",
+   "5. 按镜头生成关键帧，变身镜头要准备首尾两帧",
+   "6. 图生视频生成每个镜头，动作镜头加速度线和烟尘，变身镜头加放射光效",
+   "7. 章节之间用抛射、跳跃或道具转色衔接",
+   "8. 剪辑：动作段快切，变身段留足时长，加配乐和变身音效，统一调色"
+  ],
+  "prompt_templates": [
+   {
+    "name": "原料冒险场景",
+    "template": "watercolor hand-drawn anime style, {mascot_description} {action} through a world made of {ingredient}: {ingredient_as_terrain}, {background_landmark}, dominant {palette} colors, ink outlines, dynamic motion lines and splashes, {camera_angle}, 16:9"
+   },
+   {
+    "name": "游戏关卡镜头",
+    "template": "side-scrolling platformer composition, watercolor anime style, {mascot_description} jumping between staircase blocks made of {ingredient}, a {reward_item} on the top block, {sky_description}, horizontal tracking camera"
+   },
+   {
+    "name": "变身首尾帧",
+    "template": "magical girl transformation, watercolor anime style, {mascot_description} floating centered above a {pedestal}, pieces of {flavor} bursting outward in a radial ring, golden light rays and sparkles; end frame: mascot now wearing {outfit_description} printed with {flavor} motifs, crown charm shaped like {flavor}, {sky_description}"
+   },
+   {
+    "name": "情感特写",
+    "template": "close-up watercolor anime portrait of {mascot_description}, big glossy eyes, rosy cheeks, gentle smile, {accessory_detail}, soft {palette} background with {scene_elements}, falling sparkles"
+   }
+  ],
+  "qa_checklist": [
+   "每个场景能一眼看出用的是哪种原料",
+   "每章有一次明确的变身，服装图案和配件都对应该原料",
+   "角色的脸、体型和固定配件在所有镜头中保持一致",
+   "每章主色区分明显，章节之间有动作或道具衔接",
+   "动作段节奏明显比变身段和特写段快",
+   "水彩描边质感在全片保持统一"
+  ],
+  "pitfalls": [
+   "图生视频变身时角色脸部容易漂移，必须用首尾帧并锁定设定图",
+   "原料放大成场景后可能看不出是什么，要保留标志性形状和高光",
+   "章节过多时每段太短，变身看不清，2~3章最稳",
+   "所有镜头都快切会显得乱，变身和特写要留出停顿",
+   "不同模型生成的画风不一致，需要在后期统一调色",
+   "使用他人品牌IP需要授权，模板中用自有角色替代"
+  ]
+ },
+ "uncertainties": [
+  "无法听到音频，配乐、音效和是否有旁白均为推测",
+  "镜头1内部的多次机位变化是检测漏切还是单个生成片段，无法确定",
+  "筛选描述提到「问号箱撞击」，但关键帧中没有直接看到问号箱",
+  "具体使用的生成模型和是否手绘修帧无法确认",
+  "60fps可能来自插帧，原始生成帧率未知",
+  "选段外的剧情（开头和结尾）未分析"
+ ]
+}

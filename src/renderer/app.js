@@ -8,6 +8,7 @@
   const state = {
     page: localStorage.getItem('sslab.page') || 'home',
     cardCache: {},
+    progress: {},
     feedbackFor: null,
     homeDraft: '',
     settings: null,
@@ -81,7 +82,7 @@
 
   function render() {
     applyMode();
-    if (!isDev() && !['home', 'settings'].includes(state.page)) state.page = 'home';
+    if (!isDev() && !['home', 'settings', 'library'].includes(state.page)) state.page = 'home';
     document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
     document.querySelectorAll('#rail .nav').forEach((b) => b.classList.toggle('active', b.dataset.page === state.page));
     document.documentElement.lang = window.i18n.lang;
@@ -91,8 +92,10 @@
 
   // ---------- Home (simple mode): one input, a list of results ----------
   const ICON_CLIP = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M12.5 5.5 6.8 11.2a1.6 1.6 0 0 0 2.3 2.3l6-6a3.2 3.2 0 0 0-4.5-4.5l-6.2 6.2a4.8 4.8 0 0 0 6.8 6.8l5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
-  const ICON_GO = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const STAGE = { new: 'home.st.queued', downloading: 'home.st.download', downloaded: 'home.st.analyze', analyzing: 'home.st.analyze', analyzed: 'home.st.reverse', reversing: 'home.st.reverse' };
+  const ICON_GO = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const STAGE = { new: 'home.st.queued', downloading: 'home.st.download', downloaded: 'home.st.analyze', analyzing: 'home.st.analyze', analyzed: 'home.st.screen', screening: 'home.st.screen', screened: 'home.st.reverse', reversing: 'home.st.reverse' };
+
+  const mmss = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
 
   async function submitHome(payload) {
     const r = await guard(() => api['app:start'](payload));
@@ -140,27 +143,30 @@
           go();
         }
       });
-      main = h('div', { class: 'composer' },
-        h('button', { class: 'icon', 'aria-label': t('home.attach'), title: t('home.attach'), html: ICON_CLIP, onclick: () => guard(async () => { const c = await api['cand:addFile']({}); if (c) refreshHome(); }) }),
-        box,
-        h('button', { class: 'primary send', 'aria-label': t('home.go'), title: t('home.go'), html: ICON_GO, onclick: go }));
+      main = [
+        h('div', { class: 'composer' },
+          box,
+          h('button', { class: 'icon', 'aria-label': t('home.attach'), title: t('home.attach'), html: ICON_CLIP, onclick: () => guard(async () => { const c = await api['cand:addFile']({}); if (c) refreshHome(); }) }),
+          h('button', { class: 'send', 'aria-label': t('home.go'), title: t('home.go'), html: ICON_GO, onclick: go })),
+        h('div', { class: 'examples' }, ['home.ex1', 'home.ex2', 'home.ex3'].map((k) => h('button', { onclick: () => { box.value = t(k); state.homeDraft = box.value; grow(); box.focus(); } }, t(k)))),
+      ];
       setTimeout(() => {
         grow();
         if (!document.activeElement || document.activeElement === document.body) box.focus();
       }, 0);
     }
-    put($view, h('div', { class: 'home' },
-      h('header', { class: 'homehead' },
-        h('div', { class: 'brandline' }, h('span', { class: 'logo' }, 'S'), h('b', {}, 'SkillsLab')),
-        h('h1', {}, t('home.title')),
-        h('p', {}, t('home.sub'))),
-      main,
-      noKey ? null : h('p', { class: 'hint' }, t('home.hint')),
-      h('div', { id: 'homedyn' }),
-      h('footer', { class: 'homefoot' },
-        h('button', { class: 'linkish', onclick: () => setPage('settings') }, t('nav.settings')),
-        h('span', { class: 'sep', 'aria-hidden': 'true' }),
-        h('button', { class: 'linkish', onclick: () => guard(async () => { state.settings = await api['settings:set']({ devMode: !isDev() }); render(); }) }, isDev() ? t('home.devOn') : t('home.devOff')))));
+    put($view, h('div', { class: `home ${state.homeEmpty !== false ? 'empty' : ''}`, id: 'home' },
+      h('header', { class: 'topbar' },
+        h('span', { class: 'wordmark' }, 'SkillsLab'),
+        h('nav', { class: 'topnav', 'aria-label': 'SkillsLab' },
+          h('button', { class: 'linkish', onclick: () => setPage('library') }, t('nav.library')),
+          h('button', { class: 'linkish', onclick: () => guard(async () => { state.settings = await api['settings:set']({ devMode: !isDev() }); render(); }) }, isDev() ? t('home.devOn') : t('home.devOff')),
+          h('button', { class: 'linkish', onclick: () => setPage('settings') }, t('nav.settings')))),
+      h('main', { class: 'homemain' },
+        h('div', { class: 'hero' }, h('h1', {}, t('home.title')), h('p', {}, t('home.sub'))),
+        main,
+        h('div', { id: 'homedyn' })),
+      h('footer', { class: 'homefoot' }, t('home.foot'))));
     refreshHome();
   }
 
@@ -191,7 +197,10 @@
         h('button', { class: 'primary small', onclick: () => guard(async () => { await api['scout:answer']('done'); sc.ask = null; refreshHome(); }) }, t('scout.answer')))
       : null;
     const items = (list || []).map((c) => resultCard(c, installed));
-    put(dyn, scoutRow, askRow, items.length ? h('section', { class: 'results', 'aria-label': t('home.results') }, items) : null);
+    state.homeEmpty = !items.length && !scoutRow && !askRow;
+    const homeEl = document.getElementById('home');
+    if (homeEl) homeEl.classList.toggle('empty', state.homeEmpty);
+    put(dyn, scoutRow, askRow, items.length ? h('section', { class: 'results', 'aria-label': t('home.results') }, h('h2', { class: 'recent' }, t('home.recent')), items) : null);
   }
 
   function resultCard(c, installed) {
@@ -199,36 +208,55 @@
     const card = cache && cache.card;
     const src = c.source || {};
     const title = (card && card.title) || c.title || (src.author_handle ? '@' + src.author_handle : src.source_label || src.post_url || src.url || c.id);
-    const thumb = cache && cache.frame ? h('img', { class: 'thumb', src: media(c.id, cache.frame), alt: '' }) : h('div', { class: 'thumb empty', 'aria-hidden': 'true' });
+    const thumb = cache && cache.frame ? h('img', { class: 'thumb', src: media(c.id, cache.frame), alt: '' }) : h('div', { class: 'thumb', 'aria-hidden': 'true' });
+    const dur = c.analysis && c.analysis.duration;
+    const segs = c.screen && !c.screen.skipped && c.screen.selected && c.screen.selected.length ? c.screen.selected : null;
+    let under = null;
+    if (c.busy || c.distilling) under = h('div', { class: 'bar', 'aria-hidden': 'true' });
+    else if (segs && dur) {
+      const strip = h('div', { class: 'segstrip', 'aria-label': t('home.segments') }, segs.map((g) => {
+        const el = h('span', { title: `${mmss(g.start)}–${mmss(g.end)}${g.final != null ? ` · ${g.final}` : ''}` });
+        el.style.left = `${(g.start / dur) * 100}%`;
+        el.style.width = `${Math.max(1.5, ((g.end - g.start) / dur) * 100)}%`;
+        return el;
+      }));
+      under = [strip, h('span', { class: 'segmeta' }, `${mmss(dur)} · ${t('home.picked').replace('{n}', segs.length)}`)];
+    } else if (dur) under = h('span', { class: 'segmeta' }, mmss(dur));
     let body;
     let actions = [];
+    let cls = 'result';
     if (c.skill) {
-      body = h('p', { class: 'done' }, t('home.skillReady'), ' ', h('code', {}, c.skill));
+      cls += ' ready';
+      body = h('p', { class: 'done' }, h('code', {}, c.skill));
       actions = [
         installed.has(c.skill)
-          ? h('span', { class: 'badge ok' }, t('home.installed'))
+          ? h('span', { class: 'installed' }, '✓ ' + t('home.installedLong'))
           : h('button', { class: 'primary small', onclick: () => guard(async () => { await api['skill:install'](c.skill); toast(t('home.installedToast')); refreshHome(); }) }, t('skills.install')),
         h('button', { class: 'ghost small', onclick: () => guard(async () => { const p = await api['skill:export'](c.skill); if (p) toast(p); }) }, t('skills.export')),
       ];
     } else if (c.distilling) {
-      body = h('p', { class: 'progress' }, h('span', { class: 'spin' }), t('home.distilling'));
+      cls += ' busy';
+      body = h('p', { class: 'progress' }, t('home.distilling'));
     } else if (c.status === 'error') {
       body = h('p', { class: 'err' }, c.error || t('common.error'));
       actions = [h('button', { class: 'ghost small', onclick: () => guard(async () => { await api['cand:run']({ id: c.id }); refreshHome(); }) }, t('home.retry'))];
     } else if (card && !c.busy) {
-      body = h('div', {}, h('p', { class: 'oneline' }, card.one_line), h('div', { class: 'tags' }, (card.techniques || []).slice(0, 3).map((x) => h('span', { class: 'tag' }, x.name))));
+      cls += ' ready';
+      body = [h('p', { class: 'oneline' }, card.one_line), h('p', { class: 'tags' }, (card.techniques || []).slice(0, 3).map((x) => x.name).join(' · '))];
       actions = state.feedbackFor === c.id ? [feedbackForm(c)] : [
         h('button', { class: 'primary small', onclick: (ev) => { ev.currentTarget.disabled = true; guard(async () => { await api['skill:fromCandidate']({ id: c.id }); refreshHome(); }); } }, t('home.approve')),
         h('button', { class: 'ghost small', onclick: () => { state.feedbackFor = c.id; refreshHome(); } }, t('home.notRight')),
       ];
     } else if (c.busy) {
-      body = h('p', { class: 'progress' }, h('span', { class: 'spin' }), t(STAGE[c.status] || 'home.st.queued'));
+      cls += ' busy';
+      const pr = state.progress[c.id];
+      body = h('p', { class: 'progress' }, t(STAGE[c.status] || 'home.st.queued') + (c.status === 'screening' && pr ? ` · ${pr}` : ''));
     } else {
       body = h('p', { class: 'progress' }, t('home.waiting'));
       actions = [h('button', { class: 'ghost small', onclick: () => guard(async () => { await api['cand:run']({ id: c.id }); refreshHome(); }) }, t('cand.reverse'))];
     }
     if (isDev()) actions.push(h('button', { class: 'ghost small', onclick: () => { state.selected = c.id; setPage('cands'); } }, t('home.details')));
-    return h('article', { class: 'result' }, thumb, h('div', { class: 'rbody' }, h('div', { class: 'rtitle' }, title), body, actions.length ? h('div', { class: 'ractions' }, actions) : null));
+    return h('article', { class: cls }, h('div', { class: 'thumbcol' }, thumb, under), h('div', { class: 'rbody' }, h('div', { class: 'rtitle' }, title), body, actions.length ? h('div', { class: 'ractions' }, actions) : null));
   }
 
   function feedbackForm(c) {
@@ -448,7 +476,42 @@
 
     const draftCard = cur && cur.draftText ? h('div', { class: 'card' }, h('details', {}, h('summary', {}, t('cand.draft')), h('div', { class: 'md', html: window.md.render(cur.draftText) }))) : null;
 
-    put(box, actions, h('div', { class: 'cols top' }, h('div', { class: 'grow' }, videoCard, sourceCard), h('div', { class: 'side' }, reviewCard)), framesCard, versionBar, cardView, draftCard);
+    put(box, actions, h('div', { class: 'cols top' }, h('div', { class: 'grow' }, videoCard, sourceCard), h('div', { class: 'side' }, reviewCard)), screenCard(c.screenData, a), framesCard, versionBar, cardView, draftCard);
+  }
+
+  // Developer view of segment screening: coarse score per window, then the fine pass.
+  function screenCard(sc, a) {
+    if (!sc) return null;
+    if (sc.skipped) return h('div', { class: 'card' }, h('h3', {}, t('cand.screen')), h('p', { class: 'muted' }, t('cand.screenShort')));
+    const dur = sc.duration || (a && a.duration) || 1;
+    const sel = sc.selected || [];
+    const lane = h('div', { class: 'winlane' }, (sc.windows || []).map((w, i) => {
+      const score = w.coarse && w.coarse.score;
+      const el = h('button', { class: 'win', title: `${w.start}–${w.end}s · ${score ?? '—'} · ${(w.coarse && (w.coarse.why || w.coarse.error)) || ''}`, onclick: () => seek(w.start + 0.05) }, score ?? '—');
+      el.style.left = `${(w.start / dur) * 100}%`;
+      el.style.width = `${((w.end - w.start) / dur) * 100}%`;
+      el.style.background = score == null ? 'var(--panel2)' : `rgba(10,10,10,${0.04 + (score / 10) * 0.3})`;
+      el.style.top = i % 2 ? '24px' : '0';
+      return el;
+    }));
+    const selLane = h('div', { class: 'sellane' }, sel.map((g) => {
+      const el = h('span', { class: 'selbar', title: `${g.start}–${g.end}s` });
+      el.style.left = `${(g.start / dur) * 100}%`;
+      el.style.width = `${((g.end - g.start) / dur) * 100}%`;
+      return el;
+    }));
+    const dims = [['cinematic', 'dim.cinematic'], ['emotion_narrative', 'dim.emotion'], ['completeness', 'dim.complete'], ['distinctiveness', 'dim.distinct'], ['reproducibility', 'dim.repro']];
+    const rows = (sc.fine || []).slice().sort((x, y) => (y.final || 0) - (x.final || 0)).map((f) => {
+      const picked = sel.some((g) => g.start === f.start && g.end === f.end);
+      return h('tr', { class: picked ? 'picked' : '', onclick: () => seek(f.start + 0.05) },
+        h('td', {}, picked ? '★' : ''), h('td', { class: 'mono' }, `${mmss(f.start)}–${mmss(f.end)}`), h('td', { class: 'mono' }, f.final ?? '—'),
+        dims.map(([k]) => h('td', { class: 'mono' }, f.scores ? f.scores[k] : '—')),
+        h('td', { class: 'nowrap' }, f.role || ''), h('td', { class: 'techcell' }, h('div', {}, f.technique || f.error || ''), f.why ? h('small', {}, f.why) : null));
+    });
+    return h('div', { class: 'card' },
+      h('h3', {}, `${t('cand.screen')} · ${sc.model} · ${t('cand.window')} ${sc.window}s / ${t('cand.stride')} ${sc.stride}s · ${sc.usage ? sc.usage.calls : 0} ${t('cand.calls')}`),
+      h('div', { class: 'lanes' }, lane, selLane),
+      h('table', { class: 'shottable' }, h('thead', {}, h('tr', {}, h('th', {}, ''), h('th', {}, t('cand.segment')), h('th', {}, t('cand.total')), dims.map(([, l]) => h('th', {}, t(l))), h('th', {}, t('cand.role')), h('th', {}, `${t('cand.techShort')} · ${t('cand.reason')}`))), h('tbody', {}, rows)));
   }
 
   function seek(time) {
@@ -551,46 +614,67 @@
   }
 
   // ---------- Library ----------
+  // A short display title from a skill description: the part before the first ：/（/。.
+  const skillTitle = (s) => {
+    const d = String(s.description || '').replace(/^（草稿）/, '');
+    const m = d.match(/^(.{2,40}?)(?:\s\/\s|（|：|:|。)/);
+    return (m ? m[1] : d.slice(0, 24)).trim() || s.name;
+  };
+  const skillBlurb = (s) => String(s.description || '').replace(/^[^：:]{0,60}[：:]/, '').replace(/当用户提到.*$/, '').trim().slice(0, 120);
+
   async function renderLibrary() {
     const [cat, installed] = await Promise.all([guard(() => api['lib:catalog']()), guard(() => api['lib:installedNames']())]);
     if (!cat) return;
     const inst = new Set(installed || []);
-    const q = h('input', { type: 'search', placeholder: t('lib.search'), value: state.libQuery || '' });
-    const grid = h('div', { class: 'libgrid' });
-    const detail = h('section', { class: 'libdetail' });
     const lang = window.i18n.lang;
+    const q = h('input', { type: 'search', placeholder: t('lib.search'), value: state.libQuery || '', 'aria-label': t('lib.search') });
+    const tabsRow = h('div', { class: 'packtabs', role: 'tablist' });
+    const grid = h('div', { class: 'skillgrid' });
+    const detail = h('aside', { class: 'skilldetail', 'aria-label': t('lib.files') });
+    const packName = (id) => {
+      const p = cat.packs.find((x) => x.id === id);
+      return p ? (p.title[lang] || p.title.en).replace(/（.*$|\s\(.*$/, '') : id;
+    };
     const draw = () => {
       const needle = q.value.trim().toLowerCase();
       state.libQuery = q.value;
-      put(grid, 
-        ...cat.packs.map((p) => {
-          const skills = cat.skills.filter((s) => s.pack === p.id && (!needle || `${s.name} ${s.description}`.toLowerCase().includes(needle)));
-          if (!skills.length) return h('span');
-          return h('div', { class: 'pack' }, h('h3', {}, p.title[lang] || p.title.en), skills.map((s) =>
-            h('button', { class: `libitem ${state.libSel === s.path ? 'sel' : ''}`, onclick: () => { state.libSel = s.path; draw(); showLib(s); } },
-              h('div', { class: 'row' }, h('b', {}, s.name), h('div', { class: 'grow' }), inst.has(s.name) ? h('span', { class: 'badge ok' }, t('lib.installedBadge')) : null),
-              h('small', {}, s.description.slice(0, 160)))));
-        }),
-      );
+      const pack = state.libPack || 'all';
+      const counts = { all: cat.skills.length };
+      cat.skills.forEach((x) => { counts[x.pack] = (counts[x.pack] || 0) + 1; });
+      put(tabsRow, [['all', t('lib.all')], ...[...cat.packs].sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0)).map((p) => [p.id, packName(p.id)])].map(([id, label]) =>
+        h('button', { role: 'tab', 'aria-selected': String(pack === id), class: pack === id ? 'on' : '', onclick: () => { state.libPack = id; draw(); } }, label, ' ', h('span', {}, String(counts[id] || 0)))));
+      const list = cat.skills.filter((x) => (pack === 'all' || x.pack === pack) && (!needle || `${x.name} ${x.description}`.toLowerCase().includes(needle)));
+      put(grid, list.slice(0, 240).map((x) => h('button', { class: `skillcard ${state.libSel === x.path ? 'sel' : ''}`, onclick: () => { state.libSel = x.path; draw(); showLib(x); } },
+        h('span', { class: 'kind' }, packName(x.pack)),
+        h('b', {}, skillTitle(x)),
+        h('span', { class: 'blurb' }, skillBlurb(x)),
+        h('span', { class: 'sname' }, x.name, inst.has(x.name) ? h('span', { class: 'installed' }, ' ✓') : null))),
+      list.length ? null : h('p', { class: 'muted' }, '—'));
     };
-    const showLib = async (s) => {
-      const [mdText, files] = await Promise.all([guard(() => api['lib:read'](`${s.path}/SKILL.md`)), guard(() => api['lib:files'](s.path))]);
-      put(detail, 
-        h('div', { class: 'row' }, h('h2', {}, s.name), h('div', { class: 'grow' }),
-          h('button', { class: 'primary', onclick: () => guard(async () => { toast(`${t('skills.installed')} ${await api['lib:install'](s.path)}`); renderLibrary(); }) }, t('lib.install')),
-          h('button', { class: 'ghost', onclick: () => guard(async () => { await api['lib:fork'](s.path); toast(t('common.done')); }) }, t('lib.fork'))),
-        h('details', {}, h('summary', {}, `${t('lib.files')} (${(files || []).length})`), h('ul', { class: 'files' }, (files || []).map((f) => h('li', {}, f)))),
-        h('div', { class: 'md', html: window.md.render(mdText || '') }),
-      );
+    const showLib = async (x) => {
+      const [mdText, files] = await Promise.all([guard(() => api['lib:read'](`${x.path}/SKILL.md`)), guard(() => api['lib:files'](x.path))]);
+      put(detail,
+        h('span', { class: 'kind' }, packName(x.pack)),
+        h('h2', {}, skillTitle(x)),
+        h('span', { class: 'sname' }, x.name),
+        h('div', { class: 'detailactions' },
+          inst.has(x.name) ? h('span', { class: 'installed' }, '✓ ' + t('home.installedLong')) : h('button', { class: 'primary', onclick: () => guard(async () => { await api['lib:install'](x.path); toast(t('home.installedToast')); renderLibrary(); }) }, t('skills.install')),
+          h('button', { class: 'ghost', onclick: () => guard(async () => { await api['lib:fork'](x.path); toast(t('common.done')); }) }, t('lib.fork'))),
+        h('details', {}, h('summary', {}, `${t('lib.files')} · ${(files || []).length}`), h('ul', { class: 'files' }, (files || []).map((f) => h('li', {}, f)))),
+        h('div', { class: 'md', html: window.md.render(mdText || '') }));
     };
     q.addEventListener('input', draw);
     draw();
     const tabs = h('div', { class: 'row tabs' },
       h('button', { class: `chip ${state.libTab !== 'remote' ? 'on' : ''}`, onclick: () => { state.libTab = 'local'; renderLibrary(); } }, t('lib.title')),
       h('button', { class: `chip ${state.libTab === 'remote' ? 'on' : ''}`, onclick: () => { state.libTab = 'remote'; renderRemote(); } }, t('lib.remote')));
-    put($view, h('header', { class: 'pagehead' }, h('h1', {}, t('lib.title')), h('p', {}, t('lib.sub'))), tabs, q, h('div', { class: 'split lib' }, h('aside', { class: 'list' }, grid), detail));
-    const sel = state.libSel && cat.skills.find((s) => s.path === state.libSel);
-    if (sel) showLib(sel);
+    put($view, h('div', { class: 'libpage' },
+      isDev() ? null : h('button', { class: 'linkish back', onclick: () => setPage('home') }, '← ' + t('home.back')),
+      h('div', { class: 'libhead' }, h('div', {}, h('h1', {}, t('lib.title')), h('p', {}, t('lib.sub'))), h('label', { class: 'searchbox' }, q)),
+      tabs, tabsRow,
+      h('div', { class: 'libbody' }, grid, detail)));
+    const sel = (state.libSel && cat.skills.find((x) => x.path === state.libSel)) || cat.skills.find((x) => x.pack === 'director') || cat.skills[0];
+    if (sel) { state.libSel = sel.path; draw(); showLib(sel); }
   }
 
   // Shared libraries published by you or your team (an OSS bucket, a CDN, a raw GitHub path).
@@ -642,6 +726,7 @@
       return el;
     };
     const key = h('input', { type: 'password', placeholder: t('set.keyPh'), autocomplete: 'off' });
+    const screenKey = h('input', { type: 'password', placeholder: t('set.screenKeyPh'), autocomplete: 'off' });
     const efforts = ['low', 'medium', 'high', 'xhigh', 'max'].map((x) => [x, x]);
     const optional = ['youtube.com', 'youtu.be', 'bilibili.com', 'github.com', 'reddit.com', 'vimeo.com', 'instagram.com', 'tiktok.com', 'xiaohongshu.com'];
     const hostBoxes = optional.map((hst) => {
@@ -666,6 +751,19 @@
         field(t('set.maxTurns'), inp('maxTurns', 'number')),
         field(t('set.maxFrames'), inp('maxFrames', 'number')),
         h('label', { class: 'check' }, inp('autoReverse', 'checkbox'), t('set.auto'))),
+      h('fieldset', { class: 'screenset' },
+        h('legend', {}, t('set.screen')),
+        h('p', { class: 'muted' }, t('set.screenHint')),
+        h('label', { class: 'check' }, inp('screenEnabled', 'checkbox'), t('set.screenOn')),
+        h('div', { class: 'grid2' },
+          field(t('set.screenBase'), inp('screenBaseURL', 'text', { placeholder: 'https://your-gateway.example.com/v1' })),
+          field(t('set.screenModel'), inp('screenModel', 'text', { placeholder: 'gemini-3.8-flash' })),
+          field(t('set.screenWindow'), inp('screenWindow', 'number')),
+          field(t('set.screenStride'), inp('screenStride', 'number')),
+          field(t('set.screenTopK'), inp('screenTopK', 'number'))),
+        field(t('set.screenKey'), h('div', { class: 'row' }, screenKey,
+          h('button', { class: 'primary', onclick: () => guard(async () => { state.settings = await api['settings:setScreenKey'](screenKey.value); screenKey.value = ''; toast(t('common.saved')); renderSettings(); }) }, t('set.saveKey')),
+          h('button', { class: 'ghost', onclick: () => guard(async () => { const r = await api['settings:testScreen'](); toast(`${r.model}: ${r.text}`); }) }, t('set.test'))), s.hasScreenKey ? '✓' : '✕')),
       field(t('set.hosts'), h('div', { class: 'hosts' }, h('span', { class: 'muted' }, 'x.com · twitter.com · t.co · twimg.com +'), hostBoxes)),
       field(t('set.workspace'), h('div', { class: 'row' }, ws, h('button', { class: 'ghost', onclick: async () => { const d = await api['app:pickDir'](); if (d) ws.value = d; } }, t('set.pick')))),
       field(t('set.skillsDir'), h('div', { class: 'row' }, sd, h('button', { class: 'ghost', onclick: async () => { const d = await api['app:pickDir'](); if (d) sd.value = d; } }, t('set.pick')))),
@@ -724,6 +822,13 @@
     }
     if (e.scope === 'scout' && ['action', 'text', 'candidate'].includes(e.type)) {
       state.scout.lastLine = e.type === 'action' ? e.name : e.type === 'candidate' ? '★ ' + (e.candidate.summary || '') : String(e.text || '').slice(0, 120);
+    }
+    if (e.type === 'progress' && (e.stage === 'coarse' || e.stage === 'fine')) {
+      state.progress[e.id] = `${t(e.stage === 'coarse' ? 'home.coarse' : 'home.fine')} ${e.done}/${e.total}`;
+      if (state.page === 'home') {
+        clearTimeout(candRefresh);
+        candRefresh = setTimeout(refreshHome, 250);
+      }
     }
     if (state.page === 'home' && (e.type === 'cand' || (e.scope === 'scout' && e.type !== 'usage'))) {
       clearTimeout(candRefresh);

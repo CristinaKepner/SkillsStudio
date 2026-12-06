@@ -16,7 +16,7 @@
 ## 怎么用
 
 1. **输入**：一个链接（X、YouTube、B 站或任意 `.mp4`）、拖进窗口的视频文件，或者一句话，比如「用 Seedance 做的一镜到底转场」。写一句话时，Claude 会在一个你看得见的浏览器窗口里替你去 X 上找。
-2. **Claude 逐镜看完**，用两行话告诉你这条视频好在哪。
+2. **Claude 逐镜看完**，用两行话告诉你这条视频好在哪。长视频会先按固定窗口滑动切分，由视频模型（默认 gemini-3.8-flash）粗筛加精筛，按电影语言、情绪与叙事作用、截取是否完整、辨识度、可复刻性打分，只把最值得学的片段交给 Claude。
 3. **输出**：觉得对，点「满意，生成技能」，就得到一个技能文件夹，一键装进 Claude Code。觉得不对，用一句话说哪里不对，它会重新分析。
 
 整个 App 就这些。其余的都在[开发者模式](#开发者模式)里。
@@ -29,7 +29,7 @@
    xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
    ```
 
-2. 打开后填入 Anthropic API Key，它会存进 macOS 钥匙串。也可以用 `ant auth login` 或 `ANTHROPIC_API_KEY`。
+2. 打开后填入 Anthropic API Key，它会存进 macOS 钥匙串。也可以用 `ant auth login` 或 `ANTHROPIC_API_KEY`。要启用片段筛选，在「设置 → 视频筛选」里填一个兼容 OpenAI、能接收视频的接口；不填就整段分析。
 3. 可选：`brew install yt-dlp`，用来下载 YouTube、B 站链接。ffmpeg 已随 App 附带。
 
 从源码运行（任何平台）：`git clone https://github.com/jjjzzzjjj/skillslab-studio && cd skillslab-studio && npm install && npm start`。
@@ -56,11 +56,23 @@ plush-mascot-city-switch/
 
 - 侦察的实时过程：每一次搜索、每一次点击，以及每一个被拦下的操作；
 - 每条视频的镜头轨、关键帧和完整模板卡：钩子、节拍、可迁移技法及其证据镜头、逐镜复刻提示词、可能的工具，以及看不出来的地方；
+- 片段筛选：每个窗口的粗筛分，以及入围片段的五项精筛分；
 - 版本、评分和评审意见，以及把多张卡片合成一个技能；
-- 自带的 27 个技能（七个工艺维度、题材工作流、两个模板引擎、149 条导演规则），以及通过 HTTPS 或阿里云 OSS 发布的团队共享技能库；
+- 自带的 219 个技能：149 条导演技能、七个工艺维度、题材工作流、两个模板引擎、从 Higgsfield 和 LibTV 视频逆向出的 40 张模板卡和由它们蒸馏出的技能；以及通过 HTTPS 或阿里云 OSS 发布的团队共享技能库；
 - 全部设置：模型、effort、每条视频的关键帧数、侦察允许访问的网站。
 
-![开发者模式：镜头轨、关键帧与评审](docs/img/dev-candidate.png)
+![开发者模式：片段筛选](docs/img/dev-screen.png)
+
+## 批量处理
+
+同一条流水线也可以脱离 App，批量处理一批参考视频：
+
+```sh
+node scripts/batch-reverse.mjs --manifest items.jsonl --out runs/ --concurrency 6   # 分析 → 筛选 → 逆向
+node scripts/batch-distill.mjs --runs runs/ --manifest items.jsonl --out distilled/  # 每组蒸馏一个技能
+```
+
+清单每行是 `{"id", "file", "label", "note", "meta": {"dataset"}}`，中断后可以接着跑。
 
 ## 安全
 

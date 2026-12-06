@@ -26,6 +26,20 @@ The workflow builds `.dmg` and `.zip` for arm64 and x64 and attaches them to the
 
 **Local build on a Mac:** `npm run dist:mac` (or `dist:mac:universal`). On Linux, `npx electron-builder --linux dir` is a quick packaging smoke test — the packed app passes the driver, UI and media self-test phases.
 
+### A test DMG without a Mac
+
+On Linux (what the maintainer's dev box does):
+
+```sh
+node scripts/make-icns.mjs build/icon.icns            # electron-builder would otherwise call macOS's sips
+cp <ffmpeg-darwin-arm64> node_modules/ffmpeg-static/ffmpeg   # the target's ffmpeg, from the ffmpeg-static release
+npx electron-builder --mac dir --arm64 -c.mac.identity=null
+xorriso -as mkisofs -V "SkillsLab Studio" -hfsplus -R -o SkillsLab-Studio-<v>-arm64.dmg <staging dir with the .app and an Applications symlink>
+node scripts/oss-put.mjs SkillsLab-Studio-<v>-arm64.dmg skillslab/releases/<v>/SkillsLab-Studio-<v>-arm64.dmg --presign-days 30
+```
+
+The image is an HFS+ volume with an Apple partition map, uncompressed. The app inside is not signed, so the tester runs `xattr -cr` and `codesign --force --deep --sign -` on it once (the DMG carries a note saying so). The GitHub workflow on macOS produces a properly ad-hoc-signed, compressed DMG instead.
+
 ## 3. Publish the shared skill library (optional)
 
 See [SHARED_LIBRARY.md](SHARED_LIBRARY.md). Short version:
@@ -42,6 +56,7 @@ Paste the printed catalog URL into the app's **Library → Shared libraries → 
 
 - [ ] `node scripts/check-public.mjs` reports no **block** findings (CI runs it too).
 - [ ] Decide about its **review** findings: the bundled skills name internal products (MOSS, DirectorX, LibTV) in roughly 290 lines, because that is where the analysis came from. Either leave them (they are just names), or add replacements to `scripts/build-catalog.mjs` and rebuild.
+- [ ] The 135 Flova-sourced entries under `skills/director/` may be redistributed (see NOTICE.md); otherwise drop them from `scripts/build-catalog.mjs`.
 - [ ] `resources/` holds no third-party prompt text, work titles, creator handles or source URLs (the build script strips them; spot-check a `craft-*/SKILL.md` and a `templates/*.json`).
 - [ ] The screenshots in `docs/img/` show only your own test data.
 - [ ] `NOTICE.md` still describes what actually ships.

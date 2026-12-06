@@ -1,0 +1,299 @@
+{
+ "title": "拟人动物史诗冒险：疑虑→利落动作→力量悬殊的受击反馈",
+ "one_line": "一部 AI 生成的拟人兔子远征叙事短片，选段把“角色疑虑的特写”直接切到弹射、滑索的快节奏动作链，再用微距特写和击飞翻滚表现兔子与远古巨龟之间悬殊的力量差，用写实毛发质感和电影级布光撑起童话题材的史诗感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 21.95,
+  "shot_count": 8,
+  "pace": "三段节奏不同。第一段 4.69–10.64 s 共 5 个镜头、平均约 1.2 s，约 50 刀/分钟，属于快剪动作链。第二段 100–108 s 只检测到 1 个镜头，但关键帧内容跳变（龟眼特写→打斗模糊→兔脸特写），推测有未检出的快速切换或溶切。第三段 130–138 s 共 2 个镜头，节奏先急后缓。按检测结果整体约 22 刀/分钟，实际观感更快。"
+ },
+ "hook": "选段开头是一个暖色逆光下的兔子近景：它眯一只眼、托着下巴，表情怀疑，背后是成群的兔子队伍。观众先读到“他不信”的情绪，2 秒后立刻切到越肩射击。由“犹豫”到“行动”的反差就是这段的钩子。",
+ "structure": [
+  "角色疑虑（表情特写）",
+  "果断行动：越肩发射绳索",
+  "命中特写：胡萝卜箭钉入刻满符文的石龟壳",
+  "空间展示：俯拍长绳横跨深谷，队伍滑索",
+  "动作收束：中景主角持枪，背景同伴滑过",
+  "（跳至高潮）对手显形：巨龟双眼大特写",
+  "短兵相接：动态模糊的近身打斗",
+  "主角反应：低调光兔脸怒视",
+  "转折：微距特写胡萝卜刺入龟壳裂缝、碎屑飞溅",
+  "受击反馈：兔子龇牙特写→被击飞翻滚→倒地不起"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 4.69,
+   "end_s": 6.69,
+   "shot_size": "CU",
+   "angle": "平视略低",
+   "camera_move": "静止，略有呼吸感手持",
+   "subject_action": "灰兔戴绿色围巾，胸前挂着胡萝卜，眯起一只眼、用爪托下巴，露出怀疑的表情。背景虚化处是持长矛的兔子队伍和黄昏天空。",
+   "lighting": "黄昏暖色侧逆光，粉橙色天空，面部柔和。毛发边缘有轮廓光，中等反差。",
+   "transition_in": "open",
+   "purpose": "建立角色性格和怀疑情绪，为下一刀的利落动作做反差铺垫。",
+   "reconstruction_prompt": "Cinematic close-up of a photorealistic anthropomorphic grey rabbit wearing a green wool scarf and a bandolier of carrots, squinting one eye skeptically and rubbing its chin with a paw, blurred army of armored rabbits with spears behind, golden-hour backlight, pink-orange sky, shallow depth of field, detailed fur, 35mm film look"
+  },
+  {
+   "idx": 2,
+   "start_s": 6.69,
+   "end_s": 7.28,
+   "shot_size": "MS（越肩）",
+   "angle": "平视越肩",
+   "camera_move": "静止，发射瞬间带后坐抖动",
+   "subject_action": "蓝色斗篷兔子背对镜头举起老式枪械，射出一条绳索，绳索划出弧线飞向峭壁上的洞口。",
+   "lighting": "左侧强逆光，岩壁暖褐色，薄雾。",
+   "transition_in": "硬切",
+   "purpose": "由思考直接转入行动，用越肩视角交代射击方向和目标。",
+   "reconstruction_prompt": "Over-the-shoulder shot of an anthropomorphic rabbit in a blue hooded cloak firing an antique grappling gun, a rope trailing in an arc toward a dark cave opening in a sheer cliff face, misty canyon, warm sunset backlight, cinematic, motion"
+  },
+  {
+   "idx": 3,
+   "start_s": 7.28,
+   "end_s": 8.24,
+   "shot_size": "CU",
+   "angle": "侧平视",
+   "camera_move": "静止，弹体冲入时有轻微震动",
+   "subject_action": "漆黑墓室里，绑着绳索的胡萝卜弹头钉进一块刻满象形符文的石质龟壳。",
+   "lighting": "低调光，单一侧光打在石壳上，背景纯黑。",
+   "transition_in": "硬切（动作匹配：发射→命中）",
+   "purpose": "命中反馈，同时埋下“金龟”与古墓的视觉伏笔。",
+   "reconstruction_prompt": "Close-up in a pitch-black tomb: a carrot-tipped harpoon with a rope embeds into an ancient stone tortoise shell carved with mysterious glyphs, single hard side light, dust, dark background, cinematic macro detail"
+  },
+  {
+   "idx": 4,
+   "start_s": 8.24,
+   "end_s": 9.7,
+   "shot_size": "EWS",
+   "angle": "高角度俯拍",
+   "camera_move": "缓慢下压或横移的航拍",
+   "subject_action": "一根长绳斜跨深渊，许多小身影沿绳排成一列滑行，下方云雾翻涌，左侧露出岩壁。",
+   "lighting": "暗部为主，岩壁边缘有暖光，雾气发灰。",
+   "transition_in": "硬切",
+   "purpose": "拉开空间尺度，交代绳索的用途，给观众一个视觉喘息。",
+   "reconstruction_prompt": "High-angle aerial shot looking down at a long rope stretched diagonally across a deep misty chasm, a line of small figures zip-lining along it, swirling clouds below, rocky cliff edge on one side, dramatic scale, warm rim light on rocks"
+  },
+  {
+   "idx": 5,
+   "start_s": 9.7,
+   "end_s": 10.64,
+   "shot_size": "MS",
+   "angle": "平视",
+   "camera_move": "轻微跟随横移",
+   "subject_action": "蓝斗篷兔子手握胡萝卜枪杆、口叼胡萝卜，挂着胡萝卜子弹带。背景里一名披羽毛的兔子同伴正沿绳滑过峡谷。",
+   "lighting": "强烈暖色逆光，空气中有雾化光晕，前景偏暗。",
+   "transition_in": "硬切",
+   "purpose": "收束动作链，主角与同伴同框，确立队伍协作。",
+   "reconstruction_prompt": "Medium shot of an anthropomorphic rabbit adventurer in a blue cloak and carrot ammunition belt holding a grappling rifle, a second rabbit warrior with feathered cape zip-lining behind across a vast canyon, hazy golden sunset backlight, epic fantasy, photoreal fur"
+  },
+  {
+   "idx": 6,
+   "start_s": 100,
+   "end_s": 108,
+   "shot_size": "ECU→CU（段内多次变化）",
+   "angle": "正面平视→低角度→平视",
+   "camera_move": "开头静止，中段剧烈手持并带动态模糊，结尾稳定",
+   "subject_action": "先是古老巨龟的双眼大特写，一只白翳一只琥珀色，皮肤布满裂纹。接着是绿围巾兔子在巨龟长肢之间挥舞利爪般的刀刃，画面高度模糊。最后是蓝斗篷兔子的低调光特写，它眯眼怒视。",
+   "lighting": "低调墓室光，冷灰色调，局部顶光，反差大。",
+   "transition_in": "硬切",
+   "purpose": "高潮对决：用局部特写交替表现双方，制造压迫感。",
+   "reconstruction_prompt": "Sequence: extreme close-up of an ancient giant tortoise face with one cloudy blue eye and one amber eye, cracked wrinkled skin, dark background; then chaotic handheld close combat, a rabbit warrior slashing with claw blades between massive reptilian limbs, heavy motion blur; then close-up of a rabbit in blue cloak glaring, low-key moody tomb lighting"
+  },
+  {
+   "idx": 7,
+   "start_s": 130,
+   "end_s": 132.78,
+   "shot_size": "ECU（微距）",
+   "angle": "侧平视",
+   "camera_move": "静止，撞击时有冲击抖动",
+   "subject_action": "兔子闭眼发力，口中的胡萝卜尖刺入龟壳裂缝，石屑向四周飞溅。",
+   "lighting": "侧光勾勒毛发和裂纹，暗背景，暖色胡萝卜成为视觉焦点。",
+   "transition_in": "硬切",
+   "purpose": "以微距放大关键一击，看起来像是胜利。",
+   "reconstruction_prompt": "Macro close-up of a grey rabbit with eyes shut in effort, driving a carrot like a spear into a cracked stone-like tortoise shell, debris and dust flying, side light, dark background, cinematic impact moment"
+  },
+  {
+   "idx": 8,
+   "start_s": 132.78,
+   "end_s": 138,
+   "shot_size": "CU→WS→CU",
+   "angle": "前景遮挡平视→低角度贴地",
+   "camera_move": "由静止急转为甩动跟拍并带强动态模糊，最后贴地静止",
+   "subject_action": "兔子越过前景虚化的毛发龇牙露齿，随即被击飞，在地面翻滚成一团模糊。最后侧脸贴地、闭眼昏倒，枪落在身后。",
+   "lighting": "暗褐色调，结尾有逆光高光和色散光晕，尘土质感明显。",
+   "transition_in": "硬切",
+   "purpose": "受击反馈：主角的一击毫无作用并被反击掀翻，点题“低估对手”。",
+   "reconstruction_prompt": "Close-up of a determined rabbit baring teeth over blurred fur in the foreground, then it is violently knocked back and tumbles across a dusty tomb floor with heavy motion blur, ending low-angle ground-level shot of the rabbit lying unconscious on dirt, rifle behind it, dust, lens flare with chromatic aberration"
+  }
+ ],
+ "style": {
+  "palette": "外景用粉橙暖色的黄昏逆光配灰褐岩石，墓室内用低饱和灰褐加近黑阴影。角色固定配色：蓝斗篷、绿围巾，胡萝卜的橙色贯穿全片，充当视觉锚点。",
+  "lighting": "外景以强逆光和大气雾化为主。内景为低调光，单侧硬光加大面积黑场，局部点亮眼睛和质感。",
+  "lens_and_texture": "浅景深，长焦压缩背景。毛发和皮肤纹理达到写实 CG 级别。动作段使用大量动态模糊和镜头抖动，有轻微胶片颗粒、色散和光晕。",
+  "graphics_and_text": "右上角始终有“Higgsfield GLOBAL FILM FESTIVAL”金色麦穗徽标水印，选段内无字幕和标题。"
+ },
+ "sound_guess": "以下为推测。平均响度 -13.5 dB、全程无静音，说明声音持续饱满。第一段很可能有对白（角色表达疑虑），接着是枪击、绳索破空、命中的音效。高潮段大概是管弦或史诗配乐加打斗拟音，击飞时有重击声，倒地后音乐或环境声可能突然收空。",
+ "techniques": [
+  {
+   "name": "情绪→动作的反差硬切",
+   "how": "1. 先给角色一个 1.5–2 s 的表情特写，表现怀疑或犹豫（可配一句对白）。2. 硬切到越肩发射镜头，长度控制在 0.6 s 左右。3. 不给过渡，让观众感到“说完就干”的利落。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "发射→命中→空间→收束 四拍动作链",
+   "how": "按“因（发射，越肩）→果（命中，特写）→尺度（俯拍远景）→人物（中景收束）”排列，每拍 0.6–1.5 s，景别在远近之间交替跳动，动作连贯性靠运动方向和绳索这个道具来维持。",
+   "evidence_shots": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "transferable": true
+  },
+  {
+   "name": "对手眼睛大特写作为高潮开场",
+   "how": "对决前先切巨型对手的眼睛 ECU，最好两只眼不对称（白翳/异色），突出古老和威胁感，再接混乱的打斗。",
+   "evidence_shots": [
+    6
+   ],
+   "transferable": true
+  },
+  {
+   "name": "动态模糊打斗遮掩 AI 动作缺陷",
+   "how": "近身打斗刻意用强手持、动态模糊和局部肢体入画，只给观众看轮廓和武器反光，避免 AI 在复杂肢体交互上穿帮。",
+   "evidence_shots": [
+    6,
+    8
+   ],
+   "transferable": true
+  },
+  {
+   "name": "微距一击 + 击飞翻滚的力量悬殊反馈",
+   "how": "1. 用微距特写表现主角全力一击，配飞溅的碎屑，让观众以为得手。2. 下一刀接龇牙的蓄力表情。3. 立刻用甩镜和模糊表现被击飞。4. 最后定格在贴地低角度的昏倒画面，让节奏从极快落到极慢。",
+   "evidence_shots": [
+    7,
+    8
+   ],
+   "transferable": true
+  },
+  {
+   "name": "道具母题贯穿",
+   "how": "选一个与角色身份相关的道具（这里是胡萝卜），让它当弹头、武器、子弹带反复出现，既做幽默点，又统一视觉。",
+   "evidence_shots": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Higgsfield 平台（水印为其电影节）",
+   "可能用 Kling / Veo 3 / Seedance 等做图生视频",
+   "可能用 Midjourney 或 Higgsfield Soul / Nano Banana 生成角色关键帧"
+  ],
+  "pipeline": "推测流程：先做角色设定图（蓝斗篷兔、绿围巾兔、石龟）保证一致性，再逐镜生成首帧关键帧并图生视频，每段 2–8 s 后取最好的片段。打斗段可能故意加运动强度来换模糊感。之后在剪辑软件（Premiere/DaVinci/CapCut）里快剪、调色，加胶片颗粒、光晕、配乐和对白（对白可能用 TTS 或配音）。",
+  "confidence": "low"
+ },
+ "reproduction_plan": [
+  "选一组强弱错位的拟人角色，例如自负的小型冒险者队伍和一个看似迟缓但古老强大的对手，并为它们设计固定服装配色和一个标志性道具。",
+  "为每个角色生成设定图（正面、侧面、表情），锁定毛发、服装和配色。",
+  "写三段节拍：疑虑→动作链；对手显形→混战；致命一击→被反杀。",
+  "动作链按 发射/越肩 → 命中/特写 → 空间/俯拍远景 → 收束/中景 生成 4 个 1 s 左右的镜头。",
+  "高潮段先生成对手眼睛 ECU，再生成 2–3 个强动态模糊的近身打斗片段和主角反应特写。",
+  "转折段生成微距一击（加碎屑），再接蓄力表情、击飞翻滚和贴地昏倒三个镜头。",
+  "剪辑时保持 0.6–1.5 s 的快切，在倒地镜头上放慢并留 1–2 s。统一调色：外景用暖逆光，内景用低调冷灰。",
+  "声音上加枪击、破空、重击等拟音和史诗配乐，击倒瞬间让音乐短暂抽空。"
+ ],
+ "skill_draft": {
+  "name": "anthro-action-impact-montage",
+  "description": "该技能用于拆解并复刻 AI 叙事短片中的动作段落：用表情特写和硬切制造“疑虑→行动”的反差，用“发射→命中→空间→收束”四拍快剪组织动作链，再用微距一击接击飞翻滚表现力量悬殊。当用户说“做一段 AI 动作戏”“拟人动物冒险短片”“打斗快剪”“表现主角被强敌秒杀”“学电影感镜头语言”时触发。",
+  "when_to_use": [
+   "需要为 AI 叙事短片设计 5–20 秒的高能动作段落",
+   "想表现“主角低估对手、一击无效被反杀”的转折",
+   "拟人动物或奇幻角色的史诗冒险题材",
+   "需要用剪辑掩盖 AI 复杂动作生成的缺陷"
+  ],
+  "inputs": [
+   "主角和对手的设定（物种、服装配色、体型差）",
+   "一个贯穿全片的标志性道具",
+   "场景：外景（峡谷/悬崖等）与内景（墓室/洞穴等）",
+   "目标时长和画幅",
+   "可选：对白台词与配乐风格"
+  ],
+  "workflow": [
+   "1. 确认角色设定，为每个角色生成一致性参考图。",
+   "2. 把段落拆成三拍：情绪反差 → 动作链 → 力量反转。",
+   "3. 用模板生成关键帧，每镜单独图生视频，时长 2–5 s。",
+   "4. 动作链按四拍排列，景别远近交替，每镜剪到 0.6–1.5 s。",
+   "5. 高潮先放对手眼睛 ECU，再放模糊混战和主角反应。",
+   "6. 反转段按 微距一击 → 蓄力表情 → 击飞模糊 → 贴地静止 剪辑，最后一镜放慢。",
+   "7. 统一调色、加颗粒和光晕，再配拟音和音乐；击倒时让音乐抽空。",
+   "8. 对照 QA 清单检查。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "情绪特写",
+    "template": "Cinematic close-up of a photorealistic anthropomorphic {species} wearing {costume}, {emotion_expression}, blurred {background_group} behind, {time_of_day} backlight, shallow depth of field, detailed fur, film grain"
+   },
+   {
+    "name": "越肩发射",
+    "template": "Over-the-shoulder shot of an anthropomorphic {species} in {costume} firing {weapon}, {projectile} trailing toward {target_location}, {environment}, warm backlight, mist, cinematic motion"
+   },
+   {
+    "name": "命中特写",
+    "template": "Close-up in {dark_location}: {projectile} strikes and embeds into {target_object_with_detail}, single hard side light, black background, dust particles, macro detail"
+   },
+   {
+    "name": "空间俯拍",
+    "template": "High-angle aerial view of {connecting_element} stretched across {vast_terrain}, a line of small figures {traversal_action}, swirling mist below, epic scale, rim light on rocks"
+   },
+   {
+    "name": "对手眼睛ECU",
+    "template": "Extreme close-up of an ancient giant {opponent_species}'s eyes, {eye_asymmetry_detail}, cracked aged skin, dark background, ominous, hyper-detailed"
+   },
+   {
+    "name": "模糊混战",
+    "template": "Chaotic handheld close combat in {location}, {hero} slashing with {weapon} between massive {opponent} limbs, heavy motion blur, partial bodies in frame, low-key lighting"
+   },
+   {
+    "name": "微距一击",
+    "template": "Macro close-up of {hero} with eyes shut in effort, driving {signature_prop} into a crack in {opponent_surface}, debris flying, side light, impact moment"
+   },
+   {
+    "name": "击飞与倒地",
+    "template": "{hero} is violently knocked back and tumbles across {floor_surface}, heavy motion blur; then ground-level low-angle shot of {hero} lying unconscious, dust, lens flare with chromatic aberration, stillness"
+   }
+  ],
+  "qa_checklist": [
+   "开头的情绪特写是否在 2 秒内切入动作？",
+   "动作链的四拍（发射/命中/空间/收束）是否都在，景别是否远近交替？",
+   "快切镜头是否大多在 0.6–1.5 s 之间？",
+   "对手显形是否用了眼睛或局部的大特写？",
+   "打斗镜头是否靠模糊和局部掩盖了肢体穿帮？",
+   "反转段是否经历“得手感→击飞→静止”的节奏落差？",
+   "角色服装配色和标志道具在各镜头中是否一致？",
+   "调色是否区分外景暖逆光与内景低调光？"
+  ],
+  "pitfalls": [
+   "角色一致性漂移：服装颜色和脸型在镜头间变化，需用参考图和固定描述词。",
+   "打斗镜头过清晰，暴露 AI 肢体融合问题，应主动加模糊和遮挡。",
+   "动作链缺少空间镜头，观众会搞不清地理关系。",
+   "倒地镜头剪得太短，力量反差就落不下来。",
+   "每镜都用同一景别和角度，快剪会显得单调。"
+  ]
+ },
+ "uncertainties": [
+  "无法听到音频：对白内容、配乐类型、音效细节都是推测。",
+  "shot 6 被检测为一个 8 s 镜头，但关键帧内容明显跳变，可能存在未检出的快切或溶切。",
+  "shot 7 中胡萝卜是被叼在口中还是作为武器刺入，无法完全确定。",
+  "具体使用的生成模型和是否用了参考视频无法确认，只知道作品参加了 Higgsfield 电影节。",
+  "shot 4 中滑索的人数和运镜方向，从单帧难以确定。"
+ ]
+}

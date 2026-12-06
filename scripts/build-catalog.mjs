@@ -199,6 +199,102 @@ ${axisLines.join('\n')}
   entries.push({ id: 'director-playbook', pack: 'playbook', name: 'director-playbook', path: 'skills/playbook/director-playbook', description: frontmatter(md).description, files: countFiles(dir) });
 }
 
+
+// Every Director catalog entry also becomes its own small skill, so the library can install
+// exactly the one a project needs (the playbook above bundles them all as references).
+const AXIS_ZH = { workflow: '流程骨架', director: '导演方法', visual: '视觉风格', genre: '题材形式', role: '工种方法', qa: '检查门禁', effect: '特效模板' };
+function buildDirectorSkills(entries) {
+  const catalogPath = `${JZ}/SkillsLab/data/catalog.json`;
+  if (!fs.existsSync(catalogPath)) return 0;
+  const cat = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+  const used = new Set();
+  let n = 0;
+  for (const s of cat.skills) {
+    let name = String(s.id).replace(/^flova-\d+-/, '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+    if (!name || used.has(name)) name = String(s.id).toLowerCase().replace(/[^a-z0-9-]+/g, '-').slice(0, 60);
+    used.add(name);
+    const t = s.title || {};
+    const g = s.guidance || {};
+    const trig = s.triggers || {};
+    const tz = (trig.zh || []).slice(0, 10);
+    const te = (trig.en || []).slice(0, 10);
+    const first = scrubString((g.zh || g.en || [''])[0] || '').replace(/\s+/g, ' ').slice(0, 220);
+    const desc = `${t.zh || name}${t.en ? ` / ${t.en}` : ''}（${AXIS_ZH[s.axis] || s.axis}）：${first}${tz.length || te.length ? ` 当用户提到${[...tz, ...te].join('、')}时使用。` : ''}`;
+    const lines = [
+      '---',
+      `name: ${name}`,
+      `description: ${JSON.stringify(desc.slice(0, 900))}`,
+      '---',
+      '',
+      `# ${t.zh || name}${t.en ? ` · ${t.en}` : ''}`,
+      '',
+      `维度：${AXIS_ZH[s.axis] || s.axis} · 价值：${s.value || '—'} · 适用输入：${(s.input || []).join('、') || '任意'}`,
+      '',
+    ];
+    if (s.styleAnchor) lines.push('## 风格锚点', '', scrubString(s.styleAnchor.zh || ''), '', scrubString(s.styleAnchor.en || ''), '');
+    if ((g.zh || []).length) lines.push('## 做法', '', ...g.zh.map((x) => `- ${scrubString(x)}`), '');
+    if ((g.en || []).length) lines.push('## Guidance', '', ...g.en.map((x) => `- ${scrubString(x)}`), '');
+    if (s.canvas && s.canvas.pattern) lines.push('## 节点配方', '', '```text', scrubString(s.canvas.pattern), '```', '');
+    if (tz.length || te.length) lines.push('## 触发词', '', [...tz, ...te].join(' · '), '');
+    const src = s.source || {};
+    lines.push('## 来源', '', `${src.kind === 'project-skill' ? '项目技能' : src.kind === 'external' ? '外部技能仓库（只借规则，不复制原文）' : '技能目录'}${src.license ? ` · 许可：${src.license}` : ''}。由 SkillsLab 导出，规则经过整理。`, '');
+    const dir = path.join(OUT, 'skills', 'director', name);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'SKILL.md'), lines.join('\n'));
+    entries.push({ id: name, pack: 'director', name, path: `skills/director/${name}`, description: desc.slice(0, 600), files: 1, installable: true, axis: s.axis });
+    n++;
+  }
+  return n;
+}
+
+
+// Batch reverse-engineering results (scripts/batch-reverse.mjs) become a "reverse examples" pack:
+// one draft skill per reference video, with its template card. No media is copied.
+// Skills distilled from those batches (scripts/batch-distill.mjs) become a "distilled" pack.
+const DATASET_ZH = { 'higgsfield-presets': '爆款短视频', 'higgsfield-films': 'AI 叙事短片', libtv: '赛事作品' };
+function buildFromBatch(entries, packs) {
+  const dir = process.env.SSLAB_BATCH_DIR;
+  if (!dir || !fs.existsSync(dir)) return;
+  const runs = path.join(dir, 'runs');
+  const used = new Set();
+  let n = 0;
+  if (fs.existsSync(runs)) {
+    for (const id of fs.readdirSync(runs).sort()) {
+      const cardPath = path.join(runs, id, 'card.json');
+      const draftPath = path.join(runs, id, 'SKILL.draft.md');
+      if (!fs.existsSync(cardPath) || !fs.existsSync(draftPath)) continue;
+      const card = cleanJson(JSON.parse(fs.readFileSync(cardPath, 'utf8')), { ownPrompts: true });
+      let item = {};
+      try { item = JSON.parse(fs.readFileSync(path.join(runs, id, 'item.json'), 'utf8')); } catch {}
+      const ds = (item.meta && item.meta.dataset) || 'reference';
+      let name = String(card.skill_draft && card.skill_draft.name || id).toLowerCase().replace(/[^a-z0-9-]+/g, '-').slice(0, 56);
+      while (used.has(name)) name += '-2';
+      used.add(name);
+      const out = path.join(OUT, 'skills', 'references', name);
+      fs.mkdirSync(out, { recursive: true });
+      const md = fs.readFileSync(draftPath, 'utf8').replace(/^name: .*$/m, `name: ${name}`);
+      fs.writeFileSync(path.join(out, 'SKILL.md'), cleanMarkdown(md));
+      fs.writeFileSync(path.join(out, 'card.json'), JSON.stringify(card, null, 1));
+      entries.push({ id: name, pack: 'references', name, path: `skills/references/${name}`, description: `${card.title}（逆向自一条${DATASET_ZH[ds] || '参考视频'}）：${card.one_line || ''}`.slice(0, 600), files: 2, installable: true, dataset: ds });
+      n++;
+    }
+  }
+  if (n) packs.push({ id: 'references', title: { zh: `逆向样例（${n} 条）`, en: `Reverse-engineered examples (${n})` } });
+  const distilled = path.join(dir, 'distilled');
+  let m = 0;
+  if (fs.existsSync(distilled)) {
+    for (const name of fs.readdirSync(distilled).sort()) {
+      const src = path.join(distilled, name);
+      if (!fs.existsSync(path.join(src, 'SKILL.md'))) continue;
+      copyTree(src, path.join(OUT, 'skills', 'distilled', name));
+      const fm = frontmatter(fs.readFileSync(path.join(src, 'SKILL.md'), 'utf8'));
+      entries.push({ id: name, pack: 'distilled', name, path: `skills/distilled/${name}`, description: fm.description || '', files: countFiles(path.join(OUT, 'skills', 'distilled', name)), installable: true });
+      m++;
+    }
+  }
+  if (m) packs.push({ id: 'distilled', title: { zh: `批量蒸馏（${m} 个）`, en: `Distilled from batches (${m})` } });
+}
+
 function main() {
   fs.rmSync(path.join(OUT, 'skills'), { recursive: true, force: true });
   fs.mkdirSync(path.join(OUT, 'skills'), { recursive: true });
@@ -224,6 +320,9 @@ function main() {
   }
   packs.push({ id: 'playbook', title: { zh: '导演手册（149 条规则）', en: 'Director playbook (149 rules)' } });
   buildPlaybook(entries);
+  buildFromBatch(entries, packs);
+  const nd = buildDirectorSkills(entries);
+  if (nd) packs.push({ id: 'director', title: { zh: `导演技能（${nd} 条，可单独安装）`, en: `Director skills (${nd}, install one at a time)` } });
   const catalog = { schema: 'sslab.catalog/1', built: new Date().toISOString().slice(0, 10), packs, skills: entries };
   fs.writeFileSync(path.join(OUT, 'catalog.json'), JSON.stringify(catalog, null, 2));
   console.log(`catalog: ${entries.length} skills in ${packs.length} packs; files ${stats.files}, dropped keys ${stats.droppedKeys}, dropped quote lines ${stats.droppedLines}, scrubbed strings ${stats.scrubbed}`);

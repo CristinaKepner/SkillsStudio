@@ -20,6 +20,12 @@ const DEFAULTS = {
   maxFrames: 24,
   autoReverse: true,
   devMode: false,
+  screenEnabled: true,
+  screenBaseURL: '',
+  screenModel: 'gemini-3.8-flash',
+  screenWindow: 8,
+  screenStride: 4,
+  screenTopK: 3,
   extraHosts: [],
   workspace: '',
   skillsInstallDir: path.join(os.homedir(), '.claude', 'skills'),
@@ -33,6 +39,7 @@ export class Settings {
     this.dir = app.getPath('userData');
     this.file = path.join(this.dir, 'settings.json');
     this.secretFile = path.join(this.dir, 'api-key.bin');
+    this.screenSecretFile = path.join(this.dir, 'screen-key.bin');
     this.values = { ...DEFAULTS };
     try {
       Object.assign(this.values, JSON.parse(fs.readFileSync(this.file, 'utf8')));
@@ -41,6 +48,7 @@ export class Settings {
     // Test/CI overrides, never persisted.
     if (process.env.SKILLSLAB_BASE_URL) this.values.baseURL = process.env.SKILLSLAB_BASE_URL;
     if (process.env.SKILLSLAB_WORKSPACE) this.values.workspace = process.env.SKILLSLAB_WORKSPACE;
+    if (process.env.SKILLSLAB_SCREEN_BASE_URL) this.values.screenBaseURL = process.env.SKILLSLAB_SCREEN_BASE_URL;
   }
 
   get(k) {
@@ -48,7 +56,7 @@ export class Settings {
   }
 
   public() {
-    return { ...this.values, hasApiKey: this.hasApiKey(), keySource: this.keySource() };
+    return { ...this.values, hasApiKey: this.hasApiKey(), keySource: this.keySource(), hasScreenKey: !!this.screenKey() };
   }
 
   set(patch) {
@@ -60,6 +68,10 @@ export class Settings {
     this.values.maxCandidates = clampInt(this.values.maxCandidates, 1, 30, 6);
     this.values.maxTurns = clampInt(this.values.maxTurns, 5, 120, 40);
     this.values.maxFrames = clampInt(this.values.maxFrames, 6, 40, 24);
+    this.values.screenWindow = clampInt(this.values.screenWindow, 3, 30, 8);
+    this.values.screenStride = clampInt(this.values.screenStride, 1, this.values.screenWindow, 4);
+    this.values.screenTopK = clampInt(this.values.screenTopK, 1, 6, 3);
+    this.values.screenBaseURL = String(this.values.screenBaseURL || '').trim();
     this.values.extraHosts = (this.values.extraHosts || []).map((h) => String(h).trim().toLowerCase()).filter((h) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h));
     fs.mkdirSync(this.dir, { recursive: true });
     fs.writeFileSync(this.file, JSON.stringify(this.values, null, 2));
@@ -96,6 +108,44 @@ export class Settings {
     } catch {
       return process.env.ANTHROPIC_API_KEY || '';
     }
+  }
+
+  writeSecret(file, key) {
+    fs.mkdirSync(this.dir, { recursive: true });
+    if (!key) return fs.rmSync(file, { force: true });
+    const data = safeStorage.isEncryptionAvailable() ? safeStorage.encryptString(key) : Buffer.from('plain:' + key);
+    fs.writeFileSync(file, data, { mode: 0o600 });
+  }
+
+  readSecret(file) {
+    try {
+      const buf = fs.readFileSync(file);
+      if (buf.subarray(0, 6).toString() === 'plain:') return buf.subarray(6).toString();
+      return safeStorage.decryptString(buf);
+    } catch {
+      return '';
+    }
+  }
+
+  setScreenKey(key) {
+    this.writeSecret(this.screenSecretFile, key);
+  }
+
+  screenKey() {
+    if (process.env.SKILLSLAB_SCREEN_KEY_FILE) {
+      try {
+        return fs.readFileSync(process.env.SKILLSLAB_SCREEN_KEY_FILE, 'utf8').trim();
+      } catch {}
+    }
+    return this.readSecret(this.screenSecretFile);
+  }
+
+  /** The screening endpoint, or null when it is off or not set up. */
+  screenConfig() {
+    const v = this.values;
+    const key = this.screenKey();
+    if (!v.screenEnabled || !v.screenBaseURL || !key) return null;
+    return { baseURL: v.screenBaseURL, key, model: v.screenModel || 'gemini-3.8-flash', window: v.screenWindow, stride: v.screenStride, topK: v.screenTopK };
   }
 
   hasApiKey() {

@@ -1,0 +1,33 @@
+{
+ "consistency": {
+  "character_block": "{体型与头身比}，{主色}身体，{标志配饰}，{标志道具}握在{左/右}手，{材质}质感，光滑上漆无噪点，大眼睛，{表情基线}",
+  "style_prefix": "{渲染方式}，{材质与触感}，{光向与光质}，{3 主色 + 1 强调色}，浅景深，{画幅}",
+  "color_script": "段1 主色 {c1}／段2 主色 {c2}／段3 主色 {c3}；全片强调色 {accent} 只出现在 {位置}；光向统一 {light_dir}"
+ },
+ "opening": {
+  "ground_skim": "Ultra low angle camera skimming forward just above {ground_texture}, blurred {foreground_element} in foreground, {sky_elements} drifting, tiny {destination} far away, {time_of_day} backlight, no characters, {aspect}",
+  "macro_touch": "微距特写：{手指/物体}轻触{柔软主体}，纤维或纹理被压出凹陷并在侧逆光下发亮，接触点有细小星芒；背景{纯色/虚化}，{风格前缀}"
+ },
+ "scheduling": {
+  "ensemble_master": "{style_prefix}, symmetrical one-point perspective down the {space} made of {material}, front row: {hero_a} and {hero_b}, back rows: {side_characters}, {window_view} behind, {action}, {aspect}",
+  "low_angle_face": "低角度仰拍的严格对称正面特写，{角色}面无表情或有细微情绪，背景为纯净{背景色}且完全虚化，柔和漫射光，人物居中，压迫氛围，{aspect}",
+  "dolly_out_isolation": "对称构图中景，{角色}静止站在{纵深空间}正中直视镜头，周围{人群}虚化流动，{冷色}顶光，镜头沿纵深匀速后拉，主体保持居中不动，{aspect}",
+  "pov_chase": "First-person POV from {character} riding {mount}, its {signature_items} visible at the bottom of frame, rushing forward through {obstacles}, handheld shake, motion blur, {style_prefix}"
+ },
+ "transitions": {
+  "wipe_by_character": "同一{角色/前景物}从画面{左/右/下}侧贴近镜头高速掠过，运动模糊，占画面 80% 以上，背景{场景}虚化，时长约 1 秒，逐帧连续无跳变",
+  "porthole": "画面中央为可穿过的圆形结构（{环/圆窗/拱门}），材质{材质}；{角色}正从圆中穿出，{标志道具}在固定手位发光；摄影机沿轴向高速推进穿过结构，前景{前景1}与{前景2}以不同速度扫过，浅景深，强体积光",
+  "morph_object": "locked low-angle close-up of {landmark_part} against {sky}; the {original_element} smoothly morphs into {product}, the {unchanged_base} stays exactly the same, no camera movement, warm glow, {aspect}",
+  "action_match": "镜头A：{双手合拢托起某物}，{光}从{方向}照入。镜头B：同一双手把{某物}按向{胸口}，手掌姿态与物件位置与A一致，光线方向不变，镜头随{动作}下压并略推近",
+  "cloud_pullout": "{角色} on {vehicle} soaring through a sea of {time_of_day} clouds, camera rapidly pulling back and flying through cloud layers that sweep across the lens, {terrain_below} far below"
+ },
+ "chapter_card": {
+  "black_bar_title": "居中显示『—◆{chapter_char}◆—』，白色书法感衬线字，细横线加小菱形，{fade_s} 秒淡入，同时上下黑边从 0 收拢到 2.35:1，停留 {hold_s} 秒，下一镜撤掉",
+  "vertical_label": "竖排{颜色}手写风格字卡，内容『{world_name}』，置于画面{左/右}侧、距顶 {height}，字号小、不描边，颜色取自画面已有色"
+ },
+ "payoff": {
+  "push_to_closeup": "镜头从{大景}全景匀速推近至{角色}胸部特写，角色举起{产品}对镜头微笑，人群退为虚化背景，暖调逆光金色镶边，画面下方预留标语区，最后 1.5 秒定格",
+  "wide_reveal": "对称构图大全景，{框架元素}构成画框，前景桌面放着{道具}和画着{几何草图}的图纸，远处{环境}中耸立完整{奇观}，轮廓与{道具}呼应，静态镜头停留 3 秒以上",
+  "metascene": "古典画室，{角色}侧身坐在画架前为画布上的{IP}上色，高脚凳上摆着实体公仔，左前景石膏像，高窗斜射光束穿过尘埃，{aspect}"
+ }
+}

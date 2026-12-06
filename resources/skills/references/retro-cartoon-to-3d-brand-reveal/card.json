@@ -1,0 +1,252 @@
+{
+ "title": "复古橡皮管动画×默片字幕卡×跨次元品牌高光转场",
+ "one_line": "用1930年代黑白橡皮管动画和双语默片字幕卡交替讲一个小城日常，在高潮处让品牌吉祥物的标志道具从手绘平面突然变成三维写实金光特写，靠风格反差完成品牌露出。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 21.5,
+  "shot_count": 7,
+  "pace": "中快节奏：所选片段21.5秒共7个镜头，约19.5次切/分钟（全片实测24.08次切/分钟）；字幕卡约1.5–1.7秒，动画镜头2–6秒，长镜头内部靠动作变化推进"
+ },
+ "hook": "开场第一帧就是完整的复古黑白卡通街景：咖啡馆、老爷车，路灯和塔吊长着眼睛。观众一眼能认出“老式迪士尼/弗莱舍”画风，又能看出这是AI生成。约2秒后切入默片式双语字幕卡，“默片叙事”的规则就此立住。",
+ "structure": [
+  "铺垫：复古卡通街景全景 → 双语字幕卡交代情节 → 绅士喝咖啡的人物中景",
+  "转折：字幕卡“午餐时间”→ 工人怒气冲冲干活 → 扔掉工具欢呼 → 坐下吃三明治（一个长镜头里三段情绪翻转）",
+  "高潮：品牌吉祥物喝饮料的特写拉开 → 群像围观 → 吉祥物高举冰淇淋权杖",
+  "收束/升华：权杖切成三维写实金色发光特写，黑白手绘世界被写实光效打破"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 2.17,
+   "shot_size": "WS",
+   "angle": "平视略低",
+   "camera_move": "缓慢推近（推测）",
+   "subject_action": "黑白卡通街角咖啡馆全景，橱窗写着CAFE/EAT DRINK/CAKE COFFEE，门口条纹遮阳伞和咖啡桌。前景停着老爷车，左侧路灯、右侧工地塔吊都长着卡通眼睛",
+   "lighting": "均匀平光，高调灰阶，天空云层有柔和明暗",
+   "transition_in": "open",
+   "purpose": "建立世界观与画风，交代咖啡馆和工地两个场景元素，为后面埋伏笔",
+   "reconstruction_prompt": "1930s rubber hose cartoon style, black and white, wide shot of a vintage street corner cafe with striped umbrellas and bistro chairs, a classic 1930s car parked in front, an anthropomorphic street lamp and construction crane with big cartoon eyes, construction site fence on the right, hand-drawn ink lines, film grain, slight vignette, 16:9"
+  },
+  {
+   "idx": 2,
+   "start_s": 2.17,
+   "end_s": 3.83,
+   "shot_size": "字幕卡",
+   "angle": "正面",
+   "camera_move": "静止，带胶片闪烁",
+   "subject_action": "深灰黑底、中心暗角的默片字幕卡，上方米白衬线英文，下方中文同义",
+   "lighting": "中心亮四周暗角，胶片颗粒与划痕",
+   "transition_in": "硬切",
+   "purpose": "用默片语法替代旁白交代剧情，同时制造节奏停顿",
+   "reconstruction_prompt": "silent film intertitle card, dark charcoal background with heavy vignette, film grain and faint scratches, centered cream serif English text '{english_line}' with smaller Chinese subtitle '{chinese_line}' below, 16:9"
+  },
+  {
+   "idx": 3,
+   "start_s": 3.83,
+   "end_s": 6.37,
+   "shot_size": "MS",
+   "angle": "平视",
+   "camera_move": "静止或轻微推近",
+   "subject_action": "两位绅士坐在咖啡馆外小圆桌旁，一位戴鸭舌帽看报纸，一位戴礼帽系领结，都皱着眉喝咖啡，背景是工地和老爷车",
+   "lighting": "平光，灰阶层次丰富",
+   "transition_in": "硬切",
+   "purpose": "兑现字幕卡的内容，用夸张表情制造喜剧张力",
+   "reconstruction_prompt": "1930s rubber hose cartoon, black and white, medium shot of two grumpy mustached gentlemen in flat cap and top hat sipping coffee at a small round cafe table under a striped umbrella, one reading a newspaper, construction site in background, exaggerated frowns, ink line art, film grain"
+  },
+  {
+   "idx": 4,
+   "start_s": 33.2,
+   "end_s": 34.7,
+   "shot_size": "字幕卡",
+   "angle": "正面",
+   "camera_move": "静止，胶片闪烁",
+   "subject_action": "字幕卡“Lunch Time / 午餐时间”",
+   "lighting": "暗角黑底，米白字",
+   "transition_in": "硬切",
+   "purpose": "章节转折，从工作切到休息",
+   "reconstruction_prompt": "silent film intertitle card, vignetted dark background, film grain, centered cream serif text '{english_line}' with Chinese '{chinese_line}' beneath"
+  },
+  {
+   "idx": 5,
+   "start_s": 34.7,
+   "end_s": 39.5,
+   "shot_size": "MS→WS",
+   "angle": "平视",
+   "camera_move": "基本静止，人物大动作驱动画面",
+   "subject_action": "四名卡通工人在工地上咬牙切齿地抡锤、拧扳手、搬砖。随后把工具抛向空中，举拳仰头大笑。最后坐在小板凳上捧着三明治开心地吃，脚边摆着饭盒",
+   "lighting": "平光，高调灰阶",
+   "transition_in": "硬切",
+   "purpose": "一个镜头里完成怒→喜→满足三段情绪翻转，体现橡皮管动画的弹性夸张表演",
+   "reconstruction_prompt": "1930s rubber hose cartoon, black and white, four construction workers in hard hats and overalls angrily hammering and wrenching at a building site, then throwing their tools into the air and cheering with raised fists, then sitting on stools happily eating sandwiches, crane with cartoon eyes in background, bouncy exaggerated animation, film grain"
+  },
+  {
+   "idx": 6,
+   "start_s": 46.3,
+   "end_s": 52.13,
+   "shot_size": "ECU→MS",
+   "angle": "平视",
+   "camera_move": "拉远（从面部特写拉到群像）",
+   "subject_action": "头戴王冠、披斗篷的圆滚滚雪人吉祥物鼓着腮帮用吸管喝饮料，另一手拿冰淇淋。镜头拉开，前面出现过的绅士、淑女、工人围在他身边，有的不满有的好奇。最后吉祥物露出笑脸，高举冰淇淋权杖",
+   "lighting": "平光，背景街道虚化",
+   "transition_in": "硬切",
+   "purpose": "品牌角色登场，把前面所有配角汇聚成群像，形成高潮",
+   "reconstruction_prompt": "1930s rubber hose cartoon, black and white, extreme close-up of a round snowman mascot wearing a small crown and cape, puffed cheeks sipping a drink through a straw, holding a soft-serve ice cream cone, camera pulls back to reveal townsfolk characters (gentlemen, a lady in a sun hat, a worker) surrounding him on a cobblestone street, he smiles and raises an ice cream cone scepter, film grain"
+  },
+  {
+   "idx": 7,
+   "start_s": 52.13,
+   "end_s": 54.77,
+   "shot_size": "CU",
+   "angle": "略低角度",
+   "camera_move": "缓推+环绕光带",
+   "subject_action": "冰淇淋权杖变成三维写实物体：白色软冰淇淋、金色网格蛋筒和金属杆。周身金色光带螺旋环绕，粒子飞散，背景是虚化的写实老街，仍保持去饱和",
+   "lighting": "主体自发光暖金色，强轮廓光，背景冷灰去饱和，高对比",
+   "transition_in": "硬切（风格跳切，跨次元）",
+   "purpose": "从二维手绘跳到三维写实，形成视觉爆点，把产品/品牌符号神圣化",
+   "reconstruction_prompt": "photorealistic 3D close-up of a soft-serve vanilla ice cream on a golden lattice cone scepter, glowing warm golden aura, spiraling light streaks and sparkles orbiting around it, shallow depth of field, blurred desaturated black-and-white vintage street background, cinematic, slow push in"
+  }
+ ],
+ "style": {
+  "palette": "动画部分纯黑白灰阶，中高调。字幕卡为炭黑底配米白字。高潮镜头只给主体暖金色，背景保持去饱和，形成单点色彩爆发",
+  "lighting": "动画段是均匀平光，靠线稿和灰度层次塑形。写实段是主体自发光加轮廓光，景深浅",
+  "lens_and_texture": "手绘墨线、胶片颗粒、轻微暗角，字幕卡带划痕和闪烁。写实段是电影级浅景深和光效粒子",
+  "graphics_and_text": "默片字幕卡：衬线体英文在上、中文在下，居中。左上角有“AI生成+”水印标识；画面内招牌文字（CAFE、CONSTRUCTION SITE、CAUTION）也是世界观的一部分"
+ },
+ "sound_guess": "推测为复古爵士/拉格泰姆钢琴或大乐队配乐，搭配卡通音效（敲击、欢呼）。全程无静音，峰值0dB，高潮写实转场处可能有魔法闪光或嗡鸣音效。以上均为推测",
+ "techniques": [
+  {
+   "name": "跨次元风格跳切（2D手绘→3D写实）",
+   "how": "1. 全片锁定一种低保真复古风格（黑白手绘）；2. 高潮让角色举起关键道具；3. 下一镜直接硬切成同一道具的三维写实特写，只给它上颜色（金色）并加发光和螺旋光带；4. 背景保留去饱和的同一场景，维持空间连续感",
+   "evidence_shots": [
+    6,
+    7
+   ],
+   "transferable": true
+  },
+  {
+   "name": "默片双语字幕卡叙事",
+   "how": "用暗角黑底加衬线字的字幕卡替代旁白，每张1.5秒左右。英文主标题配中文副标题，每张一句话交代下个场景，同时充当节奏停顿和章节分隔",
+   "evidence_shots": [
+    2,
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "单镜头情绪三连翻转",
+   "how": "在一个4–5秒的视频生成里写清楚 A→B→C 三个夸张表情和动作（愤怒干活→抛工具欢呼→坐下吃饭），利用橡皮管动画的弹性表演，一个镜头完成一个小故事",
+   "evidence_shots": [
+    5
+   ],
+   "transferable": true
+  },
+  {
+   "name": "拟人化环境物件统一世界观",
+   "how": "给路灯、塔吊等背景物件加上卡通大眼睛，在多个镜头中重复出现，让AI生成的不同镜头看起来属于同一个世界",
+   "evidence_shots": [
+    1,
+    5
+   ],
+   "transferable": true
+  },
+  {
+   "name": "特写拉远揭示群像",
+   "how": "从品牌角色面部极特写（鼓腮喝饮料）开始，拉远露出前面出场过的所有配角围观，把散落的支线汇聚到主角身上",
+   "evidence_shots": [
+    6
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney 或其他图像模型（复古橡皮管风关键帧）",
+   "可灵/即梦/海螺等图生视频模型",
+   "剪映/CapCut 或 AE（字幕卡、胶片颗粒）"
+  ],
+  "pipeline": "先用统一风格提示词生成黑白橡皮管风关键帧（含角色设定图，保证吉祥物和配角一致），再逐张图生视频。字幕卡在剪辑软件里用模板加颗粒做。写实冰淇淋权杖单独用写实提示词生成图，再图生视频加光效（也可能后期叠加粒子）。最后统一配复古爵士乐。画面上有“AI生成”水印，符合赛事标注要求",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定品牌主角和它的标志道具（如产品、Logo物件），以及一个复古世界观（年代+城市日常）",
+  "写3–5幕剧情，每幕用一句双语字幕卡概括，最后一幕让主角登场",
+  "用固定风格前缀生成角色设定图和场景关键帧，背景物件加拟人眼睛，保证跨镜头一致",
+  "逐镜图生视频；人物镜头在提示词里写清楚表情和动作的连续变化（A→B→C）",
+  "主角镜头从极特写开始，拉远揭示配角群像，结尾主角举起道具",
+  "单独生成该道具的三维写实发光特写，背景与前一镜同场景但去饱和，硬切接上",
+  "剪辑：字幕卡1.5秒左右，动画镜头2–6秒，全片统一加颗粒和暗角（写实镜头可减弱）",
+  "配复古爵士或拉格泰姆音乐和卡通音效，在写实转场处加魔法音效强调"
+ ],
+ "skill_draft": {
+  "name": "retro-cartoon-to-3d-brand-reveal",
+  "description": "Builds a short film in 1930s black-and-white rubber hose cartoon style with bilingual silent-film intertitles, ending in a hard cut where the hero's signature prop turns into a photorealistic glowing 3D close-up. Use when the user asks for a vintage cartoon brand film, a 复古橡皮管动画, 默片字幕卡, 2D转3D跨次元转场, mascot hero reveal, or a competition piece about brand IP.",
+  "when_to_use": [
+   "品牌吉祥物或IP需要一个有反差感的高光露出",
+   "参赛短片需要强风格统一和一个记忆点转场",
+   "想用默片字幕卡代替旁白、做双语叙事",
+   "复古怀旧题材的产品广告"
+  ],
+  "inputs": [
+   "主角（吉祥物/角色）描述与参考图",
+   "标志道具或产品",
+   "3–5幕剧情梗概与对应字幕文案（中英）",
+   "目标时长与画幅"
+  ],
+  "workflow": [
+   "1. 拆剧情：每幕一句字幕卡和1–2个动画镜头，最后一幕留给主角和道具",
+   "2. 锁风格前缀：1930s rubber hose cartoon, black and white, ink lines, film grain, vignette",
+   "3. 生成角色设定图（主角+配角）和带拟人眼睛的场景关键帧",
+   "4. 逐镜图生视频，动作写成A→B→C连续变化",
+   "5. 主角镜头：极特写→拉远揭示群像→举起道具",
+   "6. 生成道具的写实发光特写，背景为同场景去饱和虚化",
+   "7. 制作双语字幕卡（暗角黑底，衬线英文加中文）",
+   "8. 剪辑：硬切为主，字幕卡约1.5秒，统一加颗粒；配复古爵士乐，转场处加音效"
+  ],
+  "prompt_templates": [
+   {
+    "name": "复古动画关键帧",
+    "template": "1930s rubber hose cartoon style, black and white, {shot_size} of {characters} {action} at {location}, {anthropomorphic_props} with big cartoon eyes in background, hand-drawn ink lines, exaggerated expressions, film grain, soft vignette, 16:9"
+   },
+   {
+    "name": "情绪翻转动作视频",
+    "template": "{characters} first {emotion_a_action}, then {emotion_b_action}, finally {emotion_c_action}; bouncy rubber hose animation, squash and stretch, static camera, black and white cartoon, film grain"
+   },
+   {
+    "name": "默片字幕卡",
+    "template": "silent film intertitle card, dark charcoal background with heavy vignette, film grain and scratches, centered cream serif text '{english_line}', smaller Chinese text '{chinese_line}' below, subtle flicker"
+   },
+   {
+    "name": "主角特写拉远",
+    "template": "black and white rubber hose cartoon, extreme close-up of {mascot} {signature_action}, camera pulls back to reveal {supporting_characters} gathered around on {street}, ending with {mascot} raising {signature_prop} proudly, film grain"
+   },
+   {
+    "name": "跨次元写实道具特写",
+    "template": "photorealistic 3D close-up of {signature_prop} rendered in {material}, glowing {accent_color} aura, spiraling light trails and particles orbiting, shallow depth of field, blurred desaturated black-and-white {location} background, cinematic slow push in"
+   }
+  ],
+  "qa_checklist": [
+   "动画镜头是否全部为统一的黑白橡皮管风格，线稿和颗粒一致",
+   "主角和配角在不同镜头中外形是否一致",
+   "字幕卡是否中英双语，字体、底色、时长统一",
+   "至少有一个镜头在内部完成明显的情绪或动作翻转",
+   "写实镜头是否只有主体带颜色，背景保持去饱和且与前一镜场景呼应",
+   "2D到3D是否为硬切，形成明确的视觉跳跃",
+   "是否标注AI生成（赛事要求）"
+  ],
+  "pitfalls": [
+   "图生视频容易把黑白画面染上颜色，或让角色变形，需要在提示词里重复强调black and white并做筛选",
+   "写实镜头背景如果是彩色，会削弱金色主体的爆点",
+   "字幕卡太多太长会拖节奏，一般每张不超过2秒",
+   "橡皮管风格易混入现代日漫画风，避免使用anime类词汇",
+   "直接模仿受版权保护的经典卡通角色有侵权风险，应原创角色"
+  ]
+ },
+ "uncertainties": [
+  "无法听到音频，配乐类型和音效均为推测",
+  "具体生成模型未知，写实光带是生成的还是后期叠加无法确定",
+  "镜头1、3是否有轻微推镜仅凭单帧难以判断",
+  "只看到所选片段，未看到中段剧情如何过渡到吉祥物登场",
+  "镜头6从特写到群像是一次生成的连续拉远，还是两段拼接，无法确定"
+ ]
+}

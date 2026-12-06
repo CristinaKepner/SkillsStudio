@@ -111,7 +111,9 @@ export async function createMessage(client, params, { signal } = {}) {
     const stripped = !!p.__structuredStripped;
     const body = { ...p };
     delete body.__structuredStripped;
-    if (stripped && body.__jsonHint) {
+    // Some gateways accept output_config.format but do not enforce it, so the contract is
+    // always stated in the system prompt as well.
+    if (body.__jsonHint) {
       body.system = `${body.system || ''}\n\n${body.__jsonHint}`.trim();
     }
     delete body.__jsonHint;
@@ -191,10 +193,41 @@ export function parseJsonReply(message) {
       return JSON.parse(fence[1]);
     } catch {}
   }
-  const a = t.indexOf('{');
-  const b = t.lastIndexOf('}');
-  if (a >= 0 && b > a) return JSON.parse(t.slice(a, b + 1));
+  const first = firstJsonObject(t);
+  if (first) return JSON.parse(first);
   throw new Error('The model did not return JSON.');
+}
+
+/** The first balanced {...} in a text, aware of strings and escapes; null if none. */
+export function firstJsonObject(t) {
+  let start = t.indexOf('{');
+  while (start >= 0) {
+    let depth = 0;
+    let inStr = false;
+    let esc = false;
+    for (let i = start; i < t.length; i++) {
+      const ch = t[i];
+      if (inStr) {
+        if (esc) esc = false;
+        else if (ch === '\\') esc = true;
+        else if (ch === '"') inStr = false;
+        continue;
+      }
+      if (ch === '"') inStr = true;
+      else if (ch === '{') depth++;
+      else if (ch === '}' && --depth === 0) {
+        const candidate = t.slice(start, i + 1);
+        try {
+          JSON.parse(candidate);
+          return candidate;
+        } catch {
+          break;
+        }
+      }
+    }
+    start = t.indexOf('{', start + 1);
+  }
+  return null;
 }
 
 export function refusalText(message) {

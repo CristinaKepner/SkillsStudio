@@ -110,14 +110,7 @@ export async function analyzeVideo({ ffmpeg, file, outDir, maxFrames = 24, thres
   onProgress && onProgress('shots');
 
   const frames = pickFrames(shots, maxFrames);
-  const width = info.width >= info.height ? 768 : 432;
-  const jobs = frames.map((f, i) => async () => {
-    const name = `f${String(i + 1).padStart(2, '0')}_s${f.shot}_${f.t.toFixed(2)}.jpg`;
-    const out = path.join(outDir, 'frames', name);
-    await run(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-y', '-ss', String(f.t), '-i', file, '-frames:v', '1', '-vf', `scale=${width}:-2`, '-q:v', '4', out], { signal, timeoutMs: 120000 });
-    f.file = `frames/${name}`;
-  });
-  await pool(jobs, 4);
+  await extractFrames({ ffmpeg, file, outDir, subdir: 'frames', frames, landscape: info.width >= info.height, signal });
   onProgress && onProgress('frames');
 
   let audio = null;
@@ -150,6 +143,20 @@ export async function analyzeVideo({ ffmpeg, file, outDir, maxFrames = 24, thres
   };
   fs.writeFileSync(path.join(outDir, 'analysis.json'), JSON.stringify(analysis, null, 2));
   return analysis;
+}
+
+/** Write one JPEG per frame entry ({shot, t}) into outDir/subdir; sets f.file on success. */
+export async function extractFrames({ ffmpeg, file, outDir, subdir, frames, landscape = true, signal }) {
+  fs.mkdirSync(path.join(outDir, subdir), { recursive: true });
+  const width = landscape ? 768 : 432;
+  const jobs = frames.map((f, i) => async () => {
+    const name = `f${String(i + 1).padStart(2, '0')}_s${f.shot}_${f.t.toFixed(2)}.jpg`;
+    const out = path.join(outDir, subdir, name);
+    await run(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-y', '-ss', String(f.t), '-i', file, '-frames:v', '1', '-vf', `scale=${width}:-2`, '-q:v', '4', out], { signal, timeoutMs: 120000 });
+    f.file = `${subdir}/${name}`;
+  });
+  await pool(jobs, 4);
+  return frames.filter((f) => f.file);
 }
 
 export function aspectLabel(w, h) {

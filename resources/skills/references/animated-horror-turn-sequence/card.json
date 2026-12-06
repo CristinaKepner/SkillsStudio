@@ -1,0 +1,291 @@
+{
+ "title": "卡通恐怖喜剧的「黑屏突袭 + 蓄力反击 + 全景收束」段落",
+ "one_line": "一部 2D 卡通风格的 AI 恐怖喜剧短片，三段高光都把恐怖惯例压缩成几个镜头：远景铺危险后黑屏突袭，再硬切尖叫做情绪对冲；特写蓄力、魔法变色后反击；最后用全景落幅收束危机。它好看的原因是节奏控制和色彩对比。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 22.68,
+  "shot_count": 8,
+  "pace": "三段合计 22.68 秒、8 个检测镜头，约 21 次剪切/分钟。长镜头（4–6 秒）用来铺垫，0.8–1.6 秒的短镜头用来打击，形成慢—快—慢的呼吸。部分检测镜头内部还有未被检测到的切换或转场，实际节奏更快。"
+ },
+ "hook": "开场是雨夜森林木屋的远景，一个坐轮椅、大脑外露的男孩独自待在门廊外的光斑里。下一拍切到他的中景，一个黑色剪影杀手悄悄出现在他身后。危险已经让观众看见，角色却毫不知情，悬念就此成立。随后画面直接黑屏，袭击本身不展示，留给观众脑补。",
+ "structure": [
+  "铺垫：雨夜远景，孤立的角色（镜1前段）",
+  "悬念：杀手剪影出现在角色身后，角色没有察觉（镜1中段）",
+  "省略：利落黑屏代替袭击画面（镜1尾）",
+  "情绪对冲：硬切室内同伴的大特写尖叫，再切围炉群像，揭示屋内众人还在嬉闹或惊恐（镜2–3）",
+  "高潮蓄力：反击者从恐惧特写转为愤怒，眼睛和武器燃起绿色魔焰（镜4）",
+  "插入喜剧节拍：老鼠在着火的墙面上逃窜（镜5）",
+  "亮相：全身镜头举起发光镰刀，背景是敞开的门和地上的带血刀（镜6）",
+  "打击反馈：烈火中的房间，敌人的武器落地（镜7）",
+  "收束：另一角色撑开紫色能量环，切到幸存者跪在燃烧木屋前，再拉到大远景，以木屋燃烧落幅（镜8）"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 72,
+   "end_s": 77.73,
+   "shot_size": "WS → MS → 黑屏",
+   "angle": "平视",
+   "camera_move": "基本静止，镜头内由远景跳到中景（疑似未检测到的切点或推近），结尾硬切黑",
+   "subject_action": "雨夜森林中的木屋，门里透出暖光。轮椅男孩独自在门廊外，接着以正面中景出现，一个长发黑色剪影在他身后升起，最后全黑",
+   "lighting": "冷蓝灰夜色配雨丝，门口一束暖黄光是唯一的暖色；剪影为纯黑",
+   "transition_in": "cut",
+   "purpose": "制造「观众知道、角色不知道」的悬念，再用黑屏省略暴力，把冲击交给声音和想象",
+   "reconstruction_prompt": "2D cartoon animation, thick clean outlines, flat shading, rainy night in a dark pine forest, wooden cabin with warm light in the doorway, a small odd-looking character sitting alone in the foreground, a tall black silhouette slowly rising behind them unnoticed, cold blue-grey palette, heavy rain streaks, static camera, ends in a cut to black"
+  },
+  {
+   "idx": 2,
+   "start_s": 77.73,
+   "end_s": 78.56,
+   "shot_size": "ECU",
+   "angle": "平视略仰",
+   "camera_move": "静止，人物带轻微抖动",
+   "subject_action": "金发女孩闭眼张大嘴尖叫，双手举起",
+   "lighting": "室内暖光，肤色饱和，背景偏暗",
+   "transition_in": "硬切（从黑屏切入，疑似以尖叫声起）",
+   "purpose": "从无声的黑紧接最响的脸，形成情绪对冲，也把恐怖转成喜剧",
+   "reconstruction_prompt": "2D cartoon extreme close-up of a character screaming with eyes shut and mouth wide open, exaggerated expression, warm indoor firelight, bold outlines, flat colors, slight shake"
+  },
+  {
+   "idx": 3,
+   "start_s": 78.56,
+   "end_s": 80.65,
+   "shot_size": "WS",
+   "angle": "略高角度",
+   "camera_move": "静止",
+   "subject_action": "木屋客厅，壁炉前五人围坐，地上有一只老鼠，尖叫的女孩举起双手。其余人表情各异，有的淡定，有的得意",
+   "lighting": "壁炉橙光作主光，窗外冷蓝夜色，暖冷对比明显",
+   "transition_in": "cut",
+   "purpose": "交代空间和群像，显示屋内对屋外的危险浑然不觉（或误读），形成反讽",
+   "reconstruction_prompt": "2D cartoon wide shot of a log cabin living room at night, group of five quirky teens sitting on a rug in front of a glowing fireplace, one screaming with arms raised, others relaxed, a pet rat on the floor, warm orange firelight vs cold blue windows, static camera"
+  },
+  {
+   "idx": 4,
+   "start_s": 385.98,
+   "end_s": 390.06,
+   "shot_size": "CU",
+   "angle": "平视",
+   "camera_move": "静止，人物表演驱动",
+   "subject_action": "粉黑发哥特女孩从惊恐睁眼，转为皱眉怒视，握紧缠布木杖。最后双眼和杖头燃起绿色魔焰",
+   "lighting": "背景木墙被橙红火光映照，结尾加入荧光绿的自发光",
+   "transition_in": "cut（段落开头）",
+   "purpose": "在一个镜头内完成从恐惧到决意到觉醒的情绪转折，为台词和反击蓄力",
+   "reconstruction_prompt": "2D cartoon close-up of a goth girl with pink and black hair, starts frightened with wide eyes, then frowns with determination while gripping a wooden staff, her eyes and the staff ignite with glowing green magical fire, burning red-orange cabin interior behind, static camera, thick outlines"
+  },
+  {
+   "idx": 5,
+   "start_s": 390.06,
+   "end_s": 391.06,
+   "shot_size": "MS",
+   "angle": "倾斜构图（dutch）",
+   "camera_move": "静止或轻微跟随",
+   "subject_action": "老鼠瞪大眼沿木板对角线逃窜，右下角有火焰",
+   "lighting": "橙红火光",
+   "transition_in": "cut",
+   "purpose": "一秒钟的喜剧插入镜头，打断蓄力和爆发之间的节奏，也加强火势的紧迫感",
+   "reconstruction_prompt": "2D cartoon shot of a panicked cartoon rat scurrying diagonally across wooden planks, flames licking at the corner, red-orange light, tilted framing, comedic wide eyes"
+  },
+  {
+   "idx": 6,
+   "start_s": 391.06,
+   "end_s": 392.19,
+   "shot_size": "FS",
+   "angle": "平视略低",
+   "camera_move": "静止",
+   "subject_action": "哥特女孩全身亮相，双手举起燃烧绿光的骷髅镰刀。背景门敞开，可见雨夜森林，地上有一把带血的刀",
+   "lighting": "左侧橙红火光，右侧门外冷蓝夜景，武器发出荧光绿",
+   "transition_in": "cut",
+   "purpose": "给出英雄亮相的姿态，用武器形态的变化交代能力觉醒；带血刀作为环境叙事",
+   "reconstruction_prompt": "2D cartoon full shot of a goth girl in leather jacket and boots raising a glowing green skeletal scythe, burning orange cabin interior on one side, open door to a cold blue rainy forest on the other, a bloody knife on the floor, dramatic pose"
+  },
+  {
+   "idx": 7,
+   "start_s": 392.19,
+   "end_s": 393.81,
+   "shot_size": "WS",
+   "angle": "略高角度",
+   "camera_move": "静止，可能带冲击震动",
+   "subject_action": "客厅陷入烈火，骷髅装饰的镰刀落在破裂的地板上，敌人已被击飞出画",
+   "lighting": "满画面红橙火焰，高饱和高对比",
+   "transition_in": "cut",
+   "purpose": "只拍结果、不拍过程的打击反馈，用环境的破坏和遗落的武器证明胜利",
+   "reconstruction_prompt": "2D cartoon wide shot of a cabin living room engulfed in flames, a skeletal scythe lying on broken floorboards, old TV and couch burning, saturated red-orange palette, static frame with slight impact shake"
+  },
+  {
+   "idx": 8,
+   "start_s": 405,
+   "end_s": 411.2,
+   "shot_size": "FS → MS 群像 → EWS",
+   "angle": "平视 → 平视 → 略高远景",
+   "camera_move": "镜头内含多次场景变化（疑似未检测到的切点或能量光效转场），最后是固定大远景",
+   "subject_action": "红发女孩在户外横握骷髅杖，周身撑开紫色能量环。接着三名衣衫焦破的同伴跪在燃烧木屋门前，神情恍惚。最后大远景：木屋屋顶冒火、浓烟升空，幸存者背影站在前景",
+   "lighting": "冷蓝夜景配紫色能量光，室内火光从门窗透出；远景中烈焰是唯一的暖色主体",
+   "transition_in": "cut（段落开头）",
+   "purpose": "用能量光效把多个角色的状态逆转串起来，再以大全景落幅收束危机，给观众喘息和定格画面",
+   "reconstruction_prompt": "2D cartoon sequence: a red-haired girl in a dark forest clearing holding a skull-tipped staff horizontally, a swirling purple energy ring around her; then three singed, ragged teens kneeling dazed in front of a burning cabin door; then an extreme wide shot of the log cabin on fire with a tall smoke plume under a stormy night sky, small silhouettes of survivors in the foreground, static camera"
+  }
+ ],
+ "style": {
+  "palette": "冷蓝灰夜景作底色，叙事重点用暖色点亮：门光、壁炉、火焰。能力觉醒用非自然的荧光绿和紫色，与火焰的红橙形成互补的高对比。",
+  "lighting": "平涂卡通光，实际照明靠色块。主光多来自画面里的光源（门口、壁炉、火、魔法自发光）；人物在火场中被橙红轮廓光包裹。",
+  "lens_and_texture": "美式 2D 电视动画质感：粗黑描边，扁平赋色，夸张表情，类似当代成人向卡通。雨丝和火焰是程式化的手绘形状，没有景深模糊，画面干净。分辨率较低（854x480）。",
+  "graphics_and_text": "右上角常驻 Higgsfield Global Film Festival 金色角标；所选片段内没有字幕或标题。"
+ },
+ "sound_guess": "（推测）平均 -20 dB、峰值 0 dB、全程无静音，说明一直有音乐或环境声垫底。雨声铺底；黑屏处可能有一声刺耳的打击音或砍击音，随后被尖叫声顶满；反击段有标志性台词（据筛选描述）、魔法蓄力音效、爆炸和火焰声；收束段可能转为火焰噼啪声和低沉音乐。",
+ "techniques": [
+  {
+   "name": "悬念远景 + 黑屏省略",
+   "how": "1）先用远景让角色孤立在画面里；2）切到中景，让威胁的剪影出现在角色身后，角色保持不知情；3）在袭击发生的瞬间直接切黑 0.3–0.5 秒，配一个干脆的音效；4）不展示暴力，把冲击交给声音。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "静→响的情绪对冲硬切",
+   "how": "黑屏后直接接另一个角色的大特写尖叫（不到 1 秒），再切群像全景。从最暗最静跳到最满最吵，恐怖就转成了喜剧，也把空间从屋外换到屋内。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "单镜头内的情绪三段变化 + 魔法变色",
+   "how": "用一个 3–4 秒的固定特写，让角色依次做出：恐惧 → 决意（握紧武器）→ 觉醒（眼睛和武器燃起非自然色光）。觉醒色要与环境主色互补，例如火场红橙配荧光绿。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "蓄力与爆发之间的喜剧插入",
+   "how": "在觉醒特写和亮相全身之间，插一个约 1 秒的小动物或道具反应镜头，用来调节节奏，同时补充环境危险。",
+   "evidence_shots": [
+    5
+   ],
+   "transferable": true
+  },
+  {
+   "name": "只拍结果的打击反馈",
+   "how": "亮相之后不拍完整的打斗，直接切到被摧毁的环境和敌人遗落的武器，配合画面震动和满屏火焰，让观众自己补完战斗过程。",
+   "evidence_shots": [
+    6,
+    7
+   ],
+   "transferable": true
+  },
+  {
+   "name": "能量光效串联 + 大全景落幅",
+   "how": "用同一种能量光效（如紫色光环）连接施法者和被影响者的镜头，交代多个角色的状态逆转。最后用固定大远景收尾：灾难主体（燃烧的建筑）占据中心，幸存者以小背影站在前景。",
+   "evidence_shots": [
+    8
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Higgsfield 平台（角标为 Higgsfield Global Film Festival）",
+   "平台内的图生视频模型，如 Kling / Seedance / Veo / Minimax 之一",
+   "图像模型（如 Nano Banana / Seedream 一类），用于生成角色一致的卡通关键帧"
+  ],
+  "pipeline": "推测流程：先固定角色设计表和画风参考 → 为每个镜头生成卡通关键帧 → 逐镜图生视频，做小幅表演和特效动画 → 在剪辑软件里排列，加入黑屏、硬切、配音、音效和音乐。台词可能用 TTS 或口型同步工具完成。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "选一个类型反转的题材（恐怖/灾难 × 喜剧），设定一个「威胁」和一个「被低估的主角」",
+  "先做角色设计表和统一的 2D 卡通画风参考：粗描边、平涂，并确定每个角色的主色",
+  "设计三段：A 突袭（远景孤立 → 威胁剪影 → 黑屏 → 尖叫特写 → 群像），B 反击（恐惧特写变觉醒 → 喜剧插入 → 全身亮相 → 结果镜头），C 收束（能量光效 → 幸存者群像 → 大远景）",
+  "定色彩规则：夜景冷蓝作底，火光和门光作暖点，能力觉醒用与环境互补的非自然色",
+  "逐镜生成关键帧，以图生视频生成 1–6 秒的片段；觉醒镜头在提示词里写明表情的先后变化和光效出现的时机",
+  "剪辑：铺垫镜头放 4–6 秒，打击镜头 0.8–1.6 秒；黑屏 0.3–0.5 秒，尖叫声从黑屏尾部提前进入",
+  "声音：雨声或环境声铺底，黑屏处放一个干脆的打击音，觉醒处放台词和蓄力音，结果镜头放爆炸声，落幅换成低沉音乐",
+  "检查角色一致性和色彩对比，确认每段都有「慢铺垫—快打击—稳落幅」的节奏"
+ ],
+ "skill_draft": {
+  "name": "animated-horror-turn-sequence",
+  "description": "该技能把一个恐怖或危机情境，拆成卡通风格 AI 短片中的高光段落：远景悬念、黑屏省略突袭、硬切尖叫做情绪对冲、特写蓄力加魔法变色、喜剧插入镜头、只拍结果的打击反馈，最后用大全景落幅收束。用户提到这些需求时触发：「做一段卡通恐怖喜剧」「AI 动画短片的反击高潮」「杀手突袭怎么剪」「角色觉醒能力的镜头」「黑屏转场 + 尖叫」。",
+  "when_to_use": [
+   "需要为 AI 叙事短片设计转折或高潮段落",
+   "题材是恐怖、悬疑、灾难与喜剧的混合",
+   "想用少量镜头（6–10 个）完成「威胁—反击—收束」",
+   "画风是 2D 卡通或成人向动画"
+  ],
+  "inputs": [
+   "角色设定：受害者、旁观群体、反击者，以及每人的主色",
+   "威胁的形态（剪影、怪物、杀手）",
+   "主场景（如林中小屋、学校走廊）与时间、天气",
+   "反击者的能力及对应的光效颜色",
+   "段落总时长目标（通常 20–30 秒）"
+  ],
+  "workflow": [
+   "1. 确定画风参考和角色设计表，锁定配色规则：冷色底、暖色光源、互补色魔法",
+   "2. 按三段拆出镜头表：突袭（3 镜）、反击（4 镜）、收束（1–3 镜），给每镜标注时长",
+   "3. 突袭段：远景孤立 → 中景，威胁出现在身后 → 切黑 → 0.8 秒尖叫大特写 → 群像全景",
+   "4. 反击段：3–4 秒特写，写明「恐惧→决意→觉醒发光」的顺序 → 1 秒喜剧插入 → 1 秒全身亮相 → 1.5 秒结果镜头",
+   "5. 收束段：能量光效镜头 → 幸存者群像 → 固定大远景落幅",
+   "6. 逐镜生成关键帧，再做图生视频，控制动作幅度，保持描边和配色一致",
+   "7. 剪辑：插入黑屏，安排声音提前进入（J-cut），打击镜头加震动",
+   "8. 配声：环境声铺底，打击音、尖叫、台词、蓄力音、爆炸，落幅配乐",
+   "9. 按 QA 清单检查节奏与对比"
+  ],
+  "prompt_templates": [
+   {
+    "name": "悬念远景/中景",
+    "template": "2D cartoon animation, thick outlines, flat colors, {weather} night at {location}, {victim_character} sitting alone in a small pool of warm light, a tall black silhouette of {threat} slowly rising behind them unnoticed, cold blue-grey palette, static camera, {duration}s"
+   },
+   {
+    "name": "尖叫大特写",
+    "template": "2D cartoon extreme close-up of {bystander_character} screaming with eyes shut and mouth wide open, arms raised, warm {light_source} light, exaggerated comedic expression, slight shake, under 1 second"
+   },
+   {
+    "name": "觉醒蓄力特写",
+    "template": "2D cartoon close-up of {hero_character}, first frightened with wide eyes, then frowning with determination gripping {weapon}, then eyes and {weapon} ignite with glowing {power_color} energy, {environment_color} {location_interior} background, static camera"
+   },
+   {
+    "name": "喜剧插入",
+    "template": "2D cartoon shot of {small_creature_or_prop} panicking and fleeing across {surface}, {hazard} in the corner, tilted framing, 1 second"
+   },
+   {
+    "name": "亮相全身",
+    "template": "2D cartoon full shot of {hero_character} raising transformed {weapon} glowing {power_color}, {hazard_color} interior on one side, open doorway to {outside_scene} on the other, {story_clue_prop} on the floor, heroic pose"
+   },
+   {
+    "name": "结果镜头",
+    "template": "2D cartoon wide shot of {location_interior} engulfed in {hazard}, the {threat}'s {enemy_item} lying on broken floor, saturated {hazard_color} palette, slight impact shake, no characters"
+   },
+   {
+    "name": "大全景落幅",
+    "template": "2D cartoon extreme wide shot of {main_building} {disaster_state} under a stormy night sky, tall smoke plume, small silhouettes of {survivors} in the foreground watching, cold blue surroundings with one hot focal point, static camera"
+   }
+  ],
+  "qa_checklist": [
+   "突袭发生前，观众是否看到了角色看不到的威胁",
+   "袭击是否用黑屏省略，而不是直接展示",
+   "黑屏后的第一个画面是否是最吵、最满的特写，形成反差",
+   "觉醒特写是否在一个镜头内完成至少两次可辨认的情绪变化",
+   "魔法光色是否与环境主色互补且足够醒目",
+   "是否有约 1 秒的喜剧插入来打断节奏",
+   "打击是否以结果呈现（破坏的环境、遗落的武器）",
+   "落幅是否为固定大远景，且灾难主体居中、人物缩小",
+   "全片角色造型、描边和配色是否一致"
+  ],
+  "pitfalls": [
+   "图生视频容易让卡通描边抖动或变成 3D 质感，需要在提示词中强调 flat 2D 并锁定参考图",
+   "在一个片段里塞入太多情绪变化，会导致表情崩坏；必要时拆成两个片段再无缝拼接",
+   "打击镜头过长会削弱冲击，应控制在 0.8–1.6 秒",
+   "黑屏太长会显得像播放故障，0.3–0.6 秒为宜，并且要有声音填充",
+   "魔法色与环境色接近（如橙色魔法放在火场里）会失去对比",
+   "不要在模板中使用真实人物或现有 IP 角色的名字"
+  ]
+ },
+ "uncertainties": [
+  "听不到音频：台词内容、尖叫、打击音和配乐都是根据响度数据和筛选描述推测的",
+  "镜1和镜8内部有明显的画面变化（远景→中景→黑屏；能量环→群像→远景），无法确认是未检测到的硬切还是镜头内转场",
+  "镜7中镰刀是谁的、敌人如何被击飞，只看关键帧无法确定",
+  "紫色能量光如何造成多个角色的「形态逆转」，关键帧之间的过程看不到",
+  "具体使用的生成模型和是否做了手工逐帧修饰无法确认，仅凭角标推断在 Higgsfield 平台制作",
+  "所选片段之外的剧情背景（如角色能力设定）只能依据帖子的简短文字"
+ ]
+}

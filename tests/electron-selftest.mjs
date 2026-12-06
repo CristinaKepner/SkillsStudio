@@ -314,6 +314,12 @@ async function phaseReadme(ctx) {
     await shot(`home-${lang}`);
     out.push(`home-${lang}`);
   }
+  await js(`localStorage.setItem('sslab.lang', 'zh'); localStorage.setItem('sslab.page', 'library')`);
+  win.webContents.reload();
+  await sleep(1800);
+  await js(`(document.querySelector('.libitem')||{click(){}}).click()`);
+  await shot('library-zh');
+  out.push('library-zh');
   settings.set({ devMode: true });
   await js(`localStorage.setItem('sslab.lang', 'en'); localStorage.setItem('sslab.page', 'cands')`);
   win.setBounds({ x: 0, y: 0, width: 1440, height: 900 });
@@ -322,9 +328,11 @@ async function phaseReadme(ctx) {
   await js(`(document.querySelector('.item')||{click(){}}).click()`);
   await sleep(1500);
   await shot('dev-candidate');
+  await js(`(() => { const d = document.querySelector('.detail'); const h = [...d.querySelectorAll('h3')].find((x) => /Segment screening|片段筛选/.test(x.textContent)); if (h) d.scrollTop = h.offsetTop - 80; })()`);
+  await shot('dev-screen');
   await js(`(document.querySelector('.detail')||{}).scrollTop = 1500`);
   await shot('dev-card');
-  out.push('dev-candidate', 'dev-card');
+  out.push('dev-candidate', 'dev-screen', 'dev-card');
   settings.set({ devMode: false });
   return out;
 }

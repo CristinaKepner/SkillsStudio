@@ -1,0 +1,198 @@
+{
+ "title": "单人坐姿口播·打响指切调色+动态单词字幕",
+ "one_line": "极简影棚里的单人坐姿口播，靠打响指时的动作匹配剪辑把暖色彩色切成黑白，再配合跟语速逐词跳出、色彩强烈的动态排版字幕，让原本静态的说话镜头有了节奏和观点上的转折。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 16.7,
+  "shot_count": 3,
+  "pace": "入选片段共16.7秒、3个镜头，约10.8次切/分钟；全片实测为3.31次切/分钟，镜头很长。真正的节奏来自字幕：每0.3–0.6秒换一个单词或短语，等于用文字“剪辑”画面。"
+ },
+ "hook": "在入选片段内，前约3秒是暖色调全景：人物坐在导演椅上抬手准备打响指，白色字幕逐词弹出（não → e ser → presenteado），其中关键词换成大号衬线斜体。响指落下的瞬间画面切成黑白侧角度，同时冒出醒目的红色引号句“se Deus não me der”。色调、景别和字体在同一时刻一起变，观众能清楚感到“观点在这里转了”。",
+ "structure": [
+  "铺陈（暖色、白字、逐词出现）",
+  "转折点（响指动作匹配，切黑白、换机位，红色引语出现）",
+  "强调（红色单词单独出现，位置贴着人物头部漂移）",
+  "铺垫/展开（人物翻书讲述，红字逐词卡点）",
+  "段落收束（半调网点特效，红字堆叠成整句）"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 4,
+   "end_s": 7.03,
+   "shot_size": "WS（全身全景）",
+   "angle": "平视正面",
+   "camera_move": "固定",
+   "subject_action": "光头戴圆框眼镜的男子穿黑色印花T恤和深色牛仔裤，坐在木质导演椅上，左手搭在扶手，右手举到胸前做捻指/准备打响指的手势，边说边看镜头。白色无衬线字幕逐词出现在胸腹位置，关键词“presenteado”用大号白色衬线斜体，和小号无衬线词叠在一起排版。",
+   "lighting": "柔和大面积正面光，米黄/暖奶油色无缝背景，低反差，胶片感暖调",
+   "transition_in": "open",
+   "purpose": "用温和的暖色铺陈语境，同时用手势预告即将到来的响指转折",
+   "reconstruction_prompt": "Vertical 9:16 full-body shot of a man in round glasses and a black graphic t-shirt seated in a wooden director's chair against a seamless warm cream studio backdrop, soft frontal diffused light, low contrast warm film grade, static locked-off camera, he talks to camera and raises his right hand with fingers poised to snap, calm documentary interview feel"
+  },
+  {
+   "idx": 2,
+   "start_s": 7.03,
+   "end_s": 12.5,
+   "shot_size": "WS（全景，人物在画面中下部，头顶留白多）",
+   "angle": "略高的3/4侧角度",
+   "camera_move": "固定",
+   "subject_action": "同一人同一把椅子，跷二郎腿，手持一本书，朝画面外侧说话。画面变成黑白，地面有薄雾。红色粗体无衬线引语“se Deus não me der”压在头部上方，之后只保留单个红词（Deus、no concurso），字幕位置在头部附近上下浮动，部分文字被人物头部遮挡（字在人后面的效果）。",
+   "lighting": "高调白色无缝背景，柔光，黑白去色，地面有烟雾形成的渐隐",
+   "transition_in": "动作匹配剪辑（打响指），同时切换色调、机位和字幕风格",
+   "purpose": "观点转折：用视觉上的强对比（暖→黑白，白字→红字）标出“引用/反面论点”",
+   "reconstruction_prompt": "Vertical 9:16 black-and-white wide shot from a slightly high three-quarter angle, same man seated cross-legged in a light wooden director's chair holding a small book, bright seamless white studio cyclorama with low floor haze, soft high-key light, static camera, he speaks off-camera thoughtfully, large negative space above his head reserved for bold red typography"
+  },
+  {
+   "idx": 3,
+   "start_s": 16,
+   "end_s": 24.2,
+   "shot_size": "WS",
+   "angle": "略高的3/4侧角度（和镜头2同一机位）",
+   "camera_move": "固定（结尾可能有轻微数码推近）",
+   "subject_action": "人物低头翻书，偶尔抬头讲述。红色单词逐个出现：intercâmbio 在头顶，naquilo 在头部右侧。结尾整个画面被半调网点（halftone）特效覆盖，红字叠成多行竖排句子“e não naquilo / que Ele já fez”，作为段落的收尾。",
+   "lighting": "高调白背景黑白影调，结尾转成高对比网点印刷质感",
+   "transition_in": "跳剪（入选区间不连续，中间略过12.5–16秒）",
+   "purpose": "铺垫和展开论点；结尾用网点特效和整句堆叠字幕做出“金句定格”",
+   "reconstruction_prompt": "Vertical 9:16 black-and-white high-key studio wide shot, man in glasses seated in a director's chair reading and flipping pages of a small book, then glancing up to speak, soft haze on the floor, static camera; final second transitions into a coarse halftone dot print texture over the whole frame"
+  }
+ ],
+ "style": {
+  "palette": "两套调色对立：A段暖奶油米黄、胶片感低饱和；B段纯黑白高调。唯一的强调色是饱和正红（字幕），白字只在暖色段使用。",
+  "lighting": "大面积柔光和无缝背景，低反差，几乎看不到明显阴影；黑白段地面加烟雾，做出悬浮、无边界的空间感。",
+  "lens_and_texture": "中长焦全景，空间压缩感轻，固定机位；暖色段带细颗粒胶片感；结尾用半调网点做印刷/海报质感转场。",
+  "graphics_and_text": "动态逐词字幕，跟着语速出现。暖色段用白色无衬线小字，关键词换成大号衬线斜体，混排叠放；黑白段用红色粗体无衬线（类似Helvetica Bold），引语带大号引号，单词放在头部周围，部分被人物遮挡做出纵深；段落结尾多行红字竖向堆叠，压在网点特效上。"
+ },
+ "sound_guess": "（推测）以葡萄牙语男声口播为主，平均-11.6 dB、全程无静音，说明人声和底乐一直铺满。响指处可能有清脆的音效，或音乐在这里切换/起拍；字幕卡点应该是对齐语音的音节。",
+ "techniques": [
+  {
+   "name": "响指动作匹配+全局风格翻转",
+   "how": "1. 用两个机位（或两个调色版本）拍同一段口播；2. 在台词观点转折处让人物做打响指之类的清晰动作；3. 剪在动作最高点，切到另一机位；4. 同时把暖色彩色换成黑白，字幕颜色和字体一起换（白→红、细→粗）；5. 响指处可以加一个音效。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "逐词卡点动态字幕",
+   "how": "把口播转写成单词级时间轴，每次只出现1–3个词；关键词换字体（衬线斜体）或放大，字幕位置跟着人物头部和手势漂移，不固定在画面底部。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "字在人后（文字遮挡纵深）",
+   "how": "给人物做抠像/遮罩，把字幕层放在人物和背景之间，让头部挡住部分字母，加强立体感和设计感。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "极简无缝影棚+单一强调色",
+   "how": "背景用纯色无缝布，配一把有辨识度的道具椅；画面只保留黑白或单一暖调，字幕用唯一的高饱和色（红），视线自然被字幕牵引。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "半调网点金句收尾",
+   "how": "每段论点结束时给画面加halftone网点效果，同时把整句金句多行堆叠显示，当作段落分隔和截图点。",
+   "evidence_shots": [
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "实拍素材的可能性大于AI生成",
+   "After Effects / Premiere（动态排版、遮罩、半调效果）",
+   "CapCut（自动逐词字幕模板也能近似实现）",
+   "如果改用AI复刻：Kling / Veo / Runway 生成口播人像镜头"
+  ],
+  "pipeline": "双机位实拍口播 → 粗剪到观点节点 → 在转折处找响指动作做匹配剪辑 → 分段调色（暖色/黑白）→ 单词级转写生成字幕时间轴 → AE做动态排版、人物遮罩和网点效果 → 混音加响指音效。AI复刻的话：先做同一人物的两张关键帧（暖色正面、黑白侧角度），再图生视频，最后对口型/配音。",
+  "confidence": "low"
+ },
+ "reproduction_plan": [
+  "写口播稿，标出1–2个“观点反转”的句子作为响指切换点。",
+  "布置纯色无缝背景和一把有特点的椅子，A机位正面全景，B机位略高的3/4侧全景，B机位地面加薄烟。",
+  "录制时在反转句前做打响指的动作，两机位同时拍摄。",
+  "剪辑时A机位用暖色胶片调，B机位用黑白高调；剪在响指的瞬间。",
+  "导出单词级字幕时间轴：A段白字配衬线关键词，B段红色粗体单词，围绕头部摆放，部分放在人物遮罩后面。",
+  "每个论点段落结尾加半调网点特效，同时显示多行金句。",
+  "混音：人声居中，底乐铺满，响指处加脆响音效，字幕出现对齐重音。"
+ ],
+ "skill_draft": {
+  "name": "snap-cut-kinetic-caption-talking-head",
+  "description": "把单人坐姿口播包装成有节奏的爆款短视频：在打响指等动作处做匹配剪辑，同时切换暖色/黑白调色和机位，再配合逐词卡点的动态排版字幕（单一强调色、字在人后、半调网点金句收尾）。用户说“口播太干”“想做观点反转的口播”“动态字幕口播”“响指转场”“极简影棚访谈风”时使用。",
+  "when_to_use": [
+   "单人口播、观点类、信仰/成长/认知类内容需要增强节奏",
+   "台词里有明确的“但是/反转”节点",
+   "只有固定机位素材，需要靠包装制造变化",
+   "想要高级感极简影棚访谈风格"
+  ],
+  "inputs": [
+   "口播文案或已录好的音频（含语言）",
+   "反转句的位置",
+   "人物形象描述或素材",
+   "强调色和字体偏好（默认红色粗体无衬线+白色衬线斜体）",
+   "目标时长"
+  ],
+  "workflow": [
+   "1. 读文案，标出铺陈段、反转点和金句段。",
+   "2. 为每段指定机位和调色：铺陈段用暖色正面全景，反转后用黑白3/4侧全景。",
+   "3. 在反转点设计一个清晰的肢体动作（响指、合书、拍手），作为剪辑点。",
+   "4. 生成或拍摄两个机位的镜头（AI用图生视频，保持人物一致）。",
+   "5. 做单词级时间轴，每次显示1–3个词，关键词换字体或放大。",
+   "6. 排版：暖色段用白字，黑白段用红字；字幕围绕头部放置，部分放在人物遮罩后面。",
+   "7. 段落结尾加半调网点特效，多行堆叠显示金句。",
+   "8. 混音并在动作点加音效，检查字幕和重音是否对齐。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "暖色铺陈镜头",
+    "template": "Vertical 9:16 full-body static shot of {subject_description} seated in a {chair_type} against a seamless warm {warm_color} studio backdrop, soft diffused frontal light, low-contrast film grain, speaking to camera, right hand raised ready to {gesture}, empty space around torso for captions"
+   },
+   {
+    "name": "黑白反转镜头",
+    "template": "Vertical 9:16 black-and-white high-key wide shot from a slightly high three-quarter angle, same {subject_description} seated cross-legged in the {chair_type} holding {prop}, seamless white cyclorama with light floor haze, static camera, speaking off-camera, generous headroom for bold {accent_color} typography"
+   },
+   {
+    "name": "字幕排版规范",
+    "template": "Segment {segment_name}: show {1-3} words at a time synced to speech; base font {base_font} in {base_color}; keywords [{keywords}] in {accent_font} at {scale}x; place text near {anchor: head/hands}; mask subject so text sits behind head for {n} words; end segment with halftone overlay and stacked line '{punchline}'"
+   }
+  ],
+  "qa_checklist": [
+   "响指（或其他动作）落点是否就是剪辑点，前后动作是否连贯",
+   "切换时色调、机位、字幕风格是否在同一帧一起变化",
+   "字幕是否逐词出现，并和语音重音对齐",
+   "全片是否只有一个强调色",
+   "是否至少有一处字在人后的遮挡效果",
+   "段落结尾是否有可截图的金句画面",
+   "人物在两个机位中外貌、服装、道具是否一致"
+  ],
+  "pitfalls": [
+   "只换调色不换机位和字体，转折感会弱",
+   "字幕满屏或整句出现，会失去卡点节奏",
+   "强调色用得太多，视觉焦点就散了",
+   "AI生成的两个机位人物不一致（眼镜、纹身、服装容易变）",
+   "网点特效用得太频繁，会变成廉价感",
+   "动作发生在剪辑点之后，匹配剪辑就失效"
+  ]
+ },
+ "uncertainties": [
+  "帖子文案写的是“盆栽/耐心”故事，但画面是葡萄牙语的信仰类口播，文案和内容可能不对应，也可能是盆栽内容在其他时间段",
+  "无法听到音频：是否有响指音效、配乐类型、语音节奏都是推测",
+  "镜头1结尾到镜头2开头的响指动作只能从手势推断，没有看到响指完成的那一帧",
+  "素材更像实拍，不确定是否用了AI生成；具体剪辑软件未知",
+  "12.5–16秒和24.2秒之后的内容未覆盖，整体结构只能局部推断",
+  "半调网点是转场特效还是段落收尾，无法完全确定"
+ ]
+}

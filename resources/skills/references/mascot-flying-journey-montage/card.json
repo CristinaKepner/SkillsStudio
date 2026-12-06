@@ -1,0 +1,329 @@
+{
+ "title": "甜梦之旅：IP吉祥物童话飞行冒险的开场、穿梭与落版",
+ "one_line": "一个戴王冠、披红斗篷、手持甜筒权杖的雪人吉祥物，从草地低机位开场出发，骑着毛绒小翼龙穿梭世界各地地标，最后推门走进童话城堡大景并落版片名；作品靠三点成立：贴地运镜带来的沉浸感、贯穿全片的跟拍飞行节奏，以及动作匹配转场加片名排版的收尾仪式感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 23.85,
+  "shot_count": 11,
+  "pace": "所选片段共23.85秒、11个镜头，约每分钟27.7刀（全片为30.09刀/分）。开场和结尾各用一个4.6–5.8秒的长镜头稳住情绪；中段穿梭段明显加速，镜头只有0.7–2秒，形成“慢—快—慢”的三段呼吸。"
+ },
+ "hook": "0–2秒是贴着草尖的低机位镜头，向前飞掠，前景草叶虚化，远处蓝天白云间隐约露出一座小城堡，先给观众一种“童话世界正在靠近”的期待。2秒处立刻切到角色身体与金色权杖的局部特写，主角入场前先给一个呆萌的局部；3.9秒再揭开完整角色，背景里埃菲尔铁塔、大本钟、圆顶教堂和城堡并置，一眼交代“环游世界”的主题。角色表情从疑惑转为微笑，冒险动机就此建立。",
+ "structure": [
+  "钩子：低机位草丛飞掠，远景城堡带出期待（镜头1）",
+  "主角登场：先给局部特写，再揭开全身，世界地标拼贴背景，表情从疑惑变成开心（镜头2–3）",
+  "出发：镜头内转为背面视角，角色滑向远方城堡（镜头3尾）",
+  "穿梭冒险：骑小翼龙跟拍飞行，中式楼阁、东南亚金塔、草原、白色宫殿水面依次快速切换（镜头4–9）",
+  "收尾：室内背影走向门缝的光，动作匹配切到室外城堡大景，由虚到实（镜头10–11）",
+  "落版：角色站在城堡前定格，手写体片名加涂鸦注释动画（镜头11）"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 2.17,
+   "shot_size": "WS",
+   "angle": "低机位，几乎贴着草面",
+   "camera_move": "贴地向前推进飞掠",
+   "subject_action": "前景是大片随风摆动的绿草，中景是一团团蓬松白云，远处有一座很小的城堡尖顶。画面中暂时没有主角。",
+   "lighting": "晴天自然光，从画面左上逆光照入，草尖带高光，整体明快高调",
+   "transition_in": "open",
+   "purpose": "用环境建立童话世界的基调，贴地视角带来沉浸感，并为城堡这一终点埋下伏笔",
+   "reconstruction_prompt": "Ultra low angle camera skimming forward just above lush green grass, blurred grass blades in foreground, fluffy white cumulus clouds drifting low over rolling meadow, tiny fairytale castle spire in the far distance, bright sunny backlight, soft lens flare, cinematic 3D animated film look, shallow depth of field"
+  },
+  {
+   "idx": 2,
+   "start_s": 2.17,
+   "end_s": 3.88,
+   "shot_size": "CU",
+   "angle": "低机位平视",
+   "camera_move": "基本静止，带轻微晃动",
+   "subject_action": "白色毛绒圆滚身体的局部，可见白毛领边、短手臂和一根金色权杖杆，草叶上挂着露珠。从剪辑看可能是角色落地或被什么东西碰到的瞬间（推测）。",
+   "lighting": "侧逆光暖调，白色毛绒材质有细腻高光",
+   "transition_in": "cut",
+   "purpose": "先给局部，制造“这是谁”的悬念，同时展示角色的材质质感",
+   "reconstruction_prompt": "Close-up low angle of the round white plush body of a cute snowman mascot sitting in dewy grass, white fur trim, a golden scepter shaft beside it, warm sunlight rim light, felt texture with fine fibers, macro lens, 3D animated feature film quality"
+  },
+  {
+   "idx": 3,
+   "start_s": 3.88,
+   "end_s": 8.5,
+   "shot_size": "MCU→MS（镜头内变化）",
+   "angle": "平视，镜头末段转为背后略高视角",
+   "camera_move": "前段静止，后段跟随角色向前飞行",
+   "subject_action": "头戴白色王冠的雪人吉祥物，大蓝眼睛、橙色胡萝卜鼻，身披带金色刺绣的红色毛边斗篷，手持甜筒权杖。表情先疑惑，再咧嘴微笑。背景草原上并置着埃菲尔铁塔、大本钟、圆顶大教堂和童话城堡。镜头尾段变为角色背影，斗篷飘起，掠过草坡飞向远处城堡，天空转暗、有雾。",
+   "lighting": "前段是明亮的晴天柔光；后段变成阴天体积光，对比更强",
+   "transition_in": "cut",
+   "purpose": "完整揭示主角，用地标拼贴交代环游主题；表情变化给出情绪动机；尾段的出发动作把观众带进冒险",
+   "reconstruction_prompt": "Medium close-up of a cute plush snowman mascot wearing a small white crown and a red velvet cape with white fur trim and gold embroidery, holding an ice-cream-cone scepter, big blue eyes, orange carrot nose, expression changing from puzzled to a happy smile, background of green rolling meadow with famous world landmarks scattered in the distance, soft sunny light, 3D animated film style"
+  },
+  {
+   "idx": 4,
+   "start_s": 16.33,
+   "end_s": 17.42,
+   "shot_size": "WS",
+   "angle": "低机位仰拍",
+   "camera_move": "仰拍跟随上升",
+   "subject_action": "一条白色中国龙盘旋在中式楼阁的金顶上方，主角骑着粉米色小翼龙从楼阁前向上飞起。",
+   "lighting": "晴天蓝天，柔和顶光",
+   "transition_in": "cut",
+   "purpose": "进入第一站东方场景，用巨龙对比小主角，制造奇观感",
+   "reconstruction_prompt": "Low angle shot of a small cream-colored winged baby dragon carrying a crowned snowman mascot rising in front of a Chinese palace pavilion with golden spire, a huge white Chinese dragon coiling in the blue sky behind, swirling clouds, 3D animated feature film look"
+  },
+  {
+   "idx": 5,
+   "start_s": 17.42,
+   "end_s": 18.54,
+   "shot_size": "MS",
+   "angle": "平视侧面",
+   "camera_move": "与主体同速横向跟拍",
+   "subject_action": "雪人骑在戴皮质鞍具的毛绒小翼龙背上，高举甜筒权杖开心大笑，下方是云海和中式屋檐。",
+   "lighting": "柔和的日光，背景带雾气",
+   "transition_in": "cut",
+   "purpose": "建立“坐骑+骑手”的伙伴关系，展示角色情绪",
+   "reconstruction_prompt": "Side tracking shot matching speed with a fluffy cream baby dragon with leather saddle flying above a sea of clouds, a crowned snowman mascot in red cape riding it and laughing, raising an ice cream scepter, Chinese rooftops and green hills behind, soft daylight, 3D animation"
+  },
+  {
+   "idx": 6,
+   "start_s": 18.54,
+   "end_s": 20.58,
+   "shot_size": "MS",
+   "angle": "平视略低",
+   "camera_move": "快速横移掠过，带强烈运动模糊",
+   "subject_action": "翼龙载着主角高速掠过东南亚金色佛塔，前景是彩色经幡。",
+   "lighting": "强烈暖阳，金色反光",
+   "transition_in": "cut",
+   "purpose": "跨场景穿梭，让观众感受速度",
+   "reconstruction_prompt": "Fast lateral fly-by with heavy motion blur, a winged baby dragon carrying a crowned snowman mascot zooming past a golden stupa temple, colorful prayer flags strung in the foreground, bright warm sunlight, dynamic 3D animated action shot"
+  },
+  {
+   "idx": 7,
+   "start_s": 20.58,
+   "end_s": 21.67,
+   "shot_size": "WS",
+   "angle": "低机位后侧",
+   "camera_move": "贴地追随",
+   "subject_action": "翼龙张开双翼贴着草原低飞，远处有白色宫殿。",
+   "lighting": "晴天，云朵投下影子",
+   "transition_in": "cut",
+   "purpose": "回到开场的草地母题，追随视角保持速度",
+   "reconstruction_prompt": "Low chase camera behind and beside a winged baby dragon carrying a small rider in a red cape skimming low over vivid green grassland, wings fully spread, distant white domed palace, blue sky with puffy clouds, motion blur on grass, 3D animated film"
+  },
+  {
+   "idx": 8,
+   "start_s": 21.67,
+   "end_s": 22.38,
+   "shot_size": "MCU",
+   "angle": "平视侧面",
+   "camera_move": "近距离同速跟拍",
+   "subject_action": "主角在龙背上张嘴欢笑，斗篷向后飘，小翼龙眯眼微笑。",
+   "lighting": "柔光，背景虚化",
+   "transition_in": "cut",
+   "purpose": "快节奏中插入情绪反应镜头",
+   "reconstruction_prompt": "Close side tracking shot of a happy crowned snowman mascot riding a fluffy baby dragon, red cape fluttering backward, both smiling, blurred green hills and clouds behind, shallow depth of field, 3D animation"
+  },
+  {
+   "idx": 9,
+   "start_s": 22.38,
+   "end_s": 24,
+   "shot_size": "WS",
+   "angle": "平视略低",
+   "camera_move": "迎面跟退",
+   "subject_action": "翼龙穿过白色拱廊，白纱随风飘动，从水面掠过溅起水花，背景是白色圆顶宫殿。",
+   "lighting": "明亮通透，水面有倒影",
+   "transition_in": "cut",
+   "purpose": "第三处地标站，用前景纱帘和水花增加层次与触感",
+   "reconstruction_prompt": "Front-facing tracking shot of a winged baby dragon with a crowned snowman rider flying through a white marble arched pavilion with billowing sheer curtains, skimming a reflective pool and kicking up a splash, white domed palace in background, bright airy light, 3D animated film"
+  },
+  {
+   "idx": 10,
+   "start_s": 56.13,
+   "end_s": 58.04,
+   "shot_size": "MS",
+   "angle": "平视，背后视角",
+   "camera_move": "静止或轻微跟进",
+   "subject_action": "昏暗的木质小屋里，主角背对镜头走向木门，门缝透出亮光，斗篷摆动。",
+   "lighting": "低调室内光，唯一亮源是门缝漏光",
+   "transition_in": "cut",
+   "purpose": "压暗情绪，为推门后的光明大景做反差铺垫",
+   "reconstruction_prompt": "Medium shot from behind of a crowned snowman mascot in red fur-trimmed cape walking toward a wooden door in a dim cozy cottage room, bright light leaking under the door, shelves and potted plants, wooden floor, low-key moody lighting, 3D animated film"
+  },
+  {
+   "idx": 11,
+   "start_s": 58.04,
+   "end_s": 63.81,
+   "shot_size": "WS",
+   "angle": "平视略低",
+   "camera_move": "由虚到实对焦，之后静止定格",
+   "subject_action": "画面先是失焦，随后清晰出城堡与草坡大景。主角站在左下方小路上持权杖微笑，上方浮现手写体片名，四周出现手绘白线涂鸦注释。",
+   "lighting": "明亮晴天，蓝天白云，暖色调",
+   "transition_in": "动作匹配切（推门→室外）加由虚到实",
+   "purpose": "情绪落幕，让暗转亮形成释放；片名落版完成品牌化收尾",
+   "reconstruction_prompt": "Wide shot of a fairytale castle on green rolling hills under blue sky with fluffy clouds, a crowned snowman mascot with ice cream scepter standing on a dirt path in the lower left, wooden fence, bright sunny warm light, starts out of focus then racks into sharp focus, leave empty sky at top for title, 3D animated film"
+  }
+ ],
+ "style": {
+  "palette": "高饱和的草绿和天蓝做底，白色角色加红色斗篷与金色点缀形成主色。中段地标场景加入金色和彩色经幡；收尾室内用暗木棕压低，与室外的明亮形成反差。",
+  "lighting": "以晴天自然光与逆光为主，草尖、毛绒和斗篷边缘带轮廓光。开场尾段与室内用低调光制造对比；穿梭段明亮通透。",
+  "lens_and_texture": "3D动画电影质感，毛绒和天鹅绒材质细腻。大量浅景深、贴地低机位和运动模糊；整体像长焦跟拍与广角大景交替使用。",
+  "graphics_and_text": "全程左上角有“YOUNG·AI”半透明水印。结尾是手写花体英文片名“Snow King's Fairy Tale Kingdom”，周围有白色手绘涂鸦注释（Magic Everywhere、Dreamy Day、Sweet Adventure、Happy Ever After，配山、云、心形小图标）。其余镜头无字幕。"
+ },
+ "sound_guess": "以下为推测：平均响度-16.3dB、静音仅3%，说明几乎全程有声，很可能是轻快的童话管弦或钢琴配乐，穿梭段节奏加快，并叠加风声、翅膀扇动和水花音效。峰值0dB可能出现在穿梭高潮或片名落版的重音处。无法判断是否有旁白或角色声音。",
+ "techniques": [
+  {
+   "name": "贴地低机位飞掠开场",
+   "how": "1. 机位放在草尖高度，前景用大片虚化的草叶。2. 镜头向前推进。3. 远景放一个很小的目标物（城堡等）作为伏笔。4. 前2秒不出现主角，只建立世界观。5. 随即切到主角局部特写，再揭开全身。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "先局部后全身的角色揭示",
+   "how": "1. 先给1.5秒左右的材质或道具特写（身体、权杖），制造悬念。2. 再切到中近景完整露脸。3. 在同一镜头内给一个表情转折（疑惑→开心），作为情绪动机。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "坐骑跟拍的跨地标穿梭蒙太奇",
+   "how": "1. 给主角配一个飞行坐骑，所有镜头保持同一运动方向（大体向画面右侧前进）。2. 每个地标只给0.7–2秒。3. 交替使用侧面同速跟拍、仰拍、贴地追随、迎面跟退和高速掠过加运动模糊。4. 每2–3个场景镜头插一个角色笑脸近景。5. 每个场景配一个前景元素（经幡、纱帘、水花）增加层次。",
+   "evidence_shots": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "transferable": true
+  },
+  {
+   "name": "地标拼贴主题背景",
+   "how": "在角色登场镜头的背景里，把多国标志性建筑并置在同一片草原上，一帧交代“环游世界”的主题；后续每站再展开其中一个地标。",
+   "evidence_shots": [
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "暗室推门到明亮大景的动作匹配收尾",
+   "how": "1. 先给主角在昏暗室内背对镜头走向门缝光的镜头。2. 下一镜从失焦开始，跳到明亮的室外大景。3. 对焦拉实，完成从暗到亮的情绪释放。",
+   "evidence_shots": [
+    10,
+    11
+   ],
+   "transferable": true
+  },
+  {
+   "name": "定格大景加手写片名与涂鸦注释落版",
+   "how": "1. 大景构图在上方留出天空空白。2. 角色站在三分线附近。3. 静止约5秒。4. 叠加手写体片名，周围散布3–5个与主题相关的手绘白线小图标和短语，用描边动画逐个出现。",
+   "evidence_shots": [
+    11
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney / Flux（关键帧与角色设定图）",
+   "可灵 Kling / 海螺 Hailuo / Vidu（图生视频，带主体参考）",
+   "剪映 / CapCut 或 AE（剪辑、对焦模糊、手写片名动画）"
+  ],
+  "pipeline": "先做角色三视图或参考图锁定雪人与小翼龙的造型；按分镜逐镜生成关键帧（地标场景加角色），再用图生视频加主体参考生成2–5秒的运动片段，跟拍类镜头可能用首尾帧控制；在剪辑软件里按音乐卡点组装，结尾的虚实对焦与涂鸦片名在后期叠加。“YOUNG·AI”可能是创作者或团队的水印。",
+  "confidence": "low"
+ },
+ "reproduction_plan": [
+  "定一个可爱的IP角色和一个坐骑伙伴，先出参考设定图（正、侧、背），锁定配色和标志性道具。",
+  "选3–5个要穿梭的地标或场景，加一个最终目的地（如城堡、家园）。",
+  "写分镜：开场贴地飞掠（2秒）→ 角色局部特写（1.5秒）→ 全身揭示加地标拼贴背景，表情转折（4–5秒）→ 出发背影。",
+  "穿梭段：每个地标1–2秒，交替使用侧跟、仰拍、贴地追、迎面退、高速掠过；同一方向运动，中间插角色笑脸近景。",
+  "收尾：暗室背影走向光门（2秒）→ 失焦切入明亮目的地大景 → 对焦拉实后定格5秒。",
+  "按镜头生成关键帧，用主体参考做图生视频，在提示词里写明机位和运镜。",
+  "选轻快的童话配乐，按节拍剪辑：开场与结尾慢，中段每拍一切。",
+  "后期加运动模糊、风声和翅膀音效，结尾叠手写片名和涂鸦注释动画。"
+ ],
+ "skill_draft": {
+  "name": "mascot-flying-journey-montage",
+  "description": "把一个IP吉祥物或萌系角色做成16:9童话冒险短片：贴地低机位开场，先局部后全身揭示角色，骑坐骑跟拍穿梭多个地标，最后用暗室推门切到明亮大景、手写片名落版。当用户说“给吉祥物做个环游世界短片”“IP角色冒险动画”“品牌萌宠AI短片”“类似甜梦之旅那种飞行穿梭”“参赛用的童话风AI片”时使用。",
+  "when_to_use": [
+   "品牌IP或吉祥物需要一支有剧情感的AI宣传短片",
+   "AI视频比赛中想用30–60秒展示角色魅力和世界观",
+   "需要用旅行或穿梭结构串联多个场景、产品或城市",
+   "想做从开场钩子到片名落版完整收尾的童话风短片"
+  ],
+  "inputs": [
+   "角色设定（外形、配色、标志道具），最好附参考图",
+   "坐骑或伙伴角色（可选）",
+   "3–5个要穿梭的场景或地标，加一个终点目的地",
+   "片名文字及3–5个主题短语（用于涂鸦注释）",
+   "目标时长与画幅（默认16:9）"
+  ],
+  "workflow": [
+   "1. 整理角色设定，生成正、侧、背三视图参考，确认在所有镜头中统一。",
+   "2. 按“钩子—揭示—出发—穿梭—暗转—落版”六段写分镜表，标注每镜时长、景别、机位和运镜。",
+   "3. 钩子：写一个无主角的贴地飞掠镜头，远处放终点目的地作为伏笔。",
+   "4. 揭示：一个局部材质特写，接一个中近景，背景拼贴所有地标，并写明表情转折。",
+   "5. 穿梭：每个地标一镜1–2秒，轮换跟拍方式，统一运动方向；每两三镜插一个笑脸近景。",
+   "6. 收尾：暗室背影走向光门，接失焦到清晰的终点大景，构图上方留白。",
+   "7. 逐镜生成关键帧，再用主体参考做图生视频；跟拍镜头优先用首尾帧控制。",
+   "8. 按配乐节拍剪辑，开场与结尾慢、中段快；加运动模糊与音效。",
+   "9. 叠加手写片名和涂鸦注释动画，导出前检查角色一致性。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "贴地飞掠开场",
+    "template": "Ultra low angle camera skimming forward just above {ground_texture}, blurred foreground blades, {sky_elements} drifting, a tiny {destination} visible in the far distance, {time_of_day} backlight with soft flare, 3D animated feature film style, shallow depth of field, no characters"
+   },
+   {
+    "name": "角色局部特写",
+    "template": "Close-up low angle of {character_body_part} of {character_short_desc}, {signature_prop} beside it, sitting in {ground_texture}, warm rim light revealing {material} texture, macro lens, 3D animated film quality"
+   },
+   {
+    "name": "角色揭示加地标拼贴",
+    "template": "Medium close-up of {character_full_desc}, holding {signature_prop}, expression changing from {emotion_a} to {emotion_b}, background of {landscape} with {landmark_list} scattered in the distance, soft sunny light, 3D animated film"
+   },
+   {
+    "name": "坐骑跟拍穿梭",
+    "template": "{camera_style} of {mount_desc} carrying {character_short_desc} flying {direction} past {landmark}, {foreground_element} in the foreground, {motion_blur_level} motion blur, bright {lighting}, dynamic 3D animated action shot"
+   },
+   {
+    "name": "暗室走向光门",
+    "template": "Medium shot from behind of {character_short_desc} walking toward a {door_type} in a dim cozy {room_type}, bright light leaking through the gap, low-key moody lighting, 3D animated film"
+   },
+   {
+    "name": "终点大景落版",
+    "template": "Wide shot of {destination} on {landscape} under blue sky with fluffy clouds, {character_short_desc} standing in the lower {side} third, starts out of focus and racks into sharp focus, empty sky at top for title text, bright warm light, 3D animated film"
+   }
+  ],
+  "qa_checklist": [
+   "前2秒是否为贴地视角，前景虚化，远处有目的地伏笔？",
+   "主角是否先露局部、后露全身，并有一次明确的表情转折？",
+   "所有镜头中角色的王冠、配色、道具和坐骑造型是否一致？",
+   "穿梭段每镜是否在2秒以内，运动方向是否统一，至少用了3种不同跟拍方式？",
+   "每个场景是否有前景元素增加层次？",
+   "收尾是否有从暗到亮的反差，以及由虚到实的对焦？",
+   "落版大景是否在上方留白，片名是否清晰，涂鸦注释是否不遮挡角色？",
+   "剪辑节奏是否呈“慢—快—慢”？"
+  ],
+  "pitfalls": [
+   "角色在不同镜头间变形（眼睛、配色、道具变化）：必须用参考图或主体参考功能锁定造型。",
+   "穿梭段运动方向混乱，会让观众迷失；尽量保持同向，或用正面镜头重置方向。",
+   "地标太写实、与卡通角色风格冲突：统一用3D动画渲染风格描述。",
+   "镜内场景突变（如镜头3尾）若生成不稳定会显得跳帧，可改为单独一镜。",
+   "片名与涂鸦过密会喧宾夺主，3–5个注释足够。",
+   "使用真实品牌吉祥物需确认授权。"
+  ]
+ },
+ "uncertainties": [
+  "无法听到音频，配乐类型、是否有旁白和音效都只是推测。",
+  "镜头2的“受击”具体是什么动作（被物体砸中还是落地），从单帧无法确认。",
+  "镜头3尾帧的背面飞行画面，究竟是同一生成片段的镜内转场，还是镜头检测漏切，不确定。",
+  "具体使用的生成模型和是否用了首尾帧控制，帖子文本未提供。",
+  "落版涂鸦是逐个动画出现还是静态叠加，从关键帧判断不出。",
+  "8.5–16.33秒和24–56秒之间的剧情未覆盖，可能另有冲突或转折段落。"
+ ]
+}

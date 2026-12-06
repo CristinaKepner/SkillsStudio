@@ -1,7 +1,7 @@
 {
   "name": "skillslab-studio",
   "productName": "SkillsLab Studio",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Find AI-video techniques on X with a Claude browser agent, reverse-engineer them into template cards, and distill the ones you like into installable Claude skills.",
   "main": "src/main/main.mjs",
   "type": "module",
@@ -67,7 +67,8 @@
       "hardenedRuntime": true,
       "gatekeeperAssess": false,
       "entitlements": "build/entitlements.mac.plist",
-      "entitlementsInherit": "build/entitlements.mac.plist"
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "icon": "build/icon.icns"
     },
     "dmg": {
       "writeUpdateInfo": false

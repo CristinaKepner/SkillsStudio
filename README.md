@@ -16,7 +16,7 @@ Paste a link, drop a video, or say what you want to learn. Get back a <code>SKIL
 ## How it works
 
 1. **Input.** A link (X, YouTube, Bilibili, any `.mp4`), a video file dropped on the window, or one sentence such as *"one-take transitions made with Seedance"*. A sentence sends Claude to search X for you, in a browser window you can watch.
-2. **Claude watches it** shot by shot, and tells you in two lines what makes it work.
+2. **Claude watches it** shot by shot, and tells you in two lines what makes it work. A long video is first cut into fixed sliding windows; a video model (gemini-3.8-flash by default) screens them coarse, then fine, for cinematic language, emotional and narrative role, whether the cut is clean, distinctiveness and reproducibility, so Claude studies only the strongest segments.
 3. **Output.** Looks right? Press **Make the skill** and you get a skill folder you can install into Claude Code with one click. Not quite? Say what is off in one sentence, and it redoes the analysis.
 
 That is the whole app. Everything else sits in [developer mode](#developer-mode).
@@ -29,7 +29,7 @@ That is the whole app. Everything else sits in [developer mode](#developer-mode)
    xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
    ```
 
-2. Open it and paste an Anthropic API key. It is stored in the macOS keychain. `ant auth login` or `ANTHROPIC_API_KEY` work too.
+2. Open it and paste an Anthropic API key. It is stored in the macOS keychain. `ant auth login` or `ANTHROPIC_API_KEY` work too. For segment screening, add an OpenAI-compatible endpoint that accepts video (Settings → Segment screening); without one, videos are analysed whole.
 3. Optional: `brew install yt-dlp` for YouTube and Bilibili links. ffmpeg ships with the app.
 
 From source, on any platform: `git clone https://github.com/jjjzzzjjj/skillslab-studio && cd skillslab-studio && npm install && npm start`.
@@ -56,11 +56,23 @@ Settings → Developer mode shows what the home screen hides:
 
 - the scout's live log: every search, every click, every action it was not allowed to take;
 - each video's shot track, keyframes and full template card: hook, beats, techniques with the shots that show them, a reconstruction prompt per shot, the likely tools, and what it could not tell;
+- segment screening: the coarse score of every window and the five fine scores of the shortlist;
 - versions, ratings and review notes, and distilling several cards into one skill;
-- the bundled library of 27 skills (seven craft dimensions, genre workflows, two template engines, a 149-rule director playbook) and shared team libraries over HTTPS or Aliyun OSS;
+- the bundled library of 219 skills — 149 director skills, seven craft dimensions, genre workflows, two template engines, 40 template cards reverse-engineered from Higgsfield and LibTV videos and skills distilled from them — and shared team libraries over HTTPS or Aliyun OSS;
 - every setting: model, effort, keyframes per video, the sites the scout may open.
 
-![Developer mode: shot track, keyframes and review](docs/img/dev-candidate.png)
+![Developer mode: segment screening](docs/img/dev-screen.png)
+
+## Batch
+
+The same pipeline runs without the app, for a folder of references:
+
+```sh
+node scripts/batch-reverse.mjs --manifest items.jsonl --out runs/ --concurrency 6   # analyse → screen → reverse
+node scripts/batch-distill.mjs --runs runs/ --manifest items.jsonl --out distilled/  # one skill per group
+```
+
+Each manifest line is `{"id", "file", "label", "note", "meta": {"dataset"}}`. Runs resume where they stopped.
 
 ## Safety, briefly
 

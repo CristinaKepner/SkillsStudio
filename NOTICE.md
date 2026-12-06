@@ -12,6 +12,10 @@ Removed before publication, by the script and by review:
 
 `skills/playbook/director-playbook` distils rules that recur across 19 public skill repositories; it borrows the rules, not their text. `skills/craft/craft-camera` references the public repository `sirioberati/ai-filmmaking-camera-control-seedance-2-5` (MIT) as external material; its files are not redistributed here.
 
+`skills/director/` (149 skills) and `skills/playbook/` come from the SkillsLab Director catalog. 135 of those entries were written as project skills from Markdown that Flova users provided, 13 from external public skill repositories (rules only, no copied text), 1 from the catalog itself; each SKILL.md keeps its source and licence line. **Confirm that the Flova-sourced entries may be redistributed before this repository becomes public.**
+
+`skills/references/` holds template cards that SkillsLab produced by reverse-engineering public videos (Higgsfield Shorts Studio presets and community films, LibTV contest works) with its own pipeline. They are analysis — shot structure, techniques, generalised prompts — with no media, no creator handles and no source links. `skills/distilled/` holds skills distilled from groups of those cards.
+
 If you are the author of work that informed any of this and you would rather not be part of it, open an issue and it will be removed.
 
 ## What the app produces

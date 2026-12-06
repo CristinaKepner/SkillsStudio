@@ -1,0 +1,320 @@
+{
+ "title": "真人抠像居中 + 四宫格卡点盘点（10/10 清单模板）",
+ "one_line": "真人口播抠像固定在画面中心，四周 2×2 图片网格随编号约每 0.7–1 秒整体替换，配超大序号和短标签，把\"10 个技巧\"压缩进 11 秒，信息密度高，结构一眼看懂。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 11,
+  "shot_count": 11,
+  "pace": "极快。开场钩子镜头 2.23 秒，第 1 条 1.27 秒，之后每条 0.66–1.03 秒；所选片段内约 60 次切换/分钟（全片实测 52.63 次/分钟），属于卡点式匀速快切。"
+ },
+ "hook": "0–2.2 秒：主持人正面中近景直视镜头，竖起食指做\"听我说\"的手势。下半屏是超大白色粗体标题\"10/10 niche ways to / UPCYCLE YOUR CLOTHES\"，小字前缀加大字主题。左上方散落 6–7 张成品缩略图做预告。数字承诺（10 个）、小众感（niche）、视觉预告三者叠在一起，观众会想把清单看完。",
+ "structure": [
+  "钩子：真人出镜 + 大标题 + 缩略图预告（2.2 秒）",
+  "第 1 条进入网格版式，版式立住，观众学会怎么读画面（1.3 秒）",
+  "第 2–10 条：同一版式机械重复，只换 4 张图、序号和标签，节奏越来越快（每条约 0.7–1 秒）",
+  "收尾停在第 10 条（选段到此结束，没有单独的 CTA 镜头）"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 2.23,
+   "shot_size": "MCU",
+   "angle": "平视",
+   "camera_move": "静止（手机自拍机位）",
+   "subject_action": "主持人站在室内白门前，直视镜头说话，右手竖起食指。左上方漂浮 6–7 张方形缩略图（各种改造衣物的特写），下半屏是大字标题。",
+   "lighting": "室内暖色台灯侧光加门的冷白底，柔光，低反差",
+   "transition_in": "open",
+   "purpose": "钩子：亮出主题和数量承诺，用缩略图预告内容",
+   "reconstruction_prompt": "9:16 竖屏，年轻主持人中近景站在浅色室内门前，直视镜头说话，竖起食指，暖色柔光。画面左上方漂浮若干方形小缩略图展示{主题}成品，下半屏为白色超粗无衬线大写标题'{N}/{N} niche ways to {主题动词短语}'"
+  },
+  {
+   "idx": 2,
+   "start_s": 2.23,
+   "end_s": 3.5,
+   "shot_size": "MCU（抠像）+ 全屏四宫格",
+   "angle": "平视",
+   "camera_move": "静止，整板硬切",
+   "subject_action": "全屏 2×2 图片网格，内容是 Reverse Appliqué（反向贴布）的四种实例。主持人胸像抠像居中叠在四格交界处，上方大号白色序号\"1\"，下方白字标签。",
+   "lighting": "各格为原图光线，主持人均匀柔光",
+   "transition_in": "硬切（版式切换）",
+   "purpose": "建立网格模板，第一条信息",
+   "reconstruction_prompt": "9:16 竖屏拼贴版式：全屏 2×2 网格，四张{条目1}实物特写照片；中心叠加主持人胸像抠像（灰色T恤，矩形底），抠像上方超大白色粗体数字'1'，下方居中白色粗体标签'{条目1名称}'"
+  },
+  {
+   "idx": 3,
+   "start_s": 3.5,
+   "end_s": 4.4,
+   "shot_size": "MCU 抠像 + 四宫格",
+   "angle": "平视",
+   "camera_move": "静止",
+   "subject_action": "四格换成 Paint Splatter（油漆喷溅）的衣物，序号换成 2，抠像位置不变，持续口播",
+   "lighting": "原图自然光",
+   "transition_in": "硬切（卡点整板替换）",
+   "purpose": "清单推进",
+   "reconstruction_prompt": "同一网格模板，四张{条目2}实例图，中心主持人抠像，序号'2'，标签'{条目2名称}'"
+  },
+  {
+   "idx": 4,
+   "start_s": 4.4,
+   "end_s": 5.13,
+   "shot_size": "MCU 抠像 + 四宫格",
+   "angle": "平视",
+   "camera_move": "静止",
+   "subject_action": "Sashiko 刺绣牛仔四图，序号 3",
+   "lighting": "原图光线，冷蓝牛仔色调",
+   "transition_in": "硬切",
+   "purpose": "清单推进，节奏开始加快",
+   "reconstruction_prompt": "同一网格模板，四张{条目3}细节特写，序号'3'，标签'{条目3名称}'"
+  },
+  {
+   "idx": 5,
+   "start_s": 5.13,
+   "end_s": 5.9,
+   "shot_size": "MCU 抠像 + 四宫格",
+   "angle": "平视",
+   "camera_move": "静止",
+   "subject_action": "Patches（布贴）夹克和裤子四图，序号 4",
+   "lighting": "原图光线，色彩饱和",
+   "transition_in": "硬切",
+   "purpose": "清单推进",
+   "reconstruction_prompt": "同一网格模板，四张{条目4}实例图，序号'4'，标签'{条目4名称}'"
+  },
+  {
+   "idx": 6,
+   "start_s": 5.9,
+   "end_s": 6.93,
+   "shot_size": "MCU 抠像 + 四宫格",
+   "angle": "平视",
+   "camera_move": "静止",
+   "subject_action": "Chrome Studs（金属铆钉）四图，序号 5",
+   "lighting": "原图光线，金属高光",
+   "transition_in": "硬切",
+   "purpose": "中段，保持节奏",
+   "reconstruction_prompt": "同一网格模板，四张{条目5}特写，序号'5'，标签'{条目5名称}'"
+  },
+  {
+   "idx": 7,
+   "start_s": 6.93,
+   "end_s": 7.9,
+   "shot_size": "MCU 抠像 + 四宫格",
+   "angle": "平视",
+   "camera_move": "静止",
+   "subject_action": "Frankenstein-ing（拼接改造）四图，序号 6，主持人张嘴微笑",
+   "lighting": "原图光线",
+   "transition_in": "硬切",
+   "purpose": "清单推进",
+   "reconstruction_prompt": "同一网格模板，四张{条目6}实例图，序号'6'，标签'{条目6名称}'"
+  },
+  {
+   "idx": 8,
+   "start_s": 7.9,
+   "end_s": 8.93,
+   "shot_size": "MCU 抠像 + 四宫格",
+   "angle": "平视",
+   "camera_move": "静止",
+   "subject_action": "Pins & Brooches（别针胸针）四图，序号 7",
+   "lighting": "原图光线，暖金色调",
+   "transition_in": "硬切",
+   "purpose": "清单推进，用色彩变化防止视觉疲劳",
+   "reconstruction_prompt": "同一网格模板，四张{条目7}穿搭图，序号'7'，标签'{条目7名称}'"
+  },
+  {
+   "idx": 9,
+   "start_s": 8.93,
+   "end_s": 9.67,
+   "shot_size": "MCU 抠像 + 四宫格",
+   "angle": "平视",
+   "camera_move": "静止",
+   "subject_action": "Etching（蚀刻/烙画）四图，含手持工具的过程图，序号 8",
+   "lighting": "原图光线",
+   "transition_in": "硬切",
+   "purpose": "后段加速",
+   "reconstruction_prompt": "同一网格模板，四张{条目8}成品与过程图，序号'8'，标签'{条目8名称}'"
+  },
+  {
+   "idx": 10,
+   "start_s": 9.67,
+   "end_s": 10.33,
+   "shot_size": "MCU 抠像 + 四宫格",
+   "angle": "平视",
+   "camera_move": "静止",
+   "subject_action": "Bleach（漂白）四图，黑白高反差，序号 9",
+   "lighting": "原图光线，黑白高反差",
+   "transition_in": "硬切",
+   "purpose": "后段加速",
+   "reconstruction_prompt": "同一网格模板，四张{条目9}实例图，序号'9'，标签'{条目9名称}'"
+  },
+  {
+   "idx": 11,
+   "start_s": 10.33,
+   "end_s": 11,
+   "shot_size": "MCU 抠像 + 四宫格",
+   "angle": "平视",
+   "camera_move": "静止",
+   "subject_action": "Spray Paint（喷漆）四图，红色涂鸦醒目，序号 10",
+   "lighting": "原图光线，红色点缀",
+   "transition_in": "硬切",
+   "purpose": "清单最后一条，用醒目的红色收住",
+   "reconstruction_prompt": "同一网格模板，四张{条目10}实例图，序号'10'，标签'{条目10名称}'"
+  }
+ ],
+ "style": {
+  "palette": "整体是牛仔蓝、灰、米色这类中性色；每条的四图自带主色（红格纹、彩色布贴、金色胸针、黑白漂白、红色喷漆），条与条之间靠色彩跳变制造新鲜感。主持人的灰 T 恤是视觉锚点。",
+  "lighting": "主持人用室内柔光，暖色侧补光；网格图片保留各自原始光线，不做统一调色",
+  "lens_and_texture": "手机前置或主摄，轻微美颜；素材多为网络或社媒实拍图，有真实颗粒，不是 CG 质感",
+  "graphics_and_text": "开场标题为白色超粗几何无衬线体（类似 Druk/Clash 风格的宽体），小写前缀加大写主题。网格阶段：超大白色序号压在上排两格交界处、主持人头顶，下方是白色粗体标签（首字母大写），文字位置每条完全一致。无字幕条、无底板，靠白字压图。"
+ },
+ "sound_guess": "推测：主持人口播快速念出每条名称，可能配一段轻快的流行或电子 BGM，换板卡在节拍上。音频 0% 静音、平均 -17.3 dB，说明全程有人声或音乐。全片有 12.5 秒，选段之后可能还有约 1.5 秒收尾。",
+ "techniques": [
+  {
+   "name": "居中真人抠像 + 2×2 网格覆盖",
+   "how": "1) 绿幕或 AI 抠像得到主持人胸像，裁成矩形底，放在画面正中（约占画宽 50%、画高 20%），头部略微突出到上排；2) 底层全屏 2×2 网格，每格一张实例图；3) 主持人图层全程不动，只替换底层网格。观众视线一直落在中心，同时扫到四周的证据。",
+   "evidence_shots": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "transferable": true
+  },
+  {
+   "name": "超大序号 + 短标签的固定排版",
+   "how": "序号用超粗白字放在主持人头顶（上排交界处），标签用中号白色粗体放在主持人胸前下缘，位置、字号、字体每条完全一致。标签控制在 1–3 个词，扫一眼就能读完。",
+   "evidence_shots": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "transferable": true
+  },
+  {
+   "name": "数字承诺式钩子标题 + 缩略图预告",
+   "how": "开场 2 秒用'{N}/{N} niche ways to {动作+对象}'这类标题，小字前缀加三行大字主题。主持人做指向或竖指手势，旁边散放后续内容的缩略图，提前给出\"值得看完\"的证据。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "递减时长的卡点节奏",
+   "how": "第一条稍长（约 1.3 秒），让观众学会读版式；后面每条压到 0.7–1 秒并卡在音乐节拍上。观众来不及看完，会倾向重播或收藏，可能有助于完播率和互动。",
+   "evidence_shots": [
+    2,
+    3,
+    4,
+    9,
+    10,
+    11
+   ],
+   "transferable": true
+  },
+  {
+   "name": "每条色彩主调轮换",
+   "how": "排列条目时让相邻两条的主色反差明显（蓝 → 彩 → 金 → 黑白 → 红），避免同色系连在一起导致切换感消失。",
+   "evidence_shots": [
+    5,
+    8,
+    10,
+    11
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "CapCut / 剪映（绿幕抠像、画中画、模板文字）",
+   "可能用了 Instagram Edits 或 TikTok 自带的绿幕功能",
+   "素材图多半来自 Pinterest 等平台，不像 AI 生成"
+  ],
+  "pipeline": "先对镜头录一段连续口播，再在剪辑软件里做抠像，放在 2×2 拼图轨道上方。每条在音乐节拍上替换四图并更新序号和标签文字，开头单独做标题和缩略图浮层。若要改用 AI，可以用图像模型生成每条的四张实例图，主持人依然实拍或用数字人。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "选主题和 10 个条目（同类清单，每条 1–3 个词就能命名），每条准备 4 张风格多样的实例图，统一裁成竖向 9:8 或近似比例的方格",
+  "录主持人口播：正面胸像，纯色或绿幕背景，开头带手势说出钩子句，然后快速念出 10 个条目名",
+  "剪辑开场：原背景出镜 + 三行超粗白色大标题 + 左上方 6 张左右的缩略图预告，时长约 2 秒",
+  "建立网格模板：1080×1920 画布分成 2×2，主持人抠像居中，序号文字层和标签文字层位置锁定",
+  "复制模板 10 次，每次只换 4 张图和两段文字，按音乐节拍切换；第一条约 1.3 秒，其余 0.7–1 秒",
+  "检查相邻条目的色彩反差，必要时调整顺序",
+  "导出 9:16、30fps，总时长控制在 11–13 秒"
+ ],
+ "skill_draft": {
+  "name": "talking-head-grid-listicle",
+  "description": "指导制作\"真人抠像居中 + 四周 2×2 图片网格 + 超大序号标签\"的快节奏清单盘点竖屏短视频，从钩子标题、条目素材、版式模板到卡点节奏全流程覆盖。当用户说\"做一个 10 个技巧盘点视频\"\"四宫格口播模板\"\"绿幕人像加图片拼贴\"\"快速清单类爆款短视频\"\"N 种方法合集\"时使用。",
+  "when_to_use": [
+   "需要在 10–15 秒内展示 5–10 个同类条目（技巧、风格、地点、产品）",
+   "有真人或数字人出镜，想建立个人 IP 和信任感",
+   "每个条目都能找到多张直观图片做证据",
+   "想做收藏型、重播型的高信息密度内容"
+  ],
+  "inputs": [
+   "主题和清单数量 N",
+   "N 个条目名称（每个 1–3 个词）",
+   "每个条目 4 张实例图（或用于生成的描述）",
+   "一段主持人口播视频（或数字人）",
+   "可选：BGM 和节拍点"
+  ],
+  "workflow": [
+   "1. 用一句话确认主题，写钩子标题：'{N}/{N} {形容词} ways to {动作+对象}'",
+   "2. 排列条目顺序：最有视觉冲击的放第 1 和最后一条，相邻条目主色要拉开",
+   "3. 每个条目收集或生成 4 张图，裁成统一方格",
+   "4. 拍或生成主持人口播并抠像，裁成胸像矩形",
+   "5. 搭开场：原背景出镜 + 三行大字标题 + 缩略图预告，约 2 秒",
+   "6. 搭网格模板：2×2 底图、中心抠像、头顶超大序号、胸前标签，位置锁定",
+   "7. 按节拍铺 N 个条目：第一条约 1.3 秒，其余 0.7–1 秒，用硬切整板替换",
+   "8. 按 QA 清单检查后导出 9:16"
+  ],
+  "prompt_templates": [
+   {
+    "name": "开场钩子画面",
+    "template": "9:16 vertical, {presenter_description} medium close-up facing camera in a {room_setting}, raising index finger while talking, soft warm indoor light; small square thumbnails of {topic} examples floating in upper-left area; bottom half large white ultra-bold sans-serif text: small line '{N}/{N} niche ways to' and three big uppercase lines '{TOPIC_PHRASE}'"
+   },
+   {
+    "name": "条目网格底图（单格素材）",
+    "template": "close-up real-life photo of {item_name} applied to {object}, natural daylight, textured detail, social-media style, square crop, {dominant_color} accent"
+   },
+   {
+    "name": "网格版式合成描述",
+    "template": "9:16 collage: full-frame 2x2 grid of four {item_name} example photos; centered cut-out of {presenter_description} chest-up on rectangular backdrop; huge white bold number '{index}' above the head; white bold label '{item_name}' centered below the face; flat, no borders"
+   }
+  ],
+  "qa_checklist": [
+   "前 2 秒是否同时出现了真人、数字承诺标题和预告图",
+   "主持人抠像在每条中的位置、大小是否完全一致",
+   "序号和标签的位置、字体、字号是否全程固定",
+   "每条四张图是否都和标签直接相关，一眼能看出是什么",
+   "切换是否卡在节拍上，后段单条是否压到 1 秒以内",
+   "相邻条目的主色是否有明显差异",
+   "标签和序号白字在亮背景上是否依然可读"
+  ],
+  "pitfalls": [
+   "标签太长（超过 3 个词），0.8 秒内读不完",
+   "网格图片太亮或太花，白字序号看不清；可以加轻微阴影或描边",
+   "主持人抠像太大，挡住四格内容的关键部位",
+   "每条时长不一或不卡拍，节奏感会散",
+   "四张图风格太接近，网格看起来像一张图",
+   "直接搬运他人图片存在版权风险，优先用自拍、授权图或 AI 生成图"
+  ]
+ },
+ "uncertainties": [
+  "帖子标题和文案（Places That Look Unreal / 风景）与画面内容（衣物改造盘点）明显不符，可能是素材标注错误，本卡片以画面为准",
+  "无法听到音频：口播内容、是否有 BGM、切换是否严格卡拍都是推测",
+  "选段只到 11.0 秒，全片 12.54 秒的结尾（可能是 CTA 或回到真人）未知",
+  "主持人和网格图片看起来是实拍或网络素材，不能确认用了任何 AI 生成模型",
+  "抠像用的是绿幕还是 AI 自动抠像无法确定；抠像底部的矩形灰底可能来自原画面裁切"
+ ]
+}

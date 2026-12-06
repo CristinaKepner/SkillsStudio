@@ -1,0 +1,296 @@
+{
+ "title": "吉祥物寻宝·地貌化物：御剑劈石取杖与梯田卷筒形变",
+ "one_line": "品牌吉祥物在多个中国自然地标间御剑、劈石、取宝，并用金色光效和螺旋风暴把地貌“炼化”成产品部件（长杆、脆筒）。它成立的关键在于：每个地标对应一个产品零件，变形由光效动作驱动，每次转化都配一行竖排金字点题。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 21.36,
+  "shot_count": 9,
+  "pace": "高潮段快切，平均约2.4秒一镜，约25次/分钟（全片17.2次/分钟）。0.57秒的速度镜作为节拍点插在2–3.7秒的动作镜之间，形成“长—闪—长”的节奏。"
+ },
+ "hook": "片段一开场即是高速御剑跟拍：吉祥物戴斗笠、披斗篷，乘剑掠过云海石柱林，阳光逆打，剑身反光。紧接着0.57秒的侧面速度线镜头把速度感推到顶点，观众立刻进入“武侠大片”的预期。",
+ "structure": [
+  "御剑穿行（建立速度与地标：石柱云海）",
+  "速度闪切（0.57秒运动模糊）",
+  "挥剑劈崖（火花与金光爆发）",
+  "金光裂纹→长杆破岩冲天（仰角升镜奇观）",
+  "空中翻跃抓取法宝 + 竖排金字点题“乾坤柱·化作长杆”",
+  "场景跳转梯田：螺旋光效完成换装（武侠装→田园背带裤）",
+  "空中旋杖画圆→俯冲插入梯田→梯田卷成风暴漩涡，金字“龙脊梯田·卷成筒身”",
+  "产品部件揭晓：金色网格脆筒悬浮于梯田之上"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 15.63,
+   "end_s": 18.33,
+   "shot_size": "MS",
+   "angle": "略高的后侧跟拍",
+   "camera_move": "跟随前推（FPV式随飞）",
+   "subject_action": "白色圆胖吉祥物戴斗笠与小皇冠、披墨绿斗篷，脚踏长剑在云海石柱林间穿行，剑尖指向前方",
+   "lighting": "侧逆光的暖色夕阳，云雾体积光，石柱迎光面泛暖、背光面偏冷",
+   "transition_in": "cut",
+   "purpose": "建立“御剑”武侠语境和第一个地标（石柱峰林），制造速度与开阔感",
+   "reconstruction_prompt": "3D cartoon mascot, round white snowman body, bamboo conical hat with tiny crown, dark green cape, riding a flying sword through towering sandstone pillar forest above a sea of clouds, camera chasing from behind and slightly above, golden hour backlight, volumetric mist, cinematic, 16:9"
+  },
+  {
+   "idx": 2,
+   "start_s": 18.33,
+   "end_s": 18.9,
+   "shot_size": "MS",
+   "angle": "平视侧面",
+   "camera_move": "横向高速跟拍，背景强运动模糊",
+   "subject_action": "吉祥物侧身飞行，表情专注，斗篷后扬；背景拉成横向速度线",
+   "lighting": "天空漫射光，主体柔和受光",
+   "transition_in": "cut",
+   "purpose": "0.57秒的节奏闪切，强化速度感，并给出角色正面的表情",
+   "reconstruction_prompt": "side tracking shot of a cute round 3D mascot in green hanfu robe and bamboo hat flying fast, holding a sword, background smeared into horizontal motion blur speed lines, blue sky, short dynamic clip"
+  },
+  {
+   "idx": 3,
+   "start_s": 18.9,
+   "end_s": 21.07,
+   "shot_size": "MS",
+   "angle": "平视略仰",
+   "camera_move": "跟随推近，轻微冲击抖动",
+   "subject_action": "吉祥物挥剑斩向陡崖，剑刃与岩面接触处迸发金色火花和火焰环",
+   "lighting": "火花作为强烈的暖色局部主光，与冷色天空形成对比",
+   "transition_in": "cut",
+   "purpose": "动作爆点，引出“劈石取宝”",
+   "reconstruction_prompt": "cute round 3D mascot with bamboo hat and cape slashing a sword into a vertical cliff face, explosion of golden sparks and fiery ring at impact point, misty peaks background, dynamic action, warm-cold contrast"
+  },
+  {
+   "idx": 4,
+   "start_s": 21.07,
+   "end_s": 24.5,
+   "shot_size": "MS→WS",
+   "angle": "由平视转为低角仰拍",
+   "camera_move": "后拉 + 仰角升镜（tilt up / crane up），跟随长杆向上",
+   "subject_action": "岩壁沿剑痕裂开金色熔光裂纹，一根金色长杆从裂缝中升起并冲天而出，顶端爆出星芒；吉祥物悬停一旁仰望",
+   "lighting": "裂纹自发光作为主光，暖金色高光加镜头星芒，背景为蓝天白云",
+   "transition_in": "cut（与上一镜动作连贯，近似无缝衔接）",
+   "purpose": "整段的视觉奇观：地貌中孕育出产品部件，仰角让法宝显得神圣而巨大",
+   "reconstruction_prompt": "granite cliff splitting with glowing molten-gold cracks, a golden staff rising out of the crack and shooting up into the sky with a radiant starburst at its tip, small round mascot floating beside it, camera tilting up from low angle, blue sky, epic reveal"
+  },
+  {
+   "idx": 5,
+   "start_s": 24.5,
+   "end_s": 25.07,
+   "shot_size": "MCU",
+   "angle": "平视",
+   "camera_move": "向上跟随，快速",
+   "subject_action": "吉祥物张开双臂向上跃起，右侧是金色光柱拖影；竖排金字“乾坤柱”出现",
+   "lighting": "右侧金光作为轮廓光，左侧为灰白云雾",
+   "transition_in": "cut",
+   "purpose": "闪切节拍，用于命名法宝",
+   "reconstruction_prompt": "cute round mascot leaping upward with arms raised beside a streak of golden light, misty cliffs behind, vertical golden calligraphy title on right side, motion energy"
+  },
+  {
+   "idx": 6,
+   "start_s": 25.07,
+   "end_s": 27.43,
+   "shot_size": "MS",
+   "angle": "平视",
+   "camera_move": "缓慢跟随，主体在空中翻转",
+   "subject_action": "吉祥物在高空翻身，伸手抓向竖直的金色长杆；竖排字幕扩展为“乾坤柱 / 化作长杆”",
+   "lighting": "明亮的蓝天白云，长杆带金色辉光",
+   "transition_in": "cut",
+   "purpose": "完成“取宝”，用文字说明地标与产品部件的映射关系",
+   "reconstruction_prompt": "cute round 3D mascot in green robe and bamboo hat flipping mid-air and reaching to grab a tall golden staff, bright blue sky with clouds, playful expression, space on right for vertical title"
+  },
+  {
+   "idx": 7,
+   "start_s": 35.17,
+   "end_s": 38.33,
+   "shot_size": "MS",
+   "angle": "平视",
+   "camera_move": "基本静止，轻微推近",
+   "subject_action": "吉祥物手扶金杆站在稻田中；金色螺旋光带环绕全身，服装由武侠斗笠斗篷变为草帽加黄色灯芯绒背带裤",
+   "lighting": "金色午后阳光，背景浅景深虚化梯田与村落",
+   "transition_in": "cut（场景跳转）",
+   "purpose": "换装形变，使角色融入新地标的地域气质",
+   "reconstruction_prompt": "cute round 3D mascot holding a golden staff in a golden rice terrace field, a spiral of glowing golden ribbons swirls around its body and its outfit transforms from green hanfu and bamboo hat into straw hat and yellow corduroy overalls, warm sunlight, shallow depth of field"
+  },
+  {
+   "idx": 8,
+   "start_s": 38.33,
+   "end_s": 42.03,
+   "shot_size": "WS→EWS 航拍",
+   "angle": "由平视转为高角俯拍",
+   "camera_move": "从远景高空转为俯冲下降，跟随长杆插地",
+   "subject_action": "吉祥物在天空中挥杆画出光环，随后俯冲将杆插入梯田中心；落点爆出金光，层层梯田旋转卷成土黄色螺旋风暴漩涡；竖排金字“龙脊梯田 / 卷成筒身”",
+   "lighting": "暖金色斜阳，体积雾，插入点有高亮光源",
+   "transition_in": "cut",
+   "purpose": "核心创意：宏大地貌超现实地卷曲成产品的形体",
+   "reconstruction_prompt": "aerial view of layered golden rice terraces with mountain village, a tiny mascot plunges a golden staff into the center, a bright flash at impact, the terraces start rotating and spiraling into a giant swirling vortex, surreal landscape deformation, golden hour, epic drone shot"
+  },
+  {
+   "idx": 9,
+   "start_s": 42.03,
+   "end_s": 44.73,
+   "shot_size": "MS（产品居中）",
+   "angle": "平视",
+   "camera_move": "静止或缓慢旋转",
+   "subject_action": "金色带菱形网格纹的冰淇淋脆筒悬浮于画面中央，背景为虚化梯田与蓝天",
+   "lighting": "背后柔和光晕，金属感高光",
+   "transition_in": "cut",
+   "purpose": "揭晓结果：地貌已转化为产品实体部件",
+   "reconstruction_prompt": "a golden waffle ice cream cone with diamond lattice pattern floating in the center, soft halo glow behind it, blurred rice terraces and blue sky background, product hero shot, clean composition"
+  }
+ ],
+ "style": {
+  "palette": "金色与暖橙为主导（光效、长杆、梯田、产品），配以天空蓝和吉祥物的白色；角色服装为墨绿（武侠段）和明黄（田园段），随地标切换。",
+  "lighting": "黄金时刻逆光与侧光，体积云雾。关键时刻用自发光的金色光效（裂纹、光柱、螺旋、星芒）作为画面主光，强化神圣感。",
+  "lens_and_texture": "3D动画电影质感（类皮克斯渲染），吉祥物为哑光软胶材质；运动段使用强运动模糊，静态段用浅景深；整体为16:9宽银幕构图。",
+  "graphics_and_text": "左上角常驻“本视频由AI生成”水印；关键节点在右侧出现竖排金色书法字，先给地标或法宝名（乾坤柱、龙脊梯田），再补一行银白色动作说明（化作长杆、卷成筒身），以两列对仗的格式出现。"
+ },
+ "sound_guess": "推测：国风史诗配乐（鼓点加弦乐），劈石、破岩、插地时配有冲击音效和金属嗡鸣，换装时有闪光音效。全程无静音，峰值-1.3 dB，说明有强烈的打击点。是否有旁白无法判断。",
+ "techniques": [
+  {
+   "name": "地标→产品部件的“炼化”映射",
+   "how": "先拆解产品结构（如杆、筒、顶）；为每个部件挑一个形态或质感相近的自然地标（石柱→杆，梯田层纹→网格筒身）；让角色用一个动作（劈、插、旋）触发地貌形变；最后单独用一镜让部件悬浮揭晓。",
+   "evidence_shots": [
+    4,
+    8,
+    9
+   ],
+   "transferable": true
+  },
+  {
+   "name": "仰角升镜破岩奇观",
+   "how": "先做近景劈砍，再让金色裂纹沿剑痕蔓延，宝物从裂缝升起时镜头同步后拉并上仰，最后以蓝天加星芒收尾。可用首尾帧控制：首帧为裂纹岩壁，尾帧为光柱冲天的仰视画面。",
+   "evidence_shots": [
+    3,
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "0.57秒速度闪切做节拍",
+   "how": "在两段2–3.5秒的动作镜之间插入一个约0.5秒的高运动模糊侧跟或跃起镜头，用来对准音乐重拍，制造加速感。",
+   "evidence_shots": [
+    2,
+    5
+   ],
+   "transferable": true
+  },
+  {
+   "name": "螺旋光效换装",
+   "how": "角色基本静止站位，用金色光带螺旋环绕全身遮挡变化过程，光带散去后服装已换成符合新地标的造型；适合用首尾帧（两套服装）生成。",
+   "evidence_shots": [
+    7
+   ],
+   "transferable": true
+  },
+  {
+   "name": "竖排金字双列对仗字幕",
+   "how": "在画面右侧留白，第一列用金色书法写名词（地标或法宝），约1秒后第二列用银白色写动词结果（化作…/卷成…），让观众立刻理解转化逻辑。",
+   "evidence_shots": [
+    5,
+    6,
+    8
+   ],
+   "transferable": true
+  },
+  {
+   "name": "御剑跟拍建立武侠语境",
+   "how": "后侧上方的FPV式跟拍，让角色踏剑穿过地标群，采用逆光云雾，先交代场景再进入动作。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "可灵 Kling（图生视频/首尾帧）",
+   "海螺 Hailuo 或 Vidu（主体参考）",
+   "即梦/Midjourney 等出关键帧图",
+   "剪映 CapCut 合成字幕"
+  ],
+  "pipeline": "先用文生图配合角色参考图做每镜关键帧，保证吉祥物一致；变形镜（破岩、换装、梯田漩涡）用首尾帧图生视频；速度镜可能是短片段截取或加运动模糊；最后在剪映里卡点剪辑，加竖排书法字、水印和配乐音效。",
+  "confidence": "low"
+ },
+ "reproduction_plan": [
+  "确定产品和吉祥物，把产品拆成2–4个可视部件，并写下每个部件的形状关键词。",
+  "为每个部件匹配一个形似的自然或人文地标（如：瀑布→奶油流线，盐湖→白色顶层，竹林→吸管）。",
+  "制作吉祥物角色设定图（三视图），并为每个地标设计一套地域服装。",
+  "每个地标按“穿行→触发动作→地貌形变→命名字幕→部件揭晓”写5–6镜分镜。",
+  "生成关键帧：形变镜分别出首帧（原始地貌）和尾帧（形变或部件出现）。",
+  "用图生视频生成各镜，奇观镜加“camera tilts up / crane up”或“aerial dive”等运镜描述。",
+  "额外生成或截取0.5秒的速度闪切素材，插在动作镜之间对准重拍。",
+  "剪辑：动作镜控制在2–3.7秒，在转化节点加双列竖排金字，结尾让全部部件组装成完整产品。"
+ ],
+ "skill_draft": {
+  "name": "landmark-to-product-morph-quest",
+  "description": "为品牌吉祥物策划并生成“寻宝炼化”式AI短片：角色穿越多个地标，以劈、插、旋等动作把地貌形变为产品部件，配合仰角奇观运镜、速度闪切和竖排书法字幕。当用户说“把景点/地貌变成产品”“吉祥物国风大片”“地标形变广告”“AI赛事作品创意视效”“山河化产品”时使用。",
+  "when_to_use": [
+   "品牌吉祥物的文旅或国风联名广告",
+   "需要把地域元素与产品结构联系起来的创意短片",
+   "AI视频比赛中需要高光奇观镜头",
+   "产品揭晓前需要铺垫的“收集部件”叙事"
+  ],
+  "inputs": [
+   "产品名称及其可拆分的部件清单",
+   "吉祥物参考图（最好为三视图）",
+   "2–4个目标地标或地貌",
+   "风格偏好（国风武侠/田园/科幻等）",
+   "目标时长与画幅"
+  ],
+  "workflow": [
+   "1. 把产品拆为部件，为每个部件写形状和质感关键词。",
+   "2. 为每个部件匹配形似的地标，写出“地标→动作→部件”映射表。",
+   "3. 为每个地标设计吉祥物服装，并规划换装镜。",
+   "4. 每段写5–6镜分镜：穿行、闪切、触发、形变奇观、命名、揭晓。",
+   "5. 生成角色一致的关键帧，形变镜分别出首尾帧。",
+   "6. 用图生视频生成各镜，在奇观镜中写明仰角升镜或航拍俯冲。",
+   "7. 剪辑时动作镜2–3.7秒，闪切约0.5秒，在转化节点加双列竖排金字。",
+   "8. 结尾组装所有部件，揭晓完整产品。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "御剑/穿行跟拍",
+    "template": "3D cartoon {mascot_description} wearing {regional_outfit}, riding {vehicle} through {landmark}, camera chasing from behind and slightly above, golden hour backlight, volumetric mist, cinematic 16:9"
+   },
+   {
+    "name": "触发与破地奇观",
+    "template": "{mascot_description} strikes {landmark_surface} with {tool}, glowing golden cracks spread across it, a {product_part_shape} in shining gold rises out of the crack and shoots into the sky with a starburst, camera pulls back and tilts up from a low angle, blue sky, epic reveal"
+   },
+   {
+    "name": "螺旋光效换装",
+    "template": "{mascot_description} standing in {new_landmark}, a spiral of glowing golden ribbons swirls around its body, its outfit transforms from {outfit_a} into {outfit_b}, warm sunlight, shallow depth of field"
+   },
+   {
+    "name": "地貌卷曲形变",
+    "template": "aerial drone view of {landmark_texture_landscape}, a tiny mascot dives and plants {tool} into the center, bright flash, the {landscape_layers} begin rotating and spiraling into a giant vortex that shapes into {product_part_shape}, surreal, golden hour"
+   },
+   {
+    "name": "部件揭晓",
+    "template": "a golden {product_part} with {surface_pattern} floating at center frame, soft halo behind it, blurred {landmark} and blue sky background, product hero shot"
+   }
+  ],
+  "qa_checklist": [
+   "每个产品部件都能在形状或纹理上找到对应地标的痕迹",
+   "吉祥物外观在各镜中保持一致（比例、五官、配饰）",
+   "每段至少有一个仰角或航拍的大尺度奇观镜",
+   "有约0.5秒的速度闪切夹在动作镜之间",
+   "转化节点有“名词+动作结果”双列字幕",
+   "光效以金色暖光为主光，与蓝天形成冷暖对比",
+   "部件最后单独悬浮揭晓，构图干净"
+  ],
+  "pitfalls": [
+   "地标与部件只是硬贴，缺乏形似，观众看不懂转化逻辑",
+   "形变镜只用文生视频，形变结果不可控，应改用首尾帧",
+   "吉祥物在多镜间走样，未使用参考图或主体锁定",
+   "光效过满导致主体淹没，奇观镜应留出天空负空间",
+   "字幕过长或横排遮挡画面，竖排两列各控制在2–4字",
+   "跨地标跳转缺少过渡，可用光效或换装作为衔接"
+  ]
+ },
+ "uncertainties": [
+  "无法听到音频，配乐类型、音效和是否有旁白均为推测",
+  "具体生成模型及是否使用首尾帧无法从画面确认",
+  "速度镜的运动模糊是生成所得还是后期添加，无法判断",
+  "片段之外的部件（如冰淇淋顶部）及最终组装方式不在所选片段内",
+  "镜头4、6、8中长杆与角色的衔接是否有局部重绘或合成，无法确定"
+ ]
+}

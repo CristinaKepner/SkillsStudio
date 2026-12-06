@@ -1,0 +1,119 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "award-ai-short-film-direction",
+ "version": 1,
+ "distilled_at": "2026-12-06T10:32:27.468Z",
+ "model": "claude-opus-5-5",
+ "sources": [
+  {
+   "title": "吉祥物寻宝·地貌化物：御剑劈石取杖与梯田卷筒形变",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "《脑力外包》转折段：宏观空镜递进与低角度对称正脸施压",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "毛线针织世界·车厢群像调度与驾驶特写收尾",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "雪王闯关：跨游戏画风穿越转场",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "宋时四季·节气章节字版与冷暖对冲蒙太奇",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "饮品原料世界观 + 魔法少女式口味变装（品牌IP动画）",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "甜梦之旅：IP吉祥物童话飞行冒险的开场、穿梭与落版",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "古今反差品牌喜剧：古风空镜变出现代门店 + 特写情绪反转",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "先有甜筒后有经典：道具破局与图纸到实景的形状对仗",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "品牌IP环球冒险：反差特写引爆追逐 + 画框破界/穿云转场换地图",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "雪王闯名画：品牌IP×世界名画的跨维度转场",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "复古橡皮管动画×默片字幕卡×跨次元品牌高光转场",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "品牌吉祥物「被抛弃」情感短剧开场：正反打加三段微表情",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "圆窗穿透式环游长镜",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "独裁者与方阵：单主角对称群控长镜头",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "毛毡微缩平行世界：材质统一＋前景幕布的奇观短片",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "毛毡微距触感叙事：一条拉镜把科学名词变成身体感觉",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "长镜变形：从雪花屏走进童话",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "DV伪纪录片主观视角Jump Scare",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "萌物擦镜转场 + 环球地标蒙太奇",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "首版基于二十张已批准的赛事作品拆解卡归纳，刻意剔除了单作品独有的把戏（具体品牌、具体怪物造型、具体台词），只保留能在任意命题上复用的层次：把「一句话骨架 + 一条运动动词」放在流程最前面，因为二十条作品无一例外都有这个；把一致性从「用参考图」升级为可写的资产包（角色描述块、风格前缀、色板、光向、数字锚点、贯穿道具）；把转场从零散技巧整理成十二型词典，并要求每个转场都必须能指出遮挡物或运动向量；把节奏量化成可直接执行的秒数区间（闪切 0.5–0.9 秒、动作镜 2–4 秒、落点延长 0.5–1 秒、结尾 4–6 秒、切率 8–35 刀/分）；把「先排转场再排镜头」写成硬规则，用来根治素材接不上的常见问题；新增失败处理表，因为拆解记录里反复出现同类翻车（长镜超时形变、圆窗对不齐、形变像硬切）。按评审视角补了「关声可读情绪线」「随机暂停三问」两条自检，并预留署名位而非照抄原作描述。",
+ "files": [
+  "SKILL.md",
+  "references/techniques.md",
+  "references/transitions.md",
+  "references/sources.md",
+  "templates/prompts.json",
+  "templates/shotlist.csv",
+  "references/qa-checklist.md"
+ ]
+}

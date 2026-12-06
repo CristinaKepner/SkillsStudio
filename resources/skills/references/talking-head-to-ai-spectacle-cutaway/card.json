@@ -1,0 +1,304 @@
+{
+ "title": "真人口播 × AI 科幻特技插叙：用\"其实是这样发生的\"引出高概念画面",
+ "one_line": "口播博主用一句转折话术把观众交给一串 1–4 秒的 AI 生成科幻赛车特技镜头，再穿插真实名人采访素材做背书，靠真人到超现实的反差和逐词字幕维持高密度信息流。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 17.23,
+  "shot_count": 9,
+  "pace": "极快：所选片段内 9 个镜头共 17.2 秒，约 31 切/分钟，全片约 19 切/分钟。单镜头多在 1.2–2 秒，只有特技高潮镜头（shot 3）放长到 3.7 秒。"
+ },
+ "hook": "片段开头是真人主持人面对镜头说\"So here's what actually happend\"，同时上下两行大字幕出现（上行无衬线、下行斜体衬线）。这是一句悬念式转折，1.5 秒内就切到俯拍黑夜中悬空赛道上的白色概念车。真人画面到超现实画面的瞬间反差，就是留住观众的钩子。",
+ "structure": [
+  "转折口播钩子（真人，\"其实是这样发生的\"）",
+  "建立场景（俯拍悬空赛道上的概念车）",
+  "高潮特技（翻车、推进器点火、空中矫正）",
+  "落地确认（烟雾中安全着陆）",
+  "二次升级（跳过半挂卡车，倒飞越过车队）",
+  "真实背书（名人红毯和后台采访，字幕提到 flying cars）",
+  "概念具象化（低角度仰拍，飞车多股推进器喷射烟柱越过人群）"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 28.27,
+   "end_s": 29.8,
+   "shot_size": "MS",
+   "angle": "平视",
+   "camera_move": "手持轻微推近",
+   "subject_action": "身穿红白赛车夹克的男主持人站在明亮挑高客厅中对镜讲话，手势强调。字幕为两行大字，第二行用斜体衬线体",
+   "lighting": "大落地窗自然光，室内高调，色温中性偏暖",
+   "transition_in": "open",
+   "purpose": "真人口播转折钩子，把叙事从铺垫转向\"真相揭晓\"",
+   "reconstruction_prompt": "Vertical 9:16 medium shot, a young male presenter in a red and white racing jacket stands in a bright luxurious living room with tall floor-to-ceiling windows, speaking directly to camera with hand gestures, slight handheld push-in, natural daylight, shallow depth of field"
+  },
+  {
+   "idx": 2,
+   "start_s": 29.8,
+   "end_s": 31.8,
+   "shot_size": "WS",
+   "angle": "正俯拍（overhead）",
+   "camera_move": "缓慢跟随下移",
+   "subject_action": "白色未来感轿车沿弯曲的高架悬空赛道行驶，赛道边缘亮着红色灯带，下方是钢结构桁架，四周纯黑",
+   "lighting": "黑夜，车顶有局部顶光，红色边缘灯，高反差",
+   "transition_in": "硬切（配快速音效，推测）",
+   "purpose": "建立超现实场景，抛出\"赛道尽头\"的悬念",
+   "reconstruction_prompt": "Overhead top-down shot at night, a sleek white futuristic car drives along a narrow curved elevated track suspended on steel trusses, red LED strips along the track edges, pitch black surroundings, cinematic CGI, high contrast, vertical 9:16"
+  },
+  {
+   "idx": 3,
+   "start_s": 31.8,
+   "end_s": 35.5,
+   "shot_size": "MS→MCU",
+   "angle": "高角度俯拍",
+   "camera_move": "跟随车辆翻转的高速运镜，略带旋转",
+   "subject_action": "车冲出赛道边缘后侧翻，车底推进器喷出蓝色气流，车身在空中摆正并悬停前推",
+   "lighting": "冷色逆光，车灯和推进器的青蓝光为主光，背景全黑",
+   "transition_in": "硬切",
+   "purpose": "整段高潮，给出最强的视觉冲击，镜头时长也最长",
+   "reconstruction_prompt": "High-angle tracking shot, a white futuristic car flips off the edge of an elevated track into darkness, blue thruster jets ignite from its underside and stabilize it mid-air, camera follows the rotation, cold cyan backlight, black void, high-speed cinematic CGI, vertical 9:16"
+  },
+  {
+   "idx": 4,
+   "start_s": 35.5,
+   "end_s": 36.9,
+   "shot_size": "WS",
+   "angle": "高角度",
+   "camera_move": "快速下摇跟随落点",
+   "subject_action": "车辆落到夜间停车场或试车场地面，扬起大片白烟",
+   "lighting": "远处体育场式泛光灯，红色光带，地面偏暗灰",
+   "transition_in": "硬切",
+   "purpose": "给观众一个\"安全落地\"的确认，再引出下一次升级",
+   "reconstruction_prompt": "High-angle wide shot at night, a white car lands hard on a dark test track surrounded by thick white smoke, stadium floodlights and red light streaks in the background, motion blur, cinematic, vertical 9:16"
+  },
+  {
+   "idx": 5,
+   "start_s": 36.9,
+   "end_s": 38.53,
+   "shot_size": "WS",
+   "angle": "低角度，顺着路面中线",
+   "camera_move": "静止或轻推，主体带运动模糊",
+   "subject_action": "车辆腾空跃过横停的半挂卡车，烟雾弥漫，地面白色中线引导视线",
+   "lighting": "顶部强白泛光灯逆光，冷青色，雾气中有体积光",
+   "transition_in": "硬切",
+   "purpose": "特技升级，第二次跳跃",
+   "reconstruction_prompt": "Low angle centered on a white road line at night, a futuristic car leaps over a parked semi truck, smoke and haze, strong overhead floodlight backlighting, motion blur, cold teal tones, cinematic CGI, vertical 9:16"
+  },
+  {
+   "idx": 6,
+   "start_s": 38.53,
+   "end_s": 39.7,
+   "shot_size": "WS",
+   "angle": "平视略仰",
+   "camera_move": "横移，移轴式浅景深",
+   "subject_action": "车辆倒置飞行，车底两股蓝色火焰向上喷，越过电线杆、白色电动卡车和一排车队",
+   "lighting": "黑夜，蓝焰和车尾红灯是主要光源，前景虚化",
+   "transition_in": "硬切",
+   "purpose": "段落收尾，用荒诞的倒飞画面配品牌字幕",
+   "reconstruction_prompt": "Night scene, a white car flies upside down with blue flame thrusters over power lines and a row of parked vehicles including a white electric semi truck, tilt-shift shallow focus, red taillights bokeh in foreground, cinematic, vertical 9:16"
+  },
+  {
+   "idx": 7,
+   "start_s": 53.2,
+   "end_s": 54.87,
+   "shot_size": "MS/FS",
+   "angle": "平视",
+   "camera_move": "手持，前景有相机闪光灯遮挡",
+   "subject_action": "一位穿燕尾服的男士站在颁奖活动背景板前的红毯上转身摆姿势，前景是摄影师的闪光灯",
+   "lighting": "活动现场闪光灯，背景板偏冷紫，红毯饱和",
+   "transition_in": "硬切",
+   "purpose": "插入真实新闻素材做背书，把科幻论点和现实人物挂钩",
+   "reconstruction_prompt": "Handheld vertical shot of a man in a black tuxedo posing on a red carpet in front of an award event step-and-repeat backdrop, photographer flash unit in the foreground, press event atmosphere, 9:16"
+  },
+  {
+   "idx": 8,
+   "start_s": 54.87,
+   "end_s": 56.43,
+   "shot_size": "CU",
+   "angle": "平视略低",
+   "camera_move": "手持",
+   "subject_action": "同一人物在后台被媒体采访时大笑，左下有带台标的话筒，右侧有人用手机竖屏拍摄",
+   "lighting": "后台暖色杂光，自然生活感",
+   "transition_in": "硬切",
+   "purpose": "用真人情绪特写增强可信度，字幕抛出\"flying cars\"关键词",
+   "reconstruction_prompt": "Handheld close-up of a smiling man in a tuxedo and bow tie being interviewed backstage, a news microphone in lower left, a phone recording him in the right foreground, warm mixed lighting, documentary feel, vertical 9:16"
+  },
+  {
+   "idx": 9,
+   "start_s": 56.43,
+   "end_s": 59,
+   "shot_size": "WS",
+   "angle": "大仰角低机位",
+   "camera_move": "缓慢推近或上摇",
+   "subject_action": "白色轿车悬在头顶，车底多股推进器向下喷出白色烟柱，前景下方是一位坐着的观众剪影",
+   "lighting": "冷蓝逆光穿过烟柱，暗背景，高反差",
+   "transition_in": "硬切（从真人采访直接切入）",
+   "purpose": "把抽象论点具象化，真实到超现实的反差落点",
+   "reconstruction_prompt": "Extreme low-angle shot looking up at a white sports car hovering overhead with multiple thrusters blasting columns of white smoke downward, a seated spectator silhouette in the lower foreground, cold blue backlight, dark background, epic cinematic CGI, vertical 9:16"
+  }
+ ],
+ "style": {
+  "palette": "真人段落是明亮的自然高调色，AI 特技段落是黑底、白车、青蓝推进器光，再加红色点缀（赛道灯带、尾灯）。冷暖反差很强，红白主色在主持人夹克和赛道之间形成呼应。",
+  "lighting": "AI 镜头统一用夜景、冷色逆光、体积雾和泛光灯，车灯和推进器自身发光作为主光。真人镜头用自然光或活动现场光。",
+  "lens_and_texture": "AI 镜头模拟高速摄影，带运动模糊、移轴浅景深和烟雾颗粒，有电影 CGI 质感。真人素材是手机或手持纪实质感，会出现前景遮挡物（闪光灯、话筒、手机）。",
+  "graphics_and_text": "逐词或逐短语弹出的字幕，白色无衬线字放在半透明深灰圆角底框里，位于画面中下部，每次只显示 2–3 个词。转折句会改成两行大字幕，上行无衬线、下行斜体衬线，作为强调样式。没有其他贴纸或特效包装。"
+ },
+ "sound_guess": "推测：全程有旁白口播（音频无静音，平均 -16.8 dB，峰值 -0.7 dB，响度偏高，像压过限的短视频混音），并配有节奏型电子背景乐。切到 AI 特技时很可能叠加了 whoosh、推进器轰鸣、落地冲击等音效。名人采访段可能保留了原声片段或被旁白覆盖。以上均为猜测，无法听到。",
+ "techniques": [
+  {
+   "name": "转折话术切超现实",
+   "how": "让真人口播用一句悬念转折收尾（如\"其实是这样发生的\"\"接下来才是重点\"），并给这一句换强调字幕样式。话音一落立刻硬切到 AI 生成的高概念画面，用 whoosh 音效填补切点。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "特技三连升级",
+   "how": "把一个奇观动作拆成 4–5 个 1–2 秒的镜头：建立、危机（翻车或坠落）、矫正（推进器点火）、落地、再升级（跳更大的障碍、倒飞）。只让高潮镜头放长到约 3–4 秒，其余都短切。每个镜头换一个机位（俯拍、高角度、低机位、横移），保持新鲜感。",
+   "evidence_shots": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "transferable": true
+  },
+  {
+   "name": "统一的 AI 视觉语法",
+   "how": "所有 AI 镜头锁定同一套设定：黑夜、白色主体、青蓝推进光、红色点缀灯、烟雾、泛光灯逆光。同一主体的外观描述在每条提示词里逐字复用，保证连续性。",
+   "evidence_shots": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    9
+   ],
+   "transferable": true
+  },
+  {
+   "name": "真实素材背书加概念具象化",
+   "how": "在提出论点时插入 1–2 个真实新闻或采访镜头（手持、有话筒和手机前景，带纪实感），字幕落在关键词上。下一镜立刻接 AI 画面，把这个关键词视觉化（例如\"会飞的车\"就给一个仰拍喷射烟柱的镜头）。",
+   "evidence_shots": [
+    7,
+    8,
+    9
+   ],
+   "transferable": true
+  },
+  {
+   "name": "逐词弹出字幕",
+   "how": "字幕每次只显示 2–3 个词，用白字加半透明圆角深底，放在中下部安全区。关键转折句改成两行混排字体（无衬线加斜体衬线）。",
+   "evidence_shots": [
+    1,
+    3,
+    6,
+    8
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Google Veo 3 或 Kling 2.x（AI 车辆特技镜头）",
+   "Sora / Runway Gen-4（备选）",
+   "Midjourney 或 Flux（关键帧，可能用于图生视频）",
+   "CapCut（剪辑与自动逐词字幕）"
+  ],
+  "pipeline": "推测流程：先写旁白脚本并拍摄真人口播。按脚本逐句列出需要的超现实画面，每个画面先用文生图做出统一风格的关键帧（同一辆白色概念车、夜景、冷光），再用图生视频生成 3–8 秒片段，只截取其中最动感的 1–2 秒。名人镜头是网络上的真实新闻素材。最后在 CapCut 里按旁白卡点剪辑，加自动逐词字幕、强调字体和音效。",
+  "confidence": "low"
+ },
+ "reproduction_plan": [
+  "选一个带反常识论点的科技或趋势话题，写 60–120 秒旁白。在每个论点处标出\"可视化奇观\"节点。",
+  "拍真人口播。服装颜色要和后面 AI 画面的点缀色呼应（例如红白）。转折句单独录一条干净的 take。",
+  "为 AI 段落定一份视觉圣经：时间（夜晚）、主体外观（一句话固定描述）、主光色（青蓝）、点缀色（红）、氛围（烟雾、泛光灯）。",
+  "把奇观拆成 5 步动作链：建立、危机、矫正、落地、升级。每步指定不同机位（俯拍、高角度跟随、低机位、横移移轴、大仰角）。",
+  "用文生图生成每步的关键帧，再用图生视频生成片段，每个片段只保留最强的 1–2 秒，高潮镜头保留 3–4 秒。",
+  "准备 1–2 段可合法使用的真实采访或新闻素材作为背书。也可以换成自拍街采，或用 AI 生成泛化的\"记者采访\"镜头，不要伪造真实人物发言。",
+  "剪辑：转折句后硬切进 AI 段，用 whoosh 或冲击音效卡切点，整体约 25–30 切/分钟。",
+  "加逐词字幕（白字、半透明圆角底），转折句用两行混排强调字体。整体响度做到 -14 LUFS 左右。",
+  "检查前 2 秒是否有清晰的转折钩子，并确认 AI 镜头之间主体外观一致。"
+ ],
+ "skill_draft": {
+  "name": "talking-head-to-ai-spectacle-cutaway",
+  "description": "该技能把真人口播讲解与 AI 生成的超现实奇观镜头交替剪辑：先用一句转折话术引出，再接 1–2 秒一切的特技动作链，必要时插入真实素材背书，最后用逐词字幕包装。适用于用户提到\"口播+AI 特效\"\"科技解说爆款\"\"把论点可视化\"\"做那种真人讲完突然切科幻画面的视频\"\"学爆款结构和钩子\"等情况。",
+  "when_to_use": [
+   "科技、汽车、AI 工具、未来趋势类的口播解说需要视觉冲击时",
+   "论点抽象，需要用夸张画面把它具象化时",
+   "想把一段平淡的口播改造成高完播率竖屏短视频时",
+   "用户想复刻\"真人讲述到 CGI 奇观\"的反差结构时"
+  ],
+  "inputs": [
+   "话题和旁白脚本（或要点）",
+   "真人口播素材，或可用的主持人形象",
+   "奇观主体（如 {主体}：概念车、无人机、机器人）及其一句话外观描述",
+   "主色、点缀色偏好",
+   "可选：有授权的真实新闻或采访素材"
+  ],
+  "workflow": [
+   "1. 通读脚本，找出 1 个转折句和 2–3 个需要可视化的论点。",
+   "2. 为转折句设计强调字幕（两行混排字体），确认它后面直接接 AI 段。",
+   "3. 定视觉圣经：时间段、主体固定描述、主光色、点缀色、氛围元素。",
+   "4. 把每个奇观拆成动作链（建立、危机、矫正、落地、升级），为每步分配不同机位。",
+   "5. 用关键帧模板生成每步首帧，再用图生视频模板生成片段，每段截取 1–2 秒，高潮段截 3–4 秒。",
+   "6. 如有背书素材，放在论点关键词之前，下一镜接具象化的 AI 画面。",
+   "7. 按旁白卡点硬切，加 whoosh、冲击、推进器等音效，切速约每分钟 25–30 刀。",
+   "8. 加逐词字幕，白字配半透明圆角底，放在中下部。",
+   "9. 按 QA 清单自检后导出 9:16 成片。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "视觉圣经（复用前缀）",
+    "template": "Vertical 9:16, cinematic CGI, {时间段} setting, {主体固定描述}, {主光色} backlight with {点缀色} accent lights, haze and smoke, high contrast, motion blur, high-speed camera feel"
+   },
+   {
+    "name": "建立镜头",
+    "template": "{视觉圣经前缀}. Overhead top-down shot of {主体} moving along {超现实场景}, surrounded by darkness, slow tracking"
+   },
+   {
+    "name": "危机与矫正高潮镜头",
+    "template": "{视觉圣经前缀}. High-angle tracking shot, {主体} {危机动作} then {矫正机制} activates and stabilizes it mid-air, camera follows the rotation, {主光色} glow from {发光部件}"
+   },
+   {
+    "name": "升级镜头",
+    "template": "{视觉圣经前缀}. Low angle centered on {地面引导线}, {主体} leaps over {更大的障碍物}, floodlight backlighting, smoke, motion blur"
+   },
+   {
+    "name": "概念具象化仰拍",
+    "template": "{视觉圣经前缀}. Extreme low-angle shot looking up at {主体} hovering overhead, {多个发光部件} blasting columns of {烟雾颜色} smoke downward, silhouette of {前景人物} in lower foreground, epic scale"
+   },
+   {
+    "name": "真人口播转折",
+    "template": "Vertical 9:16 medium shot, a presenter wearing {与点缀色呼应的服装} in {明亮场景}, speaking to camera with an emphatic gesture, slight handheld push-in, natural daylight"
+   }
+  ],
+  "qa_checklist": [
+   "转折句是否在真人镜头中说出，并在 1–2 秒内切到 AI 奇观？",
+   "AI 镜头之间主体外观、主光色和点缀色是否一致？",
+   "动作链是否有明确的升级（第二次比第一次更夸张）？",
+   "除高潮镜头外，单镜头是否都控制在约 2 秒以内？",
+   "相邻镜头的机位是否都不同（俯拍、高角度、低机位、横移、仰拍）？",
+   "字幕是否逐词弹出、不遮挡主体，转折句是否用了强调样式？",
+   "真实素材是否有授权，是否避免伪造真实人物的言论？",
+   "真人画面与 AI 画面是否形成明显的明暗、冷暖反差？"
+  ],
+  "pitfalls": [
+   "AI 片段保留太长，生成模型的瑕疵（变形、穿模）会暴露，只截最好的 1–2 秒。",
+   "每个镜头的主体描述不一致，导致车型或外观跳变。",
+   "没有转折句就硬切到奇观，观众会失去叙事线。",
+   "滥用真实名人素材或用 AI 伪造其发言，会有版权和肖像风险。",
+   "字幕太长或位置太低，被平台 UI 遮挡。",
+   "全片所有镜头都一样快，没有高潮镜头的呼吸点，节奏就会显得平。"
+  ]
+ },
+ "uncertainties": [
+  "无法听到音频：旁白内容、音乐风格、音效是否存在都只是推测。",
+  "无法确定 AI 镜头所用模型，也无法确定是文生视频还是图生视频。",
+  "无法确定名人采访段是原声还是被旁白覆盖，也无法确定该素材的来源与授权。",
+  "无法确定 shot 1→2 的转场是纯硬切还是带有快速模糊或闪白。",
+  "只分析了筛选出的约 17 秒片段，全片的开头钩子和结尾 CTA 结构未知。",
+  "帖子文案称是 AI tools explainer with screen demonstrations，但所选片段里没有屏幕演示，这部分内容未覆盖。"
+ ]
+}

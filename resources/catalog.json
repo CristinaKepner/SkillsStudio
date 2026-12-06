@@ -1,6 +1,6 @@
 {
   "schema": "sslab.catalog/1",
-  "built": "2026-12-04",
+  "built": "2026-12-06",
   "packs": [
     {
       "id": "craft",
@@ -42,6 +42,27 @@
       "title": {
         "zh": "导演手册（149 条规则）",
         "en": "Director playbook (149 rules)"
+      }
+    },
+    {
+      "id": "references",
+      "title": {
+        "zh": "逆向样例（40 条）",
+        "en": "Reverse-engineered examples (40)"
+      }
+    },
+    {
+      "id": "distilled",
+      "title": {
+        "zh": "批量蒸馏（3 个）",
+        "en": "Distilled from batches (3)"
+      }
+    },
+    {
+      "id": "director",
+      "title": {
+        "zh": "导演技能（149 条，可单独安装）",
+        "en": "Director skills (149, install one at a time)"
       }
     }
   ],
@@ -287,6 +308,1923 @@
       "path": "skills/playbook/director-playbook",
       "description": "AI 视频导演手册：149 条按七个维度（流程骨架、导演方法、视觉风格、题材形式、工种方法、检查门禁、特效模板）组织的生成式影视规则。规划或审查任何 AI 视频（广告、短剧、vlog、MV、解释片）时使用：先按需求选维度，再读对应 references 文件。 A 149-rule playbook for planning and reviewing AI-generated video, organised by workflow, director method, visual style, genre, craft role, QA gate and effect template.",
       "files": 8
+    },
+    {
+      "id": "animated-horror-turn-sequence",
+      "pack": "references",
+      "name": "animated-horror-turn-sequence",
+      "path": "skills/references/animated-horror-turn-sequence",
+      "description": "卡通恐怖喜剧的「黑屏突袭 + 蓄力反击 + 全景收束」段落（逆向自一条AI 叙事短片）：一部 2D 卡通风格的 AI 恐怖喜剧短片，三段高光都把恐怖惯例压缩成几个镜头：远景铺危险后黑屏突袭，再硬切尖叫做情绪对冲；特写蓄力、魔法变色后反击；最后用全景落幅收束危机。它好看的原因是节奏控制和色彩对比。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-films"
+    },
+    {
+      "id": "emotional-pullback-and-object-reaction",
+      "pack": "references",
+      "name": "emotional-pullback-and-object-reaction",
+      "path": "skills/references/emotional-pullback-and-object-reaction",
+      "description": "《BESA》高光段落拆解：后拉孤立、门外台词触发坠物、参数UI快切CTA（逆向自一条AI 叙事短片）：一部 2.33:1 的 AI 民俗悲剧短片，高光段落靠三招成立：后拉镜头与人物仰天哭喊同步，把绝望放大成孤立；门外一句台词引出室内落地烛台的慢镜特写，用物件代替反应脸来制造悬念；结尾用参数 UI 卡片接快切动作镜头完成平台 CTA。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-films"
+    },
+    {
+      "id": "cinematic-visual-storytelling-beats",
+      "pack": "references",
+      "name": "cinematic-visual-storytelling-beats",
+      "path": "skills/references/cinematic-visual-storytelling-beats",
+      "description": "《Count of Three》精华段落:门缝压迫、微观温情与逆光狩猎的叙事镜头语言（逆向自一条AI 叙事短片）：这是一部宽银幕 AI 叙事短片。选出的三段都用画面讲故事:门缝框架加黑屏制造命运悬念,分面包的手部特写接夕阳大树远景形成温情与苍凉的对比,过肩逆光晨雾的狩猎镜头在唯美里藏着张力,全程不靠对白推进情绪。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-films"
+    },
+    {
+      "id": "anthro-action-impact-montage",
+      "pack": "references",
+      "name": "anthro-action-impact-montage",
+      "path": "skills/references/anthro-action-impact-montage",
+      "description": "拟人动物史诗冒险：疑虑→利落动作→力量悬殊的受击反馈（逆向自一条AI 叙事短片）：一部 AI 生成的拟人兔子远征叙事短片，选段把“角色疑虑的特写”直接切到弹射、滑索的快节奏动作链，再用微距特写和击飞翻滚表现兔子与远古巨龟之间悬殊的力量差，用写实毛发质感和电影级布光撑起童话题材的史诗感。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-films"
+    },
+    {
+      "id": "symbolic-field-emotion-shots",
+      "pack": "references",
+      "name": "symbolic-field-emotion-shots",
+      "path": "skills/references/symbolic-field-emotion-shots",
+      "description": "《信落之处》：前景遮挡揭示与漫天信件的情绪具象化（逆向自一条AI 叙事短片）：这是一部以孩子主观视角讲述丧亲之痛的 AI 叙事短片。它好看的原因有三点：用对称双棺作前景画框揭示孤儿，用铺满草地、漫天飘落的信件把看不见的思念和失落变成可拍的画面，并在同一场景里让孩子的情绪从惊喜翻成崩溃。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-films"
+    },
+    {
+      "id": "talking-head-layered-typography-cards",
+      "pack": "references",
+      "name": "talking-head-layered-typography-cards",
+      "path": "skills/references/talking-head-layered-typography-cards",
+      "description": "口播+上方留白动态色彩排版：配色推荐短视频包装（逆向自一条爆款短视频）：一条近乎一镜到底的床上口播，把画面上半部的空墙当作“杂志版面”，随讲解节奏逐层叠加大号色名字体、第二色手写体、贴纸和换天背景，用不断变化的图形替代剪辑，维持注意力。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "numbered-style-list-overlay",
+      "pack": "references",
+      "name": "numbered-style-list-overlay",
+      "path": "skills/references/numbered-style-list-overlay",
+      "description": "清单填充式风格图鉴（逆向自一条爆款短视频）：真人讲解配上左上角逐条填写的编号清单和右上角同步换图的画中画卡片，把一份「20 条风格大全」讲得像进度条一样，让人忍不住看到最后一条。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "dark-monologue-kinetic-captions",
+      "pack": "references",
+      "name": "dark-monologue-kinetic-captions",
+      "path": "skills/references/dark-monologue-kinetic-captions",
+      "description": "暗光口播 + 重音同步动态字幕（励志独白包装）（逆向自一条爆款短视频）：单机位暗光直视镜头的励志独白，以画面左侧留白处逐词弹出的极简白色字幕卡住语音重音，再以黑场收尾，用最低制作成本营造“深夜真心话”的亲密感与感染力。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "snap-cut-kinetic-caption-talking-head",
+      "pack": "references",
+      "name": "snap-cut-kinetic-caption-talking-head",
+      "path": "skills/references/snap-cut-kinetic-caption-talking-head",
+      "description": "单人坐姿口播·打响指切调色+动态单词字幕（逆向自一条爆款短视频）：极简影棚里的单人坐姿口播，靠打响指时的动作匹配剪辑把暖色彩色切成黑白，再配合跟语速逐词跳出、色彩强烈的动态排版字幕，让原本静态的说话镜头有了节奏和观点上的转折。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "talking-head-broll-word-caption-hook",
+      "pack": "references",
+      "name": "talking-head-broll-word-caption-hook",
+      "path": "skills/references/talking-head-broll-word-caption-hook",
+      "description": "自拍痛点口播 + 逐词大字幕 + 多机位B-roll快切钩子（逆向自一条爆款短视频）：创作者用一句“如果你自己拍自己……”式的痛点台词开场，画面每1–2秒切一个机位：口播、俯拍、手机屏幕特写、过肩、全景交替出现，每个镜头只配一个居中的大号单词字幕，前3秒就把问题情境立住。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "greenscreen-cutaway-explainer",
+      "pack": "references",
+      "name": "greenscreen-cutaway-explainer",
+      "path": "skills/references/greenscreen-cutaway-explainer",
+      "description": "绿幕口播 + 3D剖面动画的原理拆解包装（逆向自一条爆款短视频）：真人绿幕抠像固定在画面左下角持续口播，背景按“传统现状实拍 → 3D等轴测剖面 → 推近到内部细节 → 理想成品美景”的顺序快速切换，配合逐词黄色字幕，把一个技术原理压缩到15秒里讲清楚并完成叙事转折。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "countdown-split-tutorial-hook",
+      "pack": "references",
+      "name": "countdown-split-tutorial-hook",
+      "path": "skills/references/countdown-split-tutorial-hook",
+      "description": "真人夸张口播 + 倒计时进度条 + AI 样片混剪的教程开场（逆向自一条爆款短视频）：这是一条 AI 工具教程短视频的开场：真人夸张口播配合红色衬线单词字幕抛出悬念，再切到上片下人的分屏模板，用“TUTORIAL IN Xs”倒计时进度条和风格化 AI 样片吊住观众，最后接故障转场进入软件界面实操；有效之处在于把等待时间可视化，并先展示成果、后讲方法。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "talking-head-to-ai-spectacle-cutaway",
+      "pack": "references",
+      "name": "talking-head-to-ai-spectacle-cutaway",
+      "path": "skills/references/talking-head-to-ai-spectacle-cutaway",
+      "description": "真人口播 × AI 科幻特技插叙：用\"其实是这样发生的\"引出高概念画面（逆向自一条爆款短视频）：口播博主用一句转折话术把观众交给一串 1–4 秒的 AI 生成科幻赛车特技镜头，再穿插真实名人采访素材做背书，靠真人到超现实的反差和逐词字幕维持高密度信息流。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "countdown-list-talking-head",
+      "pack": "references",
+      "name": "countdown-list-talking-head",
+      "path": "skills/references/countdown-list-talking-head",
+      "description": "清单体口播：标题压顶+编号跳剪（逆向自一条爆款短视频）：一个固定机位的口播视频，用顶部常驻白色大标题、不断递增的编号（#3、#7）和胸口逐句替换的字幕，把“10条干货”压缩成高密度、几乎无剪辑点却极快的15秒短视频。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "voiceover-matched-texture-montage",
+      "pack": "references",
+      "name": "voiceover-matched-texture-montage",
+      "path": "skills/references/voiceover-matched-texture-montage",
+      "description": "自嘲清单式音画对位混剪（逆向自一条爆款短视频）：一段创作者自我怀疑式的吐槽独白，每句瑕疵都精准配上一个质感迥异的作品画面，并在说到“文字”时直接把画面变成文字。音画逐句互文加上材质混剪，把焦虑清单剪成了有节奏、有笑点的蒙太奇。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "talking-head-grid-listicle",
+      "pack": "references",
+      "name": "talking-head-grid-listicle",
+      "path": "skills/references/talking-head-grid-listicle",
+      "description": "真人抠像居中 + 四宫格卡点盘点（10/10 清单模板）（逆向自一条爆款短视频）：真人口播抠像固定在画面中心，四周 2×2 图片网格随编号约每 0.7–1 秒整体替换，配超大序号和短标签，把\"10 个技巧\"压缩进 11 秒，信息密度高，结构一眼看懂。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "multi-angle-talking-head-hook",
+      "pack": "references",
+      "name": "multi-angle-talking-head-hook",
+      "path": "skills/references/multi-angle-talking-head-hook",
+      "description": "多机位口播钩子：前景框架对比 + 俯拍系列标题卡（逆向自一条爆款短视频）：一条居家口播短视频，先用书本做前景框架、再切到无前景的平淡画面做“前后对比”，接着用正俯拍叠加“系列第N集”衬线标题、高角度镜头配“收藏本视频”，靠机位快速变化和逐词大字幕撑起单人口播。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "split-screen-proof-hook-explainer",
+      "pack": "references",
+      "name": "split-screen-proof-hook-explainer",
+      "path": "skills/references/split-screen-proof-hook-explainer",
+      "description": "分屏数据钩子+白底 UI 推焦揭秘：爆款解说包装（逆向自一条爆款短视频）：这是一条“用 0 成本复刻高收益频道”的口播解说短视频，靠上下分屏（数据证据+真人口播）、中线反差大标题和逐词字幕抓住开头，再切到全屏白底 UI 推焦和素材卡片蒙太奇，用揭秘感推进转折。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "kinetic-caption-mirror-hook",
+      "pack": "references",
+      "name": "kinetic-caption-mirror-hook",
+      "path": "skills/references/kinetic-caption-mirror-hook",
+      "description": "生存倒计时排版：风景空镜＋逐词字幕的反转钩子（逆向自一条爆款短视频）：用一句残酷的算术（你还剩多少天）配上黑体巨字砸在宁静的高山空镜上，中段用火车窗与徒步空镜把一个词一个词地念完，最后一帧回到开场同机位、字体变白变小，把恐吓翻成温柔的召唤。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "kinetic-keyword-hook-talking-head",
+      "pack": "references",
+      "name": "kinetic-keyword-hook-talking-head",
+      "path": "skills/references/kinetic-keyword-hook-talking-head",
+      "description": "关键词大字卡轰炸钩子 + 逐词字幕口播收尾（逆向自一条爆款短视频）：一条真人口播加动态大字包装的励志短视频：开头用关键词大字卡、代码雨和手机 UI 贴图高频轮换，抢住注意力；结尾回到手持迷你麦的直视口播，配逐词弹出字幕，收成走心的说服。",
+      "files": 2,
+      "installable": true,
+      "dataset": "higgsfield-presets"
+    },
+    {
+      "id": "game-style-hopping-montage",
+      "pack": "references",
+      "name": "game-style-hopping-montage",
+      "path": "skills/references/game-style-hopping-montage",
+      "description": "雪王闯关：跨游戏画风穿越转场（逆向自一条赛事作品）：品牌吉祥物从现实电脑屏幕“掉进”游戏，依次穿越复古像素平台跳跃、2D像素沙盒、写实暗黑魂系、开放世界都市与方块世界等画风；每次换风格都用游戏内动作（钻水管、挖洞、跌落、腾空坠落）作为转场。观众不断获得“下一关是什么”的新鲜感，这是整片成立的关键。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "landmark-to-product-morph-quest",
+      "pack": "references",
+      "name": "landmark-to-product-morph-quest",
+      "path": "skills/references/landmark-to-product-morph-quest",
+      "description": "吉祥物寻宝·地貌化物：御剑劈石取杖与梯田卷筒形变（逆向自一条赛事作品）：品牌吉祥物在多个中国自然地标间御剑、劈石、取宝，并用金色光效和螺旋风暴把地貌“炼化”成产品部件（长杆、脆筒）。它成立的关键在于：每个地标对应一个产品零件，变形由光效动作驱动，每次转化都配一行竖排金字点题。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "mascot-landmark-morph-journey",
+      "pack": "references",
+      "name": "mascot-landmark-morph-journey",
+      "path": "skills/references/mascot-landmark-morph-journey",
+      "description": "雪王闯名画：品牌IP×世界名画的跨维度转场（逆向自一条赛事作品）：一支品牌吉祥物穿越名画与地标的AI短片：用发光粒子引导视线进入画作、漩涡变焦跨维度转场、利用形似物（火炬→冰淇淋）做形变，最后在名画名场面里替换角色并用眨眼收尾，把品牌产品自然嵌进人人认识的文化符号里。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "chapter-card-warm-cold-montage",
+      "pack": "references",
+      "name": "chapter-card-warm-cold-montage",
+      "path": "skills/references/chapter-card-warm-cold-montage",
+      "description": "宋时四季·节气章节字版与冷暖对冲蒙太奇（逆向自一条赛事作品）：一部 AI 生成的中式古风四季短片：每个季节用一张宋式生活场景画面讲述，季节转换处用动态收拢的宽银幕黑边加居中节气单字作章节卡，再用暖秋直切冷冬的强烈色温反差完成转场，让叙事节奏和古典意境同时成立。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "retro-modern-brand-comedy-reversal",
+      "pack": "references",
+      "name": "retro-modern-brand-comedy-reversal",
+      "path": "skills/references/retro-modern-brand-comedy-reversal",
+      "description": "古今反差品牌喜剧：古风空镜变出现代门店 + 特写情绪反转（逆向自一条赛事作品）：一支古风×现代茶饮品牌的AI喜剧广告：开场用粉色光效与烟雾在古街凭空变出品牌门店，中段用道具前景焦点转移交代递饮料，再用正面特写把古装少女从忧郁到惊喜的表情反转放大，最后靠微表情特写与动作特写快速交替制造喜剧节奏。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "retro-cartoon-to-3d-brand-reveal",
+      "pack": "references",
+      "name": "retro-cartoon-to-3d-brand-reveal",
+      "path": "skills/references/retro-cartoon-to-3d-brand-reveal",
+      "description": "复古橡皮管动画×默片字幕卡×跨次元品牌高光转场（逆向自一条赛事作品）：用1930年代黑白橡皮管动画和双语默片字幕卡交替讲一个小城日常，在高潮处让品牌吉祥物的标志道具从手绘平面突然变成三维写实金光特写，靠风格反差完成品牌露出。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "psychological-pressure-cut-sequence",
+      "pack": "references",
+      "name": "psychological-pressure-cut-sequence",
+      "path": "skills/references/psychological-pressure-cut-sequence",
+      "description": "《脑力外包》转折段：宏观空镜递进与低角度对称正脸施压（逆向自一条赛事作品）：这是一部AI剧情短片中的两个转折段落：一段从城市夜景层层收窄到屏幕代码，再落到抱头的人物；另一段从正反打对话硬切到低角度对称正脸，再接后退纵深镜头。它靠景别和构图的突变，把外部压力转译成人物内心的重压。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "ingredient-world-mascot-transform",
+      "pack": "references",
+      "name": "ingredient-world-mascot-transform",
+      "path": "skills/references/ingredient-world-mascot-transform",
+      "description": "饮品原料世界观 + 魔法少女式口味变装（品牌IP动画）（逆向自一条赛事作品）：把饮品原料做成冒险世界（珍珠河、果冻台阶、水果树），让品牌IP每闯过一关就像魔法少女一样换上对应口味的服装；水彩手绘质感和暖色光效让产品卖点变成角色成长的节点。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "found-footage-dv-jumpscare",
+      "pack": "references",
+      "name": "found-footage-dv-jumpscare",
+      "path": "skills/references/found-footage-dv-jumpscare",
+      "description": "DV伪纪录片主观视角Jump Scare（逆向自一条赛事作品）：用一台「掉在地上的DV」作叙事者：全片是破碎、发绿、带HUD的手持主观画面，靠极暗环境让观众自己找怪物，再用闪黑与镜头跌落完成惊吓与转场。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "morph-transition-fairytale-ad",
+      "pack": "references",
+      "name": "morph-transition-fairytale-ad",
+      "path": "skills/references/morph-transition-fairytale-ad",
+      "description": "长镜变形：从雪花屏走进童话（逆向自一条赛事作品）：一支用老电视雪花屏当入口、在单一长镜内无缝变形穿越手绘动画与3D绘本世界的品牌短片，靠冷暖对撞把「卖火柴的小女孩」母题翻译成一杯热饮的救赎。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "mascot-breakup-micro-drama",
+      "pack": "references",
+      "name": "mascot-breakup-micro-drama",
+      "path": "skills/references/mascot-breakup-micro-drama",
+      "description": "品牌吉祥物「被抛弃」情感短剧开场：正反打加三段微表情（逆向自一条赛事作品）：把饮品品牌的吉祥物 IP 放进写实街景，当成有感情的角色，演一出「顾客说喝腻了就走」的小分手戏。8 秒内用全景、双人中景、过肩背影、吉祥物特写四个镜头，配合对白字幕和吉祥物从笑到哭的表情转折，制造反差笑点。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "prop-to-landmark-origin-reveal",
+      "pack": "references",
+      "name": "prop-to-landmark-origin-reveal",
+      "path": "skills/references/prop-to-landmark-origin-reveal",
+      "description": "先有甜筒后有经典：道具破局与图纸到实景的形状对仗（逆向自一条赛事作品）：一段伪历史起源喜剧：古埃及工匠对着图纸绝望抓头，品牌吉祥物递上甜筒，倒扣的蛋筒在图纸上变成金字塔草图，再切到大漠中真实的金字塔，用“小道具形状＝伟大造物”的视觉韵脚完成包袱。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "mascot-wipe-world-tour",
+      "pack": "references",
+      "name": "mascot-wipe-world-tour",
+      "path": "skills/references/mascot-wipe-world-tour",
+      "description": "萌物擦镜转场 + 环球地标蒙太奇（逆向自一条赛事作品）：用一个3D吉祥物高速掠过镜头充当遮挡转场，在十几个镜头里把品牌从本土园区无缝搬到世界地标，最后以推镜特写加标语定格完成情感收尾。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "ip-mascot-chase-and-portal-transitions",
+      "pack": "references",
+      "name": "ip-mascot-chase-and-portal-transitions",
+      "path": "skills/references/ip-mascot-chase-and-portal-transitions",
+      "description": "品牌IP环球冒险：反差特写引爆追逐 + 画框破界/穿云转场换地图（逆向自一条赛事作品）：这是一个品牌吉祥物（雪王）环球冒险短片的精选片段：先用“狮子鼻尖沾奶油”的反差特写制造笑点，再用多景别、多机位的追逐把冲突推高，最后靠“推进画框”和“穿云拉远”两种大尺度转场，在不同地域和画风之间顺滑切换，靠节奏与转场设计撑起叙事。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "mascot-flying-journey-montage",
+      "pack": "references",
+      "name": "mascot-flying-journey-montage",
+      "path": "skills/references/mascot-flying-journey-montage",
+      "description": "甜梦之旅：IP吉祥物童话飞行冒险的开场、穿梭与落版（逆向自一条赛事作品）：一个戴王冠、披红斗篷、手持甜筒权杖的雪人吉祥物，从草地低机位开场出发，骑着毛绒小翼龙穿梭世界各地地标，最后推门走进童话城堡大景并落版片名；作品靠三点成立：贴地运镜带来的沉浸感、贯穿全片的跟拍飞行节奏，以及动作匹配转场加片名排版的收尾仪式感。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "felt-diorama-micro-world",
+      "pack": "references",
+      "name": "felt-diorama-micro-world",
+      "path": "skills/references/felt-diorama-micro-world",
+      "description": "毛毡微缩平行世界：材质统一＋前景幕布的奇观短片（逆向自一条赛事作品）：把整个宇宙（猫、神殿、云、海、人）统一重做成羊毛毡微缩模型，用微距玩具视角、绒球道具和红丝绒幕布换场，串起一个\"平行世界都是毛绒\"的段落式奇观。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "felt-macro-tactile-explainer",
+      "pack": "references",
+      "name": "felt-macro-tactile-explainer",
+      "path": "skills/references/felt-macro-tactile-explainer",
+      "description": "毛毡微距触感叙事：一条拉镜把科学名词变成身体感觉（逆向自一条赛事作品）：用同一套羊毛毡材质覆盖全片，靠微距绒毛特写加缓动拉镜，把「皮质醇下降、催产素上升」这类抽象科普词，直接翻译成指尖触碰、怀抱、贴胸的身体感受。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "symmetric-formation-lone-hero",
+      "pack": "references",
+      "name": "symmetric-formation-lone-hero",
+      "path": "skills/references/symmetric-formation-lone-hero",
+      "description": "独裁者与方阵：单主角对称群控长镜头（逆向自一条赛事作品）：三镜共 22.2 秒，用一名戴电极头箍的军装主角和一片无限复制的防毒面具方阵，靠转身、走向纵深、整片阵列同步低头这一组动作，把“个体对抗秩序”的压迫感拍成了史诗。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "material-world-ensemble-departure-montag",
+      "pack": "references",
+      "name": "material-world-ensemble-departure-montag",
+      "path": "skills/references/material-world-ensemble-departure-montag",
+      "description": "毛线针织世界·车厢群像调度与驾驶特写收尾（逆向自一条赛事作品）：这段是一部毛线针织定格动画风格的AI赛事短片片段：在全毛线车厢里用纵深多机位交代一群角色的对话，再用后视镜、换挡杆等驾驶细节快剪推动“出发”，最后以远景驶离和云朵文字收尾；统一的材质设定和对“出发”这一动作的拆解，让短短十几秒既有角色感又有收尾仪式感。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "porthole-wipe-travel-one-take",
+      "pack": "references",
+      "name": "porthole-wipe-travel-one-take",
+      "path": "skills/references/porthole-wipe-travel-one-take",
+      "description": "圆窗穿透式环游长镜（逆向自一条赛事作品）：用环状装置与圆窗做前景遮挡，把多个奇幻世界缝进一条近乎一镜到底的高速飞行镜头里，靠动态匹配剪辑把吉祥物从地面抛进云霄。",
+      "files": 2,
+      "installable": true,
+      "dataset": "libtv"
+    },
+    {
+      "id": "ai-narrative-shot-language",
+      "pack": "distilled",
+      "name": "ai-narrative-shot-language",
+      "path": "skills/distilled/ai-narrative-shot-language",
+      "description": "为 AI 叙事短片（约 30 秒至 5 分钟，含电影节/参赛风格作品）设计并生成可迁移的电影化镜头语言：先把故事拆成段落功能（钩子、转折、过渡、高潮、收束、片尾），再定视角与机位高度、选定贯穿母题与符号场、写构图与运镜、排剪辑节奏与声音，最后才落到逐镜提示词。覆盖的具体做法包括前景遮挡画框加推镜揭示、与人物崩溃同步的后拉、画外台词触发坠物代替反应脸、窄缝关门接黑屏、只拍结果的打击反馈、四拍动作链快切、微距一击接击飞翻滚、微观特写接宏大远景的情绪反差、过肩逆光单镜头张力、冷暖分区与动机光源配色。当用户说「AI 叙事短片分镜」「镜头语言」「情绪高潮怎么拍」「转场和黑屏怎么用」「母题道具怎么设计」「AI 短片节奏」「无对白叙事」「cinematic shot language for AI short film」时使用。",
+      "files": 6,
+      "installable": true
+    },
+    {
+      "id": "award-ai-short-film-direction",
+      "pack": "distilled",
+      "name": "award-ai-short-film-direction",
+      "path": "skills/distilled/award-ai-short-film-direction",
+      "description": "把 15–90 秒的 AI 短片从一句创意做到可交付成片：定骨架与结构、锁角色与材质一致性、排机位与景别、选隐形转场、按音乐卡点，再用双语字幕、章节卡、片名落版收尾。当用户说「做个参赛 AI 短片」「赛事级广告片」「怎么保持角色一致」「转场怎么接」「节奏怎么剪」「一镜到底穿越多个场景」「吉祥物 IP 短片」「地标环游蒙太奇」「章节式短片」「素材像拼盘怎么救」时使用；也用于评审视角的成片诊断。适用于可灵、即梦、海螺、Runway、Veo、Midjourney 等任意文生图/图生视频组合，模型只作示例。",
+      "files": 8,
+      "installable": true
+    },
+    {
+      "id": "viral-short-video-packaging",
+      "pack": "distilled",
+      "name": "viral-short-video-packaging",
+      "path": "skills/distilled/viral-short-video-packaging",
+      "description": "把一条竖屏短视频从「一句主张」包装成可发布的成片：先定反差点并选钩子形态（数字承诺、反差对撞、痛点点名、证据分屏、悬念转折、质量对比），再排段落与时序预算，然后锁死一套字幕与图形系统（单一强调色、1–3 词逐词字幕、大字卡、清单网格、剖面动画、分屏叠层），最后按语音切点与响度完成剪辑。当用户说「做个爆款开头」「钩子怎么写」「逐词大字幕」「口播太干怎么包装」「清单体 / 盘点视频」「N 个方法 / N 个错误」「原理拆解视频」「首尾呼应的排版」「分屏口播」「绿幕口播配动画」「一镜到底怎么不闷」「viral hook」「talking head captions」「kinetic typography」时使用。产出：钩子方案、分镜与时序表、包装规范、生成提示词、逐帧可核对的 QA 清单。",
+      "files": 7,
+      "installable": true
+    },
+    {
+      "id": "cross-repo-production-rules",
+      "pack": "director",
+      "name": "cross-repo-production-rules",
+      "path": "skills/director/cross-repo-production-rules",
+      "description": "生成式影视通用生产规则 / Cross-repo production rules（检查门禁）：写可观察的行为，不写情绪形容词：不说「他很害怕」，写出害怕在身体、镜头和光上的样子。 当用户提到通用规则、production rules时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "qa"
+    },
+    {
+      "id": "story-driven-video",
+      "pack": "director",
+      "name": "story-driven-video",
+      "path": "skills/director/story-driven-video",
+      "description": "故事驱动短片流程 / Story-driven video pipeline（流程骨架）：先定全片规格（标题、类型、画幅、时长、视觉风格、语言），再出分镜，再元素图→关键帧→镜头视频→音轨→合成；每个阶段停下让导演确认，不一口气跑完。 当用户提到故事、剧情、短片、叙事、微电影、讲一个、分镜、剧本、story、narrative、short film、plot、storyboard、screenplay、micro film时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "single-image-to-film-top-tier-executive-director-skill",
+      "pack": "director",
+      "name": "single-image-to-film-top-tier-executive-director-skill",
+      "path": "skills/director/single-image-to-film-top-tier-executive-director-skill",
+      "description": "单图成片（视觉基因拆解） / Single image to film（流程骨架）：先做视觉基因拆解：光源类型与主光方向、主/次/点缀色 6:3:1、材质与几何张力、物体遮挡与可动方向；结果只用来指导分镜和视频提示词，不用于生成新图。 当用户提到一张图、单图、这张图、图生视频、拿这张、图片动起来、让它动、single image、from this image、image to film、image to video、animate this image时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "multi-panel-grid-to-video-generation",
+      "pack": "director",
+      "name": "multi-panel-grid-to-video-generation",
+      "path": "skills/director/multi-panel-grid-to-video-generation",
+      "description": "多格分镜图成片 / Multi-panel grid to video（流程骨架）：每个镜头先出一张多格合成图，把该镜内部所有小段放进同一画布，格边界清晰，用印在格上的序号表示故事顺序（格的位置不代表顺序）。 当用户提到九宫格、多格、分格、宫格、多镜合成图、grid、multi-panel、contact sheet、multi-cut sheet时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "ai-short-drama-one-stop-generation",
+      "pack": "director",
+      "name": "ai-short-drama-one-stop-generation",
+      "path": "skills/director/ai-short-drama-one-stop-generation",
+      "description": "AI 短剧一站式生产 / AI short drama one-stop（题材形式）：开工前确认三件事：当前进度（从零还是已有产出）、已有资产（剧本/分镜/概念图先上传绑定，不重做）、输出语言。 当用户提到短剧、竖屏、连续剧、一集、每集、反转、霸总、穿越、漫剧、short drama、vertical drama、episode、micro drama、web series时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "product-commercial",
+      "pack": "director",
+      "name": "product-commercial",
+      "path": "skills/director/product-commercial",
+      "description": "产品广告 / TVC / Product commercial（题材形式）：产品是唯一英雄：先锁产品参考图（导演批准后随每个镜头自动携带），已提供的素材直接绑定，不重新生成。 当用户提到广告、TVC、产品、宣传片、带货、电商、新品、卖点、品牌片、commercial、advert、ad spot、product video、promo、brand film、tvc时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "cozy-ai-vlog-creator",
+      "pack": "director",
+      "name": "cozy-ai-vlog-creator",
+      "path": "skills/director/cozy-ai-vlog-creator",
+      "description": "治愈系 AI vlog / Cozy AI vlog（题材形式）：先锁全局参数：主题方向、美术风格、色板、光线偏好、画幅（默认 9:16）、是否系列及集数、语言；之后所有阶段以此为锚。 当用户提到vlog、日常、治愈、探店、一天、生活记录、慢生活、vlog、daily life、cozy、day in the life、slow living时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "wong-kar-wai-style-shorts",
+      "pack": "director",
+      "name": "wong-kar-wai-style-shorts",
+      "path": "skills/director/wong-kar-wai-style-shorts",
+      "description": "王家卫风格短片 / Wong Kar-wai style shorts（导演方法）：拒绝静态 PPT 和哑剧：角色要有细腻的忧郁与试探的眼神，可自由转头、走动、互动；不能没有对白的纯静音内容。 当用户提到王家卫、重庆森林、花样年华、抽帧、霓虹夜景、港风、杜可风、wong kar-wai、wong kar wai、chungking express、in the mood for love、step-print、christopher doyle时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "david-fincher-style-short-film",
+      "pack": "director",
+      "name": "david-fincher-style-short-film",
+      "path": "skills/director/david-fincher-style-short-film",
+      "description": "大卫·芬奇风格短片 / David Fincher style short（导演方法）：规格固定：16:9、720p、24fps；视觉风格写「芬奇式风格化写实」。 当用户提到芬奇、大卫·芬奇、七宗罪、社交网络、消失的爱人、冷调悬疑、新黑色、fincher、se7en、zodiac、gone girl、neo-noir、neo noir时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "wes-anderson-short",
+      "pack": "director",
+      "name": "wes-anderson-short",
+      "path": "skills/director/wes-anderson-short",
+      "description": "韦斯·安德森短片 / Wes Anderson short（导演方法）：先收集创作信息：故事想法/完整剧本/参考素材任意组合；基本参数：标题、目标时长 1/2/3/5 分钟、画幅默认 16:9（只有 vlog/广告/短视频才给 9:16 选项）。 当用户提到韦斯·安德森、韦斯安德森、对称构图、糖果色、布达佩斯大饭店、月升王国、wes anderson、symmetrical、pastel palette、grand budapest、planimetric时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "miyazaki-inspired-animation-creator",
+      "pack": "director",
+      "name": "miyazaki-inspired-animation-creator",
+      "path": "skills/director/miyazaki-inspired-animation-creator",
+      "description": "宫崎骏式手绘动画 / Miyazaki-inspired animation（视觉风格）：拒绝静态 PPT 与廉价动画：角色、动物、自然元素、机械都要有真实的运动逻辑，儿童角色要有生活化细节。 当用户提到宫崎骏、吉卜力、手绘动画、龙猫、千与千寻、赛璐璐、二维动画、手绘水彩、水彩绘本、绘本动画、miyazaki、ghibli、hand-drawn animation、cel animation、2d anime、watercolor animation、storybook animation、picture book时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "8-bit-retro-arcade-director",
+      "pack": "director",
+      "name": "8-bit-retro-arcade-director",
+      "path": "skills/director/8-bit-retro-arcade-director",
+      "description": "8-bit 复古街机 / 8-bit retro arcade（视觉风格）：先判断要做什么：单张图、角色 sprite、场景/关卡、首帧、5 秒图生视频还是 15 秒完整短片；流程按需求理解→主题定位→像素风格→角色/敌人/道具/关卡/UI 设计→资产规划→图像提示词→分镜→视频提示词→剪辑与音效建议。 当用户提到8位、8-bit、像素、像素风、复古游戏、街机、红白机、8-bit、pixel art、retro arcade、nes、chiptune时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "awesome-opus5-5-videos",
+      "pack": "director",
+      "name": "awesome-opus5-5-videos",
+      "path": "skills/director/awesome-opus5-5-videos",
+      "description": "代码渲染动效（Opus 5.5 视频索引） / Code-rendered motion (awesome-opus5-5-videos)（题材形式）：一镜一个想法；先分析音乐（tempo、节拍网格、drop），每个切点落在重拍上。 当用户提到代码视频、动效、动态图形、信息图、数据可视化、爆款动画、html 动画、片头动画、motion graphics、kinetic typography、code-rendered、html animation、data visualization、explainer animation、flythrough时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "lemo-opuscar",
+      "pack": "director",
+      "name": "lemo-opuscar",
+      "path": "skills/director/lemo-opuscar",
+      "description": "Lemo-Opuscar 代码短片（59 种风格） / Lemo-Opuscar code film（视觉风格）：先写 Treatment：一句主张、三套结构候选、逐镜理由、beat sheet、声音 cue map；再进生产。 当用户提到油画厚涂、水彩笔刷、水墨、浮世绘、白板讲解、代码短片、风格库、impasto、watercolor brush、ink wash、ukiyo-e、whiteboard explainer、code film、which styles时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "director-skill-cinematic-director",
+      "pack": "director",
+      "name": "director-skill-cinematic-director",
+      "path": "skills/director/director-skill-cinematic-director",
+      "description": "DirectorSKILL 导演方法（调度/coverage/修复梯） / DirectorSKILL cinematic director（工种方法）：顺序：拆潜台词→beat 图→选导演透镜→导演手册（不变量：身份句、光向、年代、色板）→调度→镜头表→关键帧策略→提示词→声音→剪辑→QC；最多问一个问题。 当用户提到导这场戏、调度、走位、镜头表、coverage、正反打、轴线、像幻灯片、幻灯片感、导演方法、direct this scene、blocking、coverage、shot list、slideshow、axis、director's book、beat sheet时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "role"
+    },
+    {
+      "id": "s1dashu-director-cinematic-drama",
+      "pack": "director",
+      "name": "s1dashu-director-cinematic-drama",
+      "path": "skills/director/s1dashu-director-cinematic-drama",
+      "description": "s1dashu/director 剧情片提示词配方 / s1dashu cinematic drama recipe（工种方法）：每段 ≤15 秒，常规起手 5 个镜头；长对白或复杂动作用 4 或 3 个；每个镜头必须新增动作、信息、反应或后果之一；默认硬切。 当用户提到AI 电影、微电影、漫剧、把我的经历做成动画、统一音色、写 Seedance 提示词、每段 15 秒、ai micro film、seedance prompt、animated first-person、voice consistent时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "role"
+    },
+    {
+      "id": "replicate-prompt-videos",
+      "pack": "director",
+      "name": "replicate-prompt-videos",
+      "path": "skills/director/replicate-prompt-videos",
+      "description": "Replicate 视频提示词分层法 / Replicate prompt-videos（工种方法）：分层顺序：主体→场景→动作→风格→镜头→构图→氛围（含声音）；一层一句短句。 当用户提到提示词、怎么写 prompt、多镜头时间码、首尾帧、莫名出现字幕、图生视频怎么写、提示词优化、prompt、video prompt、multi-shot prompt、first and last frame、subtitles appeared、prompt enhancer时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "role"
+    },
+    {
+      "id": "shuohao-novel-storyboard",
+      "pack": "director",
+      "name": "shuohao-novel-storyboard",
+      "path": "skills/director/shuohao-novel-storyboard",
+      "description": "shuohao 小说改编分镜（18 道检查） / shuohao novel storyboard（流程骨架）：接力：大纲→角色→美术→剧本→调度→分镜，每步结构化 JSON；分镜不写画风，画风由渲染方附加，色与光按场景锚点。 当用户提到小说改编、小说、出分镜、切镜、首帧、拆成每段 15 秒、镜头表检查、大纲、美术设定、novel adaptation、cut list、split into cuts、first-frame keyframes、storyboard validation时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "drama-skills-short-drama",
+      "pack": "director",
+      "name": "drama-skills-short-drama",
+      "path": "skills/director/drama-skills-short-drama",
+      "description": "zenstory 短剧生产（确认闸与审片） / zenstory drama-skills（检查门禁）：四步硬闸：有界任务→生成预览→导演看到预览后确认→执行只消费一次确认；任务/提示词/参数/输出任何改动都作废确认；失败重试要新确认。 当用户提到短剧生产、跑图、跑视频、批量执行、审稿、检查连续性、审片退回、run the approved batch、job preview、continuity check、review verdict时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "qa"
+    },
+    {
+      "id": "film-studio-stress-test",
+      "pack": "director",
+      "name": "film-studio-stress-test",
+      "path": "skills/director/film-studio-stress-test",
+      "description": "film-studio 资产护照与压力测试 / film-studio asset passport & stress test（检查门禁）：每个角色/地点/道具一份护照：规范描述句原样使用不缩写，加一张灰底五视图（正、3/4、侧、背、细节）；每种状态变体（湿身、带血）是独立资产。 当用户提到一致性、不一致、换脸、漂移、压力测试、资产护照、锁定角色、角色在不同镜头、consistency、drift、stress test、asset passport、lock the character、identity lock时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "qa"
+    },
+    {
+      "id": "generative-media-visual-style-direction",
+      "pack": "director",
+      "name": "generative-media-visual-style-direction",
+      "path": "skills/director/generative-media-visual-style-direction",
+      "description": "视觉风格规范（calesthio visual-style-direction） / Visual style direction（视觉风格）：先约束后参考：参考账本分三栏 —— 观察到的证据 / 可迁移的机制 / 必须排除的身份性细节；参考教机制，不抄镜头或角色。 当用户提到风格规范、视觉语法、美术指导、品牌风格、参考图但不要抄、风格不统一、色板、lookbook、style guide、visual grammar、art direction、brand look、palette、assets look unrelated、style bible时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "fal-cinematography",
+      "pack": "director",
+      "name": "fal-cinematography",
+      "path": "skills/director/fal-cinematography",
+      "description": "fal 摄影语言六维 / fal cinematography（工种方法）：六维逐项写：机位/景别、焦段、光（光源类型+方向+比例）、色彩、质感、运镜（速度与起止）；每镜只换一维。 当用户提到摄影风格、镜头语言、摄影指导、光比、摄影语言、怎么打光、用什么焦段、cinematography、shot language、dop、lighting setup、which lens时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "role"
+    },
+    {
+      "id": "magic-hour-ai-media-quality-review",
+      "pack": "director",
+      "name": "magic-hour-ai-media-quality-review",
+      "path": "skills/director/magic-hour-ai-media-quality-review",
+      "description": "Magic Hour AI 媒体审片 / Magic Hour AI media quality review（检查门禁）：技术信号（分辩率、帧率、黑场、音量、时长）与人工观看分开记录；身份/动作漂移必须真人审看，脚本只给信号。 当用户提到审片、质检、质量检查、验收、看成片、哪里不对、quality review、qc、review the output、what's wrong with this clip时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "qa"
+    },
+    {
+      "id": "huashu-art-motion",
+      "pack": "director",
+      "name": "huashu-art-motion",
+      "path": "skills/director/huashu-art-motion",
+      "description": "画术艺术动画（36 风格） / huashu-art-motion（视觉风格）：每种艺术风格有参数化片段：笔触、色板、运动规则；选风格先选参数不选形容词。 当用户提到梵高、莫奈、古埃及、包豪斯、艺术动画、画术、名画风格、艺术史、van gogh、monet、bauhaus、ancient egypt、art history animation、painterly时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "dashi-animationstyle",
+      "pack": "director",
+      "name": "dashi-animationstyle",
+      "path": "skills/director/dashi-animationstyle",
+      "description": "口播风格动画（7 套风格卡） / dashi-animationstyle（题材形式）：适合 15–60 秒已有口播：先用风格问卷选 7 套风格卡之一，分镜与 3 张静帧确认后再逐帧出片。 当用户提到口播、口播动画、立体卡通、剪纸、复古报刊、扁平流程图、手绘笔记、talking head animation、voiceover animation、paper cut、flat flowchart时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "vox-director",
+      "pack": "director",
+      "name": "vox-director",
+      "path": "skills/director/vox-director",
+      "description": "Vox 式拼贴解释片 / vox-director explainer（题材形式）：节拍由 beats.json 驱动：先定叙事弧（14 类可选），再风格确认→画面→配音→音乐→字幕→合成。 当用户提到解释片、科普、新闻解读、拼贴、Vox 风格、知识解说、explainer、vox style、collage explainer、news explainer时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "video-shotcraft",
+      "pack": "director",
+      "name": "video-shotcraft",
+      "path": "skills/director/video-shotcraft",
+      "description": "产品界面动效（video-shotcraft） / video-shotcraft product motion（题材形式）：从产品设计系统提取视觉规则（字体、色板、圆角），真实界面截图不用占位；流程：截图→分镜→卡拍→渲染→独立终检。 当用户提到产品截图、界面动效、UI 动画、SaaS 宣传、功能演示、软件宣传片、product demo、ui animation、saas promo、feature walkthrough、screen recording时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "90s-magical-girl-anime",
+      "pack": "director",
+      "name": "90s-magical-girl-anime",
+      "path": "skills/director/90s-magical-girl-anime",
+      "description": "90s Magical Girl Anime / 90s Magical Girl Anime（视觉风格）：Transformation-sequence beat structure, cel-anime look, per-character voice lock, 5s/3s shot pacing with climax peaks, long negative lists 当用户提到90年代魔法少女、美少女战士、变身、魔法少女、赛璐璐、日式动画、变身战斗、OP风格、少女动漫、magical girl、90s anime、transformation sequence、sailor moon style、cel animation、henshin、anime battle、shoujo时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "a-bite-of-china-aesthetic-short-film",
+      "pack": "director",
+      "name": "a-bite-of-china-aesthetic-short-film",
+      "path": "skills/director/a-bite-of-china-aesthetic-short-film",
+      "description": "A Bite of China - Aesthetic Short Film / A Bite of China - Aesthetic Short Film（题材形式）：15s group = first 3s visual hook (macro ingredient / rising steam) + remaining 7s climax; smoke/steam atmosphere; 6:3:1 light-to-dark ratio; seamless transitions 当用户提到舌尖上的中国、美食纪录片、美食、烹饪、食材、烟火气、特写、中式美食、厨房、A Bite of China、food documentary、cooking、culinary、macro food、steam、ingredient、street food时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "a-cats-workday",
+      "pack": "director",
+      "name": "a-cats-workday",
+      "path": "skills/director/a-cats-workday",
+      "description": "A Cat’s Workday / A Cat’s Workday（题材形式）：Career-trope library (programmer/designer/cafe/convenience/office cat), 15s table shots with 3s hook + 7s climax, head-to-tail linking, character identity protection 当用户提到猫咪上班、猫打工、萌宠职场、宠物拟人、猫咪职业、猫咪日常、程序员猫、咖啡店猫、cat workday、cat office、anthropomorphic pet、pet career、cat vlog、cute pet comedy、workplace cat时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "action-previs-storyboard-video",
+      "pack": "director",
+      "name": "action-previs-storyboard-video",
+      "path": "skills/director/action-previs-storyboard-video",
+      "description": "Action Previs Storyboard Video / Action Previs Storyboard Video（流程骨架）：Two entry modes (concept vs existing previs frames), PREVIS storyboard frame first then video; model rules for action continuity; 22 Seedance mentions 当用户提到动作预演、分镜预演、previs、打戏、动作戏、武打分镜、预览、动作设计、action previs、previsualization、fight choreography、storyboard to video、action sequence、stunt、three-view时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "aesthetic-to-video",
+      "pack": "director",
+      "name": "aesthetic-to-video",
+      "path": "skills/director/aesthetic-to-video",
+      "description": "Aesthetic to Video / Aesthetic to Video（流程骨架）：Textbook minimal 6-step pipeline: keyframe-first then video, with dependency list and pause points; 0-3s/3-6s micro-timeline 当用户提到审美转视频、氛围视频、风格化视频、美学、意境视频、质感、氛围感、情绪视频、aesthetic video、mood video、vibe、atmospheric、style to video、moodboard、cinematic aesthetic时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "akira-toriyama-style-animated-short",
+      "pack": "director",
+      "name": "akira-toriyama-style-animated-short",
+      "path": "skills/director/akira-toriyama-style-animated-short",
+      "description": "Akira Toriyama Style Animated Short / Akira Toriyama Style Animated Short（导演方法）：Toriyama design language (round shapes, bold line, speed lines, impact frames), confirm-each-substep scripting flow, 4-6s shot pacing with climax 当用户提到鸟山明、龙珠、七龙珠、热血漫画、战斗动画、少年漫、日式热血、悟空风格、Akira Toriyama、Dragon Ball、shonen、anime fight、hot-blooded、power-up、toriyama art style时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "ancient-doting-romance-short-drama",
+      "pack": "director",
+      "name": "ancient-doting-romance-short-drama",
+      "path": "skills/director/ancient-doting-romance-short-drama",
+      "description": "Ancient Doting Romance Short Drama / Ancient Doting Romance Short Drama（题材形式）：Sweet-romance beat design (first encounter, misunderstanding, escalating tension), mandatory pause after each milestone, 8-15s shots 当用户提到古装甜宠、古风言情、古偶、甜宠剧、宫廷、古装短剧、谈恋爱、霸总古装、costume romance、ancient romance、sweet drama、period drama、xianxia romance、c-drama、historical love时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "ang-lee-inspired-shorts",
+      "pack": "director",
+      "name": "ang-lee-inspired-shorts",
+      "path": "skills/director/ang-lee-inspired-shorts",
+      "description": "Ang Lee-Inspired Shorts / Ang Lee-Inspired Shorts（导演方法）：Four Ang Lee sub-styles (family comedy, wuxia poetry, restrained melodrama etc.) each with core tension/typical visuals; dining table as emotional stage 当用户提到李安、饮食男女、喜宴、推手、家庭伦理、东西方碰撞、李安风格、克制情感、Ang Lee、family ethics、Eat Drink Man Woman、restrained emotion、dining table、East-West clash、Ang Lee style时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "animated-dance-mv",
+      "pack": "director",
+      "name": "animated-dance-mv",
+      "path": "skills/director/animated-dance-mv",
+      "description": "Animated Dance MV / Animated Dance MV（题材形式）：Beat-based 15s choreography tables, uploaded music is sole beat track (never replace), full-body reference first, 3s hook/7s climax pacing 当用户提到动漫舞蹈、舞蹈MV、二次元舞蹈、虚拟偶像、动画MV、跳舞、舞蹈视频、编舞、animated dance、dance MV、anime dance、choreography、beat sync、idol dance、vertical dance video时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "artisan-crafting-creation-process-short-film",
+      "pack": "director",
+      "name": "artisan-crafting-creation-process-short-film",
+      "path": "skills/director/artisan-crafting-creation-process-short-film",
+      "description": "Artisan Crafting: Creation Process Short Film / Artisan Crafting: Creation Process Short Film（题材形式）：Reverse-generation trick: make the finished-product anchor frame first and use it as reference_image for earlier process frames; 1-2s rapid process cuts; 3-layer color scheme 当用户提到手工制作、匠人、制作过程、工艺、手作、过程视频、倒推、制作过程短片、crafting process、artisan、handmade、making of、process video、reverse generation、time-lapse craft、3-layer color scheme时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "audio-first-video-creation",
+      "pack": "director",
+      "name": "audio-first-video-creation",
+      "path": "skills/director/audio-first-video-creation",
+      "description": "Audio-First Video Creation / Audio-First Video Creation（流程骨架）：Lock shot count/duration before generating audio, then generate whole audio timeline once and cut video to it 当用户提到音频优先、先配音再出画、声音驱动、对白驱动、旁白视频、先做音频、音频生成视频、audio first、voice-driven video、dialogue-led、audio timeline、narration video、lip-sync from audio、Seed Audio时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "avatar-product-ads",
+      "pack": "director",
+      "name": "avatar-product-ads",
+      "path": "skills/director/avatar-product-ads",
+      "description": "Avatar Product Ads / Avatar Product Ads（题材形式）：Smartphone front-camera realism, clean lighting, voice identity/tone matched to in/out points 当用户提到数字人带货、口播广告、数字人、产品口播、UGC广告、手机自拍风、带货视频、avatar ad、digital human、product ad、UGC、talking head、selfie style、presenter、Omnihuman时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "botanical-documentary-short",
+      "pack": "director",
+      "name": "botanical-documentary-short",
+      "path": "skills/director/botanical-documentary-short",
+      "description": "Botanical Documentary Short / Botanical Documentary Short（题材形式）：Botany_Spec with anatomical features, color arc and HSL ranges; National Geographic realism; macro/time-lapse language 当用户提到植物纪录片、植物、自然纪录片、国家地理、微距植物、生长、药用植物、科学纪录片、botanical documentary、plant growth、nature documentary、National Geographic、macro botany、time-lapse plant、science doc时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "bullet-time-short-film",
+      "pack": "director",
+      "name": "bullet-time-short-film",
+      "path": "skills/director/bullet-time-short-film",
+      "description": "Bullet Time Short Film / Bullet Time Short Film（视觉风格）：Bullet-time shot design with multi-angle scene grids (4-up reference) and character three-views; model lock 当用户提到子弹时间、时间冻结、环绕镜头、黑客帝国、慢动作、时间静止、360环绕、bullet time、time freeze、matrix effect、orbit shot、slow motion、360 rotation、frozen moment时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "chaplin-style-silent-short-film",
+      "pack": "director",
+      "name": "chaplin-style-silent-short-film",
+      "path": "skills/director/chaplin-style-silent-short-film",
+      "description": "Chaplin-style silent short film / Chaplin-style silent short film（导演方法）：4:3 B&W 35mm grain high contrast, title-card prompt formula (centered white serif on black), three film modes (pure silent / modern score / dialogue) 当用户提到卓别林、默片、黑白默片、小人物、无声电影、喜剧默片、字幕卡、老电影、Chaplin、silent film、black and white、title card、little tramp、1920s、slapstick、35mm grain时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "chen-kaige-cinematic-aesthetic",
+      "pack": "director",
+      "name": "chen-kaige-cinematic-aesthetic",
+      "path": "skills/director/chen-kaige-cinematic-aesthetic",
+      "description": "Chen Kaige Cinematic Aesthetic / Chen Kaige Cinematic Aesthetic（导演方法）：Six staged-gate flow with character identity board, 4 multi-camera scene refs, cold/warm lighting previews and lighting match check, sample shot before full run 当用户提到陈凯歌、霸王别姬、第五代导演、戏剧人生、时代、命运、师徒、民国、Chen Kaige、Farewell My Concubine、Fifth Generation、opera drama、fate、era epic、character identity board时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "cinematic-lightcraft",
+      "pack": "director",
+      "name": "cinematic-lightcraft",
+      "path": "skills/director/cinematic-lightcraft",
+      "description": "Cinematic Lightcraft / Cinematic Lightcraft（工种方法）：Lighting table by type -> intensity -> Kelvin (backlight 2800-3500K, top 5500-6500K, Tyndall 3200-4000K, under 2500-3200K, side 3500-5000K, hard 4000-5500K, soft 3000-4500K) and narrative-segment default lighting priori… 当用户提到打光、布光、电影光影、重新打光、光影、relight、灯光设计、影棚光、lighting、relight、lightcraft、Hollywood lighting、rim light、key light、lighting design、multi-character lighting时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "role"
+    },
+    {
+      "id": "classic-3d-j-horror-folklore-style",
+      "pack": "director",
+      "name": "classic-3d-j-horror-folklore-style",
+      "path": "skills/director/classic-3d-j-horror-folklore-style",
+      "description": "Classic 3D J-Horror Folklore Style / Classic 3D J-Horror Folklore Style（视觉风格）：Desaturated palette (lead gray, cyan-gray, grayish-green, aged wood), chiaroscuro; 1-2s jump beats; 31 prohibitions 当用户提到日式恐怖、J-Horror、民俗恐怖、恐怖游戏、鬼片、惊悚、3D恐怖、诅咒、J-horror、folk horror、horror game、ghost、chiaroscuro、desaturated、3D horror、creepy时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "classic-anime-op-ed-maker",
+      "pack": "director",
+      "name": "classic-anime-op-ed-maker",
+      "path": "skills/director/classic-anime-op-ed-maker",
+      "description": "Classic Anime OP/ED Maker / Classic Anime OP/ED Maker（题材形式）：Phase-timed OP structure (high-energy montage 3-18s), orbiting-camera suitability checks for references, handheld micro-shake, 5s/3s pacing, climax rules 当用户提到动漫OP、动漫ED、片头曲、片尾、主题曲MV、90秒OP、番剧OP、动画片头、anime OP、anime ED、opening、ending credits、title sequence、theme song、TV anime intro时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "classic-broadway-style-video",
+      "pack": "director",
+      "name": "classic-broadway-style-video",
+      "path": "skills/director/classic-broadway-style-video",
+      "description": "Classic Broadway-Style Video / Classic Broadway-Style Video（题材形式）：Era taxonomy: Golden Age (Technicolor, symmetric, spotlight/wash), Fosse Modern (bowler hats, angular spotlight, B&W/red), Contemporary; five-dimension reference analysis 当用户提到百老汇、音乐剧、舞台剧、歌舞、爵士、福斯、舞台表演、剧院、Broadway、musical、Fosse、stage show、jazz hands、proscenium、Technicolor、spotlight时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "collage-animation-script-driven",
+      "pack": "director",
+      "name": "collage-animation-script-driven",
+      "path": "skills/director/collage-animation-script-driven",
+      "description": "Collage Animation (Script-Driven) / Collage Animation (Script-Driven)（题材形式）：Viewpoint -> visual pun (e.g., clock with wings), flat solid-color background, no depth of field / gradients 当用户提到拼贴动画、剪纸动画、观点视频、知识短视频、视觉隐喻、文案转动画、拼贴风、collage animation、paper cutout、visual pun、explainer、script to animation、flat color background、metaphor时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "creative-brand-logo-video",
+      "pack": "director",
+      "name": "creative-brand-logo-video",
+      "path": "skills/director/creative-brand-logo-video",
+      "description": "Creative Brand Logo Video / Creative Brand Logo Video（题材形式）：Preserve logo curves/signature colors/glyphs in scenes; image/video model aspect-ratio intersection logic (9:16 and 16:9) 当用户提到logo视频、品牌logo、logo动画、品牌片头、Logo创意、logo场景融合、品牌标识、logo video、brand logo、logo animation、logo reveal、brand intro、logo integration、logo in scene时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "cyber-megastructure-hard-sci-fi-short-film",
+      "pack": "director",
+      "name": "cyber-megastructure-hard-sci-fi-short-film",
+      "path": "skills/director/cyber-megastructure-hard-sci-fi-short-film",
+      "description": "Cyber-Megastructure: Hard Sci-Fi Short Film / Cyber-Megastructure: Hard Sci-Fi Short Film（题材形式）：Physically motivated light only (no psychedelic fog or non-physical glow), giant vs. small scale disparity, ice-blue/warm-gold palette, handheld rules (19 mentions) 当用户提到赛博巨构、硬科幻、巨型建筑、科幻短片、尺度对比、赛博朋克、未来城市、宏大科幻、megastructure、hard sci-fi、cyberpunk、scale contrast、giant structure、sci-fi short、4K 24fps、ice blue gold palette时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "dark-chinese-mythic-fantasy-black-myth-wukong-style",
+      "pack": "director",
+      "name": "dark-chinese-mythic-fantasy-black-myth-wukong-style",
+      "path": "skills/director/dark-chinese-mythic-fantasy-black-myth-wukong-style",
+      "description": "Dark Chinese Mythic Fantasy (Black Myth: Wukong Style) / Dark Chinese Mythic Fantasy (Black Myth: Wukong Style)（视觉风格）：Low-saturation dark gray/dark red/dark gold palette, volumetric light, reuse previous shot video as reference_video for action continuity 当用户提到黑神话、悟空、暗黑国风、东方奇幻、神话、废墟美学、国风游戏CG、妖怪、Black Myth Wukong、dark Chinese fantasy、oriental ruin、mythic、game cinematic、volumetric light、Tyndall effect、demon时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "david-lynch-surreal-dream-cinema",
+      "pack": "director",
+      "name": "david-lynch-surreal-dream-cinema",
+      "path": "skills/director/david-lynch-surreal-dream-cinema",
+      "description": "David Lynch Surreal Dream Cinema / David Lynch Surreal Dream Cinema（导演方法）：Lynchian low-key light, desaturation, industrial texture; voice-ref binding before video for dialogue consistency 当用户提到大卫林奇、林奇、超现实、梦境、双峰、诡异、低调光、工业质感、David Lynch、surreal、dreamlike、Twin Peaks、uncanny、low key lighting、industrial texture、nightmare时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "dimensional-screen-break-experience",
+      "pack": "director",
+      "name": "dimensional-screen-break-experience",
+      "path": "skills/director/dimensional-screen-break-experience",
+      "description": "Dimensional Screen Break Experience / Dimensional Screen Break Experience（特效模板）：First-person POV with hands in front of lens; liquid-membrane concentric ripple break-through; two plot directions (character pulls me in / I rescue the character); one-take feel 当用户提到次元壁、破屏、穿越屏幕、二次元走出屏幕、打破第四面墙、一镜到底、屏幕穿越、screen break、break the fourth wall、dimension crossing、character steps out of screen、POV、water membrane ripple、one-take时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "effect"
+    },
+    {
+      "id": "e-commerce-product-visual-suite",
+      "pack": "director",
+      "name": "e-commerce-product-visual-suite",
+      "path": "skills/director/e-commerce-product-visual-suite",
+      "description": "E-commerce Product Visual Suite / E-commerce Product Visual Suite（题材形式）：Product geometry preservation (aspect, curvature, taper), platform aspect ratios 1:1/3:4, no subtitles; static only 当用户提到电商主图、详情页、产品图、商品图、白底图、电商视觉、产品摄影、淘宝主图、电商套图、套图、e-commerce、product images、main image、detail page、product photography、white background、HSL color arc、listing images、product shots、hero image时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "eva-inspired-video-style",
+      "pack": "director",
+      "name": "eva-inspired-video-style",
+      "path": "skills/director/eva-inspired-video-style",
+      "description": "EVA-Inspired Video Style / EVA-Inspired Video Style（导演方法）：Five aesthetic lines (16mm grain + cel shading + low saturation; cold gray + deep red + withered purple, excluding warm colors); triple-language prompts CN/EN/JP 当用户提到EVA、新世纪福音战士、庵野秀明、机甲、使徒、赛璐璐、红蓝灰、绝望美学、Evangelion、EVA、Anno Hideaki、mecha、cel shading、16mm grain、angel、retro anime时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "east-asian-arthouse-film-emotion-driven-atmosphere",
+      "pack": "director",
+      "name": "east-asian-arthouse-film-emotion-driven-atmosphere",
+      "path": "skills/director/east-asian-arthouse-film-emotion-driven-atmosphere",
+      "description": "East Asian Arthouse Film - Emotion-Driven Atmosphere / East Asian Arthouse Film - Emotion-Driven Atmosphere（导演方法）：Start from emotional trajectory not plot; restricted list of recommended camera movements; design pauses and negative space 当用户提到东亚文艺片、情绪驱动、留白、文艺片、氛围感、侯孝贤、是枝裕和、安静、East Asian arthouse、atmosphere、negative space、slow cinema、emotional trajectory、quiet drama、Hou Hsiao-hsien、Kore-eda时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "eastern-aesthetic-ambience-video",
+      "pack": "director",
+      "name": "eastern-aesthetic-ambience-video",
+      "path": "skills/director/eastern-aesthetic-ambience-video",
+      "description": "Eastern Aesthetic Ambience Video / Eastern Aesthetic Ambience Video（题材形式）：Atmosphere-first, no plot or personas; moonlight ambient soft light; transitions by light/particle fades 当用户提到东方氛围、国风氛围、月夜、古风意境、纯音乐可视化、竖屏氛围、古风、eastern ambience、moonlit night、guofeng、music visualization、atmospheric visuals、no plot、ancient Chinese scenes、particles时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "eastwood-style-western",
+      "pack": "director",
+      "name": "eastwood-style-western",
+      "path": "skills/director/eastwood-style-western",
+      "description": "Eastwood-Style Western / Eastwood-Style Western（导演方法）：Stillness-to-explosion rhythm: eye extreme close-up, ultra-wide, low-angle, slow push-in; faded Technicolor backlit volumetric light 当用户提到西部片、伊斯特伍德、黄金三镖客、决斗、牛仔、莱昂内、对峙、荒漠、Western、Clint Eastwood、Sergio Leone、standoff、gunfight、cowboy、spaghetti western、duel时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "ensemble-intro-animation",
+      "pack": "director",
+      "name": "ensemble-intro-animation",
+      "path": "skills/director/ensemble-intro-animation",
+      "description": "Ensemble Intro Animation / Ensemble Intro Animation（特效模板）：Continuous Chinese paragraph prompts with no segment tags or timestamps; one group image -> one video 当用户提到群像介绍、角色介绍动画、合照动起来、多人介绍、人物登场、群像、ensemble intro、group photo to video、character introductions、cast reveal、group image animation时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "effect"
+    },
+    {
+      "id": "epic-giant-monster-disaster-film",
+      "pack": "director",
+      "name": "epic-giant-monster-disaster-film",
+      "path": "skills/director/epic-giant-monster-disaster-film",
+      "description": "Epic Giant Monster Disaster Film / Epic Giant Monster Disaster Film（题材形式）：Kaiju language: gargantuan scale, low-angle worship shot, size reference, weather atmosphere, delayed reveal, 35mm anamorphic, teal-orange/desaturated; default 2.39:1 当用户提到怪兽、巨兽、灾难片、哥斯拉、环太平洋、怪兽电影、巨物、机甲怪兽、kaiju、giant monster、disaster film、Pacific Rim、MonsterVerse、scale、low-angle、delayed reveal时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "fpv-tour",
+      "pack": "director",
+      "name": "fpv-tour",
+      "path": "skills/director/fpv-tour",
+      "description": "FPV Tour / FPV Tour（特效模板）：Find traversable structures (doorways, arches, gaps) in the reference, design a flight path; extract speed/altitude rhythm from reference video 当用户提到FPV、穿越机、第一视角飞行、无人机穿越、穿梭、飞行镜头、沉浸式穿越、漫游、FPV、drone flythrough、fly-through、first person flight、traversable structure、aerial tour、flight path时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "effect"
+    },
+    {
+      "id": "fantasy-comic-style-action-sequence-upgrade",
+      "pack": "director",
+      "name": "fantasy-comic-style-action-sequence-upgrade",
+      "path": "skills/director/fantasy-comic-style-action-sequence-upgrade",
+      "description": "Fantasy Comic Style: Action Sequence Upgrade / Fantasy Comic Style: Action Sequence Upgrade（题材形式）：Continuity Ledger: each shot starts from previous shot's end state (position, pose, weapon, damage, debris); mid-high brightness, low-mid saturation, warm/cool balance; regeneration must not alter locked core 当用户提到玄幻漫画、打斗升级、战斗场面、漫改、动作升级、国漫、玄幻短剧战斗、漫剧打斗、fantasy comic、action upgrade、fight scene、continuity ledger、combat spatial anchor、donghua fight、power system时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "fashion-showcase-video",
+      "pack": "director",
+      "name": "fashion-showcase-video",
+      "path": "skills/director/fashion-showcase-video",
+      "description": "Fashion Showcase Video / Fashion Showcase Video（题材形式）：Fabric dynamic physics (silk float vs wool stiff) drives camera movement; runway = dramatic light/minimal background/restrained gait; 6-grid preview 当用户提到服装展示、时装秀、穿搭、走秀、服装视频、T台、街拍、衣服展示、fashion showcase、runway、lookbook、clothing video、street style、fabric motion、outfit、model walk时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "first-person-pov-short-film-general",
+      "pack": "director",
+      "name": "first-person-pov-short-film-general",
+      "path": "skills/director/first-person-pov-short-film-general",
+      "description": "First-Person POV Short Film (General) / First-Person POV Short Film (General)（题材形式）：POV Iron Law: camera is protagonist's eyes, only hands/shoes/reflections visible; gaze origin -> trigger -> gaze shift -> hand action; per-clip QC and anti-lottery gate 当用户提到第一人称、POV、主观视角、第一视角短片、手部入镜、沉浸、恐怖第一视角、纪实第一人称、first-person POV、subjective camera、hands only、anti-lottery gate、POV iron law、found footage、wet cold realism时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "gta-6-life-demo",
+      "pack": "director",
+      "name": "gta-6-life-demo",
+      "path": "skills/director/gta-6-life-demo",
+      "description": "GTA 6 Life Demo / GTA 6 Life Demo（题材形式）：Recipe-based shots (one-take life slice / chase-fight / stunning high-frequency); 11 handheld mentions; only borrow visual grammar, no logos/UI/plates 当用户提到GTA、侠盗猎车、开放世界、游戏风格、第三人称游戏、真人转GTA、街头犯罪、UE渲染、GTA、open world、third-person game、UE render、game trailer、photo to game character、Vice City、crime vlog时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "game-demo-video-designer",
+      "pack": "director",
+      "name": "game-demo-video-designer",
+      "path": "skills/director/game-demo-video-designer",
+      "description": "Game Demo Video Designer / Game Demo Video Designer（题材形式）：Three-part 15s structure: system interaction & awakening (login/character select), narrative interaction (NPC), then payoff; 0-3/3-10/10-15s timing 当用户提到游戏演示、游戏宣传片、游戏Demo、UI交互、游戏预告、游戏视频、NPC对话、game demo、game trailer、UI interaction、character select、NPC dialogue、gameplay video、3x15s时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "game-of-thronesstyle-cinematic-aesthetic",
+      "pack": "director",
+      "name": "game-of-thronesstyle-cinematic-aesthetic",
+      "path": "skills/director/game-of-thronesstyle-cinematic-aesthetic",
+      "description": "Game of Thrones–Style Cinematic Aesthetic / Game of Thrones–Style Cinematic Aesthetic（导演方法）：Embed dialogue in prompt via {...} syntax with camera and action; geographic color-palette attribution per scene; 3x3 shot grid 当用户提到权力的游戏、冰与火之歌、中世纪奇幻、史诗、宫廷权谋、城堡、龙、冷冽写实、Game of Thrones、medieval epic、fantasy politics、castle、dragon、industrial aesthetic、3x3 grid shot list、dialogue in prompt时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "grand-chinese-color-zhang-yimou-film-aesthetics",
+      "pack": "director",
+      "name": "grand-chinese-color-zhang-yimou-film-aesthetics",
+      "path": "skills/director/grand-chinese-color-zhang-yimou-film-aesthetics",
+      "description": "Grand Chinese Color : Zhang Yimou Film Aesthetics / Grand Chinese Color : Zhang Yimou Film Aesthetics（导演方法）：Four dominant palettes (Hero Red / Ink Black / Bamboo Green / Desert Yellow), ritual static vs slow-motion; color-drift QC 当用户提到张艺谋、大红灯笼、英雄、十面埋伏、中国色、色彩美学、仪式感、红黑、Zhang Yimou、Hero、House of Flying Daggers、Chinese colors、hero red、ritual、color drift、saturated palette时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "hand-drawn-style-travel-vlog",
+      "pack": "director",
+      "name": "hand-drawn-style-travel-vlog",
+      "path": "skills/director/hand-drawn-style-travel-vlog",
+      "description": "Hand-Drawn Style Travel VLOG / Hand-Drawn Style Travel VLOG（题材形式）：6-node travel narrative structure; extract tone/lighting from travel photos as fixed keywords; depth/leading-line composition 当用户提到手绘旅行、手账风、旅行vlog、贴纸风、拼贴手绘、旅游、手绘风格、hand-drawn travel、sticker collage、travel vlog、illustrated vlog、scrapbook、journal style时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "hans-zimmer-inspired-epic-music-video",
+      "pack": "director",
+      "name": "hans-zimmer-inspired-epic-music-video",
+      "path": "skills/director/hans-zimmer-inspired-epic-music-video",
+      "description": "Hans Zimmer-Inspired Epic Music Video / Hans Zimmer-Inspired Epic Music Video（导演方法）：Map spectral character to camera: high-frequency brass/synth -> upward moves + Tyndall beams; no subtitles/narration/lip-sync 当用户提到汉斯季默、史诗配乐、配乐驱动、音乐可视化、宏大叙事、宏大MV、史诗音乐、Hans Zimmer、epic score、orchestral、music-driven、epic montage、Tyndall light beams、BPM analysis时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "hermes-scarf-illustration-style",
+      "pack": "director",
+      "name": "hermes-scarf-illustration-style",
+      "path": "skills/director/hermes-scarf-illustration-style",
+      "description": "Hermès Scarf Illustration Style / Hermès Scarf Illustration Style（视觉风格）：Ivory/sand base with gem-tone accents (ochre gold, vermilion, royal/Prussian blue, emerald), soft even light, no specular; wide + close-up shot pair; 3s per shot 当用户提到爱马仕丝巾、丝巾插画、奢侈品插画、印花风格、装饰画、高级感插画、Hermes scarf、silk print、luxury illustration、gouache、ornamental border、gem tones时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "hitchcockian-suspense",
+      "pack": "director",
+      "name": "hitchcockian-suspense",
+      "path": "skills/director/hitchcockian-suspense",
+      "description": "Hitchcockian Suspense / Hitchcockian Suspense（导演方法）：35mm grain, Rembrandt high-contrast lighting, enclosed composition, blind-slat shadows; output carries no audio/dialogue 当用户提到希区柯克、悬念、惊悚、黑白悬疑、窗外、眩晕、斜线阴影、心理惊悚、Hitchcock、suspense、thriller、Rembrandt lighting、35mm grain、black and white、Vertigo、striped shadows时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "hong-kong-folk-horror-comedy",
+      "pack": "director",
+      "name": "hong-kong-folk-horror-comedy",
+      "path": "skills/director/hong-kong-folk-horror-comedy",
+      "description": "Hong Kong Folk Horror Comedy / Hong Kong Folk Horror Comedy（题材形式）：Four-quadrant scene sheets with cold-warm light contrast (red candle orange vs pale green moonlight fog), low saturation, retro grain; comic-horror SFX tone 当用户提到港式恐怖喜剧、僵尸片、林正英、80年代港片、民俗恐怖、港产片、鬼片喜剧、茅山道士、Hong Kong horror comedy、jiangshi、Mr. Vampire、80s HK cinema、folk horror、candlelight moonlight、retro film grain、Taoist priest时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "humanistic-documentary-film",
+      "pack": "director",
+      "name": "humanistic-documentary-film",
+      "path": "skills/director/humanistic-documentary-film",
+      "description": "Humanistic Documentary Film / Humanistic Documentary Film（题材形式）：Natural light only (morning/dusk/overcast/window), 16:9 or 2.35:1, restrained handheld 当用户提到人文纪录片、纪实、人物纪录片、生活纪录、自然光、长镜头纪实、旁白纪录片、humanistic documentary、observational、natural light、2.35:1 anamorphic、narration、slice of life documentary时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "humanized-cat-shorts",
+      "pack": "director",
+      "name": "humanized-cat-shorts",
+      "path": "skills/director/humanized-cat-shorts",
+      "description": "Humanized Cat Shorts / Humanized Cat Shorts（题材形式）：Prompt as coherent natural language: Subject + Action + Scene + Lighting/Tone + Composition (no tag lists); action order camera -> subject -> environment -> sound; keep feline instincts 当用户提到猫咪拟人、猫咪短剧、集体情绪、猫版回忆、萌宠情感、怀旧猫、治愈猫咪、humanized cat、cat nostalgia、pet emotional short、cat-ification、logline、feline instincts时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "ins-subject-anchor-zoom-transitions",
+      "pack": "director",
+      "name": "ins-subject-anchor-zoom-transitions",
+      "path": "skills/director/ins-subject-anchor-zoom-transitions",
+      "description": "INS Subject-Anchor Zoom Transitions / INS Subject-Anchor Zoom Transitions（特效模板）：Single character image as sole identity anchor; do not reuse static image as video; 6 shots in 8s via push/pull transitions; character consistency > background complexity 当用户提到INS转场、推拉转场、街拍、主体锚点、穿搭短视频、变焦转场、Instagram、时尚街拍、Instagram、zoom transition、push pull、subject anchor、street style、outfit video、8s 6 shots、match cut时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "effect"
+    },
+    {
+      "id": "image-to-beat-motion-video",
+      "pack": "director",
+      "name": "image-to-beat-motion-video",
+      "path": "skills/director/image-to-beat-motion-video",
+      "description": "Image-to-Beat Motion Video / Image-to-Beat Motion Video（特效模板）：BPM-banded prompt examples (>120 EDM, 80-120 pop, <80 lo-fi, 93BPM dark trap); subject-type labeling (ANIMAL ground-level tracking, VEHICLE low look-up); dull-light detection; handheld micro-shake 当用户提到卡点视频、踩点、图片变卡点、节拍视频、BPM、鬼畜卡点、TVC卡点、节奏剪辑、beat sync、image to beat、BPM、rhythm edit、glitch、trap、TETO、product TVC beat时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "effect"
+    },
+    {
+      "id": "immersive-handheld-tracking-shot",
+      "pack": "director",
+      "name": "immersive-handheld-tracking-shot",
+      "path": "skills/director/immersive-handheld-tracking-shot",
+      "description": "Immersive Handheld Tracking Shot / Immersive Handheld Tracking Shot（特效模板）：Mandatory handheld/FPV dynamic, real-scene lighting, dialogue camera diversification, emotional-dialogue realism, locked dialogue attribution, cross-shot continuity; crowd prompts rules 当用户提到手持跟拍、沉浸式、FPV跟拍、过肩跟拍、一镜到底、现实主义对话、手持镜头、handheld tracking、FPV over-the-shoulder、immersive、one-shot mode、dialogue scene camera、realistic cinematic、lip-sync时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "effect"
+    },
+    {
+      "id": "immersive-interior-design-tour",
+      "pack": "director",
+      "name": "immersive-interior-design-tour",
+      "path": "skills/director/immersive-interior-design-tour",
+      "description": "Immersive Interior Design Tour / Immersive Interior Design Tour（题材形式）：Style keywords as compact tags (Wabi-sabi · diffused light · low-saturation warm); 4-6 frames emotional arc; camera-movement annotation rule; 0-2s hook 当用户提到室内设计、家居漫游、装修、空间漫游、侘寂、样板间、家装视频、房屋展示、interior design tour、room walkthrough、wabi-sabi、Nordic minimalism、light luxury、home tour、panoramic interior时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "industrial-product-commercial-video",
+      "pack": "director",
+      "name": "industrial-product-commercial-video",
+      "path": "skills/director/industrial-product-commercial-video",
+      "description": "Industrial Product Commercial Video / Industrial Product Commercial Video（题材形式）：Style presets: A Cold Industrial (black studio, single hard key, rim edge, steel + tech blue), C Minimalist White (soft light, Apple clean); duration tiers with recommended ratios 当用户提到工业产品广告、产品宣传片、科技产品、机械、产品展示、冷工业风、苹果风、发布会视频、industrial product ad、product commercial、hard key light、Apple-style、tech product、cold industrial、product launch video时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "ink-wash-martial-arts-video",
+      "pack": "director",
+      "name": "ink-wash-martial-arts-video",
+      "path": "skills/director/ink-wash-martial-arts-video",
+      "description": "Ink-Wash Martial Arts Video / Ink-Wash Martial Arts Video（视觉风格）：Element-specific burst palettes with explicit area ratios (fire vermilion vs charcoal; water 60% indigo; wood 65% stone green), calligraphy freeze-frame cards, physical lighting for ultimates 当用户提到水墨武侠、水墨风、国风武侠、书法定格、五行、仙侠水墨、墨色、江湖、ink wash、wuxia、calligraphy freeze-frame、five elements、Chinese ink、martial arts、xuan paper、sujiaomo时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "into-the-world-cup",
+      "pack": "director",
+      "name": "into-the-world-cup",
+      "path": "skills/director/into-the-world-cup",
+      "description": "Into the World Cup / Into the World Cup（特效模板）：Two-shot spacetime transition template: OTS viewer pulled through TV (liquid mercury screen, white flash) then 7s extreme bullet-time bicycle kick; character locked by image reference tag 当用户提到世界杯、足球、倒挂金钩、穿越屏幕、球星、足球特效、足球短片、进球、World Cup、football、soccer、bicycle kick、bullet time kick、TV screen breakout、over-the-shoulder、goal时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "effect"
+    },
+    {
+      "id": "j-pop-idol-mv",
+      "pack": "director",
+      "name": "j-pop-idol-mv",
+      "path": "skills/director/j-pop-idol-mv",
+      "description": "J-Pop Idol MV / J-Pop Idol MV（题材形式）：Five member archetypes (center, genki, shy, cool, emotional), scene templates, Heisei highlight bloom/flare retained; vertical needs Wan2.6/Kling since Seedance lacks native vertical 当用户提到偶像MV、日系偶像、平成、青春MV、女团、J-Pop、夏日青春、学园、J-Pop idol、idol MV、Heisei、youth film、girl group、after school、summer youth、center girl时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "japanese-anime-style-manga-dramas",
+      "pack": "director",
+      "name": "japanese-anime-style-manga-dramas",
+      "path": "skills/director/japanese-anime-style-manga-dramas",
+      "description": "Japanese Anime-Style Manga Dramas / Japanese Anime-Style Manga Dramas（题材形式）：Principles: multi-camera narrative, physical lighting, restrained performance, continuity; asset tagging by role (start_frame/end_frame/reference_*); same-model image variation 当用户提到日漫风、漫剧、日系动画、漫改短剧、分镜动画、多机位、动画短片、Japanese anime、manga drama、multi-camera narrative、physical lighting、restrained performance、2K identity sheet、anime short时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "jia-zhangke-style-short-film",
+      "pack": "director",
+      "name": "jia-zhangke-style-short-film",
+      "path": "skills/director/jia-zhangke-style-short-film",
+      "description": "Jia Zhangke-style short film / Jia Zhangke-style short film（导演方法）：Low-saturation earth-tone system, unglamorous locations (urban village/factory/town street), handheld documentary camera; faithful to user script, no unapproved plot changes 当用户提到贾樟柯、小镇、社会现实、工厂、县城、时代变迁、现实主义、纪实风、Jia Zhangke、realism、small town、factory、documentary-fiction、earth tones、handheld、social reality时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "john-ford-inspired-style",
+      "pack": "director",
+      "name": "john-ford-inspired-style",
+      "path": "skills/director/john-ford-inspired-style",
+      "description": "John Ford-inspired style / John Ford-inspired style（导演方法）：Land as a character; landscape before character; Monument Valley principle; 2.39:1 default; learn film language only (no real likeness or shot copying); 37 prohibitions; tool-agnostic wording (rarely names tools) 当用户提到约翰福特、西部片、纪念碑谷、荒野、边疆、经典好莱坞、剪影、篝火、John Ford、Monument Valley、Western、frontier、deep focus、silhouette、VistaVision、Technicolor时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "jurassic-park-style-short-film",
+      "pack": "director",
+      "name": "jurassic-park-style-short-film",
+      "path": "skills/director/jurassic-park-style-short-film",
+      "description": "Jurassic Park Style Short Film / Jurassic Park Style Short Film（导演方法）：1993 35mm retro film grade; reference analysis of grade/key light/lens; previous-shot reference_video only when needed 当用户提到侏罗纪公园、恐龙、斯皮尔伯格、90年代特效、生物冒险、35mm复古、恐龙短片、Jurassic Park、dinosaur、Spielberg、1993、35mm retro、creature feature、practical effects look时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "king-hu-wuxia-aesthetic",
+      "pack": "director",
+      "name": "king-hu-wuxia-aesthetic",
+      "path": "skills/director/king-hu-wuxia-aesthetic",
+      "description": "King Hu Wuxia Aesthetic / King Hu Wuxia Aesthetic（导演方法）：Landscape-scroll widescreen, ink-wash grey / warm ancient yellow / blue-green palettes, backlit silhouettes and volumetric fog; 1-3s quick martial cuts with 3-6s composed shots 当用户提到胡金铨、侠女、武侠、山水、竹林、禅意武侠、龙门客栈、古典武侠、King Hu、wuxia、bamboo forest、landscape scroll、A Touch of Zen、classical martial arts、ink-wash grey、backlit fog时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "korean-baseball-live-tv-broadcast-shots-personalized",
+      "pack": "director",
+      "name": "korean-baseball-live-tv-broadcast-shots-personalized",
+      "path": "skills/director/korean-baseball-live-tv-broadcast-shots-personalized",
+      "description": "Korean Baseball Live TV Broadcast Shots (Personalized) / Korean Baseball Live TV Broadcast Shots (Personalized)（特效模板）：Two-step still -> video with screenshot as start_frame; broadcast look: telephoto, evening stadium light, slight compression/interlacing grain, natural crowd gaze 当用户提到棒球直播、韩国棒球、直播镜头、转播画面、看台观众、把我放进直播、体育转播、baseball broadcast、live TV、stadium crowd、kiss cam、broadcast name tag、sports broadcast、sideline、personalized时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "effect"
+    },
+    {
+      "id": "kurosawa-style-short-film",
+      "pack": "director",
+      "name": "kurosawa-style-short-film",
+      "path": "skills/director/kurosawa-style-short-film",
+      "description": "Kurosawa-Style Short Film / Kurosawa-Style Short Film（导演方法）：Modular prompt assembly: ENV/character-color/PHYSICS_BLOCK R1-R16/composition codes C-01..C-18/shot-scale table/unified negative prompt, plus timed video slots [00.0s-Xs]; scene color archive by narrative phase (order =… 当用户提到黑泽明、七武士、乱、影武者、战国、武士、颜色符号、日本时代剧、Kurosawa、Seven Samurai、Ran、samurai、jidaigeki、scene color archive、telephoto battlefield、wind and rain时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "lego-minifigure-shorts",
+      "pack": "director",
+      "name": "lego-minifigure-shorts",
+      "path": "skills/director/lego-minifigure-shorts",
+      "description": "LEGO Minifigure Shorts / LEGO Minifigure Shorts（视觉风格）：Character turnaround prompt formula: official LEGO style, ABS plastic, studio lighting, front/side/back + expression sheet; camera should serve narrative, avoid flashy moves 当用户提到乐高、LEGO、积木人、定格动画、玩具动画、积木短片、乐高人仔、LEGO、minifigure、brick animation、stop motion、toy short、ABS plastic、turnaround sheet时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "lana-del-rey-the-great-gatsby",
+      "pack": "director",
+      "name": "lana-del-rey-the-great-gatsby",
+      "path": "skills/director/lana-del-rey-the-great-gatsby",
+      "description": "Lana Del Rey × The Great Gatsby / Lana Del Rey × The Great Gatsby（导演方法）：Fusion palette Champagne Gold + Tobacco Brown + Emerald + Ivory + Sunset Crimson; golden-hour backlight, Tyndall dust, anamorphic flare, shallow DoF; teal-orange only per shot 当用户提到拉娜德雷、了不起的盖茨比、黄金怀旧、复古奢华、爵士时代、金色、MV、怀旧滤镜、Lana Del Rey、Great Gatsby、golden nostalgia、Baz Luhrmann、golden hour、anamorphic flare、Art Deco、vintage glamour时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "ling-cage-style-apocalyptic-sci-fi-short",
+      "pack": "director",
+      "name": "ling-cage-style-apocalyptic-sci-fi-short",
+      "path": "skills/director/ling-cage-style-apocalyptic-sci-fi-short",
+      "description": "Ling Cage-Style Apocalyptic Sci-Fi Short / Ling Cage-Style Apocalyptic Sci-Fi Short（题材形式）：Semi-realistic 3D CG look (not cel); horror: claustrophobic low-light jump scares, sound emphasis on roars/slime; 7 micro-shake and 16 climax mentions; same-model retry once, no silent downgrade 当用户提到凌之笼、末日科幻、后末日、怪物、生态、半写实3D、CG科幻、废土、post-apocalyptic、creature、semi-realistic 3D CG、Cthulhu、horror sci-fi、mana ecology、apocalypse short时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "m-countdown-stage-workshop",
+      "pack": "director",
+      "name": "m-countdown-stage-workshop",
+      "path": "skills/director/m-countdown-stage-workshop",
+      "description": "M Countdown Stage Workshop / M Countdown Stage Workshop（题材形式）：Audience-POV phone-lens look, dual-character conflict default; avoid copyrighted-IP look by weakening traits and strengthening skill-light descriptions 当用户提到音乐舞台、能力对决、舞台秀、双人对决、特效对战、M Countdown、户外舞台、技能展示、stage show、ability duel、two-character battle、audience POV、live performance、skill lighting、theme park stage时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "manifesto-driven-concept-short",
+      "pack": "director",
+      "name": "manifesto-driven-concept-short",
+      "path": "skills/director/manifesto-driven-concept-short",
+      "description": "Manifesto-Driven Concept Short / Manifesto-Driven Concept Short（工种方法）：Two hard rules: each sentence is a quotable definition; each frame a standalone high-density symbol, no filler shots; refuse AI surreal clutter (floating objects, particles, energy); 21:9 explicit every call 当用户提到宣言、概念短片、观念片、符号、隐喻镜头、哲学短片、21:9、命题、manifesto、concept short、symbolism、ontology、visual metaphor、21:9 ultrawide、propositional film时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "role"
+    },
+    {
+      "id": "masaaki-yuasa-style-animated-short",
+      "pack": "director",
+      "name": "masaaki-yuasa-style-animated-short",
+      "path": "skills/director/masaaki-yuasa-style-animated-short",
+      "description": "Masaaki Yuasa-Style Animated Short / Masaaki Yuasa-Style Animated Short（导演方法）：Elastic rhythm descriptions (coil, eject, layered afterimages), exaggerated emotion, 4:3 and 16:9 aspect isolation for assets; Japanese language default for authentic tension 当用户提到汤浅政明、夜明け告げるルーのうた、四叠半、弹性动画、夸张动画、夸张变形、乒乓、日系实验动画、Masaaki Yuasa、elastic animation、rubbery motion、afterimage、exaggerated expression、experimental anime、Mind Game时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "methodology-video-builder",
+      "pack": "director",
+      "name": "methodology-video-builder",
+      "path": "skills/director/methodology-video-builder",
+      "description": "Methodology Video Builder / Methodology Video Builder（题材形式）：PPT-layout screen composition: layout ratio + core logic diagram / expert avatar + background; 3:4 or 1:1 cards with 15% safe padding; warning lines use serious instructor tone 当用户提到方法论视频、培训视频、SOP、知识讲解、专家讲解、PPT风格、企业培训、课程、methodology video、training、SOP、explainer、PPT-style、expert avatar、slide layout、instructor voice时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "millennial-chinese-dreamcore",
+      "pack": "director",
+      "name": "millennial-chinese-dreamcore",
+      "path": "skills/director/millennial-chinese-dreamcore",
+      "description": "Millennial Chinese Dreamcore / Millennial Chinese Dreamcore（视觉风格）：Cyan-green, burnt-yellow, fluorescent cold tones with slight overexposure and grain; scene pool; no narration 当用户提到千禧梦核、梦核、2000年代、童年记忆、怀旧、中国式梦核、儿时、老房子、dreamcore、millennial nostalgia、liminal space、childhood video、Y2K Chinese、cyan-green tone、overexposure、VHS look时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "miller-esque-wasteland-punk-style",
+      "pack": "director",
+      "name": "miller-esque-wasteland-punk-style",
+      "path": "skills/director/miller-esque-wasteland-punk-style",
+      "description": "Miller-esque Wasteland Punk Style / Miller-esque Wasteland Punk Style（导演方法）：Teal-orange standard, dust-filled air, backlit silhouettes, vehicle material texture (oxy-cut slag, hammer marks), Miller cinematography; do not alter user plot 当用户提到疯狂的麦克斯、废土朋克、末世、改装战车、乔治米勒、废土、沙漠追车、青橙、Mad Max、wasteland punk、George Miller、war rig、post-apocalyptic、teal and orange、vehicle chase、de-digitized时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "million-view-viral-wool-felt-animation-skill",
+      "pack": "director",
+      "name": "million-view-viral-wool-felt-animation-skill",
+      "path": "skills/director/million-view-viral-wool-felt-animation-skill",
+      "description": "Million-View Viral Wool Felt Animation Skill / Million-View Viral Wool Felt Animation Skill（视觉风格）：Core style anchor terms required in every prompt; element image prompt + video prompt templates; time-segmented description per 10-15s shot (0-4s / 4-10s / 10-14s) 当用户提到羊毛毡、毛毡动画、手工质感、治愈动画、爆款、毛毡风、可爱动画、竖屏动画、wool felt、needle felting、handmade texture、stop motion look、viral animation、cute felt、9:16 felt时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "million-dollar-cinematic-long-take",
+      "pack": "director",
+      "name": "million-dollar-cinematic-long-take",
+      "path": "skills/director/million-dollar-cinematic-long-take",
+      "description": "Million-dollar Cinematic Long Take / Million-dollar Cinematic Long Take（工种方法）：Design shootability before prompting: characters -> space -> camera path (order not reversible); character placement must clear camera path; pacing presets (slow pan / mid traverse / close-follow) 当用户提到电影长镜头、一镜到底、运镜设计、分镜预演、长镜头、跟拍、镜头调度、贵价大片、long take、oner、camera movement design、previsualization、tracking shot、shot list director、shootability时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "role"
+    },
+    {
+      "id": "miniature-world-creative-short-film",
+      "pack": "director",
+      "name": "miniature-world-creative-short-film",
+      "path": "skills/director/miniature-world-creative-short-film",
+      "description": "Miniature World Creative Short Film / Miniature World Creative Short Film（视觉风格）：Tilt-shift miniature model photography, warm gentle tones, restrained camera; character-arc small stories; checkpoint at each stage 当用户提到微缩世界、移轴、迷你模型、小人国、节日祝福、微缩摄影、治愈短片、模型场景、miniature world、tilt-shift、diorama、model scene、holiday greeting video、miniature photography、gentle story时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "music-to-video-uploaded-music",
+      "pack": "director",
+      "name": "music-to-video-uploaded-music",
+      "path": "skills/director/music-to-video-uploaded-music",
+      "description": "Music to video (Uploaded Music) / Music to video (Uploaded Music)（流程骨架）：Performance prompt template: Camera Movement + Speaker's Emotion + Speaking State + Specific Physical Actions + optional background events; keyframes chained across shots 当用户提到音乐转视频、上传音乐、歌词MV、MV制作、音乐可视化、唱歌、口型、音乐驱动、music to video、uploaded song、lyric video、MV、beat analysis、singing performance、lip sync、timestamps时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "nba-live-tv-broadcast-shots-personalized-customization",
+      "pack": "director",
+      "name": "nba-live-tv-broadcast-shots-personalized-customization",
+      "path": "skills/director/nba-live-tv-broadcast-shots-personalized-customization",
+      "description": "NBA Live TV Broadcast Shots (Personalized Customization) / NBA Live TV Broadcast Shots (Personalized Customization)（特效模板）：Broadcast look: telephoto feel, arena light, slight compression/interlacing, natural glance behavior (court -> camera -> court) 当用户提到NBA、篮球直播、场边直播、转播镜头、球场观众、直播画面、把我放进NBA、NBA broadcast、courtside、live TV、sports broadcast look、crowd shot、broadcast nameplate、personalized时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "effect"
+    },
+    {
+      "id": "narrative-short-film-voice-reference",
+      "pack": "director",
+      "name": "narrative-short-film-voice-reference",
+      "path": "skills/director/narrative-short-film-voice-reference",
+      "description": "Narrative Short Film (Voice Reference) / Narrative Short Film (Voice Reference)（流程骨架）：Shot format: Scene + Story & Performance (dialogue) + Camera Language; internal cuts with timing markers (Shot1 0-4s...); uploaded script must be followed strictly 当用户提到叙事短片、音色参考、配音、剧本转视频、对白短片、角色音色、带台词的短片、narrative short、voice reference、dialogue、script upload、character voice、short film、internal cuts时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "narrative-driven-aesthetic-video",
+      "pack": "director",
+      "name": "narrative-driven-aesthetic-video",
+      "path": "skills/director/narrative-driven-aesthetic-video",
+      "description": "Narrative-Driven Aesthetic Video / Narrative-Driven Aesthetic Video（流程骨架）：Exact 7-step Flova skeleton; prompt rules: explicit framing/lens (OTS, dutch), heavy negative lighting / chiaroscuro, 0-3s/3-6s structure 当用户提到叙事美学、电影感叙事、氛围叙事、情绪叙事短片、暗调光影、narrative aesthetic、chiaroscuro、negative lighting、cinematic framing、over-the-shoulder、dutch angle、storytelling时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "nolan-inspired-storytelling",
+      "pack": "director",
+      "name": "nolan-inspired-storytelling",
+      "path": "skills/director/nolan-inspired-storytelling",
+      "description": "Nolan-Inspired Storytelling / Nolan-Inspired Storytelling（导演方法）：Visual Bible (architecture, light rules, color system, camera system, costume); character sheet format: left tight bust, right full body; prompt = subject + scene + lighting + composition in one paragraph 当用户提到诺兰、非线性叙事、盗梦空间、时间结构、双时间线、莫比乌斯、烧脑、记忆、Nolan、non-linear、Inception、dual timeline、Mobius structure、time structure、visual bible、mindbending时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "one-take-commercial",
+      "pack": "director",
+      "name": "one-take-commercial",
+      "path": "skills/director/one-take-commercial",
+      "description": "One-Take Commercial / One-Take Commercial（题材形式）：From shot 2 onward, each prompt starts with a continuation description: character position, gaze, gesture, lighting, shot size/angle inherited from previous end 当用户提到一镜到底广告、长镜头广告、连续镜头、产品广告、无缝转场广告、一镜到底、one-take commercial、continuous shot ad、seamless continuation、chained shots、product flythrough时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "one-take-film-short",
+      "pack": "director",
+      "name": "one-take-film-short",
+      "path": "skills/director/one-take-film-short",
+      "description": "One-Take Film Short / One-Take Film Short（题材形式）：Choice of 13 styles (realism, anime, cyberpunk, wasteland, steampunk, ink, gothic, surreal, ghibli, clay, bauhaus, 70s, baroque); multi-angle grid scene sheet for spatial consistency 当用户提到一镜到底短片、长镜头短片、单镜头叙事、13种风格、一镜到底电影、one-take film、single shot narrative、continuous long take、13 styles、claymation、steampunk、space grid时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "panel-talk-show",
+      "pack": "director",
+      "name": "panel-talk-show",
+      "path": "skills/director/panel-talk-show",
+      "description": "Panel talk show / Panel talk show（题材形式）：Same official skeleton with audio before video; framing + chiaroscuro lighting; speaker template: camera + emotion + speaking state + physical action 当用户提到圆桌、脱口秀、访谈、对谈、多人对话、播客视频、辩论、谈话节目、panel talk show、roundtable、interview、debate、podcast video、multi-speaker、dialogue scene时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "pet-kid-pov-comedy",
+      "pack": "director",
+      "name": "pet-kid-pov-comedy",
+      "path": "skills/director/pet-kid-pov-comedy",
+      "description": "Pet & Kid POV Comedy / Pet & Kid POV Comedy（题材形式）：Extract last stable frame of previous 15s as reference; dual-subject performance density; trouble evidence must be visible; handheld POV 当用户提到宠物和小孩、萌宠喜剧、宝宝宠物、POV喜剧、闯祸、家庭搞笑、宠物龙、双主角喜剧、pet and kid、POV comedy、trouble evidence、dual-subject performance、family comedy、pet dragon、chain 15s segments时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "pet-9-to-5-vlog",
+      "pack": "director",
+      "name": "pet-9-to-5-vlog",
+      "path": "skills/director/pet-9-to-5-vlog",
+      "description": "Pet 9-to-5 Vlog / Pet 9-to-5 Vlog（题材形式）：Weather/season lighting overlays without rebuilding scene (e.g., winter morning ~6000K cool window vs warm indoor, visible breath); 18 handheld mentions 当用户提到宠物上班、宠物vlog、宠物拟人、手持vlog、四季光线、宠物日常、猫狗vlog、上班族宠物、pet vlog、pet 9 to 5、anthropomorphic pet、handheld vlog、seasonal lighting、weather variants、commute时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "premium-3d-period-short-drama",
+      "pack": "director",
+      "name": "premium-3d-period-short-drama",
+      "path": "skills/director/premium-3d-period-short-drama",
+      "description": "Premium 3D Period Short Drama / Premium 3D Period Short Drama（题材形式）：QC checklist: lens-relative spatial writing, every dialogue cut contains a camera movement term, no zero-movement talking shots; strict script consistency 当用户提到3D古装、国风3D短剧、古装短剧、3D动画短剧、精品短剧、古代、3D国漫、3D period drama、3D Chinese animation、costume drama、premium short drama、QC checklist、dialogue camera movement时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "product-visual-tvc-advertising-promotion",
+      "pack": "director",
+      "name": "product-visual-tvc-advertising-promotion",
+      "path": "skills/director/product-visual-tvc-advertising-promotion",
+      "description": "Product Visual TVC Advertising Promotion / Product Visual TVC Advertising Promotion（题材形式）：15s table with 3s hook / 7s climax; each table must connect to prior table (shot, camera, music state, SFX tail, energy); brand tone sources (luxury, fashion, sport, auto, 3C) 当用户提到TVC、品牌广告、代言人广告、品牌调性、广告片、品牌大片、15秒广告表、广告创意、TVC、brand commercial、spokesperson ad、brand tone、15s storyboard table、luxury feel、product ad direction时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "reference-to-video-remix",
+      "pack": "director",
+      "name": "reference-to-video-remix",
+      "path": "skills/director/reference-to-video-remix",
+      "description": "Reference to video-remix / Reference to video-remix（流程骨架）：Preserve reference cut points, shot type, camera movement, framing and rhythm; only swap who/what; natural-language shot descriptions with cut markers (Shot1 0-4s ...) 当用户提到视频翻拍、复刻视频、同款、参考视频改编、镜头复刻、爆款复刻、换主角、video remix、recreate reference video、same shots new subject、remake、shot breakdown、swap subject时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "retro-kung-fu-comedy",
+      "pack": "director",
+      "name": "retro-kung-fu-comedy",
+      "path": "skills/director/retro-kung-fu-comedy",
+      "description": "Retro Kung Fu Comedy / Retro Kung Fu Comedy（题材形式）：Hard light outlines silhouettes, side-backlight, low saturation + strong lighting; uneven film grain denser in shadows, no skin smoothing; no subtitles/BGM by default 当用户提到功夫喜剧、港式功夫、80年代、宠物拟人、周星驰风格、复古功夫、搞笑武打、kung fu comedy、80s Hong Kong、retro martial arts、anthropomorphic pet、Stephen Chow、side backlight、film grain时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "ridley-scott-shorts",
+      "pack": "director",
+      "name": "ridley-scott-shorts",
+      "path": "skills/director/ridley-scott-shorts",
+      "description": "Ridley Scott Shorts / Ridley Scott Shorts（导演方法）：Scott signature: smoke and volumetric beams, chiaroscuro, damp lived-in textures, desaturated earthy tones with teal-orange contrast, grand scale; selectable anchor films 当用户提到雷德利斯科特、异形、银翼杀手、角斗士、烟雾、体积光、科幻史诗、黑鹰坠落、Ridley Scott、Alien、Blade Runner、Gladiator、smoke volumetric beams、chiaroscuro、damp textures、teal orange时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "romantic-tension-short",
+      "pack": "director",
+      "name": "romantic-tension-short",
+      "path": "skills/director/romantic-tension-short",
+      "description": "Romantic Tension Short / Romantic Tension Short（题材形式）：Two modes (narrative vs ambiguous atmosphere), action library, tension beat structure (setup -> ambiguity escalation -> climax/aftermath), no hard-cut to climax; 45 prohibitions; live-action only 当用户提到暧昧、拉扯、情感张力、暧昧短片、恋爱氛围、心动、暗恋、情侣、眼神拉扯、romantic tension、ambiguity、intimate atmosphere、slow burn、eye contact、near-kiss、love short、live-action romance时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "satoshi-kon-dream-anime",
+      "pack": "director",
+      "name": "satoshi-kon-dream-anime",
+      "path": "skills/director/satoshi-kon-dream-anime",
+      "description": "Satoshi Kon Dream Anime / Satoshi Kon Dream Anime（导演方法）：Reality = low sat cold fluorescent; dream = high sat psychedelic; GPT Image 2 prompt formula; character-free four-grid scene sheet; audio-visual resonance for dream parade 当用户提到今敏、盗梦侦探、千年女优、梦境动画、现实与幻觉、转场剪辑、匹配剪辑、梦境、Satoshi Kon、Paprika、Perfect Blue、dream anime、reality vs hallucination、match cut、dream parade、psychedelic时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "sci-fi-live-action-films",
+      "pack": "director",
+      "name": "sci-fi-live-action-films",
+      "path": "skills/director/sci-fi-live-action-films",
+      "description": "Sci-Fi Live-Action Films / Sci-Fi Live-Action Films（题材形式）：Default 'Hyper-Realistic Sci-Fi Film': physical materials, source-based lighting; explicitly not cyberpunk (no neon, holograms, rain streets, implants as default); bioluminescence only as local light 当用户提到科幻实拍、硬科幻电影、写实科幻、外星生态、太空、非赛博朋克、科幻片、live-action sci-fi、hyper-realistic sci-fi、alien ecology、non-cyberpunk、physical materials、source lighting、space film时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "script-to-video-script-upload-required",
+      "pack": "director",
+      "name": "script-to-video-script-upload-required",
+      "path": "skills/director/script-to-video-script-upload-required",
+      "description": "Script-to-Video (Script upload required) / Script-to-Video (Script upload required)（流程骨架）：Shot dialogue/narration/action/scene order must equal the script; only technical edits (split <=15s, add cinematography); shot = Scene + Story&Performance + Camera Language with timed cut markers; prompt-draft-before-ge… 当用户提到剧本转视频、上传剧本、剧本分镜、按剧本生成、提示词草稿、write_media_prompt、script to video、script upload、screenplay、prompt draft、shot list from script、faithful adaptation时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "shanghai-animation-shorts",
+      "pack": "director",
+      "name": "shanghai-animation-shorts",
+      "path": "skills/director/shanghai-animation-shorts",
+      "description": "Shanghai Animation Shorts / Shanghai Animation Shorts（导演方法）：Four SAFS sub-styles: Gongbi heavy color (mineral azurite/malachite), ink wash (gamboge+indigo), paper-cut (folk), puppet; explicit '16:9 wide horizontal composition' in image prompts 当用户提到上海美术电影制片厂、水墨动画、剪纸动画、工笔重彩、敦煌、木偶、国漫经典、小蝌蚪找妈妈、Shanghai Animation Film Studio、SAFS、ink wash animation、paper-cut、gongbi heavy color、Dunhuang、puppet animation、Chinese classic animation时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "shinkai-inspired-anime-shorts",
+      "pack": "director",
+      "name": "shinkai-inspired-anime-shorts",
+      "path": "skills/director/shinkai-inspired-anime-shorts",
+      "description": "Shinkai-Inspired Anime Shorts / Shinkai-Inspired Anime Shorts（导演方法）：Unified style keywords (Makoto Shinkai animated film, beautiful sky, volumetric light, cinematic anime lighting, ultra detailed background); shot fields: scene/character/action/camera/weather/light/mood/duration; M06 ba… 当用户提到新海诚、你的名字、天空、云、逆光、镜头光晕、日系青春、唯美动画、Makoto Shinkai、Your Name、beautiful sky、volumetric light、lens flare、backlit、cinematic anime lighting时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "short-drama-preproduction-visual-kit",
+      "pack": "director",
+      "name": "short-drama-preproduction-visual-kit",
+      "path": "skills/director/short-drama-preproduction-visual-kit",
+      "description": "Short Drama Preproduction Visual Kit / Short Drama Preproduction Visual Kit（工种方法）：Offer 3-4 dynamically generated style directions (name, one-liner, why it fits, keywords): cinematic realism, vintage film grain (warm faded), cold desaturated thriller; scene mood boards across lighting/time of day 当用户提到短剧前期、视觉设定、角色设定图、场景概念图、预制作、美术设定、情绪板、剧本视觉化、pre-production、visual kit、character design sheets、scene mood board、concept art、art direction、style directions时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "role"
+    },
+    {
+      "id": "single-asset-to-video",
+      "pack": "director",
+      "name": "single-asset-to-video",
+      "path": "skills/director/single-asset-to-video",
+      "description": "Single asset to video / Single asset to video（流程骨架）：Inventory every standalone asset as source of truth before writing spec/storyboard; timed internal cut markers (0-4s / 4-8s) 当用户提到素材成片、已有素材合成、单素材、把图/音频做成片、素材盘点、B-roll成片、single asset to video、asset inventory、B-roll、build film from assets、continue from generated assets、stitch assets时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "soft-cute-3d-healing-animation",
+      "pack": "director",
+      "name": "soft-cute-3d-healing-animation",
+      "path": "skills/director/soft-cute-3d-healing-animation",
+      "description": "Soft & Cute 3D Healing Animation / Soft & Cute 3D Healing Animation（视觉风格）：Soft diffused ~45 degree front-side key with weak opposite fill, no overhead/backlit hard edges/cold light; describe head-to-body ratio, material, edge bevel instead of IP names; 4-part healing arc; confirm shots 1-3 be… 当用户提到治愈3D动画、软萌、可爱3D、3D治愈、皮克斯风、圆润角色、治愈系、60秒动画、soft cute 3D、healing animation、Pixar-like original、rounded characters、60 sec healing short、gentle interaction时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "star-in-any-video",
+      "pack": "director",
+      "name": "star-in-any-video",
+      "path": "skills/director/star-in-any-video",
+      "description": "Star in Any Video / Star in Any Video（特效模板）：Camera movement inheritance is highest priority (frame-aligned to original); dynamic color matching of replaced region to original tonality 当用户提到换脸、换人、替换角色、视频换主角、换背景、主角替换、二创、人物替换、face swap、character replacement、star in video、background swap、subject replace、video editing replace、camera movement inheritance时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "effect"
+    },
+    {
+      "id": "stardew-valley-pixel-art-nostalgic-short",
+      "pack": "director",
+      "name": "stardew-valley-pixel-art-nostalgic-short",
+      "path": "skills/director/stardew-valley-pixel-art-nostalgic-short",
+      "description": "Stardew Valley Pixel Art Nostalgic Short / Stardew Valley Pixel Art Nostalgic Short（视觉风格）：Shot durations by emotional phase (emotional climax 8-10s slow move), per-scene color/lighting scheme embedded in element scenes; ImageToImage to blend photos into pixel style 当用户提到星露谷、像素风、16-bit、田园、怀旧像素、回忆短片、像素回忆、照片转像素、Stardew Valley、16-bit pixel art、pastoral、nostalgia、memory photos to pixel、emotional arc、farm时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "stickman-style-educational-narrative-short-videos",
+      "pack": "director",
+      "name": "stickman-style-educational-narrative-short-videos",
+      "path": "skills/director/stickman-style-educational-narrative-short-videos",
+      "description": "Stickman-Style Educational/Narrative Short Videos / Stickman-Style Educational/Narrative Short Videos（题材形式）：Four presets (Classic Science, Warm Narrative, Calm Analysis, Tense Suspense) with accent/background colors; full style-lock keyword segment in every prompt; no realistic lighting/shadows; camera = direction + speed + s… 当用户提到火柴人、科普视频、知识讲解、简笔画、教育短片、手绘极简、解说视频、火柴人动画、stickman、stick figure、educational video、explainer、minimalist hand-drawn、science explainer、whiteboard style时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "story-driven-video-video-prompt-reuse-storyboard",
+      "pack": "director",
+      "name": "story-driven-video-video-prompt-reuse-storyboard",
+      "path": "skills/director/story-driven-video-video-prompt-reuse-storyboard",
+      "description": "Story-Driven Video - Video Prompt Reuse Storyboard / Story-Driven Video - Video Prompt Reuse Storyboard（流程骨架）：Shot prompt = scene + per-cut camera language with times; plain-language lens characteristics consistent with locked look; strong chiaroscuro with negative light 当用户提到复用提示词、分镜复用、提示词复用、剧情视频、故事驱动、局部重生成、prompt reuse、story-driven video、storyboard prompt reuse、internal cuts、negative space light、regenerate with same prompt时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "story-driven-video-v28",
+      "pack": "director",
+      "name": "story-driven-video-v28",
+      "path": "skills/director/story-driven-video-v28",
+      "description": "Story-Driven Video / Story-Driven Video（流程骨架）：Minimal baseline: shot size/angle/movement checklist; bind user assets before generating 当用户提到故事驱动、叙事视频、剧情短片、故事视频、通用视频、分镜生成、一句话成片、story-driven、narrative video、storyboard、plot video、general video、default pipeline、idea to video时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "workflow"
+    },
+    {
+      "id": "surreal-pop-aesthetic-concept-video-generation",
+      "pack": "director",
+      "name": "surreal-pop-aesthetic-concept-video-generation",
+      "path": "skills/director/surreal-pop-aesthetic-concept-video-generation",
+      "description": "Surreal Pop Aesthetic Concept Video Generation / Surreal Pop Aesthetic Concept Video Generation（视觉风格）：Core formula: real person + giant everyday object/creature/plant + serious mundane action + minimalist color block; floor color contrasting background; negative list against ecommerce-white-studio; do not copy reference… 当用户提到超现实波普、巨物、巨大物体、色块、极简色块、概念视频、波普艺术、荒诞摄影、surreal pop、giant object、color block、minimalist set、conceptual photography、absurd mundane action、pop art video时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "taiwanese-accent-short-drama-studio-v2",
+      "pack": "director",
+      "name": "taiwanese-accent-short-drama-studio-v2",
+      "path": "skills/director/taiwanese-accent-short-drama-studio-v2",
+      "description": "Taiwanese Accent Short Drama Studio_v2 / Taiwanese Accent Short Drama Studio_v2（题材形式）：Dialogue every 3-5 seconds, handheld breathing, background crowds with at least 3 behaviors per scene, sample-then-full with auto-retry once on camera rule failure 当用户提到台湾腔、台剧、方言短剧、台湾口音、日常短剧、街头生活、口型同步、配音、Taiwanese accent、Taiwan drama、dialect short drama、lip-sync、handheld realism、crowd behavior、dubbing时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "takarazuka-revue-stage-performance-aesthetics",
+      "pack": "director",
+      "name": "takarazuka-revue-stage-performance-aesthetics",
+      "path": "skills/director/takarazuka-revue-stage-performance-aesthetics",
+      "description": "Takarazuka Revue Stage Performance Aesthetics / Takarazuka Revue Stage Performance Aesthetics（视觉风格）：3D matrix (6 troupes x 6 emotional styles x 4 stage formats) locks palette/costume/makeup/cinematography/music; Takarazuka-specific shot codes 当用户提到宝冢、宝塚、歌剧、华丽舞台、男役、日本歌舞团、舞台美学、闪耀、Takarazuka、revue、stage performance、otokoyaku、grand staircase、musical theatre Japan、2.39:1 stage时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "takeshi-kitano-blue-tone-short",
+      "pack": "director",
+      "name": "takeshi-kitano-blue-tone-short",
+      "path": "skills/director/takeshi-kitano-blue-tone-short",
+      "description": "Takeshi Kitano Blue-Tone Short / Takeshi Kitano Blue-Tone Short（导演方法）：Kitano Blue: low saturation cold grey-blue, symmetrical composition, film grain; fixed camera, negative space, elliptical editing; terse dialogue; separate asset aspect ratios from video ratio; 38 formula mentions 当用户提到北野武、暴力美学、北野蓝、极简、静默凝视、黑帮、夏日、物哀、Takeshi Kitano、Kitano Blue、Hana-bi、yakuza、deadpan stare、minimalist、grey-blue、mono no aware时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "tarantino-style-conflict-short",
+      "pack": "director",
+      "name": "tarantino-style-conflict-short",
+      "path": "skills/director/tarantino-style-conflict-short",
+      "description": "Tarantino-Style Conflict Short / Tarantino-Style Conflict Short（导演方法）：Subject roles Active vs Passive, one key prop with color accent, micro-expression quick cuts into high-density action; 35mm grain, natural skin, deep blacks, avoid over-sharpened digital ad look; Tarantino-esque banter 当用户提到昆汀、低俗小说、冲突、对白、暴力、复古拼贴、唠嗑、色彩点缀、Tarantino、Pulp Fiction、conflict short、witty dialogue、active vs passive subject、color accent prop、vintage collage时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "tarkovsky-poetic-shorts",
+      "pack": "director",
+      "name": "tarkovsky-poetic-shorts",
+      "path": "skills/director/tarkovsky-poetic-shorts",
+      "description": "Tarkovsky Poetic Shorts / Tarkovsky Poetic Shorts（导演方法）：Only five camera moves (fixed gaze, slow dolly in/out, very slow tracking, slow follow, very slow tilt); B&W/low-sat opening to sepia/color ending color arc; no fast pan/handheld/sudden zoom; candlelight, film grain, oi… 当用户提到塔可夫斯基、诗意电影、长镜头、水与火、精神性、乡愁、棕褐色、缓慢、Tarkovsky、poetic cinema、sepia、long take、slow dolly、spiritual motif、water fire、Stalker时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "the-godfather-aesthetic",
+      "pack": "director",
+      "name": "the-godfather-aesthetic",
+      "path": "skills/director/the-godfather-aesthetic",
+      "description": "The Godfather Aesthetic / The Godfather Aesthetic（导演方法）：1970s film-equipment and vintage-lens optical character; lock mahogany/dark spatial assets via empty-stage panorama + overhead 3D blueprint; multi-dimensional lighting lock; 9-grid disassembly 当用户提到教父、黑帮、1970年代、红木家具、暗调、家族、马龙白兰度、复古镜头、The Godfather、mafia、1970s film、mahogany、Gordon Willis、low key、vintage lens、9-grid时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "themed-transformation-effects-video",
+      "pack": "director",
+      "name": "themed-transformation-effects-video",
+      "path": "skills/director/themed-transformation-effects-video",
+      "description": "Themed Transformation Effects Video / Themed Transformation Effects Video（特效模板）：Dynamic prompt assembly framework with a fixed camera-move order ending in 360 orbit slow zoom to face with line; unified character base (contact lens colors fixed, prohibit red/white eyes) 当用户提到十二生肖、星座、变身特效、主题变身、五行、系列角色、转场变身、12星座、zodiac、transformation effects、12 signs、five elements、themed series、360 orbit camera、character group时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "effect"
+    },
+    {
+      "id": "toy-ip-design-kit",
+      "pack": "director",
+      "name": "toy-ip-design-kit",
+      "path": "skills/director/toy-ip-design-kit",
+      "description": "Toy IP Design Kit / Toy IP Design Kit（题材形式）：Fixed immutable brand name and palette across all steps; facial-contour benchmark for consistency; music BPM/instrument spec 当用户提到潮玩、IP设计、盲盒、周边、联名、IP形象、文创周边、手办、toy IP、designer toy、merchandise、blind box、IP character design、product mockups、brand mascot时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "traditional-craft-documentary",
+      "pack": "director",
+      "name": "traditional-craft-documentary",
+      "path": "skills/director/traditional-craft-documentary",
+      "description": "Traditional Craft Documentary / Traditional Craft Documentary（题材形式）：Six-grid (2x3) per 15s with 18 nodes; woodblock texture x ultra-realistic macro x documentary; shot examples (artisan appearance, kiln inspection handheld side light) 当用户提到传统工艺、非遗、匠人纪录片、陶瓷、手工艺纪录片、窑、古籍、三幕纪录、traditional craft、intangible heritage、artisan documentary、kiln、process nodes、three-act documentary、macro documentary时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "travel-vlog-master-v2-0-cinematic-travel-vlog-generati",
+      "pack": "director",
+      "name": "travel-vlog-master-v2-0-cinematic-travel-vlog-generati",
+      "path": "skills/director/travel-vlog-master-v2-0-cinematic-travel-vlog-generati",
+      "description": "Travel Vlog Master V2.0｜Cinematic Travel Vlog Generation Skill / Travel Vlog Master V2.0｜Cinematic Travel Vlog Generation Skill（题材形式）：Lighting and color deconstruction with 6:3:1 ratio; voiceover type (lyrical/story/reflective); verify real-world landmark references 当用户提到旅行vlog、旅游、旅拍、电影感旅行、景点、大理、冰岛、旅行短片、旅行、旅行 vlog、travel vlog、cinematic travel、real location、voiceover copy、6:3:1 color、three-view character、landmark、travel、trip vlog时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "tsui-hark-film-aesthetic-new-wave-wuxia-liaozhai-fanta",
+      "pack": "director",
+      "name": "tsui-hark-film-aesthetic-new-wave-wuxia-liaozhai-fanta",
+      "path": "skills/director/tsui-hark-film-aesthetic-new-wave-wuxia-liaozhai-fanta",
+      "description": "Tsui Hark Film Aesthetic: New Wave Wuxia, Liaozhai Fantasy, and Modern Kung Fu Short Films / Tsui Hark Film Aesthetic: New Wave Wuxia, Liaozhai Fantasy, and Modern Kung Fu Short Films（导演方法）：Three sub-styles; color translation of faded vintage tones to modern high-saturation (warm tangerine vs cool); old-film composition distillation 当用户提到徐克、新浪潮武侠、聊斋、新派武侠、鬼片奇幻、蜀山、现代功夫、画质修复、Tsui Hark、new wave wuxia、Liaozhai、ghost fantasy、modern kung fu、color reconstruction、Zu Warriors、old film restoration时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "ukiyo-e-aesthetic-short-film",
+      "pack": "director",
+      "name": "ukiyo-e-aesthetic-short-film",
+      "path": "skills/director/ukiyo-e-aesthetic-short-film",
+      "description": "Ukiyo-e Aesthetic Short Film / Ukiyo-e Aesthetic Short Film（视觉风格）：Art-school consult (palette), camera-move code library U-00 to U-09 with English keywords, 9:16 recreates original portrait print proportions; tranquil pace default 当用户提到浮世绘、日本版画、江户、富士山、武士妖怪、和风、葛饰北斋、木版画、ukiyo-e、woodblock print、Hokusai、Edo、Mount Fuji、yokai、samurai、Japanese art school时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "visual"
+    },
+    {
+      "id": "unboxing-first-impressions-product-ads",
+      "pack": "director",
+      "name": "unboxing-first-impressions-product-ads",
+      "path": "skills/director/unboxing-first-impressions-product-ads",
+      "description": "Unboxing & First-Impressions Product Ads / Unboxing & First-Impressions Product Ads（题材形式）：Aim for authenticity over advertising feel: real influencer filming, no over-lighting or perfect composition; category-specific focus (3C: unboxing ritual + function test + spec viz; beauty: application + before/after +… 当用户提到开箱、测评、种草、博主、数码、美妆测评、第一印象、真实感广告、unboxing、first impressions、product review、influencer style、UGC ad、3C digital、beauty review时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "urban-memory-narrative-short",
+      "pack": "director",
+      "name": "urban-memory-narrative-short",
+      "path": "skills/director/urban-memory-narrative-short",
+      "description": "Urban Memory Narrative Short / Urban Memory Narrative Short（题材形式）：Scene elements carry social information (geography, era, light, signifiers); 16:9 or 4:3/2.35:1 to emphasize oppression/intimacy; low saturation not mandatory 当用户提到城市记忆、都市叙事、人物故事、生活短片、故事前提、时代记忆、情感叙事、urban memory、city narrative、story premise、social information carriers、narrative short、emotional dilemma时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "villeneuve-style-microfilms",
+      "pack": "director",
+      "name": "villeneuve-style-microfilms",
+      "path": "skills/director/villeneuve-style-microfilms",
+      "description": "Villeneuve-Style Microfilms / Villeneuve-Style Microfilms（导演方法）：Low-saturation palette strictly filtered (warn on neon), iconic monolithic imagery, three emotion-orientation options; independent aspect ratios for assets vs video 当用户提到维伦纽瓦、沙丘、银翼杀手2049、降临、巨石意象、低饱和、孤独宏大、命运、Villeneuve、Dune、Arrival、Blade Runner 2049、monolithic imagery、low saturation、fate、vast scale时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "director"
+    },
+    {
+      "id": "your-girlfriend-is-online-pov",
+      "pack": "director",
+      "name": "your-girlfriend-is-online-pov",
+      "path": "skills/director/your-girlfriend-is-online-pov",
+      "description": "Your Girlfriend is Online (POV) / Your Girlfriend is Online (POV)（题材形式）：Subject-type branching; emotional state + eye-contact relationship with lens (direct/looking back/downcast) as anchor; light direction + color temperature extraction (golden-hour side backlight etc.) 当用户提到女友视角、女朋友、第一视角恋爱、沉浸式陪伴、POV女友、虚拟女友、陪伴、girlfriend POV、immersive companion、eye contact、virtual girlfriend、romantic POV、cute animal POV、IP character时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
+    },
+    {
+      "id": "peripheral-vision-12-shot-jewelry-ad-vlog",
+      "pack": "director",
+      "name": "peripheral-vision-12-shot-jewelry-ad-vlog",
+      "path": "skills/director/peripheral-vision-12-shot-jewelry-ad-vlog",
+      "description": "「Peripheral Vision 12-Shot」 Jewelry Ad Vlog / 「Peripheral Vision 12-Shot」 Jewelry Ad Vlog（题材形式）：12-shot structure that frames jewelry in peripheral vision; environment color temperature/lighting extraction for tone; inputs tagged by category 当用户提到珠宝广告、首饰、余光、12镜头、小红书、种草vlog、项链、戒指、jewelry ad、peripheral vision、12-shot、xiaohongshu vlog、necklace、ring、lifestyle ad时使用。",
+      "files": 1,
+      "installable": true,
+      "axis": "genre"
     }
   ]
 }

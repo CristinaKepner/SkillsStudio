@@ -11,7 +11,8 @@ import { runScout } from './scout/agent.mjs';
 import { makeClient, MODELS } from './llm.mjs';
 import { findTools } from './media/tools.mjs';
 import { fetchVideo, importLocalFile, isXPost, canonicalXUrl } from './media/fetch.mjs';
-import { analyzeVideo } from './media/analyze.mjs';
+import { analyzeVideo, extractFrames, pickFrames } from './media/analyze.mjs';
+import { screenVideo, shotsInSegments } from './media/screen.mjs';
 import { reverseCandidate, renderSkillDraft } from './reverse/reverse.mjs';
 import { distillSkill, writeSkillFolder, installSkill, zipDir, copyDir } from './distill/distill.mjs';
 import { fetchCatalog, fetchZip, installZipBuffer } from './registry.mjs';
@@ -149,6 +150,7 @@ async function stepAnalyze(id, signal) {
   const t = tools();
   if (!t.ffmpeg) throw new Error('ffmpeg not found. Install it with: brew install ffmpeg');
   fs.rmSync(candPath(id, 'frames'), { recursive: true, force: true });
+  fs.rmSync(candPath(id, 'screen.json'), { force: true });
   const analysis = await analyzeVideo({
     ffmpeg: t.ffmpeg,
     file: candPath(id, c.media.file),
@@ -157,7 +159,48 @@ async function stepAnalyze(id, signal) {
     signal,
     onProgress: (stage) => emit({ type: 'progress', id, stage }),
   });
-  return store.update(id, (x) => ({ ...x, status: 'analyzed', analysis: { shot_count: analysis.shot_count, duration: analysis.duration, aspect: analysis.aspect } }));
+  return store.update(id, (x) => ({ ...x, status: 'analyzed', screen: null, analysis: { shot_count: analysis.shot_count, duration: analysis.duration, aspect: analysis.aspect } }));
+}
+
+const LANG_NAMES = { Chinese: '中文', English: 'English', Japanese: '日本語' };
+
+async function stepScreen(id, signal) {
+  const cfg = settings.screenConfig();
+  if (!cfg) return store.read(id);
+  const c = store.read(id);
+  const analysis = store.readJson(id, 'analysis.json');
+  store.update(id, (x) => ({ ...x, status: 'screening', error: null }));
+  emit({ type: 'cand', id });
+  const r = await screenVideo({
+    ffmpeg: tools().ffmpeg,
+    file: candPath(id, c.media.file),
+    outDir: store.candDir(id),
+    analysis,
+    cfg,
+    fetchImpl: (u, init) => net.fetch(u, init),
+    language: LANG_NAMES[settings.get('language')] || '中文',
+    signal,
+    onProgress: (p) => emit({ type: 'progress', id, ...p }),
+  });
+  const brief = (r.selected || []).map((g) => ({ start: g.start, end: g.end, final: g.final ?? null, role: g.role || '', technique: g.technique || '' }));
+  return store.update(id, (x) => ({ ...x, status: 'screened', screen: { skipped: r.skipped || null, selected: brief, windows: r.windows.length, calls: r.usage.calls } }));
+}
+
+/** When screening picked segments, reverse-engineer those: their shots and fresh keyframes. */
+async function focusAnalysis(id, c, analysis, signal) {
+  let sc = null;
+  try {
+    sc = store.readJson(id, 'screen.json');
+  } catch {
+    return analysis;
+  }
+  if (!sc || sc.skipped || !sc.selected || !sc.selected.length) return analysis;
+  const shots = shotsInSegments(analysis.shots, sc.selected).map((s, i) => ({ ...s, idx: i + 1, orig: s.idx }));
+  if (!shots.length) return analysis;
+  const frames = pickFrames(shots, settings.get('maxFrames'));
+  fs.rmSync(candPath(id, 'frames-sel'), { recursive: true, force: true });
+  const got = await extractFrames({ ffmpeg: tools().ffmpeg, file: candPath(id, c.media.file), outDir: store.candDir(id), subdir: 'frames-sel', frames, landscape: analysis.width >= analysis.height, signal });
+  return { ...analysis, shots, shot_count: shots.length, frames: got, focus: sc.selected };
 }
 
 async function stepReverse(id, { feedback } = {}, signal) {
@@ -166,12 +209,13 @@ async function stepReverse(id, { feedback } = {}, signal) {
   const prev = c.cards.length ? store.readJson(id, c.cards[c.cards.length - 1].file) : null;
   store.update(id, (x) => ({ ...x, status: 'reversing', error: null }));
   emit({ type: 'cand', id });
+  const cardAnalysis = await focusAnalysis(id, c, analysis, signal);
   const { card, usage, model } = await reverseCandidate({
     client: client(),
     model: settings.get('model'),
     dir: store.candDir(id),
     candidate: { ...c.source, user_note: c.source.user_note },
-    analysis,
+    analysis: cardAnalysis,
     feedback: feedback || null,
     previousCard: feedback ? prev : null,
     language: settings.get('language'),
@@ -194,10 +238,16 @@ async function runJob(id, steps, opts = {}) {
   if (jobs.has(id)) throw new Error('This candidate is already being processed.');
   const ac = new AbortController();
   jobs.set(id, ac);
+  // Screening sits between analysis and reverse engineering whenever it is set up.
+  if (steps.includes('analyze') && steps.includes('reverse') && !steps.includes('screen') && settings.screenConfig()) {
+    steps = [...steps];
+    steps.splice(steps.indexOf('reverse'), 0, 'screen');
+  }
   try {
     for (const s of steps) {
       if (s === 'fetch') await stepFetch(id, ac.signal);
       if (s === 'analyze') await stepAnalyze(id, ac.signal);
+      if (s === 'screen') await stepScreen(id, ac.signal);
       if (s === 'reverse') await stepReverse(id, opts, ac.signal);
       emit({ type: 'cand', id });
     }
@@ -215,6 +265,7 @@ function pipelineSteps(c) {
   const steps = [];
   if (!c.media) steps.push('fetch');
   if (!c.analysis || !c.media) steps.push('analyze');
+  if (settings.screenConfig() && (!c.screen || steps.includes('analyze'))) steps.push('screen');
   if (settings.get('autoReverse') && !c.cards.length) steps.push('reverse');
   return steps;
 }
@@ -242,6 +293,23 @@ function registerIpc() {
   handle('settings:setKey', (key) => {
     settings.setApiKey(String(key || '').trim());
     return settings.public();
+  });
+  handle('settings:setScreenKey', (key) => {
+    settings.setScreenKey(String(key || '').trim());
+    return settings.public();
+  });
+  handle('settings:testScreen', async () => {
+    const cfg = settings.screenConfig();
+    if (!cfg) throw new Error('Set the screening endpoint and key first.');
+    const res = await net.fetch(cfg.baseURL.replace(/\/+$/, '') + '/chat/completions', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${cfg.key}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ model: cfg.model, max_tokens: 400, messages: [{ role: 'user', content: 'Reply with the single word: ready' }] }),
+    });
+    const text = await res.text();
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 200)}`);
+    const j = JSON.parse(text);
+    return { model: j.model || cfg.model, text: (j.choices?.[0]?.message?.content || '').slice(0, 60) };
   });
   handle('settings:testKey', async () => {
     const m = await client().messages.create({ model: settings.get('model'), max_tokens: 64, messages: [{ role: 'user', content: 'Reply with the single word: ready' }] });
@@ -379,7 +447,11 @@ function registerIpc() {
       } catch {}
       return { ...k, card, draftText: draft };
     });
-    return { ...c, busy: jobs.has(id), analysisData: analysis, cardsData: cards };
+    let screen = null;
+    try {
+      screen = store.readJson(id, 'screen.json');
+    } catch {}
+    return { ...c, busy: jobs.has(id), analysisData: analysis, cardsData: cards, screenData: screen };
   });
   handle('cand:addUrl', ({ url, note }) => {
     const u = String(url || '').trim();
@@ -453,11 +525,12 @@ function registerIpc() {
   });
   handle('cand:run', ({ id, steps, feedback }) => {
     const c = store.read(id);
-    let s = steps && steps.length ? steps.filter((x) => ['fetch', 'analyze', 'reverse'].includes(x)) : null;
+    let s = steps && steps.length ? steps.filter((x) => ['fetch', 'analyze', 'screen', 'reverse'].includes(x)) : null;
     if (!s) {
       s = [];
       if (!c.media) s.push('fetch');
       if (!c.analysis || !c.media) s.push('analyze');
+      if (settings.screenConfig() && !c.screen) s.push('screen');
       s.push('reverse');
     }
     runJob(id, s, { feedback }).catch(() => {});

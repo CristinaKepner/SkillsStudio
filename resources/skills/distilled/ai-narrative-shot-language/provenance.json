@@ -1,0 +1,42 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "ai-narrative-shot-language",
+ "version": 1,
+ "distilled_at": "2026-12-06T10:32:51.255Z",
+ "model": "claude-opus-5-5",
+ "sources": [
+  {
+   "title": "《信落之处》：前景遮挡揭示与漫天信件的情绪具象化",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "卡通恐怖喜剧的「黑屏突袭 + 蓄力反击 + 全景收束」段落",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "拟人动物史诗冒险：疑虑→利落动作→力量悬殊的受击反馈",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "《BESA》高光段落拆解：后拉孤立、门外台词触发坠物、参数UI快切CTA",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "《Count of Three》精华段落:门缝压迫、微观温情与逆光狩猎的叙事镜头语言",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "首版。相比零散的草稿，这一版从五张卡片的共同结构里抽出了三段式决策链：先定段落功能，再定视角与母题，最后才写运镜与提示词——因为五段高分素材的共同点不是某个特效，而是每个镜头都有明确的叙事任务。整合时把两份卡片里都出现过的「黑屏」拆成两种时长规则（省略型 0.3–0.6 秒、句号型 2.4–3 秒），把「情绪外化」统一成身体高度、空间距离、物件状态三条可检查的路径，把「动作段」统一成四拍加微距一击的固定骨架，并补入了卡片里没有强调但决定成败的两件事：一条提示只写一条动作链、复杂交互主动用动态模糊和遮挡掩护模型的肢体缺陷。同时把片尾 CTA 作为可选模块而非必需项，避免把平台模板误当创作技法；所有示例改为原创设定，不沿用原片角色与道具。",
+ "files": [
+  "SKILL.md",
+  "references/technique-library.md",
+  "templates/prompts.md",
+  "references/rhythm-and-sound.md",
+  "references/sources.md"
+ ]
+}

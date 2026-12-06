@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { createMessage, baseParams, parseJsonReply, refusalText } from '../llm.mjs';
+import { createMessage, baseParams, parseJsonReply, refusalText, textOf } from '../llm.mjs';
 import { SKILL_SCHEMA, JSON_HINT } from '../reverse/schema.mjs';
 import { slugify } from '../reverse/reverse.mjs';
 
@@ -42,10 +42,23 @@ export async function distillSkill({ client, model, cards, existing, userNote, l
     output_config: { effort, format: { type: 'json_schema', schema: SKILL_SCHEMA } },
     __jsonHint: `${JSON_HINT}\nSchema:\n${JSON.stringify(SKILL_SCHEMA)}`,
   };
-  const msg = await createMessage(client, params, { signal });
+  let msg = await createMessage(client, params, { signal });
+  try {
+    parseJsonReply(msg);
+  } catch {
+    // One retry with the contract repeated at the end of the conversation.
+    const again = { ...params, messages: [...params.messages, { role: 'assistant', content: msg.content }, { role: 'user', content: 'That reply was not a JSON object. Send the same content again as one JSON object matching the schema, with no prose and no code fence.' }] };
+    msg = await createMessage(client, again, { signal });
+  }
   const refusal = refusalText(msg);
   if (refusal) throw new Error(refusal);
-  const skill = parseJsonReply(msg);
+  let skill;
+  try {
+    skill = parseJsonReply(msg);
+  } catch (e) {
+    const raw = textOf(msg);
+    throw new Error(`${e.message} (stop_reason=${msg.stop_reason}, ${raw.length} chars: ${raw.slice(0, 160)}…${raw.slice(-160)})`);
+  }
   skill.name = slugify(skill.name);
   return { skill, usage: msg.usage, model: msg.model };
 }

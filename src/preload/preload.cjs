@@ -2,7 +2,7 @@
 const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
 const CALLS = [
-  'settings:get', 'settings:set', 'settings:setKey', 'settings:testKey', 'tools:status', 'app:openExternal', 'app:pickDir',
+  'settings:get', 'settings:set', 'settings:setKey', 'settings:testKey', 'settings:setScreenKey', 'settings:testScreen', 'tools:status', 'app:openExternal', 'app:pickDir',
   'app:start', 'cand:addPath', 'skill:fromCandidate',
   'scout:open', 'scout:start', 'scout:stop', 'scout:answer', 'scout:status',
   'cand:list', 'cand:get', 'cand:addUrl', 'cand:addFile', 'cand:run', 'cand:stop', 'cand:note', 'cand:review', 'cand:remove', 'cand:reveal',

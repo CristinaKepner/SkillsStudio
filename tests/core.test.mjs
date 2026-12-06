@@ -223,3 +223,48 @@ test('remote package install is sandboxed', async () => {
   assert.ok(fs.readdirSync(path.join(root, 'dest')).some((n) => n.startsWith('portal-push.bak-')));
   fs.rmSync(root, { recursive: true, force: true });
 });
+
+test('segment screening logic', async () => {
+  const { slidingWindows, snapToCuts, nms, weighted, coarseKeep, parseModelJson, shotsInSegments, iou } = await import('../src/main/media/screen.mjs');
+  assert.deepEqual(slidingWindows(10, 8, 4), [{ start: 0, end: 10 }], 'short video = one window');
+  const w = slidingWindows(30.18, 8, 4);
+  assert.equal(w[0].start, 0);
+  assert.equal(w[w.length - 1].end, 30.18, 'last window reaches the end');
+  assert.ok(w.every((x) => x.end - x.start >= 4.8 - 1e-9), 'no tiny tail window');
+  assert.ok(w.every((x, i) => i === 0 || x.start > w[i - 1].start));
+  assert.deepEqual(snapToCuts({ start: 4, end: 12 }, [2.92, 6.58, 11.42], 30), { start: 2.92, end: 11.42 });
+  assert.deepEqual(snapToCuts({ start: 0, end: 8 }, [2.9], 30), { start: 0, end: 8 }, 'edges stay when no cut nearby');
+  assert.equal(iou({ start: 0, end: 8 }, { start: 4, end: 12 }), 1 / 3);
+  const kept = nms([{ start: 0, end: 8, s: 9 }, { start: 2, end: 10, s: 8 }, { start: 16, end: 24, s: 7 }], (x) => x.s, 0.5);
+  assert.deepEqual(kept.map((x) => x.s), [9, 7]);
+  assert.equal(weighted({ cinematic: 10, emotion_narrative: 10, completeness: 10, distinctiveness: 10, reproducibility: 10 }), 10);
+  assert.equal(weighted({ cinematic: 8, emotion_narrative: 6, completeness: 4, distinctiveness: 6, reproducibility: 10 }), 6.6);
+  const wins = [2, 9, 8, 3, 7, 1].map((score, i) => ({ start: i * 4, end: i * 4 + 8, idx: i, coarse: { score } }));
+  const keep = coarseKeep(wins, { minScore: 6, keepFrac: 0.4, maxKeep: 8, minKeep: 2 });
+  assert.deepEqual(keep.map((x) => x.coarse.score), [9, 8, 7], 'top 40% that score at least 6 pass');
+  const dup = coarseKeep([{ start: 0, end: 8, coarse: { score: 9 } }, { start: 1, end: 9, coarse: { score: 8 } }, { start: 20, end: 28, coarse: { score: 7 } }, { start: 30, end: 38, coarse: { score: 2 } }, { start: 40, end: 48, coarse: { score: 1 } }]);
+  assert.deepEqual(dup.map((x) => x.coarse.score), [9, 7], 'a near-duplicate window is dropped');
+  assert.deepEqual(parseModelJson('```json\n{"score": 7}\n```'), { score: 7 });
+  assert.deepEqual(parseModelJson('Here: {"a":1} done'), { a: 1 });
+  assert.throws(() => parseModelJson('no json'));
+  const shots = [{ idx: 1, start: 0, end: 3, dur: 3 }, { idx: 2, start: 3, end: 7, dur: 4 }, { idx: 3, start: 7, end: 12, dur: 5 }];
+  assert.deepEqual(shotsInSegments(shots, [{ start: 2, end: 8 }]).map((s) => [s.idx, s.start, s.end]), [[1, 2, 3], [2, 3, 7], [3, 7, 8]]);
+});
+
+test('coarse score and segment merge', async () => {
+  const { coarseScore, mergeSegments, shotsInSegments } = await import('../src/main/media/screen.mjs');
+  assert.equal(coarseScore({ craft: 8, story: 6, distinct: 7 }), 7);
+  assert.equal(coarseScore({ craft: 9, story: 4, distinct: 6 }), 6.3);
+  assert.equal(coarseScore({ score: 5 }), 5);
+  assert.equal(coarseScore({}), null);
+  assert.deepEqual(mergeSegments([{ start: 26.5, end: 34.38 }, { start: 21.67, end: 27.1 }, { start: 40, end: 45 }]), [{ start: 21.67, end: 34.38 }, { start: 40, end: 45 }]);
+  const shots = [{ idx: 1, start: 20, end: 26.5, dur: 6.5 }, { idx: 2, start: 26.5, end: 30, dur: 3.5 }];
+  assert.equal(shotsInSegments(shots, [{ start: 21.67, end: 27.1 }, { start: 26.5, end: 34.38 }]).length, 2, 'overlapping picks do not duplicate shots');
+});
+
+test('first JSON object extraction', async () => {
+  const { firstJsonObject, parseJsonReply } = await import('../src/main/llm.mjs');
+  assert.equal(firstJsonObject('x {"a":"}{","b":[1,{"c":2}]} tail {"d":3}'), '{"a":"}{","b":[1,{"c":2}]}');
+  assert.equal(firstJsonObject('no json here'), null);
+  assert.deepEqual(parseJsonReply({ content: [{ type: 'text', text: '{"t":1}\n\nThat is the card. {not json}' }] }), { t: 1 });
+});

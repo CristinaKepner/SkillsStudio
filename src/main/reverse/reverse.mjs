@@ -4,7 +4,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { createMessage, baseParams, parseJsonReply, refusalText } from '../llm.mjs';
+import { createMessage, baseParams, parseJsonReply, refusalText, textOf } from '../llm.mjs';
 import { CARD_SCHEMA, JSON_HINT } from './schema.mjs';
 
 const SYSTEM = `You are a film editor and AI-video technical director. You reverse-engineer short AI-made videos into reusable craft knowledge: what was done, shot by shot, and how someone could do the same technique on a different subject.
@@ -34,7 +34,8 @@ export function cardPrompt({ candidate, analysis, feedback, previousCard, langua
     '## Measured from the file',
     `Duration ${a.duration} s, ${a.width}x${a.height} (${a.aspect}), ${a.fps || '?'} fps, ${a.shot_count} shots, average ${a.avg_shot_s} s, ${a.cuts_per_min} cuts/min.`,
     a.audio ? `Audio: mean ${a.audio.mean_db} dB, max ${a.audio.max_db} dB, silent ${Math.round((a.audio.silent_ratio || 0) * 100)}% of the time. (You cannot hear it.)` : 'No audio track.',
-    'Detected shots (ffmpeg scene detection; it can miss dissolves and split fast motion):',
+    a.focus ? `\n## Segments picked by screening\nA screening model watched the whole video in sliding windows and picked the parts most worth learning from. The shot list and keyframes below cover only these segments; write the card about them, and give format.duration_s as their total length.\n${a.focus.map((g) => `- ${g.start.toFixed(2)}–${g.end.toFixed(2)} s${g.final != null ? ` · score ${g.final}/10` : ''}${g.role ? ` · ${g.role}` : ''}${g.technique ? ` · ${g.technique}` : ''}`).join('\n')}` : '',
+    a.focus ? 'Shots inside those segments (times are positions in the full video):' : 'Detected shots (ffmpeg scene detection; it can miss dissolves and split fast motion):',
     shotLines,
     '',
     `The ${a.frames.length} images that follow are keyframes, each labelled with its shot and time.`,
@@ -61,10 +62,23 @@ export async function reverseCandidate({ client, model, dir, candidate, analysis
     output_config: { effort, format: { type: 'json_schema', schema: CARD_SCHEMA } },
     __jsonHint: `${JSON_HINT}\nSchema:\n${JSON.stringify(CARD_SCHEMA)}`,
   };
-  const msg = await createMessage(client, params, { signal });
+  let msg = await createMessage(client, params, { signal });
+  try {
+    parseJsonReply(msg);
+  } catch {
+    // One retry with the contract repeated at the end of the conversation.
+    const again = { ...params, messages: [...params.messages, { role: 'assistant', content: msg.content }, { role: 'user', content: 'That reply was not a JSON object. Send the same content again as one JSON object matching the schema, with no prose and no code fence.' }] };
+    msg = await createMessage(client, again, { signal });
+  }
   const refusal = refusalText(msg);
   if (refusal) throw new Error(refusal);
-  const card = parseJsonReply(msg);
+  let card;
+  try {
+    card = parseJsonReply(msg);
+  } catch (e) {
+    const raw = textOf(msg);
+    throw new Error(`${e.message} (stop_reason=${msg.stop_reason}, ${raw.length} chars: ${raw.slice(0, 160)}…${raw.slice(-160)})`);
+  }
   card.skill_draft.name = slugify(card.skill_draft.name || card.title || 'technique');
   return { card, usage: msg.usage, model: msg.model };
 }
