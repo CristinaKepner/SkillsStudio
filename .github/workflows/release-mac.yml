@@ -53,6 +53,9 @@ jobs:
           if [ -n "$CSC_LINK" ]; then
             npx electron-builder --mac dmg zip --${{ matrix.arch }} --publish never
           else
+            # Unset secrets arrive as empty strings; electron-builder then reads CSC_LINK="" as a
+            # certificate path (the project folder) and fails with "not a file".
+            unset CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID
             CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac dmg zip --${{ matrix.arch }} --publish never -c.mac.identity=-
           fi
 
