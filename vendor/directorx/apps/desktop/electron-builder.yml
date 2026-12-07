@@ -1,0 +1,37 @@
+# How DirectorX is packaged, by electron-builder. Run it through `npm run package` (scripts/package.mjs), which builds
+# the app, copies the build into release/app/ beside a package.json without dependencies, and runs electron-builder on
+# that folder. Packages land in release/dist/.
+appId: com.mosscreate.directorx
+productName: DirectorX
+directories:
+  app: release/app
+  output: release/dist
+# JavaScript is bundled; the build explicitly stages the native ONNX worker runtime.
+# Keep this inclusion after the default matcher so electron-builder's node_modules exclusion is overridden.
+files:
+  - "**/*"
+  - "out/node_modules/**/*"
+# Plain files, not an asar archive: the Director's turns start out/mcp-server.mjs as a separate Node process.
+asar: false
+# DX_BUILD_NAME is set by scripts/package.mjs: <revision>+<summary>-build<YYYYMMDD>, from the branch's name.
+artifactName: ${productName}-${env.DX_BUILD_NAME}-${os}-${arch}.${ext}
+# The installers people use: a DMG for each Mac, an installer for Windows. (Auto-update would also need the zip target.)
+mac:
+  extendInfo:
+    NSMicrophoneUsageDescription: "DirectorX records dialogue while you preview your scene."
+  entitlements: scripts/entitlements.mac.plist
+  entitlementsInherit: scripts/entitlements.mac.plist
+  category: public.app-category.video
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  include: scripts/media-tools-installer.nsh
+# The pipeline (.gitlab-ci.yml) keeps the installers; electron-builder never publishes.
+publish: null

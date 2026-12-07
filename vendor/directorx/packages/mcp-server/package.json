@@ -1,0 +1,18 @@
+{
+  "name": "@dx/mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server over the operation suite: the same typed operations the canvas uses, for the Director and any outside agent.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dx/contracts": "0.1.0",
+    "@dx/flow": "0.1.0",
+    "@dx/local-core": "0.1.0",
+    "@dx/previs": "0.1.0",
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "zod": "4.6.7"
+  }
+}

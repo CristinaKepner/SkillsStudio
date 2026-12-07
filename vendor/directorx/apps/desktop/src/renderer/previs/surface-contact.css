@@ -1,0 +1,11 @@
+.surface-contact { font: inherit; color: inherit; padding: .35rem 0; }
+.surface-contact > summary { cursor: pointer; width: fit-content; }
+.surface-contact-fields {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  margin: .45rem 0;
+}
+.surface-contact-fields label { display: inline-flex; align-items: center; gap: .35rem; min-width: 0; }
+.surface-contact-fields select { max-width: 10rem; }

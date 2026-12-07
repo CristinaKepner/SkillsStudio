@@ -1,0 +1,5 @@
+.stage-glb-export { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.stage-glb-export > label { display: flex; align-items: center; gap: 8px; }
+.stage-glb-export select { flex: 1; min-width: 0; padding: 4px; border: 1px solid var(--line); border-radius: 4px; }
+.stage-glb-export input[type="checkbox"] { width: 14px; height: 14px; flex: none; accent-color: var(--text); }
+.stage-glb-export p { margin: 0; overflow-wrap: anywhere; }

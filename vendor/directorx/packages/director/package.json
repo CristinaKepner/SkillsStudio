@@ -1,0 +1,15 @@
+{
+  "name": "@dx/director",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Director: runtime adapters (local Claude Code, local Codex), context assembly, the planning policy and the activity stream.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./conversation": "./src/conversation.ts",
+    "./context": "./src/context.ts"
+  },
+  "dependencies": {
+    "@dx/contracts": "0.1.0"
+  }
+}

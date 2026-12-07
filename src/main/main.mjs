@@ -9,6 +9,7 @@ import { Store } from './store.mjs';
 import { ScoutBrowser, scoutSession } from './scout/driver.mjs';
 import { runScout } from './scout/agent.mjs';
 import { makeClient, MODELS, PROVIDERS } from './llm.mjs';
+import { createDirectorXRuntime } from './lab/directorx-runtime.mjs';
 import { registerLab } from './lab/ipc.mjs';
 import { findTools, ensureFfmpeg, setToolsDir } from './media/tools.mjs';
 import { fetchVideo, importLocalFile, isXPost, canonicalXUrl } from './media/fetch.mjs';
@@ -905,7 +906,10 @@ app.whenReady().then(() => {
   browser = new ScoutBrowser({ allowedHosts: () => settings.allowedHosts(), confirm, onEvent: (e) => emit({ ...e, scope: 'scout' }) });
   registerProtocol();
   registerIpc();
+  const ensureDirectorX = createDirectorXRuntime(settings);
+  handle('lab:openDirectorX', async id => { await ensureDirectorX(id, {focus:true}); return {open:true}; });
   registerLab({
+    ensureDirectorX,
     handle, settings, net, emit, client, tools, dialog, shell, resources: RESOURCES,
     win: () => win,
     candStore: () => store,

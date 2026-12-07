@@ -1,0 +1,1288 @@
+{
+  "synthetic": true,
+  "status": "contract_examples_only",
+  "cases": [
+    {
+      "name": "valid rendered three-option decision",
+      "definition": "DecisionPoint",
+      "value": {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "revision": 1,
+        "branchId": "00000000-0000-0000-0000-000000000002",
+        "basedOnHead": "00000000-0000-0000-0000-000000000003",
+        "axis": "story_angle",
+        "phase": "story",
+        "questionKey": "story.angle",
+        "options": [
+          {
+            "id": "00000000-0000-0000-0000-000000000004",
+            "label": "Morning ritual",
+            "reason": "A distinct opening with the same product and duration",
+            "preview": {
+              "assetHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "durationUs": 20000000,
+              "mediaType": "audiovisual",
+              "fidelity": "sketch",
+              "ready": true
+            },
+            "previewCost": {
+              "currency": "CNY",
+              "micros": 100000
+            },
+            "pathEstimate": {
+              "currency": "CNY",
+              "micros": 18000000
+            },
+            "planFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000005",
+            "label": "Tea field origin",
+            "reason": "A distinct opening with the same product and duration",
+            "preview": {
+              "assetHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "durationUs": 20000000,
+              "mediaType": "audiovisual",
+              "fidelity": "sketch",
+              "ready": true
+            },
+            "previewCost": {
+              "currency": "CNY",
+              "micros": 100000
+            },
+            "pathEstimate": {
+              "currency": "CNY",
+              "micros": 18000000
+            },
+            "planFingerprint": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000006",
+            "label": "Gift moment",
+            "reason": "A distinct opening with the same product and duration",
+            "preview": {
+              "assetHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "durationUs": 20000000,
+              "mediaType": "audiovisual",
+              "fidelity": "sketch",
+              "ready": true
+            },
+            "previewCost": {
+              "currency": "CNY",
+              "micros": 100000
+            },
+            "pathEstimate": {
+              "currency": "CNY",
+              "micros": 18000000
+            },
+            "planFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          }
+        ],
+        "recommendedOptionId": "00000000-0000-0000-0000-000000000004",
+        "recommendationReason": "Fits the confirmed calm brief",
+        "priceBookVersion": "fixture/1",
+        "hatches": [
+          "mix",
+          "describe",
+          "surprise",
+          "delegate"
+        ]
+      },
+      "schemaValid": true,
+      "semanticValid": true
+    },
+    {
+      "name": "one option is not a decision",
+      "definition": "DecisionPoint",
+      "value": {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "revision": 1,
+        "branchId": "00000000-0000-0000-0000-000000000002",
+        "basedOnHead": "00000000-0000-0000-0000-000000000003",
+        "axis": "story_angle",
+        "phase": "story",
+        "questionKey": "story.angle",
+        "options": [
+          {
+            "id": "00000000-0000-0000-0000-000000000004",
+            "label": "Morning ritual",
+            "reason": "A distinct opening with the same product and duration",
+            "preview": {
+              "assetHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "durationUs": 20000000,
+              "mediaType": "audiovisual",
+              "fidelity": "sketch",
+              "ready": true
+            },
+            "previewCost": {
+              "currency": "CNY",
+              "micros": 100000
+            },
+            "pathEstimate": {
+              "currency": "CNY",
+              "micros": 18000000
+            },
+            "planFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "recommendedOptionId": "00000000-0000-0000-0000-000000000004",
+        "recommendationReason": "Fits the confirmed calm brief",
+        "priceBookVersion": "fixture/1",
+        "hatches": [
+          "mix",
+          "describe",
+          "surprise",
+          "delegate"
+        ]
+      },
+      "schemaValid": false
+    },
+    {
+      "name": "unrendered option rejected",
+      "definition": "DecisionPoint",
+      "value": {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "revision": 1,
+        "branchId": "00000000-0000-0000-0000-000000000002",
+        "basedOnHead": "00000000-0000-0000-0000-000000000003",
+        "axis": "story_angle",
+        "phase": "story",
+        "questionKey": "story.angle",
+        "options": [
+          {
+            "id": "00000000-0000-0000-0000-000000000004",
+            "label": "Morning ritual",
+            "reason": "A distinct opening with the same product and duration",
+            "preview": {
+              "assetHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "durationUs": 20000000,
+              "mediaType": "audiovisual",
+              "fidelity": "sketch",
+              "ready": false
+            },
+            "previewCost": {
+              "currency": "CNY",
+              "micros": 100000
+            },
+            "pathEstimate": {
+              "currency": "CNY",
+              "micros": 18000000
+            },
+            "planFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000005",
+            "label": "Tea field origin",
+            "reason": "A distinct opening with the same product and duration",
+            "preview": {
+              "assetHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "durationUs": 20000000,
+              "mediaType": "audiovisual",
+              "fidelity": "sketch",
+              "ready": true
+            },
+            "previewCost": {
+              "currency": "CNY",
+              "micros": 100000
+            },
+            "pathEstimate": {
+              "currency": "CNY",
+              "micros": 18000000
+            },
+            "planFingerprint": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000006",
+            "label": "Gift moment",
+            "reason": "A distinct opening with the same product and duration",
+            "preview": {
+              "assetHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "durationUs": 20000000,
+              "mediaType": "audiovisual",
+              "fidelity": "sketch",
+              "ready": true
+            },
+            "previewCost": {
+              "currency": "CNY",
+              "micros": 100000
+            },
+            "pathEstimate": {
+              "currency": "CNY",
+              "micros": 18000000
+            },
+            "planFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          }
+        ],
+        "recommendedOptionId": "00000000-0000-0000-0000-000000000004",
+        "recommendationReason": "Fits the confirmed calm brief",
+        "priceBookVersion": "fixture/1",
+        "hatches": [
+          "mix",
+          "describe",
+          "surprise",
+          "delegate"
+        ]
+      },
+      "schemaValid": false
+    },
+    {
+      "name": "recommendation must reference option",
+      "definition": "DecisionPoint",
+      "value": {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "revision": 1,
+        "branchId": "00000000-0000-0000-0000-000000000002",
+        "basedOnHead": "00000000-0000-0000-0000-000000000003",
+        "axis": "story_angle",
+        "phase": "story",
+        "questionKey": "story.angle",
+        "options": [
+          {
+            "id": "00000000-0000-0000-0000-000000000004",
+            "label": "Morning ritual",
+            "reason": "A distinct opening with the same product and duration",
+            "preview": {
+              "assetHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "durationUs": 20000000,
+              "mediaType": "audiovisual",
+              "fidelity": "sketch",
+              "ready": true
+            },
+            "previewCost": {
+              "currency": "CNY",
+              "micros": 100000
+            },
+            "pathEstimate": {
+              "currency": "CNY",
+              "micros": 18000000
+            },
+            "planFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000005",
+            "label": "Tea field origin",
+            "reason": "A distinct opening with the same product and duration",
+            "preview": {
+              "assetHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "durationUs": 20000000,
+              "mediaType": "audiovisual",
+              "fidelity": "sketch",
+              "ready": true
+            },
+            "previewCost": {
+              "currency": "CNY",
+              "micros": 100000
+            },
+            "pathEstimate": {
+              "currency": "CNY",
+              "micros": 18000000
+            },
+            "planFingerprint": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000006",
+            "label": "Gift moment",
+            "reason": "A distinct opening with the same product and duration",
+            "preview": {
+              "assetHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "durationUs": 20000000,
+              "mediaType": "audiovisual",
+              "fidelity": "sketch",
+              "ready": true
+            },
+            "previewCost": {
+              "currency": "CNY",
+              "micros": 100000
+            },
+            "pathEstimate": {
+              "currency": "CNY",
+              "micros": 18000000
+            },
+            "planFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          }
+        ],
+        "recommendedOptionId": "00000000-0000-0000-0000-000000000063",
+        "recommendationReason": "Fits the confirmed calm brief",
+        "priceBookVersion": "fixture/1",
+        "hatches": [
+          "mix",
+          "describe",
+          "surprise",
+          "delegate"
+        ]
+      },
+      "schemaValid": true,
+      "semanticValid": false
+    },
+    {
+      "name": "option identities unique",
+      "definition": "DecisionPoint",
+      "value": {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "revision": 1,
+        "branchId": "00000000-0000-0000-0000-000000000002",
+        "basedOnHead": "00000000-0000-0000-0000-000000000003",
+        "axis": "story_angle",
+        "phase": "story",
+        "questionKey": "story.angle",
+        "options": [
+          {
+            "id": "00000000-0000-0000-0000-000000000004",
+            "label": "Morning ritual",
+            "reason": "A distinct opening with the same product and duration",
+            "preview": {
+              "assetHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "durationUs": 20000000,
+              "mediaType": "audiovisual",
+              "fidelity": "sketch",
+              "ready": true
+            },
+            "previewCost": {
+              "currency": "CNY",
+              "micros": 100000
+            },
+            "pathEstimate": {
+              "currency": "CNY",
+              "micros": 18000000
+            },
+            "planFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000004",
+            "label": "Tea field origin",
+            "reason": "A distinct opening with the same product and duration",
+            "preview": {
+              "assetHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "durationUs": 20000000,
+              "mediaType": "audiovisual",
+              "fidelity": "sketch",
+              "ready": true
+            },
+            "previewCost": {
+              "currency": "CNY",
+              "micros": 100000
+            },
+            "pathEstimate": {
+              "currency": "CNY",
+              "micros": 18000000
+            },
+            "planFingerprint": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "id": "00000000-0000-0000-0000-000000000006",
+            "label": "Gift moment",
+            "reason": "A distinct opening with the same product and duration",
+            "preview": {
+              "assetHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "durationUs": 20000000,
+              "mediaType": "audiovisual",
+              "fidelity": "sketch",
+              "ready": true
+            },
+            "previewCost": {
+              "currency": "CNY",
+              "micros": 100000
+            },
+            "pathEstimate": {
+              "currency": "CNY",
+              "micros": 18000000
+            },
+            "planFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          }
+        ],
+        "recommendedOptionId": "00000000-0000-0000-0000-000000000004",
+        "recommendationReason": "Fits the confirmed calm brief",
+        "priceBookVersion": "fixture/1",
+        "hatches": [
+          "mix",
+          "describe",
+          "surprise",
+          "delegate"
+        ]
+      },
+      "schemaValid": true,
+      "semanticValid": false
+    },
+    {
+      "name": "bound quote",
+      "definition": "Quote",
+      "value": {
+        "id": "00000000-0000-0000-0000-000000000007",
+        "projectId": "00000000-0000-0000-0000-000000000008",
+        "planFingerprint": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "priceBookVersion": "fixture/1",
+        "estimate": {
+          "currency": "CNY",
+          "micros": 18000000
+        },
+        "maximum": {
+          "currency": "CNY",
+          "micros": 18000000
+        },
+        "expiresAt": "2026-10-12T17:05:00Z",
+        "scope": {
+          "kind": "all",
+          "targetIds": []
+        }
+      },
+      "schemaValid": true,
+      "semanticValid": true
+    },
+    {
+      "name": "maximum below estimate invalid",
+      "definition": "Quote",
+      "value": {
+        "id": "00000000-0000-0000-0000-000000000007",
+        "projectId": "00000000-0000-0000-0000-000000000008",
+        "planFingerprint": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "priceBookVersion": "fixture/1",
+        "estimate": {
+          "currency": "CNY",
+          "micros": 18000000
+        },
+        "maximum": {
+          "currency": "CNY",
+          "micros": 1
+        },
+        "expiresAt": "2026-10-12T17:05:00Z",
+        "scope": {
+          "kind": "all",
+          "targetIds": []
+        }
+      },
+      "schemaValid": true,
+      "semanticValid": false
+    },
+    {
+      "name": "negative money rejected",
+      "definition": "Quote",
+      "value": {
+        "id": "00000000-0000-0000-0000-000000000007",
+        "projectId": "00000000-0000-0000-0000-000000000008",
+        "planFingerprint": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "priceBookVersion": "fixture/1",
+        "estimate": {
+          "currency": "CNY",
+          "micros": -1
+        },
+        "maximum": {
+          "currency": "CNY",
+          "micros": 18000000
+        },
+        "expiresAt": "2026-10-12T17:05:00Z",
+        "scope": {
+          "kind": "all",
+          "targetIds": []
+        }
+      },
+      "schemaValid": false
+    },
+    {
+      "name": "valid pick command",
+      "definition": "Command",
+      "value": {
+        "protocol": "directorx/1",
+        "commandId": "00000000-0000-0000-0000-000000000009",
+        "projectId": "00000000-0000-0000-0000-000000000008",
+        "branchId": "00000000-0000-0000-0000-000000000002",
+        "expectedHead": "00000000-0000-0000-0000-000000000003",
+        "operation": "decision.pick",
+        "payload": {
+          "decisionId": "00000000-0000-0000-0000-000000000001",
+          "revision": 1,
+          "optionId": "00000000-0000-0000-0000-000000000004",
+          "grantId": null
+        }
+      },
+      "schemaValid": true
+    },
+    {
+      "name": "caller cannot set actor",
+      "definition": "Command",
+      "value": {
+        "protocol": "directorx/1",
+        "commandId": "00000000-0000-0000-0000-000000000009",
+        "projectId": "00000000-0000-0000-0000-000000000008",
+        "branchId": "00000000-0000-0000-0000-000000000002",
+        "expectedHead": "00000000-0000-0000-0000-000000000003",
+        "operation": "decision.pick",
+        "payload": {
+          "decisionId": "00000000-0000-0000-0000-000000000001",
+          "revision": 1,
+          "optionId": "00000000-0000-0000-0000-000000000004",
+          "grantId": null
+        },
+        "actor": "person"
+      },
+      "schemaValid": false
+    },
+    {
+      "name": "unexpected command field rejected",
+      "definition": "Command",
+      "value": {
+        "protocol": "directorx/1",
+        "commandId": "00000000-0000-0000-0000-000000000009",
+        "projectId": "00000000-0000-0000-0000-000000000008",
+        "branchId": "00000000-0000-0000-0000-000000000002",
+        "expectedHead": "00000000-0000-0000-0000-000000000003",
+        "operation": "decision.pick",
+        "payload": {
+          "decisionId": "00000000-0000-0000-0000-000000000001",
+          "revision": 1,
+          "optionId": "00000000-0000-0000-0000-000000000004",
+          "grantId": null,
+          "vendorKey": "test-not-a-secret"
+        }
+      },
+      "schemaValid": false
+    },
+    {
+      "name": "missing decision revision rejected",
+      "definition": "Command",
+      "value": {
+        "protocol": "directorx/1",
+        "commandId": "00000000-0000-0000-0000-000000000009",
+        "projectId": "00000000-0000-0000-0000-000000000008",
+        "branchId": "00000000-0000-0000-0000-000000000002",
+        "expectedHead": "00000000-0000-0000-0000-000000000003",
+        "operation": "decision.pick",
+        "payload": {
+          "decisionId": "00000000-0000-0000-0000-000000000001",
+          "optionId": "00000000-0000-0000-0000-000000000004",
+          "grantId": null
+        }
+      },
+      "schemaValid": false
+    },
+    {
+      "name": "arbitrary event append forbidden",
+      "definition": "Command",
+      "value": {
+        "protocol": "directorx/1",
+        "commandId": "00000000-0000-0000-0000-000000000009",
+        "projectId": "00000000-0000-0000-0000-000000000008",
+        "branchId": "00000000-0000-0000-0000-000000000002",
+        "expectedHead": "00000000-0000-0000-0000-000000000003",
+        "operation": "event.append",
+        "payload": {
+          "decisionId": "00000000-0000-0000-0000-000000000001",
+          "revision": 1,
+          "optionId": "00000000-0000-0000-0000-000000000004",
+          "grantId": null
+        }
+      },
+      "schemaValid": false
+    },
+    {
+      "name": "failed run no user charge",
+      "definition": "Run",
+      "value": {
+        "id": "00000000-0000-0000-0000-00000000000a",
+        "projectId": "00000000-0000-0000-0000-000000000008",
+        "state": "failed",
+        "revision": 4,
+        "reservationId": "00000000-0000-0000-0000-00000000000b",
+        "userReserved": {
+          "currency": "CNY",
+          "micros": 0
+        },
+        "userBilled": {
+          "currency": "CNY",
+          "micros": 0
+        },
+        "providerActual": {
+          "currency": "CNY",
+          "micros": 3000000
+        },
+        "outputs": [],
+        "receiptIds": [
+          "fixture-receipt"
+        ]
+      },
+      "schemaValid": true,
+      "semanticValid": true
+    },
+    {
+      "name": "failed deliverable charged invalid",
+      "definition": "Run",
+      "value": {
+        "id": "00000000-0000-0000-0000-00000000000a",
+        "projectId": "00000000-0000-0000-0000-000000000008",
+        "state": "failed",
+        "revision": 4,
+        "reservationId": "00000000-0000-0000-0000-00000000000b",
+        "userReserved": {
+          "currency": "CNY",
+          "micros": 0
+        },
+        "userBilled": {
+          "currency": "CNY",
+          "micros": 3000000
+        },
+        "providerActual": {
+          "currency": "CNY",
+          "micros": 3000000
+        },
+        "outputs": [],
+        "receiptIds": [
+          "fixture-receipt"
+        ]
+      },
+      "schemaValid": true,
+      "semanticValid": false
+    },
+    {
+      "name": "portable intent manifest envelope",
+      "definition": "ExportManifest",
+      "value": {
+        "format": "directorx.manifest/1",
+        "projectId": "00000000-0000-0000-0000-000000000008",
+        "sourceHead": "00000000-0000-0000-0000-00000000000d",
+        "recipePin": "product-spotlight@fixture/1",
+        "reducerVersion": "fixture/1",
+        "intentManifestHash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "exportFile": {
+          "relativeName": "fixture.mp4",
+          "sha256": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "contentEvents": [
+          {
+            "id": "00000000-0000-0000-0000-000000000003",
+            "sequence": 1,
+            "projectId": "00000000-0000-0000-0000-000000000008",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "lane": "content",
+            "parentEventId": null,
+            "causalHead": null,
+            "commandId": "00000000-0000-0000-0000-000000000067",
+            "actor": "person",
+            "type": "ProjectCreated",
+            "schemaVersion": 1,
+            "reducerVersion": "fixture/1",
+            "recordedAt": "2026-10-12T17:00:00Z",
+            "payload": {
+              "recipePin": "product-spotlight@fixture/1",
+              "brief": "Synthetic tea launch",
+              "referenceHashes": [],
+              "constraints": {}
+            }
+          },
+          {
+            "id": "00000000-0000-0000-0000-00000000000c",
+            "sequence": 2,
+            "projectId": "00000000-0000-0000-0000-000000000008",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "lane": "content",
+            "parentEventId": "00000000-0000-0000-0000-000000000003",
+            "causalHead": "00000000-0000-0000-0000-000000000003",
+            "commandId": "00000000-0000-0000-0000-000000000070",
+            "actor": "director",
+            "type": "DecisionOpened",
+            "schemaVersion": 1,
+            "reducerVersion": "fixture/1",
+            "recordedAt": "2026-10-12T17:00:00Z",
+            "payload": {
+              "decision": {
+                "id": "00000000-0000-0000-0000-000000000001",
+                "revision": 1,
+                "branchId": "00000000-0000-0000-0000-000000000002",
+                "basedOnHead": "00000000-0000-0000-0000-000000000003",
+                "axis": "story_angle",
+                "phase": "story",
+                "questionKey": "story.angle",
+                "options": [
+                  {
+                    "id": "00000000-0000-0000-0000-000000000004",
+                    "label": "Morning ritual",
+                    "reason": "A distinct opening with the same product and duration",
+                    "preview": {
+                      "assetHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                      "durationUs": 20000000,
+                      "mediaType": "audiovisual",
+                      "fidelity": "sketch",
+                      "ready": true
+                    },
+                    "previewCost": {
+                      "currency": "CNY",
+                      "micros": 100000
+                    },
+                    "pathEstimate": {
+                      "currency": "CNY",
+                      "micros": 18000000
+                    },
+                    "planFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  {
+                    "id": "00000000-0000-0000-0000-000000000005",
+                    "label": "Tea field origin",
+                    "reason": "A distinct opening with the same product and duration",
+                    "preview": {
+                      "assetHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                      "durationUs": 20000000,
+                      "mediaType": "audiovisual",
+                      "fidelity": "sketch",
+                      "ready": true
+                    },
+                    "previewCost": {
+                      "currency": "CNY",
+                      "micros": 100000
+                    },
+                    "pathEstimate": {
+                      "currency": "CNY",
+                      "micros": 18000000
+                    },
+                    "planFingerprint": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                  },
+                  {
+                    "id": "00000000-0000-0000-0000-000000000006",
+                    "label": "Gift moment",
+                    "reason": "A distinct opening with the same product and duration",
+                    "preview": {
+                      "assetHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                      "durationUs": 20000000,
+                      "mediaType": "audiovisual",
+                      "fidelity": "sketch",
+                      "ready": true
+                    },
+                    "previewCost": {
+                      "currency": "CNY",
+                      "micros": 100000
+                    },
+                    "pathEstimate": {
+                      "currency": "CNY",
+                      "micros": 18000000
+                    },
+                    "planFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                  }
+                ],
+                "recommendedOptionId": "00000000-0000-0000-0000-000000000004",
+                "recommendationReason": "Fits the confirmed calm brief",
+                "priceBookVersion": "fixture/1",
+                "hatches": [
+                  "mix",
+                  "describe",
+                  "surprise",
+                  "delegate"
+                ]
+              }
+            }
+          },
+          {
+            "id": "00000000-0000-0000-0000-00000000000d",
+            "sequence": 3,
+            "projectId": "00000000-0000-0000-0000-000000000008",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "lane": "content",
+            "parentEventId": "00000000-0000-0000-0000-00000000000c",
+            "causalHead": "00000000-0000-0000-0000-00000000000c",
+            "commandId": "00000000-0000-0000-0000-000000000071",
+            "actor": "person",
+            "type": "PickTaken",
+            "schemaVersion": 1,
+            "reducerVersion": "fixture/1",
+            "recordedAt": "2026-10-12T17:00:00Z",
+            "payload": {
+              "decisionId": "00000000-0000-0000-0000-000000000001",
+              "revision": 1,
+              "optionId": "00000000-0000-0000-0000-000000000004",
+              "grantId": null
+            }
+          }
+        ],
+        "branches": [
+          {
+            "id": "00000000-0000-0000-0000-000000000002",
+            "tipEventId": "00000000-0000-0000-0000-00000000000d",
+            "name": "main"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "00000000-0000-0000-0000-00000000000e",
+            "eventId": "00000000-0000-0000-0000-00000000000d",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "label": "Story pick"
+          }
+        ],
+        "assets": [
+          {
+            "hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "relativeName": "a.webm",
+            "modelVersion": "fixture-only"
+          }
+        ]
+      },
+      "schemaValid": true,
+      "semanticValid": true
+    },
+    {
+      "name": "manifest excludes operational receipts",
+      "definition": "ExportManifest",
+      "value": {
+        "format": "directorx.manifest/1",
+        "projectId": "00000000-0000-0000-0000-000000000008",
+        "sourceHead": "00000000-0000-0000-0000-00000000000d",
+        "recipePin": "product-spotlight@fixture/1",
+        "reducerVersion": "fixture/1",
+        "intentManifestHash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "exportFile": {
+          "relativeName": "fixture.mp4",
+          "sha256": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "contentEvents": [
+          {
+            "id": "00000000-0000-0000-0000-000000000003",
+            "sequence": 1,
+            "projectId": "00000000-0000-0000-0000-000000000008",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "lane": "content",
+            "parentEventId": null,
+            "causalHead": null,
+            "commandId": "00000000-0000-0000-0000-000000000067",
+            "actor": "person",
+            "type": "ProjectCreated",
+            "schemaVersion": 1,
+            "reducerVersion": "fixture/1",
+            "recordedAt": "2026-10-12T17:00:00Z",
+            "payload": {
+              "recipePin": "product-spotlight@fixture/1",
+              "brief": "Synthetic tea launch",
+              "referenceHashes": [],
+              "constraints": {}
+            }
+          },
+          {
+            "id": "00000000-0000-0000-0000-00000000000c",
+            "sequence": 2,
+            "projectId": "00000000-0000-0000-0000-000000000008",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "lane": "operational",
+            "parentEventId": null,
+            "causalHead": "00000000-0000-0000-0000-000000000003",
+            "commandId": "00000000-0000-0000-0000-000000000070",
+            "actor": "director",
+            "type": "ProjectionInvalidated",
+            "schemaVersion": 1,
+            "reducerVersion": "fixture/1",
+            "recordedAt": "2026-10-12T17:00:00Z",
+            "payload": {
+              "reason": "gap"
+            }
+          },
+          {
+            "id": "00000000-0000-0000-0000-00000000000d",
+            "sequence": 3,
+            "projectId": "00000000-0000-0000-0000-000000000008",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "lane": "content",
+            "parentEventId": "00000000-0000-0000-0000-00000000000c",
+            "causalHead": "00000000-0000-0000-0000-00000000000c",
+            "commandId": "00000000-0000-0000-0000-000000000071",
+            "actor": "person",
+            "type": "PickTaken",
+            "schemaVersion": 1,
+            "reducerVersion": "fixture/1",
+            "recordedAt": "2026-10-12T17:00:00Z",
+            "payload": {
+              "decisionId": "00000000-0000-0000-0000-000000000001",
+              "revision": 1,
+              "optionId": "00000000-0000-0000-0000-000000000004",
+              "grantId": null
+            }
+          }
+        ],
+        "branches": [
+          {
+            "id": "00000000-0000-0000-0000-000000000002",
+            "tipEventId": "00000000-0000-0000-0000-00000000000d",
+            "name": "main"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "00000000-0000-0000-0000-00000000000e",
+            "eventId": "00000000-0000-0000-0000-00000000000d",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "label": "Story pick"
+          }
+        ],
+        "assets": [
+          {
+            "hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "relativeName": "a.webm",
+            "modelVersion": "fixture-only"
+          }
+        ]
+      },
+      "schemaValid": true,
+      "semanticValid": false
+    },
+    {
+      "name": "manifest filename cannot traverse",
+      "definition": "ExportManifest",
+      "value": {
+        "format": "directorx.manifest/1",
+        "projectId": "00000000-0000-0000-0000-000000000008",
+        "sourceHead": "00000000-0000-0000-0000-00000000000d",
+        "recipePin": "product-spotlight@fixture/1",
+        "reducerVersion": "fixture/1",
+        "intentManifestHash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "exportFile": {
+          "relativeName": "../outside.mp4",
+          "sha256": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "contentEvents": [
+          {
+            "id": "00000000-0000-0000-0000-000000000003",
+            "sequence": 1,
+            "projectId": "00000000-0000-0000-0000-000000000008",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "lane": "content",
+            "parentEventId": null,
+            "causalHead": null,
+            "commandId": "00000000-0000-0000-0000-000000000067",
+            "actor": "person",
+            "type": "ProjectCreated",
+            "schemaVersion": 1,
+            "reducerVersion": "fixture/1",
+            "recordedAt": "2026-10-12T17:00:00Z",
+            "payload": {
+              "recipePin": "product-spotlight@fixture/1",
+              "brief": "Synthetic tea launch",
+              "referenceHashes": [],
+              "constraints": {}
+            }
+          },
+          {
+            "id": "00000000-0000-0000-0000-00000000000c",
+            "sequence": 2,
+            "projectId": "00000000-0000-0000-0000-000000000008",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "lane": "content",
+            "parentEventId": "00000000-0000-0000-0000-000000000003",
+            "causalHead": "00000000-0000-0000-0000-000000000003",
+            "commandId": "00000000-0000-0000-0000-000000000070",
+            "actor": "director",
+            "type": "DecisionOpened",
+            "schemaVersion": 1,
+            "reducerVersion": "fixture/1",
+            "recordedAt": "2026-10-12T17:00:00Z",
+            "payload": {
+              "decision": {
+                "id": "00000000-0000-0000-0000-000000000001",
+                "revision": 1,
+                "branchId": "00000000-0000-0000-0000-000000000002",
+                "basedOnHead": "00000000-0000-0000-0000-000000000003",
+                "axis": "story_angle",
+                "phase": "story",
+                "questionKey": "story.angle",
+                "options": [
+                  {
+                    "id": "00000000-0000-0000-0000-000000000004",
+                    "label": "Morning ritual",
+                    "reason": "A distinct opening with the same product and duration",
+                    "preview": {
+                      "assetHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                      "durationUs": 20000000,
+                      "mediaType": "audiovisual",
+                      "fidelity": "sketch",
+                      "ready": true
+                    },
+                    "previewCost": {
+                      "currency": "CNY",
+                      "micros": 100000
+                    },
+                    "pathEstimate": {
+                      "currency": "CNY",
+                      "micros": 18000000
+                    },
+                    "planFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  {
+                    "id": "00000000-0000-0000-0000-000000000005",
+                    "label": "Tea field origin",
+                    "reason": "A distinct opening with the same product and duration",
+                    "preview": {
+                      "assetHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                      "durationUs": 20000000,
+                      "mediaType": "audiovisual",
+                      "fidelity": "sketch",
+                      "ready": true
+                    },
+                    "previewCost": {
+                      "currency": "CNY",
+                      "micros": 100000
+                    },
+                    "pathEstimate": {
+                      "currency": "CNY",
+                      "micros": 18000000
+                    },
+                    "planFingerprint": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                  },
+                  {
+                    "id": "00000000-0000-0000-0000-000000000006",
+                    "label": "Gift moment",
+                    "reason": "A distinct opening with the same product and duration",
+                    "preview": {
+                      "assetHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                      "durationUs": 20000000,
+                      "mediaType": "audiovisual",
+                      "fidelity": "sketch",
+                      "ready": true
+                    },
+                    "previewCost": {
+                      "currency": "CNY",
+                      "micros": 100000
+                    },
+                    "pathEstimate": {
+                      "currency": "CNY",
+                      "micros": 18000000
+                    },
+                    "planFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                  }
+                ],
+                "recommendedOptionId": "00000000-0000-0000-0000-000000000004",
+                "recommendationReason": "Fits the confirmed calm brief",
+                "priceBookVersion": "fixture/1",
+                "hatches": [
+                  "mix",
+                  "describe",
+                  "surprise",
+                  "delegate"
+                ]
+              }
+            }
+          },
+          {
+            "id": "00000000-0000-0000-0000-00000000000d",
+            "sequence": 3,
+            "projectId": "00000000-0000-0000-0000-000000000008",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "lane": "content",
+            "parentEventId": "00000000-0000-0000-0000-00000000000c",
+            "causalHead": "00000000-0000-0000-0000-00000000000c",
+            "commandId": "00000000-0000-0000-0000-000000000071",
+            "actor": "person",
+            "type": "PickTaken",
+            "schemaVersion": 1,
+            "reducerVersion": "fixture/1",
+            "recordedAt": "2026-10-12T17:00:00Z",
+            "payload": {
+              "decisionId": "00000000-0000-0000-0000-000000000001",
+              "revision": 1,
+              "optionId": "00000000-0000-0000-0000-000000000004",
+              "grantId": null
+            }
+          }
+        ],
+        "branches": [
+          {
+            "id": "00000000-0000-0000-0000-000000000002",
+            "tipEventId": "00000000-0000-0000-0000-00000000000d",
+            "name": "main"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "00000000-0000-0000-0000-00000000000e",
+            "eventId": "00000000-0000-0000-0000-00000000000d",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "label": "Story pick"
+          }
+        ],
+        "assets": [
+          {
+            "hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "relativeName": "a.webm",
+            "modelVersion": "fixture-only"
+          }
+        ]
+      },
+      "schemaValid": false
+    },
+    {
+      "name": "manifest tip resolves to exported event",
+      "definition": "ExportManifest",
+      "value": {
+        "format": "directorx.manifest/1",
+        "projectId": "00000000-0000-0000-0000-000000000008",
+        "sourceHead": "00000000-0000-0000-0000-00000000000d",
+        "recipePin": "product-spotlight@fixture/1",
+        "reducerVersion": "fixture/1",
+        "intentManifestHash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "exportFile": {
+          "relativeName": "fixture.mp4",
+          "sha256": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        },
+        "contentEvents": [
+          {
+            "id": "00000000-0000-0000-0000-000000000003",
+            "sequence": 1,
+            "projectId": "00000000-0000-0000-0000-000000000008",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "lane": "content",
+            "parentEventId": null,
+            "causalHead": null,
+            "commandId": "00000000-0000-0000-0000-000000000067",
+            "actor": "person",
+            "type": "ProjectCreated",
+            "schemaVersion": 1,
+            "reducerVersion": "fixture/1",
+            "recordedAt": "2026-10-12T17:00:00Z",
+            "payload": {
+              "recipePin": "product-spotlight@fixture/1",
+              "brief": "Synthetic tea launch",
+              "referenceHashes": [],
+              "constraints": {}
+            }
+          },
+          {
+            "id": "00000000-0000-0000-0000-00000000000c",
+            "sequence": 2,
+            "projectId": "00000000-0000-0000-0000-000000000008",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "lane": "content",
+            "parentEventId": "00000000-0000-0000-0000-000000000003",
+            "causalHead": "00000000-0000-0000-0000-000000000003",
+            "commandId": "00000000-0000-0000-0000-000000000070",
+            "actor": "director",
+            "type": "DecisionOpened",
+            "schemaVersion": 1,
+            "reducerVersion": "fixture/1",
+            "recordedAt": "2026-10-12T17:00:00Z",
+            "payload": {
+              "decision": {
+                "id": "00000000-0000-0000-0000-000000000001",
+                "revision": 1,
+                "branchId": "00000000-0000-0000-0000-000000000002",
+                "basedOnHead": "00000000-0000-0000-0000-000000000003",
+                "axis": "story_angle",
+                "phase": "story",
+                "questionKey": "story.angle",
+                "options": [
+                  {
+                    "id": "00000000-0000-0000-0000-000000000004",
+                    "label": "Morning ritual",
+                    "reason": "A distinct opening with the same product and duration",
+                    "preview": {
+                      "assetHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                      "durationUs": 20000000,
+                      "mediaType": "audiovisual",
+                      "fidelity": "sketch",
+                      "ready": true
+                    },
+                    "previewCost": {
+                      "currency": "CNY",
+                      "micros": 100000
+                    },
+                    "pathEstimate": {
+                      "currency": "CNY",
+                      "micros": 18000000
+                    },
+                    "planFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  },
+                  {
+                    "id": "00000000-0000-0000-0000-000000000005",
+                    "label": "Tea field origin",
+                    "reason": "A distinct opening with the same product and duration",
+                    "preview": {
+                      "assetHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                      "durationUs": 20000000,
+                      "mediaType": "audiovisual",
+                      "fidelity": "sketch",
+                      "ready": true
+                    },
+                    "previewCost": {
+                      "currency": "CNY",
+                      "micros": 100000
+                    },
+                    "pathEstimate": {
+                      "currency": "CNY",
+                      "micros": 18000000
+                    },
+                    "planFingerprint": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                  },
+                  {
+                    "id": "00000000-0000-0000-0000-000000000006",
+                    "label": "Gift moment",
+                    "reason": "A distinct opening with the same product and duration",
+                    "preview": {
+                      "assetHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                      "durationUs": 20000000,
+                      "mediaType": "audiovisual",
+                      "fidelity": "sketch",
+                      "ready": true
+                    },
+                    "previewCost": {
+                      "currency": "CNY",
+                      "micros": 100000
+                    },
+                    "pathEstimate": {
+                      "currency": "CNY",
+                      "micros": 18000000
+                    },
+                    "planFingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                  }
+                ],
+                "recommendedOptionId": "00000000-0000-0000-0000-000000000004",
+                "recommendationReason": "Fits the confirmed calm brief",
+                "priceBookVersion": "fixture/1",
+                "hatches": [
+                  "mix",
+                  "describe",
+                  "surprise",
+                  "delegate"
+                ]
+              }
+            }
+          },
+          {
+            "id": "00000000-0000-0000-0000-00000000000d",
+            "sequence": 3,
+            "projectId": "00000000-0000-0000-0000-000000000008",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "lane": "content",
+            "parentEventId": "00000000-0000-0000-0000-00000000000c",
+            "causalHead": "00000000-0000-0000-0000-00000000000c",
+            "commandId": "00000000-0000-0000-0000-000000000071",
+            "actor": "person",
+            "type": "PickTaken",
+            "schemaVersion": 1,
+            "reducerVersion": "fixture/1",
+            "recordedAt": "2026-10-12T17:00:00Z",
+            "payload": {
+              "decisionId": "00000000-0000-0000-0000-000000000001",
+              "revision": 1,
+              "optionId": "00000000-0000-0000-0000-000000000004",
+              "grantId": null
+            }
+          }
+        ],
+        "branches": [
+          {
+            "id": "00000000-0000-0000-0000-000000000002",
+            "tipEventId": "00000000-0000-0000-0000-0000000003e7",
+            "name": "main"
+          }
+        ],
+        "checkpoints": [
+          {
+            "id": "00000000-0000-0000-0000-00000000000e",
+            "eventId": "00000000-0000-0000-0000-00000000000d",
+            "branchId": "00000000-0000-0000-0000-000000000002",
+            "label": "Story pick"
+          }
+        ],
+        "assets": [
+          {
+            "hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "relativeName": "a.webm",
+            "modelVersion": "fixture-only"
+          }
+        ]
+      },
+      "schemaValid": true,
+      "semanticValid": false
+    }
+  ]
+}

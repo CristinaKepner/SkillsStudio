@@ -1,0 +1,90 @@
+[
+  {
+    "id": "in_room_classroom",
+    "name": "教室",
+    "nameEn": "Classroom",
+    "kind": "interior",
+    "objects": 32,
+    "meshes": 12,
+    "file": "scene-packages/2e3540ec81011f7bc2e991c1407f9c4e9bdfdea11d1a40ef93084a31763f50fc.zip",
+    "bytes": 203644,
+    "sha256": "2e3540ec81011f7bc2e991c1407f9c4e9bdfdea11d1a40ef93084a31763f50fc"
+  },
+  {
+    "id": "in_room_office",
+    "name": "开放办公区",
+    "nameEn": "Open Office",
+    "kind": "interior",
+    "objects": 33,
+    "meshes": 17,
+    "file": "scene-packages/20e2ffb2c3375b3249e4d99a59f573b3783c2dbaace8b74378500e4740445789.zip",
+    "bytes": 477676,
+    "sha256": "20e2ffb2c3375b3249e4d99a59f573b3783c2dbaace8b74378500e4740445789"
+  },
+  {
+    "id": "in_room_meeting",
+    "name": "会议室",
+    "nameEn": "Meeting Room",
+    "kind": "interior",
+    "objects": 26,
+    "meshes": 14,
+    "file": "scene-packages/5a559128764f2d673d03b10fc31b1dbef257d0c095d01e65ced69a4242460b67.zip",
+    "bytes": 468381,
+    "sha256": "5a559128764f2d673d03b10fc31b1dbef257d0c095d01e65ced69a4242460b67"
+  },
+  {
+    "id": "in_room_living",
+    "name": "客厅",
+    "nameEn": "Living Room",
+    "kind": "interior",
+    "objects": 27,
+    "meshes": 24,
+    "file": "scene-packages/e546006955dafa79f6e8a1b5cfe4316f16eb7cc96deb4a4dadd4d74b6be557cb.zip",
+    "bytes": 725446,
+    "sha256": "e546006955dafa79f6e8a1b5cfe4316f16eb7cc96deb4a4dadd4d74b6be557cb"
+  },
+  {
+    "id": "in_room_bedroom",
+    "name": "卧室",
+    "nameEn": "Bedroom",
+    "kind": "interior",
+    "objects": 20,
+    "meshes": 18,
+    "file": "scene-packages/f69d0b5aac33ab6ec5e90d3f9a643c89d1be5036eff24f1399f74b6683be422c.zip",
+    "bytes": 321111,
+    "sha256": "f69d0b5aac33ab6ec5e90d3f9a643c89d1be5036eff24f1399f74b6683be422c"
+  },
+  {
+    "id": "in_room_cafe",
+    "name": "咖啡馆",
+    "nameEn": "Café",
+    "kind": "interior",
+    "objects": 28,
+    "meshes": 16,
+    "file": "scene-packages/90eec483603621206d3f8ce4afd4789929a5b671f38ebf789abd9a9fb58c5fb1.zip",
+    "bytes": 529249,
+    "sha256": "90eec483603621206d3f8ce4afd4789929a5b671f38ebf789abd9a9fb58c5fb1"
+  },
+  {
+    "id": "city_shanghai",
+    "name": "上海 · 外滩与陆家嘴",
+    "nameEn": "Shanghai · The Bund and Lujiazui",
+    "kind": "city",
+    "objects": 743,
+    "meshes": 133,
+    "file": "scene-packages/8df989b879734bd0746426cbaec2c72c46ac9c4e485a52ff5ce7e69cdb885ca1.zip",
+    "bytes": 7708843,
+    "sha256": "8df989b879734bd0746426cbaec2c72c46ac9c4e485a52ff5ce7e69cdb885ca1"
+  },
+  {
+    "id": "city_american_small_town",
+    "name": "美国小镇 · 主街与郊区",
+    "nameEn": "American Small Town · Main Street and Suburbs",
+    "kind": "city",
+    "objects": 787,
+    "meshes": 238,
+    "file": "scene-packages/fe2a2e0c41ea4854241b61468b1515c58b0defad9182c3316dbca2ba122f8914.zip",
+    "bytes": 35931639,
+    "sha256": "fe2a2e0c41ea4854241b61468b1515c58b0defad9182c3316dbca2ba122f8914"
+  }
+]

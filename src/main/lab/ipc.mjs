@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter } from './plan.mjs';
+import { createStageTools } from './directorx-tools.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
 import { produce, estimate } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
@@ -247,10 +248,32 @@ export function registerLab(svc) {
       trace(id, tr, 'think', 'running');
       const w = watchCall((e) => ev(id, e), { kind: 'agent', step: 'think' });
       let turn;
-      try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, signal: ac.signal, onProgress: w.onProgress }); } finally { w.end(); }
+      const stage = svc.ensureDirectorX && createStageTools(svc.ensureDirectorX, id, {signal: ac.signal});
+      try {
+        turn = await agentTurn({
+          client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat,
+          message: said, persona: mem, signal: ac.signal, onProgress: w.onProgress, stage,
+          onModelCall: () => {
+            const current = s.get(id);
+            current.usage.llmCalls++;
+            s.save(current);
+          },
+          confirmStageImages: async () => {
+            const result = await svc.dialog.showMessageBox(svc.win(), {
+              type:'question', message:'允许导演在本次对话中查看画面？',
+              detail:'3D 预演或参考片的选定帧将发送给当前对话模型 ' + settings.get('model') + '。',
+              buttons:['仅使用文字', '发送画面'], defaultId:0, cancelId:0, signal:ac.signal,
+            });
+            return result.response === 1;
+          },
+          onStage: (sequence, tool, status) => trace(id, tr, `3D #${sequence}`, status, tool),
+        });
+      } finally {
+        w.end();
+        await stage?.close();
+      }
       trace(id, tr, 'think', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : '', turn.ask ? '有一个问题' : ''].filter(Boolean).join(' · ') || '想好了');
       p = s.get(id);
-      p.usage.llmCalls++;
       const ledgerBefore = new Map((p.ledger || []).map((l) => [l.id, `${l.state}|${l.text}`]));
       p.ledger = applyLedger(p.ledger, turn.ledger, p.chat.length);
       const learned = p.ledger.filter((l) => ledgerBefore.get(l.id) !== `${l.state}|${l.text}`).map((l) => ({ text: l.text, state: l.state }));
@@ -259,9 +282,11 @@ export function registerLab(svc) {
       // No plan yet: plan first, so the agent's shot edits have shots to land on. A director
       // re-plan redoes every station, so other re-plans in the same turn are dropped.
       let replans = turn.edits.filter((e) => e.type === 'replan');
-      if (replans.some((r) => r.stage === 'director') || !p.plan) replans = [{ type: 'replan', stage: 'director', instruction: (replans.find((r) => r.stage === 'director') || {}).instruction || '' }];
+      const needsInitialPlan = !p.plan && (!turn.usedStage || turn.edits.some(e => e.type === 'replan' || e.type === 'set_shot') || turn.proposals.length > 0);
+      if (replans.some((r) => r.stage === 'director') || needsInitialPlan) replans = [{ type: 'replan', stage: 'director', instruction: (replans.find((r) => r.stage === 'director') || {}).instruction || '' }];
       const hadPlan = !!p.plan;
-      if (!p.plan && p.brief) {
+      if (needsInitialPlan && p.brief) {
+        s.save(p);
         p = await plan(id, 'director', replans[0].instruction, tr, ac.signal);
         done.push('做好了完整规划');
         replans = [];

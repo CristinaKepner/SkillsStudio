@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "AssetAdopted",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/AssetAdoptedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "AssetImported",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/AssetImportedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "AssetsPurged",
+      "version": 1,
+      "lane": "control",
+      "payload": "domain.schema.json#/$defs/AssetsPurgedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "BranchCreated",
+      "version": 1,
+      "lane": "control",
+      "payload": "domain.schema.json#/$defs/BranchCreatedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "BranchHidden",
+      "version": 1,
+      "lane": "control",
+      "payload": "domain.schema.json#/$defs/BranchHiddenPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "BriefRevised",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/BriefRevisedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "BudgetChanged",
+      "version": 1,
+      "lane": "control",
+      "payload": "domain.schema.json#/$defs/BudgetChangedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "CancelRequested",
+      "version": 1,
+      "lane": "operational",
+      "payload": "domain.schema.json#/$defs/CancelRequestedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "CheckpointNamed",
+      "version": 1,
+      "lane": "control",
+      "payload": "domain.schema.json#/$defs/CheckpointNamedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "ConsentChanged",
+      "version": 1,
+      "lane": "control",
+      "payload": "domain.schema.json#/$defs/ConsentChangedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "DecisionOpened",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/DecisionOpenedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "DelegationGranted",
+      "version": 1,
+      "lane": "control",
+      "payload": "domain.schema.json#/$defs/DelegationGrantedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "ExportRequested",
+      "version": 1,
+      "lane": "operational",
+      "payload": "domain.schema.json#/$defs/ExportRequestedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "Exported",
+      "version": 1,
+      "lane": "operational",
+      "payload": "domain.schema.json#/$defs/ExportedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "FactConfirmed",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/FactConfirmedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "FindingConfirmed",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/FindingConfirmedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "FindingRecorded",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/FindingRecordedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "GraphPatched",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/GraphPatchedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "HeadMoved",
+      "version": 1,
+      "lane": "control",
+      "payload": "domain.schema.json#/$defs/HeadMovedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "JobQueued",
+      "version": 1,
+      "lane": "operational",
+      "payload": "domain.schema.json#/$defs/JobQueuedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "LockReleased",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/LockReleasedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "LockSet",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/LockSetPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "NodeAdded",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/NodeAddedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "OptionsRequested",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/OptionsRequestedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "ParamSet",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/ParamSetPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "PickTaken",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/PickTakenPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "ProjectCreated",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/ProjectCreatedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "ProjectRenamed",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/ProjectRenamedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "ProjectImported",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/ProjectImportedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "ProjectionInvalidated",
+      "version": 1,
+      "lane": "operational",
+      "payload": "domain.schema.json#/$defs/ProjectionInvalidatedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "PublishRequested",
+      "version": 1,
+      "lane": "control",
+      "payload": "domain.schema.json#/$defs/PublishRequestedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "RecipeSaved",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/RecipeSavedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "RefineRequested",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/RefineRequestedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "RefundSettled",
+      "version": 1,
+      "lane": "operational",
+      "payload": "domain.schema.json#/$defs/RefundSettledPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "RenderApproved",
+      "version": 1,
+      "lane": "control",
+      "payload": "domain.schema.json#/$defs/RenderApprovedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "RunSettled",
+      "version": 1,
+      "lane": "operational",
+      "payload": "domain.schema.json#/$defs/RunSettledPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "SceneAdded",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/SceneAddedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "ShareCreated",
+      "version": 1,
+      "lane": "control",
+      "payload": "domain.schema.json#/$defs/ShareCreatedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "SummaryWritten",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/SummaryWrittenPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "SyncImported",
+      "version": 1,
+      "lane": "control",
+      "payload": "domain.schema.json#/$defs/SyncImportedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "SyncPublished",
+      "version": 1,
+      "lane": "control",
+      "payload": "domain.schema.json#/$defs/SyncPublishedPayload",
+      "replay": "observe_without_dispatch"
+    },
+    {
+      "type": "TakeChosen",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/TakeChosenPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "TakesOffered",
+      "version": 1,
+      "lane": "content",
+      "payload": "domain.schema.json#/$defs/TakesOfferedPayload",
+      "replay": "reduce_content"
+    },
+    {
+      "type": "WalletCredited",
+      "version": 1,
+      "lane": "operational",
+      "payload": "domain.schema.json#/$defs/WalletCreditedPayload",
+      "replay": "observe_without_dispatch"
+    }
+  ]
+}

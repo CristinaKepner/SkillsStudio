@@ -1,0 +1,20 @@
+.stage-path-time[type="button"] { border: 0; font-family: inherit; }
+.stage-path-time[type="button"]:enabled { pointer-events: auto; cursor: grab; touch-action: none; }
+.stage-path-time[type="button"]:disabled { opacity: 1; }
+.stage-path-time[type="button"]:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.stage-path-key-popover {
+  position: absolute; z-index: 8; width: 220px; max-width: calc(100% - 16px); box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 8px; padding: 12px; pointer-events: auto;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text);
+  box-shadow: 0 4px 16px #0003; font-size: 12px;
+}
+.stage-path-key-popover header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.stage-path-key-popover header button { border: 0; padding: 0 4px; font-size: 18px; }
+.stage-path-key-popover label { display: flex; align-items: center; gap: 8px; }
+.stage-path-key-popover label > span { flex: none; white-space: nowrap; }
+.stage-path-key-popover input { flex: 1; width: 0; min-width: 0; padding: 5px 7px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--text); font: inherit; font-variant-numeric: tabular-nums; }
+.stage-path-key-popover small { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.stage-path-key-popover p { margin: 0; color: var(--danger, #e97979); overflow-wrap: anywhere; }
+.stage-path-key-popover > button { align-self: flex-end; padding: 5px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--raised); color: var(--text); font: inherit; cursor: pointer; }
+.stage-path-key-popover > button:hover { background: var(--hover); }
+.stage-path-key-popover input:focus-visible, .stage-path-key-popover button:focus-visible { outline: 1px solid var(--text-2); outline-offset: 2px; }

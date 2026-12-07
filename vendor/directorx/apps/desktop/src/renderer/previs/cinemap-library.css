@@ -1,0 +1,28 @@
+.stage-cinemap-library { display: flex; flex-direction: column; gap: 10px; min-width: 0; font-size: 12px; line-height: 1.5; }
+.stage-cinemap-source { display: flex; align-items: center; gap: 4px; }
+.stage-cinemap-source > select { flex: 1; min-width: 0; padding: 5px; font: inherit; font-weight: 600; }
+.stage-cinemap-library .ib { width: 30px; height: 30px; flex: none; }
+.stage-cinemap-hint, .stage-cinemap-message, .stage-cinemap-description, .stage-cinemap-unavailable { margin: 0; overflow-wrap: anywhere; }
+.stage-cinemap-hint, .stage-cinemap-description { color: var(--text-2); }
+.stage-cinemap-search { display: flex; align-items: center; gap: 6px; padding: 0 9px; min-height: 34px; border: 1px solid var(--line); border-radius: 5px; }
+.stage-cinemap-search > svg { flex: none; color: var(--text-2); }
+.stage-cinemap-search input { width: 100%; min-width: 0; padding: 6px 0; border: 0; background: transparent; color: var(--text); font: inherit; }
+.stage-cinemap-search:focus-within { outline: 1px solid var(--text-2); outline-offset: 1px; }
+.stage-cinemap-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.stage-cinemap-filters select { flex: 1; min-width: 88px; max-width: 100%; font: inherit; padding: 5px; }
+.stage-cinemap-filters label { display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; }
+.stage-cinemap-filters input { margin: 0; }
+.stage-cinemap-list { list-style: none; margin: 0; padding: 0; }
+.stage-cinemap-list > li { padding: 10px 0; border-top: 1px solid var(--line); }
+.stage-cinemap-entry { display: flex; gap: 8px; align-items: center; }
+.stage-cinemap-entry strong { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 13px; font-weight: 550; }
+.stage-cinemap-description { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; }
+.stage-cinemap-unavailable { margin-top: 4px; color: var(--text-2); }
+.stage-cinemap-message { white-space: pre-line; }
+.stage-cinemap-message[role="alert"] { color: var(--text); }
+.stage-cinemap-progress { display: flex; flex-direction: column; gap: 6px; }
+.stage-cinemap-progress progress { width: 100%; height: 5px; accent-color: var(--text-2); }
+.stage-cinemap-source > .stage-cinemap-search, .stage-cloud-caption { flex: 1; min-width: 0; }
+.stage-cloud-pagination { display: flex; gap: 6px; justify-content: space-between; align-items: center; font-variant-numeric: tabular-nums; }
+.stage-cloud-thumb { display: block; flex: none; width: 44px; height: 40px; }
+.stage-cloud-thumb img { width: 100%; height: 100%; object-fit: contain; border-radius: 4px; }

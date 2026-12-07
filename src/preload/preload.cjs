@@ -9,7 +9,7 @@ const CALLS = [
   'skill:distill', 'skill:list', 'skill:install', 'skill:export', 'skill:reveal', 'skill:delete', 'skill:import', 'skill:classify', 'skill:setLabels',
   'lib:catalog', 'lib:read', 'lib:files', 'lib:install', 'lib:fork', 'lib:installedNames', 'lib:remote', 'lib:remoteInstall',
   'settings:setMediaKey', 'media:models',
-  'lab:list', 'lab:get', 'lab:create', 'lab:update', 'lab:addIngredient', 'lab:addVideo', 'lab:setIngredient', 'lab:removeIngredient',
+  'lab:openDirectorX', 'lab:list', 'lab:get', 'lab:create', 'lab:update', 'lab:addIngredient', 'lab:addVideo', 'lab:setIngredient', 'lab:removeIngredient',
   'lab:plan', 'lab:cancel', 'lab:insights', 'lab:recommend', 'persona:get', 'persona:set', 'persona:forget', 'persona:reflect', 'lab:estimate', 'lab:chat', 'lab:generate', 'lab:stop', 'lab:running', 'lab:fork', 'lab:remove', 'lab:reveal', 'lab:export',
 ];
 

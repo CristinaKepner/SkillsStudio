@@ -1,0 +1,5368 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "DirectorX proposed gateway contract",
+    "version": "1.0.0",
+    "description": "Engineering proposal. Bind to actual Mossland identity, reservation and receipt interfaces before use. The server URL is deliberately non-routable."
+  },
+  "servers": [
+    {
+      "url": "https://gateway.directorx.invalid"
+    }
+  ],
+  "security": [
+    {
+      "MosslandBearer": []
+    }
+  ],
+  "paths": {
+    "/v1/capabilities": {
+      "get": {
+        "operationId": "getCapabilities",
+        "summary": "Read current probed capabilities",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Capabilities"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid shape",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Denied account/project scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, idempotency, cap or credit conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid or unsupported plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacity limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary dependency failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or non-owned resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/price-book": {
+      "get": {
+        "operationId": "getPriceBook",
+        "summary": "Read versioned prices; does not authorize spend",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriceBook"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid shape",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Denied account/project scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, idempotency, cap or credit conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid or unsupported plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacity limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary dependency failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or non-owned resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/quotes": {
+      "post": {
+        "operationId": "createQuote",
+        "summary": "Price immutable requested work without dispatch",
+        "responses": {
+          "201": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quote"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid shape",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Denied account/project scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, idempotency, cap or credit conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid or unsupported plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacity limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary dependency failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or non-owned resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs": {
+      "post": {
+        "operationId": "startRun",
+        "summary": "Reserve credit and queue once",
+        "responses": {
+          "202": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid shape",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Denied account/project scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, idempotency, cap or credit conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid or unsupported plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacity limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary dependency failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or non-owned resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Stable UUID for a request; same key and different body returns 409. Never retry a paid intent with a new key after an uncertain result."
+          }
+        ]
+      }
+    },
+    "/v1/runs/{runId}": {
+      "get": {
+        "operationId": "getRun",
+        "summary": "Reconcile durable status and receipts",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid shape",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Denied account/project scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, idempotency, cap or credit conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid or unsupported plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacity limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary dependency failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or non-owned resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/runs/{runId}/cancel": {
+      "post": {
+        "operationId": "cancelRun",
+        "summary": "Request cancellation; reconcile before terminal status",
+        "responses": {
+          "202": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid shape",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Denied account/project scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, idempotency, cap or credit conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid or unsupported plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacity limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary dependency failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or non-owned resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Stable UUID for a request; same key and different body returns 409. Never retry a paid intent with a new key after an uncertain result."
+          }
+        ]
+      }
+    },
+    "/v1/projects/{projectId}/ledger": {
+      "get": {
+        "operationId": "getLedger",
+        "summary": "Read charges and holds across all branches",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ledger"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid shape",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Denied account/project scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, idempotency, cap or credit conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid or unsupported plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacity limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary dependency failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or non-owned resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          }
+        ]
+      }
+    },
+    "/v1/projects/{projectId}/budget": {
+      "put": {
+        "operationId": "setBudget",
+        "summary": "Set account-owned project cap with revision guard",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Budget"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid shape",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Denied account/project scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, idempotency, cap or credit conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid or unsupported plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacity limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary dependency failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or non-owned resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BudgetRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Stable UUID for a request; same key and different body returns 409. Never retry a paid intent with a new key after an uncertain result."
+          }
+        ]
+      }
+    },
+    "/v1/authorizations": {
+      "post": {
+        "operationId": "authorizeQuote",
+        "summary": "Create server-recorded bounded approval from human action or a valid parent exploration grant",
+        "responses": {
+          "201": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Approval"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid shape",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Denied account/project scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, idempotency, cap or credit conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid or unsupported plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacity limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary dependency failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or non-owned resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorizationRequest"
+              }
+            }
+          }
+        },
+        "description": "Requires spend:approve authority for a new human authorization. An agent/integration cannot mint an approval. A parent grant must already permit this purpose, project, scope, fidelity, maximum and expiry. Server records bound approval and returns opaque IDs; run.start looks them up rather than trusting client fields."
+      }
+    },
+    "/v1/runs/by-request/{requestId}": {
+      "get": {
+        "operationId": "getRunByRequest",
+        "summary": "Resolve a lost start acknowledgement by the original Idempotency-Key",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Run"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid shape",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Denied account/project scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision, idempotency, cap or credit conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid or unsupported plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Capacity limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporary dependency failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No admitted run exists for this account and request identity; retrying POST with the same identity remains safe."
+          }
+        },
+        "parameters": [
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "MosslandBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Existing Mossland access token; service validates subject, expiry and account/project scopes. Token issuance and PKCE binding are external integration gates."
+      }
+    },
+    "schemas": {
+      "Money": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "const": "CNY"
+          },
+          "micros": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          }
+        },
+        "required": [
+          "currency",
+          "micros"
+        ]
+      },
+      "Scope": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "all",
+              "phase",
+              "scene",
+              "node"
+            ]
+          },
+          "targetIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0,
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "kind",
+          "targetIds"
+        ],
+        "oneOf": [
+          {
+            "properties": {
+              "kind": {
+                "const": "all"
+              },
+              "targetIds": {
+                "maxItems": 0
+              }
+            }
+          },
+          {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "phase",
+                  "scene",
+                  "node"
+                ]
+              },
+              "targetIds": {
+                "minItems": 1
+              }
+            }
+          }
+        ]
+      },
+      "Preview": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assetHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "durationUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "mediaType": {
+            "type": "string",
+            "enum": [
+              "image",
+              "audio",
+              "video",
+              "audiovisual"
+            ]
+          },
+          "fidelity": {
+            "type": "string",
+            "enum": [
+              "sketch",
+              "animatic",
+              "draft",
+              "final"
+            ]
+          },
+          "ready": {
+            "const": true
+          }
+        },
+        "required": [
+          "assetHash",
+          "durationUs",
+          "mediaType",
+          "fidelity",
+          "ready"
+        ]
+      },
+      "Option": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "preview": {
+            "$ref": "#/components/schemas/Preview"
+          },
+          "previewCost": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "pathEstimate": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "planFingerprint": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "reason",
+          "preview",
+          "previewCost",
+          "pathEstimate",
+          "planFingerprint"
+        ]
+      },
+      "DecisionPoint": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "branchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "basedOnHead": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "axis": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "phase": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "questionKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Option"
+            },
+            "minItems": 2,
+            "maxItems": 4
+          },
+          "recommendedOptionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "recommendationReason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "priceBookVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "hatches": {
+            "const": [
+              "mix",
+              "describe",
+              "surprise",
+              "delegate"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "branchId",
+          "basedOnHead",
+          "axis",
+          "phase",
+          "questionKey",
+          "options",
+          "recommendedOptionId",
+          "recommendationReason",
+          "priceBookVersion",
+          "hatches"
+        ]
+      },
+      "NodePlan": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "inputHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "capability": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "durationUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "fidelity": {
+            "type": "string",
+            "enum": [
+              "sketch",
+              "animatic",
+              "draft",
+              "final"
+            ]
+          },
+          "inputAssets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "minItems": 0,
+            "maxItems": 64
+          },
+          "requiredControls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0,
+            "maxItems": 64
+          },
+          "parameters": {
+            "type": "object",
+            "maxProperties": 64
+          }
+        },
+        "required": [
+          "nodeId",
+          "inputHash",
+          "capability",
+          "durationUs",
+          "fidelity",
+          "inputAssets",
+          "requiredControls",
+          "parameters"
+        ]
+      },
+      "QuoteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "planFingerprint": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/Scope"
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NodePlan"
+            },
+            "minItems": 1,
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "projectId",
+          "planFingerprint",
+          "scope",
+          "nodes"
+        ]
+      },
+      "Quote": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "planFingerprint": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "priceBookVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "estimate": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "maximum": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/Scope"
+          }
+        },
+        "required": [
+          "id",
+          "projectId",
+          "planFingerprint",
+          "priceBookVersion",
+          "estimate",
+          "maximum",
+          "expiresAt",
+          "scope"
+        ]
+      },
+      "Approval": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quoteId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "planFingerprint": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "grantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "id",
+          "quoteId",
+          "planFingerprint",
+          "grantId",
+          "policyVersion"
+        ]
+      },
+      "RunRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "branchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "originHead": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "intentRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "quoteId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "planFingerprint": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "approval": {
+            "$ref": "#/components/schemas/Approval"
+          }
+        },
+        "required": [
+          "projectId",
+          "branchId",
+          "originHead",
+          "intentRevision",
+          "quoteId",
+          "planFingerprint",
+          "approval"
+        ]
+      },
+      "Run": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "reserved",
+              "queued",
+              "running",
+              "validating",
+              "reconciling",
+              "cancel_requested",
+              "succeeded",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "reservationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userReserved": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "userBilled": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "providerActual": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "minItems": 0,
+            "maxItems": 10000
+          },
+          "receiptIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0,
+            "maxItems": 10000
+          }
+        },
+        "required": [
+          "id",
+          "projectId",
+          "state",
+          "revision",
+          "reservationId",
+          "userReserved",
+          "userBilled",
+          "providerActual",
+          "outputs",
+          "receiptIds"
+        ]
+      },
+      "Failure": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "messageKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "actionKeys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0,
+            "maxItems": 8
+          },
+          "correlationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "details": {
+            "type": "object",
+            "maxProperties": 16
+          }
+        },
+        "required": [
+          "code",
+          "messageKey",
+          "retryable",
+          "actionKeys",
+          "correlationId",
+          "details"
+        ]
+      },
+      "EventEnvelope": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "branchId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lane": {
+            "type": "string",
+            "enum": [
+              "content",
+              "control",
+              "operational"
+            ]
+          },
+          "parentEventId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "causalHead": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "commandId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "actor": {
+            "type": "string",
+            "enum": [
+              "person",
+              "director",
+              "engine",
+              "gateway",
+              "integration",
+              "evaluation"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "AssetAdopted",
+              "AssetImported",
+              "AssetsPurged",
+              "BranchCreated",
+              "BranchHidden",
+              "BriefRevised",
+              "BudgetChanged",
+              "CancelRequested",
+              "CheckpointNamed",
+              "ConsentChanged",
+              "DecisionOpened",
+              "DelegationGranted",
+              "ExportRequested",
+              "Exported",
+              "FactConfirmed",
+              "FindingConfirmed",
+              "FindingRecorded",
+              "GraphPatched",
+              "HeadMoved",
+              "JobQueued",
+              "LockReleased",
+              "LockSet",
+              "NodeAdded",
+              "OptionsRequested",
+              "ParamSet",
+              "PickTaken",
+              "ProjectCreated",
+              "ProjectImported",
+              "ProjectionInvalidated",
+              "PublishRequested",
+              "RecipeSaved",
+              "RefineRequested",
+              "RefundSettled",
+              "RenderApproved",
+              "RunSettled",
+              "SceneAdded",
+              "ShareCreated",
+              "SummaryWritten",
+              "SyncImported",
+              "SyncPublished",
+              "TakeChosen",
+              "TakesOffered",
+              "WalletCredited"
+            ]
+          },
+          "schemaVersion": {
+            "const": 1
+          },
+          "reducerVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "recordedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "payload": {
+            "type": "object",
+            "maxProperties": 128
+          }
+        },
+        "required": [
+          "id",
+          "sequence",
+          "projectId",
+          "branchId",
+          "lane",
+          "parentEventId",
+          "causalHead",
+          "commandId",
+          "actor",
+          "type",
+          "schemaVersion",
+          "reducerVersion",
+          "recordedAt",
+          "payload"
+        ],
+        "oneOf": [
+          {
+            "properties": {
+              "type": {
+                "const": "AssetAdopted"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/AssetAdoptedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "AssetImported"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/AssetImportedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "AssetsPurged"
+              },
+              "lane": {
+                "const": "control"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/AssetsPurgedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "BranchCreated"
+              },
+              "lane": {
+                "const": "control"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/BranchCreatedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "BranchHidden"
+              },
+              "lane": {
+                "const": "control"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/BranchHiddenPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "BriefRevised"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/BriefRevisedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "BudgetChanged"
+              },
+              "lane": {
+                "const": "control"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/BudgetChangedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "CancelRequested"
+              },
+              "lane": {
+                "const": "operational"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/CancelRequestedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "CheckpointNamed"
+              },
+              "lane": {
+                "const": "control"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/CheckpointNamedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "ConsentChanged"
+              },
+              "lane": {
+                "const": "control"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/ConsentChangedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "DecisionOpened"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/DecisionOpenedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "DelegationGranted"
+              },
+              "lane": {
+                "const": "control"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/DelegationGrantedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "ExportRequested"
+              },
+              "lane": {
+                "const": "operational"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/ExportRequestedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "Exported"
+              },
+              "lane": {
+                "const": "operational"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/ExportedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "FactConfirmed"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/FactConfirmedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "FindingConfirmed"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/FindingConfirmedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "FindingRecorded"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/FindingRecordedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "GraphPatched"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/GraphPatchedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "HeadMoved"
+              },
+              "lane": {
+                "const": "control"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/HeadMovedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "JobQueued"
+              },
+              "lane": {
+                "const": "operational"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/JobQueuedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "LockReleased"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/LockReleasedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "LockSet"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/LockSetPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "NodeAdded"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/NodeAddedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "OptionsRequested"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/OptionsRequestedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "ParamSet"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/ParamSetPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "PickTaken"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/PickTakenPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "ProjectCreated"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/ProjectCreatedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "ProjectImported"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/ProjectImportedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "ProjectionInvalidated"
+              },
+              "lane": {
+                "const": "operational"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/ProjectionInvalidatedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "PublishRequested"
+              },
+              "lane": {
+                "const": "control"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/PublishRequestedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "RecipeSaved"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/RecipeSavedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "RefineRequested"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/RefineRequestedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "RefundSettled"
+              },
+              "lane": {
+                "const": "operational"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/RefundSettledPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "RenderApproved"
+              },
+              "lane": {
+                "const": "control"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/RenderApprovedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "RunSettled"
+              },
+              "lane": {
+                "const": "operational"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/RunSettledPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "SceneAdded"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/SceneAddedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "ShareCreated"
+              },
+              "lane": {
+                "const": "control"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/ShareCreatedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "SummaryWritten"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/SummaryWrittenPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "SyncImported"
+              },
+              "lane": {
+                "const": "control"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/SyncImportedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "SyncPublished"
+              },
+              "lane": {
+                "const": "control"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/SyncPublishedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "TakeChosen"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/TakeChosenPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "TakesOffered"
+              },
+              "lane": {
+                "const": "content"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/TakesOfferedPayload"
+              }
+            }
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "WalletCredited"
+              },
+              "lane": {
+                "const": "operational"
+              },
+              "payload": {
+                "$ref": "#/components/schemas/WalletCreditedPayload"
+              }
+            }
+          }
+        ]
+      },
+      "ExportManifest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "format": {
+            "const": "directorx.manifest/1"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sourceHead": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "recipePin": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "reducerVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "intentManifestHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "exportFile": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "relativeName": {
+                "type": "string",
+                "pattern": "^[^/\\\\]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "relativeName",
+              "sha256"
+            ]
+          },
+          "contentEvents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventEnvelope"
+            },
+            "minItems": 1,
+            "maxItems": 50000
+          },
+          "branches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "tipEventId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "id",
+                "tipEventId",
+                "name"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 1000
+          },
+          "checkpoints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "eventId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "branchId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "id",
+                "eventId",
+                "branchId",
+                "label"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 10000
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "hash": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "relativeName": {
+                  "type": "string",
+                  "pattern": "^[^/\\\\]+$"
+                },
+                "modelVersion": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "hash",
+                "relativeName",
+                "modelVersion"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 10000
+          }
+        },
+        "required": [
+          "format",
+          "projectId",
+          "sourceHead",
+          "recipePin",
+          "reducerVersion",
+          "intentManifestHash",
+          "exportFile",
+          "contentEvents",
+          "branches",
+          "checkpoints",
+          "assets"
+        ]
+      },
+      "Capabilities": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "providerId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "capability": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "adapterVersion": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "controls": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "minItems": 0,
+                  "maxItems": 64
+                },
+                "evidenceDate": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "supportsIdempotency": {
+                  "type": "boolean"
+                },
+                "supportsLookup": {
+                  "type": "boolean"
+                },
+                "maxDurationUs": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9000000000000
+                }
+              },
+              "required": [
+                "providerId",
+                "capability",
+                "adapterVersion",
+                "controls",
+                "evidenceDate",
+                "supportsIdempotency",
+                "supportsLookup",
+                "maxDurationUs"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "revision",
+          "providers"
+        ]
+      },
+      "PriceBook": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "currency": {
+            "const": "CNY"
+          },
+          "rates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "capability": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "second",
+                    "token",
+                    "image",
+                    "request"
+                  ]
+                },
+                "unitMicros": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9000000000000
+                },
+                "billingIncrement": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "providerId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "modelId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tier": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "capability",
+                "unit",
+                "unitMicros",
+                "billingIncrement",
+                "providerId",
+                "modelId",
+                "tier"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "version",
+          "expiresAt",
+          "currency",
+          "rates"
+        ]
+      },
+      "Ledger": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "runId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "hold",
+                    "release",
+                    "charge",
+                    "refund"
+                  ]
+                },
+                "amount": {
+                  "$ref": "#/components/schemas/Money"
+                },
+                "recordedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "id",
+                "runId",
+                "kind",
+                "amount",
+                "recordedAt"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "cursor",
+          "entries"
+        ]
+      },
+      "Budget": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cap": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "spent": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "reserved": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          }
+        },
+        "required": [
+          "projectId",
+          "cap",
+          "spent",
+          "reserved",
+          "revision"
+        ]
+      },
+      "BudgetRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cap": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          }
+        },
+        "required": [
+          "cap",
+          "expectedRevision"
+        ]
+      },
+      "AuthorizationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "quoteId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "planFingerprint": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "purpose": {
+            "enum": [
+              "exploration",
+              "final",
+              "autofix"
+            ]
+          },
+          "policyVersion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parentGrantId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "quoteId",
+          "planFingerprint",
+          "purpose",
+          "policyVersion",
+          "parentGrantId"
+        ]
+      },
+      "BranchView": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "head": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "hidden": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "head",
+          "hidden"
+        ]
+      },
+      "Selection": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "decisionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "optionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "eventId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "decisionId",
+          "optionId",
+          "eventId"
+        ]
+      },
+      "ProjectView": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "branchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "head": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cursor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "brief": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "recipePin": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "branches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BranchView"
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DecisionPoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "selections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "intentRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          }
+        },
+        "required": [
+          "projectId",
+          "branchId",
+          "head",
+          "cursor",
+          "brief",
+          "recipePin",
+          "branches",
+          "decision",
+          "selections",
+          "intentRevision"
+        ]
+      },
+      "CommandResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "commandId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "branchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "head": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cursor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "eventIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "projection": {
+            "$ref": "#/components/schemas/ProjectView"
+          }
+        },
+        "required": [
+          "commandId",
+          "projectId",
+          "branchId",
+          "head",
+          "cursor",
+          "eventIds",
+          "projection"
+        ]
+      },
+      "ProjectionFrame": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "protocol": {
+            "const": "directorx/1"
+          },
+          "subscriptionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "projectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "branchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cursor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "previousCursor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "replace",
+              "resync_required"
+            ]
+          },
+          "projection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProjectView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "protocol",
+          "subscriptionId",
+          "projectId",
+          "branchId",
+          "cursor",
+          "previousCursor",
+          "mode",
+          "projection"
+        ]
+      },
+      "Wallet": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "const": "CNY"
+          },
+          "balanceMicros": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "reservedMicros": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "availableMicros": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          }
+        },
+        "required": [
+          "currency",
+          "balanceMicros",
+          "reservedMicros",
+          "availableMicros",
+          "revision"
+        ]
+      },
+      "Sku": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "currency": {
+            "const": "CNY"
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "creditMicros": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "topup",
+              "subscription"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "label",
+          "currency",
+          "amountMinor",
+          "creditMicros",
+          "kind",
+          "enabled"
+        ]
+      },
+      "CheckoutRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "skuId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "skuVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "wechat_native",
+              "stripe_checkout",
+              "fake"
+            ]
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "zh-CN",
+              "en-US"
+            ]
+          }
+        },
+        "required": [
+          "skuId",
+          "skuVersion",
+          "provider",
+          "locale"
+        ]
+      },
+      "Order": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "skuId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "skuVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "wechat_native",
+              "stripe_checkout",
+              "fake"
+            ]
+          },
+          "currency": {
+            "const": "CNY"
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "creditMicros": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "created",
+              "pending",
+              "paid",
+              "expired",
+              "closed",
+              "refund_pending",
+              "partially_refunded",
+              "refunded",
+              "disputed"
+            ]
+          },
+          "checkoutUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri",
+                "maxLength": 4096
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "refundedMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          }
+        },
+        "required": [
+          "id",
+          "skuId",
+          "skuVersion",
+          "provider",
+          "currency",
+          "amountMinor",
+          "creditMicros",
+          "state",
+          "checkoutUrl",
+          "expiresAt",
+          "revision",
+          "refundedMinor"
+        ]
+      },
+      "PaymentNotice": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "wechat_native",
+              "stripe_checkout",
+              "fake"
+            ]
+          },
+          "merchantId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "transactionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "currency": {
+            "const": "CNY"
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "status": {
+            "const": "succeeded"
+          },
+          "paidAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "eventId",
+          "provider",
+          "merchantId",
+          "orderId",
+          "transactionId",
+          "currency",
+          "amountMinor",
+          "status",
+          "paidAt"
+        ]
+      },
+      "RefundRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "customer_request",
+              "duplicate",
+              "service_failure"
+            ]
+          }
+        },
+        "required": [
+          "amountMinor",
+          "reason"
+        ]
+      },
+      "Refund": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "creditMicros": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "succeeded",
+              "failed"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          }
+        },
+        "required": [
+          "id",
+          "orderId",
+          "amountMinor",
+          "creditMicros",
+          "state",
+          "revision"
+        ]
+      },
+      "LedgerEntry": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "topup",
+              "usage",
+              "refund",
+              "grant",
+              "adjustment"
+            ]
+          },
+          "referenceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "deltaMicros": {
+            "type": "integer",
+            "minimum": -9000000000000,
+            "maximum": 9000000000000
+          },
+          "currency": {
+            "const": "CNY"
+          },
+          "recordedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "sequence",
+          "kind",
+          "referenceId",
+          "deltaMicros",
+          "currency",
+          "recordedAt"
+        ]
+      },
+      "LedgerPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LedgerEntry"
+            },
+            "minItems": 0,
+            "maxItems": 100
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9000000000000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "entries",
+          "nextCursor"
+        ]
+      },
+      "Entitlement": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "feature": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "allowed": {
+            "type": "boolean"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9000000000000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "base",
+              "plan",
+              "grant"
+            ]
+          },
+          "validUntil": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          }
+        },
+        "required": [
+          "feature",
+          "allowed",
+          "limit",
+          "source",
+          "validUntil",
+          "revision"
+        ]
+      },
+      "Subscription": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "planId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "planVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "incomplete",
+              "trialing",
+              "active",
+              "past_due",
+              "cancel_at_period_end",
+              "cancelled"
+            ]
+          },
+          "periodStart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "periodEnd": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          }
+        },
+        "required": [
+          "id",
+          "planId",
+          "planVersion",
+          "state",
+          "periodStart",
+          "periodEnd",
+          "revision"
+        ]
+      },
+      "CheckoutResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "order": {
+            "$ref": "#/components/schemas/Order"
+          },
+          "wallet": {
+            "$ref": "#/components/schemas/Wallet"
+          }
+        },
+        "required": [
+          "order",
+          "wallet"
+        ]
+      },
+      "Health": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "const": "reference"
+          },
+          "provider": {
+            "const": "fake"
+          },
+          "productionReady": {
+            "const": false
+          }
+        },
+        "required": [
+          "mode",
+          "provider",
+          "productionReady"
+        ]
+      },
+      "VideoParams": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9000000000000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "aspect": {
+            "type": "string",
+            "enum": [
+              "9:16",
+              "16:9",
+              "1:1"
+            ]
+          },
+          "camera": {
+            "type": "string",
+            "enum": [
+              "static",
+              "push_in",
+              "pan_left",
+              "pan_right",
+              "orbit"
+            ]
+          }
+        },
+        "required": [
+          "prompt",
+          "seed",
+          "aspect",
+          "camera"
+        ]
+      },
+      "VoiceParams": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "voiceId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "speed": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 2
+          }
+        },
+        "required": [
+          "text",
+          "voiceId",
+          "speed"
+        ]
+      },
+      "ImageParams": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9000000000000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "aspect": {
+            "type": "string",
+            "enum": [
+              "9:16",
+              "16:9",
+              "1:1"
+            ]
+          }
+        },
+        "required": [
+          "prompt",
+          "seed",
+          "aspect"
+        ]
+      },
+      "ComposeParams": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "timelineHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "presetId": {
+            "type": "string",
+            "enum": [
+              "vertical_1080",
+              "landscape_1080",
+              "square_1080"
+            ]
+          }
+        },
+        "required": [
+          "timelineHash",
+          "presetId"
+        ]
+      },
+      "Caption": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "startUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "endUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "startUs",
+          "endUs",
+          "text"
+        ]
+      },
+      "VideoClip": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assetHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "startUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "trimStartUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "durationUs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600000000
+          },
+          "fit": {
+            "type": "string",
+            "enum": [
+              "cover",
+              "contain"
+            ]
+          },
+          "gainDb": {
+            "type": "number",
+            "minimum": -60,
+            "maximum": 12
+          }
+        },
+        "required": [
+          "id",
+          "assetHash",
+          "startUs",
+          "trimStartUs",
+          "durationUs",
+          "fit",
+          "gainDb"
+        ]
+      },
+      "AudioClip": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assetHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "startUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "trimStartUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "durationUs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600000000
+          },
+          "gainDb": {
+            "type": "number",
+            "minimum": -60,
+            "maximum": 12
+          },
+          "fadeInUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "fadeOutUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          }
+        },
+        "required": [
+          "id",
+          "assetHash",
+          "startUs",
+          "trimStartUs",
+          "durationUs",
+          "gainDb",
+          "fadeInUs",
+          "fadeOutUs"
+        ]
+      },
+      "TimelineIR": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "const": 1
+          },
+          "durationUs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3600000000
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 64,
+            "maximum": 8192
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 64,
+            "maximum": 8192
+          },
+          "fps": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "numerator": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 120000
+              },
+              "denominator": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1001
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ]
+          },
+          "video": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VideoClip"
+            },
+            "minItems": 1,
+            "maxItems": 1000
+          },
+          "audio": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AudioClip"
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "captions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Caption"
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "background": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        },
+        "required": [
+          "version",
+          "durationUs",
+          "width",
+          "height",
+          "fps",
+          "video",
+          "audio",
+          "captions",
+          "background"
+        ]
+      },
+      "RecipeStep": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "axis": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "dependsOn": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "image",
+                "video",
+                "voice",
+                "compose"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 1000
+          },
+          "minimumOptions": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 4
+          },
+          "maximumOptions": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 4
+          },
+          "requiresHuman": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "axis",
+          "dependsOn",
+          "capabilities",
+          "minimumOptions",
+          "maximumOptions",
+          "requiresHuman"
+        ]
+      },
+      "Recipe": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "P0",
+              "P1",
+              "P2"
+            ]
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecipeStep"
+            },
+            "minItems": 1,
+            "maxItems": 32
+          },
+          "maximumQuestions": {
+            "const": 12
+          },
+          "maximumToolCalls": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "phase",
+          "steps",
+          "maximumQuestions",
+          "maximumToolCalls"
+        ]
+      },
+      "AgentContext": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "project": {
+            "$ref": "#/components/schemas/ProjectView"
+          },
+          "wallet": {
+            "$ref": "#/components/schemas/Wallet"
+          },
+          "budget": {
+            "$ref": "#/components/schemas/Budget"
+          },
+          "consent": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "remoteInference": {
+                "type": "boolean"
+              },
+              "analyticsTier": {
+                "type": "string",
+                "enum": [
+                  "0",
+                  "1",
+                  "2"
+                ]
+              }
+            },
+            "required": [
+              "remoteInference",
+              "analyticsTier"
+            ]
+          },
+          "allowedOperations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          },
+          "remainingToolCalls": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          }
+        },
+        "required": [
+          "project",
+          "wallet",
+          "budget",
+          "consent",
+          "allowedOperations",
+          "remainingToolCalls"
+        ]
+      },
+      "ToolResult": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ok": {
+                "const": true
+              },
+              "commandId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "head": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "cursor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9000000000000
+              }
+            },
+            "required": [
+              "ok",
+              "commandId",
+              "head",
+              "cursor"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ok": {
+                "const": false
+              },
+              "error": {
+                "$ref": "#/components/schemas/Failure"
+              }
+            },
+            "required": [
+              "ok",
+              "error"
+            ]
+          }
+        ]
+      },
+      "AssetAdoptedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assetHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "impactId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "nodeId",
+          "assetHash",
+          "impactId"
+        ]
+      },
+      "AssetImportedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assetHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "mediaType": {
+            "type": "string",
+            "enum": [
+              "image",
+              "audio",
+              "video"
+            ]
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "grantId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "assetHash",
+          "mediaType",
+          "sizeBytes",
+          "grantId"
+        ]
+      },
+      "AssetsPurgedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "inventoryHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "confirmationId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "inventoryHash",
+          "confirmationId"
+        ]
+      },
+      "BranchCreatedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "branchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fromEventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "branchId",
+          "fromEventId",
+          "name"
+        ]
+      },
+      "BranchHiddenPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "branchId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "branchId"
+        ]
+      },
+      "BriefRevisedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "brief": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "brief"
+        ]
+      },
+      "BudgetChangedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cap": {
+            "$ref": "#/components/schemas/Money"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          }
+        },
+        "required": [
+          "cap",
+          "revision"
+        ]
+      },
+      "CancelRequestedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "runId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "runId"
+        ]
+      },
+      "CheckpointNamedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "checkpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "eventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "checkpointId",
+          "eventId",
+          "name"
+        ]
+      },
+      "ConsentChangedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tier": {
+            "type": "string",
+            "enum": [
+              "0",
+              "1",
+              "2"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          }
+        },
+        "required": [
+          "tier",
+          "revision"
+        ]
+      },
+      "DecisionOpenedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/DecisionPoint"
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "DelegationGrantedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "decisionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "maxDecisions": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          }
+        },
+        "required": [
+          "decisionId",
+          "maxDecisions"
+        ]
+      },
+      "ExportRequestedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "presetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "destinationGrantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "head": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "presetId",
+          "destinationGrantId",
+          "head"
+        ]
+      },
+      "ExportedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "exportId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "videoHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "manifestHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "intentManifestHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "exportId",
+          "videoHash",
+          "manifestHash",
+          "intentManifestHash"
+        ]
+      },
+      "FactConfirmedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "findingId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assertion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "findingId",
+          "assertion"
+        ]
+      },
+      "FindingConfirmedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "findingId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assetHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "findingId",
+          "assetHash"
+        ]
+      },
+      "FindingRecordedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assetHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "sceneId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "timeUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "finding": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "assetHash",
+          "sceneId",
+          "timeUs",
+          "confidence",
+          "finding"
+        ]
+      },
+      "GraphPatchedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "patches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "enum": [
+                    "add",
+                    "remove",
+                    "connect",
+                    "disconnect",
+                    "set"
+                  ]
+                },
+                "targetId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "data": {
+                  "type": "object",
+                  "maxProperties": 64
+                }
+              },
+              "required": [
+                "operation",
+                "targetId",
+                "data"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "impactId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "patches",
+          "impactId"
+        ]
+      },
+      "HeadMovedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "checkpointId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fromHead": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "toHead": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "checkpointId",
+          "fromHead",
+          "toHead"
+        ]
+      },
+      "JobQueuedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "runId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quoteId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "planFingerprint": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "originHead": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "intentRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          }
+        },
+        "required": [
+          "runId",
+          "quoteId",
+          "planFingerprint",
+          "originHead",
+          "intentRevision"
+        ]
+      },
+      "LockReleasedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lockId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "impactId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "lockId",
+          "impactId"
+        ]
+      },
+      "LockSetPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lockId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "targetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "referenceHashes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "minItems": 1,
+            "maxItems": 64
+          }
+        },
+        "required": [
+          "lockId",
+          "targetId",
+          "referenceHashes"
+        ]
+      },
+      "NodeAddedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sceneId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nodeType": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "parameters": {
+            "type": "object",
+            "maxProperties": 64
+          },
+          "upstreamIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 0,
+            "maxItems": 64
+          }
+        },
+        "required": [
+          "nodeId",
+          "sceneId",
+          "nodeType",
+          "version",
+          "parameters",
+          "upstreamIds"
+        ]
+      },
+      "OptionsRequestedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "decisionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "more_like",
+              "something_else",
+              "describe",
+              "mix",
+              "surprise"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "optionIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 0,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "decisionId",
+          "revision",
+          "kind",
+          "optionIds"
+        ]
+      },
+      "ParamSetPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "nodeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "value": {},
+          "impactId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "nodeId",
+          "path",
+          "value",
+          "impactId"
+        ]
+      },
+      "PickTakenPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "decisionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "optionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "grantId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "decisionId",
+          "revision",
+          "optionId",
+          "grantId"
+        ]
+      },
+      "ProjectCreatedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "recipePin": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "brief": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "referenceHashes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "minItems": 0,
+            "maxItems": 64
+          },
+          "constraints": {
+            "type": "object",
+            "maxProperties": 16
+          }
+        },
+        "required": [
+          "recipePin",
+          "brief",
+          "referenceHashes",
+          "constraints"
+        ]
+      },
+      "ProjectImportedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "manifestGrantId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "manifestGrantId"
+        ]
+      },
+      "ProjectionInvalidatedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "type": "string",
+            "enum": [
+              "gap",
+              "migration",
+              "branch_change"
+            ]
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "PublishRequestedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "exportId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "platform": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "approvalId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "exportId",
+          "platform",
+          "approvalId"
+        ]
+      },
+      "RecipeSavedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "head": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "name",
+          "head"
+        ]
+      },
+      "RefineRequestedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sceneId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assetHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "timeUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "timelineRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "reactionCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "region": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "sceneId",
+          "assetHash",
+          "timeUs",
+          "timelineRevision",
+          "reactionCode",
+          "region"
+        ]
+      },
+      "RefundSettledPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "refund": {
+            "$ref": "#/components/schemas/Refund"
+          }
+        },
+        "required": [
+          "refund"
+        ]
+      },
+      "RenderApprovedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "approval": {
+            "$ref": "#/components/schemas/Approval"
+          }
+        },
+        "required": [
+          "approval"
+        ]
+      },
+      "RunSettledPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "run": {
+            "$ref": "#/components/schemas/Run"
+          }
+        },
+        "required": [
+          "run"
+        ]
+      },
+      "SceneAddedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sceneId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "durationUs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9000000000000
+          },
+          "orderKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "sceneId",
+          "name",
+          "durationUs",
+          "orderKey"
+        ]
+      },
+      "ShareCreatedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "head": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "head",
+          "expiresAt"
+        ]
+      },
+      "SummaryWrittenPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "phase": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "sourceHead": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "oneLine": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "fullText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "phase",
+          "sourceHead",
+          "oneLine",
+          "fullText"
+        ]
+      },
+      "SyncImportedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "remoteCursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "remoteCursor"
+        ]
+      },
+      "SyncPublishedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "branchIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "branchIds"
+        ]
+      },
+      "TakeChosenPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sceneId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assetHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "impactId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "sceneId",
+          "assetHash",
+          "impactId"
+        ]
+      },
+      "TakesOfferedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sceneId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "takeAssetHashes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "impactId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "sceneId",
+          "takeAssetHashes",
+          "impactId"
+        ]
+      },
+      "WalletCreditedPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ledgerEntryId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount": {
+            "$ref": "#/components/schemas/Money"
+          }
+        },
+        "required": [
+          "orderId",
+          "ledgerEntryId",
+          "amount"
+        ]
+      },
+      "Catalog": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "skus": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sku"
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "skus"
+        ]
+      },
+      "Entitlements": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Entitlement"
+            },
+            "minItems": 0,
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "items"
+        ]
+      }
+    }
+  }
+}

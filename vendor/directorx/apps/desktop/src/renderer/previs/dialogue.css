@@ -1,0 +1,27 @@
+.stage-dialogue-panel .stage-floating-header > span { display: flex; align-items: center; gap: 6px; padding: 0 8px; }
+.stage-dialogue-panel .stage-floating-header { justify-content: space-between; }
+.stage-dialogue-form { display: flex; flex-direction: column; gap: 10px; padding: 10px; font-size: 12px; }
+.stage-dialogue-form label { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stage-dialogue-form input:not([type=checkbox]):not([type=range]), .stage-dialogue-form select, .stage-dialogue-form textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--text); padding: 6px; font: inherit; min-width: 0; }
+.stage-dialogue-form textarea { resize: vertical; min-height: 60px; }
+.stage-dialogue-form p { font-size: 11px; color: var(--text-2); line-height: 1.5; margin: 0; }
+.stage-dialogue-form .stage-dialogue-check { flex-direction: row; align-items: center; }
+.stage-dialogue-actions, .stage-dialogue-pair { display: flex; flex-wrap: wrap; gap: 6px; }
+.stage-dialogue-pair > label { flex: 1; min-width: 80px; }
+.stage-dialogue-form button { display: inline-flex; justify-content: center; align-items: center; gap: 4px; min-height: 28px; padding: 4px 8px; border: 1px solid var(--line); background: var(--raised); color: var(--text); border-radius: 4px; font: inherit; }
+.stage-dialogue-form hr { border: 0; border-top: 1px solid var(--line); width: 100%; margin: 0; }
+.stage-dialogue-record[aria-pressed=true] { outline: 2px solid var(--text); }
+.stage-dialogue-tabs { display: flex; gap: 4px; }
+.stage-dialogue-tabs > button { flex: 1; }
+.stage-dialogue-tabs [aria-selected=true] { background: var(--text); color: var(--panel); }
+.stage-dialogue-settings > summary { cursor: pointer; color: var(--text-2); padding: 5px 0; }
+.stage-dialogue-settings > div { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.stage-track-timeline .stage-dialogue-clip { position: absolute; display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 0; top: 4px; height: 38px; min-height: 0; min-width: 5px; overflow: hidden; padding: 3px 5px; border: 0; border-radius: 3px; background: color-mix(in srgb, var(--dialogue-color, var(--text-2)) 20%, var(--panel)); color: var(--text); text-align: left; z-index: 2; cursor: grab; }
+.stage-dialogue-clip > span { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; font-size: 11px; }
+.stage-dialogue-clip svg { width: 100%; height: 12px; color: var(--dialogue-color, var(--text-2)); flex: none; }
+.stage-dialogue-clip[aria-pressed=true] { outline: 1px solid var(--text); }
+.stage-dialogue-clip.is-muted { opacity: .45; }
+.stage-dialogue-summary-action { position: absolute; bottom: 5px; height: 3px; background: var(--dialogue-color, var(--text-2)); border-radius: 2px; opacity: .7; }
+.stage-dialogue-empty { position: absolute; top: 8px; left: 10px; color: var(--text-2); font-size: 11px; }
+.stage-dialogue-clock-note { color: var(--text-2); padding: 3px 10px; font-size: 11px; }
+.stage-track-timeline .stage-dialogue-overlap { position: absolute; right: 4px; bottom: 1px; min-height: 16px; padding: 0 4px; font-size: 10px; z-index: 3; background: var(--panel); }

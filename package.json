@@ -3,7 +3,7 @@
   "productName": "SkillsLab Studio",
   "version": "0.4.0-beta.10",
   "description": "Find AI-video techniques, reverse-engineer them into template cards, distil them into installable skills with generated previews, and combine videos and skills in a Lab that plans and generates films with dialogue, SFX and music.",
-  "main": "src/main/main.mjs",
+  "main": "src/main/entry.cjs",
   "type": "module",
   "license": "MIT",
   "scripts": {
@@ -18,10 +18,12 @@
     "lib:oss": "node scripts/library/oss-extract.mjs",
     "lib:distill": "node scripts/library/distill-clusters.mjs",
     "lib:classify": "node scripts/library/classify.mjs",
-    "lib:previews": "node scripts/library/previews.mjs"
+    "lib:previews": "node scripts/library/previews.mjs",
+    "build:directorx": "node build/directorx.cjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
+    "@modelcontextprotocol/sdk": "1.32.1",
     "ffmpeg-static": "^5.3.0"
   },
   "devDependencies": {
@@ -39,7 +41,7 @@
   },
   "homepage": "https://github.com/CristinaKepner/SkillsStudio",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
   },
   "build": {
     "appId": "studio.skillslab.app",
@@ -71,7 +73,7 @@
       "!resources/skills/templates/*/templates/**"
     ],
     "extraMetadata": {
-      "main": "src/main/main.mjs"
+      "main": "src/main/entry.cjs"
     },
     "mac": {
       "category": "public.app-category.developer-tools",
@@ -83,14 +85,35 @@
       "gatekeeperAssess": false,
       "entitlements": "build/entitlements.mac.plist",
       "entitlementsInherit": "build/entitlements.mac.plist",
-      "icon": "build/icon.icns"
+      "icon": "build/icon.icns",
+      "extraResources": [
+        {
+          "from": "vendor/directorx/apps/desktop/out/node_modules/onnxruntime-node/bin/napi-v6/darwin",
+          "to": "directorx/node_modules/onnxruntime-node/bin/napi-v6/darwin",
+          "filter": [
+            "**/*"
+          ]
+        }
+      ],
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Record dialogue for characters in your 3D scene."
+      }
     },
     "linux": {
       "target": [
         "AppImage"
       ],
       "category": "Development",
-      "icon": "build/icon.png"
+      "icon": "build/icon.png",
+      "extraResources": [
+        {
+          "from": "vendor/directorx/apps/desktop/out/node_modules/onnxruntime-node/bin/napi-v6/linux",
+          "to": "directorx/node_modules/onnxruntime-node/bin/napi-v6/linux",
+          "filter": [
+            "${arch}/**/*"
+          ]
+        }
+      ]
     },
     "win": {
       "target": [
@@ -107,7 +130,16 @@
           ]
         }
       ],
-      "icon": "build/icon.ico"
+      "icon": "build/icon.ico",
+      "extraResources": [
+        {
+          "from": "vendor/directorx/apps/desktop/out/node_modules/onnxruntime-node/bin/napi-v6/win32",
+          "to": "directorx/node_modules/onnxruntime-node/bin/napi-v6/win32",
+          "filter": [
+            "${arch}/**/*"
+          ]
+        }
+      ]
     },
     "artifactName": "SkillsLab-Studio-${version}-${arch}.${ext}",
     "nsis": {
@@ -135,6 +167,39 @@
     "portable": {
       "artifactName": "SkillsLab-Studio-${version}-portable-${arch}.${ext}"
     },
-    "afterPack": "build/after-pack.cjs"
+    "afterPack": "build/after-pack.cjs",
+    "beforePack": "build/directorx.cjs",
+    "extraResources": [
+      {
+        "from": "vendor/directorx/apps/desktop/out",
+        "to": "directorx",
+        "filter": [
+          "**/*",
+          "!**/*.map",
+          "!node_modules{,/**/*}"
+        ]
+      },
+      {
+        "from": "vendor/directorx/apps/desktop/out/node_modules/onnxruntime-node",
+        "to": "directorx/node_modules/onnxruntime-node",
+        "filter": [
+          "dist/**/*",
+          "!**/*.map",
+          "package.json",
+          "LICENSE",
+          "ThirdPartyNotices.txt"
+        ]
+      },
+      {
+        "from": "vendor/directorx/apps/desktop/out/node_modules/onnxruntime-common",
+        "to": "directorx/node_modules/onnxruntime-common",
+        "filter": [
+          "dist/**/*",
+          "!**/*.map",
+          "package.json",
+          "LICENSE"
+        ]
+      }
+    ]
   }
 }

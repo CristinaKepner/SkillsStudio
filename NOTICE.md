@@ -28,6 +28,10 @@ Template cards and distilled skills describe technique. They are written to gene
 - `@anthropic-ai/sdk` (MIT)
 - `ffmpeg-static` (packaging MIT; the ffmpeg binary it fetches is LGPL/GPL — see the FFmpeg project's licence)
 - `yt-dlp` (Unlicense), optional, not bundled
-- Fonts: the system UI font; none are bundled.
+- The main Lab interface uses system fonts. The DirectorX editor uses Fontsource packages for Big Shoulders, Instrument Sans and JetBrains Mono (SIL Open Font License).
 
 SkillsLab Studio is not affiliated with Anthropic, X Corp., or any model provider. "Claude" is a trademark of Anthropic; product and company names are the property of their owners.
+
+## DirectorX integration
+
+The stage sources in `vendor/directorx` were integrated from the owner’s DirectorX worktree at revision `4e11794`. Its bundled model, fonts, geometry tools and inference components retain their respective notices. The private Cinemap collection is fetched from the configured OSS bucket and retains its original attribution and usage terms. The SkillsLab MIT license does not grant rights in these assets.

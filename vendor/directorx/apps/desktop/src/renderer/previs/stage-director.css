@@ -1,0 +1,64 @@
+.stage-workspace-body > .col.grow { --stage-director-dock-height: 92px; }
+.stage-director-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 19;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  width: min(560px, calc(100% - 24px));
+  min-height: 92px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 3px 16px #0002;
+}
+.stage-director-prop-permission { display: flex; align-items: center; gap: 6px; padding: 0 12px 4px; font-size: 12px; color: var(--text); overflow-wrap: anywhere; }
+.stage-director-dock-header {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 11px 11px 0 0;
+  color: var(--text-2);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+.stage-director-dock-header:hover { background: var(--hover); color: var(--text); }
+.stage-director-dock-header small { color: var(--text-3); font-size: 10px; }
+.stage-director-runtime { padding-left: 7px; border-left: 1px solid var(--line); }
+.stage-director-status { margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stage-director-dock-chevron { flex: none; }
+.stage-director-dock-header[aria-expanded="false"] .stage-director-dock-chevron { transform: rotate(180deg); }
+.stage-director-dock-header:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.stage-director-dock .dir-input { margin: 0 8px 10px; padding: 8px 6px; border-radius: 8px; }
+.stage-director-dock .dir-box { max-height: 66px; }
+.stage-director-dock .dir-attachment-list { max-height: 40px; overflow-y: auto; }
+.stage-director-overlay {
+  position: absolute;
+  top: 54px;
+  right: 12px;
+  bottom: calc(var(--stage-director-dock-height, 92px) + 24px);
+  z-index: 18;
+  display: flex;
+  max-width: calc(100% - 24px);
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 6px 24px #0003;
+}
+.stage-director-overlay[hidden] { display: none; }
+.stage-director-overlay > .director { flex: 1; min-width: 0; }
+.stage-director-overlay .side-grip { width: 7px; }
+.stage-director-overlay .side > .head { height: 46px; gap: 7px; padding-right: 8px; }
+@media (max-height: 520px) {
+  .stage-director-overlay { top: 42px; }
+}

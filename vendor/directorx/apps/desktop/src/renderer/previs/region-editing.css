@@ -1,0 +1,60 @@
+.stage-region-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+.stage-region-controls[hidden],
+.stage-region-controls [hidden] { display: none; }
+.stage-region-outline { width: 100%; height: 100%; overflow: visible; }
+.stage-region-outline path { fill: none; stroke: #4bc9cf; stroke-width: 1.5px; }
+.stage-region-handle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--text-3);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 11px;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  display: grid;
+  place-content: center;
+  padding: 0;
+}
+.stage-region-handle:hover, .stage-region-handle:focus-visible {
+  outline: 2px solid var(--text-2);
+  outline-offset: 1px;
+}
+.stage-region-handle:active { cursor: grabbing; }
+.stage-region-handle.edge { border-radius: 4px; width: 22px; height: 22px; }
+.stage-region-handle.minY, .stage-region-handle.maxY {
+  border-radius: 4px;
+  min-width: 62px;
+  width: auto;
+  padding: 0 6px;
+  white-space: nowrap;
+  cursor: ns-resize;
+}
+.stage-region-cursor {
+  position: absolute;
+  transform: translate(12px, 10px);
+  padding: 3px 5px;
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.stage-region-cursor::before {
+  content: "+";
+  position: absolute;
+  left: -17px;
+  top: -16px;
+  color: #4bc9cf;
+  font-size: 18px;
+}

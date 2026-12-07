@@ -13,6 +13,8 @@
 
 ![SkillsLab 首页：说想拍什么](docs/img/home-zh.png)
 
+实验台中的每个实验都有独立的 3D 导演台，可用同一位导演 Agent 布景、调机位和编辑时间线。[打开导演台与使用云资产](docs/DIRECTORX.md)
+
 ## 四个地方
 
 | | |

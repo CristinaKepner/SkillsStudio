@@ -1,0 +1,23 @@
+.stage-tutorial {
+  position: absolute; top: 108px; right: 16px; z-index: 35; width: 280px; max-width: calc(100% - 32px);
+  max-height: calc(100% - 140px); overflow: auto; box-sizing: border-box; padding: 16px;
+  background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 6px 24px #0002; font-size: 12px; line-height: 1.55; pointer-events: auto;
+}
+.stage-tutorial header { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--text-3); font-size: 11px; }
+.stage-tutorial h2 { margin: 12px 0 8px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.stage-tutorial p { margin: 8px 0; }
+.stage-tutorial ul { display: grid; gap: 10px; margin: 14px 0; padding: 0; list-style: none; }
+.stage-tutorial li { display: flex; gap: 8px; align-items: flex-start; }
+.stage-tutorial li > span:first-child { flex: 0 0 14px; text-align: center; color: var(--text-3); }
+.stage-tutorial li[data-complete="true"] { color: var(--text-2); }
+.stage-tutorial .stage-tutorial-hint { color: var(--text-3); font-size: 11px; }
+.stage-tutorial button { color: inherit; font: inherit; border: 0; background: transparent; border-radius: 5px; cursor: pointer; }
+.stage-tutorial button:disabled { opacity: .45; cursor: default; }
+.stage-tutorial button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.stage-tutorial header button { padding: 0; white-space: nowrap; }
+.stage-tutorial footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; }
+.stage-tutorial footer button { padding: 6px 10px; }
+.stage-tutorial .stage-tutorial-primary { padding: 7px 10px; color: var(--panel); background: var(--text); }
+.stage-tutorial .stage-tutorial-step-skip { display: block; margin: 10px 0 0 auto; padding: 0; font-size: 11px; color: var(--text-3); }
+@media (max-height: 600px) { .stage-tutorial { top: 78px; max-height: calc(100% - 100px); padding: 12px; } }

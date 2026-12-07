@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { DatabaseSync } from 'node:sqlite';
 
 export class LabStore {
   constructor(workspace) {
@@ -72,11 +73,43 @@ export class LabStore {
     const child = this.create({});
     Object.assign(child, structuredClone({ ...p, id: child.id, created: child.created }), { parent: p.id, root: p.root || p.id, version: Math.max(1, ...versions) + 1, note, chat: [] });
     child.usage = { images: 0, videoSeconds: 0, llmCalls: 0 };
-    return this.save(child);
+    try {
+      const source = path.join(this.dir(id), 'stage.dxproj');
+      if (fs.existsSync(source)) copyDirectorStage(source, path.join(this.dir(child.id), 'stage.dxproj'));
+      return this.save(child);
+    } catch (error) {
+      fs.rmSync(this.dir(child.id), {recursive: true, force: true});
+      throw error;
+    }
   }
 
   remove(id) {
+    const lock = path.join(this.dir(id), 'stage.dxproj', '.writer.lock');
+    if (fs.existsSync(lock)) {
+      const {pid} = JSON.parse(fs.readFileSync(lock, 'utf8'));
+      let active = true;
+      if (Number.isSafeInteger(pid) && pid > 0) {
+        try { process.kill(pid, 0); } catch (error) { active = error.code !== 'ESRCH'; }
+      }
+      if (active) throw new Error('请先关闭此实验的 3D 导演台。 / Close this experiment’s 3D director first.');
+    }
     fs.rmSync(this.dir(id), { recursive: true, force: true });
+  }
+}
+
+// Snapshot the committed event log, including WAL pages, even while its viewport is open.
+// The log refers to immutable media by hash. Copy after the snapshot so every reference resolves.
+function copyDirectorStage(from, to) {
+  fs.mkdirSync(to);
+  const db = new DatabaseSync(path.join(from, 'events.db'), {readOnly: true});
+  try { db.prepare('VACUUM INTO ?').run(path.join(to, 'events.db')); }
+  finally { db.close(); }
+  fs.copyFileSync(path.join(from, 'project.json'), path.join(to, 'project.json'));
+  for (const part of ['assets', 'exports']) {
+    const source = path.join(from, part);
+    const destination = path.join(to, part);
+    if (fs.existsSync(source)) fs.cpSync(source, destination, {recursive: true, mode: fs.constants.COPYFILE_FICLONE});
+    else fs.mkdirSync(destination);
   }
 }
 

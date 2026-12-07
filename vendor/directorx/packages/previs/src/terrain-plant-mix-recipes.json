@@ -1,0 +1,24 @@
+{
+  "source": "https://www.cinemap.video/v/8cf146fc4a/app/procgen/_b/editor-inline-0-m2s45r6y.js",
+  "build": "8cf146fc4a",
+  "sourceSha256": "0d3c1c515d601dbd80d57d44df1f1d9477f2308cf79140cc75c6f570ebd162b5",
+  "recipes": {
+    "mix": [
+      { "kind": "tree", "weight": 0.45, "species": ["round", "oval", "conifer", "cherry"] },
+      { "kind": "shrub", "weight": 0.25, "form": ["cluster", "ball"] },
+      { "kind": "kit:flower_bed", "weight": 0.15 },
+      { "kind": "kit:grass_tuft", "weight": 0.15 }
+    ],
+    "broad": [{ "kind": "tree", "weight": 1, "species": ["round", "oval", "umbrella"] }],
+    "conifer": [{ "kind": "tree", "weight": 1, "species": ["conifer", "cypress"] }],
+    "blossom": [
+      { "kind": "tree", "weight": 0.8, "species": ["cherry"] },
+      { "kind": "kit:flower_bed", "weight": 0.2 }
+    ],
+    "shrub": [{ "kind": "shrub", "weight": 1, "form": ["cluster", "ball", "cone"] }],
+    "flowers": [
+      { "kind": "kit:flower_bed", "weight": 0.55 },
+      { "kind": "kit:grass_tuft", "weight": 0.45 }
+    ]
+  }
+}

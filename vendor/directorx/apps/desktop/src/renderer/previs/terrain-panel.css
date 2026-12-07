@@ -1,0 +1,47 @@
+.stage-terrain-panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; font-size: 12px; line-height: 1.5; container: terrain-panel / inline-size; }
+.stage-terrain-panel p { margin: 0; overflow-wrap: anywhere; }
+.stage-terrain-panel fieldset { display: flex; flex-direction: column; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.stage-terrain-panel fieldset:disabled { opacity: .55; }
+.stage-terrain-intro { display: flex; align-items: flex-start; gap: 6px; color: var(--text-2); }
+.stage-terrain-intro p { flex: 1; }
+.stage-terrain-intro .ib { width: 24px; height: 24px; flex: none; }
+.stage-terrain-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.stage-terrain-groups > button { min-width: 0; padding: 6px 3px; border-radius: 4px; overflow-wrap: anywhere; }
+@container terrain-panel (max-width: 220px) {
+  .stage-terrain-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.stage-terrain-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.stage-terrain-modes > button, .stage-terrain-materials > button { min-width: 0; padding: 6px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+.stage-terrain-panel button { font: inherit; color: inherit; }
+.stage-terrain-panel button[aria-pressed="true"] { background: var(--hover); box-shadow: inset 0 0 0 1px var(--text-3); }
+.stage-terrain-panel button:not(:disabled):hover { background: var(--hover); }
+.stage-terrain-panel button:focus-visible, .stage-terrain-panel select:focus-visible, .stage-terrain-panel input:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.stage-terrain-field { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.stage-terrain-field > span { min-width: 0; overflow-wrap: anywhere; }
+.stage-terrain-field input:not([type="color"]), .stage-terrain-field select { min-width: 0; max-width: 65%; padding: 5px 6px; background: var(--input); color: var(--text); border: 1px solid var(--line); border-radius: 4px; font: inherit; }
+.stage-terrain-field input[type="number"] { width: 76px; }
+.stage-terrain-field input[type="color"] { width: 76px; height: 28px; padding: 2px; background: var(--input); border: 1px solid var(--line); border-radius: 4px; }
+.stage-terrain-field select { flex: 1; }
+.stage-terrain-range { display: flex; flex-direction: column; gap: 5px; }
+.stage-terrain-range > input[type="range"] { width: 100%; margin: 0; accent-color: var(--text-2); }
+.stage-terrain-help { color: var(--text-2); }
+.stage-terrain-error { color: var(--text); white-space: pre-line; }
+.stage-terrain-create { display: flex; flex-direction: column; gap: 9px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
+.stage-terrain-create .btn, .stage-terrain-pick { align-self: flex-start; }
+.stage-terrain-materials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.stage-terrain-materials > button { display: flex; align-items: center; gap: 7px; text-align: left; }
+.stage-terrain-materials > button > span { display: block; width: 16px; height: 16px; flex: none; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--line); }
+.stage-terrain-panel h4 { margin: 0; }
+.stage-terrain-library { display: flex; flex-direction: column; gap: 7px; }
+.stage-terrain-library > input, .stage-terrain-library > select { box-sizing: border-box; width: 100%; padding: 6px 8px; font: inherit; color: var(--text); background: var(--input); border: 1px solid var(--line); border-radius: 4px; }
+.stage-terrain-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; max-height: 250px; overflow-y: auto; }
+.stage-terrain-cards > button { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 3px; min-width: 0; min-height: 32px; padding: 5px; border-radius: 4px; }
+.stage-terrain-cards img, .stage-terrain-swatch { width: 100%; height: 45px; border-radius: 3px; object-fit: contain; }
+.stage-terrain-cards > button > span { overflow-wrap: anywhere; }
+
+.stage-terrain-prefab-thumb { display: block; width: 63px; max-width: 100%; aspect-ratio: 112 / 82; background-repeat: no-repeat; }
+
+.stage-construction-kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.stage-path-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 100px), 1fr)); }
+.stage-path-cards img { height: 58px; background: #e3e1dd; }

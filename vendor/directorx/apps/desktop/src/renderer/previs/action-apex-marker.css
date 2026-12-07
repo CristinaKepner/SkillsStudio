@@ -1,0 +1,4 @@
+.stage-track-timeline .stage-bound-apex-marker { position: absolute; top: 2px; bottom: 2px; width: 1px; overflow: visible; background: currentColor; pointer-events: none; z-index: 4; transform: translateX(-.5px); }
+.stage-bound-apex-marker::before { content: ""; position: absolute; top: 0; left: -2px; width: 5px; height: 5px; background: currentColor; transform: rotate(45deg); }
+.stage-track-timeline button.stage-action-summary { position: absolute; bottom: 5px; height: 3px; min-height: 0; min-width: 2px; padding: 0; border: 0; border-radius: 2px; background: var(--character-color); color: var(--text); z-index: 3; }
+.stage-action-summary .stage-bound-apex-marker { top: -2px; bottom: -2px; }

@@ -1,0 +1,55 @@
+/* Keep the canvas header unchanged; the stage uses independent controls over the viewport. */
+.titlebar-project-tools,
+.titlebar-session-tools { display: contents; }
+
+.titlebar.titlebar-stage {
+  position: absolute;
+  inset: 12px 12px auto;
+  z-index: 24;
+  height: 36px;
+  padding: 0;
+  gap: 0;
+  background: transparent;
+  pointer-events: none;
+  -webkit-app-region: no-drag;
+}
+.titlebar-stage[data-platform="darwin"] { left: 88px; }
+.titlebar-stage .titlebar-project-tools,
+.titlebar-stage .titlebar-session-tools {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  pointer-events: none;
+}
+.titlebar-stage .spacer { pointer-events: none; -webkit-app-region: no-drag; }
+.titlebar-stage .vdiv { display: none; }
+.titlebar-stage button {
+  height: 36px;
+  flex: none;
+  pointer-events: auto;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text-2);
+  box-shadow: 0 2px 8px #0002;
+}
+.titlebar-stage button:hover,
+.titlebar-stage button[aria-expanded="true"],
+.titlebar-stage button.busy { background: var(--raised); color: var(--text); }
+.titlebar-stage button:disabled { color: var(--text-3); opacity: .65; cursor: default; }
+.titlebar-stage .project-name { gap: 8px; max-width: 164px; padding: 0 10px; }
+.titlebar-stage .project-name svg { flex: none; }
+.titlebar-stage .project-name-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.titlebar-stage .ib,
+.titlebar-stage .pill { width: 36px; padding: 0; justify-content: center; position: relative; }
+.titlebar-stage .ib > svg,
+.titlebar-stage .pill > svg { width: 18px; height: 18px; }
+.titlebar-stage .pill-count { position: absolute; top: -4px; right: -3px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; background: var(--text); color: var(--panel); font-size: 10px; line-height: 16px; text-align: center; }
+
+@media (max-width: 1000px) {
+  .titlebar-stage .project-name { max-width: 132px; }
+}
+@media (max-width: 760px) {
+  .titlebar-stage .project-name { width: 36px; padding: 0; justify-content: center; }
+  .titlebar-stage .project-name-label,
+  .titlebar-stage .project-name .muted { display: none; }
+}
