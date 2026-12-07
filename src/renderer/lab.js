@@ -67,7 +67,8 @@
   const camWord = (c) => CAM_WORDS.find((w) => String(c || '').includes(w)) || tr('运镜', 'move');
   const res = (p) => (p ? `sslab://res/${p}` : null);
   // Older projects stored previews/<id>.jpg only; its thumbnail sits at thumbs/<id>.webp.
-  const thumb = (pv) => (pv ? res(pv.thumb || String(pv.image || '').replace(/^previews\/(.+)\.(jpg|png)$/, 'thumbs/$1.webp')) : null);
+  const thumbPath = (p) => String(p || '').replace(/^previews\/(.+)\.(jpg|png)$/, 'thumbs/$1.webp');
+  const thumb = (pv) => (pv ? `sslab://pv/${pv.thumb || thumbPath(pv.image)}` : null);
   const ws = (p) => (p ? `sslab://ws/${p}?v=${Date.now() >> 14}` : null);
 
   const L = { id: localStorage.getItem('sslab.lab') || null, project: null, busy: {}, running: false, stage: null, shot: null, chatOpen: false, lastEvent: 0, ins: {}, recs: {}, recFilter: {}, redoHint: {}, trace: [], tab: 'chat', draft: '', live: null, job: null };
@@ -134,7 +135,7 @@
         h('div', { class: 'row center' },
           pills([15, 30, 60, 120], duration, (v) => { duration = v; S.state.labDuration = v; }, 'clock', (v) => (v >= 60 ? `${v / 60}m` : `${v}s`)),
           pills(['16:9', '9:16', '1:1'], ratio, (v) => { ratio = v; S.state.labRatio = v; }, 'frame', (v) => v)),
-        pending.length ? h('div', { class: 'tiles center' }, pending.map((x) => h('div', { class: 'tile sm' }, x.image ? h('img', { src: res(String(x.image).replace(/^previews\/(.+)\.(jpg|png)$/, 'thumbs/$1.webp')), alt: '' }) : h('div', { class: 'ph' }), h('small', {}, x.title)))) : null),
+        pending.length ? h('div', { class: 'tiles center' }, pending.map((x) => h('div', { class: 'tile sm' }, x.image ? h('img', { src: `sslab://pv/${thumbPath(x.image)}`, alt: '' }) : h('div', { class: 'ph' }), h('small', {}, x.title)))) : null),
       list.length ? h('div', { class: 'labgrid' }, list.map((x) => h('button', { class: 'labitem', onclick: () => { L.id = x.id; localStorage.setItem('sslab.lab', x.id); window.renderLab(S); } },
         x.poster ? h('img', { src: ws(x.poster), alt: '' }) : h('div', { class: 'ph' }, icon('film', 22)),
         h('b', {}, x.title || x.brief.slice(0, 18) || x.id),

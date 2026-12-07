@@ -68,7 +68,7 @@
 
   // Previews: grids use the small bundled thumbnail; the full still and the clip come through
   // sslab://pv/ (bundled, cached or fetched from the preview address) when a source exists.
-  const thumbOf = (pv) => (pv ? `sslab://res/${pv.thumb || String(pv.image || '').replace(/^previews\/(.+)\.(jpg|png)$/, 'thumbs/$1.webp')}` : null);
+  const thumbOf = (pv) => (pv ? `sslab://pv/${pv.thumb || String(pv.image || '').replace(/^previews\/(.+)\.(jpg|png)$/, 'thumbs/$1.webp')}` : null);
   const fullOf = (rel) => `sslab://pv/${rel}`;
   const canFull = () => !!(state.settings && state.settings.previewSource);
   window.sslabPreview = { thumbOf, fullOf, canFull };

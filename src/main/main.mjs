@@ -92,8 +92,8 @@ function registerProtocol() {
   });
 }
 
-// sslab://pv/previews/<id>.(jpg|mp4): full-size previews. The installers carry only small
-// thumbnails; full stills and clips come from the bundled folder when present (source runs),
+// sslab://pv/(previews|thumbs)/<id>.*: library previews. The installers carry none of them;
+// thumbnails, full stills and clips come from the bundled folders when present (source runs),
 // else a local cache, else the preview address (settings, or the build-time default), and are
 // cached on first view.
 const pvInflight = new Map();
@@ -119,7 +119,7 @@ async function previewManifest(url) {
 }
 
 async function servePreview(rel, req) {
-  if (!/^previews\/[A-Za-z0-9._-]+\.(jpg|png|webp|mp4)$/.test(rel)) return new Response('bad path', { status: 400 });
+  if (!/^(previews|thumbs)\/[A-Za-z0-9._-]+\.(jpg|png|webp|mp4)$/.test(rel)) return new Response('bad path', { status: 400 });
   const bundled = path.join(RESOURCES, rel);
   const cached = path.join(app.getPath('userData'), 'preview-cache', rel);
   const serve = (f) => net.fetch(pathToFileURL(f).toString(), { headers: req.headers });

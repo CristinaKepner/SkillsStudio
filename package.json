@@ -65,7 +65,9 @@
       "!node_modules/**/{README,CHANGELOG,HISTORY}.md",
       "!node_modules/**/{test,tests,docs,example,examples}/**",
       "!node_modules/ffmpeg-static/ffmpeg",
-      "!node_modules/ffmpeg-static/ffmpeg.exe"
+      "!node_modules/ffmpeg-static/ffmpeg.exe",
+      "!resources/thumbs/**",
+      "!node_modules/@anthropic-ai/sdk/**/*.js"
     ],
     "extraMetadata": {
       "main": "src/main/main.mjs"
@@ -116,7 +118,8 @@
       "shortcutName": "SkillsLab Studio",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
-      "artifactName": "SkillsLab-Studio-${version}-setup-${arch}.${ext}"
+      "artifactName": "SkillsLab-Studio-${version}-setup-${arch}.${ext}",
+      "differentialPackage": false
     },
     "compression": "maximum",
     "electronLanguages": [
