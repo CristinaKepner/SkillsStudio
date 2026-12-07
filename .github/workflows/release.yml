@@ -44,14 +44,25 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           if [ -n "$CSC_LINK" ]; then
-            npx electron-builder --mac dmg --${{ matrix.arch }} --publish never
+            npx electron-builder --mac dir --${{ matrix.arch }} --publish never
           else
             # Unset secrets arrive as empty strings; electron-builder then reads CSC_LINK="" as a
             # certificate path (the project folder) and fails with "not a file".
             unset CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID
-            CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac dmg --${{ matrix.arch }} --publish never -c.mac.identity=-
+            CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac dir --${{ matrix.arch }} --publish never -c.mac.identity=-
           fi
 
+      # The dmg is made here rather than by electron-builder, whose formats stop at bzip2: LZMA
+      # (ULMO, macOS 10.15+) is about a fifth smaller, which keeps it under 100 MB.
+      - name: Make the dmg (LZMA)
+        run: |
+          APP=$(ls -d dist/mac*/"SkillsLab Studio.app" | head -1)
+          DIR=$(dirname "$APP")
+          VER=$(node -p "require('./package.json').version")
+          ln -s /Applications "$DIR/Applications"
+          hdiutil create -volname "SkillsLab Studio" -srcfolder "$DIR" -ov -format ULMO "dist/SkillsLab-Studio-$VER-${{ matrix.arch }}.dmg"
+          rm "$DIR/Applications"
+          du -sh "$APP/Contents/Frameworks/"* "$APP/Contents/Resources/app.asar" | sort -h | tail -6
       - name: Inspect the bundle
         run: |
           APP=$(ls -d dist/mac*/"SkillsLab Studio.app" | head -1)
@@ -136,6 +147,7 @@ jobs:
           APP="dist/win-unpacked"
           test -f "$APP/SkillsLab Studio.exe"
           ls dist/*setup*.exe dist/*portable*.exe
+          du -sh "$APP"/* | sort -h | tail -8
           for f in dist/*setup*.exe dist/*portable*.exe; do s=$(stat -c%s "$f"); echo "$f $((s/1048576)) MB"; [ "$s" -lt 104857600 ] || { echo "::error::$f is over 100 MB"; exit 1; }; done
       # Run the packaged app's self test: the scout driver on a local fixture page and the media
       # pipeline with the bundled ffmpeg. Results are read from report.json, not stdout.

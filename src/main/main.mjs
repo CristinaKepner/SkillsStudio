@@ -97,6 +97,27 @@ function registerProtocol() {
 // else a local cache, else the preview address (settings, or the build-time default), and are
 // cached on first view.
 const pvInflight = new Map();
+// A private bucket publishes a manifest of presigned links (scripts/publish-previews.mjs --presign);
+// the preview address is then the manifest's own presigned URL.
+let pvManifest = null;
+async function previewManifest(url) {
+  if (pvManifest && pvManifest.url === url && Date.now() - pvManifest.at < 6 * 3600e3) return pvManifest.files;
+  const disk = path.join(app.getPath('userData'), 'preview-cache', 'manifest.json');
+  try {
+    const r = await net.fetch(url);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const m = await r.json();
+    fs.mkdirSync(path.dirname(disk), { recursive: true });
+    fs.writeFileSync(disk, JSON.stringify({ url, m }));
+    pvManifest = { url, at: Date.now(), files: m.files || {} };
+  } catch (e) {
+    // Offline: the last manifest still points at links that may work.
+    try { const d = JSON.parse(fs.readFileSync(disk, 'utf8')); if (d.url === url) pvManifest = { url, at: Date.now() - 5 * 3600e3, files: d.m.files || {} }; } catch {}
+    if (!pvManifest) throw e;
+  }
+  return pvManifest.files;
+}
+
 async function servePreview(rel, req) {
   if (!/^previews\/[A-Za-z0-9._-]+\.(jpg|png|webp|mp4)$/.test(rel)) return new Response('bad path', { status: 400 });
   const bundled = path.join(RESOURCES, rel);
@@ -108,7 +129,9 @@ async function servePreview(rel, req) {
   if (!/^https:\/\//.test(base)) return new Response('no preview source', { status: 404 });
   if (!pvInflight.has(rel)) {
     pvInflight.set(rel, (async () => {
-      const r = await net.fetch(`${base}/${rel}`);
+      const url = /\/manifest\.json(\?|$)/.test(base) ? (await previewManifest(base))[rel] : `${base}/${rel}`;
+      if (!url) throw new Error('not in manifest');
+      const r = await net.fetch(url);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const buf = Buffer.from(await r.arrayBuffer());
       fs.mkdirSync(path.dirname(cached), { recursive: true });
