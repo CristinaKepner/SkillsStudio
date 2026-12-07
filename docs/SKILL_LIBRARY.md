@@ -65,3 +65,19 @@ Providers: `settings.provider` is `gateway` (an OpenAI-compatible gateway such a
 ## My director (personal agent)
 
 Signals come only from the Lab: ledger items the user puts in force, answers to the agent's questions, skills added to a recipe, clip QA issues, refused first frames, finished films. A signal is first an observation. It becomes memory when it shows up in a second experiment (evidence counts experiments, not mentions), or when reflection keeps it. Reflection runs every 8 turns and after a film: the chat model rewrites taste (≤ 12) and lessons (≤ 8) from the observations, merging and generalising, and drops one-off details. Weight halves every 30 days without a new sighting. Forgotten items are remembered as forgotten and never relearned. The digest (taste, lessons, go-to skills) goes into the agent's and the planner's prompts, marked as overridable by the current brief, and recommendations rank go-to skills and taste matches higher.
+
+## What the installers carry, and what comes from OSS
+
+The installers stay under 100 MB, so some of the library lives on OSS and is fetched on demand
+and cached in the app's data folder:
+
+| Kept in the installer | On OSS (`scripts/publish-previews.mjs`) |
+|---|---|
+| `catalog.json`, every skill's text | `previews/` full stills and clips, `thumbs/` 400 px WebP thumbnails |
+| template-engine skills' SKILL.md and examples | `skills-data/<name>.zip`: their `templates/` cards, fetched on install or copy |
+
+After rebuilding the library, publish with `node scripts/publish-previews.mjs --presign` (the bucket
+is private; this writes a manifest of presigned links). The repository variable `SSLAB_PREVIEW_URL`
+holds the manifest's presigned URL and is written into `resources/defaults.json` at build time;
+re-running the script keeps that URL valid because the manifest key does not change. ffmpeg is not
+packaged either: the app downloads the static build the first time it needs one.
