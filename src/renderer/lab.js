@@ -58,6 +58,10 @@
 
   const STAGES = [['director', '导演', 'Direct'], ['shots', '分镜', 'Shots'], ['camera', '运镜', 'Camera'], ['lighting', '光效', 'Light'], ['sound', '声音', 'Sound'], ['generate', '生成', 'Make'], ['edit', '剪辑', 'Cut']];
   const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题材', '表演', '转场'];
+  const ROLE_EN = { 结构: 'structure', 运镜: 'camera', 光效: 'light', 声音: 'sound', 风格: 'look', 节奏: 'pacing', 题材: 'genre', 表演: 'acting', 转场: 'transitions' };
+  const roleName = (r) => tr(r, ROLE_EN[r] || r);
+  const WHY_EN = { 补这一环: 'fills the gap', 配方同款: 'like recipe', 我常用: 'I use it', 同题材: 'same subject', 我的: 'mine', 合你口味: 'my taste', 这一环: 'this station' };
+  const whyName = (w) => tr(w, WHY_EN[w] || w);
   const ROLE_CH = { 结构: '构', 运镜: '镜', 光效: '光', 声音: '声', 风格: '风', 节奏: '节', 题材: '题', 表演: '演', 转场: '转' };
   const CAM_WORDS = ['一镜到底', '环绕', '推', '拉', '摇', '移', '跟', '升', '降', '航拍', '手持', '甩', '变焦', '俯', '仰', '固定'];
   const camWord = (c) => CAM_WORDS.find((w) => String(c || '').includes(w)) || tr('运镜', 'move');
@@ -168,7 +172,7 @@
     return h('div', { class: 'tiles' },
       (p.ingredients || []).map((i) => h('div', { class: 'tile' },
         i.preview?.image ? h('img', { src: res(i.preview.image), alt: '' }) : h('div', { class: 'ph' }, icon(i.kind === 'video' ? 'video' : 'lib', 22)),
-        h('button', { class: 'role', title: tr(`借${i.role}（点一下换）`, `borrows ${i.role} (click to change)`), onclick: () => cycle(i) }, ROLE_CH[i.role] || '·'),
+        h('button', { class: 'role', title: tr(`借${i.role}（点一下换）`, `borrows ${roleName(i.role)} (click to change)`), onclick: () => cycle(i) }, tr(ROLE_CH[i.role] || '·', (ROLE_EN[i.role] || '·').slice(0, 1).toUpperCase())),
         h('button', { class: 'rm', 'aria-label': tr('移除', 'Remove'), onclick: () => guard(async () => { await api['lab:removeIngredient'](p.id, i.id); window.renderLab(S); }) }, icon('x', 12)),
         h('small', { title: i.title }, i.title))),
       h('button', { class: 'tile add', title: tr('从技能库加', 'From library'), 'aria-label': tr('从技能库加', 'From library'), onclick: () => openPicker(S, p) }, icon('plus', 24)),
@@ -219,7 +223,7 @@
     const lastDone = states.lastIndexOf('done');
     return h('nav', { class: 'pipe', 'aria-label': tr('管线', 'Pipeline') },
       h('div', { class: 'rail' }), h('div', { class: 'rail fill', style: `width:calc((100% - 80px) * ${Math.max(0, lastDone) / (STAGES.length - 1)})` }),
-      STAGES.map(([id, zh, en], i) => h('button', { class: `node ${states[i]} ${L.stage === id ? 'sel' : ''}`, 'aria-pressed': String(L.stage === id), title: L.ins[id]?.text || '', onclick: () => { L.stage = L.stage === id ? null : id; window.renderLab(S); } },
+      STAGES.map(([id, zh, en], i) => h('button', { class: `node ${states[i]} ${L.stage === id ? 'sel' : ''}`, 'aria-pressed': String(L.stage === id), title: L.ins[id] ? tr(L.ins[id].text, L.ins[id].en || L.ins[id].text) : '', onclick: () => { L.stage = L.stage === id ? null : id; window.renderLab(S); } },
         h('span', { class: 'dot' }, icon(id, 20)), L.ins[id] ? h('span', { class: 'ndot', 'aria-label': tr('有建议', 'Has a tip') }) : null, h('small', {}, tr(zh, en)))));
   }
 
@@ -296,7 +300,7 @@
       h('div', { class: 'sphead' }, icon(st, 20), h('b', {}, tr(zh, en)), sub ? h('small', { class: 'muted' }, sub) : null, h('div', { class: 'grow' }), actions,
         h('button', { class: 'iconbtn ghostbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.stage = null; window.renderLab(S); } }, icon('x', 15))),
       stageStrip(S, p, st),
-      ins ? h('div', { class: 'spins' }, h('span', { class: 'botmini', html: botSvg('talk', 22) }), h('span', {}, ins.text)) : null,
+      ins ? h('div', { class: 'spins' }, h('span', { class: 'botmini', html: botSvg('talk', 22) }), h('span', {}, tr(ins.text, ins.en || ins.text))) : null,
       recBlock(S, p, st));
   }
 
@@ -320,7 +324,7 @@
           avail.length > 1 ? avail.map(([k, label]) => h('button', { class: `fchip ${f === k ? 'on' : ''}`, 'aria-pressed': String(f === k), onclick: () => { L.recFilter[st] = k; draw(data); } }, label)) : null),
         items.length ? h('div', { class: 'recgrid' }, items.map((x) => h('div', { class: `rec ${added.has(x.id) ? 'in' : ''}`, title: x.blurb },
           h('div', { class: 'recpic' }, x.preview?.image ? h('img', { src: res(x.preview.image), alt: '', loading: 'lazy' }) : h('div', { class: 'ph' }, icon(st, 22)),
-            h('span', { class: 'why' }, x.why), x.preview?.video ? h('span', { class: 'pm' }, icon('play', 10)) : null),
+            h('span', { class: 'why' }, whyName(x.why)), x.preview?.video ? h('span', { class: 'pm' }, icon('play', 10)) : null),
           h('div', { class: 'recrow' }, h('b', {}, x.title),
             added.has(x.id) ? h('span', { class: 'iconbtn sm okbtn', 'aria-label': tr('已加入', 'Added') }, icon('check', 14))
               : h('button', { class: 'iconbtn sm dark', 'aria-label': tr(`用在这一环：${x.title}`, `Use here: ${x.title}`), title: tr('用在这一环', 'Use here'), onclick: () => guard(async () => {
@@ -488,7 +492,7 @@
         (d.characters || []).map((c) => h('span', { class: 'who', title: `${c.name}：${c.look}` }, h('i', {}, String(c.name || '?').slice(0, 1)), full ? c.name : null)),
         (d.settings || []).map((x) => h('span', { class: 'where', title: `${x.name}：${x.look}` }, icon('frame', 12), full ? x.name : null))) : null,
       (p.ingredients || []).length ? h('div', { class: 'contrib' }, (p.ingredients || []).slice(0, 4).map((i) => h('span', { title: i.title },
-        i.preview?.image ? h('img', { src: res(i.preview.image), alt: '' }) : h('span', { class: 'phs' }), `${tr('借', 'borrows ')}${i.role}`))) : null,
+        i.preview?.image ? h('img', { src: res(i.preview.image), alt: '' }) : h('span', { class: 'phs' }), tr(`借${i.role}`, `borrows ${roleName(i.role)}`)))) : null,
       d.notes ? h('details', { class: 'notes', open: !!full }, h('summary', {}, tr('配方怎么用的', 'How the recipe is used')), h('p', {}, d.notes)) : null,
       full ? h('div', { class: 'shotlist' }, shots.map((s, i) => h('button', { class: 'srow', onclick: () => { L.shot = i; window.renderLab(S); } },
         h('i', {}, String(s.n).padStart(2, '0')), h('span', { class: 'mono' }, `${s.seconds}s`), h('span', {}, s.shot_size || ''), h('span', { class: 'grow', title: s.what }, s.what),

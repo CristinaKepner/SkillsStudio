@@ -581,7 +581,7 @@ dialog.picker input[type=search] { flex: 1; height: 42px; border-radius: 21px; }
 .tr.done .tdot { background: var(--ok); }
 .tr.failed .tdot { background: var(--err); }
 .tr.running .tdot { background: #FF5A36; animation: blink 1s infinite; }
-.tr b { flex: none; width: 56px; font-weight: 600; }
+.tr b { flex: none; min-width: 56px; font-weight: 600; white-space: nowrap; }
 .tr .tdet { flex: 1; min-width: 0; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tr.running .tdet { color: #B33A1E; }
 .tr small { flex: none; color: var(--faint); font-family: var(--mono); font-size: 11px; }
