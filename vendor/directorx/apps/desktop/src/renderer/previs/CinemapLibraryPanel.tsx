@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { FolderOpen, Plus, RefreshCw, Search } from "lucide-react";
+import * as Tabs from "@radix-ui/react-tabs";
 import type { CanvasView } from "@dx/contracts";
 import type { SceneDocument, StageDocument } from "@dx/previs";
 import type { CinemapCatalog, CinemapEntry, CinemapProgress } from "../../shared/cinemap";
 import { dx } from "../bridge";
 import { useStore } from "../store";
+import { LibraryCard, LibraryToolbar, libraryPageSize } from "./AssetLibraryCards";
 import { CloudAssetPanel } from "./CloudAssetPanel";
 import "./cinemap-library.css";
 
@@ -18,14 +19,33 @@ type Props = {
   onImported: (sceneId: string, warnings: string[]) => void;
 };
 
-/** Built-in presets work offline; the optional archive exposes the rest of the captured catalog. */
-export function CinemapLibraryPanel({ scene, nodeId, disabled, tr, onBusy, onImported, onPlaced }: Props) {
+export function CinemapLibraryPanel(props: Props) {
+  const { scene, nodeId, disabled, tr, onPlaced } = props;
+  const [busy, setBusy] = useState(false);
+  const [visitedScenes, setVisitedScenes] = useState(false);
+  const onBusy = (value: boolean) => { setBusy(value); props.onBusy(value); };
+  return <Tabs.Root defaultValue="objects" onValueChange={value => { if (value === "scenes") setVisitedScenes(true); }}
+    className="stage-cinemap-library" data-testid="stage-cinemap-library" aria-label={tr("资产库", "Asset library")}>
+    <Tabs.List className="stage-library-tabs" aria-label={tr("资产类别", "Asset groups")}>
+      <Tabs.Trigger value="objects" disabled={busy}>{tr("对象", "Objects")}</Tabs.Trigger>
+      <Tabs.Trigger value="scenes" disabled={busy}>{tr("场景", "Scenes")}</Tabs.Trigger>
+    </Tabs.List>
+    <Tabs.Content value="objects" forceMount className="stage-library-panel">
+      <CloudAssetPanel key={nodeId + "/" + scene.sceneId} nodeId={nodeId} sceneId={scene.sceneId}
+        disabled={disabled} tr={tr} onBusy={onBusy} onPlaced={onPlaced} />
+    </Tabs.Content>
+    <Tabs.Content value="scenes" forceMount className="stage-library-panel">
+      {visitedScenes && <CloudScenePanel {...props} onBusy={onBusy} />}
+    </Tabs.Content>
+  </Tabs.Root>;
+}
+
+function CloudScenePanel({ scene, nodeId, disabled, tr, onBusy, onImported }: Props) {
   const [catalog, setCatalog] = useState<CinemapCatalog | null>(null);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
-  const [source, setSource] = useState<"builtin" | "archive" | "cloud">("builtin");
   const [kind, setKind] = useState("");
-  const [availableOnly, setAvailableOnly] = useState(true);
+  const [page, setPage] = useState(0);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<CinemapProgress | null>(null);
   const [message, setMessage] = useState("");
@@ -34,11 +54,11 @@ export function CinemapLibraryPanel({ scene, nodeId, disabled, tr, onBusy, onImp
   const mounted = useRef(true);
   const loadId = useRef(0);
 
-  const load = async (choose = false) => {
+  const load = async () => {
     const id = ++loadId.current;
-    setLoading(true); setMessage(""); setFailed(false);
+    setLoading(true); setCatalog(null); setMessage(""); setFailed(false);
     try {
-      const next = await (choose ? dx().cinemap.chooseArchive() : dx().cinemap.catalog());
+      const next = await dx().cinemap.catalog();
       if (mounted.current && id === loadId.current && next) setCatalog(next);
     } catch (error) {
       if (mounted.current && id === loadId.current) { setMessage(String(error)); setFailed(true); }
@@ -53,17 +73,32 @@ export function CinemapLibraryPanel({ scene, nodeId, disabled, tr, onBusy, onImp
     return () => { mounted.current = false; loadId.current++; off(); };
   }, []);
 
+  const available = useMemo(() => (catalog?.entries ?? []).filter(entry => entry.libraryOrigin === "cloud" && entry.importable), [catalog]);
   const entries = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
-    return (catalog?.entries ?? []).filter(entry => (entry.source ?? "archive") === source && (!availableOnly || entry.importable) && (!kind || entry.kind === kind) &&
-      (!query || `${entry.name} ${entry.nameEn} ${entry.id} ${entry.description}`.toLocaleLowerCase().includes(query)));
-  }, [catalog, search, kind, availableOnly, source]);
-  const kinds = [...new Set(catalog?.entries.filter(entry => (entry.source ?? "archive") === source).map(entry => entry.kind) ?? [])];
+    return available.filter(entry => (!kind || entry.kind === kind) &&
+      (!query || [entry.name, entry.nameEn, entry.id, entry.description].join(" ").toLocaleLowerCase().includes(query)));
+  }, [available, search, kind]);
+  const kinds = [...new Set(available.map(entry => entry.kind))];
   const kindName = (value: string) => ({
     landscape: tr("自然地形", "Landscape"), city: tr("城市", "City"), interior: tr("室内", "Interior"),
     "film-exterior": tr("影视场景", "Film set"), "saved-world": tr("完整场景", "Saved world"),
     "western-world": tr("西部片场", "Western set"),
   })[value] ?? value;
+
+  const scopeName = (scope: string) => tr(scope, ({
+    "完整静态场景": "Full static scene", "地形与已捕获布置": "Terrain and captured layout",
+    "原始场景静态重建": "Static scene reconstruction", "归档布局与原生散布复原": "Archived layout and scatter",
+    "可编辑地形": "Editable terrain", "原导出与目录复原": "Rebuilt from export and catalog",
+  })[scope] ?? scope);
+  const limitation = (text: string) => tr(text, text.split("。").filter(Boolean).map(part => {
+    const scatter = /^原归档缺少 (\d+) 处地表散布$/.exec(part);
+    if (scatter) return `Ground scatter missing at ${scatter[1]} sites`;
+    const objects = /^原归档缺少 (\d+) 个源对象$/.exec(part);
+    if (objects) return `${objects[1]} source objects missing`;
+    if (part.startsWith("铁路泵杆手摇车")) return "The handcar and cable ferry use matching catalog presets at their original positions, orientations and heights";
+    return part;
+  }).join(". "));
 
   const importScene = async (entry: CinemapEntry) => {
     if (busy || disabled || activeImport.current || !entry.importable) return;
@@ -78,7 +113,7 @@ export function CinemapLibraryPanel({ scene, nodeId, disabled, tr, onBusy, onImp
     try {
       const result = await dx().cinemap.importScene({
         projectId: view.projectId, branchId: view.branchId, expectedHead: view.head,
-        nodeId, sceneId: currentScene.sceneId, expectedSceneRevision: currentScene.revision, templateId: entry.id, source: entry.source ?? "archive",
+        nodeId, sceneId: currentScene.sceneId, expectedSceneRevision: currentScene.revision, templateId: entry.id, source: "builtin",
       });
       const warnings = result.warnings.map(warning => warning.startsWith("Original height samples")
         ? tr("已保留地形和水面；原站纹理、微地形及动态波浪尚未复现。", warning)
@@ -108,54 +143,27 @@ export function CinemapLibraryPanel({ scene, nodeId, disabled, tr, onBusy, onImp
     }
   };
 
-  const locked = busy || disabled || loading;
-  const sourceError = source === "builtin" ? catalog?.builtinError : catalog?.error;
-  return <section className="stage-cinemap-library" data-testid="stage-cinemap-library" aria-label={tr("Cinemap 场景库", "Cinemap scene library")} aria-busy={loading || busy}>
-    <div className="stage-cinemap-source">
-      <select aria-label={tr("场景来源", "Scene source")} value={source} disabled={busy}
-        onChange={event => { setSource(event.target.value as "builtin" | "archive" | "cloud"); setKind(""); setSearch(""); }}>
-        <option value="builtin">{tr("内置场景", "Built-in scenes")}</option>
-        <option value="cloud">{tr("云资产", "Cloud assets")}</option>
-        <option value="archive">{tr("本地归档", "Local archive")}</option>
-      </select>
-      {source !== "cloud" && <button className="ib" type="button" disabled={locked} onClick={() => void load()} aria-label={tr("刷新场景库", "Refresh scenes")} title={tr("刷新场景库", "Refresh scenes")}><RefreshCw size={14} /></button>}
-      {source === "archive" && <button className="ib" type="button" disabled={locked} onClick={() => void load(true)} aria-label={tr("选择场景归档目录", "Choose scene archive")} title={catalog?.path ?? tr("选择场景归档目录", "Choose scene archive")}><FolderOpen size={15} /></button>}
-    </div>
-    {source === "cloud" ? <CloudAssetPanel key={nodeId + "/" + scene.sceneId} nodeId={nodeId} sceneId={scene.sceneId} disabled={disabled} tr={tr}
-      onBusy={value => { setBusy(value); onBusy(value); }} onPlaced={onPlaced} /> : <>
-    <p className="stage-cinemap-hint">{tr("导入为新场次，保留现有场景。", "Import into a new scene and keep your current work.")}</p>
-    <label className="stage-cinemap-search"><Search size={14} aria-hidden="true" /><input
-      aria-label={tr("搜索场景", "Search scenes")} placeholder={tr("搜索场景", "Search scenes")}
-      value={search} onChange={event => setSearch(event.target.value)} disabled={busy} /></label>
-    <div className="stage-cinemap-filters">
-      <select aria-label={tr("场景分类", "Scene category")} value={kind} onChange={event => setKind(event.target.value)} disabled={busy}>
-        <option value="">{tr("全部类型", "All types")}</option>
-        {kinds.map(value => <option key={value} value={value}>{kindName(value)}</option>)}
-      </select>
-      {source === "archive" && <label><input type="checkbox" checked={availableOnly} onChange={event => setAvailableOnly(event.target.checked)} disabled={busy} />{tr("仅可导入", "Available")}</label>}
-    </div>
-    {loading && <p className="stage-cinemap-message" role="status">{tr("读取本地场景库…", "Loading local scenes…")}</p>}
-    {sourceError && <p className="stage-cinemap-message" role="alert">{sourceError}</p>}
-    {source === "archive" && !catalog?.path && !loading && <button className="btn secondary sm" disabled={busy} onClick={() => void load(true)}><FolderOpen size={14} />{tr("选择归档目录", "Choose archive folder")}</button>}
-    {progress && <div className="stage-cinemap-progress" role="status" aria-live="polite">
+  return <>
+    <LibraryToolbar group="scenes" tr={tr} query={search} kind={kind} page={page}
+      total={catalog ? entries.length : undefined} kinds={kinds.map(value => [value, kindName(value)])}
+      onQuery={value => { setSearch(value); setPage(0); }} onKind={value => { setKind(value); setPage(0); }}
+      onPage={setPage} onRefresh={() => { setPage(0); void load(); }} disabled={busy} />
+    {loading && <p role="status">{tr("正在读取云端场景…", "Loading cloud scenes…")}</p>}
+    {progress && <div className="stage-cinemap-progress" role="status">
       <span>{progress.message}</span>
       <progress aria-label={tr("导入进度", "Import progress")} max={progress.total ?? 1}
         value={progress.total && progress.current !== undefined ? progress.current : undefined} />
     </div>}
-    {message && <p className="stage-cinemap-message" role={failed ? "alert" : "status"}>{message}</p>}
-    {!loading && !sourceError && !entries.length && <p className="stage-cinemap-message">{tr("没有符合条件的场景。", "No matching scenes.")}</p>}
-    <ul className="stage-cinemap-list" aria-label={source === "builtin" ? tr("内置场景", "Built-in scenes") : tr("已归档场景", "Archived scenes")}>
-      {entries.map(entry => <li key={entry.id} data-template-id={entry.id}>
-        <div className="stage-cinemap-entry">
-          <strong>{tr(entry.name, entry.nameEn || entry.name)}</strong>
-          <button className="ib" type="button" disabled={locked || !entry.importable}
-            data-testid={`cinemap-import-${entry.id}`} aria-label={tr(`导入「${entry.name}」为新场次`, `Import “${entry.nameEn || entry.name}” into a new scene`)}
-            title={entry.reason ?? tr("导入新场次", "Import into a new scene")} onClick={() => void importScene(entry)}><Plus size={16} /></button>
-        </div>
-        {entry.description && <p className="stage-cinemap-description" title={entry.description}>{entry.description}</p>}
-        {!entry.importable && <p className="stage-cinemap-unavailable">{entry.reason || tr("场景资源尚不完整", "Scene resources are incomplete")}</p>}
-      </li>)}
-    </ul>
-    </>}
-  </section>;
+    {message && <p role={failed ? "alert" : "status"}>{message}</p>}
+    {catalog && !entries.length && <p role="status">{available.length
+      ? tr("没有找到匹配的场景。", "No matching scenes.")
+      : tr("暂无可导入的云端场景。", "No cloud scenes are available to import.")}</p>}
+    {entries.length > 0 && <ul className="stage-library-grid" aria-label={tr("云端场景", "Cloud scenes")}>
+      {entries.slice(page * libraryPageSize, (page + 1) * libraryPageSize).map(entry => <LibraryCard key={entry.id}
+        group="scenes" tr={tr} id={entry.id} name={tr(entry.name, entry.nameEn || entry.name)} caption={entry.scope ? scopeName(entry.scope) : kindName(entry.kind)}
+        note={entry.limitations ? limitation(entry.limitations) : undefined}
+        action={tr(`导入「${entry.name}」为新场次`, `Import “${entry.nameEn || entry.name}” into a new scene`)}
+        disabled={disabled || busy} onAdd={() => void importScene(entry)} />)}
+    </ul>}
+  </>;
 }

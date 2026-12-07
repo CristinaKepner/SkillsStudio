@@ -14,7 +14,7 @@
 import { execFileSync } from "node:child_process";
 import { build, context } from "esbuild";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
@@ -47,19 +47,14 @@ cpSync(join(app, "licenses/onnxruntime-ThirdPartyNotices.txt"), join(out, "node_
 for (const target of ["darwin/arm64", "darwin/x64", "win32/x64"])
   if (!existsSync(join(out, "node_modules/onnxruntime-node/bin/napi-v6", target, "onnxruntime_binding.node")))
     throw new Error(`Missing ONNX CPU runtime for ${target}; preserve the supported desktop targets when updating it.`);
-// Preconverted scenes are data resources, independent of the optional developer archive.
-// DX_BUILD_OUT also stages this folder for the packaged application.
-const cinemapAssets = join(app, "assets/cinemap");
-if (existsSync(cinemapAssets)) {
-  const destination = resolve(out, "cinemap");
-  if (dirname(destination) !== resolve(out)) throw new Error("Cinemap output must be inside the build directory");
-  rmSync(destination, { recursive: true, force: true });
-  cpSync(cinemapAssets, destination, { recursive: true });
-}
+// Remove payloads left by older incremental builds. The working asset library lives in OSS.
+rmSync(join(out, "cinemap"), { recursive: true, force: true });
 
 cpSync(join(root, "packages/previs/skills/reference-film-staging"), join(out, "skills/reference-film-staging"), { recursive: true });
 cpSync(join(app, "src/renderer/previs/assets/l2-mannequin.glb"), join(out, "l2-mannequin.glb"));
 mkdirSync(join(out, "licenses"), { recursive: true });
+for (const [dependency, license] of [["pngjs", "LICENSE"], ["meshoptimizer", "LICENSE.md"]])
+  cpSync(join(nativePackageRoot(dependency), license), join(out, "licenses", dependency + "-LICENSE.txt"));
 cpSync(join(nativePackageRoot("three-mesh-bvh"), "LICENSE"), join(out, "licenses", "three-mesh-bvh-LICENSE.txt"));
 cpSync(join(app, "THIRD_PARTY_NOTICES.md"), join(out, "licenses", "DirectorX-notices.md"));
 for (const name of ["big-shoulders", "instrument-sans", "jetbrains-mono"])
@@ -81,7 +76,8 @@ const targets = [
 ];
 if (existsSync(join(app, "src/main/main.ts"))) {
   targets.push(
-    { entryPoints: [join(app, "src/main/main.ts")], outfile: join(out, "main.cjs"), format: "cjs", external: ["electron"] },
+    { entryPoints: [join(app, "src/main/main.ts")], outfile: join(out, "editor-runtime.cjs"), format: "cjs", external: ["electron"] },
+    { entryPoints: [join(app, "src/main/standalone.cjs")], outfile: join(out, "main.cjs"), format: "cjs", external: ["./editor-runtime.cjs"] },
     { entryPoints: [join(app, "src/preload/preload.ts")], outfile: join(out, "preload.cjs"), format: "cjs", external: ["electron"] },
     { entryPoints: [join(app, "src/preload/previs-render.ts")], outfile: join(out, "previs-render-preload.cjs"), format: "cjs", external: ["electron"] },
     { entryPoints: [join(app, "src/main/core-host.ts")], outfile: join(out, "core-host.cjs"), format: "cjs", external: ["electron"] },

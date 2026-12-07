@@ -103,7 +103,7 @@ function Workspace() {
   return (
     <DirectorWorkspaceRuntime>
     <div className={`app ${stageFocus ? "stage-workspace-app" : ""} ${stageFocus && stageDirectorOpen ? "stage-director-open" : ""}`}>
-      <TitleBar stageDirector={stageFocus ? { open: stageDirectorOpen, toggle: () => setStageDirectorOpen(value => !value) } : undefined} />
+      <TitleBar tutorialActive={tutorialActive} stageDirector={stageFocus ? { open: stageDirectorOpen, toggle: () => setStageDirectorOpen(value => !value) } : undefined} />
       <div className={`body ${stageFocus ? "stage-workspace-body" : ""} ${stageFocus && stageDirectorOpen ? "stage-director-open" : ""}`}>
         {!stageFocus && <Drawer open={libraryOpen} side="left" width={LIBRARY_W}>
           <Library />

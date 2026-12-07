@@ -34,11 +34,14 @@ if (process.env.SKILLSLAB_PROXY) {
 }
 if (process.env.SKILLSLAB_USER_DATA) app.setPath('userData', process.env.SKILLSLAB_USER_DATA);
 
+app.commandLine.appendSwitch('force_high_performance_gpu');
 protocol.registerSchemesAsPrivileged([
+  { scheme: 'dx-asset', privileges: { standard:true, secure:true, supportFetchAPI:true, stream:true, corsEnabled:true } },
   { scheme: 'sslab', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, corsEnabled: false } },
 ]);
 
 let win = null;
+let ensureDirectorX;
 let settings;
 let store;
 let browser;
@@ -383,6 +386,7 @@ function pipelineSteps(c) {
 function handle(name, fn) {
   ipcMain.handle(name, async (_e, ...args) => {
     try {
+      if (!win || _e.sender !== win.webContents || _e.senderFrame !== win.webContents.mainFrame) throw new Error("Lab window required");
       return { ok: true, data: await fn(...args) };
     } catch (err) {
       return { ok: false, error: String(err && err.message ? err.message : err) };
@@ -413,10 +417,10 @@ function registerIpc() {
     settings.setMediaKey(String(key || '').trim());
     return settings.public();
   });
-  handle('settings:set', (patch) => {
+  handle('settings:set', async (patch) => {
     const before = settings.get('workspace');
     const r = settings.set(patch);
-    if (r.workspace !== before) store = new Store(r.workspace);
+    if (r.workspace !== before) { await ensureDirectorX?.closeAll(); store = new Store(r.workspace); }
     return r;
   });
   handle('settings:setKey', (key) => {
@@ -906,7 +910,7 @@ app.whenReady().then(() => {
   browser = new ScoutBrowser({ allowedHosts: () => settings.allowedHosts(), confirm, onEvent: (e) => emit({ ...e, scope: 'scout' }) });
   registerProtocol();
   registerIpc();
-  const ensureDirectorX = createDirectorXRuntime(settings);
+  ensureDirectorX = createDirectorXRuntime(settings, { window: () => win, onReturn: projectId => emit({type:'directorx:returned', projectId}) });
   handle('lab:openDirectorX', async id => { await ensureDirectorX(id, {focus:true}); return {open:true}; });
   registerLab({
     ensureDirectorX,
@@ -929,13 +933,20 @@ app.whenReady().then(() => {
   setTimeout(() => {
     try { classifyMine(mineEntries(store.skillsRoot()).filter((e) => e.classified === 'none' || e.classified === 'guess').map((e) => e.name)); } catch {}
   }, 4000);
-  if (process.env.SKILLSLAB_SELFTEST) import(pathToFileURL(process.env.SKILLSLAB_SELFTEST).href).then((m) => m.selftest({ win, browser, settings, store, emit, client, stepAnalyze, stepReverse, tools })).catch((e) => {
+  if (process.env.SKILLSLAB_SELFTEST) import(pathToFileURL(process.env.SKILLSLAB_SELFTEST).href).then((m) => m.selftest({ win, browser, settings, store, ensureDirectorX, emit, client, stepAnalyze, stepReverse, tools })).catch((e) => {
     console.error('SELFTEST FAILED', e);
     app.exit(1);
   });
   app.on('activate', () => {
     if (!BrowserWindow.getAllWindows().length) createWindow();
   });
+});
+
+let readyToQuit = false;
+app.on('before-quit', (event) => {
+  if (readyToQuit || !ensureDirectorX) return;
+  event.preventDefault();
+  ensureDirectorX.closeAll().finally(() => { readyToQuit = true; app.quit(); });
 });
 
 app.on('window-all-closed', () => {

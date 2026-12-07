@@ -45,7 +45,7 @@ export async function handleRpc(core: Core, actor: ActorContext, method: string,
     case "dispatch":
       return core.dispatch(params["command"], actor);
     case "read":
-      return core.read(params["query"] as Parameters<Core["read"]>[0]);
+      return core.readForClient(params["query"] as Parameters<Core["read"]>[0]);
     case "approval.request":
       return core.requestApproval(
         String(params["quoteId"]),

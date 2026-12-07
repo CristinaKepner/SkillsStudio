@@ -11,7 +11,13 @@ import type { ReplanDraft, ReplanQuery, ReplanStart } from "../shared/motion-rep
 
 /** The preload's API (src/preload/preload.ts), as the renderer sees it. */
 export interface DxBridge {
-  studio: { focus(selection: { branchId: string; nodeId: string; sceneId: string; allowPropModeling?: boolean } | null): Promise<void>; onGrantConsumed(fn: () => void): () => void };
+  studio: {
+    focus(selection: { branchId: string; nodeId: string; sceneId: string; allowPropModeling?: boolean } | null): Promise<void>;
+    returnToLab(): Promise<void>;
+    onHidden(fn: () => void): () => void;
+    onShown(fn: () => void): () => void;
+    onGrantConsumed(fn: () => void): () => void;
+  };
   surfaceContact(request: import("@dx/contracts").SurfaceContactRequest): Promise<import("@dx/contracts").SurfaceContactReport>;
   stageView: { validate(id:string):Promise<boolean>; onRequest(fn:(msg:import("@dx/contracts").StageViewMessage)=>void):()=>void; reply(answer:import("@dx/contracts").StageViewReply):void };
   cameraVoice: { recognize(id: string, pcm: ArrayBuffer, language: "zh" | "en"): Promise<string>; cancel(id: string): Promise<void> };
@@ -99,6 +105,7 @@ export interface DxBridge {
   cinemap: {
     catalog(): Promise<CinemapCatalog>;
     cloudSearch(query: string, offset: number, limit: number, kind: string): Promise<CloudAssetPage>;
+    scenePreview(templateId: string): Promise<string | null>;
     cloudPreview(assetId: string): Promise<string | null>;
     cloudPlace(request: CloudPlaceRequest): Promise<CloudPlaceResult>;
     chooseArchive(): Promise<CinemapCatalog | null>;
@@ -131,6 +138,8 @@ export interface AppSettings {
 }
 export interface AppState {
   studio?: boolean;
+  embedded?: boolean;
+  studioVisible?: boolean;
   settings: AppSettings;
   keys: { ark: boolean; hf: boolean; mosi: boolean; arkTail: string | null; mosiTail: string | null };
   project: ProjectInfo | null;

@@ -1098,7 +1098,7 @@
       candRefresh = setTimeout(renderCands, 300);
     }
     if (e.type === 'error' && e.scope !== 'scout') toast(e.text, 'error');
-    if (e.type === 'lab' && window.labOnEvent) window.labOnEvent(S, e);
+    if (e.type === 'lab' || e.type === 'directorx:returned') window.labOnEvent(S, e);
     if (e.type === 'persona' && window.personaOnEvent) window.personaOnEvent(e);
     if (e.type === 'tools') {
       const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);

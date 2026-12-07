@@ -1,5 +1,5 @@
-// The native stage has its own Electron process and user-data directory. Both windows
-// are launched by the installed SkillsLab binary, including in a packaged release.
+// SkillsStudio hosts its editor view in the Lab window. The explicit CLI switch
+// remains available for older launchers that request standalone DirectorX.
 const path = require('node:path');
 const { app } = require('electron');
 if (process.argv.includes('--skillslab-stage')) {

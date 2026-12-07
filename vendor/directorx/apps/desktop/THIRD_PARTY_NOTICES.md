@@ -60,7 +60,7 @@ THE SOFTWARE.
 
 ## Cinemap scene resources
 
-The separately hosted scene templates and optional private cloud asset library contain scene data originally obtained from Cinemap (www.cinemap.video). These are loaded on explicit selection, using authenticated, checksum-verified reads. Original Cinemap source code and editor bundles are not distributed with this app. The 64 × 64 metre blank terrain uses the native DirectorX brush grid. The offline terrain preset catalog also includes normalized Cinemap prefab meshes, brush recipe data and preview cards.
+The separately hosted scene templates and optional private cloud asset library contain scene data originally obtained from Cinemap (www.cinemap.video). These are loaded on explicit selection, using authenticated, checksum-verified reads. Original Cinemap source code and editor bundles are not distributed with this app. The 64 × 64 metre blank terrain uses the native DirectorX brush grid. The terrain editor includes brush recipes and picker artwork. Terrain geometry, scene packages and asset previews are retrieved from the private cloud library. Meshoptimizer (MIT) decodes compressed scenes and simplifies dense geometry. PNGJS (MIT) reads embedded terrain textures. Their licenses are included in the desktop resources.
 
 The 3D stage and example room, performer and props are independently authored; no Director or MiniMax source code or assets are redistributed.
 

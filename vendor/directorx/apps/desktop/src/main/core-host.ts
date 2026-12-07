@@ -16,7 +16,8 @@ import { placeCloudAsset } from "./cinemap/cloud-placement";
 import { searchCloudAssets, readCloudPreview } from "./cinemap/cloud-store";
 import { importCinemapScene } from "./cinemap/service";
 import { readTerrainPrefabMesh } from "./cinemap/terrain-prefabs";
-import { readSceneLibrary } from "./cinemap/library";
+import { readSceneLibrary, searchSceneLibrary } from "./cinemap/library";
+import { scenePreview } from "./cinemap/scene-packages";
 import type { CinemapImportRequest } from "../shared/cinemap";
 import { MotionReplanService } from "./motion-replan-service";
 import { checkSurfaceContact } from "./surface-contact-service";
@@ -133,11 +134,13 @@ async function cinemapRpc(core: Core, actor: ActorContext, method: string, param
     return alignment.handle(actor, method, params);
   }
   if (method.startsWith("reference.") && host?.core === core && references) return references.handle(actor, method, params);
+  if (method === "cinemap.scene-preview") return scenePreview(String(params.templateId));
+  if (method === "cinemap.cloud-preview") return readCloudPreview(String(params.assetId));
   if (method === "cinemap.cloud-search") return searchCloudAssets(
     typeof params.query === "string" ? params.query.slice(0, 256) : "", Number(params.offset ?? 0),
     Number(params.limit ?? 40), typeof params.kind === "string" ? params.kind : "");
   if (method === "cinemap.cloud-place") return placeCloudAsset(core, params, actor, () => host?.core === core);
-  if (method === "cinemap.catalog") return readSceneLibrary(cinemapArchiveRoot, cinemapBundledRoot);
+  if (method === "cinemap.catalog") return searchSceneLibrary(readSceneLibrary(cinemapArchiveRoot, cinemapBundledRoot), params);
   if (method === "cinemap.import") return importCinemapScene(core, params as unknown as CinemapImportRequest, actor, {
     archiveRoot: cinemapArchiveRoot, bundledRoot: cinemapBundledRoot, workerFile: join(__dirname, "cinemap-worker.cjs"),
     isCurrent: () => host?.core === core,
@@ -212,7 +215,7 @@ async function handle(r: Request): Promise<unknown> {
       return { ok: true };
     case "terrain.prefabMesh":
       if (typeof r.params["id"] !== "string") throw new Error("terrain-invalid-prefab");
-      return readTerrainPrefabMesh(cinemapBundledRoot, r.params["id"]);
+      return readTerrainPrefabMesh(r.params["id"]);
     case "cinemap.configure":
       if (typeof r.params["path"] !== "string") throw new Error("cinemap-invalid-path");
       { const catalog = readCinemapCatalog(r.params["path"]);
@@ -301,7 +304,8 @@ async function handle(r: Request): Promise<unknown> {
     case "director.end":
       host.rpc.revokeDirectorTurn(String(r.params.token));
       return { ok: true };
-    case "cinemap.cloud-preview": return readCloudPreview(String(r.params.assetId));
+    case "cinemap.scene-preview":
+    case "cinemap.cloud-preview":
     case "cinemap.cloud-search":
     case "cinemap.cloud-place":
     case "cinemap.import": return cinemapRpc(host.core, PERSON, r.method, r.params);
@@ -319,7 +323,7 @@ async function handle(r: Request): Promise<unknown> {
         const { kind: _kind, ...args } = query;
         return cinemapRpc(host.core, PERSON, "reference.compare-current", args);
       }
-      return host.core.read(r.params["query"] as Parameters<typeof host.core.read>[0]);
+      return host.core.readForClient(r.params["query"] as Parameters<typeof host.core.read>[0]);
     }
     case "grant":
       return (r.params["paths"] as string[]).map((p) => ({ grantId: host!.core.registerFileGrant(p), name: p.split("/").pop() ?? p }));

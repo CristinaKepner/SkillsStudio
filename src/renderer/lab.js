@@ -72,6 +72,36 @@
   const ws = (p) => (p ? `sslab://ws/${p}?v=${Date.now() >> 14}` : null);
 
   const L = { id: localStorage.getItem('sslab.lab') || null, project: null, busy: {}, running: false, stage: null, shot: null, chatOpen: false, lastEvent: 0, ins: {}, recs: {}, recFilter: {}, redoHint: {}, trace: [], tab: 'chat', draft: '', live: null, job: null };
+  let openingDirector = null;
+
+  function restoreDirectorButton(S, projectId) {
+    if (L.id === projectId && S.state.page === 'lab')
+      S.$view.querySelector('[data-testid="lab-directorx"]')?.focus({ preventScroll: true });
+  }
+
+  async function openDirector(S, projectId) {
+    if (openingDirector) return;
+    const app = document.getElementById('app');
+    const status = S.h('div', { class: 'director-loading', role: 'status' },
+      tr('正在打开 3D 导演台…', 'Opening the 3D director…'));
+    const request = { projectId, restoreFocus: false };
+    openingDirector = request;
+    // Keep this Lab's DOM, including drafts and scroll positions, underneath the native editor.
+    app.inert = true;
+    document.body.append(status);
+    try {
+      await S.api['lab:openDirectorX'](projectId);
+      S.$view.querySelectorAll('video, audio').forEach(media => media.pause());
+    } catch (error) {
+      request.restoreFocus = true;
+      throw error;
+    } finally {
+      status.remove();
+      app.inert = false;
+      openingDirector = null;
+      if (request.restoreFocus) restoreDirectorButton(S, projectId);
+    }
+  }
 
   function est(e) {
     if (!e) return '';
@@ -149,13 +179,9 @@
     const u = p.usage || {};
     return h('div', { class: 'lab2top' },
       h('button', { class: 'iconbtn', 'aria-label': tr('全部实验', 'All experiments'), onclick: () => { L.id = null; localStorage.removeItem('sslab.lab'); renderStart(S); } }, icon('back', 18)),
-      h('button', { class: 'btn', 'data-testid': 'lab-directorx', onclick: e => {
-        const button = e.currentTarget;
-        button.disabled = true;
-        guard(async () => {
-          try { await api['lab:openDirectorX'](p.id); } finally { button.disabled = false; }
-        });
-      } }, icon('camera', 16), tr('打开 3D 导演台','Open 3D director')),
+      h('button', { class: 'btn', 'data-testid': 'lab-directorx',
+        onclick: () => guard(() => openDirector(S, p.id)) },
+      icon('camera', 16), tr('打开 3D 导演台','Open 3D director')),
       h('div', { class: 'grow' }),
       h('span', { class: 'usage', title: tr('已生成', 'Generated') }, icon('image', 14), String(u.images || 0), icon('video', 14), `${u.videoSeconds || 0}s`),
       all.map((x) => h('button', { class: `ver ${x.id === p.id ? 'on' : ''}`, title: x.id === p.id ? p.note || x.title : x.title, onclick: () => { L.id = x.id; localStorage.setItem('sslab.lab', x.id); L.shot = null; window.renderLab(S); } }, `v${x.version || 1}`)),
@@ -700,6 +726,11 @@
 
   // Live updates from the main process.
   window.labOnEvent = function (S, e) {
+    if (e.type === 'directorx:returned') {
+      if (openingDirector?.projectId === e.projectId) openingDirector.restoreFocus = true;
+      else if (!openingDirector) restoreDirectorButton(S, e.projectId);
+      return;
+    }
     if (e.type !== 'lab' || e.id !== L.id || S.state.page !== 'lab') return;
     if (e.stage === 'job') {
       if (e.status === 'running') { L.running = true; L.job = { t0: Date.now(), items: {} }; }

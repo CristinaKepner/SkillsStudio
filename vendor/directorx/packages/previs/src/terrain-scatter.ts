@@ -1,5 +1,5 @@
 import { createGroundContactSampler } from "./terrain-shoreline";
-import { getPropMesh } from "./prop-library";
+import { getPropAsset, getPropMesh } from "./prop-library";
 import type { StageMeshData } from "./mesh-assets";
 import { objectTerrainBounds } from "./terrain-grid";
 import { terrainEditableObject, terrainObjectKind, validateTerrainStroke, type TerrainStroke } from "./terrain-edit";
@@ -13,7 +13,7 @@ export function terrainScatterSource(scene: SceneDocument, object: StageObject):
     !object.keyframes.length && !object.poseKeyframes?.length && !object.motionTransitions?.length && object.visible &&
     Math.abs(object.transform.rotation[0]) < 1e-8 && Math.abs(object.transform.rotation[2]) < 1e-8 &&
     (!object.transform.shear || object.transform.shear.every(v => Math.abs(v) < 1e-8)) && object.transform.scale.every(v => v > 0) &&
-    (!!getPropMesh(object.assetId) || !!scene.meshAssets?.some(asset => asset.id === object.assetId));
+    (!!getPropAsset(object.assetId) || !!scene.meshAssets?.some(asset => asset.id === object.assetId));
 }
 const MAX_PER_STROKE = 256;
 function distanceToStroke(x: number, z: number, points: Vec3[]): number {

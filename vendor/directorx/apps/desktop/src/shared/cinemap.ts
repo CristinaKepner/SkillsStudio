@@ -8,6 +8,10 @@ export interface CinemapEntry {
   importable: boolean;
   reason: string | null;
   sourceObjects: number | null;
+  libraryOrigin?: "cloud";
+  /** QZ records the source geometry available in each scene. */
+  scope?: string;
+  limitations?: string;
   source?: "builtin" | "archive";
 }
 export interface CinemapCatalog {

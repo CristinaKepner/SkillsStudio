@@ -1,3 +1,5 @@
+import { getPropAsset } from "@dx/previs";
+import { readLegacyProp } from "@dx/local-core";
 import { Worker } from "node:worker_threads";
 import { DxError, SurfaceContactRequest, type ActorContext, type SurfaceContactReport } from "@dx/contracts";
 import type { Core } from "@dx/local-core";
@@ -50,6 +52,7 @@ export async function checkSurfaceContact(core: Core, actor: ActorContext, param
     if (target.objectId === actorId && (!target.part || target.part === "body" || target.part === sourcePart))
       throw new DxError("input.invalid", { reason: "choose-different-self-surface", actorId, sourcePart });
     const descriptor = scope.scene.meshAssets?.find(asset => asset.id === counterpart.assetId);
+    if (counterpart.assetId && getPropAsset(counterpart.assetId)) meshes.set(counterpart.assetId, await readLegacyProp(counterpart.assetId));
     if (descriptor) {
       try {
         const asset = core.read({ kind: "previs.mesh", projectId, hash: descriptor.hash }) as { mesh: StageMeshData };

@@ -9,30 +9,28 @@ import { t } from "../i18n";
 import { useStore } from "../store";
 import { RUNTIME_LABEL, useRuntime } from "./Director";
 import { RuntimeLogo } from "./RuntimeLogo";
-import { useStageTutorial } from "../previs/stage-tutorial";
 import "./titlebar-stage.css";
 
 /** The canvas keeps its 48 px header; stage controls float independently over the viewport. */
-export function TitleBar({ stageDirector }: { stageDirector?: { open: boolean; toggle(): void } } = {}) {
+export function TitleBar({ stageDirector, tutorialActive }: { stageDirector?: { open: boolean; toggle(): void }; tutorialActive: boolean }) {
   const view = useStore((s) => s.view);
   const project = useStore((s) => s.project);
   const panel = useStore((s) => s.panel);
   const libraryOpen = useStore((s) => s.libraryOpen);
   const inStage = useStore((s) => s.stageFocus !== null);
-  const stageFocus = useStore((s) => s.stageFocus);
+  const embedded = useStore(s => s.app?.embedded === true);
   const platform = useStore((s) => s.app?.platform);
   const working = useStore((s) => s.turns.some((x) => x.status === "working"));
   const set = useStore((s) => s.set);
   const runtime = useRuntime();
   const editorHistory = useSyncExternalStore(subscribeEditorHistory, getEditorHistory);
-  const tutorial = useStageTutorial(view && stageFocus ? { projectId: view.projectId, nodeId: stageFocus.nodeId, sceneId: stageFocus.sceneId } : undefined);
   if (!view) return null;
   const b = view.budget;
   const directorTitle = `${t("title.director")} · ${runtime ? RUNTIME_LABEL[runtime.id] : t("set.notFound")}${working ? ` · ${t("dir.working")}` : ""}`;
   const projectTitle = view.title || project?.title || "";
   const undoShortcut = inStage && platform !== "darwin" ? "Ctrl+Z" : "⌘Z";
   const redoShortcut = inStage && platform !== "darwin" ? "Ctrl+Shift+Z" : "⇧⌘Z";
-  if (inStage && (tutorial.isActive || tutorial.status === "unseen")) return <div className="titlebar titlebar-stage" data-platform={platform} data-testid="tutorial-titlebar">
+  if (tutorialActive) return <div className="titlebar titlebar-stage" data-platform={platform} data-testid="tutorial-titlebar">
     <div className="titlebar-project-tools"><div className="tutorial-project-name" title={projectTitle}><Globe2 size={20} /><span>{projectTitle}</span></div></div>
     <span className="spacer" />
     <div className="titlebar-session-tools"><button className="pill" title={t("title.director")} aria-label={t("title.director")}
@@ -55,12 +53,12 @@ export function TitleBar({ stageDirector }: { stageDirector?: { open: boolean; t
             <Menu.Item className="menu-item" onSelect={() => void dx().project.reveal()}>
               {t("title.reveal")}
             </Menu.Item>
-            <Menu.Item className="menu-item" onSelect={() => void openOther()}>
+            {!embedded && <Menu.Item className="menu-item" onSelect={() => void openOther()}>
               {t("home.open")}
-            </Menu.Item>
+            </Menu.Item>}
             <Menu.Separator className="menu-sep" />
             <Menu.Item className="menu-item" onSelect={() => void closeProject()}>
-              {t("title.close")}
+              {t(embedded ? "title.returnLab" : "title.close")}
             </Menu.Item>
           </Menu.Content>
         </Menu.Portal>
@@ -118,11 +116,13 @@ export function TitleBar({ stageDirector }: { stageDirector?: { open: boolean; t
 }
 
 export async function closeProject() {
+  if (useStore.getState().app?.embedded) return dx().studio.returnToLab();
   await dx().project.close();
   useStore.getState().set({ project: null, view: null, selected: null, stageFocus: null, panel: null, approval: null, turns: [], conversation: null, history: [], historyOpen: false, app: await dx().state() });
 }
 
 export async function openOther(dir?: string) {
+  if (useStore.getState().app?.embedded) return dx().studio.returnToLab();
   // A project that can't be opened leaves the open one as it was, and says why.
   const r = await dx()
     .project.open(dir)

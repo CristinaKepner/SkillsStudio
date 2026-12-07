@@ -3,6 +3,7 @@ export * from "./schema";
 export * from "./probe";
 export * from "./assets";
 export * from "./stage-meshes";
+export * from "./legacy-props";
 export * from "./eventstore";
 export * from "./project";
 export * from "./handlers";

@@ -12,7 +12,13 @@ const on = (channel: string) => (fn: (payload: unknown) => void) => {
 };
 
 const api = {
-  studio: { focus: (selection: unknown) => ipcRenderer.invoke("studio:focus", selection), onGrantConsumed: on("studio:grant-consumed") },
+  studio: {
+    focus: (selection: unknown) => ipcRenderer.invoke("studio:focus", selection),
+    returnToLab: () => ipcRenderer.invoke("studio:return-to-lab"),
+    onHidden: on("studio:hidden"),
+    onShown: on("studio:shown"),
+    onGrantConsumed: on("studio:grant-consumed"),
+  },
   surfaceContact: (request: import("@dx/contracts").SurfaceContactRequest) => ipcRenderer.invoke("surface:contact", request),
   stageView: { validate:(id:string)=>ipcRenderer.invoke("stage:view:validate",id), onRequest:on("stage:view"), reply:(answer:import("@dx/contracts").StageViewReply)=>ipcRenderer.send("stage:view:reply",answer) },
   cameraVoice: {
@@ -82,6 +88,7 @@ const api = {
   cinemap: {
     catalog: () => ipcRenderer.invoke("cinemap:catalog"),
     cloudSearch: (query: string, offset: number, limit: number, kind: string) => ipcRenderer.invoke("cinemap:cloud-search", { query, offset, limit, kind }),
+    scenePreview: (templateId: string) => ipcRenderer.invoke("cinemap:scene-preview", { templateId }),
     cloudPreview: (assetId: string) => ipcRenderer.invoke("cinemap:cloud-preview", { assetId }),
     cloudPlace: (request: unknown) => ipcRenderer.invoke("cinemap:cloud-place", request),
     chooseArchive: () => ipcRenderer.invoke("cinemap:choose"),

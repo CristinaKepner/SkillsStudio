@@ -49,6 +49,10 @@ function applyShoreColor(material: THREE.MeshPhysicalMaterial) {
   };
 }
 
+function decodeBytes(encoded: string) {
+  return Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+}
+
 /** Evaluated content carries the same character colors into editing, clean previews and export. */
 export class ProgramProjection {
   readonly scene = new THREE.Scene();
@@ -63,7 +67,7 @@ export class ProgramProjection {
     tier: WhiteModelTier; material: THREE.MeshStandardMaterial }>();
   private props = new Map<string, { weatherSurface: boolean; assetId: string; source: PropMesh | StageMeshData; root: THREE.Group; mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshPhysicalMaterial[]> }>();
   private meshes: ReadonlyMap<string, StageMeshData> = new Map();
-  private geometries = new Map<PropMesh | StageMeshData, { geometry: THREE.BufferGeometry; users: number; paint?: ReturnType<typeof terrainPaintTextures> }>();
+  private geometries = new Map<PropMesh | StageMeshData, { geometry: THREE.BufferGeometry; users: number; paint?: ReturnType<typeof terrainPaintTextures>; maps?: (THREE.DataTexture | null)[] }>();
   constructor() {
     this.scene.add(this.content, this.weather.root);
   }
@@ -83,7 +87,7 @@ export class ProgramProjection {
     prop.root.removeFromParent();
     prop.mesh.material.forEach(material => material.dispose());
     const shared = this.geometries.get(prop.source)!;
-    if (--shared.users === 0) { shared.geometry.dispose(); shared.paint?.dispose(); this.geometries.delete(prop.source); }
+    if (--shared.users === 0) { shared.geometry.dispose(); shared.paint?.dispose(); shared.maps?.forEach(map => map?.dispose()); this.geometries.delete(prop.source); }
     this.props.delete(id);
   }
   update(frame: EvaluatedScene, editorColors?: Readonly<Record<string, string>>, atmosphereDraft?: StageAtmosphere): void {
@@ -188,6 +192,9 @@ export class ProgramProjection {
             let geometry = new THREE.BufferGeometry();
             geometry.setAttribute("position", new THREE.Float32BufferAttribute(propGeometry.positions, 3));
             geometry.setIndex(Array.from(propGeometry.indices));
+            const { uvs, vertexColors } = propGeometry as StageMeshData;
+            if (uvs) geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+            if (vertexColors) geometry.setAttribute("color", new THREE.Uint8BufferAttribute(decodeBytes(vertexColors), 3, true));
             const shore = shorelineVertexColors(propGeometry as StageMeshData);
             if (shore) geometry.setAttribute("shoreColor", new THREE.BufferAttribute(shore, 4));
             const normals = (propGeometry as StageMeshData).normals;
@@ -198,11 +205,24 @@ export class ProgramProjection {
             geometry.computeBoundingBox();
             geometry.computeBoundingSphere();
             const { terrainPaint } = propGeometry as StageMeshData;
-            shared = { geometry, users: 0, paint: terrainPaint && terrainPaintTextures(terrainPaint) };
+            const maps = (propGeometry as StageMeshData).diffuseMaps?.map(image => {
+              if (!image) return null;
+              const texture = new THREE.DataTexture(decodeBytes(image.rgba), image.width, image.height);
+              texture.colorSpace = THREE.SRGBColorSpace;
+              texture.wrapS = image.repeatS ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+              texture.wrapT = image.repeatT ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+              texture.magFilter = THREE.LinearFilter;
+              texture.minFilter = THREE.LinearMipmapLinearFilter;
+              texture.generateMipmaps = true;
+              texture.needsUpdate = true;
+              return texture;
+            });
+            shared = { geometry, users: 0, paint: terrainPaint && terrainPaintTextures(terrainPaint), maps };
             this.geometries.set(propGeometry, shared);
           }
           shared.users++;
-          const materials = propGeometry.materials.map(source => new THREE.MeshPhysicalMaterial({
+          const materials = propGeometry.materials.map((source, index) => new THREE.MeshPhysicalMaterial({
+            map: shared!.maps?.[index] ?? null, vertexColors: shared!.geometry.hasAttribute("color"),
             name: source.name,
             color: new THREE.Color().setRGB(source.color[0]!, source.color[1]!, source.color[2]!, THREE.LinearSRGBColorSpace),
             roughness: source.roughness, metalness: source.metalness, opacity: source.opacity,
@@ -285,7 +305,7 @@ export class ProgramProjection {
     this.instances.clear();
     this.characters.clear();
     this.props.clear();
-    for (const shared of this.geometries.values()) shared.paint?.dispose();
+    for (const shared of this.geometries.values()) { shared.paint?.dispose(); shared.maps?.forEach(map => map?.dispose()); }
     this.geometries.clear();
     this.meshes = new Map();
     this.surfaceInputs = undefined;

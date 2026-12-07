@@ -26,8 +26,7 @@ import {
   STAGE_LIGHT_TYPES,
   withLightShape,
   createObject,
-  createPropObject,
-  listPropAssets,
+  getPropAsset,
   characterColors,
   createCamera,
   createRegion,
@@ -169,6 +168,16 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
   const document = node?.params["document"] as StageDocument | undefined;
   const storedScene = document?.scenes.find((s) => s.sceneId === focus.sceneId);
   const hosted = useStore(s => s.app?.studio === true);
+  const embedded = useStore(s => s.app?.embedded === true);
+  const [studioVisible, setStudioVisible] = useState(() => useStore.getState().app?.studioVisible !== false);
+  const returnLabel = embedded ? tr("返回实验画布", "Back to lab canvas") : tr("返回画布", "Back to canvas");
+  const leaveStage = () => {
+    if (hosted) {
+      void dx().studio.returnToLab().catch(error => setNotice(String(error)));
+      return;
+    }
+    useStore.getState().set({ stageFocus: null });
+  };
   const propGrant = useStore(s => s.allowPropModeling);
   useEffect(() => {
     if (hosted && storedScene) void dx().studio.focus({ branchId: view.branchId, nodeId: focus.nodeId, sceneId: focus.sceneId, allowPropModeling: propGrant });
@@ -467,6 +476,30 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
     cameras: [...viewportScene.cameras, handheld.camera] } : viewportScene, [viewportScene, handheld.camera]);
   const dialogue = useDialogue({ view, nodeId: focus.nodeId, scene, language, playing });
   const recordingEndUs = useRef<number | null>(null);
+  const onStudioHidden = useRef<() => void>(() => {});
+  onStudioHidden.current = () => {
+    setPlaying(false);
+    dialogue.stopRecording();
+    dialogue.engine.stop();
+    finder.cancelTalk();
+    if (handheld.mode !== "idle") handheld.stop();
+    const page = window.document;
+    if (page.pointerLockElement) page.exitPointerLock();
+    page.querySelectorAll<HTMLMediaElement>("video, audio").forEach(media => media.pause());
+  };
+  useEffect(() => {
+    if (!embedded) return;
+    let changed = false;
+    const offHidden = dx().studio.onHidden(() => {
+      changed = true;
+      setStudioVisible(false);
+      onStudioHidden.current();
+    });
+    const offShown = dx().studio.onShown(() => { changed = true; setStudioVisible(true); });
+    // A view can be attached while the editor bundle or scene is still loading.
+    void dx().state().then(app => { if (!changed) setStudioVisible(app.studioVisible !== false); }).catch(() => {});
+    return () => { changed = true; offHidden(); offShown(); };
+  }, [embedded]);
 
   useEffect(() => {
     if (!scene) return;
@@ -1367,10 +1400,10 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
           className="btn secondary sm stage-back-button"
           data-testid="stage-back"
           disabled={cinemapBusy}
-          onClick={() => useStore.getState().set({ stageFocus: null })}
+          onClick={leaveStage}
         >
           <ArrowLeft size={14} />
-          {tr("返回画布", "Canvas")}
+          {returnLabel}
         </button>
         <div hidden={!allowed("scene-management")} className="stage-header-scenes" role="group" aria-label={tr("场次管理", "Scene management")} inert={sampleBusy || sceneBusy || cinemapBusy || replan.busy}>
           <SceneStrip scenes={document.scenes} activeSceneId={scene.sceneId} onSelect={selectScene} onReorder={reorderScene} onRename={renameScene} editingDisabled={replanActive} tr={tr} />
@@ -1448,20 +1481,9 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
               ] as [string, Vec3][]).map(([name, size]) => <button key={name}
                 {...placementControl(() => objectPlacement("box", { name, size }))}><Plus size={14} />{name}</button>)}
             </div>
-            <h4>{tr("本地物体库", "Local object library")}</h4>
-            <div className="stage-prop-library" data-testid="stage-local-prop-library">
-              {listPropAssets().map(asset => <button key={asset.id}
-                title={`${tr(asset.name, asset.nameEn)} · ${asset.license}\n${asset.attribution}`}
-                {...placementControl(() => ({ kind: "object", object: createPropObject(asset.id, tr(asset.name, asset.nameEn)) }))}>
-                <Plus size={14} />{tr(asset.name, asset.nameEn)}</button>)}
-            </div>
-            <details className="stage-prop-credits">
-              <summary>{tr("模型来源与授权", "Model credits and license")}</summary>
-              <p>Sand3D / Objaverse · CC BY 4.0</p>
-              <p>{tr("点击后选择落点，或拖到场景中放置。", "Click to choose a position, or drag into the scene to place.")}</p>
-              {listPropAssets().map(asset => <p key={asset.id}><strong>{tr(asset.name, asset.nameEn)}</strong><br />{asset.attribution}</p>)}
-              <p>https://creativecommons.org/licenses/by/4.0/</p>
-            </details>
+            <button type="button" className="btn secondary sm" onClick={() => openBrowserTool("library")}>
+              <Plus size={14} />{tr("从资产库添加对象", "Add from asset library")}
+            </button>
           </>}
           {(browserTool === "objects" || browserTool === "characters") && (
 
@@ -1799,7 +1821,7 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
           <div className="stage-view-frame">
           <div className="stage-replan-single" hidden={comparingMotion} inert={meshesPending}>
           <StageViewport
-            suspended={comparingMotion || meshesPending}
+            suspended={!studioVisible || comparingMotion || meshesPending}
             terrainBrush={terrainBrush}
             onTerrainStroke={terrainEditing.commit}
             onTerrainHeight={height => setTerrainSettings(settings => ({ ...settings, targetHeight: Math.round(height * 100) / 100, pickHeight: false }))}
@@ -1962,7 +1984,7 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
             focus={reviewedCamera?.focus ?? finder.focus}
             focusDistance={reviewedCamera?.focus?.distanceM ?? finder.focusDistance} session={handheld} scene={scene} timeUs={timeUs} tr={tr}
             onExit={handheld.closeViewfinder} />}
-          {comparingMotion && originalScene && !meshesPending && <MotionReplanComparison original={originalScene} candidate={scene}
+          {studioVisible && comparingMotion && originalScene && !meshesPending && <MotionReplanComparison original={originalScene} candidate={scene}
             request={previewRequest} meshes={stageMeshes.meshes} language={language} />}
           {meshesPending && <div className="stage-loading" role="status" data-testid="stage-mesh-loading"
             style={{ position: "absolute", inset: 0, zIndex: 5, background: priorProjection ? "transparent" : "var(--panel)", pointerEvents: "auto" }}>
@@ -1970,7 +1992,7 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
               {stageMeshes.error ? <>
                 <p>{tr("场景模型加载失败，请重试。", "Scene models could not be loaded. Please retry.")}</p>
                 <button onClick={stageMeshes.retry}>{tr("重试", "Retry")}</button>
-                <button onClick={() => useStore.getState().set({ stageFocus: null })}>{tr("返回画布", "Back to canvas")}</button>
+                <button onClick={leaveStage}>{returnLabel}</button>
               </> : tr("正在加载场景模型…", "Loading scene models…")}
             </div>
           </div>}
@@ -2945,6 +2967,7 @@ function ObjectProperties({
     rightThigh: ["右腿", "Right thigh"], rightShin: ["右小腿", "Right shin"], rightFoot: ["右脚", "Right foot"],
   };
   const jointName = (id: string, index: number) => jointNames[id] ? tr(...jointNames[id]!) : tr(`挂点 ${index + 1}`, `Attachment ${index + 1}`);
+  const propAsset = getPropAsset(o.assetId);
   return <div className="stage-object-inspector" data-testid="stage-object-inspector">
     <fieldset className="stage-object-identity" disabled={disabled}>
       <Field label={tr("名称", "Name")} value={o.name} onCommit={name => update({ name })} />
@@ -2984,6 +3007,11 @@ function ObjectProperties({
           aria-keyshortcuts="Delete" onClick={() => void onDelete()}><Trash2 size={14} /></button>
       </div>
     </fieldset>
+    {propAsset && <details className="stage-prop-credits">
+      <summary>{tr("模型来源与授权", "Model credits and license")}</summary>
+      <p>{propAsset.attribution}</p>
+      <p>{propAsset.licenseUrl}</p>
+    </details>}
     {movement}
     {o.kind === "character" && <IKConstraintsPanel key={o.id} actor={o} scene={scene} timeUs={timeUs} apply={apply} tr={tr} disabled={disabled} />}
     <details className="stage-object-associations">

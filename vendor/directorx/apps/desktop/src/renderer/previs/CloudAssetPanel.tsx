@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Plus, RefreshCw, Search } from "lucide-react";
 import type { CanvasView } from "@dx/contracts";
 import type { StageDocument } from "@dx/previs";
 import type { CloudAssetCard, CloudAssetPage } from "../../shared/cinemap";
 import { dx } from "../bridge";
 import { useStore } from "../store";
+import { LibraryCard, LibraryToolbar, libraryPageSize } from "./AssetLibraryCards";
 
-const pageSize = 24;
 const kinds = {
   model: ["道具与建筑", "Props and buildings"], interior: ["室内整屋", "Room sets"],
   terrain: ["地形模型", "Terrain models"], vegetation: ["植被", "Vegetation"],
@@ -16,21 +15,6 @@ type Props = {
   nodeId: string; sceneId: string; disabled: boolean; tr: (zh: string, en: string) => string;
   onBusy: (busy: boolean) => void; onPlaced: (objectId: string) => void;
 };
-function Thumbnail({ id }: { id: string }) {
-  const el = useRef<HTMLSpanElement>(null);
-  const [image, setImage] = useState<string | null>(null);
-  useEffect(() => {
-    let current = true;
-    const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      observer.disconnect();
-      void dx().cinemap.cloudPreview(id).then(data => { if (current) setImage(data); }).catch(() => {});
-    });
-    if (el.current) observer.observe(el.current);
-    return () => { current = false; observer.disconnect(); };
-  }, [id]);
-  return <span className="stage-cloud-thumb" ref={el}>{image && <img src={image} alt="" />}</span>;
-}
 export function CloudAssetPanel({ nodeId, sceneId, disabled, tr, onBusy, onPlaced }: Props) {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("");
@@ -49,7 +33,7 @@ export function CloudAssetPanel({ nodeId, sceneId, disabled, tr, onBusy, onPlace
     let current = true;
     setLoading(true); setResult(null); setLoadError("");
     const timer = window.setTimeout(() => {
-      dx().cinemap.cloudSearch(query, page * pageSize, pageSize, kind).then(next => {
+      dx().cinemap.cloudSearch(query, page * libraryPageSize, libraryPageSize, kind).then(next => {
         if (current) setResult(next);
       }).catch(error => { if (current) setLoadError(String(error)); })
         .finally(() => { if (current) setLoading(false); });
@@ -84,37 +68,20 @@ export function CloudAssetPanel({ nodeId, sceneId, disabled, tr, onBusy, onPlace
     }
   };
   return <>
-    <div className="stage-cinemap-source">
-      <label className="stage-cinemap-search"><Search size={14} /><input
-        aria-label={tr("搜索云资产", "Search cloud assets")} placeholder={tr("搜索名称、类别或英文别名", "Search by name, type or alias")}
-        value={query} maxLength={256} onChange={e => { setQuery(e.target.value); setPage(0); }} /></label>
-      <button className="ib" aria-label={tr("刷新云资产", "Refresh cloud assets")} title={tr("刷新云资产", "Refresh cloud assets")} onClick={() => setRefresh(n => n + 1)}><RefreshCw size={14} /></button>
-    </div>
-    <div className="stage-cinemap-filters"><select aria-label={tr("资产类型", "Asset type")} value={kind} onChange={e => { setKind(e.target.value); setPage(0); }}>
-      <option value="">{tr("全部类型", "All types")}</option>
-      {Object.entries(kinds).map(([value, [zh, en]]) => <option key={value} value={value}>{tr(zh, en)}</option>)}
-    </select></div>
-    {placing && <p role="status" className="stage-cinemap-message">{tr("正在添加资产…", "Adding asset…")}</p>}
-    {notice && <p role={failed ? "alert" : "status"} className="stage-cinemap-message">{notice}</p>}
-    {loading && <p role="status" className="stage-cinemap-message">{tr("正在读取云资产…", "Loading cloud assets…")}</p>}
-    {loadError && <p role="alert" className="stage-cinemap-message">{loadError}</p>}
-    {result?.total === 0 && <p className="stage-cinemap-message">{tr("没有找到匹配的资产。", "No matching assets.")}</p>}
-    {result && result.total > 0 && <>
-      <div className="stage-cloud-pagination">
-        <button className="ib" disabled={page === 0} aria-label={tr("上一页", "Previous page")} onClick={() => setPage(n => n - 1)}><ChevronLeft size={14} /></button>
-        <span>{page * pageSize + 1}–{page * pageSize + result.entries.length} / {result.total}</span>
-        <button className="ib" disabled={(page + 1) * pageSize >= result.total} aria-label={tr("下一页", "Next page")} onClick={() => setPage(n => n + 1)}><ChevronRight size={14} /></button>
-      </div>
-      <ul className="stage-cinemap-list" aria-label={tr("云资产", "Cloud assets")}>
-        {result.entries.map(entry => <li key={entry.id} className="stage-cinemap-entry" data-cloud-asset={entry.id}>
-          {entry.preview && <Thumbnail id={entry.id} />}
-          <div className="stage-cloud-caption"><strong>{tr(entry.name, entry.nameEn || entry.name)}</strong>
-            <span className="stage-cinemap-description">{entry.category}</span></div>
-          <button type="button" className="ib" disabled={disabled || !!placing} onClick={() => void place(entry)}
-            aria-label={tr(`添加「${entry.name}」到当前场次`, `Add “${entry.nameEn || entry.name}” to the scene`)}
-            title={tr("添加到当前场次", "Add to current scene")}><Plus size={16} /></button>
-        </li>)}
-      </ul>
-    </>}
+    <LibraryToolbar group="objects" tr={tr} query={query} kind={kind} page={page} total={result?.total}
+      kinds={Object.entries(kinds).map(([value, [zh, en]]) => [value, tr(zh, en)])}
+      onQuery={value => { setQuery(value); setPage(0); }} onKind={value => { setKind(value); setPage(0); }}
+      onPage={setPage} onRefresh={() => setRefresh(value => value + 1)} disabled={!!placing} />
+    {placing && <p role="status">{tr("正在添加对象…", "Adding object…")}</p>}
+    {notice && <p role={failed ? "alert" : "status"}>{notice}</p>}
+    {loading && <p role="status">{tr("正在读取云端对象…", "Loading cloud objects…")}</p>}
+    {loadError && <p role="alert">{loadError}</p>}
+    {result?.total === 0 && <p role="status">{tr("没有找到匹配的对象。", "No matching objects.")}</p>}
+    {result && result.total > 0 && <ul className="stage-library-grid" aria-label={tr("云端对象", "Cloud objects")}>
+      {result.entries.map(entry => <LibraryCard key={entry.id} group="objects" tr={tr} id={entry.id}
+        name={tr(entry.name, entry.nameEn || entry.name)} caption={entry.category}
+        action={tr(`添加「${entry.name}」到当前场次`, `Add “${entry.nameEn || entry.name}” to the scene`)}
+        disabled={disabled || !!placing} onAdd={() => void place(entry)} />)}
+    </ul>}
   </>;
 }

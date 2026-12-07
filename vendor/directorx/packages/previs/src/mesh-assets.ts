@@ -34,6 +34,11 @@ export interface StageMeshData {
   positions: number[];
   indices: number[];
   normals?: number[];
+  /** Linear RGB bytes, one triplet per vertex, as base64. */
+  vertexColors?: string;
+  uvs?: number[];
+  /** sRGB/RGBA texels in glTF UV order, indexed by material. */
+  diffuseMaps?: (null | { width: number; height: number; rgba: string; repeatS: boolean; repeatT: boolean })[];
   terrainPaint?: TerrainPaintMap;
   materials: PropMaterial[];
   groups: { start: number; count: number; materialIndex: number }[];
@@ -50,7 +55,7 @@ export function validateStageMesh(value: unknown): asserts value is StageMeshDat
   };
   require(value && typeof value === "object" && !Array.isArray(value), "object");
   const mesh = value as StageMeshData;
-  require(Object.keys(mesh).every(key => ["format", "positions", "indices", "normals", "materials", "groups", "terrainPaint"].includes(key)), "field");
+  require(Object.keys(mesh).every(key => ["format", "positions", "indices", "normals", "vertexColors", "uvs", "diffuseMaps", "materials", "groups", "terrainPaint"].includes(key)), "field");
   require(mesh.format === "moss.stage-mesh/1", "format");
   require(Array.isArray(mesh.positions) && mesh.positions.length >= 9 && mesh.positions.length <= 900_000 && mesh.positions.length % 3 === 0, "positions");
   require(mesh.positions.every(number => Number.isFinite(number) && Math.abs(number) <= 1), "position-value");
@@ -62,6 +67,22 @@ export function validateStageMesh(value: unknown): asserts value is StageMeshDat
     require(mesh.normals.every(number => Number.isFinite(number) && Math.abs(number) <= 1.0001), "normal-value");
   }
   require(Array.isArray(mesh.materials) && mesh.materials.length > 0 && mesh.materials.length <= 128, "materials");
+  function byteString(encoded: unknown, bytes: number) {
+    return typeof encoded === "string" && encoded.length === Math.ceil(bytes / 3) * 4 &&
+      /^[A-Za-z0-9+/]*={0,2}$/.test(encoded) && (encoded.match(/=*$/)?.[0].length ?? 0) === (3 - bytes % 3) % 3;
+  }
+  if (mesh.vertexColors !== undefined) require(byteString(mesh.vertexColors, vertices * 3), "vertex-colors");
+  if (mesh.uvs !== undefined) require(Array.isArray(mesh.uvs) && mesh.uvs.length === vertices * 2 &&
+    mesh.uvs.every(Number.isFinite), "uvs");
+  if (mesh.diffuseMaps !== undefined) {
+    require(mesh.uvs && Array.isArray(mesh.diffuseMaps) && mesh.diffuseMaps.length === mesh.materials.length, "maps");
+    for (const map of mesh.diffuseMaps) {
+      if (map === null) continue;
+      require(map && Number.isInteger(map.width) && Number.isInteger(map.height) && map.width >= 1 && map.width <= 2048 &&
+        map.height >= 1 && map.height <= 2048 && typeof map.repeatS === "boolean" && typeof map.repeatT === "boolean" &&
+        byteString(map.rgba, 4 * map.width * map.height), "map-data");
+    }
+  }
   const checkMaterial = (material: PropMaterial) => {
     require(material && typeof material === "object", "material");
     require(Object.keys(material).every(key => ["name", "color", "roughness", "metalness", "opacity", "clearcoat", "clearcoatRoughness", "depthBias", "flatShading"].includes(key)), "material-field");

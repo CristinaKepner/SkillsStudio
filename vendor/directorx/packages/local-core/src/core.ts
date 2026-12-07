@@ -40,6 +40,7 @@ import { hashOf, inputValues, planRun, type PlanResult } from "@dx/flow";
 import { applyReading, checkReading, wiredGuides, type LocalGateway } from "@dx/gateway";
 import { AssetStore, type StoredAsset } from "./assets";
 import { StageMeshStore } from "./stage-meshes";
+import { prepareLegacyScene, readLegacyProp } from "./legacy-props";
 import { readModelingMesh } from "./modeling-mesh";
 import { EventStore, type NewEvent } from "./eventstore";
 import { handleAssetAdopt, handleGraphPatch, handleNodeAdd, handleParamSet, type AssetInfo, type HandlerResult } from "./handlers";
@@ -49,7 +50,7 @@ import { Db } from "./sqlite";
 import { ViewBuilder } from "./view";
 import { handlePrevisApply, previsFailure, sceneAt, stageAt } from "./previs";
 import { PrevisJobs, type PrevisJob, type PrevisJobUpdate, type PrevisJobSummary } from "./previs-jobs";
-import { type StageDocument, scanScenePenetrations, inspectAgentRig, inspectObjectTransforms, createCamera, createObject, createRegion, listMotionAssets, listPropAssets, programRangeMetadata } from "@dx/previs";
+import { type StageDocument, scanScenePenetrations, inspectAgentRig, inspectObjectTransforms, createCamera, createObject, createRegion, getPropAsset, legacyPropIds, listMotionAssets, programRangeMetadata } from "@dx/previs";
 
 /**
  * The local core: the only writer of a project. People (through Electron main), the Director and any
@@ -320,6 +321,9 @@ export class Core {
       let imported: StoredAsset | null = null;
       if (op === "asset.import") imported = await this.importGranted((payload as OperationPayload<"asset.import">).fileGrantId);
 
+      if (op === "previs.apply" && (payload as OperationPayload<"previs.apply">).operations.some(operation => operation.op === "mesh.edit")) {
+        await this.prepareLegacyScene(payload.nodeId as string, payload.sceneId as string);
+      }
       const result = this.db.tx(() => this.commit(cmd, op, payload, requestHash, actor, imported, service));
       this.forgetReplacedCharacters(op, payload, result);
       this.publish(spec.content ? "commit" : op.startsWith("run") || op === "render.approve" ? "run" : "commit");
@@ -922,6 +926,22 @@ export class Core {
     return v;
   }
 
+  private async prepareLegacyScene(nodeId: string, sceneId: string) {
+    const state = this.store.stateAt(this.store.head()!.eventId);
+    await prepareLegacyScene(sceneAt(stageAt(state, nodeId), sceneId));
+  }
+
+  /** Geometry-dependent reads hydrate compatibility data before entering the synchronous core projection. */
+  async readForClient(q: ReadQuery | { kind: "run.plan"; scope: Scope; retake?: boolean }) {
+    if (q.kind === "previs.legacy-prop") {
+      if (q.projectId !== this.projectId) throw new DxError("state.stale", { reason: "previs-project-changed" });
+      return readLegacyProp(q.assetId);
+    }
+    if (q.kind === "previs.diagnostics" || q.kind === "previs.collision-check" || q.kind === "previs.modeling-mesh")
+      await this.prepareLegacyScene(q.nodeId, q.sceneId);
+    return this.read(q);
+  }
+
   read(q: ReadQuery | { kind: "run.plan"; scope: Scope; retake?: boolean }): unknown {
     switch (q.kind) {
       case "previs.modeling-mesh": {
@@ -951,7 +971,8 @@ export class Core {
         return { projectId: this.projectId, branchId: head.branchId, head: head.eventId, nodeId: q.nodeId, document,
           creationDefaults: { note: "Uncommitted creation payloads with fresh IDs; these are not scene instances until an add operation succeeds.", box: createObject("box"), character: createObject("character", "Performer"), camera: createCamera(), region: createRegion() },
           motionLibrary: listMotionAssets(),
-          propLibrary: listPropAssets(),
+          propLibrary: [...new Set(document.scenes.flatMap(legacyPropIds))].map(id => getPropAsset(id)!),
+          assetLibrary: { search: "previs_cloud_assets", place: "previs_place_cloud_asset" },
           ...(q.sceneId ? { scene: sceneAt(document, q.sceneId), jobs: this.previsJobs.list({ nodeId: q.nodeId, sceneId: q.sceneId }) } : {}) };
       }
       case "previs.rig-inspect":

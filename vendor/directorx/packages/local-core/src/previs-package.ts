@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { copyFile, mkdir, open, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve, sep } from "node:path";
+import { prepareLegacyScene } from "./legacy-props";
 import { buildStructuredExport, resolveProgramRange } from "@dx/previs";
 import type { Core } from "./core";
 import type { PrevisJob } from "./previs-jobs";
@@ -82,6 +83,7 @@ async function digest(file: string): Promise<{ sha256: string; bytes: number }> 
 /** Writes only portable paths into a fresh staging directory. Publication is owned by the job transaction. */
 export async function writeStructuredPackage(core: Core, job: PrevisJob, proxyFile: string, output: string, check: () => void, proxyReport: PrevisProxyReport = { schema: "moss.previs-proxy/1", status: "available", file: "whitebox.mp4", missing: [] }) {
   const range = resolveProgramRange(job.scene, job.range, job.settings.fps);
+  await Promise.all([prepareLegacyScene(job.scene), prepareLegacyScene(job.baselineScene)]);
   const built = buildStructuredExport(job.scene, {
     namespace: `${job.projectId}:${job.nodeId}:${job.sceneId}:${job.head}`,
     ...job.settings, range,

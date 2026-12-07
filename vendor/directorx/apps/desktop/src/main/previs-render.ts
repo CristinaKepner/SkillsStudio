@@ -1,7 +1,7 @@
-import { BrowserWindow, ipcMain } from "electron";
+import { BrowserWindow, type IpcMainInvokeEvent, type Session } from "electron";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
-import { dialogueSegments, resolveProgramRange, type PreviewSample, type StageMeshData } from "@dx/previs";
+import { dialogueSegments, legacyPropIds, resolveProgramRange, type PreviewSample, type StageMeshData } from "@dx/previs";
 import { PrevisEncoder, validatePng, type PrevisJob } from "@dx/local-core";
 import type { AudioExportMissing, AudioExportReport, AudioExportSource } from "../renderer/previs/audio-export";
 import { proxyExportReport, requiredProxyMeshes, type ProxyExportReport, type ProxyExportMissing } from "./previs-proxy";
@@ -46,9 +46,13 @@ export class PrevisRenderHost {
     private readonly out: string,
     private readonly call: CoreCall,
     private readonly prepareMediaTools: () => Promise<void>,
-  ) {
-    ipcMain.handle("previs-render:ready", (event) => {
-      const worker = this.worker(event.sender.id);
+    private readonly session?: Session,
+  ) {}
+
+  private registerWorkerIpc(window: BrowserWindow) {
+    const ipc = window.webContents.ipc;
+    ipc.handle("previs-render:ready", (event) => {
+      const worker = this.worker(event);
       if (worker.started) throw new Error("render-already-started");
       worker.started = true;
       const { job } = worker;
@@ -85,10 +89,10 @@ export class PrevisRenderHost {
           : {}),
       });
     });
-    ipcMain.handle(
+    ipc.handle(
       "previs-render:frame",
       async (event, payload: { index: number; png: string }) => {
-        const worker = this.worker(event.sender.id);
+        const worker = this.worker(event);
         try {
           if (
             !worker.started ||
@@ -147,8 +151,8 @@ export class PrevisRenderHost {
         }
       },
     );
-    ipcMain.handle("previs-render:audio", async (event, payload: { wav?: ArrayBuffer; report: AudioExportReport }) => {
-      const worker = this.worker(event.sender.id);
+    ipc.handle("previs-render:audio", async (event, payload: { wav?: ArrayBuffer; report: AudioExportReport }) => {
+      const worker = this.worker(event);
       try {
         if (!worker.started || worker.finishing || worker.ended || worker.audioReceived
           || worker.job.kind !== "export" || !["audio", "package", "reconstruction-bundle"].includes(worker.job.format ?? "video"))
@@ -179,10 +183,10 @@ export class PrevisRenderHost {
           update: { state: "rendering", progress: worker.job.format === "audio" ? .95 : .1 } });
       } catch (error) { void this.fail(worker, error); throw error; }
     });
-    ipcMain.handle(
+    ipc.handle(
       "previs-render:done",
       async (event, payload: { error?: string }) => {
-        const worker = this.worker(event.sender.id);
+        const worker = this.worker(event);
         if (worker.ended || worker.finishing) return;
         if (payload.error) {
           void this.fail(worker, new Error(payload.error));
@@ -223,8 +227,9 @@ export class PrevisRenderHost {
     );
   }
 
-  private worker(sender: number): Worker {
-    const worker = this.workers.get(sender);
+  private worker(event: IpcMainInvokeEvent): Worker {
+    if (event.senderFrame !== event.sender.mainFrame) throw new Error("unknown-render-frame");
+    const worker = this.workers.get(event.sender.id);
     if (!worker) throw new Error("unknown-render-worker");
     return worker;
   }
@@ -249,6 +254,12 @@ export class PrevisRenderHost {
     try {
       if (this.cancelled.has(job.jobId)) throw new Error("export-cancelled");
       const meshes: Array<[string, StageMeshData]> = [];
+      if (job.format !== "audio") {
+        for (const assetId of legacyPropIds(job.scene)) {
+          const mesh = await this.call<StageMeshData>("read", { query: { kind: "previs.legacy-prop", projectId: job.projectId, assetId } });
+          meshes.push([assetId, mesh]);
+        }
+      }
       const byHash = new Map<string, StageMeshData>();
       const missingMeshes: ProxyExportMissing[] = [];
       const meshAssets = job.format === "audio" ? [] :
@@ -323,7 +334,7 @@ export class PrevisRenderHost {
           sandbox: true,
           nodeIntegration: false,
           backgroundThrottling: false,
-          partition: `previs-${job.jobId}`,
+          ...(this.session ? { session: this.session } : { partition: `previs-${job.jobId}` }),
         },
       });
       const watchdog = setTimeout(() => {
@@ -350,9 +361,10 @@ export class PrevisRenderHost {
         watchdog,
       };
       this.workers.set(window.webContents.id, worker);
+      this.registerWorkerIpc(window);
       window.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
       window.webContents.on("will-navigate", (event) => event.preventDefault());
-      window.webContents.session.setPermissionRequestHandler(
+      if (!this.session) window.webContents.session.setPermissionRequestHandler(
         (_wc, _permission, done) => done(false),
       );
       window.webContents.on("render-process-gone", (_event, details) => {

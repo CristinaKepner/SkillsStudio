@@ -396,7 +396,13 @@ export function registerLab(svc) {
   handle('lab:stop', (id) => { jobs.get(id)?.abort(); return true; });
   handle('lab:running', (id) => jobs.has(id));
   handle('lab:fork', (id, note) => store().fork(id, note || ''));
-  handle('lab:remove', (id) => { store().remove(id); return true; });
+  handle('lab:remove', async (id) => {
+    if (jobs.has(id)) throw new Error('请先停止正在生成的实验。 / Stop the running generation first.');
+    calls.get(id)?.abort();
+    await svc.ensureDirectorX?.closeProject(id);
+    store().remove(id);
+    return true;
+  });
   handle('lab:reveal', (id) => { svc.shell.showItemInFolder(path.join(store().dir(id), 'project.json')); return true; });
   handle('lab:export', async (id) => {
     const p = store().get(id);

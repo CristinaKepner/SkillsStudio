@@ -1,13 +1,13 @@
-# Local Sand3D props
+# Legacy Sand3D props
 
 [中文](README.zh-CN.md)
 
 Ten actual mesh assets selected from [Sandflow/sand3d-objaverse](https://huggingface.co/datasets/Sandflow/sand3d-objaverse), pinned to dataset revision `92dd5858c177734782734c20f20b2de522b229bf`. The dataset contains Sand3D reconstructions of Objaverse objects, not the original textured Objaverse GLBs. Each selected row records source license **CC-BY-4.0** and `license_status=ok`.
 
 - `manifest.json`: stable IDs, Chinese/English names, original attribution, source paths, byte counts and SHA256 hashes.
-- `meshes.json`: offline indexed triangle meshes, centered in a unit bounding box, Y up; `size` restores the source dimensions in metres. `materials` and contiguous `groups` preserve the source part assignments.
-- The ten source USD files total **1,647,254 bytes**; the bundled mesh JSON is **342,147 bytes**. No runtime network request or new application dependency is needed.
-- The library is available in the director's left **Props** tool. Adding uses ordinary `object.add`, preserving undo/redo, duplication, movement and timeline animation. `previs_read.propLibrary` exposes the same ten entries to the Director.
+- The cloud compatibility pack contains indexed triangle meshes, centered in a unit bounding box, Y up; `size` restores the source dimensions in metres. `materials` and contiguous `groups` preserve the source part assignments.
+- The ten source USD files total **1,647,254 bytes**. The **342,147-byte** mesh JSON is published to the private DirectorX release. Existing scenes and reference layouts load it on first use and then use the verified local cache.
+- The **Asset library → Objects** tab and the Director tools `previs_cloud_assets` and `previs_place_cloud_asset` use the current cloud catalog. Old props in a scene retain their materials, dimensions, IDs and credits.
 - The editor, clean preview and video export use the same `ProgramProjection` geometry. Library meshes are retained while scrubbing/playing and disposed on deletion. Interaction/collision planning continues to use the object's bounding box rather than exact triangle collision.
 - Props are set dressing: the pendant model does not create a light automatically. Add a light through the Lights tool when illumination is needed.
 

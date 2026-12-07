@@ -1,13 +1,13 @@
-# Sand3D 本地物体库
+# Sand3D 旧场景兼容模型
 
 [English](README.md)
 
 从 [Sandflow/sand3d-objaverse](https://huggingface.co/datasets/Sandflow/sand3d-objaverse) 选入 10 个真实网格资产，固定数据集版本 `92dd5858c177734782734c20f20b2de522b229bf`。该数据集提供的是 Objaverse 物体的 Sand3D 重建版本，并非原始带材质的 GLB。所选条目的来源许可均为 **CC-BY-4.0**，且 `license_status=ok`。
 
 - `manifest.json` 保存稳定 ID、中英文名称、原始署名、来源路径、字节数和 SHA256。
-- `meshes.json` 保存本地三角网格，居中归一化，Y 轴向上；`size` 恢复来源的米制尺寸；`materials` 和连续的 `groups` 保留源模型各部分的材质对应。
-- 10 个源 USD 共 **1,647,254 字节**，随应用打包的网格 JSON 为 **342,147 字节**。运行时无需联网，也没有新增应用依赖。
-- 导演台左侧「道具」中的本地物体库可直接添加，使用标准 `object.add`，支持撤销、重做、复制、变换和时间线动画。Agent 通过 `previs_read.propLibrary` 查询同一份目录。
+- 云端兼容包保存索引三角网格，居中归一化，Y 轴向上；`size` 恢复来源的米制尺寸；`materials` 和连续的 `groups` 保留源模型各部分的材质对应。
+- 10 个源 USD 共 **1,647,254 字节**。**342,147 字节**的网格 JSON 发布到导演台的私有云库。打开含这些模型的旧场景或参考片布局时下载，之后可使用经过校验的本机缓存。
+- 新布景可以从「资产库 → 对象」或 Agent 的 `previs_cloud_assets`、`previs_place_cloud_asset` 选择云端模型。旧场景已放置的对象保留原材质、尺寸、ID 和署名。
 - 编辑器、成片预演和视频导出使用同一份 `ProgramProjection` 网格；播放和拖动时间线时复用几何，删除时释放。碰撞和规划仍按物体包围盒判断，不使用精确三角面碰撞。
 - 吊灯等模型属于布景道具，不自动发光；照明请通过灯光功能添加。
 

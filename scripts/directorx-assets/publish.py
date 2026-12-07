@@ -67,12 +67,12 @@ def retry(action):
 
 
 class Publisher:
-    def __init__(self, workers, endpoint, bucket_name, region):
+    def __init__(self, workers, endpoint, bucket_name, region, credentials=None):
         self.workers = workers
         self.endpoint = endpoint
         self.bucket_name = bucket_name
         self.region = region
-        self.auth = auth()
+        self.auth = credentials or auth()
         self.local = threading.local()
 
     @property

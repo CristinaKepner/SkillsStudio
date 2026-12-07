@@ -1,6 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { createCamera, createPropObject, listMotionAssets, listPropAssets } from "@dx/previs";
+import { createCamera, createPropObject, listMotionAssets } from "@dx/previs";
 import { read, scope, wrap, write } from "./previs-registration";
 import type { PrevisTools } from "./previs-tools";
 import type { CapabilityDescriptor } from "./capabilities";
@@ -90,7 +90,7 @@ export const STAGING_CAPABILITY: CapabilityDescriptor = {
   kind: "canvas",
   title: "Stage cameras, props, regions and scene plans",
   description:
-    "Browse built-in stage assets, place props, set camera optics and movement, define regions, story beats and scene tasks.",
+    "Browse cloud stage objects and motion clips, place props, set camera optics and movement, define regions, story beats and scene tasks.",
   tools: stagingNames,
   readOnly: false,
   requiresPaidApproval: false,
@@ -101,30 +101,30 @@ export function registerStagingTools(server: McpServer, tools: PrevisTools) {
   server.registerTool(
     "previs_stage_catalog",
     {
-      title: "Browse built-in stage props and motion clips",
-      inputSchema: { library: z.enum(["props", "motions"]), query: z.string().trim().max(150).optional() },
+      title: "Browse cloud objects or motion clips",
+      description: "For props, search the cloud object library and use previs_place_cloud_asset with the returned ID. Motion IDs are used for character animation.",
+      inputSchema: { library: z.enum(["props", "motions"]), query: z.string().trim().max(150).optional(),
+        offset: z.int().nonnegative().optional(), limit: z.int().min(1).max(100).optional() },
       annotations: read,
     },
-    ({ library, query }) =>
-      wrap(() => {
-        const entries = library === "props" ? listPropAssets() : listMotionAssets();
+    ({ library, query, offset = 0, limit }) =>
+      wrap(async () => {
+        if (library === "props") {
+          const page = await tools.cloudAssets({ query, offset, limit }) as { total: number; entries: unknown[] };
+          return { library, total: page.total, entries: page.entries };
+        }
         const keyword = query?.toLocaleLowerCase() ?? "";
-        return {
-          library,
-          entries: entries.filter((item) =>
-            [item.id, item.name, "nameEn" in item ? item.nameEn : item.nameZh].some((label) =>
-              label?.toLocaleLowerCase().includes(keyword),
-            ),
-          ),
-        };
+        const matches = listMotionAssets().filter(item =>
+          [item.id, item.name, item.nameZh].some(label => label?.toLocaleLowerCase().includes(keyword)));
+        return { library, total: matches.length, entries: matches.slice(offset, limit ? offset + limit : undefined) };
       }),
   );
   server.registerTool(
     "previs_place_prop",
     {
-      title: "Place a prop from the built-in library",
+      title: "Replay a legacy Sand3D prop placement",
       description:
-        "Use an asset ID from previs_stage_catalog and a new stable object ID. An optional position is the centre in world metres, Y up.",
+        "Compatibility for saved workflows that already contain a Sand3D ID. For new props, use previs_cloud_assets and previs_place_cloud_asset.",
       inputSchema: { ...edits, assetId: id, objectId: id, name: name.optional(), position: vec.optional() },
       annotations: write,
     },

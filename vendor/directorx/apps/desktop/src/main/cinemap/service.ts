@@ -73,8 +73,8 @@ async function perform(core: Core, request: CinemapImportRequest & { commandId: 
     request.branchId !== undefined && request.branchId !== before.branchId || request.expectedHead !== undefined && request.expectedHead !== before.head)
     throw new DxError("state.stale", { reason: "cinemap-target-changed" });
   if (request.source !== undefined && request.source !== "builtin" && request.source !== "archive") throw new Error("cinemap-invalid-source");
-  const bundled = request.source !== "archive" && options.bundledRoot ? getBundledEntry(options.bundledRoot, request.templateId) : null;
-  const cloud = request.source !== "archive" && !bundled ? cloudSceneEntries.find(row => row.id === request.templateId) : undefined;
+  const cloud = request.source !== "archive" ? cloudSceneEntries.find(row => row.id === request.templateId) : undefined;
+  const bundled = !cloud && request.source !== "archive" && options.bundledRoot ? getBundledEntry(options.bundledRoot, request.templateId) : null;
   if (request.source === "builtin" && !bundled && !cloud) throw new Error("cinemap-builtin-not-found");
   const entry = bundled ?? cloud ?? (options.archiveRoot ? localArchiveEntry(options.archiveRoot, request.templateId) : null);
   if (!entry) throw new Error("scene-package-template-not-found");

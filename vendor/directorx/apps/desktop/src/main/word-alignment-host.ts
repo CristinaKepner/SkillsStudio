@@ -1,4 +1,4 @@
-import { ipcMain, utilityProcess, type BrowserWindow } from "electron";
+import { utilityProcess, type WebContents } from "electron";
 import { join } from "node:path";
 import { readdir, unlink } from "node:fs/promises";
 import type { StageDocument } from "@dx/previs";
@@ -7,12 +7,11 @@ import type { AlignmentWorkerInput } from "./word-alignment-worker";
 
 export class WordAlignmentHost {
   private active: { id: string; cancel(): void } | null = null;
-  constructor(private readonly options: { out: string; cacheDir: string; window(): BrowserWindow | null; projectId(): string | undefined;
+  constructor(private readonly options: { out: string; cacheDir: string; contents: WebContents; projectId(): string | undefined;
     read(nodeId: string): Promise<{ document: StageDocument }>; assetPath(hash: string): Promise<string | null>; prepare(): Promise<void> }) {
-    const authorized = (event: Electron.IpcMainInvokeEvent) => {
-      const window = options.window();
-      return window && event.sender === window.webContents && event.senderFrame === window.webContents.mainFrame;
-    };
+    const { ipc: ipcMain } = options.contents;
+    const authorized = (event: Electron.IpcMainInvokeEvent) =>
+      event.sender === options.contents && event.senderFrame === options.contents.mainFrame;
     ipcMain.handle("word-alignment:cancel", (event, request: { id: string } | undefined) => { if (authorized(event) && request && this.active?.id === request.id) this.cancel(); });
     ipcMain.handle("word-alignment:run", (event, request: WordAlignmentRequest) => {
       if (!authorized(event)) return Promise.reject(new Error("alignment-project-changed"));

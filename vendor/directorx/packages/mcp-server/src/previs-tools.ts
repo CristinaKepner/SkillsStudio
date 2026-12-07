@@ -134,7 +134,7 @@ export class PrevisTools {
       throw new DxError("state.stale", { reason: "cloud-captured-scene-moved" });
     return this.core.call("cinemap.cloud-place", args);
   }
-  cinemapCatalog(): Promise<unknown> { return this.core.call("cinemap.catalog", {}); }
+  cinemapCatalog(args: { library?: string; query?: string; offset?: number; limit?: number } = {}): Promise<unknown> { return this.core.call("cinemap.catalog", args); }
   importCinemap(args: PrevisWrite & { templateId: string; source?: "builtin" | "archive" }): Promise<unknown> {
     this.checkScope(args);
     return this.core.call("cinemap.import", args);
@@ -204,18 +204,33 @@ export function registerPrevisTools(
       kind: z.enum(["model", "interior", "terrain", "vegetation", "road", "wall"]).optional() },
     description: "Search the stage's Cinemap OSS catalog by name, category, alias or ID. Returns total and a page of matching entries. Use the entry id in previs_place_cloud_asset. Catalog and assets are cached locally after first access.",
   }, args => wrap(() => tools.cloudAssets(args)));
+  server.registerTool("previs_cloud_preview", {
+    title: "View a cloud library card image", annotations: { ...read, openWorldHint: true },
+    inputSchema: { scope: z.enum(["scene", "asset"]), id: z.string().min(1).max(128) },
+    description: "Inspect the actual thumbnail for a cloud scene from previs_cinemap_catalog or an object from previs_cloud_assets before importing it.",
+  }, async ({ scope, id }) => {
+    try {
+      const url = scope === "scene" ? await core.call<string | null>("cinemap.scene-preview", { templateId: id })
+        : await core.call<string | null>("cinemap.cloud-preview", { assetId: id });
+      const image = url && /^data:(image\/(?:jpeg|webp));base64,(.+)$/.exec(url);
+      if (!image) throw new DxError("asset.missing", { reason: "cloud-preview-unavailable", id });
+      return { content: [{ type: "image" as const, mimeType: image[1]!, data: image[2]! }] };
+    } catch (error) { return wrap(() => { throw error; }); }
+  });
   server.registerTool("previs_place_cloud_asset", {
     title: "Place a cloud asset in the current scene", annotations: { ...write, openWorldHint: true },
     inputSchema: { ...scope, assetId: z.string().min(1).max(128), position: z.tuple([z.number(), z.number(), z.number()]).optional() },
     description: "Place one catalog asset as a movable static object with project-owned geometry. Pass an id returned by previs_cloud_assets, the observed branch/head and scene revision. Optional position is the bottom-center XYZ in metres (Y up), default [0,0,0]. Rooms, sample paths and terrain models place as static meshes; use terrain editing tools for editable roads or brush strokes. One undoable edit. Returns objectId. Retry the identical request with the same commandId.",
   }, args => wrap(() => tools.placeCloudAsset(args)));
   server.registerTool("previs_cinemap_catalog", {
-    title: "List local Cinemap scenes", inputSchema: {}, annotations: read,
-    description: "List the bundled blank terrain, eight on-demand studio templates, and any locally configured DirectorX scene library. Each entry reports source (builtin or archive), importable and a reason when unavailable. Built-in scenes work without the external archive. No network request or new archive directory access. The person chooses the archive folder in the scene library. Available while this project is open in the desktop app.",
-  }, () => wrap(() => tools.cinemapCatalog()));
+    title: "Browse cloud scenes and local Cinemap archives", annotations: read,
+    inputSchema: { library: z.enum(["cloud", "archive"]).optional(), query: z.string().max(256).optional(),
+      offset: z.int().nonnegative().optional(), limit: z.int().min(1).max(100).optional() },
+    description: "Find scene IDs by Chinese or English name, category, ID or description. Use library=cloud for the on-demand OSS scene library, or archive for a configured personal archive. Returns importability, source geometry scope and known omissions. Select a result with previs_import_cinemap. Specify limit or query for paged results. An empty request retains the complete catalog.",
+  }, args => wrap(() => tools.cinemapCatalog(args)));
   server.registerTool("previs_import_cinemap", {
     title: "Import a Cinemap scene", annotations: write,
-    description: "Import blank terrain, download a selected studio template, or open a normalized template from the local library. Pass templateId and source from previs_cinemap_catalog; omitting source prefers built-in. Append a new scene after the referenced current scene without replacing user work, as one undoable edit. Read exact head and scene revision first. Returns new sceneId, object/mesh counts and limitations. Preserves the authenticated agent actor. Cloud templates use a signed, checksum-verified download on first use. Reuse the identical commandId only for an identical transport retry; stale heads require replanning.",
+    description: "Download an editable template or import a QZ scene from the cloud library. Also supports configured local archives. Pass templateId and source from previs_cinemap_catalog; omitting source prefers built-in. Append a new scene after the referenced current scene without replacing user work, as one undoable edit. Read exact head and scene revision first. Returns new sceneId, object/mesh counts and limitations. Preserves the authenticated agent actor. Cloud templates use a signed, checksum-verified download on first use. Reuse the identical commandId only for an identical transport retry; stale heads require replanning.",
     inputSchema: { ...scope, templateId: z.string().regex(/^[a-z0-9][a-z0-9_-]{0,127}$/), source: z.enum(["builtin", "archive"]).optional() },
   }, args => wrap(() => tools.importCinemap(args)));
   const replanQuery = { projectId: z.uuid(), branchId: z.uuid(), planId: z.uuid() };
@@ -262,7 +277,7 @@ export function registerPrevisTools(
     {
       title: "Read 3D stage",
       description:
-        "Read the committed stage and scene with project, branch, head, scene revision, objects including character actionEvents and authored colors, cameras, shots, whiteModelShots (per-shot actor tiers and scene-time prompt segments), regions, planning, dialogue with optional wordAlignmentEnabled/wordTimingLocked/wordAlignment and action apex/binding metadata, and jobs. motionLibrary lists available skeletal clips with stable IDs, names, source and durationUs. propLibrary lists ten offline Sand3D objects with stable asset IDs, metre sizes and attribution. To add a library object, copy creationDefaults.box, set assetId to the library ID, name and size from that entry, and position Y to size[1]/2 to rest it on the ground; then use object.add. Its mesh is available in editing, previews and exports. creationDefaults supplies complete uncommitted box, character with detailed humanoid skeleton, camera and region payloads with fresh IDs for add operations; they are not existing scene instances. Defaults only to this turn's captured scope, never the live UI selection.",
+        "Read the committed stage and scene with project, branch, head, scene revision, objects including character actionEvents and authored colors, cameras, shots, whiteModelShots (per-shot actor tiers and scene-time prompt segments), regions, planning, dialogue with optional wordAlignmentEnabled/wordTimingLocked/wordAlignment and action apex/binding metadata, and jobs. motionLibrary lists available skeletal clips with stable IDs, names, source and durationUs. assetLibrary identifies the cloud search and placement tools. propLibrary contains compatibility metadata for legacy props already present in the document. Find a model with previs_cloud_assets and use its ID with previs_place_cloud_asset. creationDefaults supplies complete uncommitted box, character with detailed humanoid skeleton, camera and region payloads with fresh IDs for add operations; they are not existing scene instances. Defaults only to this turn's captured scope, never the live UI selection.",
       inputSchema: {
         nodeId: z.uuid().optional(),
         sceneId: z.string().min(1).max(128).optional(),

@@ -76,5 +76,5 @@ export function useCameraVoice(enabled: boolean, language: "zh" | "en", run: (te
       cap.timer = setTimeout(() => { if (active.current === cap) end(true); }, 15_000);
     } catch (err) { stopTracks(); fail(err); }
   };
-  return { start, stop: () => end(true), talking: phase === "listening" || phase === "opening", busy: phase === "reading", message };
+  return { start, stop: () => end(true), cancel: () => end(false), talking: phase === "listening" || phase === "opening", busy: phase === "reading", message };
 }

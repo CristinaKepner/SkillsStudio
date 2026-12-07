@@ -1,4 +1,3 @@
-import { dirname, join } from "node:path";
 import { Worker } from "node:worker_threads";
 import { DxError, PROTOCOL, RoadDrawRequest, RoadPresetsRequest, TerrainCancelRequest, type ActorContext, type CommandResult,
   NativeConstructionRequest, NativeTerrainRequest, TerrainCatalogRequest, TerrainInspectRequest, type TerrainEditScope,
@@ -9,7 +8,7 @@ import type { Core } from "./core";
 import { applyStageOperations, roadStroke, STAGE_PATH_PRESETS, validateTerrainStroke,
   type PrevisOperation, type TerrainReplaceOperation, type TerrainStroke, type SceneDocument, type StageDocument } from "@dx/previs";
 
-export interface TerrainWorkerInput { scene: SceneDocument; geometryRoot: string; bundleRoot?: string; stroke: TerrainStroke }
+export interface TerrainWorkerInput { scene: SceneDocument; geometryRoot: string; stroke: TerrainStroke }
 export interface TerrainPreparedEdit { operation: TerrainReplaceOperation | null; placement?: PrevisOperation[]; warnings: string[] }
 
 export interface TerrainReceipt { requestHash: string; roadObjectId?: string; createdObjectIds?: string[]; warnings: string[] }
@@ -30,7 +29,7 @@ function checked<T>(parsed: { success: true; data: T } | { success: false }, met
 }
 interface Entry { key: string; owner: string; cancelOwner: string; scope: TerrainEditScope; controller: AbortController; state: TerrainCancelResult["state"]; promise: Promise<TerrainApplyResult> }
 export interface TerrainServiceOptions {
-  workerFile: string; bundleRoot?: string; isCurrent(): boolean;
+  workerFile: string; isCurrent(): boolean;
   /** Unit tests may inject a bounded computation; production always uses the worker. */
   run?(input: TerrainWorkerInput, signal: AbortSignal): Promise<TerrainPreparedEdit>;
 }
@@ -166,7 +165,7 @@ export class TerrainEditService {
     const { document, scene } = this.current(request);
     if (entry.controller.signal.aborted) throw new Error("terrain-cancelled");
     const input = { scene: structuredClone(scene), geometryRoot: this.core.stageMeshes.root,
-      bundleRoot: this.options.bundleRoot ?? join(dirname(this.options.workerFile), "cinemap"), stroke: request.stroke };
+      stroke: request.stroke };
     const result = await (this.options.run?.(input, entry.controller.signal) ?? runWorker(input, this.options.workerFile, entry.controller.signal));
     if (entry.controller.signal.aborted) throw new Error("terrain-cancelled");
     this.current(request);

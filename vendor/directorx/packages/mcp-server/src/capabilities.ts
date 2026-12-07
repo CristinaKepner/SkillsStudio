@@ -39,8 +39,8 @@ export const CAPABILITY_DESCRIPTORS: readonly CapabilityDescriptor[] = [
   },
   {
     id: "previs.read", kind: "context", title: "Inspect 3D scenes and sample frames",
-    description: "Read scene revisions, Object mode transforms, Edit mode mesh vertices/edges/faces, Pose mode rest/evaluated bones, camera projections, planning and frame-by-frame world-space character penetration intervals (穿模检测). Browse native road styles and built-in and local Cinemap scene templates. Read the reference film staging skill for shot, cast and dialogue reconstruction.",
-    tools: ["previs_list", "previs_read", "previs_object_inspect", "previs_mesh_inspect", "previs_rig_inspect", "previs_reference_skill", "previs_cinemap_catalog", "previs_cloud_assets", "previs_road_presets", "previs_diagnostics", "previs_collision_check", "previs_surface_contact", "previs_job_status"],
+    description: "Read scene revisions, Object mode transforms, Edit mode mesh vertices/edges/faces, Pose mode rest/evaluated bones, camera projections, planning and frame-by-frame world-space character penetration intervals (穿模检测). Browse native road styles, cloud assets and scene previews, and configured Cinemap archives. Read the reference film staging skill for shot, cast and dialogue reconstruction.",
+    tools: ["previs_list", "previs_read", "previs_object_inspect", "previs_mesh_inspect", "previs_rig_inspect", "previs_reference_skill", "previs_cinemap_catalog", "previs_cloud_assets", "previs_cloud_preview", "previs_road_presets", "previs_diagnostics", "previs_collision_check", "previs_surface_contact", "previs_job_status"],
     readOnly: true, requiresPaidApproval: false, resultKinds: ["stage", "scene", "catalog", "diagnostics", "image", "receipt"],
   },
   {

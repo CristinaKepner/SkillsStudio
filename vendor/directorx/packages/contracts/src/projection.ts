@@ -328,6 +328,7 @@ export type ReadQuery =
   | { kind: "previs.list"; nodeId?: string }
   | { kind: "previs.read"; nodeId: string; sceneId?: string }
   | { kind: "previs.mesh"; projectId: string; hash: string }
+  | { kind: "previs.legacy-prop"; projectId: string; assetId: string }
   | { kind: "previs.modeling-mesh"; nodeId: string; sceneId: string; objectId: string; element?: "vertex" | "edge" | "face"; offset?: number; limit?: number }
   | { kind: "previs.rig-inspect"; nodeId: string; sceneId: string; objectId: string; timeUs: number; jointIds?: string[]; cameraId?: string }
   | { kind: "previs.object-inspect"; nodeId: string; sceneId: string; objectIds: string[]; timeUs: number }

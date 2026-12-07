@@ -1,0 +1,4962 @@
+[
+  {
+    "id": "blank_terrain",
+    "name": "空白地形",
+    "nameEn": "Blank Terrain",
+    "kind": "landscape",
+    "description": "可绘制、塑形的空白地形。",
+    "scope": "可编辑地形",
+    "limitations": "",
+    "objects": 1,
+    "package": {
+      "file": "scene-packages/54c78fa762674949ae83010c84702524dac5394a4133a2f4f9cecc61f2fa9b20.zip",
+      "sha256": "54c78fa762674949ae83010c84702524dac5394a4133a2f4f9cecc61f2fa9b20",
+      "bytes": 157897
+    },
+    "preview": {
+      "file": "scene-previews/771943df08de135d0808ff1780179021df635c6c58612999252ec5b4665dee88.webp",
+      "sha256": "771943df08de135d0808ff1780179021df635c6c58612999252ec5b4665dee88",
+      "bytes": 1622
+    }
+  },
+  {
+    "id": "city_shanghai",
+    "name": "上海 · 外滩与陆家嘴",
+    "nameEn": "City Shanghai",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "外滩遥望陆家嘴：江湾内摩天楼群、东方明珠与圆形天桥；背后为石库门里弄与梧桐大道，延安高架横穿。",
+    "limitations": "",
+    "objects": 743,
+    "model": {
+      "file": "scene-models/a7ce229ca0e8afa640336a3dbc34ae59288531626a360b22535c88a18a696edc.glb",
+      "sha256": "a7ce229ca0e8afa640336a3dbc34ae59288531626a360b22535c88a18a696edc",
+      "bytes": 32491708
+    },
+    "preview": {
+      "file": "scene-previews/ec7863999361f9c399bf146fdb2eec792c8d21f317524044bc7def2015706dd1.webp",
+      "sha256": "ec7863999361f9c399bf146fdb2eec792c8d21f317524044bc7def2015706dd1",
+      "bytes": 32298
+    },
+    "camera": {
+      "position": [
+        337.92,
+        368.73769178181885,
+        337.92
+      ],
+      "target": [
+        0,
+        -2.0209125243127346,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_american_small_town",
+    "name": "美国小镇 · 主街与郊区",
+    "nameEn": "City American Small Town",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "钟楼广场与双街区主街，外围独栋住宅格网与死胡同；配高中橄榄球场、加油站、铁路、粮仓、镇名水塔及西北湖林。",
+    "limitations": "",
+    "objects": 787,
+    "model": {
+      "file": "scene-models/f416f940d1a18ab7f30e52aaa2c96e2cca1fc4a45c13178897753f033f15bcc2.glb",
+      "sha256": "f416f940d1a18ab7f30e52aaa2c96e2cca1fc4a45c13178897753f033f15bcc2",
+      "bytes": 37317580
+    },
+    "preview": {
+      "file": "scene-previews/1f868e0645257de8c7a3920704357c1d502671110a559adff05f432f695305d5.webp",
+      "sha256": "1f868e0645257de8c7a3920704357c1d502671110a559adff05f432f695305d5",
+      "bytes": 27888
+    },
+    "camera": {
+      "position": [
+        337.92,
+        371.85814942359923,
+        337.92
+      ],
+      "target": [
+        0,
+        -0.7974516153335571,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "in_room_living",
+    "name": "客厅",
+    "nameEn": "In Room Living",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 27,
+    "model": {
+      "file": "scene-models/98e22c5219a10190abc3767b189f66d0535ee52586f70bfcb13a5c8b4f817691.glb",
+      "sha256": "98e22c5219a10190abc3767b189f66d0535ee52586f70bfcb13a5c8b4f817691",
+      "bytes": 3289924
+    },
+    "preview": {
+      "file": "scene-previews/d17e3ebf7b308147ebf85163b5058cfb45fd18f469aa660d5db8b3b7f00ef234.jpg",
+      "sha256": "d17e3ebf7b308147ebf85163b5058cfb45fd18f469aa660d5db8b3b7f00ef234",
+      "bytes": 26839
+    }
+  },
+  {
+    "id": "in_room_bedroom",
+    "name": "卧室",
+    "nameEn": "In Room Bedroom",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 20,
+    "model": {
+      "file": "scene-models/9b9c25cbc67e860f1ac236769d64d45b2d7f98567b54ab0aa256b5a7fdd2703a.glb",
+      "sha256": "9b9c25cbc67e860f1ac236769d64d45b2d7f98567b54ab0aa256b5a7fdd2703a",
+      "bytes": 1865428
+    },
+    "preview": {
+      "file": "scene-previews/016a2b63e16f815ef035509b82f4917bb261477696ba3881cfe197ad4ad10253.jpg",
+      "sha256": "016a2b63e16f815ef035509b82f4917bb261477696ba3881cfe197ad4ad10253",
+      "bytes": 24177
+    }
+  },
+  {
+    "id": "in_room_kitchen",
+    "name": "厨房",
+    "nameEn": "In Room Kitchen",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 17,
+    "model": {
+      "file": "scene-models/7654d9650cc453108df7fa03c31711d170c6917e534078b800abffdc38490e0b.glb",
+      "sha256": "7654d9650cc453108df7fa03c31711d170c6917e534078b800abffdc38490e0b",
+      "bytes": 1621136
+    },
+    "preview": {
+      "file": "scene-previews/b6c700ecf57db0ea75458dde18e049a9290a4373daf116e4dac6c7ae96cb6731.jpg",
+      "sha256": "b6c700ecf57db0ea75458dde18e049a9290a4373daf116e4dac6c7ae96cb6731",
+      "bytes": 24247
+    }
+  },
+  {
+    "id": "in_room_bathroom",
+    "name": "卫生间",
+    "nameEn": "In Room Bathroom",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 12,
+    "model": {
+      "file": "scene-models/1cb44c35ed5e626062fa034ca1e05619042f575977da8ff9ddf8f9771bbcb505.glb",
+      "sha256": "1cb44c35ed5e626062fa034ca1e05619042f575977da8ff9ddf8f9771bbcb505",
+      "bytes": 1106628
+    },
+    "preview": {
+      "file": "scene-previews/5c8ca93e345e5c13523f5fbc22a340f780f51d25b32e5e76c72fe42a19e79ccd.jpg",
+      "sha256": "5c8ca93e345e5c13523f5fbc22a340f780f51d25b32e5e76c72fe42a19e79ccd",
+      "bytes": 20649
+    }
+  },
+  {
+    "id": "in_room_office",
+    "name": "开放办公区",
+    "nameEn": "In Room Office",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 33,
+    "model": {
+      "file": "scene-models/5f5ac056e79500aa71efb3b116142f9b9c87e3150e59911abab4907d702138f3.glb",
+      "sha256": "5f5ac056e79500aa71efb3b116142f9b9c87e3150e59911abab4907d702138f3",
+      "bytes": 1997272
+    },
+    "preview": {
+      "file": "scene-previews/fba66ba8da42afde3e373fad85b8487f9888983c84c3a0263e24ba78ae5ee04b.jpg",
+      "sha256": "fba66ba8da42afde3e373fad85b8487f9888983c84c3a0263e24ba78ae5ee04b",
+      "bytes": 32661
+    }
+  },
+  {
+    "id": "in_room_meeting",
+    "name": "会议室",
+    "nameEn": "In Room Meeting",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 26,
+    "model": {
+      "file": "scene-models/d9643d3aa9e9a8e2858d204a12fbbd95fa5dca136dcfcab70e61bfdbea194d7c.glb",
+      "sha256": "d9643d3aa9e9a8e2858d204a12fbbd95fa5dca136dcfcab70e61bfdbea194d7c",
+      "bytes": 1466804
+    },
+    "preview": {
+      "file": "scene-previews/32c1a16e6d863d3826facbb820c84e38280ed54f14cc61935858c661dc22153c.jpg",
+      "sha256": "32c1a16e6d863d3826facbb820c84e38280ed54f14cc61935858c661dc22153c",
+      "bytes": 29629
+    }
+  },
+  {
+    "id": "in_room_cafe",
+    "name": "咖啡馆",
+    "nameEn": "In Room Cafe",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 28,
+    "model": {
+      "file": "scene-models/a5fc04bebb3cd46c69b09f253fc83ef7e1fcd24f922f521879250239052b6587.glb",
+      "sha256": "a5fc04bebb3cd46c69b09f253fc83ef7e1fcd24f922f521879250239052b6587",
+      "bytes": 2377604
+    },
+    "preview": {
+      "file": "scene-previews/2a1b9a4b7dfa171dca9855fc5f4eeeada2e13f5ccf046fc848a3ac3fc3d50eaf.jpg",
+      "sha256": "2a1b9a4b7dfa171dca9855fc5f4eeeada2e13f5ccf046fc848a3ac3fc3d50eaf",
+      "bytes": 26512
+    }
+  },
+  {
+    "id": "in_room_restaurant",
+    "name": "餐厅",
+    "nameEn": "In Room Restaurant",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 33,
+    "model": {
+      "file": "scene-models/5579242fae4acb15eac5f7df7a70046de69ec7996cddd99aa7820509dfddba77.glb",
+      "sha256": "5579242fae4acb15eac5f7df7a70046de69ec7996cddd99aa7820509dfddba77",
+      "bytes": 2357920
+    },
+    "preview": {
+      "file": "scene-previews/f9caf3383958d9b778ba01122d52911c798916db203f7bcc2b0b8cc08a001425.jpg",
+      "sha256": "f9caf3383958d9b778ba01122d52911c798916db203f7bcc2b0b8cc08a001425",
+      "bytes": 25684
+    }
+  },
+  {
+    "id": "in_room_store",
+    "name": "便利店",
+    "nameEn": "In Room Store",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 17,
+    "model": {
+      "file": "scene-models/f3cd53f7263ba3b9cef883b39d582815a59847c684a7c5062045480b5c93ca89.glb",
+      "sha256": "f3cd53f7263ba3b9cef883b39d582815a59847c684a7c5062045480b5c93ca89",
+      "bytes": 1256588
+    },
+    "preview": {
+      "file": "scene-previews/387bcfb715fe86410be000cc91754de6fde736e3bffb7fb2cf239b4335e52565.jpg",
+      "sha256": "387bcfb715fe86410be000cc91754de6fde736e3bffb7fb2cf239b4335e52565",
+      "bytes": 33940
+    }
+  },
+  {
+    "id": "in_room_classroom",
+    "name": "教室",
+    "nameEn": "In Room Classroom",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 32,
+    "model": {
+      "file": "scene-models/776a9d036849fad6b9a9ed93988e6d870cc88325eb93f970cd8d47495b481b7d.glb",
+      "sha256": "776a9d036849fad6b9a9ed93988e6d870cc88325eb93f970cd8d47495b481b7d",
+      "bytes": 897004
+    },
+    "preview": {
+      "file": "scene-previews/44ca3279e1d4b4b50497003f1911883b4667f1bd5f300afcd1a45f3bf69465a2.jpg",
+      "sha256": "44ca3279e1d4b4b50497003f1911883b4667f1bd5f300afcd1a45f3bf69465a2",
+      "bytes": 31768
+    }
+  },
+  {
+    "id": "in_room_ward",
+    "name": "病房",
+    "nameEn": "In Room Ward",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 20,
+    "model": {
+      "file": "scene-models/bb3f413200f97d8f2c87f922617ab8f34f435b48efd391f7c3edb2b430eee457.glb",
+      "sha256": "bb3f413200f97d8f2c87f922617ab8f34f435b48efd391f7c3edb2b430eee457",
+      "bytes": 2090640
+    },
+    "preview": {
+      "file": "scene-previews/bf51949a86c1dcad176a23c82d191bbeb644e383ef7f66ee5bf988805b2da30e.jpg",
+      "sha256": "bf51949a86c1dcad176a23c82d191bbeb644e383ef7f66ee5bf988805b2da30e",
+      "bytes": 24982
+    }
+  },
+  {
+    "id": "in_room_gym",
+    "name": "健身房",
+    "nameEn": "In Room Gym",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 27,
+    "model": {
+      "file": "scene-models/1d3074b943db954fbf4bf84e01630c53bf56468a32e6d66a92ed14c115dff5b0.glb",
+      "sha256": "1d3074b943db954fbf4bf84e01630c53bf56468a32e6d66a92ed14c115dff5b0",
+      "bytes": 2305668
+    },
+    "preview": {
+      "file": "scene-previews/43456da9195108e0f631771d912dbcd691dde7d7b48fcfa3ac4e599fc49de156.jpg",
+      "sha256": "43456da9195108e0f631771d912dbcd691dde7d7b48fcfa3ac4e599fc49de156",
+      "bytes": 28306
+    }
+  },
+  {
+    "id": "farm_plain",
+    "name": "农田平原",
+    "nameEn": "Agricultural Plain",
+    "kind": "landscape",
+    "scope": "完整静态场景",
+    "description": "地势平坦且适合规划农业种植的平原。",
+    "limitations": "",
+    "objects": 68,
+    "model": {
+      "file": "scene-models/90023117d3147b3acff15b18f95de14d2b042d5d632d0bdbe75f1ff614ce7179.glb",
+      "sha256": "90023117d3147b3acff15b18f95de14d2b042d5d632d0bdbe75f1ff614ce7179",
+      "bytes": 21431720
+    },
+    "preview": {
+      "file": "scene-previews/9bcc9eec8646c2de1f0844eeb874ffe18da10d0c486e3eb46c9981beb61ba8d4.webp",
+      "sha256": "9bcc9eec8646c2de1f0844eeb874ffe18da10d0c486e3eb46c9981beb61ba8d4",
+      "bytes": 5546
+    },
+    "camera": {
+      "position": [
+        337.92,
+        368.8755068325996,
+        337.92
+      ],
+      "target": [
+        0,
+        -1.0664897859096527,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "glacier_valley",
+    "name": "冰川谷 · 地形与已捕获布置",
+    "nameEn": "Glacial Valley",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 399 处归档地表散布。缺少 12 处非程序化或朝向未支持的地表散布。U形谷里一条冰川从雪山间流下，见裂隙排与冰碛垄，终碛围着融水湖，谷底苔原与漂砾",
+    "limitations": "原归档缺少 12 处地表散布",
+    "objects": 507,
+    "model": {
+      "file": "scene-models/a3e101873d3dabcbb24ea080d2bb7ae39643bb4cb361cc20cb19d735c0a0bb3e.glb",
+      "sha256": "a3e101873d3dabcbb24ea080d2bb7ae39643bb4cb361cc20cb19d735c0a0bb3e",
+      "bytes": 19275844
+    },
+    "preview": {
+      "file": "scene-previews/1fc4d191e83a1f15b3bfcc8c87063b68c8dabd0c363d2975b2541436868a62d5.webp",
+      "sha256": "1fc4d191e83a1f15b3bfcc8c87063b68c8dabd0c363d2975b2541436868a62d5",
+      "bytes": 10004
+    },
+    "camera": {
+      "position": [
+        337.92,
+        473.27739013671874,
+        337.92
+      ],
+      "target": [
+        0,
+        50.25381350517273,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "fa_battlefield_ruins",
+    "name": "古战场遗迹 · 地形与已捕获布置",
+    "nameEn": "Ancient Battlefield Ruins",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 175 处归档地表散布。缺少 29 处非程序化或朝向未支持的地表散布。两军对垒的古战场遗迹：散落土垒、营帐与残骸，一侧连着残破城池与神庙，神道通往陵园，烽燧长城翻越北山",
+    "limitations": "原归档缺少 29 处地表散布",
+    "objects": 467,
+    "model": {
+      "file": "scene-models/f88d1e9bc7b9ba3b04e98d6cd6d6e9491bd63abe2cd669d25fbc3c714df43c29.glb",
+      "sha256": "f88d1e9bc7b9ba3b04e98d6cd6d6e9491bd63abe2cd669d25fbc3c714df43c29",
+      "bytes": 18605780
+    },
+    "preview": {
+      "file": "scene-previews/730e0a655cbc0db0854ec555b2d00e583e565313168cfb69f356f5e598ae8d13.webp",
+      "sha256": "730e0a655cbc0db0854ec555b2d00e583e565313168cfb69f356f5e598ae8d13",
+      "bytes": 7012
+    },
+    "camera": {
+      "position": [
+        337.92,
+        377.90689052581786,
+        337.92
+      ],
+      "target": [
+        0,
+        4.004233479499817,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "karst_peaks",
+    "name": "喀斯特峰林",
+    "nameEn": "Karst Tower Forest",
+    "kind": "landscape",
+    "scope": "归档布局与原生散布复原",
+    "description": "已补回 96 处归档地表散布。平坝之上石灰岩峰林成团拔起，河流在丛峰间迂回蜿蜒，沿岸环绕水田。散布构件来自后续采集的 Cinemap 原生生成器。",
+    "limitations": "",
+    "objects": 207,
+    "model": {
+      "file": "scene-models/af6c1d1b8f668969b8b347534057ede110f87a5a50addc4f44bd6908ef31c461.glb",
+      "sha256": "af6c1d1b8f668969b8b347534057ede110f87a5a50addc4f44bd6908ef31c461",
+      "bytes": 56444936
+    },
+    "preview": {
+      "file": "scene-previews/4d1bf30f0a7229aaf97f8d5dda153e8921a6f9dd6d07e4f5fa08ce73c1c815a9.webp",
+      "sha256": "4d1bf30f0a7229aaf97f8d5dda153e8921a6f9dd6d07e4f5fa08ce73c1c815a9",
+      "bytes": 15848
+    },
+    "camera": {
+      "position": [
+        337.92,
+        397.9308840179443,
+        337.92
+      ],
+      "target": [
+        0,
+        13.022555708885193,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "geothermal_valley",
+    "name": "地热谷",
+    "nameEn": "Geothermal Valley",
+    "kind": "landscape",
+    "scope": "归档布局与原生散布复原",
+    "description": "已补回 1201 处归档地表散布。火山脚下的一片地热谷：泉华台、彩环热泉、一条冒汽的裂隙和一座小渣锥。散布构件来自后续采集的 Cinemap 原生生成器。",
+    "limitations": "",
+    "objects": 1282,
+    "model": {
+      "file": "scene-models/7d01ecf49e62f7c4863b5304c245ef67d3097746853bd51e968135ab2775ff8c.glb",
+      "sha256": "7d01ecf49e62f7c4863b5304c245ef67d3097746853bd51e968135ab2775ff8c",
+      "bytes": 18282660
+    },
+    "preview": {
+      "file": "scene-previews/e4f5be39180200db4f57ef71e40e6771d388324a66b8c3e47e825bffb093d45a.webp",
+      "sha256": "e4f5be39180200db4f57ef71e40e6771d388324a66b8c3e47e825bffb093d45a",
+      "bytes": 9090
+    },
+    "camera": {
+      "position": [
+        337.92,
+        416.8605810546875,
+        337.92
+      ],
+      "target": [
+        0,
+        22.59993886947632,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_base",
+    "name": "城市底板",
+    "nameEn": "City base",
+    "kind": "landscape",
+    "scope": "完整静态场景",
+    "description": "专为建造城市而准备的平整底板。",
+    "limitations": "",
+    "objects": 80,
+    "model": {
+      "file": "scene-models/6d45e7b707d0252896cf7d4ac6c223b12d2a0ef1ece3a7846b911f0ed12bcf88.glb",
+      "sha256": "6d45e7b707d0252896cf7d4ac6c223b12d2a0ef1ece3a7846b911f0ed12bcf88",
+      "bytes": 23887700
+    },
+    "preview": {
+      "file": "scene-previews/72b9ef34e92c7cbf6924ae8b6c20316a9a8d186f30d072d093e30368f53f54bd.webp",
+      "sha256": "72b9ef34e92c7cbf6924ae8b6c20316a9a8d186f30d072d093e30368f53f54bd",
+      "bytes": 7088
+    },
+    "camera": {
+      "position": [
+        337.92,
+        368.8090772771835,
+        337.92
+      ],
+      "target": [
+        0,
+        -1.706997811794281,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "grand_canyon",
+    "name": "大峡谷",
+    "nameEn": "Grand Canyon",
+    "kind": "landscape",
+    "scope": "归档布局与原生散布复原",
+    "description": "已补回 389 处归档地表散布。高台原被巨型大峡谷剖开，阶梯状谷壁岩层色泽鲜明，江河穿流谷底，支谷四面汇入。散布构件来自后续采集的 Cinemap 原生生成器。",
+    "limitations": "",
+    "objects": 466,
+    "model": {
+      "file": "scene-models/dffb70ed394a2b2dcdf3fd2a7e12cd88bafe209c963fada79193e191370b6a6b.glb",
+      "sha256": "dffb70ed394a2b2dcdf3fd2a7e12cd88bafe209c963fada79193e191370b6a6b",
+      "bytes": 15388604
+    },
+    "preview": {
+      "file": "scene-previews/8a3ff4078ee52961034c16b0f0b75b48b8c9cc882d230e87e21c2ca81a5770ca.webp",
+      "sha256": "8a3ff4078ee52961034c16b0f0b75b48b8c9cc882d230e87e21c2ca81a5770ca",
+      "bytes": 15706
+    },
+    "camera": {
+      "position": [
+        337.92,
+        407.16749252319335,
+        337.92
+      ],
+      "target": [
+        0,
+        -7.509260177612305,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "rural_great_plains",
+    "name": "大平原",
+    "nameEn": "Great Plains",
+    "kind": "landscape",
+    "scope": "归档布局与原生散布复原",
+    "description": "已补回 129 处归档地表散布。正南正北的一英里网格土路，每个四分之一块设喷灌圆田与干草角；偶见带防风林的农场院落，小溪斜穿。散布构件来自后续采集的 Cinemap 原生生成器。",
+    "limitations": "",
+    "objects": 211,
+    "model": {
+      "file": "scene-models/556ed38a6a2f58fd1588a8e467a25d95c8b4d8961fc5a459243ce172ef7381ec.glb",
+      "sha256": "556ed38a6a2f58fd1588a8e467a25d95c8b4d8961fc5a459243ce172ef7381ec",
+      "bytes": 24216804
+    },
+    "preview": {
+      "file": "scene-previews/a73c640011ba172458ac9d93c291cc056da2b5ca6cad2abcc8365f44131ffe24.webp",
+      "sha256": "a73c640011ba172458ac9d93c291cc056da2b5ca6cad2abcc8365f44131ffe24",
+      "bytes": 9678
+    },
+    "camera": {
+      "position": [
+        337.92,
+        369.0176915371418,
+        337.92
+      ],
+      "target": [
+        0,
+        -0.8100436180830002,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "rural_terraced_valley",
+    "name": "山间梯田",
+    "nameEn": "Mountain Terraces",
+    "kind": "landscape",
+    "scope": "完整静态场景",
+    "description": "云贵式山谷：谷底一条河，两坡从河边切到半山的弧形梯田如镜水面，山顶林木与蘑菇房村寨相伴。",
+    "limitations": "",
+    "objects": 81,
+    "model": {
+      "file": "scene-models/ddfea01885039909ebc71f3d2290fdd64745bd827f478a66593393e5c7d89633.glb",
+      "sha256": "ddfea01885039909ebc71f3d2290fdd64745bd827f478a66593393e5c7d89633",
+      "bytes": 24868716
+    },
+    "preview": {
+      "file": "scene-previews/968efcab78b09a8b0c7d80d1db9a551311936e6b0757421c045fa2c2d6abbf2a.webp",
+      "sha256": "968efcab78b09a8b0c7d80d1db9a551311936e6b0757421c045fa2c2d6abbf2a",
+      "bytes": 10854
+    },
+    "camera": {
+      "position": [
+        337.92,
+        411.6153532409668,
+        337.92
+      ],
+      "target": [
+        0,
+        20.051104426383972,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "fjord",
+    "name": "峡湾",
+    "nameEn": "Fjord",
+    "kind": "landscape",
+    "scope": "归档布局与原生散布复原",
+    "description": "已补回 720 处归档地表散布。深邃峡湾自外海切入群山，冷色深水两侧峭壁高耸，崖顶覆有松林草坡，支峡悬挂瀑布。散布构件来自后续采集的 Cinemap 原生生成器。",
+    "limitations": "",
+    "objects": 829,
+    "model": {
+      "file": "scene-models/e6d71006808051cc0ef947e1c601b009790749c361c9967f5159a63dd2d22d04.glb",
+      "sha256": "e6d71006808051cc0ef947e1c601b009790749c361c9967f5159a63dd2d22d04",
+      "bytes": 19691688
+    },
+    "preview": {
+      "file": "scene-previews/8440fba83d1da8e5aad890327a610ff3ba51296a4d7ef3df001c885a8b348396.webp",
+      "sha256": "8440fba83d1da8e5aad890327a610ff3ba51296a4d7ef3df001c885a8b348396",
+      "bytes": 12074
+    },
+    "camera": {
+      "position": [
+        337.92,
+        430.2504583740234,
+        337.92
+      ],
+      "target": [
+        0,
+        24.20522928237915,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "scifi_wasteland",
+    "name": "废土 · 地形与已捕获布置",
+    "nameEn": "Wasteland",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 1917 处归档地表散布。缺少 81 处非程序化或朝向未支持的地表散布。龟裂荒原：散落残骸与锈斑、两道坠毁残骸带、辐射区警戒圈，北面压来核冬天灰雪",
+    "limitations": "原归档缺少 81 处地表散布",
+    "objects": 2056,
+    "model": {
+      "file": "scene-models/040d62eb809087191892e93cac989ac309a3bedcbf2b545541a6f0a6f5a3f7c9.glb",
+      "sha256": "040d62eb809087191892e93cac989ac309a3bedcbf2b545541a6f0a6f5a3f7c9",
+      "bytes": 21595572
+    },
+    "preview": {
+      "file": "scene-previews/e4c9df5099e2a97cc08481c5e71e17312425ff0ebbe44371deda647a0b21eeeb.webp",
+      "sha256": "e4c9df5099e2a97cc08481c5e71e17312425ff0ebbe44371deda647a0b21eeeb",
+      "bytes": 10012
+    },
+    "camera": {
+      "position": [
+        337.92,
+        371.18633903503417,
+        337.92
+      ],
+      "target": [
+        0,
+        -1.3545541763305664,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "scifi_moon_base",
+    "name": "月球基地",
+    "nameEn": "Lunar Base",
+    "kind": "landscape",
+    "scope": "归档布局与原生散布复原",
+    "description": "已补回 4227 处归档地表散布。坑洼月面上的小型基地：穹顶舱、太空港格网、起降坪组，光轨通向远处前哨，一条陨石坑链斜穿。散布构件来自后续采集的 Cinemap 原生生成器。",
+    "limitations": "",
+    "objects": 4336,
+    "model": {
+      "file": "scene-models/b751c397fec641071901572cd0c3740432f50decc1b4ec968404c4f9b6386958.glb",
+      "sha256": "b751c397fec641071901572cd0c3740432f50decc1b4ec968404c4f9b6386958",
+      "bytes": 20598072
+    },
+    "preview": {
+      "file": "scene-previews/907425ec3be3376cbee429c428d215d6dee22ce543ba6a7b61f5315742eba67f.webp",
+      "sha256": "907425ec3be3376cbee429c428d215d6dee22ce543ba6a7b61f5315742eba67f",
+      "bytes": 10140
+    },
+    "camera": {
+      "position": [
+        337.92,
+        374.61177124023436,
+        337.92
+      ],
+      "target": [
+        0,
+        -3.2817273139953613,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "forest_lake",
+    "name": "森林湖泊 · 地形与已捕获布置",
+    "nameEn": "Forest Lake",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 1084 处归档地表散布。缺少 1011 处非程序化或朝向未支持的地表散布。不规则的林中湖被阔叶与针叶混交林环绕，湖滨生着白桦与草地，一溪注入湖中",
+    "limitations": "原归档缺少 1011 处地表散布",
+    "objects": 2092,
+    "model": {
+      "file": "scene-models/94a82fa0033d19a135ee862a17532b9a92b301334defbbccadd477e01d5234b3.glb",
+      "sha256": "94a82fa0033d19a135ee862a17532b9a92b301334defbbccadd477e01d5234b3",
+      "bytes": 23970048
+    },
+    "preview": {
+      "file": "scene-previews/15126e7975a561e559cdb5b84beec265be4e5d0101a14bd57c1e78e25b3a22a5.webp",
+      "sha256": "15126e7975a561e559cdb5b84beec265be4e5d0101a14bd57c1e78e25b3a22a5",
+      "bytes": 13980
+    },
+    "camera": {
+      "position": [
+        337.92,
+        378.4098574066162,
+        337.92
+      ],
+      "target": [
+        0,
+        2.4858415126800537,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "rural_bocage",
+    "name": "欧洲田园",
+    "nameEn": "European Countryside",
+    "kind": "landscape",
+    "scope": "归档布局与原生散布复原",
+    "description": "已补回 1034 处归档地表散布。缓丘上不规则田块被树篱与林木环绕；树篱夹着两弯小路通向村落池塘，一角高地坐落着石墙牧场。散布构件来自后续采集的 Cinemap 原生生成器。",
+    "limitations": "",
+    "objects": 1320,
+    "model": {
+      "file": "scene-models/fcf49f2c8a5eb22e3b148f461ebced7327c0eb1538cdaff99c6facbf72da6a86.glb",
+      "sha256": "fcf49f2c8a5eb22e3b148f461ebced7327c0eb1538cdaff99c6facbf72da6a86",
+      "bytes": 23225184
+    },
+    "preview": {
+      "file": "scene-previews/f1861802d94e42987e344e6cc32ebd8c3d83fe603c3692229b5b8bac0761170b.webp",
+      "sha256": "f1861802d94e42987e344e6cc32ebd8c3d83fe603c3692229b5b8bac0761170b",
+      "bytes": 9462
+    },
+    "camera": {
+      "position": [
+        337.92,
+        376.8456369781494,
+        337.92
+      ],
+      "target": [
+        0,
+        2.680973529815674,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "desert_canyon",
+    "name": "沙漠峡谷 · 地形与已捕获布置",
+    "nameEn": "Desert Canyon",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 257 处归档地表散布。缺少 69 处非程序化或朝向未支持的地表散布。红砂岩高原被阶梯状深峡谷切开，谷底干河床纵贯，两侧分布着方山、孤峰与石林",
+    "limitations": "原归档缺少 69 处地表散布",
+    "objects": 323,
+    "model": {
+      "file": "scene-models/c50a96b3b91bb535eca5e4093879ea9325a7fb34eaa563e62077712db18148fa.glb",
+      "sha256": "c50a96b3b91bb535eca5e4093879ea9325a7fb34eaa563e62077712db18148fa",
+      "bytes": 13195116
+    },
+    "preview": {
+      "file": "scene-previews/8cc25495a982fc2f5dc685dc9e96396690c0dc40b2708284a2f09ef6dabba07d.webp",
+      "sha256": "8cc25495a982fc2f5dc685dc9e96396690c0dc40b2708284a2f09ef6dabba07d",
+      "bytes": 19768
+    },
+    "camera": {
+      "position": [
+        337.92,
+        406.2185789489746,
+        337.92
+      ],
+      "target": [
+        0,
+        6.91822624206543,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "desert_oasis",
+    "name": "沙漠绿洲",
+    "nameEn": "Desert Oasis",
+    "kind": "landscape",
+    "scope": "完整静态场景",
+    "description": "干旱沙漠区域中包含水源与植被的绿洲。",
+    "limitations": "",
+    "objects": 69,
+    "model": {
+      "file": "scene-models/db0ea6b7dbc6580c95f7db57c02dcb7cb92fd91a8c88cf8d36bad86afd46b8b4.glb",
+      "sha256": "db0ea6b7dbc6580c95f7db57c02dcb7cb92fd91a8c88cf8d36bad86afd46b8b4",
+      "bytes": 18011300
+    },
+    "preview": {
+      "file": "scene-previews/c3ddd459e165b1e582794b37fddc5ed256b57daba68f4a4e06c46346c9bba768.webp",
+      "sha256": "c3ddd459e165b1e582794b37fddc5ed256b57daba68f4a4e06c46346c9bba768",
+      "bytes": 6356
+    },
+    "camera": {
+      "position": [
+        337.92,
+        393.7126661682129,
+        337.92
+      ],
+      "target": [
+        0,
+        11.16514003276825,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "water_delta",
+    "name": "河口三角洲 · 地形与已捕获布置",
+    "nameEn": "River Delta",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 579 处归档地表散布。缺少 6 处非程序化或朝向未支持的地表散布。大河从上游平原汇入湖泊，分流形成扇形汊流网络，其间密布泥滩与芦苇小岛",
+    "limitations": "原归档缺少 6 处地表散布",
+    "objects": 670,
+    "model": {
+      "file": "scene-models/547a0e9825a66bb9c2669dd17a340fbb7ff4833dc9241ba93c1965d2a21a8580.glb",
+      "sha256": "547a0e9825a66bb9c2669dd17a340fbb7ff4833dc9241ba93c1965d2a21a8580",
+      "bytes": 28206836
+    },
+    "preview": {
+      "file": "scene-previews/fdbf0d147daf860393770afdbbcc4ed2d14f9746e2a44436816f42f51c31b055.webp",
+      "sha256": "fdbf0d147daf860393770afdbbcc4ed2d14f9746e2a44436816f42f51c31b055",
+      "bytes": 5244
+    },
+    "camera": {
+      "position": [
+        337.92,
+        374.5639182472229,
+        337.92
+      ],
+      "target": [
+        0,
+        0.7621898651123047,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "river_valley",
+    "name": "河谷",
+    "nameEn": "River Valley",
+    "kind": "landscape",
+    "scope": "完整静态场景",
+    "description": "河流贯穿两旁地势延伸形成的谷地。",
+    "limitations": "",
+    "objects": 75,
+    "model": {
+      "file": "scene-models/842449d31bef56a820bc1ef8de96a5d276352ebc9564625b5c8ca609aea5076b.glb",
+      "sha256": "842449d31bef56a820bc1ef8de96a5d276352ebc9564625b5c8ca609aea5076b",
+      "bytes": 16110776
+    },
+    "preview": {
+      "file": "scene-previews/94df044ecfce8abe080d0cb67caf53a9d8ca84b317755e5739ed554bf9093817.webp",
+      "sha256": "94df044ecfce8abe080d0cb67caf53a9d8ca84b317755e5739ed554bf9093817",
+      "bytes": 5200
+    },
+    "camera": {
+      "position": [
+        337.92,
+        399.3528562927246,
+        337.92
+      ],
+      "target": [
+        0,
+        13.921428203582764,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "fa_sky_archipelago",
+    "name": "浮空群岛 · 地形与已捕获布置",
+    "nameEn": "Floating Archipelago",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 333 处归档地表散布。缺少 196 处非程序化或朝向未支持的地表散布。花谷与精灵林上空漂浮着浮空岛群，地表留有深坑；岛群间设有魔法阵广场，林边分布水晶洞地",
+    "limitations": "原归档缺少 196 处地表散布",
+    "objects": 568,
+    "model": {
+      "file": "scene-models/94e694a3dd12775c5c57a91ddb357589c7713c277355a8bc4a1c12eabe0f4578.glb",
+      "sha256": "94e694a3dd12775c5c57a91ddb357589c7713c277355a8bc4a1c12eabe0f4578",
+      "bytes": 19520264
+    },
+    "preview": {
+      "file": "scene-previews/a81c860e24292eab104052b83c2806d49f8abf94c450ab7fba7a25ea7a441bb0.webp",
+      "sha256": "a81c860e24292eab104052b83c2806d49f8abf94c450ab7fba7a25ea7a441bb0",
+      "bytes": 6912
+    },
+    "camera": {
+      "position": [
+        337.92,
+        378.09160579681395,
+        337.92
+      ],
+      "target": [
+        0,
+        3.1182825565338135,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "coast",
+    "name": "海岸",
+    "nameEn": "Coast",
+    "kind": "landscape",
+    "scope": "完整静态场景",
+    "description": "平缓陆地与水面相接的海滨地形。",
+    "limitations": "",
+    "objects": 89,
+    "model": {
+      "file": "scene-models/95ccbdd59816cad776f680ac2b141db48d640443f7b01a1269442bee7d405779.glb",
+      "sha256": "95ccbdd59816cad776f680ac2b141db48d640443f7b01a1269442bee7d405779",
+      "bytes": 17769644
+    },
+    "preview": {
+      "file": "scene-previews/582924342d539d3b98e3fc72e1119e4ebba958c54b042795979bafee80348d30.webp",
+      "sha256": "582924342d539d3b98e3fc72e1119e4ebba958c54b042795979bafee80348d30",
+      "bytes": 4748
+    },
+    "camera": {
+      "position": [
+        337.92,
+        376.7994648361206,
+        337.92
+      ],
+      "target": [
+        0,
+        -1.5916361808776855,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "cliff_town",
+    "name": "海崖小镇地 · 地形与已捕获布置",
+    "nameEn": "Clifftop Seaside Town Site",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 1060 处归档地表散布。缺少 15 处非程序化或朝向未支持的地表散布。海崖顶上的平坦小镇台地，崖下坐落码头、防波堤与渔船的港湾，岬角矗立灯塔，外海伴有海蚀柱",
+    "limitations": "原归档缺少 15 处地表散布",
+    "objects": 1224,
+    "model": {
+      "file": "scene-models/f8d1d7d7aa1b430e5918e1d38b28bc1a41876f45c05dcff81e4dab488a52ab93.glb",
+      "sha256": "f8d1d7d7aa1b430e5918e1d38b28bc1a41876f45c05dcff81e4dab488a52ab93",
+      "bytes": 20492656
+    },
+    "preview": {
+      "file": "scene-previews/1b84787c3b636055c9fc8e00db4f87fc8475020050728990fcbf6c8ebc044ede.webp",
+      "sha256": "1b84787c3b636055c9fc8e00db4f87fc8475020050728990fcbf6c8ebc044ede",
+      "bytes": 7788
+    },
+    "camera": {
+      "position": [
+        337.92,
+        378.2142301940918,
+        337.92
+      ],
+      "target": [
+        0,
+        -1.81288480758667,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "lake_island",
+    "name": "湖心岛",
+    "nameEn": "Lake Island",
+    "kind": "landscape",
+    "scope": "完整静态场景",
+    "description": "四周被平静湖水环绕的独立岛屿。",
+    "limitations": "",
+    "objects": 91,
+    "model": {
+      "file": "scene-models/5f3060e75073b237b94e6695490170a53fa9a2fdd9e8ed194c3b861a4e129d17.glb",
+      "sha256": "5f3060e75073b237b94e6695490170a53fa9a2fdd9e8ed194c3b861a4e129d17",
+      "bytes": 16950872
+    },
+    "preview": {
+      "file": "scene-previews/dc2a3cd2746060f6dc28fda8bff0c8b775d1422d4646b6cd4573cf6119aad760.webp",
+      "sha256": "dc2a3cd2746060f6dc28fda8bff0c8b775d1422d4646b6cd4573cf6119aad760",
+      "bytes": 4870
+    },
+    "camera": {
+      "position": [
+        337.92,
+        377.1387926483154,
+        337.92
+      ],
+      "target": [
+        0,
+        3.0941247940063477,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "water_wetland",
+    "name": "湿地 · 地形与已捕获布置",
+    "nameEn": "Wetland",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 1646 处归档地表散布。缺少 18 处非程序化或朝向未支持的地表散布。辽阔湿地中水洼密布、芦苇丛生，缓流蜿蜒其间，木栈道穿行至水杉林岛",
+    "limitations": "原归档缺少 18 处地表散布",
+    "objects": 1751,
+    "model": {
+      "file": "scene-models/a2341ed476f679000b3cecd71a9c40ab749603c0608f2c3a560330b9f21f0d45.glb",
+      "sha256": "a2341ed476f679000b3cecd71a9c40ab749603c0608f2c3a560330b9f21f0d45",
+      "bytes": 19620796
+    },
+    "preview": {
+      "file": "scene-previews/0f41c38e1ad4699f10c7d40d1e1ba271b36260dc2aff1313688f09f8102e0383.webp",
+      "sha256": "0f41c38e1ad4699f10c7d40d1e1ba271b36260dc2aff1313688f09f8102e0383",
+      "bytes": 6030
+    },
+    "camera": {
+      "position": [
+        337.92,
+        368.9617769861221,
+        337.92
+      ],
+      "target": [
+        0,
+        -1.1196652054786682,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "volcanic_island",
+    "name": "火山岛 · 地形与已捕获布置",
+    "nameEn": "Volcanic Island",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 1033 处归档地表散布。缺少 3 处非程序化或朝向未支持的地表散布。海中孤立的火山岛，山巅为火山口，一侧熔岩入海形成黑沙滩，另一侧覆着雨林与椰林",
+    "limitations": "原归档缺少 3 处地表散布",
+    "objects": 1159,
+    "model": {
+      "file": "scene-models/34e7e986f3b6fe6c2f1ec66fd986c2bc125abbb70f37f9a420d16778d64aab21.glb",
+      "sha256": "34e7e986f3b6fe6c2f1ec66fd986c2bc125abbb70f37f9a420d16778d64aab21",
+      "bytes": 18848084
+    },
+    "preview": {
+      "file": "scene-previews/ce3f7c396ab7109d81003f80419c2d2a471c512fffc3c567f8efc134a45a6100.webp",
+      "sha256": "ce3f7c396ab7109d81003f80419c2d2a471c512fffc3c567f8efc134a45a6100",
+      "bytes": 7708
+    },
+    "camera": {
+      "position": [
+        337.92,
+        403.7133375549316,
+        337.92
+      ],
+      "target": [
+        0,
+        9.511669158935547,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "scifi_mars_canyon",
+    "name": "火星峡谷",
+    "nameEn": "Martian Canyon",
+    "kind": "landscape",
+    "scope": "归档布局与原生散布复原",
+    "description": "已补回 814 处归档地表散布。红砂平原被蜿蜒的层状峡谷切开，支谷汇入，谷底沙丘起伏，谷缘建有穹顶前哨站。散布构件来自后续采集的 Cinemap 原生生成器。",
+    "limitations": "",
+    "objects": 980,
+    "model": {
+      "file": "scene-models/5ac073627907f80bcd9200268b5633f6b555567641b7aa58c6a514fc27d95927.glb",
+      "sha256": "5ac073627907f80bcd9200268b5633f6b555567641b7aa58c6a514fc27d95927",
+      "bytes": 20416468
+    },
+    "preview": {
+      "file": "scene-previews/298b41b03dd054cc30a9bea7cb83b28a3e057653a852c682138242443d5df68d.webp",
+      "sha256": "298b41b03dd054cc30a9bea7cb83b28a3e057653a852c682138242443d5df68d",
+      "bytes": 11380
+    },
+    "camera": {
+      "position": [
+        337.92,
+        383.8134342575073,
+        337.92
+      ],
+      "target": [
+        0,
+        -2.158468723297119,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "birch_snow",
+    "name": "白桦林雪原过渡 · 地形与已捕获布置",
+    "nameEn": "Birch Snow",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 568 处归档地表散布。缺少 694 处非程序化或朝向未支持的地表散布。南侧草地与白桦林向北延伸入雪地，渐变至雪原与云杉林，背景横亘皑皑雪山",
+    "limitations": "原归档缺少 694 处地表散布",
+    "objects": 1331,
+    "model": {
+      "file": "scene-models/e8212715e7d92a3ba5261277f77126e1bce68451bad5544402305689976285fa.glb",
+      "sha256": "e8212715e7d92a3ba5261277f77126e1bce68451bad5544402305689976285fa",
+      "bytes": 18914968
+    },
+    "preview": {
+      "file": "scene-previews/7bf8392a45871b26efbad24ab25cecd447742d28d9a117400475ade315ee64d9.webp",
+      "sha256": "7bf8392a45871b26efbad24ab25cecd447742d28d9a117400475ade315ee64d9",
+      "bytes": 10464
+    },
+    "camera": {
+      "position": [
+        337.92,
+        405.4713941955566,
+        337.92
+      ],
+      "target": [
+        0,
+        17.65670782327652,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "meadow",
+    "name": "空白草地",
+    "nameEn": "Open Grassland",
+    "kind": "landscape",
+    "scope": "完整静态场景",
+    "description": "开阔的草地，是一处安静的初始地形。",
+    "limitations": "",
+    "objects": 67,
+    "model": {
+      "file": "scene-models/8dd73f11cbd1af92bb1e6586fe1a6ef067cd5837b76a8234cad1e261ae7d98a8.glb",
+      "sha256": "8dd73f11cbd1af92bb1e6586fe1a6ef067cd5837b76a8234cad1e261ae7d98a8",
+      "bytes": 16177468
+    },
+    "preview": {
+      "file": "scene-previews/b086a4aeb5280a726e17a599bbbce997dc4360951178ac3c20f189392f3797f9.webp",
+      "sha256": "b086a4aeb5280a726e17a599bbbce997dc4360951178ac3c20f189392f3797f9",
+      "bytes": 4348
+    },
+    "camera": {
+      "position": [
+        337.92,
+        374.7045499229431,
+        337.92
+      ],
+      "target": [
+        0,
+        2.8948327749967575,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "fa_elven_forest",
+    "name": "精灵森林 · 地形与已捕获布置",
+    "nameEn": "Elven Forest",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 361 处归档地表散布。缺少 690 处非程序化或朝向未支持的地表散布。古树交错的精灵森林：林间空地设有符文石圈、许愿井与传送门，蘑菇仙女环与飞石小径通向水晶洞地",
+    "limitations": "原归档缺少 690 处地表散布",
+    "objects": 744,
+    "model": {
+      "file": "scene-models/a3b8c364187016d9600b4a0ad666900efa9d5901ce51c501a717647e1a43fb84.glb",
+      "sha256": "a3b8c364187016d9600b4a0ad666900efa9d5901ce51c501a717647e1a43fb84",
+      "bytes": 18858744
+    },
+    "preview": {
+      "file": "scene-previews/b728bd89b71415fd18c4e643efab53d19827a0020ba58f5d9e8655dea5195f14.webp",
+      "sha256": "b728bd89b71415fd18c4e643efab53d19827a0020ba58f5d9e8655dea5195f14",
+      "bytes": 6116
+    },
+    "camera": {
+      "position": [
+        337.92,
+        375.35429204940795,
+        337.92
+      ],
+      "target": [
+        0,
+        1.587386131286621,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "oasis_caravan",
+    "name": "绿洲商道 · 地形与已捕获布置",
+    "nameEn": "Oasis Trade Route",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 13 处归档地表散布。缺少 36 处非程序化或朝向未支持的地表散布。沙丘海中点缀两三处绿洲，驼队踏出的商道穿沙而过，沿途立有石堆路标、驼群与帐篷",
+    "limitations": "原归档缺少 36 处地表散布",
+    "objects": 102,
+    "model": {
+      "file": "scene-models/7f0354ca467259ce23f05033f82fd34abf295dc5b6be2e4abb84ad6447c2321b.glb",
+      "sha256": "7f0354ca467259ce23f05033f82fd34abf295dc5b6be2e4abb84ad6447c2321b",
+      "bytes": 27298248
+    },
+    "preview": {
+      "file": "scene-previews/ff1ba892b1d6db677d31a7092e90f6ecbbd75a87663769e2bf65e6e2536af6ca.webp",
+      "sha256": "ff1ba892b1d6db677d31a7092e90f6ecbbd75a87663769e2bf65e6e2536af6ca",
+      "bytes": 8548
+    },
+    "camera": {
+      "position": [
+        337.92,
+        379.45017303466796,
+        337.92
+      ],
+      "target": [
+        0,
+        4.226730823516846,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "mtn_ranges",
+    "name": "群山 · 地形与已捕获布置",
+    "nameEn": "Mountain Range",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 238 处归档地表散布。缺少 29 处非程序化或朝向未支持的地表散布。主脊横贯、数座陡峭主峰耸起，山前分布丘陵，山间峡谷延展，高岭覆满白雪",
+    "limitations": "原归档缺少 29 处地表散布",
+    "objects": 305,
+    "model": {
+      "file": "scene-models/9e88b3eebf4d9dd00540ceed9f81a6b5bfe18fa13ef9c8813f67ff7345dc8aea.glb",
+      "sha256": "9e88b3eebf4d9dd00540ceed9f81a6b5bfe18fa13ef9c8813f67ff7345dc8aea",
+      "bytes": 15798472
+    },
+    "preview": {
+      "file": "scene-previews/52a04e8528aa66f621c0631d3c4fa76037cae41f6bd4b11c5d67011c3024546c.webp",
+      "sha256": "52a04e8528aa66f621c0631d3c4fa76037cae41f6bd4b11c5d67011c3024546c",
+      "bytes": 10844
+    },
+    "camera": {
+      "position": [
+        337.92,
+        459.26924194335936,
+        337.92
+      ],
+      "target": [
+        0,
+        41.78897953033447,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "archipelago",
+    "name": "群岛 · 地形与已捕获布置",
+    "nameEn": "Archipelago",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 537 处归档地表散布。缺少 14 处非程序化或朝向未支持的地表散布。海面群岛散布，主岛覆有森林与草坡，周边小岛环绕沙滩与棕榈，岛礁间浅滩相连",
+    "limitations": "原归档缺少 14 处地表散布",
+    "objects": 693,
+    "model": {
+      "file": "scene-models/6178e6c3822a1ecd321b6f368cadcf2537a3049fb9518d5e374f640c9a254ff9.glb",
+      "sha256": "6178e6c3822a1ecd321b6f368cadcf2537a3049fb9518d5e374f640c9a254ff9",
+      "bytes": 69020668
+    },
+    "preview": {
+      "file": "scene-previews/fa0ff386fe53eb90e587f12544dc42baa92572c2006e105edb225fa9834f8b41.webp",
+      "sha256": "fa0ff386fe53eb90e587f12544dc42baa92572c2006e105edb225fa9834f8b41",
+      "bytes": 7348
+    },
+    "camera": {
+      "position": [
+        337.92,
+        375.944461479187,
+        337.92
+      ],
+      "target": [
+        0,
+        -1.9477691650390625,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "flower_hills",
+    "name": "花海丘陵 · 地形与已捕获布置",
+    "nameEn": "Flower-Covered Hills",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 3060 处归档地表散布。缺少 482 处非程序化或朝向未支持的地表散布。起伏缓丘上盛开粉、金、紫、白大片花田，丘顶立有孤树，谷底延伸林带与散落白桦",
+    "limitations": "原归档缺少 482 处地表散布",
+    "objects": 3593,
+    "model": {
+      "file": "scene-models/396a483af3922158f28f6dfca8a60881594cb5278556420efb6d0245059fb987.glb",
+      "sha256": "396a483af3922158f28f6dfca8a60881594cb5278556420efb6d0245059fb987",
+      "bytes": 21439592
+    },
+    "preview": {
+      "file": "scene-previews/9f53627337d21ae4df8634d079fe1a2d0edb72feb2ea6aabfcdb59b6e583b252.webp",
+      "sha256": "9f53627337d21ae4df8634d079fe1a2d0edb72feb2ea6aabfcdb59b6e583b252",
+      "bytes": 8536
+    },
+    "camera": {
+      "position": [
+        337.92,
+        383.46512283325194,
+        337.92
+      ],
+      "target": [
+        0,
+        6.139493465423584,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "tundra_lakes",
+    "name": "苔原湖泊 · 地形与已捕获布置",
+    "nameEn": "Tundra Lakes",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 1245 处归档地表散布。缺少 97 处非程序化或朝向未支持的地表散布。三色斑驳的北极苔原上遍布热融湖和水洼，蛇形丘蜿蜒穿过，伴有冻胀丘群、冰核丘与冻土石环",
+    "limitations": "原归档缺少 97 处地表散布",
+    "objects": 1376,
+    "model": {
+      "file": "scene-models/10a9b09c286c4eab1d76c392493f4acd5762c7418746e2038ebbc132898a344b.glb",
+      "sha256": "10a9b09c286c4eab1d76c392493f4acd5762c7418746e2038ebbc132898a344b",
+      "bytes": 30324740
+    },
+    "preview": {
+      "file": "scene-previews/dd90bac8ad9bad62ca1b866f0695735e842dcb28295780d0526e643a84a0da71.webp",
+      "sha256": "dd90bac8ad9bad62ca1b866f0695735e842dcb28295780d0526e643a84a0da71",
+      "bytes": 6904
+    },
+    "camera": {
+      "position": [
+        337.92,
+        377.22443546295165,
+        337.92
+      ],
+      "target": [
+        0,
+        2.9209113121032715,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "yardang_gobi",
+    "name": "雅丹戈壁 · 地形与已捕获布置",
+    "nameEn": "Yardang Gobi",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 1995 处归档地表散布。缺少 6 处非程序化或朝向未支持的地表散布。顺风延展的雅丹带横穿砾石戈壁，干沟分叉穿行其间，烽燧与残丘零星点缀",
+    "limitations": "原归档缺少 6 处地表散布",
+    "objects": 2068,
+    "model": {
+      "file": "scene-models/b2ea13003e651d7625688e19ac6db1f1a7170801bc1fc85f7e6c022e8e450b9f.glb",
+      "sha256": "b2ea13003e651d7625688e19ac6db1f1a7170801bc1fc85f7e6c022e8e450b9f",
+      "bytes": 21214204
+    },
+    "preview": {
+      "file": "scene-previews/0cd723e2c3ccbfb4ea52929db31ac6c67343569cf09e05d0d6011ef7a5ebc6ee.webp",
+      "sha256": "0cd723e2c3ccbfb4ea52929db31ac6c67343569cf09e05d0d6011ef7a5ebc6ee",
+      "bytes": 10574
+    },
+    "camera": {
+      "position": [
+        337.92,
+        385.34708084106444,
+        337.92
+      ],
+      "target": [
+        0,
+        7.679649651050568,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "rainforest_valley",
+    "name": "雨林河谷 · 地形与已捕获布置",
+    "nameEn": "Rainforest River Valley",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 3082 处归档地表散布。缺少 3 处非程序化或朝向未支持的地表散布。两侧茂密雨林山坡夹峙着一条蜿蜒的褐绿大河，天际立着几座被绿植覆盖的喀斯特孤峰",
+    "limitations": "原归档缺少 3 处地表散布",
+    "objects": 3193,
+    "model": {
+      "file": "scene-models/be4f1282e5f872af9301e612fab4876f1b39f1be4e03229944565b62a2afa709.glb",
+      "sha256": "be4f1282e5f872af9301e612fab4876f1b39f1be4e03229944565b62a2afa709",
+      "bytes": 18150304
+    },
+    "preview": {
+      "file": "scene-previews/bf91b58ed4c36a30aed08387b7613c74567bf445ba7398872ed77bdcf318bdf0.webp",
+      "sha256": "bf91b58ed4c36a30aed08387b7613c74567bf445ba7398872ed77bdcf318bdf0",
+      "bytes": 12966
+    },
+    "camera": {
+      "position": [
+        337.92,
+        414.38129486083983,
+        337.92
+      ],
+      "target": [
+        0,
+        21.233783721923828,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "polar_snowfield",
+    "name": "雪原 · 地形与已捕获布置",
+    "nameEn": "Snowfield",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 714 处归档地表散布。缺少 8 处非程序化或朝向未支持的地表散布。一望无际的雪原上布满雪脊与风壳，远处冰原岛峰拖着雪尾，散落冰湖，一侧为浮冰封冻海面",
+    "limitations": "原归档缺少 8 处地表散布",
+    "objects": 855,
+    "model": {
+      "file": "scene-models/dfcf80602608b04167a97ec7d91b2033a0e9e38655e3f6463c6022a0b8c9b393.glb",
+      "sha256": "dfcf80602608b04167a97ec7d91b2033a0e9e38655e3f6463c6022a0b8c9b393",
+      "bytes": 46460692
+    },
+    "preview": {
+      "file": "scene-previews/acf0ef9f72aca1760ba0af177c919c5dc9c7ad655f39f88c66c1cb60b460d55a.webp",
+      "sha256": "acf0ef9f72aca1760ba0af177c919c5dc9c7ad655f39f88c66c1cb60b460d55a",
+      "bytes": 16278
+    },
+    "camera": {
+      "position": [
+        337.92,
+        409.8212934875488,
+        337.92
+      ],
+      "target": [
+        0,
+        16.41453790664673,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "snow_foothills",
+    "name": "雪山脚",
+    "nameEn": "Snowy foothills",
+    "kind": "landscape",
+    "scope": "完整静态场景",
+    "description": "坐落于积雪山体下方的山脚平缓地带。",
+    "limitations": "",
+    "objects": 71,
+    "model": {
+      "file": "scene-models/3dc21b0fa2b8977785dee6ad7486d424f7f3937a16ab26a22787bdcd79ca4d53.glb",
+      "sha256": "3dc21b0fa2b8977785dee6ad7486d424f7f3937a16ab26a22787bdcd79ca4d53",
+      "bytes": 19464828
+    },
+    "preview": {
+      "file": "scene-previews/aec6fa51126cf45ac4c6260d16a52905a34a828fe86ff4bb626544dff440376d.webp",
+      "sha256": "aec6fa51126cf45ac4c6260d16a52905a34a828fe86ff4bb626544dff440376d",
+      "bytes": 6960
+    },
+    "camera": {
+      "position": [
+        337.92,
+        454.1568685913086,
+        337.92
+      ],
+      "target": [
+        0,
+        42.57010209560394,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "water_plateau_lake",
+    "name": "高原湖 · 地形与已捕获布置",
+    "nameEn": "Plateau Lake",
+    "kind": "landscape",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 48 处归档地表散布。缺少 1 处非程序化或朝向未支持的地表散布。高原台地上镶嵌着清澈湖泊，湖滨结着盐壳，湖水自台地边缘跌落成瀑布，背衬雪峰",
+    "limitations": "原归档缺少 1 处地表散布",
+    "objects": 125,
+    "model": {
+      "file": "scene-models/29c21e7595b4917c70b112404a6f7f0a8485e3aee4ed2c1e60591946462b4929.glb",
+      "sha256": "29c21e7595b4917c70b112404a6f7f0a8485e3aee4ed2c1e60591946462b4929",
+      "bytes": 22789304
+    },
+    "preview": {
+      "file": "scene-previews/b1e9294cf00e20d619e65cb89cac31a5bc413d11fc4cf3d1ccb43ac88bb21603.webp",
+      "sha256": "b1e9294cf00e20d619e65cb89cac31a5bc413d11fc4cf3d1ccb43ac88bb21603",
+      "bytes": 6666
+    },
+    "camera": {
+      "position": [
+        337.92,
+        436.2570654296875,
+        337.92
+      ],
+      "target": [
+        0,
+        32.469441652297974,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_jungle_temple",
+    "name": "丛林古寺 · 吴哥式",
+    "nameEn": "City Jungle Temple",
+    "kind": "city",
+    "scope": "归档布局与原生散布复原",
+    "description": "已补回 1834 处归档地表散布。方形护城河、长堤与五塔主寺隐于雨林；林径串联树吞寺、山顶庙与面相塔群，南侧河岸分布高脚屋村落与水田。散布构件来自后续采集的 Cinemap 原生生成器。",
+    "limitations": "",
+    "objects": 2886,
+    "model": {
+      "file": "scene-models/c2b34eb9dfd371b8b5da93048af3caaa6bfd736cbc60bc9675ee7bac685ac5a5.glb",
+      "sha256": "c2b34eb9dfd371b8b5da93048af3caaa6bfd736cbc60bc9675ee7bac685ac5a5",
+      "bytes": 33960684
+    },
+    "preview": {
+      "file": "scene-previews/91814064dbe096c4e60578366e0174e81533e2feb72e666a17fef07884ba49c0.webp",
+      "sha256": "91814064dbe096c4e60578366e0174e81533e2feb72e666a17fef07884ba49c0",
+      "bytes": 26954
+    },
+    "camera": {
+      "position": [
+        337.92,
+        391.03999961853026,
+        337.92
+      ],
+      "target": [
+        0,
+        8.949999809265137,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_tokyo",
+    "name": "东京 · 山手线内",
+    "nameEn": "City Tokyo",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "皇居与内濠居中、环路放射干道、细碎小街区挤满独栋，车站塔楼簇、神社与大绿地。",
+    "limitations": "",
+    "objects": 911,
+    "model": {
+      "file": "scene-models/1e0c635ad24c8d11fa44d028c53061570336eea36af18bf20457848aad3b3fba.glb",
+      "sha256": "1e0c635ad24c8d11fa44d028c53061570336eea36af18bf20457848aad3b3fba",
+      "bytes": 17418656
+    },
+    "preview": {
+      "file": "scene-previews/399b3edf0f8465dad3e5a94c1df769eff2de8ba2ee434d63d6704f15ec04e213.webp",
+      "sha256": "399b3edf0f8465dad3e5a94c1df769eff2de8ba2ee434d63d6704f15ec04e213",
+      "bytes": 25960
+    },
+    "camera": {
+      "position": [
+        337.92,
+        368.74011521726845,
+        337.92
+      ],
+      "target": [
+        0,
+        -1.769700925797224,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_tokyo_shitamachi",
+    "name": "东京下町 · 商店街与电车道口",
+    "nameEn": "City Tokyo Shitamachi",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "路面电车站和道口，一条有顶商店街一直通到大马路，两侧是拉面店、药店、书店、喫茶店和钱汤；两边窄巷里是两三层的小楼和公寓，铁路高架桥下挤着居酒屋。",
+    "limitations": "",
+    "objects": 820,
+    "model": {
+      "file": "scene-models/62b0684d68a34a9324168acd50c5e491ddb78a3a8d42f9f0ee22d7d102de2ba5.glb",
+      "sha256": "62b0684d68a34a9324168acd50c5e491ddb78a3a8d42f9f0ee22d7d102de2ba5",
+      "bytes": 18617308
+    },
+    "preview": {
+      "file": "scene-previews/b07e86575a6e18161009c2fa5fbdc48f2181bab7827c1694c3fa2d61a1534fe2.webp",
+      "sha256": "b07e86575a6e18161009c2fa5fbdc48f2181bab7827c1694c3fa2d61a1534fe2",
+      "bytes": 14990
+    },
+    "camera": {
+      "position": [
+        337.92,
+        368.6945529872179,
+        337.92
+      ],
+      "target": [
+        0,
+        -0.06113266944885254,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_silkroad_oasis",
+    "name": "丝路绿洲古城 · 沙海中的巴扎 · 地形与已捕获布置",
+    "nameEn": "City Silkroad Oasis",
+    "kind": "city",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 148 处归档地表散布。沙海绿洲中嵌有夯土城、巴扎与清真寺，坎儿井流经方格田；东有驼队客栈，东北见古城遗址，东南卧月牙泉。缺少 1 个未支持的原场景构件。大清真寺穹顶的原始挂载高度缺失",
+    "limitations": "原归档缺少 1 个源对象",
+    "objects": 1100,
+    "model": {
+      "file": "scene-models/800b1c5c6fca5efb4b5eb3051098e373f3ccfd70737ca36f02091f00d46a5d2e.glb",
+      "sha256": "800b1c5c6fca5efb4b5eb3051098e373f3ccfd70737ca36f02091f00d46a5d2e",
+      "bytes": 36925100
+    },
+    "preview": {
+      "file": "scene-previews/30c2c77aa28ce824cb84cd069817038cb05666ac784d01bd9bf4b6b2c9ab5202.webp",
+      "sha256": "30c2c77aa28ce824cb84cd069817038cb05666ac784d01bd9bf4b6b2c9ab5202",
+      "bytes": 16216
+    },
+    "camera": {
+      "position": [
+        337.92,
+        413.37080444335936,
+        337.92
+      ],
+      "target": [
+        0,
+        20.365402221679688,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_medieval_castle_town",
+    "name": "中世纪城堡镇 · 山顶城堡与环城",
+    "nameEn": "City Medieval Castle Town",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "山顶圆塔城堡俯瞰椭圆城郭，四门放射街聚向市集与教堂；南门跨三孔石桥与水磨，外围风车与村落。",
+    "limitations": "",
+    "objects": 277,
+    "model": {
+      "file": "scene-models/564bfae8cf37f6cc0e2f1b886f90be9c52f9f1eaf6371941dcf74c15a5189ca9.glb",
+      "sha256": "564bfae8cf37f6cc0e2f1b886f90be9c52f9f1eaf6371941dcf74c15a5189ca9",
+      "bytes": 24470880
+    },
+    "preview": {
+      "file": "scene-previews/84cab1a1fdf32d326fcf07c17b54e26b78d6920e3663d2003fdb2aadd847a5e4.webp",
+      "sha256": "84cab1a1fdf32d326fcf07c17b54e26b78d6920e3663d2003fdb2aadd847a5e4",
+      "bytes": 10718
+    },
+    "camera": {
+      "position": [
+        337.92,
+        401.62102951049803,
+        337.92
+      ],
+      "target": [
+        0,
+        14.19051480293274,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_xianxia_sect",
+    "name": "仙侠宗门 · 云海峰林",
+    "nameEn": "City Xianxia Sect",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "主峰中轴：山门牌坊 → 登天梯 → 九鼎广场 → 玉清殿 → 后殿藏经阁 → 峰顶通天塔；次峰索桥相连，峰柱出云。",
+    "limitations": "",
+    "objects": 218,
+    "model": {
+      "file": "scene-models/bfda7fcdc8a3d6be1fb7a857acdd09d5d05ec21a7c3ca192399047c122b0ffd7.glb",
+      "sha256": "bfda7fcdc8a3d6be1fb7a857acdd09d5d05ec21a7c3ca192399047c122b0ffd7",
+      "bytes": 21156896
+    },
+    "preview": {
+      "file": "scene-previews/c48cbbadc0eb248a2e4812bf0f15f0a699b3fae9e3b7623f036641336c8b5bd7.webp",
+      "sha256": "c48cbbadc0eb248a2e4812bf0f15f0a699b3fae9e3b7623f036641336c8b5bd7",
+      "bytes": 12696
+    },
+    "camera": {
+      "position": [
+        337.92,
+        460.7735754394531,
+        337.92
+      ],
+      "target": [
+        0,
+        48.656787633895874,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_london",
+    "name": "伦敦 · 泰晤士河畔",
+    "nameEn": "City London",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "泰晤士河大弯穿过中心；西边议会大厦、钟楼与伦敦眼隔河相望，东边北岸金融城与南岸碎片大厦对景。",
+    "limitations": "",
+    "objects": 679,
+    "model": {
+      "file": "scene-models/d32c4c791c62c7d4a1d8add32fb827efdab344261d878e43f03e7ab29e9e11b4.glb",
+      "sha256": "d32c4c791c62c7d4a1d8add32fb827efdab344261d878e43f03e7ab29e9e11b4",
+      "bytes": 10078392
+    },
+    "preview": {
+      "file": "scene-previews/00cd0ad641199b98bbdf399b099b17b82fe11c225127c052c367c91cdb54ab30.webp",
+      "sha256": "00cd0ad641199b98bbdf399b099b17b82fe11c225127c052c367c91cdb54ab30",
+      "bytes": 17976
+    },
+    "camera": {
+      "position": [
+        337.92,
+        368.7381389582157,
+        337.92
+      ],
+      "target": [
+        0,
+        -2.020688936114311,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_beijing",
+    "name": "北京 · 老城与二环",
+    "nameEn": "City Beijing",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "二环内老城：中轴线贯穿钟鼓楼、紫禁城与永定门；串联什刹海与三海湖泊，四合院密布，东望CBD，西接大院。",
+    "limitations": "",
+    "objects": 1097,
+    "model": {
+      "file": "scene-models/6d1d7c3ff5d71b010b2d9b9eb82dca3b10c44555b1fba91a385362524b70ae72.glb",
+      "sha256": "6d1d7c3ff5d71b010b2d9b9eb82dca3b10c44555b1fba91a385362524b70ae72",
+      "bytes": 20269360
+    },
+    "preview": {
+      "file": "scene-previews/3599a2772625e6fd71276f9ccc9478a9c56f9267e8a9cf898d2e7cf3cd85c3fa.webp",
+      "sha256": "3599a2772625e6fd71276f9ccc9478a9c56f9267e8a9cf898d2e7cf3cd85c3fa",
+      "bytes": 23228
+    },
+    "camera": {
+      "position": [
+        337.92,
+        371.2004829788208,
+        337.92
+      ],
+      "target": [
+        0,
+        -0.7395169734954834,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_kasbah_ksar",
+    "name": "北非土城 · 卡斯巴 · 地形与已捕获布置",
+    "nameEn": "City Kasbah Ksar",
+    "kind": "city",
+    "scope": "地形与已捕获布置",
+    "description": "已补回 59 处归档地表散布。依山傍谷的夯土城：层叠土房、山顶粮仓与河谷城门，河畔棕榈与麦田，外围红砾荒漠、方山与沙丘。缺少 1 个未支持的原场景构件。圣人墓的穹顶模型缺失",
+    "limitations": "原归档缺少 1 个源对象",
+    "objects": 356,
+    "model": {
+      "file": "scene-models/3b6ff1a25f715e10f3122860a1cb8924133c891599d9df8949d6a90e479e40da.glb",
+      "sha256": "3b6ff1a25f715e10f3122860a1cb8924133c891599d9df8949d6a90e479e40da",
+      "bytes": 28013748
+    },
+    "preview": {
+      "file": "scene-previews/7a47e32f22a450191be3052024793efc8e49762be4f8314c2873aa557acca6fb.webp",
+      "sha256": "7a47e32f22a450191be3052024793efc8e49762be4f8314c2873aa557acca6fb",
+      "bytes": 12006
+    },
+    "camera": {
+      "position": [
+        337.92,
+        402.42125,
+        337.92
+      ],
+      "target": [
+        0,
+        16.015625,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_roman_city",
+    "name": "古罗马城 · 广场与竞技场",
+    "nameEn": "City Roman City",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "十字大道交汇的广场与神庙、竞技场与剧场；西面临河石拱桥与码头，东北引水渠跨谷入城，城外方田与柏树庄园。",
+    "limitations": "",
+    "objects": 523,
+    "model": {
+      "file": "scene-models/ac5755c2a888dd0a0329a32b17d871e935064d077cdabfae81e5b7744a0eedaa.glb",
+      "sha256": "ac5755c2a888dd0a0329a32b17d871e935064d077cdabfae81e5b7744a0eedaa",
+      "bytes": 33954112
+    },
+    "preview": {
+      "file": "scene-previews/356122701e44d6b64fbe6bca84bdaccea0a10a938bace7dcb82c77b4ef45ce54.webp",
+      "sha256": "356122701e44d6b64fbe6bca84bdaccea0a10a938bace7dcb82c77b4ef45ce54",
+      "bytes": 20424
+    },
+    "camera": {
+      "position": [
+        337.92,
+        389.3954473876953,
+        337.92
+      ],
+      "target": [
+        0,
+        6.606438159942627,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_med_cliff_village",
+    "name": "地中海崖上白村 · 火山口内崖",
+    "nameEn": "City Med Cliff Village",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "火山口悬崖上面向内海，白墙平顶屋与蓝顶教堂沿崖叠落；岬角立有风车，之字驴道下达小港，崖后见麦田。",
+    "limitations": "",
+    "objects": 355,
+    "model": {
+      "file": "scene-models/94eb01c77b67e83e6cfcea3d1859662ed465b19a3ed259b895165838e5e13963.glb",
+      "sha256": "94eb01c77b67e83e6cfcea3d1859662ed465b19a3ed259b895165838e5e13963",
+      "bytes": 38692624
+    },
+    "preview": {
+      "file": "scene-previews/21b17700957c6e42c13346227a0637bd604e6370b38d93ecd299cdc092fab63f.webp",
+      "sha256": "21b17700957c6e42c13346227a0637bd604e6370b38d93ecd299cdc092fab63f",
+      "bytes": 9122
+    },
+    "camera": {
+      "position": [
+        337.92,
+        446.50519622802733,
+        337.92
+      ],
+      "target": [
+        0,
+        24.127924919128418,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_frontier_pass",
+    "name": "大漠关城 · 边塞客栈",
+    "nameEn": "City Frontier Pass",
+    "kind": "city",
+    "scope": "归档布局与原生散布复原",
+    "description": "已补回 47 处归档地表散布。北山南谷夹三重关城，长城两翼拦谷；西出驿道连烽燧与孤店客栈，外围沙丘雅丹，关内有田与白杨。散布构件来自后续采集的 Cinemap 原生生成器。",
+    "limitations": "",
+    "objects": 414,
+    "model": {
+      "file": "scene-models/412b0b8126196b75c443c3c13f452d9dce56e3c5b2b3d59874a224f2ac091af3.glb",
+      "sha256": "412b0b8126196b75c443c3c13f452d9dce56e3c5b2b3d59874a224f2ac091af3",
+      "bytes": 18222708
+    },
+    "preview": {
+      "file": "scene-previews/fe32e39f163119c664f5300a36ecbe02cc307c0c66acc2d51d7194934b824e3c.webp",
+      "sha256": "fe32e39f163119c664f5300a36ecbe02cc307c0c66acc2d51d7194934b824e3c",
+      "bytes": 13524
+    },
+    "camera": {
+      "position": [
+        337.92,
+        420.8548323059082,
+        337.92
+      ],
+      "target": [
+        0,
+        20.053462505340576,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_venice",
+    "name": "威尼斯 · 泻湖",
+    "nameEn": "City Venice",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "鱼形主岛被大运河反 S 穿过，南面朱代卡岛，北面墓园岛，东西是泻湖航道与堤道。",
+    "limitations": "",
+    "objects": 529,
+    "model": {
+      "file": "scene-models/d55aed2b63c209d81e2b0f9b34e795ba5a9344fd4b280ae0e94b009e6ecc0e41.glb",
+      "sha256": "d55aed2b63c209d81e2b0f9b34e795ba5a9344fd4b280ae0e94b009e6ecc0e41",
+      "bytes": 43217172
+    },
+    "preview": {
+      "file": "scene-previews/db5540f65552efc4e49af481aaad0553d708d9097fddfb51090ee2475a0994c4.webp",
+      "sha256": "db5540f65552efc4e49af481aaad0553d708d9097fddfb51090ee2475a0994c4",
+      "bytes": 21702
+    },
+    "camera": {
+      "position": [
+        337.92,
+        368.71237245887517,
+        337.92
+      ],
+      "target": [
+        0,
+        -4.18357228115201,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_nile_temple",
+    "name": "尼罗河神庙 · 古埃及",
+    "nameEn": "City Nile Temple",
+    "kind": "city",
+    "scope": "归档布局与原生散布复原",
+    "description": "已补回 19 处归档地表散布。一条尼罗河、两线绿带与沙漠：东岸中轴神庙与羊头大道，西岸金字塔、狮身人面像与崖前神庙，河上帆船点缀。散布构件来自后续采集的 Cinemap 原生生成器。",
+    "limitations": "",
+    "objects": 304,
+    "model": {
+      "file": "scene-models/505962154a9cebf6f799e283d884c5f810e98c6685abeca5b508f3098f51ccf2.glb",
+      "sha256": "505962154a9cebf6f799e283d884c5f810e98c6685abeca5b508f3098f51ccf2",
+      "bytes": 26999676
+    },
+    "preview": {
+      "file": "scene-previews/f345e29595a9b3e3146378fb14fdf9a3c3c78fc05b68c6fc5e75f4b9f4c8cbe3.webp",
+      "sha256": "f345e29595a9b3e3146378fb14fdf9a3c3c78fc05b68c6fc5e75f4b9f4c8cbe3",
+      "bytes": 13694
+    },
+    "camera": {
+      "position": [
+        337.92,
+        404.92125,
+        337.92
+      ],
+      "target": [
+        0,
+        16.046875,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_jp_mountain_shrine",
+    "name": "山间神社 · 千本鸟居参道",
+    "nameEn": "City Jp Mountain Shrine",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "河桥、门前町、大鸟居、石灯笼参道、境内台地，千本鸟居顺之字山路爬到山顶奥之院；满山杉林，山下稻田与河。",
+    "limitations": "",
+    "objects": 1497,
+    "model": {
+      "file": "scene-models/6776de269f0600dd2c5b4172f397745a639d8bcaa2d0931cd7eb83e45dcd8da3.glb",
+      "sha256": "6776de269f0600dd2c5b4172f397745a639d8bcaa2d0931cd7eb83e45dcd8da3",
+      "bytes": 23684184
+    },
+    "preview": {
+      "file": "scene-previews/347538ae6aa84082853983ad579c5323bb491d4227eded2bc3e79f86765a5b85.webp",
+      "sha256": "347538ae6aa84082853983ad579c5323bb491d4227eded2bc3e79f86765a5b85",
+      "bytes": 22658
+    },
+    "camera": {
+      "position": [
+        337.92,
+        430.23375,
+        337.92
+      ],
+      "target": [
+        0,
+        30.100000023841858,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_barcelona",
+    "name": "巴塞罗那 · 扩展区",
+    "nameEn": "City Barcelona",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "切角八角方格街区，对角线大道斜穿；圣家堂居中，格拉西亚大道通往加泰罗尼亚广场，延伸至哥特区与公园。",
+    "limitations": "",
+    "objects": 1457,
+    "model": {
+      "file": "scene-models/efea9245eb46b7650e93d426008618d006b801e08d75a4d91b70c2126a93c256.glb",
+      "sha256": "efea9245eb46b7650e93d426008618d006b801e08d75a4d91b70c2126a93c256",
+      "bytes": 13036180
+    },
+    "preview": {
+      "file": "scene-previews/8c5d0e1cbf2fc3c79f655ab82a06ea9356b1b68ea958907f5268eaec50eafd6c.webp",
+      "sha256": "8c5d0e1cbf2fc3c79f655ab82a06ea9356b1b68ea958907f5268eaec50eafd6c",
+      "bytes": 27300
+    },
+    "camera": {
+      "position": [
+        337.92,
+        368.71237245887517,
+        337.92
+      ],
+      "target": [
+        0,
+        -1.9835722334682941,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_paris",
+    "name": "巴黎 · 星形广场与塞纳河",
+    "nameEn": "City Paris",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "凯旋门与放射大道、奥斯曼街区、塞纳河岛及战神广场。",
+    "limitations": "",
+    "objects": 1004,
+    "model": {
+      "file": "scene-models/b3542abc2e5b1592f4fbb3a656ae5f4efae68d63100f1d4a73e6718d06e6fea4.glb",
+      "sha256": "b3542abc2e5b1592f4fbb3a656ae5f4efae68d63100f1d4a73e6718d06e6fea4",
+      "bytes": 14050284
+    },
+    "preview": {
+      "file": "scene-previews/99ba52ec8e61d09ba38efcbecaa60e361df52f9aa8581a43af819a0a9bdc12b5.webp",
+      "sha256": "99ba52ec8e61d09ba38efcbecaa60e361df52f9aa8581a43af819a0a9bdc12b5",
+      "bytes": 23930
+    },
+    "camera": {
+      "position": [
+        337.92,
+        368.71419315725564,
+        337.92
+      ],
+      "target": [
+        0,
+        -2.032661836594343,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_huizhou",
+    "name": "徽州古村",
+    "nameEn": "Ancient Huizhou Village",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "北山南湖、月沼居中，水圳穿村流淌，村口设水口桥与牌坊，四周环绕稻田与油菜花田。",
+    "limitations": "",
+    "objects": 580,
+    "model": {
+      "file": "scene-models/82b2f4916f983af57edc716ceb8c6d6e1fb7324d8762e3c1893d6d8eb30a4336.glb",
+      "sha256": "82b2f4916f983af57edc716ceb8c6d6e1fb7324d8762e3c1893d6d8eb30a4336",
+      "bytes": 15729152
+    },
+    "preview": {
+      "file": "scene-previews/b0a6e6de256f6652f41dca86c93e9bc2c6cd9974d6e5e4b25c1fe97910f80d74.webp",
+      "sha256": "b0a6e6de256f6652f41dca86c93e9bc2c6cd9974d6e5e4b25c1fe97910f80d74",
+      "bytes": 19990
+    },
+    "camera": {
+      "position": [
+        337.92,
+        378.66567386627196,
+        337.92
+      ],
+      "target": [
+        0,
+        2.9430785179138184,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_jp_castle_town",
+    "name": "战国城下町 · 天守与护城河",
+    "nameEn": "City Jp Castle Town",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "本丸高石垣上的天守、三道直角护城河与隅橹，城外武家屋敷、町人地丁字街、寺町一排，河贴城北而过，对岸稻田。",
+    "limitations": "",
+    "objects": 501,
+    "model": {
+      "file": "scene-models/6a54ef0f4257b13982cbb2c074a47658b436555e6823a99bc25f20b1f2858a67.glb",
+      "sha256": "6a54ef0f4257b13982cbb2c074a47658b436555e6823a99bc25f20b1f2858a67",
+      "bytes": 35043860
+    },
+    "preview": {
+      "file": "scene-previews/c0d355d35847b4bc4c427c772731ae46c71ac61bff3ea01bae2e591d5aaec5ca.webp",
+      "sha256": "c0d355d35847b4bc4c427c772731ae46c71ac61bff3ea01bae2e591d5aaec5ca",
+      "bytes": 20520
+    },
+    "camera": {
+      "position": [
+        337.92,
+        380.8275,
+        337.92
+      ],
+      "target": [
+        0,
+        4.296875,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_jp_seaside_town",
+    "name": "日式海边小镇 · 电车与坡道",
+    "nameEn": "City Jp Seaside Town",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "海滨路与单线电车道口，陡坡叠着民居通向山腰神社；西有渔港防波堤与灯塔，东接连岛桥。",
+    "limitations": "",
+    "objects": 372,
+    "model": {
+      "file": "scene-models/b77908dd31d90798817acc8382839a7c74104fe4d44ff0fffe59ee5dd6096fd4.glb",
+      "sha256": "b77908dd31d90798817acc8382839a7c74104fe4d44ff0fffe59ee5dd6096fd4",
+      "bytes": 37094544
+    },
+    "preview": {
+      "file": "scene-previews/728980297dc9da45fad52715f4a1bb41db72c5e3af0a0d3f6aeffd8b088f66bd.webp",
+      "sha256": "728980297dc9da45fad52715f4a1bb41db72c5e3af0a0d3f6aeffd8b088f66bd",
+      "bytes": 9850
+    },
+    "camera": {
+      "position": [
+        337.92,
+        439.87053741455077,
+        337.92
+      ],
+      "target": [
+        0,
+        29.806544303894043,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_sanfrancisco",
+    "name": "旧金山 · 山丘格网",
+    "nameEn": "City Sanfrancisco",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "维多利亚联排排布山丘，市场街斜切两套街区格网，海湾码头展开，金融区塔楼耸立。",
+    "limitations": "",
+    "objects": 563,
+    "model": {
+      "file": "scene-models/bd0e716979337b46f0e19ab4c2ce19facd278f452ca1af58d291ed71face82e3.glb",
+      "sha256": "bd0e716979337b46f0e19ab4c2ce19facd278f452ca1af58d291ed71face82e3",
+      "bytes": 23555480
+    },
+    "preview": {
+      "file": "scene-previews/81c8e338f25cd25393a224a0ec3e1153b721196091b53ac21ecc0d129d024ef4.webp",
+      "sha256": "81c8e338f25cd25393a224a0ec3e1153b721196091b53ac21ecc0d129d024ef4",
+      "bytes": 20318
+    },
+    "camera": {
+      "position": [
+        337.92,
+        439.0429312133789,
+        337.92
+      ],
+      "target": [
+        0,
+        30.981707096099854,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_grid",
+    "name": "格网城市 · 河边新城",
+    "nameEn": "City Grid",
+    "kind": "city",
+    "scope": "归档布局与原生散布复原",
+    "description": "已补回 59 处归档地表散布。方格路网、林荫大道与穿城河，城外环绕着田野与树林。散布构件来自后续采集的 Cinemap 原生生成器。",
+    "limitations": "",
+    "objects": 570,
+    "model": {
+      "file": "scene-models/929fce383c60c6a16f913c365675679611d6940bf2674abd1801e6e58625de81.glb",
+      "sha256": "929fce383c60c6a16f913c365675679611d6940bf2674abd1801e6e58625de81",
+      "bytes": 14368116
+    },
+    "preview": {
+      "file": "scene-previews/70d29cf1b54c37af262c0d93eae5d7c7a1dca442b2b69f2c3096732e035bc827.webp",
+      "sha256": "70d29cf1b54c37af262c0d93eae5d7c7a1dca442b2b69f2c3096732e035bc827",
+      "bytes": 16298
+    },
+    "camera": {
+      "position": [
+        337.92,
+        368.8755068325996,
+        337.92
+      ],
+      "target": [
+        0,
+        -1.2112983167171478,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_taoyuan_village",
+    "name": "桃源山村 · 喀斯特河湾",
+    "nameEn": "City Taoyuan Village",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "河湾内侧的平坝上聚村，背靠孤峰面朝河；田沿河铺开，村口古榕石桥，竹筏水车，四周峰林。",
+    "limitations": "",
+    "objects": 194,
+    "model": {
+      "file": "scene-models/8df4934e4a9079ef3e6a11528395d1401c3d056fc65dafd04b126f942ea710ee.glb",
+      "sha256": "8df4934e4a9079ef3e6a11528395d1401c3d056fc65dafd04b126f942ea710ee",
+      "bytes": 24636484
+    },
+    "preview": {
+      "file": "scene-previews/6bff88f970ed2a9ca69719a765decb16bc119db7e8de7be86f77924e857233f9.webp",
+      "sha256": "6bff88f970ed2a9ca69719a765decb16bc119db7e8de7be86f77924e857233f9",
+      "bytes": 12016
+    },
+    "camera": {
+      "position": [
+        337.92,
+        486.8927389526367,
+        337.92
+      ],
+      "target": [
+        0,
+        57.2763694524765,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "shiomi_town",
+    "name": "汐见町 · 地形与已捕获布置",
+    "nameEn": "Shiomi",
+    "kind": "city",
+    "scope": "地形与已捕获布置",
+    "description": "日本海边的渔港小镇，保留町家、坡上神社、五重塔、港湾灯塔、防波堤和电车设施。5 组动态人群未导出。32 个构件保留了快照坐标，贴底与抬升规则未重放。",
+    "limitations": "原归档缺少 5 个源对象",
+    "objects": 777,
+    "model": {
+      "file": "scene-models/10df4aac982dc3b33f1ed56a536eaf825114808143438d2c7365f2299e9fab39.glb",
+      "sha256": "10df4aac982dc3b33f1ed56a536eaf825114808143438d2c7365f2299e9fab39",
+      "bytes": 91707208
+    },
+    "preview": {
+      "file": "scene-previews/952e1ae72da6dc17e5c0e168ccdd0ceccffebbb3030cc0175120929ae7956a67.webp",
+      "sha256": "952e1ae72da6dc17e5c0e168ccdd0ceccffebbb3030cc0175120929ae7956a67",
+      "bytes": 6778
+    },
+    "camera": {
+      "position": [
+        675.84,
+        808.9147198486328,
+        675.84
+      ],
+      "target": [
+        0,
+        30.003218173980713,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 8192
+    }
+  },
+  {
+    "id": "city_jiangnan",
+    "name": "江南水乡",
+    "nameEn": "Jiangnan Water Town",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "十字河口设桥头广场与古戏台，主河两岸铺展河街，纵横支河穿镇而过，镇外为稻田鱼塘。",
+    "limitations": "",
+    "objects": 1047,
+    "model": {
+      "file": "scene-models/b1a6635ab25016ba93a31a64d377650d6ef80c6937c182fef3a0626d2579b959.glb",
+      "sha256": "b1a6635ab25016ba93a31a64d377650d6ef80c6937c182fef3a0626d2579b959",
+      "bytes": 55227100
+    },
+    "preview": {
+      "file": "scene-previews/655762eacb90f4147c044d569c88975df949e2b6e095e0b839ef676d0f5c654b.webp",
+      "sha256": "655762eacb90f4147c044d569c88975df949e2b6e095e0b839ef676d0f5c654b",
+      "bytes": 25432
+    },
+    "camera": {
+      "position": [
+        337.92,
+        368.7565879368782,
+        337.92
+      ],
+      "target": [
+        0,
+        -1.9614644944667816,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_newyork",
+    "name": "纽约 · 曼哈顿",
+    "nameEn": "City Newyork",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "曼哈顿中城与下城摩天楼簇立，百老汇斜穿格网，中央公园湖泊掩映，两侧为滨河码头。",
+    "limitations": "",
+    "objects": 330,
+    "model": {
+      "file": "scene-models/8bc24a72cd03f1e4636fe0426b8bd0f78cf7128b92e395bfc40f4fa4de1dcce9.glb",
+      "sha256": "8bc24a72cd03f1e4636fe0426b8bd0f78cf7128b92e395bfc40f4fa4de1dcce9",
+      "bytes": 14152804
+    },
+    "preview": {
+      "file": "scene-previews/07b2c99a58fd56df298b0f4a57023f5702de278f7a4e2c4cbaea3b02d83316bd.webp",
+      "sha256": "07b2c99a58fd56df298b0f4a57023f5702de278f7a4e2c4cbaea3b02d83316bd",
+      "bytes": 21366
+    },
+    "camera": {
+      "position": [
+        337.92,
+        368.7349318706989,
+        337.92
+      ],
+      "target": [
+        0,
+        -2.0222924798727036,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_viking_fjord",
+    "name": "维京峡湾村 · 长船与木栅",
+    "nameEn": "City Viking Fjord",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "峡湾尽头的冲积扇上，木栅围着成排长屋与首领大厅；木板大道直通长船码头，两侧绝壁挂着瀑布，侧翼高台上一座木板教堂。",
+    "limitations": "",
+    "objects": 240,
+    "model": {
+      "file": "scene-models/ed733dd36559aa2472606cb537214a57f38f83bca808942e066de20072b1f90c.glb",
+      "sha256": "ed733dd36559aa2472606cb537214a57f38f83bca808942e066de20072b1f90c",
+      "bytes": 25983600
+    },
+    "preview": {
+      "file": "scene-previews/044e37425ee6df20161cc865e0536cc2910e12261d6a191da95b255b38ab35e2.webp",
+      "sha256": "044e37425ee6df20161cc865e0536cc2910e12261d6a191da95b255b38ab35e2",
+      "bytes": 10766
+    },
+    "camera": {
+      "position": [
+        337.92,
+        519.48375,
+        337.92
+      ],
+      "target": [
+        0,
+        67.21875,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_steppe_camp",
+    "name": "草原部落 · 游牧营地",
+    "nameEn": "City Steppe Camp",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "河谷北缘缓台上一座古列延环营：首领大帐居中、小包围圈、勒勒车围营，营外羊圈牛圈拴马桩，河湾里马群牛群，东北丘顶敖包。",
+    "limitations": "",
+    "objects": 240,
+    "model": {
+      "file": "scene-models/6aeefc6c3de69196c8659d64f351c9b71c32a8be0b74a56343b1b49ec23cec84.glb",
+      "sha256": "6aeefc6c3de69196c8659d64f351c9b71c32a8be0b74a56343b1b49ec23cec84",
+      "bytes": 20075844
+    },
+    "preview": {
+      "file": "scene-previews/c80457138138029a978e20ffdcbba0144ea16e01518f8048455f294a0efd14b1.webp",
+      "sha256": "c80457138138029a978e20ffdcbba0144ea16e01518f8048455f294a0efd14b1",
+      "bytes": 6466
+    },
+    "camera": {
+      "position": [
+        337.92,
+        394.1215979003906,
+        337.92
+      ],
+      "target": [
+        0,
+        10.883244633674622,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_miao_stilt",
+    "name": "西南山寨 · 吊脚楼梯田",
+    "nameEn": "City Miao Stilt",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "向阳山脊上九排吊脚楼顺等高线叠上山，谷底溪流与风雨桥，桥头芦笙场和鼓楼，对坡梯田灌水如镜。",
+    "limitations": "",
+    "objects": 283,
+    "model": {
+      "file": "scene-models/b3ce8f1daeb4edca19f4cdce1654ba9dc66d132c81d68490d2ff30be111e67d0.glb",
+      "sha256": "b3ce8f1daeb4edca19f4cdce1654ba9dc66d132c81d68490d2ff30be111e67d0",
+      "bytes": 35289216
+    },
+    "preview": {
+      "file": "scene-previews/93d9d52c270ef218f65b4d2fe3421ca1c77a8b60789032eb637374c82bd9ac0d.webp",
+      "sha256": "93d9d52c270ef218f65b4d2fe3421ca1c77a8b60789032eb637374c82bd9ac0d",
+      "bytes": 13162
+    },
+    "camera": {
+      "position": [
+        337.92,
+        460.2901007080078,
+        337.92
+      ],
+      "target": [
+        0,
+        43.180484771728516,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_xian",
+    "name": "西安 · 古城墙内外",
+    "nameEn": "City Xian",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "方城墙居中，环绕护城河与公园；钟楼与四大街切出四象限坊巷；城外南立大雁塔与小雁塔，四周高楼林立。",
+    "limitations": "",
+    "objects": 1378,
+    "model": {
+      "file": "scene-models/603537be717b3d9e7185927283394f325770204b2dc4834a20ac3f257796282c.glb",
+      "sha256": "603537be717b3d9e7185927283394f325770204b2dc4834a20ac3f257796282c",
+      "bytes": 31106208
+    },
+    "preview": {
+      "file": "scene-previews/d3a9b99aa64cc9241ad05580994ed1234510ac8e4363fa4363a261c74a1dc0a2.webp",
+      "sha256": "d3a9b99aa64cc9241ad05580994ed1234510ac8e4363fa4363a261c74a1dc0a2",
+      "bytes": 25062
+    },
+    "camera": {
+      "position": [
+        337.92,
+        378.60048259735106,
+        337.92
+      ],
+      "target": [
+        0,
+        3.1604827642440796,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_wild_west_town",
+    "name": "西部荒漠小镇 · 一条土街",
+    "nameEn": "City Wild West Town",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "20m宽土路主街配假立面木楼与木板步道，东端火车站与牛栏，西端白教堂与墓地，镇外红沙荒漠、干河床与风车泵。",
+    "limitations": "",
+    "objects": 253,
+    "model": {
+      "file": "scene-models/12e91832e0e4fb04124a28b154206f90c2ab93908247b57a0aeed37a60191f33.glb",
+      "sha256": "12e91832e0e4fb04124a28b154206f90c2ab93908247b57a0aeed37a60191f33",
+      "bytes": 18220236
+    },
+    "preview": {
+      "file": "scene-previews/22f369d0358f1af5a80268849f6bf0b515d26434a6c84e09299bde024440aab7.webp",
+      "sha256": "22f369d0358f1af5a80268849f6bf0b515d26434a6c84e09299bde024440aab7",
+      "bytes": 10724
+    },
+    "camera": {
+      "position": [
+        337.92,
+        410.59155334472655,
+        337.92
+      ],
+      "target": [
+        0,
+        19.836708426475525,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_chongqing",
+    "name": "重庆 · 两江半岛",
+    "nameEn": "City Chongqing",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "朝天门指向两江汇流；解放碑高楼沿山脊聚集，洪崖洞吊脚楼贴着嘉陵江崖壁。",
+    "limitations": "",
+    "objects": 307,
+    "model": {
+      "file": "scene-models/b576869c482db8c8986cfbb1c90c53e39d065021478de0cbf04d743b923758f2.glb",
+      "sha256": "b576869c482db8c8986cfbb1c90c53e39d065021478de0cbf04d743b923758f2",
+      "bytes": 37206900
+    },
+    "preview": {
+      "file": "scene-previews/be46a2108448108d1420df28d61a091f5bca8b4d61952e9cac5539875ef1600d.webp",
+      "sha256": "be46a2108448108d1420df28d61a091f5bca8b4d61952e9cac5539875ef1600d",
+      "bytes": 17128
+    },
+    "camera": {
+      "position": [
+        337.92,
+        412.84112228393553,
+        337.92
+      ],
+      "target": [
+        0,
+        20.030802726745605,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_amsterdam",
+    "name": "阿姆斯特丹 · 运河环",
+    "nameEn": "City Amsterdam",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "北面 IJ 港湾与中央车站，四道运河环抱老城，外辛格运河外是冯德尔公园与 19 世纪街区。",
+    "limitations": "",
+    "objects": 866,
+    "model": {
+      "file": "scene-models/c8f67e250d8d659c1e6cfe0a23cd5afa1645587516aef364a97e72e2d56d232c.glb",
+      "sha256": "c8f67e250d8d659c1e6cfe0a23cd5afa1645587516aef364a97e72e2d56d232c",
+      "bytes": 43175908
+    },
+    "preview": {
+      "file": "scene-previews/52d726ec1906a33e46e4ad4d445718d09a12b0e084cbcbdb2440f95c0271884b.webp",
+      "sha256": "52d726ec1906a33e46e4ad4d445718d09a12b0e084cbcbdb2440f95c0271884b",
+      "bytes": 21694
+    },
+    "camera": {
+      "position": [
+        337.92,
+        368.7240524807572,
+        337.92
+      ],
+      "target": [
+        0,
+        -3.6777322702109814,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_alpine_lake_town",
+    "name": "阿尔卑斯湖畔小镇 · 尖塔与缆车",
+    "nameEn": "City Alpine Lake Town",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "雪峰湖畔间依山而建：尖顶民居与尖塔教堂相映，缆车直上山肩酒店，集市广场面湖，林线之上散布牧场木屋。",
+    "limitations": "",
+    "objects": 874,
+    "model": {
+      "file": "scene-models/e306d2aa1c3996a08dcb0cc8d35039b22d3502215145b5fcbf9204c18e596fec.glb",
+      "sha256": "e306d2aa1c3996a08dcb0cc8d35039b22d3502215145b5fcbf9204c18e596fec",
+      "bytes": 20761820
+    },
+    "preview": {
+      "file": "scene-previews/6be48bc2155032968c318aca92e0d64cb2c153b0b0646f514a13c8f76c7ae753.webp",
+      "sha256": "6be48bc2155032968c318aca92e0d64cb2c153b0b0646f514a13c8f76c7ae753",
+      "bytes": 11900
+    },
+    "camera": {
+      "position": [
+        337.92,
+        603.92125,
+        337.92
+      ],
+      "target": [
+        0,
+        104.34375,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_seoul_hillside_alley",
+    "name": "首尔坡上老街区 · 红砖楼与窄巷",
+    "nameEn": "City Seoul Hillside Alley",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "坡下大马路两侧是商铺和澡堂；往上是一排排顺等高线叠上去的红砖多户住宅、屋顶加盖小屋和半地下窗，窄巷里电线纵横、车贴边停，巷口有小超市，山顶是教会和小公园。",
+    "limitations": "",
+    "objects": 769,
+    "model": {
+      "file": "scene-models/0dc73d9a914174d6ab41c6ddc4e817cf3deb386b03b19511a115daf06efedce8.glb",
+      "sha256": "0dc73d9a914174d6ab41c6ddc4e817cf3deb386b03b19511a115daf06efedce8",
+      "bytes": 20582672
+    },
+    "preview": {
+      "file": "scene-previews/6717a9aae26ba46beccf536120af9454d74ab4524c43ef5be44bb647413ab7de.webp",
+      "sha256": "6717a9aae26ba46beccf536120af9454d74ab4524c43ef5be44bb647413ab7de",
+      "bytes": 17114
+    },
+    "camera": {
+      "position": [
+        337.92,
+        408.7057196044922,
+        337.92
+      ],
+      "target": [
+        0,
+        19.9728598035872,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_seoul_han_river",
+    "name": "首尔汉江边 · 大桥与公寓",
+    "nameEn": "City Seoul Han River",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "大江上一座长长的梁桥；北岸是江边步道、自行车道、野餐草坪、帐篷和便利店，堤坡上是江边快速路，后面成排朝南的公寓楼，对岸一排高层。",
+    "limitations": "",
+    "objects": 703,
+    "model": {
+      "file": "scene-models/cad2420ff9cffe21e50f6ecf7623acaf133a1cfd4d03969b0bb284ac8df0ba05.glb",
+      "sha256": "cad2420ff9cffe21e50f6ecf7623acaf133a1cfd4d03969b0bb284ac8df0ba05",
+      "bytes": 11459444
+    },
+    "preview": {
+      "file": "scene-previews/8ef9b8eb15942bd377673001961cc5669f23bbfd2586c396e8b010505428a720.webp",
+      "sha256": "8ef9b8eb15942bd377673001961cc5669f23bbfd2586c396e8b010505428a720",
+      "bytes": 17736
+    },
+    "camera": {
+      "position": [
+        337.92,
+        376.19000019073485,
+        337.92
+      ],
+      "target": [
+        0,
+        0.36423373222351074,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_hongkong",
+    "name": "香港 · 维港两岸",
+    "nameEn": "City Hongkong",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "宽阔的维多利亚港切开高密度的九龙与中环，层叠街道向山坡延伸爬升。",
+    "limitations": "",
+    "objects": 454,
+    "model": {
+      "file": "scene-models/a199533f6aed0d6473406d93527e520c0330678ea71045a73714fdd24f0ef2d3.glb",
+      "sha256": "a199533f6aed0d6473406d93527e520c0330678ea71045a73714fdd24f0ef2d3",
+      "bytes": 18987948
+    },
+    "preview": {
+      "file": "scene-previews/dd2b920dc446ca325005a97fca9ce7efde0d315d52d23f7fa76ee6ec8a3fc5e8.webp",
+      "sha256": "dd2b920dc446ca325005a97fca9ce7efde0d315d52d23f7fa76ee6ec8a3fc5e8",
+      "bytes": 17654
+    },
+    "camera": {
+      "position": [
+        337.92,
+        407.40043701171874,
+        337.92
+      ],
+      "target": [
+        0,
+        15.660459995269775,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "city_highland_loch_castle",
+    "name": "高地湖畔古堡 · 岛堡与三孔桥",
+    "nameEn": "City Highland Loch Castle",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "狭长湖泊中岛屿耸立方形城堡，三孔石桥连岸；沿岸错落农舍与石墙牧场，湖头立纪念塔，谷口跨高架桥。",
+    "limitations": "",
+    "objects": 239,
+    "model": {
+      "file": "scene-models/b01a83e803fe70375fa8d10271564b725aecec0aa9e1d5c54cd285d1014a3ee6.glb",
+      "sha256": "b01a83e803fe70375fa8d10271564b725aecec0aa9e1d5c54cd285d1014a3ee6",
+      "bytes": 20954924
+    },
+    "preview": {
+      "file": "scene-previews/8fd5239eb3465b4d231a4ac19f5588c7e332ca2ba46e9b8810e3ee24643321f6.webp",
+      "sha256": "8fd5239eb3465b4d231a4ac19f5588c7e332ca2ba46e9b8810e3ee24643321f6",
+      "bytes": 12518
+    },
+    "camera": {
+      "position": [
+        337.92,
+        456.25331939697264,
+        337.92
+      ],
+      "target": [
+        0,
+        40.45665979385376,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "in_set_apt_nbml",
+    "name": "N 室 M 厅",
+    "nameEn": "In Set Apt Nbml",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 136,
+    "model": {
+      "file": "scene-models/cb126895ee813f12fe36f1df9583f063b577df532776cd1abb2016a0f3dd919e.glb",
+      "sha256": "cb126895ee813f12fe36f1df9583f063b577df532776cd1abb2016a0f3dd919e",
+      "bytes": 7393336
+    },
+    "preview": {
+      "file": "scene-previews/ea697232fae168d2f0aa646344017a3b8a3077c4c893b2edb2a2d29e43110910.webp",
+      "sha256": "ea697232fae168d2f0aa646344017a3b8a3077c4c893b2edb2a2d29e43110910",
+      "bytes": 12792
+    }
+  },
+  {
+    "id": "in_set_apt_1b1l",
+    "name": "一室一厅",
+    "nameEn": "In Set Apt 1B1L",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 57,
+    "model": {
+      "file": "scene-models/f51cc343e0c2aee1f7afe941a556d64f4a5e4dc59b2fd163217f926bb87dc859.glb",
+      "sha256": "f51cc343e0c2aee1f7afe941a556d64f4a5e4dc59b2fd163217f926bb87dc859",
+      "bytes": 4766424
+    },
+    "preview": {
+      "file": "scene-previews/1ecdbc5d43db96ef360a6cffa64393cbcd68b3de5929a676e52b6b7d89815203.webp",
+      "sha256": "1ecdbc5d43db96ef360a6cffa64393cbcd68b3de5929a676e52b6b7d89815203",
+      "bytes": 10408
+    }
+  },
+  {
+    "id": "in_set_apt_3b2l",
+    "name": "三室两厅",
+    "nameEn": "In Set Apt 3B2L",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 123,
+    "model": {
+      "file": "scene-models/1d8f1062ce36fe814abc89782f67f46d648080111f6a26ccd7ce54b6c67127be.glb",
+      "sha256": "1d8f1062ce36fe814abc89782f67f46d648080111f6a26ccd7ce54b6c67127be",
+      "bytes": 7676476
+    },
+    "preview": {
+      "file": "scene-previews/b451d01da7ed6103a6fbd2fec44ad4bd8c872294482ffd4d86eee7ee00738013.webp",
+      "sha256": "b451d01da7ed6103a6fbd2fec44ad4bd8c872294482ffd4d86eee7ee00738013",
+      "bytes": 13304
+    }
+  },
+  {
+    "id": "in_set_apt_2b1l",
+    "name": "两室一厅",
+    "nameEn": "In Set Apt 2B1L",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 76,
+    "model": {
+      "file": "scene-models/5f81b7827a06e99d060d8fa77fc3692d7101484b83117da2bcbbde6fa6f31d81.glb",
+      "sha256": "5f81b7827a06e99d060d8fa77fc3692d7101484b83117da2bcbbde6fa6f31d81",
+      "bytes": 5654996
+    },
+    "preview": {
+      "file": "scene-previews/86c90a1aeea6f47f3270e7cff15613b50270531ffa94e4865859178cf45f14bb.webp",
+      "sha256": "86c90a1aeea6f47f3270e7cff15613b50270531ffa94e4865859178cf45f14bb",
+      "bytes": 11424
+    }
+  },
+  {
+    "id": "in_room_std_expo_forum",
+    "name": "会展登记与路演大厅",
+    "nameEn": "In Room Std Expo Forum",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 70,
+    "model": {
+      "file": "scene-models/65b5f41ceed53b16bc2c4b8bc31374f4296c4256eb77c2a5eaff74331cb6a435.glb",
+      "sha256": "65b5f41ceed53b16bc2c4b8bc31374f4296c4256eb77c2a5eaff74331cb6a435",
+      "bytes": 1475484
+    },
+    "preview": {
+      "file": "scene-previews/343397865e5703b34dda589a0479db85b5118a5dab837749a8db5d374b8bf0ca.webp",
+      "sha256": "343397865e5703b34dda589a0479db85b5118a5dab837749a8db5d374b8bf0ca",
+      "bytes": 9998
+    }
+  },
+  {
+    "id": "in_set_store_back",
+    "name": "便利店 + 仓库",
+    "nameEn": "In Set Store Back",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 34,
+    "model": {
+      "file": "scene-models/19b5438961a59a10d2b60c11f126d3277a00c039c71e6b124496ac16dba54d61.glb",
+      "sha256": "19b5438961a59a10d2b60c11f126d3277a00c039c71e6b124496ac16dba54d61",
+      "bytes": 2227476
+    },
+    "preview": {
+      "file": "scene-previews/aa3b3bab0da44b3b2b8448f1d219322cbc60f93581cd3503b839af51e148f536.webp",
+      "sha256": "aa3b3bab0da44b3b2b8448f1d219322cbc60f93581cd3503b839af51e148f536",
+      "bytes": 11300
+    }
+  },
+  {
+    "id": "in_room_std_monastery_archive",
+    "name": "修道院档案藏书堂",
+    "nameEn": "In Room Std Monastery Archive",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 68,
+    "model": {
+      "file": "scene-models/f806dd44aad07dbab5ac59c2a74b520dabc4c9245b2d2b18e60af5f5eb1130db.glb",
+      "sha256": "f806dd44aad07dbab5ac59c2a74b520dabc4c9245b2d2b18e60af5f5eb1130db",
+      "bytes": 1260936
+    },
+    "preview": {
+      "file": "scene-previews/d1a61a408ffab2b1e1a02009cbf8b53ed5fa7b61e24fb43a9ee5433295f4a4f0.webp",
+      "sha256": "d1a61a408ffab2b1e1a02009cbf8b53ed5fa7b61e24fb43a9ee5433295f4a4f0",
+      "bytes": 11948
+    }
+  },
+  {
+    "id": "in_room_std_training_center",
+    "name": "六间教室培训中心",
+    "nameEn": "In Room Std Training Center",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 303,
+    "model": {
+      "file": "scene-models/08b18c182040f9878c892b7d7d27226267e7115c133a3c3db221d1b95abec166.glb",
+      "sha256": "08b18c182040f9878c892b7d7d27226267e7115c133a3c3db221d1b95abec166",
+      "bytes": 1709976
+    },
+    "preview": {
+      "file": "scene-previews/13c5ce9ef9e3cb4b9086168512603f8ad6d0130e2ba63701a3738c8716d61ae4.webp",
+      "sha256": "13c5ce9ef9e3cb4b9086168512603f8ad6d0130e2ba63701a3738c8716d61ae4",
+      "bytes": 15032
+    }
+  },
+  {
+    "id": "in_hall_theater",
+    "name": "剧院 / 礼堂",
+    "nameEn": "In Hall Theater",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 11,
+    "model": {
+      "file": "scene-models/476d4b0b72dc5a34894d8a172eb76e70a03a945f3fe0e9bf571c739ac22b0f4f.glb",
+      "sha256": "476d4b0b72dc5a34894d8a172eb76e70a03a945f3fe0e9bf571c739ac22b0f4f",
+      "bytes": 4735252
+    },
+    "preview": {
+      "file": "scene-previews/98e5da513c4cbe4a5968f9b5dc7c5d215c2987a13a711190da7791ca5e486f02.webp",
+      "sha256": "98e5da513c4cbe4a5968f9b5dc7c5d215c2987a13a711190da7791ca5e486f02",
+      "bytes": 7194
+    }
+  },
+  {
+    "id": "in_set_ward_area",
+    "name": "医院病房区",
+    "nameEn": "In Set Ward Area",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 101,
+    "model": {
+      "file": "scene-models/d57020b64fce51b67b6b73e97ee5224c8b1ebad27d15c647b0bfbf5044111f5a.glb",
+      "sha256": "d57020b64fce51b67b6b73e97ee5224c8b1ebad27d15c647b0bfbf5044111f5a",
+      "bytes": 4442676
+    },
+    "preview": {
+      "file": "scene-previews/782b52904c56fde8cd5af2c25f2e25e28e7d1d77f0ce20d8e8e1235edba3b5bb.webp",
+      "sha256": "782b52904c56fde8cd5af2c25f2e25e28e7d1d77f0ce20d8e8e1235edba3b5bb",
+      "bytes": 13286
+    }
+  },
+  {
+    "id": "in_room_std_outpatient_lobby",
+    "name": "医院门诊挂号大厅",
+    "nameEn": "In Room Std Outpatient Lobby",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 80,
+    "model": {
+      "file": "scene-models/e5b8e70eeb1394253e86130b17c28ea789067a6b427635f02dbe707ea3971765.glb",
+      "sha256": "e5b8e70eeb1394253e86130b17c28ea789067a6b427635f02dbe707ea3971765",
+      "bytes": 1736256
+    },
+    "preview": {
+      "file": "scene-previews/2e1293eaff0626cd97056653c4e321a3e506c7539cc60cfd70619ee27d8531d6.webp",
+      "sha256": "2e1293eaff0626cd97056653c4e321a3e506c7539cc60cfd70619ee27d8531d6",
+      "bytes": 10636
+    }
+  },
+  {
+    "id": "in_set_studio",
+    "name": "单身公寓",
+    "nameEn": "In Set Studio",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 38,
+    "model": {
+      "file": "scene-models/9ee167a10aaaaaa7c7368f52b587f0ffb48ec44781a176b564e20d6dd3cbf111.glb",
+      "sha256": "9ee167a10aaaaaa7c7368f52b587f0ffb48ec44781a176b564e20d6dd3cbf111",
+      "bytes": 4208800
+    },
+    "preview": {
+      "file": "scene-previews/4e8118a596acbf0bf860bf95f6a14ba5aef5789d7d1d909cbd3993b1fb004148.webp",
+      "sha256": "4e8118a596acbf0bf860bf95f6a14ba5aef5789d7d1d909cbd3993b1fb004148",
+      "bytes": 10886
+    }
+  },
+  {
+    "id": "in_hall_museum",
+    "name": "博物馆展厅",
+    "nameEn": "In Hall Museum",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 67,
+    "model": {
+      "file": "scene-models/a6514bfd377e2eaf016cee59dc5e0fcb12fc53fb673498171259b7237e7172f4.glb",
+      "sha256": "a6514bfd377e2eaf016cee59dc5e0fcb12fc53fb673498171259b7237e7172f4",
+      "bytes": 4012660
+    },
+    "preview": {
+      "file": "scene-previews/30ec49c3621c1df0f4d6743ae0af98cc265af4f964c9f13b496e2b4f06f43189.webp",
+      "sha256": "30ec49c3621c1df0f4d6743ae0af98cc265af4f964c9f13b496e2b4f06f43189",
+      "bytes": 8020
+    }
+  },
+  {
+    "id": "in_hall_factory",
+    "name": "厂房仓库",
+    "nameEn": "In Hall Factory",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 42,
+    "model": {
+      "file": "scene-models/8ce99543c5fcf530c53064d522d8be85e621a768b16dec8f7b01dcadf226aacd.glb",
+      "sha256": "8ce99543c5fcf530c53064d522d8be85e621a768b16dec8f7b01dcadf226aacd",
+      "bytes": 5862104
+    },
+    "preview": {
+      "file": "scene-previews/12aabd9a9a7bd22f8128c36d1d0137d9eb349886acd2e3b38a4878af3130da48.webp",
+      "sha256": "12aabd9a9a7bd22f8128c36d1d0137d9eb349886acd2e3b38a4878af3130da48",
+      "bytes": 15462
+    }
+  },
+  {
+    "id": "in_room_std_civic_service",
+    "name": "双层市政办事大厅",
+    "nameEn": "In Room Std Civic Service",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 95,
+    "model": {
+      "file": "scene-models/854cb379034f620d6bf0cd5ec09cb1846a51922fc9fe207b033eb6d347bb7049.glb",
+      "sha256": "854cb379034f620d6bf0cd5ec09cb1846a51922fc9fe207b033eb6d347bb7049",
+      "bytes": 1549768
+    },
+    "preview": {
+      "file": "scene-previews/c30fea4a2d01ab6f9bde89d3713bd4e1349d330c22941442c122b27af214112e.webp",
+      "sha256": "c30fea4a2d01ab6f9bde89d3713bd4e1349d330c22941442c122b27af214112e",
+      "bytes": 11770
+    }
+  },
+  {
+    "id": "in_set_cafe_back",
+    "name": "咖啡馆 + 后场",
+    "nameEn": "In Set Cafe Back",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 47,
+    "model": {
+      "file": "scene-models/8221c96bd47fd271152f1495eb2909fa832837c484a9a560935809745be8245b.glb",
+      "sha256": "8221c96bd47fd271152f1495eb2909fa832837c484a9a560935809745be8245b",
+      "bytes": 2509848
+    },
+    "preview": {
+      "file": "scene-previews/be5b456305808c2b5477fea07c5cf02e168b9bc5adbc4c15c3a32e618c1675ec.webp",
+      "sha256": "be5b456305808c2b5477fea07c5cf02e168b9bc5adbc4c15c3a32e618c1675ec",
+      "bytes": 10648
+    }
+  },
+  {
+    "id": "in_hall_atrium",
+    "name": "商场中庭",
+    "nameEn": "In Hall Atrium",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 58,
+    "model": {
+      "file": "scene-models/7068d75dba4998390edddd682a621b33b7af8ffc9354ba2572e9f7b872989309.glb",
+      "sha256": "7068d75dba4998390edddd682a621b33b7af8ffc9354ba2572e9f7b872989309",
+      "bytes": 1949656
+    },
+    "preview": {
+      "file": "scene-previews/38a71c53ab5cd6793b5effb0349aabf0898f76c5d55f1607c0fa903ecdc59a47.webp",
+      "sha256": "38a71c53ab5cd6793b5effb0349aabf0898f76c5d55f1607c0fa903ecdc59a47",
+      "bytes": 9540
+    }
+  },
+  {
+    "id": "in_hall_library",
+    "name": "图书馆阅览室",
+    "nameEn": "In Hall Library",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 62,
+    "model": {
+      "file": "scene-models/497b39efd7c4c75a806cd7dfe64666b001531cfe92f8ab54be5825272f5ff92b.glb",
+      "sha256": "497b39efd7c4c75a806cd7dfe64666b001531cfe92f8ab54be5825272f5ff92b",
+      "bytes": 2818672
+    },
+    "preview": {
+      "file": "scene-previews/b28311503643091b1ec530606e9fc50562658a8aa89ca82a2b4621a1ee479170.webp",
+      "sha256": "b28311503643091b1ec530606e9fc50562658a8aa89ca82a2b4621a1ee479170",
+      "bytes": 10002
+    }
+  },
+  {
+    "id": "in_room_std_student_center",
+    "name": "大学学生活动中心",
+    "nameEn": "In Room Std Student Center",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 184,
+    "model": {
+      "file": "scene-models/982516c926fc36abec60885018f3e60b0b1db99415ec10fcecb77625a63ae115.glb",
+      "sha256": "982516c926fc36abec60885018f3e60b0b1db99415ec10fcecb77625a63ae115",
+      "bytes": 1578468
+    },
+    "preview": {
+      "file": "scene-previews/a2e42df065e8a675000a353f8936b10673eae2c616d1cacd841a4a884a54b711.webp",
+      "sha256": "a2e42df065e8a675000a353f8936b10673eae2c616d1cacd841a4a884a54b711",
+      "bytes": 11098
+    }
+  },
+  {
+    "id": "in_room_std_ceramics_loft",
+    "name": "夹层陶艺创作工作室",
+    "nameEn": "In Room Std Ceramics Loft",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 89,
+    "model": {
+      "file": "scene-models/439879f2f48088c89520b9248f5d4b49e82ac52afbc03638d53bed8e29d9611c.glb",
+      "sha256": "439879f2f48088c89520b9248f5d4b49e82ac52afbc03638d53bed8e29d9611c",
+      "bytes": 3162620
+    },
+    "preview": {
+      "file": "scene-previews/be1088e9beb9037ad3bbb944d420c18805567eb5e92b659384cb3dd510db014b.webp",
+      "sha256": "be1088e9beb9037ad3bbb944d420c18805567eb5e92b659384cb3dd510db014b",
+      "bytes": 11060
+    }
+  },
+  {
+    "id": "in_set_school_corridor",
+    "name": "学校走廊 + 教室",
+    "nameEn": "In Set School Corridor",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 97,
+    "model": {
+      "file": "scene-models/00b00dd6361064da732ef8d4bc5cd26ec67bcca0726b92f1ae18341a4ade96f8.glb",
+      "sha256": "00b00dd6361064da732ef8d4bc5cd26ec67bcca0726b92f1ae18341a4ade96f8",
+      "bytes": 3527828
+    },
+    "preview": {
+      "file": "scene-previews/47b0498945681f016bae209bd79c41abe180dad659ec9dcaff5a49b2db6bc00d.webp",
+      "sha256": "47b0498945681f016bae209bd79c41abe180dad659ec9dcaff5a49b2db6bc00d",
+      "bytes": 13818
+    }
+  },
+  {
+    "id": "in_hall_banquet",
+    "name": "宴会厅",
+    "nameEn": "In Hall Banquet",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 32,
+    "model": {
+      "file": "scene-models/eeb41745570fc4c72120ab89e4e0b56a7c0ceff2ecdf667e06755d73d3e6b5e5.glb",
+      "sha256": "eeb41745570fc4c72120ab89e4e0b56a7c0ceff2ecdf667e06755d73d3e6b5e5",
+      "bytes": 2685776
+    },
+    "preview": {
+      "file": "scene-previews/a8de6b5bb336547eb620085e022054c1dd6fcf59f494a8c73a4886cbceff6502.webp",
+      "sha256": "a8de6b5bb336547eb620085e022054c1dd6fcf59f494a8c73a4886cbceff6502",
+      "bytes": 13100
+    }
+  },
+  {
+    "id": "in_room_std_design_studio",
+    "name": "建筑设计与模型工作室",
+    "nameEn": "In Room Std Design Studio",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 128,
+    "model": {
+      "file": "scene-models/a72a1bb2b4fc2c95fcff564911dfea50dd7cadbfe631aa8e37eb88cfeb21ed5c.glb",
+      "sha256": "a72a1bb2b4fc2c95fcff564911dfea50dd7cadbfe631aa8e37eb88cfeb21ed5c",
+      "bytes": 2943928
+    },
+    "preview": {
+      "file": "scene-previews/47c01b34f5ac181d3ea5b079a7be9fac877fce78f1e7054c77386388cd0a2662.webp",
+      "sha256": "47c01b34f5ac181d3ea5b079a7be9fac877fce78f1e7054c77386388cd0a2662",
+      "bytes": 16218
+    }
+  },
+  {
+    "id": "in_set_office_floor",
+    "name": "开放办公层",
+    "nameEn": "In Set Office Floor",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 105,
+    "model": {
+      "file": "scene-models/9c6d304df15e1c2084cf607d74175080b1557b9101babc70c8d67f89c916c72d.glb",
+      "sha256": "9c6d304df15e1c2084cf607d74175080b1557b9101babc70c8d67f89c916c72d",
+      "bytes": 3921592
+    },
+    "preview": {
+      "file": "scene-previews/752ae20f712001c86c60d16f2afada0d119caf3bacce0278fafe75683cf26405.webp",
+      "sha256": "752ae20f712001c86c60d16f2afada0d119caf3bacce0278fafe75683cf26405",
+      "bytes": 15658
+    }
+  },
+  {
+    "id": "in_room_std_production_suite",
+    "name": "影视化妆与服装套间",
+    "nameEn": "In Room Std Production Suite",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 77,
+    "model": {
+      "file": "scene-models/451987e9cfcb1a5f831be805ca9ec8ab90be20cea2fd7ffa1ea208a2428987d6.glb",
+      "sha256": "451987e9cfcb1a5f831be805ca9ec8ab90be20cea2fd7ffa1ea208a2428987d6",
+      "bytes": 4514548
+    },
+    "preview": {
+      "file": "scene-previews/354215a419128f10462376501bc74b7262b6ab7a355ddae90b9e0d289a1bbfca.webp",
+      "sha256": "354215a419128f10462376501bc74b7262b6ab7a355ddae90b9e0d289a1bbfca",
+      "bytes": 14926
+    }
+  },
+  {
+    "id": "in_set_loft",
+    "name": "挑高 loft",
+    "nameEn": "In Set Loft",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 51,
+    "model": {
+      "file": "scene-models/8e8ee194c62f77ad6fede36b445a7e679556b1b1abfce37d6884294c41fccca8.glb",
+      "sha256": "8e8ee194c62f77ad6fede36b445a7e679556b1b1abfce37d6884294c41fccca8",
+      "bytes": 6223544
+    },
+    "preview": {
+      "file": "scene-previews/39fd4f6dcbd6cfdffb970fdb7ddf235b1e0e6c138670686c1ff8c5a92894f9e2.webp",
+      "sha256": "39fd4f6dcbd6cfdffb970fdb7ddf235b1e0e6c138670686c1ff8c5a92894f9e2",
+      "bytes": 9522
+    }
+  },
+  {
+    "id": "in_hall_church",
+    "name": "教堂",
+    "nameEn": "In Hall Church",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 36,
+    "model": {
+      "file": "scene-models/324fb33a665aba7e04f2ff2aae16c96ec852d8d2e1c4b4b68bbba8cea1030e3e.glb",
+      "sha256": "324fb33a665aba7e04f2ff2aae16c96ec852d8d2e1c4b4b68bbba8cea1030e3e",
+      "bytes": 4086704
+    },
+    "preview": {
+      "file": "scene-previews/ef157e6a5d59b3ec4f1aeec6ab9ef98048fded31f32badfa6b8d52b5d3445db3.webp",
+      "sha256": "ef157e6a5d59b3ec4f1aeec6ab9ef98048fded31f32badfa6b8d52b5d3445db3",
+      "bytes": 7668
+    }
+  },
+  {
+    "id": "in_hall_terminal",
+    "name": "机场航站楼",
+    "nameEn": "In Hall Terminal",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 51,
+    "model": {
+      "file": "scene-models/180c98e2a5c79f4bd6866861ffda0f3c289d5e35ae20f3824b112fe9eec882aa.glb",
+      "sha256": "180c98e2a5c79f4bd6866861ffda0f3c289d5e35ae20f3824b112fe9eec882aa",
+      "bytes": 2372332
+    },
+    "preview": {
+      "file": "scene-previews/baef8535a5ad681e66d6794fc46e7f6f6bf4c591a33f25e9feebc4c6b5a3ec57.webp",
+      "sha256": "baef8535a5ad681e66d6794fc46e7f6f6bf4c591a33f25e9feebc4c6b5a3ec57",
+      "bytes": 17416
+    }
+  },
+  {
+    "id": "in_room_std_games_club",
+    "name": "棋牌与文化活动会馆",
+    "nameEn": "In Room Std Games Club",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 65,
+    "model": {
+      "file": "scene-models/d3e17b0f5779d846e7dd1e6909562e35ee15a8d6b8d77357411817865ebdfa74.glb",
+      "sha256": "d3e17b0f5779d846e7dd1e6909562e35ee15a8d6b8d77357411817865ebdfa74",
+      "bytes": 1999276
+    },
+    "preview": {
+      "file": "scene-previews/be7788802cf11261c2674b1365b8d9b7e8dd1f0417f26516f9adb842c16e7d92.webp",
+      "sha256": "be7788802cf11261c2674b1365b8d9b7e8dd1f0417f26516f9adb842c16e7d92",
+      "bytes": 11916
+    }
+  },
+  {
+    "id": "in_room_std_spa_reception",
+    "name": "温泉度假会所接待厅",
+    "nameEn": "In Room Std Spa Reception",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 110,
+    "model": {
+      "file": "scene-models/014010c1df6b95d4f4dce3bd98bf4cb39ee9e65c190b7523fa6639e455a08a7d.glb",
+      "sha256": "014010c1df6b95d4f4dce3bd98bf4cb39ee9e65c190b7523fa6639e455a08a7d",
+      "bytes": 3606516
+    },
+    "preview": {
+      "file": "scene-previews/4d4de07adf486a38319608edd6fb134159987e227bb4035f592f284e1b51597c.webp",
+      "sha256": "4d4de07adf486a38319608edd6fb134159987e227bb4035f592f284e1b51597c",
+      "bytes": 10184
+    }
+  },
+  {
+    "id": "in_room_std_ferry_terminal",
+    "name": "滨水轮渡客运厅",
+    "nameEn": "In Room Std Ferry Terminal",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 63,
+    "model": {
+      "file": "scene-models/1cd91ac7338c5710925542994291d3561ab5a2e897984e9701465f1b64bddd57.glb",
+      "sha256": "1cd91ac7338c5710925542994291d3561ab5a2e897984e9701465f1b64bddd57",
+      "bytes": 1043556
+    },
+    "preview": {
+      "file": "scene-previews/e5fb01bd390c0a8ca2bfbdb517049d31e5d00e0c67e039b37e9b4ca76af6999d.webp",
+      "sha256": "e5fb01bd390c0a8ca2bfbdb517049d31e5d00e0c67e039b37e9b4ca76af6999d",
+      "bytes": 11162
+    }
+  },
+  {
+    "id": "in_hall_station",
+    "name": "火车站候车大厅",
+    "nameEn": "In Hall Station",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 59,
+    "model": {
+      "file": "scene-models/c75f89d23f99e7e1275022bd67afc0c42328758da73dea68d19fb9c41c282d63.glb",
+      "sha256": "c75f89d23f99e7e1275022bd67afc0c42328758da73dea68d19fb9c41c282d63",
+      "bytes": 2845160
+    },
+    "preview": {
+      "file": "scene-previews/10fab44363752ebb12a228f155d32dadd35f1ffc306eac7682439162b0f5db68.webp",
+      "sha256": "10fab44363752ebb12a228f155d32dadd35f1ffc306eac7682439162b0f5db68",
+      "bytes": 12644
+    }
+  },
+  {
+    "id": "in_room_std_fresh_market",
+    "name": "社区生鲜超市",
+    "nameEn": "In Room Std Fresh Market",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 63,
+    "model": {
+      "file": "scene-models/17b4608afa1686a3edcc9c9097c133ede23852fa5b8098f7661a937334d6b5c0.glb",
+      "sha256": "17b4608afa1686a3edcc9c9097c133ede23852fa5b8098f7661a937334d6b5c0",
+      "bytes": 1299524
+    },
+    "preview": {
+      "file": "scene-previews/67f59a5a7c59356cc88866c5cc7968e259b897d6c695c3549c7cfd09fbeef963.webp",
+      "sha256": "67f59a5a7c59356cc88866c5cc7968e259b897d6c695c3549c7cfd09fbeef963",
+      "bytes": 13478
+    }
+  },
+  {
+    "id": "in_room_std_florist_cafe",
+    "name": "花店咖啡与插花工坊",
+    "nameEn": "In Room Std Florist Cafe",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 52,
+    "model": {
+      "file": "scene-models/8e9d0a96d6b7f92efca9ccfb268635aac9019c96fa9cde2209395568977f8204.glb",
+      "sha256": "8e9d0a96d6b7f92efca9ccfb268635aac9019c96fa9cde2209395568977f8204",
+      "bytes": 2431320
+    },
+    "preview": {
+      "file": "scene-previews/4ac048779eef89d8a28020834e763b74a4950c1aef253bea3e8c0026038905e0.webp",
+      "sha256": "4ac048779eef89d8a28020834e763b74a4950c1aef253bea3e8c0026038905e0",
+      "bytes": 11306
+    }
+  },
+  {
+    "id": "in_room_std_repair_depot",
+    "name": "车辆维修与检测车间",
+    "nameEn": "In Room Std Repair Depot",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 61,
+    "model": {
+      "file": "scene-models/055f4fd4f0dcc6da0d87a4a71e7a3ca45dfe9c6f954b9182c43b6739c13052b8.glb",
+      "sha256": "055f4fd4f0dcc6da0d87a4a71e7a3ca45dfe9c6f954b9182c43b6739c13052b8",
+      "bytes": 1189304
+    },
+    "preview": {
+      "file": "scene-previews/6e80126b502dc11ddda09c4782598dde17f513a8b7af1abbd3a25b182a19e5d0.webp",
+      "sha256": "6e80126b502dc11ddda09c4782598dde17f513a8b7af1abbd3a25b182a19e5d0",
+      "bytes": 11482
+    }
+  },
+  {
+    "id": "in_hall_lobby",
+    "name": "酒店大堂",
+    "nameEn": "In Hall Lobby",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 33,
+    "model": {
+      "file": "scene-models/376dce4f1b6b3caabc72befacfc7512df33c1059fb8e43cd266889178370d24b.glb",
+      "sha256": "376dce4f1b6b3caabc72befacfc7512df33c1059fb8e43cd266889178370d24b",
+      "bytes": 4000864
+    },
+    "preview": {
+      "file": "scene-previews/3ed5b5e55e438fd3fa70c16336600a85c513be04da6b75ea674ef53ba89563dd.webp",
+      "sha256": "3ed5b5e55e438fd3fa70c16336600a85c513be04da6b75ea674ef53ba89563dd",
+      "bytes": 10760
+    }
+  },
+  {
+    "id": "in_set_hotel_corridor",
+    "name": "酒店走廊",
+    "nameEn": "In Set Hotel Corridor",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 164,
+    "model": {
+      "file": "scene-models/71081ed22025b20090d3fa4704e5b6a46c6cbdec14cdff4623ad71524a4ddb68.glb",
+      "sha256": "71081ed22025b20090d3fa4704e5b6a46c6cbdec14cdff4623ad71524a4ddb68",
+      "bytes": 2766264
+    },
+    "preview": {
+      "file": "scene-previews/aa68d84db77d50b3bdb3636a2494ed9713768abbe1fc7ef27fd8431c37cb0f8b.webp",
+      "sha256": "aa68d84db77d50b3bdb3636a2494ed9713768abbe1fc7ef27fd8431c37cb0f8b",
+      "bytes": 13704
+    }
+  },
+  {
+    "id": "in_set_restaurant",
+    "name": "餐厅（前厅 + 后厨）",
+    "nameEn": "In Set Restaurant",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 74,
+    "model": {
+      "file": "scene-models/52bb611aa810080cf65c97a794701330b250e85cb75299efe51b4d3510102445.glb",
+      "sha256": "52bb611aa810080cf65c97a794701330b250e85cb75299efe51b4d3510102445",
+      "bytes": 3485868
+    },
+    "preview": {
+      "file": "scene-previews/0979fd13da2f605de80a85bc6bbb96e3f6beea20f452f7c14f8d9ff76745cc1f.webp",
+      "sha256": "0979fd13da2f605de80a85bc6bbb96e3f6beea20f452f7c14f8d9ff76745cc1f",
+      "bytes": 13036
+    }
+  },
+  {
+    "id": "in_room_std_blackbox_studio",
+    "name": "黑匣子演播与排练厅",
+    "nameEn": "In Room Std Blackbox Studio",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "",
+    "limitations": "",
+    "objects": 91,
+    "model": {
+      "file": "scene-models/7d014f50670951e9f0eaa6cd1acf169159a6d9966d649e7fba52df942c27a339.glb",
+      "sha256": "7d014f50670951e9f0eaa6cd1acf169159a6d9966d649e7fba52df942c27a339",
+      "bytes": 2756120
+    },
+    "preview": {
+      "file": "scene-previews/ab5d123c90cca1d5060776e88d1460e77c947ed54ea5175295608153c1ede586.webp",
+      "sha256": "ab5d123c90cca1d5060776e88d1460e77c947ed54ea5175295608153c1ede586",
+      "bytes": 9152
+    }
+  },
+  {
+    "id": "western_town",
+    "name": "西部小镇 · 地形与已捕获布置",
+    "nameEn": "Western Town",
+    "kind": "city",
+    "scope": "地形与已捕获布置",
+    "description": "512 米见方的西部小镇，土路主街有木楼、木板人行道、银行、酒馆、旅店和教堂，外围有铁路、牧场、矿场和墓园。新增展示 77 处原生程序化散布，仍缺 53 处固定散布及 220 组动态人群。370 个构件保留了快照坐标，贴底与抬升规则未重放。",
+    "limitations": "原归档缺少 220 个源对象。原归档缺少 53 处地表散布",
+    "objects": 3044,
+    "model": {
+      "file": "scene-models/c62598fa93d149592261589d136c34a75a85fa6335f6e576d5beba1b9995515a.glb",
+      "sha256": "c62598fa93d149592261589d136c34a75a85fa6335f6e576d5beba1b9995515a",
+      "bytes": 75722928
+    },
+    "preview": {
+      "file": "scene-previews/d46fc0338a7b45cd4eafef63ac7e4b1765b07daf4e3cd1a3b6f32b5663219416.webp",
+      "sha256": "d46fc0338a7b45cd4eafef63ac7e4b1765b07daf4e3cd1a3b6f32b5663219416",
+      "bytes": 23634
+    },
+    "camera": {
+      "position": [
+        337.92,
+        418.43785537719725,
+        337.92
+      ],
+      "target": [
+        0,
+        23.452473521232605,
+        0
+      ],
+      "fov": 45,
+      "near": 5,
+      "far": 4096
+    }
+  },
+  {
+    "id": "in_building_caravanserai",
+    "name": "中东商队驿站",
+    "nameEn": "Caravanserai",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Step into the resting hall of a Middle Eastern caravanserai: low tables, woven stools, copper pots, hanging lamps and a long runner rug are already laid out. Walk around, shoot, change anything; step outside and the building is still there.",
+    "limitations": "",
+    "objects": 158,
+    "model": {
+      "file": "scene-models/698b07dfb187dfa94a916d3e8702e5ef4c7f97debcf98487b67a15735d612335.glb",
+      "sha256": "698b07dfb187dfa94a916d3e8702e5ef4c7f97debcf98487b67a15735d612335",
+      "bytes": 14122512
+    },
+    "preview": {
+      "file": "scene-previews/4c8b2a52e4129f326e7ce4de9764401688ca62fc2b6a3951d588d12b52fad445.webp",
+      "sha256": "4c8b2a52e4129f326e7ce4de9764401688ca62fc2b6a3951d588d12b52fad445",
+      "bytes": 2758
+    },
+    "camera": {
+      "position": [
+        5.229444457308645,
+        1.715,
+        -4.486994909900026
+      ],
+      "target": [
+        21.160020804800816,
+        -0.326684818010089,
+        -24.425431464736437
+      ],
+      "fov": 59.99999999999999,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_building_cathedral",
+    "name": "中世纪教堂",
+    "nameEn": "Medieval Church",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Step into a medieval church: the altar, benches, rails and an iron candle chandelier are already in place. Walk around, shoot, change anything; step outside and the building is still there.",
+    "limitations": "",
+    "objects": 100,
+    "model": {
+      "file": "scene-models/6eb23b7f03c660e150db063744cb20e7a5111960d829a21bf1752bd356773f52.glb",
+      "sha256": "6eb23b7f03c660e150db063744cb20e7a5111960d829a21bf1752bd356773f52",
+      "bytes": 6055500
+    },
+    "preview": {
+      "file": "scene-previews/b2b75d3109dc002b9b9228864ffcff3c8fb3a0bf72a6c4bd6ebabc464efd0b8a.webp",
+      "sha256": "b2b75d3109dc002b9b9228864ffcff3c8fb3a0bf72a6c4bd6ebabc464efd0b8a",
+      "bytes": 2342
+    },
+    "camera": {
+      "position": [
+        -2.865706560771371,
+        1.715,
+        0.931607488253122
+      ],
+      "target": [
+        -7.316865283502712,
+        -0.32668481801008764,
+        -24.198289070220145
+      ],
+      "fov": 59.99999999999999,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_building_london_pub",
+    "name": "伦敦街角酒馆",
+    "nameEn": "Victorian London Pub",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Step into a Victorian London corner pub: a long bar, stools, round tables and bentwood chairs, a chandelier and casks are already in place. Walk around, shoot, change anything; step outside and the building is still there.",
+    "limitations": "",
+    "objects": 59,
+    "model": {
+      "file": "scene-models/ed59907be963628eade05498455ae7380afab15fbf12ecc7062f0819c5fe3a8f.glb",
+      "sha256": "ed59907be963628eade05498455ae7380afab15fbf12ecc7062f0819c5fe3a8f",
+      "bytes": 5322396
+    },
+    "preview": {
+      "file": "scene-previews/8106c32c565930aef8f0e93f29c00285da3d48f4574dc66d2d49b1c8670c8132.webp",
+      "sha256": "8106c32c565930aef8f0e93f29c00285da3d48f4574dc66d2d49b1c8670c8132",
+      "bytes": 1990
+    },
+    "camera": {
+      "position": [
+        0.0661063592807169,
+        1.715,
+        3.9731777619629938
+      ],
+      "target": [
+        -1.3398139544417829,
+        -0.32668481801008853,
+        -21.50912792425732
+      ],
+      "fov": 59.99999999999999,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_building_qing_clan_hall",
+    "name": "清代祠堂",
+    "nameEn": "Qing Ancestral Hall",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Step into a Qing-dynasty ancestral hall in the Jiangnan guild-hall style: the shrine altar, armchairs, side tables, screens and hanging lanterns are already set out for the period. Walk around, shoot, change anything; step outside and the building is still there.",
+    "limitations": "",
+    "objects": 57,
+    "model": {
+      "file": "scene-models/2749d3b35d472cca9b277594118a8946df53b6f1fd1043f1b6ac2ac2ac684f0f.glb",
+      "sha256": "2749d3b35d472cca9b277594118a8946df53b6f1fd1043f1b6ac2ac2ac684f0f",
+      "bytes": 6464888
+    },
+    "preview": {
+      "file": "scene-previews/29b99d264373badf23d9e23562c4ad957aa2c0f14bf2b2adfe89a929faf6003e.webp",
+      "sha256": "29b99d264373badf23d9e23562c4ad957aa2c0f14bf2b2adfe89a929faf6003e",
+      "bytes": 2858
+    },
+    "camera": {
+      "position": [
+        -2.4481735708636716,
+        1.715,
+        3.198273486286144
+      ],
+      "target": [
+        -15.779236111437816,
+        -0.32668481801008764,
+        -18.564246738950054
+      ],
+      "fov": 59.99999999999999,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "western_backlot",
+    "name": "西部电影片场",
+    "nameEn": "Western Movie Backlot",
+    "kind": "city",
+    "scope": "原导出与目录复原",
+    "description": "A 4096 × 4096 metre Western movie world with a frontier town, railway station, ranch, adobe settlement, mine, canyon bridge, pine forest and lake. Block independent actors and shoot preset camera routes.铁路泵杆手摇车与缆索木渡驳使用官方目录中明确覆盖旧物件的同名程序化预设，沿用原场景位置、朝向与物件高度。",
+    "limitations": "铁路泵杆手摇车与缆索木渡驳使用官方目录中明确覆盖旧物件的同名程序化预设，沿用原场景位置、朝向与物件高度。",
+    "objects": 761,
+    "model": {
+      "file": "scene-models/be05aac226d6541dafaa531086a3f182222e911650e0144e1effefdd650b210c.glb",
+      "sha256": "be05aac226d6541dafaa531086a3f182222e911650e0144e1effefdd650b210c",
+      "bytes": 131609060
+    },
+    "preview": {
+      "file": "scene-previews/93e20d9f943b541ea180983ff4792c1c37e11572dd512f0ff0e6a65d3bce69ec.webp",
+      "sha256": "93e20d9f943b541ea180983ff4792c1c37e11572dd512f0ff0e6a65d3bce69ec",
+      "bytes": 23608
+    },
+    "camera": {
+      "position": [
+        -187.99999999999997,
+        164,
+        244.99999999999997
+      ],
+      "target": [
+        -67.11297205854459,
+        88.44560753659039,
+        97.9595285135182
+      ],
+      "fov": 48.00000000000001,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_building_haveli",
+    "name": "印度哈维利",
+    "nameEn": "Indian Haveli",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Step into the parlour of an Indian haveli: a long low divan, carved lattice screens, hookahs, an octagonal rug and a chandelier are already in place. Walk around, shoot, change anything; step outside and the building is still there.",
+    "limitations": "",
+    "objects": 116,
+    "model": {
+      "file": "scene-models/2539eb794c098c653510cdcfe96a5d7ff30f5d1bcc5c6646a2b0aa4e52396f08.glb",
+      "sha256": "2539eb794c098c653510cdcfe96a5d7ff30f5d1bcc5c6646a2b0aa4e52396f08",
+      "bytes": 7245184
+    },
+    "preview": {
+      "file": "scene-previews/4a44dc3eb24729d588acebf4e5c39afa4a05bd6d228ac0154f286bb029844187.webp",
+      "sha256": "4a44dc3eb24729d588acebf4e5c39afa4a05bd6d228ac0154f286bb029844187",
+      "bytes": 16138
+    },
+    "camera": {
+      "position": [
+        4.699361635302666,
+        1.715,
+        -3.9258899048972875
+      ],
+      "target": [
+        9.870319009035452,
+        -0.32668481801008764,
+        -28.917602828455614
+      ],
+      "fov": 59.99999999999999,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_building_izakaya",
+    "name": "昭和居酒屋",
+    "nameEn": "Showa Izakaya",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Step into a wooden Showa-era izakaya: low tables and cushions on tatami, paper lanterns, sake barrels and a bookshelf are already in place. Walk around, shoot, change anything; step outside and the building is still there.",
+    "limitations": "",
+    "objects": 39,
+    "model": {
+      "file": "scene-models/fdd2bacbd7553095a9ca449e464284d6e0e9f504b6fb81e12b5260064553c89c.glb",
+      "sha256": "fdd2bacbd7553095a9ca449e464284d6e0e9f504b6fb81e12b5260064553c89c",
+      "bytes": 3969236
+    },
+    "preview": {
+      "file": "scene-previews/c9ec75502fd1b4a36f0cc35e2b70ae33eec555b07c0c0da88b0028bb8f18ada8.webp",
+      "sha256": "c9ec75502fd1b4a36f0cc35e2b70ae33eec555b07c0c0da88b0028bb8f18ada8",
+      "bytes": 13750
+    },
+    "camera": {
+      "position": [
+        0.09114865808178933,
+        1.715,
+        2.72253329336458
+      ],
+      "target": [
+        -1.8473600022055212,
+        -0.326684818010089,
+        -22.724798574407036
+      ],
+      "fov": 59.99999999999999,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_building_korean_brick",
+    "name": "韩国红砖住宅",
+    "nameEn": "Korean Red-Brick House",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Step into one flat of a Korean red-brick multi-family house: a fabric sofa, tall cabinet, TV, upright piano and an old telephone are already in place. Walk around, shoot, change anything; step outside and the building is still there.",
+    "limitations": "",
+    "objects": 84,
+    "model": {
+      "file": "scene-models/c1c10196043eeca163dc12cd7caa5781a78555062da180791dc3895271981219.glb",
+      "sha256": "c1c10196043eeca163dc12cd7caa5781a78555062da180791dc3895271981219",
+      "bytes": 5332848
+    },
+    "preview": {
+      "file": "scene-previews/07b4c3ff4eed3618ed4734ea66b58d8fec96e93a6c82eb933e2d58de4e9fb1dd.webp",
+      "sha256": "07b4c3ff4eed3618ed4734ea66b58d8fec96e93a6c82eb933e2d58de4e9fb1dd",
+      "bytes": 12084
+    },
+    "camera": {
+      "position": [
+        3.014964197512858,
+        1.715,
+        -2.4121795000632185
+      ],
+      "target": [
+        6.64184293569165,
+        -0.32668481801008853,
+        -27.674211596334892
+      ],
+      "fov": 59.99999999999999,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_building_reiwa_1k",
+    "name": "令和一居室",
+    "nameEn": "Reiwa 1K Apartment",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Step into one Japanese 1K flat in the Reiwa era: a single bed, low table and cushions in the Western-style room, a mini kitchen, a unit bath and an entryway with a shoe cabinet are already in place. Walk around, shoot, change anything; step outside and the building is still there.",
+    "limitations": "",
+    "objects": 14,
+    "model": {
+      "file": "scene-models/da2361b069a6c755e2860015d2a0d4fb60f54e7d223495c722e005b22298854f.glb",
+      "sha256": "da2361b069a6c755e2860015d2a0d4fb60f54e7d223495c722e005b22298854f",
+      "bytes": 2254624
+    },
+    "preview": {
+      "file": "scene-previews/5881411dfbebea697666bdde26a83bb24fa3a4b74ae5fb224275fbb6aa1e84a2.webp",
+      "sha256": "5881411dfbebea697666bdde26a83bb24fa3a4b74ae5fb224275fbb6aa1e84a2",
+      "bytes": 9094
+    },
+    "camera": {
+      "position": [
+        -0.16431811549006148,
+        1.715,
+        0.0641965789981036
+      ],
+      "target": [
+        3.3303256524275087,
+        -0.32668481801008853,
+        -25.216467572678546
+      ],
+      "fov": 59.99999999999999,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_building_seoul_oneroom",
+    "name": "首尔单间公寓",
+    "nameEn": "Seoul One-Room Studio",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Step into one wonroom studio in a Seoul multi-family building: a bed and desk by the window, a standing air conditioner, a low table with cushions, a small kitchen, a wet bathroom and an entry with a shoe cabinet are already in place. Walk around, shoot, change anything; step outside and the building is still there.",
+    "limitations": "",
+    "objects": 15,
+    "model": {
+      "file": "scene-models/3b953e18bf4cc888ac87b5fc0b108fdf1c8414b91e43122da140f5ea606233c9.glb",
+      "sha256": "3b953e18bf4cc888ac87b5fc0b108fdf1c8414b91e43122da140f5ea606233c9",
+      "bytes": 2322660
+    },
+    "preview": {
+      "file": "scene-previews/aecb02eed6aa88e90d03c3edbf23469fc7b75684c00a7cf8e612780bf2e7df71.webp",
+      "sha256": "aecb02eed6aa88e90d03c3edbf23469fc7b75684c00a7cf8e612780bf2e7df71",
+      "bytes": 8420
+    },
+    "camera": {
+      "position": [
+        -0.14324006200446734,
+        1.715,
+        0.06642028043715809
+      ],
+      "target": [
+        2.9031251455512077,
+        -0.3266848180100881,
+        -25.27217032829063
+      ],
+      "fov": 59.99999999999999,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_building_shikumen",
+    "name": "民国石库门",
+    "nameEn": "Republic-Era Shikumen House",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Step into a family home in a Republic-era Shanghai shikumen lane house: a square table, bamboo chairs, an old radio, a thermos flask and a mahjong set are already laid out. Walk around, shoot, change anything; step outside and the building is still there.",
+    "limitations": "",
+    "objects": 80,
+    "model": {
+      "file": "scene-models/827127185dac315140aff8ad918aa50c0b6f2fe4f57196739e49fb921bdb4f5d.glb",
+      "sha256": "827127185dac315140aff8ad918aa50c0b6f2fe4f57196739e49fb921bdb4f5d",
+      "bytes": 5856784
+    },
+    "preview": {
+      "file": "scene-previews/979d5ecc38e1b7b5cbf44fc84741478b4a03c412d6b7bd8aef60e2b83346b759.webp",
+      "sha256": "979d5ecc38e1b7b5cbf44fc84741478b4a03c412d6b7bd8aef60e2b83346b759",
+      "bytes": 11662
+    },
+    "camera": {
+      "position": [
+        2.9533497491143033,
+        1.715,
+        -3.7300070168690107
+      ],
+      "target": [
+        6.242381721351565,
+        -0.32668481801008764,
+        -29.03824250850522
+      ],
+      "fov": 59.99999999999999,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_room_std_film_canal_market",
+    "name": "古装水街、石桥与码头",
+    "nameEn": "Period Canal Market Bridge and Quay",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "Period Canal Market Bridge and Quay. An editable metre-scale film set, 180 by 120 metres, with separate architecture, furniture and props. Includes its matching main interior.",
+    "limitations": "",
+    "objects": 554,
+    "model": {
+      "file": "scene-models/b2a5bfc91b274f61567b9fe50e40e4fb2198eac6e936bf6e5468666a439f71ba.glb",
+      "sha256": "b2a5bfc91b274f61567b9fe50e40e4fb2198eac6e936bf6e5468666a439f71ba",
+      "bytes": 26003704
+    },
+    "preview": {
+      "file": "scene-previews/9711265e8ba2a03e4e18f73e5c82311c5dc973f196a263e9a70a1ce81be57cab.webp",
+      "sha256": "9711265e8ba2a03e4e18f73e5c82311c5dc973f196a263e9a70a1ce81be57cab",
+      "bytes": 20262
+    },
+    "camera": {
+      "position": [
+        162,
+        189,
+        215.99999999999997
+      ],
+      "target": [
+        149.4223893352178,
+        174.3261208910874,
+        199.20791931377224
+      ],
+      "fov": 38,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_room_std_film_civic_street",
+    "name": "市政街口与警局后院",
+    "nameEn": "Civic Street & Precinct Yard",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "Civic Street & Precinct Yard. An editable metre-scale film set, 140 by 100 metres, with separate architecture, furniture and props. Includes its matching main interior.",
+    "limitations": "",
+    "objects": 532,
+    "model": {
+      "file": "scene-models/6889001300a2037378dd0846a4a74a89ff57a53e9289f8195c7b128b640d953f.glb",
+      "sha256": "6889001300a2037378dd0846a4a74a89ff57a53e9289f8195c7b128b640d953f",
+      "bytes": 3805988
+    },
+    "preview": {
+      "file": "scene-previews/f3ce7abd2d763e3d784512908ffca61638dc606ca463dbf8685b5ddf89744c55.webp",
+      "sha256": "f3ce7abd2d763e3d784512908ffca61638dc606ca463dbf8685b5ddf89744c55",
+      "bytes": 20786
+    },
+    "camera": {
+      "position": [
+        126,
+        147,
+        168
+      ],
+      "target": [
+        113.41532099350474,
+        132.3178744924222,
+        151.22042799133965
+      ],
+      "fov": 38,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_room_std_film_corner_pub",
+    "name": "欧式街角酒馆与地下酒窖",
+    "nameEn": "Corner Pub & Cellar",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Corner Pub & Cellar. An editable metre-scale film set, 22 by 16 metres, with separate architecture, furniture and props. Shares its main layout with the matching exterior.",
+    "limitations": "",
+    "objects": 109,
+    "model": {
+      "file": "scene-models/922e5cee56a278b353bd2d1329f217956c87bd4997c71578ff7258029048bcc2.glb",
+      "sha256": "922e5cee56a278b353bd2d1329f217956c87bd4997c71578ff7258029048bcc2",
+      "bytes": 3334168
+    },
+    "preview": {
+      "file": "scene-previews/3b849c07effaa9f6eff823a20e73b5e5cba571e7a9e13802555be49fc75064c0.webp",
+      "sha256": "3b849c07effaa9f6eff823a20e73b5e5cba571e7a9e13802555be49fc75064c0",
+      "bytes": 13044
+    },
+    "camera": {
+      "position": [
+        0.7647313209299815,
+        1.6462737560272216,
+        -6.176505566278724
+      ],
+      "target": [
+        -14.293584860990336,
+        1.4580448037532183,
+        14.52867918386174
+      ],
+      "fov": 59.99999999999999,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_room_std_film_family_house",
+    "name": "郊区家庭住宅首层",
+    "nameEn": "Suburban Family Ground Floor",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Suburban Family Ground Floor. An editable metre-scale film set, 18 by 14 metres, with separate architecture, furniture and props. Shares its main layout with the matching exterior.",
+    "limitations": "",
+    "objects": 123,
+    "model": {
+      "file": "scene-models/6dc002c21dde96654dfaac4bc110b0c9573edcd4711003616fc0525c8e0dbf26.glb",
+      "sha256": "6dc002c21dde96654dfaac4bc110b0c9573edcd4711003616fc0525c8e0dbf26",
+      "bytes": 3072564
+    },
+    "preview": {
+      "file": "scene-previews/73d245832f638b8ce64af256361e827d43b6221d56935c19b1f9b7c5df3bfd61.webp",
+      "sha256": "73d245832f638b8ce64af256361e827d43b6221d56935c19b1f9b7c5df3bfd61",
+      "bytes": 21522
+    },
+    "camera": {
+      "position": [
+        -0.8000000000000007,
+        1.65,
+        -5.8
+      ],
+      "target": [
+        -2.1112038053382833,
+        1.486099524332715,
+        19.768474204096517
+      ],
+      "fov": 59.99999999999999,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_room_std_film_highway_stop",
+    "name": "公路加油站与汽车旅馆前场",
+    "nameEn": "Highway Stop and Motel Forecourt",
+    "kind": "city",
+    "scope": "完整静态场景",
+    "description": "Highway Stop and Motel Forecourt. An editable metre-scale film set, 120 by 85 metres, with separate architecture, furniture and props. Includes its matching main interior.",
+    "limitations": "",
+    "objects": 532,
+    "model": {
+      "file": "scene-models/f35c1c197624af6687ed61f26abe047951c21b1e4b381d939d0b32aad3821814.glb",
+      "sha256": "f35c1c197624af6687ed61f26abe047951c21b1e4b381d939d0b32aad3821814",
+      "bytes": 4442696
+    },
+    "preview": {
+      "file": "scene-previews/80a24ce002d6d586a8d8f4f2cb04baa5de31e236f1808a2ce3ac2d376b3d7481.webp",
+      "sha256": "80a24ce002d6d586a8d8f4f2cb04baa5de31e236f1808a2ce3ac2d376b3d7481",
+      "bytes": 19914
+    },
+    "camera": {
+      "position": [
+        108,
+        126,
+        144
+      ],
+      "target": [
+        95.41532099350474,
+        111.3178744924222,
+        127.22042799133966
+      ],
+      "fov": 38,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_room_std_film_imperial_hall",
+    "name": "宫廷正殿与侧议事室",
+    "nameEn": "Imperial Audience Hall and Side Chamber",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Imperial Audience Hall and Side Chamber. An editable metre-scale film set, 40 by 28 metres, with separate architecture, furniture and props. Shares its main layout with the matching exterior.",
+    "limitations": "",
+    "objects": 137,
+    "model": {
+      "file": "scene-models/de4346c63bb991ed3eb175ae8c5e1d99640446c3a1574eaf1a3530d0da68d8f1.glb",
+      "sha256": "de4346c63bb991ed3eb175ae8c5e1d99640446c3a1574eaf1a3530d0da68d8f1",
+      "bytes": 5073004
+    },
+    "preview": {
+      "file": "scene-previews/74c46a5228dda6ada073b3353f0bdc2471bb0eb8d2f6ee32a55bf9cba1bfed8a.webp",
+      "sha256": "74c46a5228dda6ada073b3353f0bdc2471bb0eb8d2f6ee32a55bf9cba1bfed8a",
+      "bytes": 38492
+    },
+    "camera": {
+      "position": [
+        0,
+        1.65,
+        12.5
+      ],
+      "target": [
+        0,
+        1.5931054796657014,
+        -13.102534150434458
+      ],
+      "fov": 59.99999999999999,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_room_std_film_laundromat",
+    "name": "街角自助洗衣店与后间",
+    "nameEn": "Corner Laundromat",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Corner Laundromat. An editable metre-scale film set, 16 by 10 metres, with separate architecture, furniture and props. Shares its main layout with the matching exterior.",
+    "limitations": "",
+    "objects": 61,
+    "model": {
+      "file": "scene-models/1067f009d735715d1509bf8d5d6216ce48e27bb04ac1a7a4c548ec2dd5059eab.glb",
+      "sha256": "1067f009d735715d1509bf8d5d6216ce48e27bb04ac1a7a4c548ec2dd5059eab",
+      "bytes": 2569424
+    },
+    "preview": {
+      "file": "scene-previews/4acf0f95e9f0b2f04d6720666da31ec337750a406c763d2a2e4d141ed25353f6.webp",
+      "sha256": "4acf0f95e9f0b2f04d6720666da31ec337750a406c763d2a2e4d141ed25353f6",
+      "bytes": 15102
+    },
+    "camera": {
+      "position": [
+        0,
+        1.65,
+        4
+      ],
+      "target": [
+        0,
+        1.3939868266737654,
+        -21.601317332623534
+      ],
+      "fov": 59.999978757960974,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_room_std_film_period_inn",
+    "name": "双层古装客栈",
+    "nameEn": "Two-storey Period Inn",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Two-storey Period Inn. An editable metre-scale film set, 28 by 22 metres, with separate architecture, furniture and props. Shares its main layout with the matching exterior.",
+    "limitations": "",
+    "objects": 160,
+    "model": {
+      "file": "scene-models/8a3b881d43d3b85f8bcacc12da53879d6c7e95d52079f9a84ce929a733a0a636.glb",
+      "sha256": "8a3b881d43d3b85f8bcacc12da53879d6c7e95d52079f9a84ce929a733a0a636",
+      "bytes": 2589972
+    },
+    "preview": {
+      "file": "scene-previews/b592678da42cc17fe37a78050b11f7cbac0db30ce8f6ec9689d9fb73a8f2aef7.webp",
+      "sha256": "b592678da42cc17fe37a78050b11f7cbac0db30ce8f6ec9689d9fb73a8f2aef7",
+      "bytes": 13880
+    },
+    "camera": {
+      "position": [
+        1.469576158976824e-16,
+        1.65,
+        -8.6
+      ],
+      "target": [
+        3.2823379065102904e-15,
+        1.5314707268766536,
+        17.00232299464288
+      ],
+      "fov": 59.99999999999999,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_room_std_film_police_precinct",
+    "name": "警局办案区与问询室",
+    "nameEn": "Police Precinct & Interview Rooms",
+    "kind": "interior",
+    "scope": "完整静态场景",
+    "description": "Police Precinct & Interview Rooms. An editable metre-scale film set, 30 by 20 metres, with separate architecture, furniture and props. Shares its main layout with the matching exterior.",
+    "limitations": "",
+    "objects": 113,
+    "model": {
+      "file": "scene-models/2c829f0644844a4bf0359e62617a859ae213c4e60b9b643995f825a4a1f6149e.glb",
+      "sha256": "2c829f0644844a4bf0359e62617a859ae213c4e60b9b643995f825a4a1f6149e",
+      "bytes": 2272220
+    },
+    "preview": {
+      "file": "scene-previews/5c744c4c635d4759cb758a3fc88465ee26cb6ae5f39fa3bdeb8ae1c3314870dc.webp",
+      "sha256": "5c744c4c635d4759cb758a3fc88465ee26cb6ae5f39fa3bdeb8ae1c3314870dc",
+      "bytes": 18248
+    },
+    "camera": {
+      "position": [
+        1.4318464818714849,
+        1.65,
+        -6.880398009962818
+      ],
+      "target": [
+        10.64530155243141,
+        1.4793804616562982,
+        17.006337358155523
+      ],
+      "fov": 59.99997424824501,
+      "near": 0.1,
+      "far": 5000
+    }
+  },
+  {
+    "id": "in_building_roadside_diner",
+    "name": "美式公路餐馆",
+    "nameEn": "Roadside Diner",
+    "kind": "interior",
+    "scope": "原始场景静态重建",
+    "description": "走进美式五十年代的公路餐馆：长吧台和旋转高脚凳、卡座桌椅、点唱机、奶昔机和吊扇已经摆好。可以走动、拍摄、随手改；出门是外景，这栋楼还在原处。 依据项目快照还原 37/37 个原场景对象和地形。",
+    "limitations": "",
+    "objects": 101,
+    "model": {
+      "file": "scene-models/6df671f0b57456a67dd23e263540615ea3a987210f9885f689b5d983afbf4588.glb",
+      "sha256": "6df671f0b57456a67dd23e263540615ea3a987210f9885f689b5d983afbf4588",
+      "bytes": 2608308
+    },
+    "preview": {
+      "file": "scene-previews/b191df8ae0885de384f0926772752369cdb4fffe2fba0bea646e1229c3df2448.webp",
+      "sha256": "b191df8ae0885de384f0926772752369cdb4fffe2fba0bea646e1229c3df2448",
+      "bytes": 8964
+    },
+    "camera": {
+      "position": [
+        0.007242368321378458,
+        1.715,
+        3.974478144843104
+      ],
+      "target": [
+        -0.016821976330408453,
+        1.39601911086844,
+        -0.012710350787033422
+      ],
+      "fov": 60,
+      "near": 0.05,
+      "far": 900
+    }
+  },
+  {
+    "id": "in_building_west_saloon",
+    "name": "美国西部酒馆",
+    "nameEn": "Wild West Saloon",
+    "kind": "interior",
+    "scope": "原始场景静态重建",
+    "description": "走进美国西部酒馆：长吧台和酒架、牌桌、立式钢琴、衣帽架和吊灯已经摆好。可以走动、拍摄、随手改；出门是外景，这栋楼还在原处。 依据项目快照还原 56/56 个原场景对象和地形。",
+    "limitations": "",
+    "objects": 120,
+    "model": {
+      "file": "scene-models/e77324b93d05b085079c29c00d48fa3dc5eeb35f6d283d8c91c25ca158b874c8.glb",
+      "sha256": "e77324b93d05b085079c29c00d48fa3dc5eeb35f6d283d8c91c25ca158b874c8",
+      "bytes": 4551940
+    },
+    "preview": {
+      "file": "scene-previews/4fb16ab2d6f3af6c663622b4b409923c437cb711c3932bdbee6284dad27086dc.webp",
+      "sha256": "4fb16ab2d6f3af6c663622b4b409923c437cb711c3932bdbee6284dad27086dc",
+      "bytes": 11238
+    },
+    "camera": {
+      "position": [
+        -0.09788969201200995,
+        1.715,
+        3.971000672323304
+      ],
+      "target": [
+        0.227370110017214,
+        1.39601911086844,
+        -0.002971805381184467
+      ],
+      "fov": 60,
+      "near": 0.05,
+      "far": 900
+    }
+  },
+  {
+    "id": "in_room_std_film_country_manor",
+    "name": "乡间庄园门厅、会客厅与餐室",
+    "nameEn": "Country Manor Reception Rooms",
+    "kind": "interior",
+    "scope": "原始场景静态重建",
+    "description": "乡间庄园门厅、会客厅与餐室。按米制搭建，可分别编辑结构、家具与道具，30×24米。与配对外景共享主要空间。 依据项目快照还原 166/166 个原场景对象和地形。",
+    "limitations": "",
+    "objects": 230,
+    "model": {
+      "file": "scene-models/fc1986c864026131cd949a7fef1c58ea66c92e771a8a1dc9a01c66c06f5fa046.glb",
+      "sha256": "fc1986c864026131cd949a7fef1c58ea66c92e771a8a1dc9a01c66c06f5fa046",
+      "bytes": 974876
+    },
+    "preview": {
+      "file": "scene-previews/8fec786660bbc6569a941ca2886b952ad53231dbb6e23b348bd4d239862b5f52.webp",
+      "sha256": "8fec786660bbc6569a941ca2886b952ad53231dbb6e23b348bd4d239862b5f52",
+      "bytes": 15284
+    },
+    "camera": {
+      "position": [
+        0,
+        1.65,
+        -10.4
+      ],
+      "target": [
+        4.898517899350123e-16,
+        1.6287237052419683,
+        -6.400056585490067
+      ],
+      "fov": 60,
+      "near": 0.05,
+      "far": 2000
+    }
+  },
+  {
+    "id": "in_room_std_film_dancehall",
+    "name": "民国舞厅与后台",
+    "nameEn": "Period Dance Hall and Backstage",
+    "kind": "interior",
+    "scope": "原始场景静态重建",
+    "description": "民国舞厅与后台。按米制搭建，可分别编辑结构、家具与道具，32×24米。与配对外景共享主要空间。 依据项目快照还原 116/116 个原场景对象和地形。",
+    "limitations": "",
+    "objects": 180,
+    "model": {
+      "file": "scene-models/976aeb7f083bb39122c652b2099dfccd4fb7dfe3302a0a4634c6eed2be7e0ce5.glb",
+      "sha256": "976aeb7f083bb39122c652b2099dfccd4fb7dfe3302a0a4634c6eed2be7e0ce5",
+      "bytes": 433216
+    },
+    "preview": {
+      "file": "scene-previews/e36cf42ae41f5152b1d733bf1ead9c8851d0a471861c4d39f86fbfecabd8008b.webp",
+      "sha256": "e36cf42ae41f5152b1d733bf1ead9c8851d0a471861c4d39f86fbfecabd8008b",
+      "bytes": 28278
+    },
+    "camera": {
+      "position": [
+        0,
+        1.6390512108286384,
+        12.289209135782276
+      ],
+      "target": [
+        -0.17793779551623368,
+        1.45508873773971,
+        8.297405539734266
+      ],
+      "fov": 53.72746230296954,
+      "near": 0.05,
+      "far": 2000
+    }
+  },
+  {
+    "id": "in_room_std_film_diner",
+    "name": "美式公路餐馆",
+    "nameEn": "Roadside Diner",
+    "kind": "interior",
+    "scope": "原始场景静态重建",
+    "description": "美式公路餐馆。按米制搭建，可分别编辑结构、家具与道具，20×12米。与配对外景共享主要空间。 依据项目快照还原 96/96 个原场景对象和地形。",
+    "limitations": "",
+    "objects": 160,
+    "model": {
+      "file": "scene-models/c800b01d79f27cb8579789becc89ceea23255214d8913457eb7d880c67108a4f.glb",
+      "sha256": "c800b01d79f27cb8579789becc89ceea23255214d8913457eb7d880c67108a4f",
+      "bytes": 1051864
+    },
+    "preview": {
+      "file": "scene-previews/5f6ba22f01c0ed4fc7801671acfb9f6adf1c24359b7385194fbaa4456d7bbf30.webp",
+      "sha256": "5f6ba22f01c0ed4fc7801671acfb9f6adf1c24359b7385194fbaa4456d7bbf30",
+      "bytes": 27748
+    },
+    "camera": {
+      "position": [
+        -1,
+        1.65,
+        3.6
+      ],
+      "target": [
+        -1,
+        1.6155185226232451,
+        -0.3998513757035918
+      ],
+      "fov": 60,
+      "near": 0.05,
+      "far": 2000
+    }
+  },
+  {
+    "id": "in_room_std_film_european_square",
+    "name": "欧洲坡地广场与阶梯窄巷",
+    "nameEn": "European Square & Stepped Lane",
+    "kind": "city",
+    "scope": "原始场景静态重建",
+    "description": "欧洲坡地广场与阶梯窄巷。按米制搭建，可分别编辑结构、家具与道具，110×90米。包含配对主要内景。 依据项目快照还原 526/526 个原场景对象和地形。",
+    "limitations": "",
+    "objects": 590,
+    "model": {
+      "file": "scene-models/e4c5a63a844beed8b2a14db1ebef9fccb6266aecfe51cdee7e609e619ecb1f86.glb",
+      "sha256": "e4c5a63a844beed8b2a14db1ebef9fccb6266aecfe51cdee7e609e619ecb1f86",
+      "bytes": 3266400
+    },
+    "preview": {
+      "file": "scene-previews/cd3ac6b38e4eeaa6a183daad96ce04e27f556f2b6693f2da1d1677e23c454069.webp",
+      "sha256": "cd3ac6b38e4eeaa6a183daad96ce04e27f556f2b6693f2da1d1677e23c454069",
+      "bytes": 21268
+    },
+    "camera": {
+      "position": [
+        99,
+        115.5,
+        132
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "fov": 38,
+      "near": 0.3,
+      "far": 2000
+    }
+  },
+  {
+    "id": "in_room_std_film_lakeside_estate",
+    "name": "湖畔庄园、林路与船屋",
+    "nameEn": "Lakeside Estate & Boathouse",
+    "kind": "landscape",
+    "scope": "原始场景静态重建",
+    "description": "湖畔庄园、林路与船屋。按米制搭建，可分别编辑结构、家具与道具，240×180米。包含配对主要内景。 依据项目快照还原 481/481 个原场景对象和地形。",
+    "limitations": "",
+    "objects": 545,
+    "model": {
+      "file": "scene-models/91e042bd0c5b58a0c8b22d6c9026fc4fc6445d90b51e58f9070502f2cdfb8c62.glb",
+      "sha256": "91e042bd0c5b58a0c8b22d6c9026fc4fc6445d90b51e58f9070502f2cdfb8c62",
+      "bytes": 4201120
+    },
+    "preview": {
+      "file": "scene-previews/af538a296d4ba77dfe0480283361da7c2a9ed66ee2d13307ca196278924dd209.webp",
+      "sha256": "af538a296d4ba77dfe0480283361da7c2a9ed66ee2d13307ca196278924dd209",
+      "bytes": 20470
+    },
+    "camera": {
+      "position": [
+        216,
+        252,
+        288
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "fov": 38,
+      "near": 0.3,
+      "far": 2000
+    }
+  },
+  {
+    "id": "in_room_std_film_newyork_corner",
+    "name": "纽约街口、后巷与消防梯",
+    "nameEn": "New York Corner and Service Alley",
+    "kind": "city",
+    "scope": "原始场景静态重建",
+    "description": "纽约街口、后巷与消防梯。按米制搭建，可分别编辑结构、家具与道具，90×70米。包含配对主要内景。 依据项目快照还原 620/620 个原场景对象和地形。",
+    "limitations": "",
+    "objects": 684,
+    "model": {
+      "file": "scene-models/9340ea4f08a02d21f67fa7bd4a05eb142ea99658559315ccdeb74eadabd4d60d.glb",
+      "sha256": "9340ea4f08a02d21f67fa7bd4a05eb142ea99658559315ccdeb74eadabd4d60d",
+      "bytes": 1900352
+    },
+    "preview": {
+      "file": "scene-previews/59d82ddf9b82c3b7587e5f39752569a899ae088f4b467e561cc066c743daa78f.webp",
+      "sha256": "59d82ddf9b82c3b7587e5f39752569a899ae088f4b467e561cc066c743daa78f",
+      "bytes": 17534
+    },
+    "camera": {
+      "position": [
+        81,
+        94.49999999999999,
+        108
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "fov": 38,
+      "near": 0.3,
+      "far": 2000
+    }
+  },
+  {
+    "id": "in_room_std_film_palace_axis",
+    "name": "宫城前庭、城门与仪仗轴线",
+    "nameEn": "Palace Forecourt and Gate Axis",
+    "kind": "city",
+    "scope": "原始场景静态重建",
+    "description": "宫城前庭、城门与仪仗轴线。按米制搭建，可分别编辑结构、家具与道具，280×180米。包含配对主要内景。 依据项目快照还原 561/561 个原场景对象和地形。",
+    "limitations": "",
+    "objects": 625,
+    "model": {
+      "file": "scene-models/8d826a8cb72e0bc73c8f1f8f365b30437fd816401523398233413adbbeb1ae8f.glb",
+      "sha256": "8d826a8cb72e0bc73c8f1f8f365b30437fd816401523398233413adbbeb1ae8f",
+      "bytes": 9872404
+    },
+    "preview": {
+      "file": "scene-previews/e8d0f490bdd638573d9c426a78aaaa6c077df35fb9deb7a632f17609b79feae7.webp",
+      "sha256": "e8d0f490bdd638573d9c426a78aaaa6c077df35fb9deb7a632f17609b79feae7",
+      "bytes": 22780
+    },
+    "camera": {
+      "position": [
+        252.90000000000015,
+        295.05000000000007,
+        337.20000000000005
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "fov": 38,
+      "near": 0.3,
+      "far": 2000
+    }
+  },
+  {
+    "id": "in_room_std_film_research_base",
+    "name": "荒原科考基地与着陆场",
+    "nameEn": "Remote Research Base & Landing Pad",
+    "kind": "city",
+    "scope": "原始场景静态重建",
+    "description": "荒原科考基地与着陆场。按米制搭建，可分别编辑结构、家具与道具，320×240米。包含配对主要内景。 依据项目快照还原 517/517 个原场景对象和地形。",
+    "limitations": "",
+    "objects": 581,
+    "model": {
+      "file": "scene-models/9b1935baf5d2b0d3157d16fda36849603dca24a44fa102365a159afea24e8e3e.glb",
+      "sha256": "9b1935baf5d2b0d3157d16fda36849603dca24a44fa102365a159afea24e8e3e",
+      "bytes": 1932456
+    },
+    "preview": {
+      "file": "scene-previews/f094a147476ca59f2da94ed98db64c9ee3677504c3c0817417931a298f3af9a6.webp",
+      "sha256": "f094a147476ca59f2da94ed98db64c9ee3677504c3c0817417931a298f3af9a6",
+      "bytes": 21432
+    },
+    "camera": {
+      "position": [
+        288,
+        336,
+        384
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "fov": 38,
+      "near": 0.3,
+      "far": 2000
+    }
+  },
+  {
+    "id": "in_room_std_film_research_cargo",
+    "name": "科考运输货舱、气闸与控制室",
+    "nameEn": "Research Transport Cargo Bay & Airlock",
+    "kind": "interior",
+    "scope": "原始场景静态重建",
+    "description": "科考运输货舱、气闸与控制室。按米制搭建，可分别编辑结构、家具与道具，36×24米。与配对外景共享主要空间。 依据项目快照还原 168/168 个原场景对象和地形。",
+    "limitations": "",
+    "objects": 232,
+    "model": {
+      "file": "scene-models/0566bd16b7d61aac224fc66d89ce9be9edfe6b0b1c890e6000e52fd2713eb342.glb",
+      "sha256": "0566bd16b7d61aac224fc66d89ce9be9edfe6b0b1c890e6000e52fd2713eb342",
+      "bytes": 811892
+    },
+    "preview": {
+      "file": "scene-previews/f95833f9dde7bf52a1286e4a83841b0ff5bc7dd848b1e1dd192664f9f1349ac3.webp",
+      "sha256": "f95833f9dde7bf52a1286e4a83841b0ff5bc7dd848b1e1dd192664f9f1349ac3",
+      "bytes": 11466
+    },
+    "camera": {
+      "position": [
+        -8,
+        1.5859554446132533,
+        10.140724123379673
+      ],
+      "target": [
+        -10.928160632200633,
+        1.3051760721079786,
+        12.851266182822014
+      ],
+      "fov": 49.94541231126597,
+      "near": 0.05,
+      "far": 2000
+    }
+  },
+  {
+    "id": "in_room_std_film_suburban_culdesac",
+    "name": "郊区回车圈与前后院",
+    "nameEn": "Suburban Cul-de-sac and Gardens",
+    "kind": "city",
+    "scope": "原始场景静态重建",
+    "description": "郊区回车圈与前后院。按米制搭建，可分别编辑结构、家具与道具，140×110米。包含配对主要内景。 依据项目快照还原 289/289 个原场景对象和地形。",
+    "limitations": "",
+    "objects": 353,
+    "model": {
+      "file": "scene-models/c0d889252a98f4baa9046f963e6101179c3a75ad985478db6ea1866407c7eaef.glb",
+      "sha256": "c0d889252a98f4baa9046f963e6101179c3a75ad985478db6ea1866407c7eaef",
+      "bytes": 2117920
+    },
+    "preview": {
+      "file": "scene-previews/fa72d42b1da81afd686c529bb8c5cd67d5ed7c774834441542c729d3ff002ec4.webp",
+      "sha256": "fa72d42b1da81afd686c529bb8c5cd67d5ed7c774834441542c729d3ff002ec4",
+      "bytes": 18454
+    },
+    "camera": {
+      "position": [
+        126,
+        147,
+        168
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "fov": 38,
+      "near": 0.3,
+      "far": 2000
+    }
+  },
+  {
+    "id": "in_room_std_film_tram_street",
+    "name": "民国电车街与石库门里弄",
+    "nameEn": "Period Tram Street and Shikumen Lane",
+    "kind": "city",
+    "scope": "原始场景静态重建",
+    "description": "民国电车街与石库门里弄。按米制搭建，可分别编辑结构、家具与道具，160×100米。包含配对主要内景。 依据项目快照还原 615/615 个原场景对象和地形。",
+    "limitations": "",
+    "objects": 679,
+    "model": {
+      "file": "scene-models/ebccfbc4d4a2e2dbc44c94be3a86acad1e5deb64f28efee139894ef3deff21d1.glb",
+      "sha256": "ebccfbc4d4a2e2dbc44c94be3a86acad1e5deb64f28efee139894ef3deff21d1",
+      "bytes": 1902092
+    },
+    "preview": {
+      "file": "scene-previews/90e956f6d33215f960888efeb78fccbbff76c244756504512027e20adf662427.webp",
+      "sha256": "90e956f6d33215f960888efeb78fccbbff76c244756504512027e20adf662427",
+      "bytes": 20150
+    },
+    "camera": {
+      "position": [
+        144,
+        168,
+        192
+      ],
+      "target": [
+        0,
+        0,
+        -0.05000000074505806
+      ],
+      "fov": 38,
+      "near": 0.3,
+      "far": 2000
+    }
+  }
+]

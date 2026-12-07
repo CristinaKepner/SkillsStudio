@@ -79,7 +79,7 @@ export function useHandheldControls({active, recording, reviewing, scene, langua
   return {rig,lensMm,focus,aspect,focusDistance,subjectId:subject?.id ?? "",roaming,setRoaming,
     onRigChange:changeRig,onFlightHeight,onLensChange:setLens,onFocusChange:setFocus,onSubjectChange:setSubject,
     onAspectChange:changeAspect,onRoam:() => setRoaming(v=>!v),setFocusDistance,
-    onTalkStart:voice.start,onTalkEnd:voice.stop,talking:voice.talking,talkAvailable:!voice.busy && !reviewing,
+    onTalkStart:voice.start,onTalkEnd:voice.stop,cancelTalk:voice.cancel,talking:voice.talking,talkAvailable:!voice.busy && !reviewing,
     talkMessage:formatMessage || voice.message,
     prepare: () => { setRoaming(false);setFormatMessage("");notice(""); },
   };

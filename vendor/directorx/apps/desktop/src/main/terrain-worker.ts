@@ -1,13 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { parentPort, workerData } from "node:worker_threads";
-import { StageMeshStore, type TerrainPreparedEdit, type TerrainWorkerInput } from "@dx/local-core";
-import { planConstruction, unsupportedRoadbed, getTerrainPrefab, terrainPrefabObject, TERRAIN_PREFAB_BUILD, terrainCompanions, computeTerrainEdit, computeTerrainScatter, terrainObjectKind, validateScene, validateTerrainStroke,
+import { readLegacyProp, StageMeshStore, type TerrainPreparedEdit, type TerrainWorkerInput } from "@dx/local-core";
+import { getPropAsset, planConstruction, unsupportedRoadbed, getTerrainPrefab, terrainPrefabObject, TERRAIN_PREFAB_BUILD, terrainCompanions, computeTerrainEdit, computeTerrainScatter, terrainObjectKind, validateScene, validateTerrainStroke,
   type PrevisOperation, type StageMeshData, type TerrainReplaceOperation } from "@dx/previs";
 
 import { readTerrainPrefabMesh } from "./cinemap/terrain-prefabs";
 
 /** The worker accepts only project-owned data and a fixed brush implementation. */
-export function prepareTerrainEdit(input: TerrainWorkerInput,cached?:Map<string,StageMeshData>): TerrainPreparedEdit {
+export async function prepareTerrainEdit(input: TerrainWorkerInput,cached?:Map<string,StageMeshData>): Promise<TerrainPreparedEdit> {
   validateScene(input.scene); validateTerrainStroke(input.stroke);
   const { scene, stroke } = input, store = new StageMeshStore(input.geometryRoot), meshes = cached ?? new Map<string, StageMeshData>();
   const assets = new Map((scene.meshAssets ?? []).map(a => [a.id,a]));
@@ -18,8 +18,10 @@ export function prepareTerrainEdit(input: TerrainWorkerInput,cached?:Map<string,
       if ((!terrainObjectKind(scene, object) && !(stroke.mode === "scatter" && object.id === stroke.sourceObjectId)) ||
         !object.assetId || meshes.has(object.assetId)) continue;
       const asset = assets.get(object.assetId)!;
-      // Built-in prop sources are resolved by the pure scatter helper, not the project store.
-      if (!asset) continue;
+      if (!asset) {
+        if (getPropAsset(object.assetId)) meshes.set(object.assetId, await readLegacyProp(object.assetId));
+        continue;
+      }
       let mesh = byHash.get(asset.hash);
       if (!mesh) {
         mesh = store.read(asset.hash);
@@ -59,7 +61,7 @@ export function prepareTerrainEdit(input: TerrainWorkerInput,cached?:Map<string,
     }
     let grade:TerrainPreparedEdit | undefined;
     if (plan.roadbed) {
-      try { grade=prepareTerrainEdit({...input,stroke:plan.roadbed},meshes); }
+      try { grade=await prepareTerrainEdit({...input,stroke:plan.roadbed},meshes); }
       catch (error) {
         if (!unsupportedRoadbed(error)) throw error;
         grade={operation:null,warnings:["Road created. This ground has no compatible editable heightfield for grading."]};
@@ -71,8 +73,8 @@ export function prepareTerrainEdit(input: TerrainWorkerInput,cached?:Map<string,
   }
   if (stroke.mode === "place-preset") {
     const prefab = getTerrainPrefab(stroke.prefabId!);
-    if (!prefab || !input.bundleRoot) throw new Error("terrain-prefab-unavailable");
-    const mesh = readTerrainPrefabMesh(input.bundleRoot, prefab.id);
+    if (!prefab) throw new Error("terrain-prefab-unavailable");
+    const mesh = await readTerrainPrefabMesh(prefab.id);
     const { hash } = store.importMesh(mesh);
     const placement: PrevisOperation[] = [];
     const existing = scene.meshAssets?.find(a => a.hash === hash && !a.terrain);
@@ -110,8 +112,7 @@ export function prepareTerrainEdit(input: TerrainWorkerInput,cached?:Map<string,
     const existing = new Set(scene.meshAssets?.map(a => a.hash));
     for (const { object, asset } of companions.additions) {
       if (existing.has(asset.hash)) continue;
-      if (!input.bundleRoot) throw new Error("terrain-prefab-unavailable");
-      const mesh = readTerrainPrefabMesh(input.bundleRoot, object.terrainCompanion!);
+      const mesh = await readTerrainPrefabMesh(object.terrainCompanion!);
       if (store.importMesh(mesh).hash !== asset.hash) throw new Error("terrain-prefab-mesh-hash");
       existing.add(asset.hash);
     }
@@ -121,6 +122,9 @@ export function prepareTerrainEdit(input: TerrainWorkerInput,cached?:Map<string,
 }
 
 if (parentPort && workerData) {
-  try { parentPort.postMessage({ type: "result", result: prepareTerrainEdit(workerData as TerrainWorkerInput) }); }
-  catch (error) { parentPort.postMessage({ type: "error", message: error instanceof Error ? error.message : String(error) }); }
+  const port = parentPort;
+  void prepareTerrainEdit(workerData as TerrainWorkerInput).then(
+    result => port.postMessage({ type: "result", result }),
+    error => port.postMessage({ type: "error", message: error instanceof Error ? error.message : String(error) })
+  );
 }

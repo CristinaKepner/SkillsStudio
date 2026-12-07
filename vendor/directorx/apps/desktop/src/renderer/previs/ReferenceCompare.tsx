@@ -9,6 +9,7 @@ import {
   type StageMeshData,
 } from "@dx/previs";
 import { assetUrl, dx } from "../bridge";
+import { useStore } from "../store";
 import { ShotIntersectionCheck } from "./ShotIntersectionCheck";
 import { ShotPrompt } from "./ShotPrompt";
 import { DialogueAudio } from "./dialogue-audio";
@@ -32,6 +33,10 @@ export function ReferenceCompare({ projectId, branchId, nodeId, scene, meshes, t
   const duration = sceneDurationUs(scene);
   const [time, setTime] = useState(() => Math.min(duration, Math.max(0, startUs)));
   const [playing, setPlaying] = useState(false);
+  const embedded = useStore(s => s.app?.embedded === true);
+  useEffect(() => {
+    if (embedded) return dx().studio.onHidden(() => setPlaying(false));
+  }, [embedded]);
   const [audioMode, setAudioMode] = useState<"film" | "stage">("film");
   const sound = useRef<DialogueAudio | null>(null);
   const [pictureError, setPictureError] = useState("");

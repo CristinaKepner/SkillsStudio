@@ -6,7 +6,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./client": "./src/client.ts"
+    "./client": "./src/client.ts",
+    "./oss-content": "./src/oss-content.ts"
   },
   "dependencies": {
     "@dx/contracts": "0.1.0",
