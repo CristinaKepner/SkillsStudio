@@ -23,6 +23,9 @@ jobs:
       - run: npm ci
       - run: npm test
 
+      # Pretty-printed JSON in the bundled skills costs space and nothing else.
+      - name: Minify bundled JSON
+        run: node -e "const fs=require('fs'),p=require('path');let n=0,b=0;(function w(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name);if(e.isDirectory())w(f);else if(f.endsWith('.json')){const t=fs.readFileSync(f,'utf8');try{const m=JSON.stringify(JSON.parse(t));b+=t.length-m.length;n++;fs.writeFileSync(f,m)}catch{}}}})('resources');console.log(n+' files, '+(b/1048576).toFixed(1)+' MB saved')"
       # The gateway address is a repository variable, written into the package at build time so
       # the source carries no private address. Without it, first run asks for the address.
       - name: Build-time defaults
@@ -62,7 +65,9 @@ jobs:
           ln -s /Applications "$DIR/Applications"
           hdiutil create -volname "SkillsLab Studio" -srcfolder "$DIR" -ov -format ULMO "dist/SkillsLab-Studio-$VER-${{ matrix.arch }}.dmg"
           rm "$DIR/Applications"
-          du -sh "$APP/Contents/Frameworks/"* "$APP/Contents/Resources/app.asar" | sort -h | tail -6
+          du -sh "$APP/Contents/Frameworks/"* "$APP/Contents/Resources/"* | sort -h | tail -8
+          du -sh "$APP/Contents/Frameworks/Electron Framework.framework/Versions/A/"*/* 2>/dev/null | sort -h | tail -8
+          ls "$APP/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources" | grep -c lproj
       - name: Inspect the bundle
         run: |
           APP=$(ls -d dist/mac*/"SkillsLab Studio.app" | head -1)
@@ -123,6 +128,9 @@ jobs:
           size=$(stat -c%s "$FF"); echo "ffmpeg.exe is $size bytes"
           [ "$size" -gt 30000000 ] || { echo "::error::ffmpeg download looks truncated"; exit 1; }
           "$FF" -hide_banner -version | head -1
+      # Pretty-printed JSON in the bundled skills costs space and nothing else.
+      - name: Minify bundled JSON
+        run: node -e "const fs=require('fs'),p=require('path');let n=0,b=0;(function w(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name);if(e.isDirectory())w(f);else if(f.endsWith('.json')){const t=fs.readFileSync(f,'utf8');try{const m=JSON.stringify(JSON.parse(t));b+=t.length-m.length;n++;fs.writeFileSync(f,m)}catch{}}}})('resources');console.log(n+' files, '+(b/1048576).toFixed(1)+' MB saved')"
       # The gateway address is a repository variable, written into the package at build time so
       # the source carries no private address. Without it, first run asks for the address.
       - name: Build-time defaults
