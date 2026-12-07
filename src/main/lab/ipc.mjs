@@ -317,7 +317,7 @@ export function registerLab(svc) {
       const failed = Object.entries(x.assets.clips).filter(([, c]) => c.status === 'failed').map(([n]) => n);
       const made = [kf > 0 ? `${kf} 张关键帧` : '', clips > 0 ? `${clips} 个镜头` : '', !before.bgm && x.assets.bgm?.file ? 'BGM' : '', x.assets.final?.file && x.assets.final.file !== before.final ? '成片' : ''].filter(Boolean).join('、');
       const halted = err && /aborted/i.test(String(err.message));
-      const text = halted ? `生成已停止${made ? `，已完成：${made}` : ''}。` : err ? `生成没完成：${String(err.message).slice(0, 200)}${made ? `。已完成：${made}` : ''}${failed.length ? `。失败的镜头：${failed.join('、')}` : ''}` : `生成完成：${made || '没有需要新做的'}。`;
+      const text = halted ? `生成已停止${made ? `，已完成：${made}` : ''}。` : err ? `生成没完成：${String(err.message).slice(0, 400)}${made ? `。已完成：${made}` : ''}${failed.length ? `。失败的镜头：${failed.join('、')}` : ''}` : `生成完成：${made || '没有需要新做的'}。`;
       x.chat.push({ role: 'agent', kind: 'job', text, error: !!err && !halted, at: new Date().toISOString() });
       s.save(x);
     };

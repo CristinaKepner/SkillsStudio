@@ -6,7 +6,16 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
-const run = promisify(execFile);
+const execFileP = promisify(execFile);
+// ffmpeg's own explanation is at the end of stderr; the default message is just the command line.
+async function run(cmd, args, opts) {
+  try {
+    return await execFileP(cmd, args, opts);
+  } catch (e) {
+    const why = String(e.stderr || '').trim().split('\n').filter(Boolean).slice(-4).join(' / ');
+    throw Object.assign(new Error(`${path.basename(cmd)} failed: ${why || e.message}`), { stderr: e.stderr, cause: e });
+  }
+}
 
 const SIZE = { '16:9': '1536x1024', '9:16': '1024x1536', '1:1': '1024x1024' };
 const FRAME = { '16:9': [1920, 1080], '9:16': [1080, 1920], '1:1': [1080, 1080] };
@@ -238,6 +247,15 @@ async function hasAudio(ffmpeg, file) {
  * speech, and normalise loudness. Writes final.mp4 and timeline.json.
  */
 export async function edit(ctx) {
+  try {
+    return await editInner(ctx);
+  } catch (e) {
+    ctx.emit({ stage: 'edit', status: 'failed', error: e.message });
+    throw e;
+  }
+}
+
+async function editInner(ctx) {
   const { project: p, store } = ctx;
   const ff = ctx.ffmpeg;
   const shots = p.plan.shots.filter((s) => p.assets.clips[s.n]?.file);
@@ -259,23 +277,25 @@ export async function edit(ctx) {
     await run(ff, args);
     segs.push({ file: dst, dur, shot: s });
   }
-  // Join: cuts with concat, dissolves/fades with xfade + acrossfade (0.5 s).
+  // Join: cuts with concat, dissolves/fades with xfade + acrossfade (0.5 s). Every segment is put
+  // on one time base first: concat outputs AV_TIME_BASE while an mp4 stream keeps its own, and
+  // xfade refuses inputs whose time bases differ (a cut followed by a dissolve failed that way).
   const X = 0.5;
   const inputs = segs.flatMap((s) => ['-i', s.file]);
-  let f = '';
-  let v = '[0:v]';
-  let a = '[0:a]';
+  let f = segs.map((_, i) => `[${i}:v]settb=AVTB,setpts=PTS-STARTPTS[sv${i}];[${i}:a]asetpts=PTS-STARTPTS[sa${i}];`).join('');
+  let v = '[sv0]';
+  let a = '[sa0]';
   let t = segs[0].dur;
   const spans = [{ n: segs[0].shot.n, start: 0, end: segs[0].dur }];
   for (let i = 1; i < segs.length; i++) {
     const tr = segs[i].shot.transition;
     const soft = tr === 'dissolve' || tr === 'fade';
     if (soft) {
-      f += `${v}[${i}:v]xfade=transition=${tr === 'fade' ? 'fadeblack' : 'fade'}:duration=${X}:offset=${(t - X).toFixed(3)}[v${i}];${a}[${i}:a]acrossfade=d=${X}[a${i}];`;
+      f += `${v}[sv${i}]xfade=transition=${tr === 'fade' ? 'fadeblack' : 'fade'}:duration=${X}:offset=${(t - X).toFixed(3)}[v${i}];${a}[sa${i}]acrossfade=d=${X}[a${i}];`;
       spans.push({ n: segs[i].shot.n, start: t - X, end: t - X + segs[i].dur });
       t += segs[i].dur - X;
     } else {
-      f += `${v}${a}[${i}:v][${i}:a]concat=n=2:v=1:a=1[v${i}][a${i}];`;
+      f += `${v}${a}[sv${i}][sa${i}]concat=n=2:v=1:a=1[v${i}][a${i}];`;
       spans.push({ n: segs[i].shot.n, start: t, end: t + segs[i].dur });
       t += segs[i].dur;
     }

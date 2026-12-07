@@ -182,3 +182,31 @@ test('a 402 sidelines a key only briefly, and the real error shows when all are 
   await m.generateImage({ prompt: 'x', model: 'img', file });
   assert.equal(fs.readFileSync(file, 'utf8'), 'ok');
 });
+
+test('the edit joins cuts and dissolves in any order, with or without sound, with BGM', async (t) => {
+  const { findTools } = await import('../src/main/media/tools.mjs');
+  const { edit } = await import('../src/main/lab/produce.mjs');
+  const { execFileSync } = await import('node:child_process');
+  const ff = findTools({ refresh: true }).ffmpeg;
+  if (!ff) return t.skip('no ffmpeg on this machine');
+  const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'edit-'));
+  const st = new LabStore(ws);
+  const p = st.create({ brief: 'x', duration: 12, ratio: '16:9' });
+  const trans = ['cut', 'cut', 'dissolve', 'cut', 'fade'];
+  p.plan = { director: { title: 't' }, shots: trans.map((tr, i) => ({ n: i + 1, seconds: 2, transition: tr })) };
+  fs.mkdirSync(path.join(ws, 'lab', p.id, 'clips'), { recursive: true });
+  trans.forEach((_, i) => {
+    const rel = `lab/${p.id}/clips/${i + 1}.mp4`;
+    const audio = i === 3 ? [] : ['-f', 'lavfi', '-i', 'sine=f=440:d=3'];
+    execFileSync(ff, ['-v', 'error', '-y', '-f', 'lavfi', '-i', `testsrc=d=3:s=${i % 2 ? '640x360' : '320x240'}:r=24`, ...audio, '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', ...(audio.length ? ['-c:a', 'aac'] : []), path.join(ws, rel)]);
+    p.assets.clips[i + 1] = { file: rel };
+  });
+  execFileSync(ff, ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=f=220:d=15', '-c:a', 'aac', path.join(ws, 'lab', p.id, 'bgm.m4a')]);
+  p.assets.bgm = { file: `lab/${p.id}/bgm.m4a` };
+  st.save(p);
+  const events = [];
+  await edit({ project: p, store: st, ffmpeg: ff, save: (x) => st.save(x), emit: (e) => events.push(e) });
+  assert.ok(fs.statSync(path.join(ws, p.assets.final.file)).size > 1000);
+  assert.equal(p.assets.final.timeline.total, 9);
+  assert.equal(events.at(-1).status, 'done');
+});

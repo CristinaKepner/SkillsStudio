@@ -297,7 +297,8 @@
       ? [h('label', { class: 'spinput' }, inp), h('button', { class: 'iconbtn dark', 'aria-label': tr('按这个重做', 'Redo this station'), title: tr('重做这一环', 'Redo this station'), disabled: !!L.busy[st], onclick: run }, icon('redo', 17))]
       : st === 'generate'
         ? [h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframes')), h('button', { class: 'chipbtn dark', disabled: L.running || !p.plan, onclick: () => gen('clips') }, icon('play', 14), tr('生成镜头', 'Make clips')), h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('bgm') }, icon('music', 14), 'BGM')]
-        : [h('button', { class: 'chipbtn dark', disabled: L.running || !p.plan, onclick: () => gen('all') }, icon('edit', 14), tr('合成', 'Cut'))];
+        // Re-cut only: uses the clips and BGM already made, never generates (or pays for) anything.
+        : [h('button', { class: 'chipbtn dark', title: tr('只用已生成的镜头和 BGM 重新合成，不花钱', 'Re-cut from the clips and BGM already made; costs nothing'), disabled: L.running || !p.plan || !Object.values(p.assets.clips).some((c) => c.file), onclick: () => gen('edit') }, icon('edit', 14), tr('重新合成', 'Re-cut'))];
     const ins = L.ins[st];
     return h('section', { class: 'stagepanel sp2', 'aria-label': tr(zh, en) },
       h('div', { class: 'sphead' }, icon(st, 20), h('b', {}, tr(zh, en)), sub ? h('small', { class: 'muted' }, sub) : null, h('div', { class: 'grow' }), actions,
@@ -695,7 +696,15 @@
     if (e.type !== 'lab' || e.id !== L.id || S.state.page !== 'lab') return;
     if (e.stage === 'job') {
       if (e.status === 'running') { L.running = true; L.job = { t0: Date.now(), items: {} }; }
-      else { L.running = false; if (L.job) L.job.t1 = Date.now(); if (e.status === 'failed') S.toast(e.error || 'failed', 'err'); }
+      else {
+        L.running = false;
+        if (L.job) {
+          L.job.t1 = Date.now();
+          // Nothing is still running once the job has ended.
+          for (const it of Object.values(L.job.items)) if (it.status === 'running') Object.assign(it, { status: e.status === 'failed' ? 'failed' : 'done', t1: Date.now(), error: e.status === 'failed' ? it.error || tr('没完成', 'did not finish') : '' });
+        }
+        if (e.status === 'failed') S.toast(e.error || 'failed', 'err');
+      }
     }
     if ((e.stage === 'generate' || e.stage === 'edit') && (e.item || e.stage === 'edit')) {
       L.job ||= { t0: Date.now(), items: {} };
