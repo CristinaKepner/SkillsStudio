@@ -16597,7 +16597,13 @@
           "generate"
         ]
       },
-      "level": "进阶"
+      "level": "进阶",
+      "preview": {
+        "image": "previews/oss-describe-not-name-ip-safe.jpg",
+        "thumb": "thumbs/oss-describe-not-name-ip-safe.webp",
+        "ratio": "16:9",
+        "generated": true
+      }
     },
     {
       "id": "oss-director-premise-one-line",
@@ -21239,7 +21245,13 @@
           "generate"
         ]
       },
-      "level": "入门"
+      "level": "入门",
+      "preview": {
+        "image": "previews/replicate-prompt-videos.jpg",
+        "thumb": "thumbs/replicate-prompt-videos.webp",
+        "ratio": "16:9",
+        "generated": true
+      }
     },
     {
       "id": "shuohao-novel-storyboard",
