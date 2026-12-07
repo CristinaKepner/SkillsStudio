@@ -6,11 +6,11 @@ const CALLS = [
   'app:start', 'cand:addPath', 'skill:fromCandidate',
   'scout:open', 'scout:start', 'scout:stop', 'scout:answer', 'scout:status',
   'cand:list', 'cand:get', 'cand:addUrl', 'cand:addFile', 'cand:run', 'cand:stop', 'cand:note', 'cand:review', 'cand:remove', 'cand:reveal',
-  'skill:distill', 'skill:list', 'skill:install', 'skill:export', 'skill:reveal', 'skill:delete',
+  'skill:distill', 'skill:list', 'skill:install', 'skill:export', 'skill:reveal', 'skill:delete', 'skill:import', 'skill:classify', 'skill:setLabels',
   'lib:catalog', 'lib:read', 'lib:files', 'lib:install', 'lib:fork', 'lib:installedNames', 'lib:remote', 'lib:remoteInstall',
   'settings:setMediaKey', 'media:models',
   'lab:list', 'lab:get', 'lab:create', 'lab:update', 'lab:addIngredient', 'lab:addVideo', 'lab:setIngredient', 'lab:removeIngredient',
-  'lab:plan', 'lab:estimate', 'lab:chat', 'lab:generate', 'lab:stop', 'lab:running', 'lab:fork', 'lab:remove', 'lab:reveal', 'lab:export',
+  'lab:plan', 'lab:insights', 'lab:recommend', 'persona:get', 'persona:set', 'persona:forget', 'persona:reflect', 'lab:estimate', 'lab:chat', 'lab:generate', 'lab:stop', 'lab:running', 'lab:fork', 'lab:remove', 'lab:reveal', 'lab:export',
 ];
 
 const api = {};

@@ -28,7 +28,7 @@ const ROLE_HINT = {
 
 /** Text describing one recipe item for the planner: skill text or a reverse card digest. */
 export function ingredientText(ing, resources) {
-  const base = ing.path ? path.join(resources, ing.path) : null;
+  const base = ing.abs || (ing.path ? path.join(resources, ing.path) : null);
   let out = `### [${ing.id}] ${ing.title}（借：${ing.role} — ${ROLE_HINT[ing.role] || 'use what fits'}）\n`;
   if (ing.note) out += `用户说明：${ing.note}\n`;
   const card = ing._card || (base && readJson(path.join(base, 'card.json')));
@@ -79,10 +79,10 @@ const SYSTEM = `你是一位 AI 视频导演兼制片，为生成式视频（See
 不要出现真实名人、品牌标识和受版权保护的角色；画面里不要字幕和文字，除非需求明确要。
 用与需求相同的语言写所有可读内容。`;
 
-function planContext(p, catalog, resources) {
+function planContext(p, catalog, resources, persona = '') {
   const recipe = (p.ingredients || []).map((i) => ingredientText(i, resources)).join('\n\n') || '（没有配方，按需求自由规划）';
   const ledger = (p.ledger || []).filter((l) => l.state !== '已作废').map((l) => `- [${l.state}] ${l.text}`).join('\n') || '（暂无）';
-  return `## 需求\n${p.brief}\n目标时长：${p.duration} 秒 · 画幅：${p.ratio} · 语言：${p.language}\n\n## 需求账本（必须遵守「生效」项；「待定」项按最合理的假设处理）\n${ledger}\n\n## 配方\n${recipe}\n\n## 技能菜单\n${skillMenu(catalog, p.brief)}`;
+  return `${persona ? `## 我的导演（这位用户的长期偏好与生成经验；本次需求优先）\n${persona}\n\n` : ''}## 需求\n${p.brief}\n目标时长：${p.duration} 秒 · 画幅：${p.ratio} · 语言：${p.language}\n\n## 需求账本（必须遵守「生效」项；「待定」项按最合理的假设处理）\n${ledger}\n\n## 配方\n${recipe}\n\n## 技能菜单\n${skillMenu(catalog, p.brief)}`;
 }
 
 async function ask(client, model, system, user, schema) {
@@ -107,21 +107,21 @@ function normalizeShots(shots) {
   return (shots || []).map((s, i) => ({ ...s, n: i + 1, seconds: Math.max(2, Math.min(15, Number(s.seconds) || 5)), characters: s.characters || [], skills: s.skills || [], transition: s.transition || 'cut' }));
 }
 
-export async function planAll({ client, model, project, catalog, resources }) {
-  const out = await ask(client, model, SYSTEM, `${planContext(project, catalog, resources)}\n\n请输出完整制作规划。`, PLAN_SCHEMA);
+export async function planAll({ client, model, project, catalog, resources, persona }) {
+  const out = await ask(client, model, SYSTEM, `${planContext(project, catalog, resources, persona)}\n\n请输出完整制作规划。`, PLAN_SCHEMA);
   if (!out.director || !Array.isArray(out.shots) || !out.shots.length) throw new Error('The planner returned an incomplete plan.');
   return { director: out.director, shots: normalizeShots(out.shots) };
 }
 
 /** Re-plan one station. Director re-plans everything below it; other stations touch only their fields. */
-export async function replanStage({ client, model, project, catalog, resources, stage, instruction }) {
+export async function replanStage({ client, model, project, catalog, resources, stage, instruction, persona }) {
   if (stage === 'director' || !project.plan) {
     const p = { ...project, brief: `${project.brief}\n\n修改要求：${instruction || '重新规划'}` };
-    return planAll({ client, model, project: p, catalog, resources });
+    return planAll({ client, model, project: p, catalog, resources, persona });
   }
   if (!PLAN_STAGES.includes(stage)) throw new Error('unknown stage ' + stage);
   const fields = STAGE_FIELDS[stage];
-  const user = `${planContext(project, catalog, resources)}\n\n## 当前规划\n${JSON.stringify(project.plan)}\n\n只重做「${STAGE_ZH[stage]}」这一环节${instruction ? `，要求：${instruction}` : ''}。${stage === 'shots' ? '可以增删和调整镜头（运镜、光效、声音字段先沿用或按新镜头补齐）。' : `只改每一镜的 ${fields.join(' / ')} 字段，其他字段原样保留，镜头数量不变。`}输出完整规划（director 原样保留，除非要求涉及 director.music）。`;
+  const user = `${planContext(project, catalog, resources, persona)}\n\n## 当前规划\n${JSON.stringify(project.plan)}\n\n只重做「${STAGE_ZH[stage]}」这一环节${instruction ? `，要求：${instruction}` : ''}。${stage === 'shots' ? '可以增删和调整镜头（运镜、光效、声音字段先沿用或按新镜头补齐）。' : `只改每一镜的 ${fields.join(' / ')} 字段，其他字段原样保留，镜头数量不变。`}输出完整规划（director 原样保留，除非要求涉及 director.music）。`;
   const out = await ask(client, model, SYSTEM, user, PLAN_SCHEMA);
   if (!Array.isArray(out.shots) || !out.shots.length) throw new Error('The planner returned no shots.');
   if (stage === 'shots') return { director: { ...project.plan.director, ...(out.director || {}) }, shots: normalizeShots(out.shots) };

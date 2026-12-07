@@ -19,12 +19,16 @@ Paste a link, drop a video, or say what you want to learn. Get back a <code>SKIL
 2. **Claude watches it** shot by shot, and tells you in two lines what makes it work. A long video is first cut into fixed sliding windows; a video model (gemini-3.8-flash by default) screens them coarse, then fine, for cinematic language, emotional and narrative role, whether the cut is clean, distinctiveness and reproducibility, so Claude studies only the strongest segments.
 3. **Output.** Looks right? Press **Make the skill** and you get a skill folder you can install into Claude Code with one click. Not quite? Say what is off in one sentence, and it redoes the analysis.
 
-That is the whole app. Everything else sits in [developer mode](#developer-mode).
+The top bar has four places: **Home**, **Library**, **Lab** and **Learn** (find on X → reverse-engineer → distill). Logs and raw cards sit in [developer mode](#developer-mode).
 
 ## Skill library and Lab
 
 - **Library**: 400+ video-generation skills, reverse-engineered from Higgsfield, LibTV competition entries and open-source Seedance videos, distilled per technique cluster, rewritten from open-source prompting guides (MIT / CC BY 4.0, see `resources/skills/oss/THIRD_PARTY.md`), plus director and craft rules. Every skill has an AI-generated preview still or a preview clip with sound, and filters by use, craft, look and pipeline.
 - **Lab**: pick a few videos and skills as a recipe (each lends its structure, camera, lighting, sound or look). The director agent plans direction, shots, camera, lighting and sound (dialogue, SFX, BGM), generates references, keyframes and clips with native audio, makes the BGM separately, and cuts the film: transitions, BGM ducked under speech, loudness normalised. Every cell of the shot list is editable; any step can branch into a new experiment. Paid generation runs only when you press a button.
+  - The director's drawer shows each step as it runs (recipe, memory, direction, shots, camera, light, sound) with what it decided, the plan in full, and what it wrote down.
+  - Every pipeline node has a tip about the current plan (say, three static shots in a row) and suggested library skills for that station, each with a reason (fills the gap, like your recipe, you use it often, yours).
+- **My skills**: drop a SKILL.md, a skill folder or a zip on the library; it is filed into the same vocabulary straight away (offline guess, then the model) and the Lab suggests it like any other. You can correct the labels.
+- **My director**: a personal agent that learns from your experiments. What you ask for in more than one experiment becomes your taste; what goes wrong in generation (low QA scores, refused first frames) becomes a lesson. Both go into the next plan. It fades what you stop asking for, can tidy itself with the model, and you can see, switch off or forget any of it.
 
 Pipeline and storage: [docs/SKILL_LIBRARY.md](docs/SKILL_LIBRARY.md).
 

@@ -10,16 +10,15 @@
   <div id="app">
     <nav id="rail">
       <div class="brand"><span class="mark"><svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="24" fill="#121318"/><circle cx="50" cy="52" r="29" fill="#1F2027" stroke="#fff" stroke-width="8"/><circle cx="50" cy="52" r="17" fill="#FF5A36"/><circle cx="50" cy="52" r="7.5" fill="#0A0A0A"/><circle cx="80" cy="20" r="6" fill="#FF5A36"/></svg></span><b>SkillsLab</b><small data-t="nav.devBadge"></small></div>
-      <button data-page="home" class="nav"><i>00</i><span data-t="nav.home"></span></button>
-      <button data-page="scout" class="nav"><i>01</i><span data-t="nav.scout"></span></button>
-      <button data-page="cands" class="nav"><i>02</i><span data-t="nav.cands"></span></button>
-      <button data-page="skills" class="nav"><i>03</i><span data-t="nav.skills"></span></button>
-      <button data-page="library" class="nav"><i>04</i><span data-t="nav.library"></span></button>
-      <button data-page="lab" class="nav"><i>05</i><span data-t="nav.lab"></span></button>
+      <button data-page="home" class="nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg><span data-t="nav.home"></span></button>
+      <button data-page="library" class="nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span data-t="nav.library"></span></button>
+      <button data-page="lab" class="nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg><span data-t="nav.lab"></span></button>
+      <button data-page="learn" class="nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg><span data-t="nav.learn"></span></button>
       <div class="grow"></div>
-      <button data-page="settings" class="nav"><i>⚙</i><span data-t="nav.settings"></span></button>
+      <button data-page="settings" class="nav navset" data-tip="nav.settings"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
       <button id="lang" class="ghost small">中 / EN</button>
     </nav>
+    <nav id="subnav" aria-label="学技法" hidden></nav>
     <main id="view"></main>
   </div>
   <div id="toast"></div>

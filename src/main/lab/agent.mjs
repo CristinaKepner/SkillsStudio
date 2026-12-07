@@ -22,6 +22,7 @@ const SYSTEM = `你是 SkillsLab 实验台里的导演 Agent，目标只有一�
 - 花钱的生成只放进 proposals，由用户点按钮执行。先便宜后昂贵：参考图和关键帧 → 一两个关键镜头的视频 → 全部镜头 → BGM → 剪辑。用户说「继续」「都生成」「直接出片」时可以提议 all。
 - 镜头有质检结果时（分数 ≤3、没听到该有的台词、出现了背景音乐、画面不符）：在回复里点出来，提议只重做这几镜（proposals 里 what=clips 并写明 shots），必要时先用 set_shot 改这一镜的写法。
 - 用户看了结果改主意（漂移）时：跟上新方向，把被推翻的旧约束标「已作废」，保留没被推翻的；用户说我理解错了（误解）时：先认错并修正，不要扩大改动范围。
+有「我的导演」记忆时：把它当这位用户的默认偏好，本轮需求或账本与它冲突时听本轮的；用了某条记忆就在回复里顺口提一句（例如「按你一贯的暖色」），让用户知道。
 需求账本记用户的偏好与约束（来源可以是用户原话或你的假设），每轮增量更新：add / update / drop。
 回复要短，像导演跟合作者说话：说你做了什么、为什么、下一步是什么。用户用什么语言你就用什么语言。`;
 
@@ -41,9 +42,9 @@ function digest(p) {
 素材：参考图 ${Object.keys(p.assets.characters || {}).length + Object.keys(p.assets.settings || {}).length}，关键帧 ${Object.keys(p.assets.keyframes).length}，视频 ${Object.values(p.assets.clips).filter((c) => c.file).length}，BGM ${p.assets.bgm?.file ? '有' : '无'}，成片 ${p.assets.final?.file ? '有' : '无'}`;
 }
 
-export async function agentTurn({ client, model, project, catalog, message }) {
+export async function agentTurn({ client, model, project, catalog, message, persona = '' }) {
   const history = (project.chat || []).slice(-12).map((m) => `${m.role === 'user' ? '用户' : 'Agent'}：${m.text}${m.choice ? `（选了：${m.choice}）` : ''}`).join('\n');
-  const user = `## 项目现状\n${digest(project)}\n\n## 可引用的库技能\n${skillMenu(catalog, `${project.brief} ${message}`, 4)}\n\n## 最近对话\n${history || '（无）'}\n\n## 用户这一轮\n${message}`;
+  const user = `## 项目现状\n${digest(project)}\n\n${persona ? `## 我的导演（跨实验记忆）\n${persona}\n\n` : ''}## 可引用的库技能\n${skillMenu(catalog, `${project.brief} ${message}`, 4)}\n\n## 最近对话\n${history || '（无）'}\n\n## 用户这一轮\n${message}`;
   const params = {
     ...baseParams(model, { effort: 'medium' }),
     max_tokens: 8000,

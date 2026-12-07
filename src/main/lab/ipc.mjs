@@ -7,11 +7,14 @@ import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
 import { produce, estimate } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
 import { createMoss } from '../media/moss.mjs';
+import { Persona } from './persona.mjs';
+import { insights, recommend, STAGE_ROLE } from './recommend.mjs';
+import { mineEntries } from './mine.mjs';
 
 const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题材', '表演', '转场'];
 
 /**
- * svc: {handle, settings, net, emit, client(), tools(), resources, candStore(), dialog, shell, win()}
+ * svc: {handle, settings, net, emit, client(), tools(), resources, candStore(), dialog, shell, win(), mineRoot()}
  */
 export function registerLab(svc) {
   const { handle, settings } = svc;
@@ -31,7 +34,35 @@ export function registerLab(svc) {
     return mossCache.m;
   };
   let catCache = null;
-  const catalog = () => (catCache ||= JSON.parse(fs.readFileSync(path.join(svc.resources, 'catalog.json'), 'utf8')));
+  const baseCatalog = () => (catCache ||= JSON.parse(fs.readFileSync(path.join(svc.resources, 'catalog.json'), 'utf8')));
+  // The bundled library plus the user's own skills, so both can be picked and recommended.
+  const catalog = () => {
+    const c = baseCatalog();
+    const mine = svc.mineRoot ? mineEntries(svc.mineRoot()) : [];
+    return mine.length ? { ...c, skills: [...mine, ...c.skills] } : c;
+  };
+  let personaObj = null;
+  let personaWs = null;
+  const persona = () => {
+    const ws = settings.get('workspace');
+    if (!personaObj || personaWs !== ws) { personaObj = new Persona(ws); personaWs = ws; }
+    return personaObj;
+  };
+  const learn = (kind, d) => {
+    try {
+      if (persona().note(kind, d)) persona().reflect({ client: svc.client(), model: settings.get('model') }).then(() => svc.emit({ type: 'persona', status: 'reflected' })).catch(() => {});
+      svc.emit({ type: 'persona', status: 'noted', kind });
+    } catch {}
+  };
+  // Live "what the director is doing" lines for the bot dialog; also kept on the agent's message.
+  const trace = (id, list, step, status, detail = '') => {
+    const t = Date.now();
+    let row = list.find((r) => r.step === step);
+    if (!row) { row = { step, status, detail, t0: t }; list.push(row); }
+    Object.assign(row, { status, detail: detail || row.detail });
+    if (status !== 'running') row.ms = t - row.t0;
+    ev(id, { stage: 'trace', step, status, detail: row.detail, ms: row.ms || 0 });
+  };
   const jobs = new Map();
   const ev = (id, e) => svc.emit({ type: 'lab', id, ...e });
   const prices = () => ({ priceImage: settings.get('priceImage'), priceVideoSecond: settings.get('priceVideoSecond') });
@@ -41,6 +72,7 @@ export function registerLab(svc) {
     return {
       ...p,
       ingredients: (p.ingredients || []).map((i) => {
+        if (String(i.path || '').startsWith('mine:') && svc.mineRoot) return { ...i, abs: path.join(svc.mineRoot(), i.path.slice(5)) };
         if (i.candId) {
           try { return { ...i, _card: JSON.parse(fs.readFileSync(path.join(svc.candStore().candDir(i.candId), 'card.json'), 'utf8')) }; } catch { return { ...i, analysis: '（这条视频还在逆向中）' }; }
         }
@@ -49,12 +81,15 @@ export function registerLab(svc) {
     };
   }
 
-  async function plan(id, stage, instruction) {
+  async function plan(id, stage, instruction, tr = []) {
     const s = store();
     const p = s.get(id);
     ev(id, { stage: stage || 'director', status: 'running' });
+    const steps = !p.plan || !stage || stage === 'director' ? PLAN_STAGES : [stage];
+    for (const st of steps) trace(id, tr, st, 'running');
     try {
-      const args = { client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: catalog(), resources: svc.resources };
+      const cat = catalog();
+      const args = { client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, resources: svc.resources, persona: persona().digest(cat) };
       const next = !p.plan || !stage || stage === 'director' ? await planAll(args) : await replanStage({ ...args, stage, instruction });
       const fresh = s.get(id);
       fresh.plan = next;
@@ -69,9 +104,12 @@ export function registerLab(svc) {
       if (['camera', 'lighting'].includes(stage)) { fresh.assets.keyframes = {}; fresh.assets.clips = {}; }
       if (stage === 'sound') { fresh.assets.clips = {}; fresh.assets.bgm = null; }
       s.save(fresh);
+      const det = planDetails(next);
+      for (const st of steps) trace(id, tr, st, 'done', det[st]);
       ev(id, { stage: stage || 'director', status: 'done' });
       return fresh;
     } catch (e) {
+      for (const st of steps) trace(id, tr, st, 'failed', String(e.message).slice(0, 80));
       ev(id, { stage: stage || 'director', status: 'failed', error: e.message });
       throw e;
     }
@@ -94,16 +132,18 @@ export function registerLab(svc) {
   function addIngredient(p, { id, role, note }) {
     const s = catalog().skills.find((x) => x.id === id);
     if (!s) throw new Error('库里没有这个技能：' + id);
-    if ((p.ingredients || []).some((x) => x.id === s.id)) return;
+    if ((p.ingredients || []).some((x) => x.id === s.id)) return null;
     const guess = s.pack === 'references' ? '结构' : s.labels?.craft?.includes('运镜') ? '运镜' : s.labels?.craft?.includes('光效') ? '光效' : s.labels?.craft?.includes('声音') ? '声音' : s.labels?.craft?.includes('转场') ? '转场' : '风格';
     p.ingredients.push({ id: s.id, kind: s.pack === 'references' ? 'video' : 'skill', path: s.path, title: s.title || s.name, role: ROLES.includes(role) ? role : guess, note: note || '', preview: s.preview || null });
+    return s;
   }
 
   handle('lab:list', () => store().list());
   handle('lab:get', (id) => store().get(id));
   handle('lab:create', ({ brief, duration, ratio, ingredients } = {}) => {
     const p = store().create({ brief: String(brief || ''), duration: Number(duration) || 60, ratio: ratio || '16:9' });
-    for (const id of ingredients || []) addIngredient(p, { id });
+    for (const id of ingredients || []) { const s = addIngredient(p, { id }); if (s) learn('skill', { id: s.id, title: s.title || s.name, project: p.id }); }
+    learn('experiment', { project: p.id });
     return store().save(p);
   });
   handle('lab:update', (id, patch = {}) => {
@@ -118,7 +158,8 @@ export function registerLab(svc) {
   });
   handle('lab:addIngredient', (id, item) => {
     const p = store().get(id);
-    addIngredient(p, item);
+    const s = addIngredient(p, item);
+    if (s) learn('skill', { id: s.id, title: s.title || s.name, project: p.root || p.id });
     return store().save(p);
   });
   handle('lab:addVideo', async (id) => {
@@ -144,6 +185,16 @@ export function registerLab(svc) {
     return store().save(p);
   });
   handle('lab:plan', (id, { stage, instruction } = {}) => plan(id, stage, instruction));
+  handle('lab:insights', (id) => insights(store().get(id)));
+  handle('lab:recommend', (id, { stage, limit } = {}) => {
+    const p = store().get(id);
+    const insight = insights(p)[stage] || null;
+    return { insight, role: STAGE_ROLE[stage] || '风格', items: recommend({ catalog: catalog(), project: p, stage, persona: persona().usage(), insight, limit: Math.min(20, Number(limit) || 10) }) };
+  });
+  handle('persona:get', () => persona().view());
+  handle('persona:set', ({ enabled } = {}) => { persona().setEnabled(enabled); return persona().view(); });
+  handle('persona:forget', (which) => { persona().forget(String(which || '')); return persona().view(); });
+  handle('persona:reflect', async () => { await persona().reflect({ client: svc.client(), model: settings.get('model') }); return persona().view(); });
   handle('lab:estimate', (id, { what, shots } = {}) => estimate(store().get(id), what, shots, prices()));
 
   handle('lab:chat', async (id, { text, choice } = {}) => {
@@ -154,13 +205,30 @@ export function registerLab(svc) {
     p.chat.push({ role: 'user', text: said, at: new Date().toISOString() });
     s.save(p);
     ev(id, { stage: 'agent', status: 'running' });
+    const tr = [];
+    const root = p.root || p.id;
+    learn('turn', { project: root });
+    if (choice) {
+      const asked = [...p.chat].reverse().find((m) => m.role === 'agent' && m.ask);
+      learn('choice', { question: asked?.ask?.question || '', label: choice, project: root });
+    }
     try {
       // First message of an empty project: it is the brief.
       if (!p.brief) { p.brief = said; s.save(p); }
-      const turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: catalog(), message: said });
+      const ings = p.ingredients || [];
+      trace(id, tr, 'read', 'done', ings.length ? `${ings.length} 条参考 · 借${[...new Set(ings.map((i) => i.role))].join('、')}` : '没有参考');
+      const cat = catalog();
+      const mem = persona().digest(cat);
+      if (mem) trace(id, tr, 'memory', 'done', `用上 ${(mem.match(/^- /gm) || []).length + (/常用技能：/.test(mem) ? 1 : 0)} 条我的偏好`);
+      trace(id, tr, 'think', 'running');
+      const turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem });
+      trace(id, tr, 'think', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : '', turn.ask ? '有一个问题' : ''].filter(Boolean).join(' · ') || '想好了');
       p = s.get(id);
       p.usage.llmCalls++;
+      const ledgerBefore = new Map((p.ledger || []).map((l) => [l.id, `${l.state}|${l.text}`]));
       p.ledger = applyLedger(p.ledger, turn.ledger, p.chat.length);
+      const learned = p.ledger.filter((l) => ledgerBefore.get(l.id) !== `${l.state}|${l.text}`).map((l) => ({ text: l.text, state: l.state }));
+      for (const l of learned) if (l.state === '生效') learn('ledger', { text: l.text, project: root });
       const done = [];
       // No plan yet: plan first, so the agent's shot edits have shots to land on. A director
       // re-plan redoes every station, so other re-plans in the same turn are dropped.
@@ -168,7 +236,7 @@ export function registerLab(svc) {
       if (replans.some((r) => r.stage === 'director') || !p.plan) replans = [{ type: 'replan', stage: 'director', instruction: (replans.find((r) => r.stage === 'director') || {}).instruction || '' }];
       const hadPlan = !!p.plan;
       if (!p.plan && p.brief) {
-        p = await plan(id, 'director', replans[0].instruction);
+        p = await plan(id, 'director', replans[0].instruction, tr);
         done.push('做好了完整规划');
         replans = [];
       }
@@ -183,17 +251,18 @@ export function registerLab(svc) {
       }
       s.save(p);
       for (const r of replans) {
-        p = await plan(id, PLAN_STAGES.includes(r.stage) ? r.stage : 'director', r.instruction);
+        p = await plan(id, PLAN_STAGES.includes(r.stage) ? r.stage : 'director', r.instruction, tr);
         done.push(`重做了${{ director: '导演规划', shots: '镜头规划', camera: '运镜', lighting: '光效', sound: '声音' }[r.stage] || '规划'}`);
       }
       p = s.get(id);
-      p.chat.push({ role: 'agent', text: turn.reply, ask: turn.ask, proposals: describeProposals(p, turn.proposals, prices()), done, at: new Date().toISOString() });
+      const planned = tr.some((r) => PLAN_STAGES.includes(r.step) && r.status === 'done');
+      p.chat.push({ role: 'agent', text: turn.reply, ask: turn.ask, proposals: describeProposals(p, turn.proposals, prices()), done, learned, planned, trace: tr.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })), at: new Date().toISOString() });
       s.save(p);
       ev(id, { stage: 'agent', status: 'done' });
       return p;
     } catch (e) {
       p = s.get(id);
-      p.chat.push({ role: 'agent', text: `出错了：${e.message}`, error: true, at: new Date().toISOString() });
+      p.chat.push({ role: 'agent', text: `出错了：${e.message}`, error: true, trace: tr.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })), at: new Date().toISOString() });
       s.save(p);
       ev(id, { stage: 'agent', status: 'failed', error: e.message });
       return p;
@@ -232,6 +301,16 @@ export function registerLab(svc) {
         if (p.assets.final?.file) p.stages.edit = p.assets.final.missing?.length ? 'partial' : 'done';
         save(p);
         ev(id, { stage: 'job', status: 'done' });
+        const root = p.root || p.id;
+        for (const sh of p.plan.shots) {
+          const c = p.assets.clips[sh.n];
+          if (!c || c.learned) continue;
+          if (c.qa?.score != null && c.qa.score <= 3) learn('qa', { shot: sh.n, score: c.qa.score, issues: c.qa.issues || [], project: root });
+          if (c.fallback === 'text_only') learn('refusal', { project: root });
+          c.learned = true;
+        }
+        if (p.assets.final?.file && !p.assets.final.learned) { learn('film', { title: p.plan.director?.title, project: root }); p.assets.final.learned = true; }
+        save(p);
       } catch (e) {
         p.stages.generate = 'partial';
         save(p);
@@ -253,7 +332,27 @@ export function registerLab(svc) {
     const r = await svc.dialog.showSaveDialog(svc.win(), { defaultPath: `${(p.plan?.director?.title || p.id).replace(/[\\/:*?"<>|]/g, '_')}.mp4` });
     if (r.canceled) return null;
     fs.copyFileSync(store().abs(p.assets.final.file), r.filePath);
+    learn('film', { title: p.plan?.director?.title, project: p.root || p.id });
     return r.filePath;
   });
   handle('media:models', async () => moss().availableModels());
+}
+
+/** One line per planning station, for the bot's live trace. */
+export function planDetails(plan) {
+  const shots = plan?.shots || [];
+  const d = plan?.director || {};
+  const total = Math.round(shots.reduce((a, s) => a + (Number(s.seconds) || 0), 0));
+  const WORDS = ['一镜到底', '环绕', '推', '拉', '摇', '移', '跟', '升', '降', '航拍', '手持', '甩', '变焦', '俯', '仰', '固定'];
+  const moves = {};
+  for (const s of shots) { const w = WORDS.find((x) => String(s.camera || '').includes(x)) || '其他'; moves[w] = (moves[w] || 0) + 1; }
+  const lines = shots.filter((s) => String(s.dialogue || '').trim()).length;
+  const sfx = shots.filter((s) => String(s.sfx || '').trim()).length;
+  return {
+    director: [(d.acts || []).length ? `${d.acts.length} 幕` : '', d.mood_curve || ''].filter(Boolean).join(' · ').slice(0, 60),
+    shots: `${shots.length} 镜 · ${total}s`,
+    camera: Object.entries(moves).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([w, n]) => `${w} ${n}`).join(' · '),
+    lighting: String(shots[0]?.lighting || '').slice(0, 40),
+    sound: [`对白 ${lines} 镜`, `音效 ${sfx} 镜`, d.music?.bpm ? `${d.music.bpm} BPM` : ''].filter(Boolean).join(' · '),
+  };
 }

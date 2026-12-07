@@ -17,6 +17,8 @@ import { screenVideo, shotsInSegments } from './media/screen.mjs';
 import { reverseCandidate, renderSkillDraft } from './reverse/reverse.mjs';
 import { distillSkill, writeSkillFolder, installSkill, zipDir, copyDir } from './distill/distill.mjs';
 import { fetchCatalog, fetchZip, installZipBuffer } from './registry.mjs';
+import { mineEntries, importSkills, classifySkill, guessLabels, readLabels, writeLabels, frontmatter } from './lab/mine.mjs';
+import { cleanLabels } from './lab/taxonomy.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -577,6 +579,7 @@ function registerIpc() {
     if (updateName) skill.name = updateName;
     const dir = writeSkillFolder({ root: store.skillsRoot(), skill, cards, model });
     emit({ type: 'distill', stage: 'done', name: skill.name });
+    classifyMine([skill.name], { force: true });
     return { name: skill.name, dir };
   });
   handle('skill:list', () => store.listSkills());
@@ -595,6 +598,37 @@ function registerIpc() {
     return zipDir(src, r.filePath);
   });
   handle('skill:reveal', (name) => shell.openPath(path.join(store.skillsRoot(), name)));
+  // Import the user's own skills (folder, SKILL.md or zip) and file them into the library's vocabulary.
+  handle('skill:import', async ({ paths } = {}) => {
+    let src = (paths || []).map(String).filter(Boolean);
+    if (!src.length) {
+      const r = await dialog.showOpenDialog(win, { properties: ['openFile', 'openDirectory', 'multiSelections'], filters: [{ name: 'Skill', extensions: ['md', 'zip'] }] });
+      if (r.canceled) return [];
+      src = r.filePaths;
+    }
+    const names = [];
+    const errors = [];
+    for (const p of src) {
+      try { names.push(...importSkills(p, store.skillsRoot())); } catch (e) { errors.push(`${path.basename(p)}: ${e.message}`); }
+    }
+    if (!names.length && errors.length) throw new Error(errors.join('\n'));
+    for (const n of names) {
+      const dir = path.join(store.skillsRoot(), n);
+      const md = fs.readFileSync(path.join(dir, 'SKILL.md'), 'utf8');
+      const fm = frontmatter(md);
+      writeLabels(dir, { title: '', blurb: String(fm.description || '').slice(0, 80), labels: guessLabels(`${n} ${md}`), level: '入门', by: 'guess' });
+    }
+    classifyMine(names, { force: true });
+    return names.map((n) => `mine-${n}`);
+  });
+  handle('skill:classify', (name) => { classifyMine([String(name)], { force: true }); return true; });
+  handle('skill:setLabels', ({ name, labels, title }) => {
+    const dir = within(store.skillsRoot(), path.join(store.skillsRoot(), String(name)));
+    if (!dir || !fs.existsSync(path.join(dir, 'SKILL.md'))) throw new Error('No such skill.');
+    const cur = readLabels(dir) || {};
+    writeLabels(dir, { ...cur, ...(title ? { title: String(title).slice(0, 24) } : {}), labels: cleanLabels(labels), by: 'user' });
+    return true;
+  });
   handle('skill:delete', (name) => {
     const p = within(store.skillsRoot(), path.join(store.skillsRoot(), name));
     if (p) fs.rmSync(p, { recursive: true, force: true });
@@ -602,14 +636,21 @@ function registerIpc() {
   });
 
   // library
-  handle('lib:catalog', () => JSON.parse(fs.readFileSync(path.join(RESOURCES, 'catalog.json'), 'utf8')));
+  handle('lib:catalog', () => {
+    const c = JSON.parse(fs.readFileSync(path.join(RESOURCES, 'catalog.json'), 'utf8'));
+    const mine = mineEntries(store.skillsRoot());
+    c.packs = [{ id: 'mine', title: { zh: '我的', en: 'Mine' } }, ...c.packs];
+    c.skills = [...mine, ...c.skills];
+    c.classifying = [...classifying];
+    return c;
+  });
   handle('lib:read', (rel) => {
-    const p = within(RESOURCES, path.join(RESOURCES, rel));
+    const p = libPath(rel);
     if (!p) throw new Error('bad path');
     return fs.readFileSync(p, 'utf8');
   });
   handle('lib:files', (rel) => {
-    const base = within(RESOURCES, path.join(RESOURCES, rel));
+    const base = libPath(rel);
     if (!base) throw new Error('bad path');
     const out = [];
     const walk = (d, r) => {
@@ -623,7 +664,7 @@ function registerIpc() {
     return out.sort();
   });
   handle('lib:install', (rel) => {
-    const src = within(RESOURCES, path.join(RESOURCES, rel));
+    const src = libPath(rel);
     if (!src || !fs.existsSync(path.join(src, 'SKILL.md'))) throw new Error('Not an installable skill.');
     const target = settings.get('skillsInstallDir');
     fs.mkdirSync(target, { recursive: true });
@@ -636,6 +677,9 @@ function registerIpc() {
     const dst = path.join(store.skillsRoot(), path.basename(src));
     if (fs.existsSync(dst)) throw new Error('A skill with this name already exists in My skills.');
     copyDir(src, dst);
+    // It keeps its library labels, so it stays filed the same way under 我的.
+    const entry = JSON.parse(fs.readFileSync(path.join(RESOURCES, 'catalog.json'), 'utf8')).skills.find((x) => x.path === rel);
+    if (entry?.labels) writeLabels(dst, { title: entry.title || '', blurb: entry.blurb || '', labels: entry.labels, level: entry.level || '入门', by: 'library' });
     return dst;
   });
   handle('lib:installedNames', () => {
@@ -663,8 +707,44 @@ function registerIpc() {
     const root = into === 'claude' ? settings.get('skillsInstallDir') : store.skillsRoot();
     fs.mkdirSync(root, { recursive: true });
     const r = installZipBuffer({ buf, name, destRoot: root, expectSha256: sha256 || null });
+    if (into !== 'claude') classifyMine([name], { force: true });
     return { dir: r.dir, files: r.files.length };
   });
+}
+
+// Library paths: "pack/skill" inside the bundled resources, or "mine:<name>" in My skills.
+function libPath(rel) {
+  rel = String(rel || '');
+  if (rel.startsWith('mine:')) return within(store.skillsRoot(), path.join(store.skillsRoot(), rel.slice(5)));
+  return within(RESOURCES, path.join(RESOURCES, rel));
+}
+
+// Background classification of My skills, one at a time. Skills the user labelled stay as they are.
+const classifying = new Set();
+let classifyChain = Promise.resolve();
+function classifyMine(names, { force = false } = {}) {
+  for (const name of names) {
+    if (classifying.has(name)) continue;
+    classifying.add(name);
+    emit({ type: 'skill', stage: 'classify', name, status: 'running' });
+    classifyChain = classifyChain.then(async () => {
+      const dir = path.join(store.skillsRoot(), name);
+      try {
+        const cur = readLabels(dir);
+        if (cur?.by === 'user' || (!force && cur?.by === 'model')) return;
+        const md = fs.readFileSync(path.join(dir, 'SKILL.md'), 'utf8');
+        let c = null;
+        try { c = settings.apiKey() || settings.get('provider') === 'gateway' ? client() : null; } catch {}
+        const out = await classifySkill({ client: c, model: settings.get('model'), name, md });
+        if (readLabels(dir)?.by !== 'user') writeLabels(dir, out);
+        emit({ type: 'skill', stage: 'classify', name, status: 'done', by: out.by });
+      } catch (e) {
+        emit({ type: 'skill', stage: 'classify', name, status: 'failed', error: e.message });
+      } finally {
+        classifying.delete(name);
+      }
+    });
+  }
 }
 
 function buildMenu() {
@@ -690,6 +770,7 @@ app.whenReady().then(() => {
     handle, settings, net, emit, client, tools, dialog, shell, resources: RESOURCES,
     win: () => win,
     candStore: () => store,
+    mineRoot: () => store.skillsRoot(),
     importVideo: async (src) => {
       const { candidate } = store.upsert({ file: src, source_label: path.basename(src), user_note: '实验台参考视频' }, { origin: 'file' });
       const m = await importLocalFile(src, store.candDir(candidate.id));
@@ -700,6 +781,10 @@ app.whenReady().then(() => {
   });
   buildMenu();
   createWindow();
+  // Skills that arrived before auto-classification existed, or were only guessed offline.
+  setTimeout(() => {
+    try { classifyMine(mineEntries(store.skillsRoot()).filter((e) => e.classified === 'none' || e.classified === 'guess').map((e) => e.name)); } catch {}
+  }, 4000);
   if (process.env.SKILLSLAB_SELFTEST) import(pathToFileURL(process.env.SKILLSLAB_SELFTEST).href).then((m) => m.selftest({ win, browser, settings, store, emit, client, stepAnalyze, stepReverse, tools })).catch((e) => {
     console.error('SELFTEST FAILED', e);
     app.exit(1);

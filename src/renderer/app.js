@@ -70,7 +70,10 @@
   const S = { h, put, api, guard, toast, $view, state, setPage: (p) => setPage(p) };
 
   // ---------- navigation ----------
+  const LEARN = ['cands', 'skills', 'scout'];
   function setPage(p) {
+    if (p === 'learn') p = LEARN.includes(state.learnTab) ? state.learnTab : 'cands';
+    if (LEARN.includes(p)) state.learnTab = p;
     state.page = p;
     localStorage.setItem('sslab.page', p);
     render();
@@ -88,9 +91,19 @@
 
   function render() {
     applyMode();
-    if (!isDev() && !['home', 'settings', 'library', 'lab'].includes(state.page)) state.page = 'home';
+    if (!['home', 'settings', 'library', 'lab', ...LEARN].includes(state.page)) state.page = 'home';
     document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
-    document.querySelectorAll('#rail .nav').forEach((b) => b.classList.toggle('active', b.dataset.page === state.page));
+    document.querySelectorAll('[data-tip]').forEach((el) => { el.title = t(el.dataset.tip); el.setAttribute('aria-label', t(el.dataset.tip)); });
+    const navOf = LEARN.includes(state.page) ? 'learn' : state.page;
+    document.querySelectorAll('#rail .nav').forEach((b) => { b.classList.toggle('active', b.dataset.page === navOf); b.setAttribute('aria-current', b.dataset.page === navOf ? 'page' : 'false'); });
+    // 学技法: one tab, three steps (find on X → reverse → distill), shown as a sub-bar.
+    const sub = document.getElementById('subnav');
+    sub.hidden = navOf !== 'learn';
+    if (!sub.hidden) put(sub, [['scout', 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M21 21l-5-5'], ['cands', 'M4 4h16v16H4zM4 9h16M9 9v11'], ['skills', 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3']].map(([pg, d], i) =>
+      h('button', { class: `subtab ${state.page === pg ? 'on' : ''}`, 'aria-current': state.page === pg ? 'page' : 'false', onclick: () => setPage(pg) },
+        h('span', { class: 'ico', html: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>` }), t('learn.' + pg), i < 2 ? h('span', { class: 'arrow', 'aria-hidden': 'true' }, '→') : null)));
+    if (state.page !== 'lab') document.body.classList.remove('botopen');
+    document.body.classList.toggle('learn', navOf === 'learn');
     document.documentElement.lang = window.i18n.lang;
     const pages = { home: renderHome, scout: renderScout, cands: renderCands, skills: renderSkills, library: state.libTab === 'remote' ? renderRemote : renderLibrary, settings: renderSettings, lab: () => window.renderLab(S) };
     (pages[state.page] || renderHome)();
@@ -178,15 +191,7 @@
         if (!document.activeElement || document.activeElement === document.body) box.focus();
       }, 0);
     }
-    const navBtn = (page, label, d) => h('button', { class: 'navicon', 'aria-label': label, title: label, onclick: () => setPage(page) },
-      h('span', { class: 'ico', html: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>` }));
     put($view, h('div', { class: 'home hub', id: 'home' },
-      h('header', { class: 'topbar' },
-        h('span', { class: 'wordmark' }, h('span', { class: 'mark', html: MARK }), 'SkillsLab'),
-        h('nav', { class: 'topnav', 'aria-label': 'SkillsLab' },
-          navBtn('library', t('nav.library'), 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'),
-          navBtn('lab', t('nav.lab'), 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3'),
-          navBtn('settings', t('nav.settings'), 'M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1'))),
       h('main', { class: 'homemain' }, main, h('div', { id: 'homedyn' }))));
     renderHomeCards();
     refreshHome();
@@ -666,9 +671,39 @@
   };
   const skillBlurb = (s) => s.blurb || String(s.description || '').replace(/^[^：:]{0,60}[：:]/, '').replace(/当用户提到.*$/, '').trim().slice(0, 120);
 
+  async function importSkills(paths) {
+    const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);
+    const ids = await guard(() => api['skill:import']({ paths }));
+    if (!ids || !ids.length) return;
+    toast(tr(`导入 ${ids.length} 个技能，正在分类`, `Imported ${ids.length}; filing them`));
+    state.libPack = 'mine';
+    state.libSel = `mine:${ids[0].slice(5)}`;
+    state.libFacet = {};
+    renderLibrary();
+  }
+
+  // Labels of one of My skills, as toggles over the library vocabulary. Saving pins them.
+  function editLabels(cat, x) {
+    const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);
+    const cur = Object.fromEntries(Object.keys(cat.taxonomy).map((k) => [k, new Set((x.labels && x.labels[k]) || [])]));
+    const body = Object.entries(cat.taxonomy).map(([k, tx]) => h('div', { class: 'lfacet' }, h('span', { class: 'flabel' }, tx.zh),
+      h('div', { class: 'lvals' }, tx.values.map((v) => {
+        const b = h('button', { class: `chip small ${cur[k].has(v) ? 'on' : ''}`, 'aria-pressed': String(cur[k].has(v)), onclick: () => { if (cur[k].has(v)) cur[k].delete(v); else if (cur[k].size < 4) cur[k].add(v); b.classList.toggle('on', cur[k].has(v)); b.setAttribute('aria-pressed', String(cur[k].has(v))); } }, k === 'stage' && cat.stageNames ? cat.stageNames[v] || v : v);
+        return b;
+      }))));
+    const dlg = h('dialog', { class: 'labeldlg', 'aria-label': tr('改分类', 'Edit labels') },
+      h('h3', {}, x.title || x.name), body,
+      h('div', { class: 'row' }, h('div', { class: 'grow' }), h('button', { class: 'ghost', onclick: () => dlg.close() }, tr('取消', 'Cancel')),
+        h('button', { class: 'primary', onclick: () => guard(async () => { await api['skill:setLabels']({ name: x.name, labels: Object.fromEntries(Object.entries(cur).map(([k, v]) => [k, [...v]])) }); dlg.close(); renderLibrary(); }) }, tr('保存', 'Save'))));
+    dlg.addEventListener('close', () => dlg.remove());
+    document.body.append(dlg);
+    dlg.showModal();
+  }
+
   async function renderLibrary() {
     const [cat, installed] = await Promise.all([guard(() => api['lib:catalog']()), guard(() => api['lib:installedNames']())]);
     if (!cat) return;
+    const classifying = new Set(cat.classifying || []);
     const inst = new Set(installed || []);
     const lang = window.i18n.lang;
     const tr = (zh, en) => (lang === 'en' ? en : zh);
@@ -712,7 +747,8 @@
         h('b', {}, skillTitle(x)),
         h('span', { class: 'blurb' }, skillBlurb(x)),
         h('span', { class: 'tags' }, [...((x.labels && x.labels.use) || []), ...((x.labels && x.labels.craft) || [])].slice(0, 3).map((g) => h('span', {}, g)),
-          inst.has(x.name) ? h('span', { class: 'installed' }, '✓') : null));
+          inst.has(x.name) ? h('span', { class: 'installed' }, '✓') : null,
+          classifying.has(x.name) && x.pack === 'mine' ? h('span', { class: 'filing' }, tr('分类中', 'filing')) : null));
       return el;
     };
     const draw = () => {
@@ -720,7 +756,7 @@
       const pack = state.libPack || 'all';
       const counts = { all: cat.skills.length };
       cat.skills.forEach((x) => { counts[x.pack] = (counts[x.pack] || 0) + 1; });
-      put(tabsRow, [['all', t('lib.all')], ...[...cat.packs].sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0)).map((p) => [p.id, packName(p.id)])].map(([id, label]) =>
+      put(tabsRow, [['all', t('lib.all')], ...[...cat.packs].filter((p) => counts[p.id]).sort((a, b) => (b.id === 'mine') - (a.id === 'mine') || (counts[b.id] || 0) - (counts[a.id] || 0)).map((p) => [p.id, packName(p.id)])].map(([id, label]) =>
         h('button', { role: 'tab', 'aria-selected': String(pack === id), class: pack === id ? 'on' : '', onclick: () => { state.libPack = id; limit = 60; draw(); } }, label, ' ', h('span', {}, String(counts[id] || 0)))));
       const shown = state.libFacetOpen ? facetKeys : facetKeys.filter((k) => k === 'use' || state.libFacet[k]);
       put(facetRow, shown.map((k) => {
@@ -750,7 +786,10 @@
         h('div', { class: 'detailactions' },
           h('button', { class: 'primary', onclick: () => guard(async () => { const msg = await window.labAdd(S, x); toast(msg); }) }, tr('放进实验台', 'Add to Lab')),
           inst.has(x.name) ? h('span', { class: 'installed' }, '✓ ' + t('home.installedLong')) : h('button', { class: 'ghost', onclick: () => guard(async () => { await api['lib:install'](x.path); toast(t('home.installedToast')); renderLibrary(); }) }, t('skills.install')),
-          h('button', { class: 'ghost', onclick: () => guard(async () => { await api['lib:fork'](x.path); toast(t('common.done')); }) }, t('lib.fork'))),
+          x.pack === 'mine'
+            ? [h('button', { class: 'ghost', onclick: () => editLabels(cat, x) }, tr('改分类', 'Edit labels')),
+              h('button', { class: 'ghost', disabled: classifying.has(x.name), onclick: () => guard(async () => { await api['skill:classify'](x.name); classifying.add(x.name); renderLibrary(); }) }, classifying.has(x.name) ? tr('分类中…', 'Filing…') : tr('重新分类', 'Re-file'))]
+            : h('button', { class: 'ghost', onclick: () => guard(async () => { await api['lib:fork'](x.path); toast(t('common.done')); }) }, t('lib.fork'))),
         h('details', { class: 'fullmd' }, h('summary', {}, tr('完整说明', 'Full skill'), h('span', { class: 'muted' }, ` · ${(files || []).length} ${tr('个文件', 'files')}`)), h('div', { class: 'md', html: window.md.render(mdText || '') })));
     };
     q.addEventListener('input', () => { limit = 60; draw(); });
@@ -759,13 +798,24 @@
       h('button', { class: `chip ${state.libTab !== 'remote' ? 'on' : ''}`, onclick: () => { state.libTab = 'local'; renderLibrary(); } }, t('lib.title')),
       h('button', { class: `chip ${state.libTab === 'remote' ? 'on' : ''}`, onclick: () => { state.libTab = 'remote'; renderRemote(); } }, t('lib.remote')));
     const nPrev = cat.skills.filter((x) => x.preview).length;
-    put($view, h('div', { class: 'libpage' },
-      isDev() ? null : h('button', { class: 'linkish back', onclick: () => setPage('home') }, '← ' + t('home.back')),
+    const importBtn = h('button', { class: 'primary importbtn', title: tr('SKILL.md、技能文件夹或 zip，导入后自动分类', 'SKILL.md, a skill folder or a zip; filed automatically'), onclick: () => importSkills([]) },
+      h('span', { class: 'ico', html: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></svg>' }), tr('导入技能', 'Import'));
+    const page = h('div', { class: 'libpage' },
       h('div', { class: 'libhead' }, h('div', {}, h('h1', {}, t('lib.title')),
-        h('p', {}, tr(`${cat.skills.length} 个视频技能 · 悬停看预览`, `${cat.skills.length} video skills · hover to preview`))),
-        h('label', { class: 'searchbox' }, q)),
+        h('p', {}, tr(`${cat.skills.length} 个视频技能 · 悬停看预览 · 技能拖进来自动分类`, `${cat.skills.length} video skills · hover to preview · drop skills here to file them`))),
+        h('label', { class: 'searchbox' }, q), importBtn),
       tabs, tabsRow, facetRow,
-      h('div', { class: 'libbody' }, h('div', {}, grid, more), detail)));
+      h('div', { class: 'libbody' }, h('div', {}, grid, more), detail));
+    // Drop SKILL.md files, skill folders or zips anywhere on the page.
+    page.addEventListener('dragover', (e) => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); page.classList.add('dropping'); } });
+    page.addEventListener('dragleave', (e) => { if (e.target === page) page.classList.remove('dropping'); });
+    page.addEventListener('drop', (e) => {
+      e.preventDefault();
+      page.classList.remove('dropping');
+      const paths = [...(e.dataTransfer?.files || [])].map((f) => api.pathForFile(f)).filter(Boolean);
+      if (paths.length) importSkills(paths);
+    });
+    put($view, page);
     const sel = (state.libSel && cat.skills.find((x) => x.path === state.libSel)) || cat.skills.find((x) => x.preview && x.preview.video) || cat.skills[0];
     if (sel) { state.libSel = sel.path; draw(); showLib(sel); }
   }
@@ -903,16 +953,19 @@
     const dev = h('input', { type: 'checkbox' });
     dev.checked = !!s.devMode;
     dev.addEventListener('change', () => guard(async () => { state.settings = await api['settings:set']({ devMode: dev.checked }); render(); }));
+    const personaCard = h('div', { class: 'card personacard' }, h('span', { class: 'botface', html: window.sslabBot ? window.sslabBot('done', 40) : '' }),
+      h('div', { class: 'grow' }, h('b', {}, tr('我的导演', 'My director')), h('p', { class: 'muted' }, tr('从你的实验里学口味和经验，下次规划时直接用上。', 'Learns your taste and what worked from your experiments, and uses it next time.'))),
+      h('button', { class: 'primary', onclick: () => window.openPersona(S) }, tr('打开', 'Open')));
     const devCard = h('div', { class: 'card' }, h('label', { class: 'check' }, dev, h('b', {}, t('set.dev'))), h('p', { class: 'muted devhint' }, t('set.devHint')));
     put($view,
-      isDev() ? null : h('button', { class: 'linkish back', onclick: () => setPage('home') }, '← ' + t('home.back')),
-      h('header', { class: 'pagehead' }, h('h1', {}, t('set.title'))), devCard, form, genCard);
+      h('header', { class: 'pagehead' }, h('h1', {}, t('set.title'))), personaCard, devCard, form, genCard);
     // Both cards are saved together; the generation card gets its own button.
     genCard.append(h('div', { class: 'row' }, h('div', { class: 'grow' }), h('button', { class: 'primary', onclick: () => form.querySelector('.row:last-child button.primary').click() }, t('set.save'))));
   }
 
   // ---------- events from main ----------
   let candRefresh = null;
+  let libRefresh = null;
   api.onEvent((e) => {
     const s = state.scout;
     if (e.scope === 'scout') {
@@ -960,6 +1013,11 @@
     }
     if (e.type === 'error' && e.scope !== 'scout') toast(e.text, 'error');
     if (e.type === 'lab' && window.labOnEvent) window.labOnEvent(S, e);
+    if (e.type === 'persona' && window.personaOnEvent) window.personaOnEvent(e);
+    if (e.type === 'skill' && e.stage === 'classify' && e.status !== 'running' && state.page === 'library') {
+      clearTimeout(libRefresh);
+      libRefresh = setTimeout(renderLibrary, 400);
+    }
   });
 
   (async () => {

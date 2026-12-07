@@ -32,6 +32,9 @@
     send: 'M4 12l16-8-6 16-2-7z',
     x: 'M6 6l12 12M18 6L6 18',
     lib: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    min: 'M6 12h12',
+    mem: 'M6 3h12v18l-6-4-6 4z',
+    upload: 'M12 15V3M7 8l5-5 5 5M4 21h16',
   };
   const icon = (name, size = 16, cls = '') => {
     const s = document.createElement('span');
@@ -61,7 +64,7 @@
   const res = (p) => (p ? `sslab://res/${p}` : null);
   const ws = (p) => (p ? `sslab://ws/${p}?v=${Date.now() >> 14}` : null);
 
-  const L = { id: localStorage.getItem('sslab.lab') || null, project: null, busy: {}, running: false, stage: null, shot: null, chatOpen: false, lastEvent: 0 };
+  const L = { id: localStorage.getItem('sslab.lab') || null, project: null, busy: {}, running: false, stage: null, shot: null, chatOpen: false, lastEvent: 0, ins: {}, recs: {}, recFilter: {}, redoHint: {}, trace: [], tab: 'chat', draft: '' };
 
   function est(e) {
     if (!e) return '';
@@ -79,19 +82,20 @@
     try { p = await api['lab:get'](L.id); } catch { L.id = null; localStorage.removeItem('sslab.lab'); return renderStart(S); }
     L.project = p;
     L.running = await api['lab:running'](p.id).catch(() => false);
+    L.ins = (await api['lab:insights'](p.id).catch(() => null)) || {};
     const all = (await api['lab:list']().catch(() => [])).filter((x) => x.root === (p.root || p.id)).sort((a, b) => a.version - b.version);
     put($view, h('div', { class: `lab2 r${String(p.ratio || '16:9').replace(':', 'x')}` },
       topBar(S, p, all),
       briefRow(S, p),
       recipeRow(S, p),
       pipeline(S, p),
-      L.stage && ['director', 'shots', 'camera', 'lighting', 'sound'].includes(L.stage) ? stagePanel(S, p) : null,
+      L.stage ? stagePanel(S, p) : null,
       filmstrip(S, p),
       L.shot != null ? shotPanel(S, p) : null,
       filmCard(S, p),
       bot(S, p)));
-    const log = document.querySelector('.botchat .log');
-    if (log) log.scrollTop = log.scrollHeight;
+    const log = document.querySelector('.botpanel .bpbody');
+    if (log && (L.tab || 'chat') === 'chat') log.scrollTop = log.scrollHeight;
   };
 
   // ---------- start ----------
@@ -110,6 +114,8 @@
       const p = await api['lab:create']({ brief, duration, ratio, ingredients: pending.map((x) => x.id) });
       Object.assign(S.state, { labDraft: '', labPending: [] });
       L.id = p.id;
+      L.chatOpen = true;
+      L.tab = 'chat';
       localStorage.setItem('sslab.lab', p.id);
       await window.renderLab(S);
       sendChat(S, p.id, brief);
@@ -171,18 +177,26 @@
 
   async function openPicker(S, p) {
     const { h, api, guard } = S;
-    const cat = await api['lib:catalog']();
+    let cat = await api['lib:catalog']();
     const q = h('input', { type: 'search', placeholder: tr('搜', 'Search'), 'aria-label': tr('搜索', 'Search') });
     const grid = h('div', { class: 'pickgrid' });
-    const dlg = h('dialog', { class: 'picker' }, h('div', { class: 'row' }, q, h('button', { class: 'iconbtn', 'aria-label': tr('完成', 'Done'), onclick: () => dlg.close() }, icon('check', 18))), grid);
+    const imp = h('button', { class: 'iconbtn', 'aria-label': tr('导入我的技能', 'Import my skills'), title: tr('导入我的技能', 'Import my skills'), onclick: () => guard(async () => {
+      const ids = await api['skill:import']({});
+      if (!ids?.length) return;
+      cat = await api['lib:catalog']();
+      for (const id of ids) L.project = await api['lab:addIngredient'](p.id, { id });
+      S.toast(tr(`导入 ${ids.length} 个，正在分类`, `Imported ${ids.length}; filing them`));
+      draw();
+    }) }, icon('upload', 17));
+    const dlg = h('dialog', { class: 'picker' }, h('div', { class: 'row' }, q, imp, h('button', { class: 'iconbtn', 'aria-label': tr('完成', 'Done'), onclick: () => dlg.close() }, icon('check', 18))), grid);
     const draw = () => {
       const n = q.value.trim().toLowerCase();
       const have = new Set((L.project.ingredients || []).map((i) => i.id));
       const list = cat.skills.filter((s) => s.installable !== false && (!n || `${s.title || ''} ${s.name} ${s.blurb || ''}`.toLowerCase().includes(n)))
         .sort((a, b) => (b.preview ? 1 : 0) - (a.preview ? 1 : 0)).slice(0, 60);
       S.put(grid, list.map((s) => h('button', { class: `pick ${have.has(s.id) ? 'on' : ''}`, title: s.blurb || '', onclick: () => guard(async () => { L.project = await api[have.has(s.id) ? 'lab:removeIngredient' : 'lab:addIngredient'](p.id, have.has(s.id) ? s.id : { id: s.id }); draw(); }) },
-        s.preview?.image ? h('img', { src: res(s.preview.image), alt: '' }) : h('div', { class: 'ph' }),
-        h('b', {}, s.title || s.name))));
+        s.preview?.image ? h('img', { src: res(s.preview.image), alt: '' }) : h('div', { class: 'ph' }, s.pack === 'mine' ? icon('mem', 20) : null),
+        h('b', {}, s.title || s.name), s.pack === 'mine' ? h('small', { class: 'muted' }, tr('我的', 'Mine')) : null)));
     };
     q.addEventListener('input', draw);
     dlg.addEventListener('close', () => { dlg.remove(); window.renderLab(S); });
@@ -205,19 +219,123 @@
     const lastDone = states.lastIndexOf('done');
     return h('nav', { class: 'pipe', 'aria-label': tr('管线', 'Pipeline') },
       h('div', { class: 'rail' }), h('div', { class: 'rail fill', style: `width:calc((100% - 80px) * ${Math.max(0, lastDone) / (STAGES.length - 1)})` }),
-      STAGES.map(([id, zh, en], i) => h('button', { class: `node ${states[i]} ${L.stage === id ? 'sel' : ''}`, onclick: () => { L.stage = L.stage === id ? null : id; if (id === 'generate' || id === 'edit') { L.stage = null; document.querySelector('.filmcard')?.scrollIntoView({ behavior: 'smooth' }); } window.renderLab(S); } },
-        h('span', { class: 'dot' }, icon(id, 20)), h('small', {}, tr(zh, en)))));
+      STAGES.map(([id, zh, en], i) => h('button', { class: `node ${states[i]} ${L.stage === id ? 'sel' : ''}`, 'aria-pressed': String(L.stage === id), title: L.ins[id]?.text || '', onclick: () => { L.stage = L.stage === id ? null : id; window.renderLab(S); } },
+        h('span', { class: 'dot' }, icon(id, 20)), L.ins[id] ? h('span', { class: 'ndot', 'aria-label': tr('有建议', 'Has a tip') }) : null, h('small', {}, tr(zh, en)))));
+  }
+
+  const STAGE_NAME = Object.fromEntries(STAGES.map(([id, zh, en]) => [id, [zh, en]]));
+  const shotThumb = (S, p, s, label, cls = '') => {
+    const kf = p.assets.keyframes[s.n];
+    return S.h('button', { class: `spshot ${cls}`, title: label, onclick: () => { L.shot = p.plan.shots.indexOf(s); window.renderLab(S); setTimeout(() => document.querySelector('.shotpanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50); } },
+      S.h('span', { class: 'spthumb' }, kf ? S.h('img', { src: ws(kf), alt: '' }) : null, S.h('i', {}, String(s.n).padStart(2, '0'))),
+      S.h('small', {}, label || '—'));
+  };
+
+  /** What this station decided, one chip per shot (or the director's acts). */
+  function stageStrip(S, p, st) {
+    const { h } = S;
+    const shots = p.plan?.shots || [];
+    if (!shots.length) return null;
+    if (st === 'director') {
+      const d = p.plan.director;
+      const acts = d.acts || [];
+      const tot = acts.reduce((a, x) => a + (Number(x.seconds) || 0), 0) || 1;
+      return h('div', { class: 'spdir' },
+        h('div', { class: 'acts' }, acts.map((a, i) => h('span', { class: `act a${i % 4}`, style: `flex:${Math.max(1, a.seconds || 1)}`, title: a.purpose || '' }, `${a.name} ${Math.round(a.seconds || 0)}s`))),
+        h('div', { class: 'spfacts' },
+          d.mood_curve ? h('span', {}, icon('fx', 13), d.mood_curve) : null,
+          d.music?.bpm ? h('span', {}, icon('music', 13), `${d.music.bpm} BPM`) : null,
+          (d.characters || []).length ? h('span', {}, icon('talk', 13), (d.characters || []).map((c) => c.name).join('、')) : null,
+          h('span', { class: 'muted' }, `${tot}s`)));
+    }
+    const label = {
+      shots: (s) => `${s.seconds}s ${s.shot_size || ''}`,
+      camera: (s) => camWord(s.camera),
+      lighting: (s) => String(s.lighting || '').split(/[，,。;；]/)[0].slice(0, 10),
+      sound: (s) => [s.dialogue ? tr('对白', 'line') : '', s.sfx ? String(s.sfx).split(/[，,、;；]/)[0].slice(0, 6) : ''].filter(Boolean).join(' ') || '—',
+      generate: (s) => { const c = p.assets.clips[s.n]; return c?.file ? (c.qa?.score != null ? `${c.qa.score}/5` : '✓') : p.assets.keyframes[s.n] ? tr('关键帧', 'key') : '—'; },
+      edit: (s) => (s.transition || 'cut'),
+    }[st];
+    const full = { shots: (s) => s.what, camera: (s) => s.camera, lighting: (s) => s.lighting, sound: (s) => [s.dialogue, s.sfx, s.music_cue].filter(Boolean).join(' / '), generate: (s) => p.assets.clips[s.n]?.qa?.issues?.join('；') || '', edit: (s) => s.transition }[st];
+    const flag = (s) => {
+      if (st === 'camera' && /固定|static|locked/i.test(s.camera || '')) return 'flat';
+      if (st === 'generate') { const c = p.assets.clips[s.n]; if (c?.qa?.score != null && c.qa.score <= 3) return 'flat'; if (c?.file) return 'okc'; }
+      if (st === 'lighting' && !String(s.lighting || '').trim()) return 'flat';
+      return '';
+    };
+    return h('div', { class: 'spstrip' }, shots.map((s) => { const b = shotThumb(S, p, s, label(s), flag(s)); b.title = full(s) || ''; return b; }));
   }
 
   function stagePanel(S, p) {
     const { h, api, guard } = S;
-    const inp = h('input', { placeholder: tr('怎么改？（可留空）', 'What to change? (optional)'), 'aria-label': tr('修改要求', 'Instruction') });
-    const run = () => guard(async () => { const st = L.stage; L.busy[st] = true; L.stage = null; window.renderLab(S); try { await api['lab:plan'](p.id, { stage: st, instruction: inp.value }); } finally { L.busy[st] = false; window.renderLab(S); } });
+    const st = L.stage;
+    const [zh, en] = STAGE_NAME[st];
+    const planStage = ['director', 'shots', 'camera', 'lighting', 'sound'].includes(st);
+    const inp = h('input', { placeholder: tr('怎么改？', 'What to change?'), 'aria-label': tr('修改要求', 'Instruction') });
+    inp.value = L.redoHint[st] || '';
+    const run = () => guard(async () => { L.busy[st] = true; L.busySince = Date.now(); L.trace = []; L.chatOpen = L.chatOpen || false; L.redoHint[st] = ''; window.renderLab(S); try { await api['lab:plan'](p.id, { stage: st, instruction: inp.value }); } finally { L.busy[st] = false; window.renderLab(S); } });
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) run(); });
-    const d = p.plan?.director;
-    return h('div', { class: 'stagepanel' },
-      L.stage === 'director' && d ? h('div', { class: 'dline' }, h('b', {}, d.title), h('span', {}, d.mood_curve), h('span', { class: 'muted' }, icon('music', 13), `${d.music?.bpm || ''} BPM`)) : null,
-      h('div', { class: 'row' }, inp, h('button', { class: 'iconbtn dark', 'aria-label': tr('重做', 'Redo'), onclick: run }, icon('redo', 17))));
+    inp.addEventListener('input', () => { L.redoHint[st] = inp.value; });
+    const gen = (what) => guard(async () => { await api['lab:generate'](p.id, { what }); L.running = true; window.renderLab(S); });
+    const shots = p.plan?.shots || [];
+    const sub = {
+      director: p.plan ? `${(p.plan.director.acts || []).length} ${tr('幕', 'acts')}` : '',
+      shots: shots.length ? `${shots.length} ${tr('镜', 'shots')} · ${Math.round(shots.reduce((a, s) => a + (+s.seconds || 0), 0))}s` : '',
+      camera: shots.length ? `${new Set(shots.map((s) => camWord(s.camera))).size} ${tr('种', 'kinds')}` : '',
+      lighting: '', sound: shots.length ? `${shots.filter((s) => s.dialogue).length} ${tr('句对白', 'lines')}` : '',
+      generate: shots.length ? `${Object.values(p.assets.clips).filter((c) => c.file).length}/${shots.length}` : '',
+      edit: p.assets.final?.file ? '✓' : '',
+    }[st];
+    const actions = planStage
+      ? [h('label', { class: 'spinput' }, inp), h('button', { class: 'iconbtn dark', 'aria-label': tr('按这个重做', 'Redo this station'), title: tr('重做这一环', 'Redo this station'), disabled: !!L.busy[st], onclick: run }, icon('redo', 17))]
+      : st === 'generate'
+        ? [h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframes')), h('button', { class: 'chipbtn dark', disabled: L.running || !p.plan, onclick: () => gen('clips') }, icon('play', 14), tr('生成镜头', 'Make clips')), h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('bgm') }, icon('music', 14), 'BGM')]
+        : [h('button', { class: 'chipbtn dark', disabled: L.running || !p.plan, onclick: () => gen('all') }, icon('edit', 14), tr('合成', 'Cut'))];
+    const ins = L.ins[st];
+    return h('section', { class: 'stagepanel sp2', 'aria-label': tr(zh, en) },
+      h('div', { class: 'sphead' }, icon(st, 20), h('b', {}, tr(zh, en)), sub ? h('small', { class: 'muted' }, sub) : null, h('div', { class: 'grow' }), actions,
+        h('button', { class: 'iconbtn ghostbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.stage = null; window.renderLab(S); } }, icon('x', 15))),
+      stageStrip(S, p, st),
+      ins ? h('div', { class: 'spins' }, h('span', { class: 'botmini', html: botSvg('talk', 22) }), h('span', {}, ins.text)) : null,
+      recBlock(S, p, st));
+  }
+
+  /** Library skills for this station; fetched once per recipe/plan state. */
+  function recBlock(S, p, st) {
+    const { h, api, guard } = S;
+    const sig = `${p.id}|${st}|${(p.ingredients || []).map((i) => i.id).join(',')}|${p.updated}`;
+    const box = h('div', { class: 'sprecs' });
+    const filters = [['all', tr('全部', 'All')], ['配方同款', tr('配方同款', 'Like recipe')], ['我常用', tr('我常用', 'I use')], ['我的', tr('我的', 'Mine')], ['合你口味', tr('合口味', 'My taste')]];
+    const draw = (data) => {
+      if (!data) {
+        S.put(box, h('div', { class: 'sprechead' }, h('b', {}, tr('推荐', 'Suggested'))), h('div', { class: 'recgrid' }, Array.from({ length: 5 }, () => h('div', { class: 'rec ghost shimmer' }))));
+        return;
+      }
+      const f = L.recFilter[st] || 'all';
+      const avail = filters.filter(([k]) => k === 'all' || data.items.some((x) => x.tags.includes(k)));
+      const items = data.items.filter((x) => f === 'all' || x.tags.includes(f)).slice(0, 10);
+      const added = new Set((L.project?.ingredients || []).map((i) => i.id));
+      S.put(box,
+        h('div', { class: 'sprechead' }, h('b', {}, tr('推荐给这一环', 'For this station')), h('div', { class: 'grow' }),
+          avail.length > 1 ? avail.map(([k, label]) => h('button', { class: `fchip ${f === k ? 'on' : ''}`, 'aria-pressed': String(f === k), onclick: () => { L.recFilter[st] = k; draw(data); } }, label)) : null),
+        items.length ? h('div', { class: 'recgrid' }, items.map((x) => h('div', { class: `rec ${added.has(x.id) ? 'in' : ''}`, title: x.blurb },
+          h('div', { class: 'recpic' }, x.preview?.image ? h('img', { src: res(x.preview.image), alt: '', loading: 'lazy' }) : h('div', { class: 'ph' }, icon(st, 22)),
+            h('span', { class: 'why' }, x.why), x.preview?.video ? h('span', { class: 'pm' }, icon('play', 10)) : null),
+          h('div', { class: 'recrow' }, h('b', {}, x.title),
+            added.has(x.id) ? h('span', { class: 'iconbtn sm okbtn', 'aria-label': tr('已加入', 'Added') }, icon('check', 14))
+              : h('button', { class: 'iconbtn sm dark', 'aria-label': tr(`用在这一环：${x.title}`, `Use here: ${x.title}`), title: tr('用在这一环', 'Use here'), onclick: () => guard(async () => {
+                L.project = await api['lab:addIngredient'](p.id, { id: x.id, role: data.role });
+                if (['director', 'shots', 'camera', 'lighting', 'sound'].includes(st)) L.redoHint[st] = [L.redoHint[st], tr(`用上「${x.title}」`, `use "${x.title}"`)].filter(Boolean).join(tr('，', ', '));
+                window.renderLab(S);
+              }) }, icon('plus', 15)))))) : h('p', { class: 'muted small' }, tr('这一环暂时没有合适的', 'Nothing fits yet')));
+    };
+    const cached = L.recs[st];
+    if (cached && cached.sig === sig) draw(cached.data);
+    else {
+      draw(cached?.data || null);
+      api['lab:recommend'](p.id, { stage: st, limit: 20 }).then((data) => { L.recs[st] = { sig, data }; if (box.isConnected) draw(data); }).catch(() => S.put(box, null));
+    }
+    return box;
   }
 
   // ---------- filmstrip ----------
@@ -304,26 +422,27 @@
   // ---------- guide bot ----------
   async function sendChat(S, id, text, choice) {
     L.busy.agent = true;
+    L.busySince = Date.now();
+    L.trace = [];
     if (L.project && L.project.id === id) { L.project.chat.push({ role: 'user', text: choice || text }); window.renderLab(S).catch(() => {}); }
     try { await S.api['lab:chat'](id, { text, choice }); } catch (e) { S.toast(e.message, 'err'); }
     L.busy.agent = false;
     if (L.id === id) window.renderLab(S);
   }
-  const short = (t, n = 26) => { const x = String(t || '').split(/(?<=[。！？!?])/)[0]; return x.length > n ? x.slice(0, n) + '…' : x; };
 
-  /** One short line and up to three actions: the next step, judged from the project's state. */
+  /** The next step, judged from the project's state: what the folded bot says, with up to three actions. */
   function guide(S, p) {
     const { api, guard } = S;
     const run = (what, shots) => () => guard(async () => { await api['lab:generate'](p.id, { what, shots }); L.running = true; window.renderLab(S); });
     const last = [...(p.chat || [])].reverse().find((m) => m.role === 'agent');
     const isLast = last && last === p.chat[p.chat.length - 1];
-    if (L.busy.agent) return { say: tr('想一想…', 'Thinking…'), typing: true, mood: 'think', acts: [] };
+    if (L.busy.agent) { const r = [...L.trace].reverse().find((x) => x.status === 'running') || L.trace[L.trace.length - 1]; return { say: r ? `${stepName(r.step)}${r.detail ? ' · ' + r.detail : '…'}` : tr('想一想…', 'Thinking…'), typing: true, mood: 'think', acts: [] }; }
     if (L.running) {
       const done = Object.values(p.assets.clips).filter((c) => c.file).length;
       return { say: tr(`生成中 · ${done}/${p.plan?.shots.length || 0} 镜`, `Making · ${done}/${p.plan?.shots.length || 0}`), mood: 'think', acts: [] };
     }
     if (isLast && last.ask) return { mood: 'talk', say: last.ask.question, acts: last.ask.options.map((o) => ({ label: o.label, title: o.why, ic: 'check', fn: () => sendChat(S, p.id, o.label, o.label) })) };
-    if (isLast && last.proposals?.length) return { mood: 'talk', say: short(last.text), acts: last.proposals.slice(0, 2).map((pr, i) => ({ label: pr.label.length > 10 ? pr.label.slice(0, 10) + '…' : pr.label, title: `${pr.label} · ${est(pr.estimate)}`, ic: pr.what === 'keyframes' ? 'image' : pr.what === 'edit' ? 'edit' : 'play', dark: i === 0, fn: run(pr.what, pr.shots) })) };
+    if (isLast && last.proposals?.length) return { mood: 'talk', say: last.text, acts: last.proposals.slice(0, 2).map((pr, i) => ({ label: pr.label.length > 12 ? pr.label.slice(0, 12) + '…' : pr.label, title: `${pr.label} · ${est(pr.estimate)}`, ic: pr.what === 'keyframes' ? 'image' : pr.what === 'edit' ? 'edit' : 'play', dark: i === 0, fn: run(pr.what, pr.shots) })) };
     if (!p.ingredients?.length && !p.plan) return { say: tr('挑 1–3 个参考？', 'Pick 1–3 references?'), acts: [{ label: tr('去挑', 'Pick'), ic: 'plus', dark: true, fn: () => openPicker(S, p) }, { label: tr('直接排', 'Just plan'), ic: 'director', fn: () => sendChat(S, p.id, tr('开始规划', 'Start planning')) }] };
     if (!p.plan) return { say: tr('我来排分镜？', 'Shall I plan the shots?'), acts: [{ label: tr('开始', 'Start'), ic: 'director', dark: true, fn: () => sendChat(S, p.id, tr('开始规划', 'Start planning')) }] };
     const shots = p.plan.shots;
@@ -332,44 +451,195 @@
     const weak = shots.filter((s) => p.assets.clips[s.n]?.qa?.score != null && p.assets.clips[s.n].qa.score <= 3).map((s) => s.n);
     if (noKf.length === shots.length) return { say: tr('先看看关键帧？', 'Keyframes first?'), acts: [{ label: tr('出关键帧', 'Keyframes'), ic: 'image', dark: true, fn: run('keyframes') }, { label: tr('直接出片', 'Make film'), ic: 'generate', fn: run('all') }] };
     if (noClip.length) return { say: tr(`还差 ${noClip.length} 镜`, `${noClip.length} shots to go`), acts: [{ label: tr('生成镜头', 'Make clips'), ic: 'play', dark: true, fn: run('clips') }, { label: tr('出片', 'Make film'), ic: 'generate', fn: run('all') }] };
-    if (weak.length && !p.assets.final?.file) return { say: tr(`第 ${weak.join('、')} 镜不太对`, `Shots ${weak.join(', ')} look off`), acts: [{ label: tr('怎么改', 'How to fix'), ic: 'talk', dark: true, fn: () => sendChat(S, p.id, tr(`第 ${weak.join('、')} 镜质检分低，怎么改？`, `Shots ${weak.join(', ')} scored low; how to fix?`)) }, { label: tr('先合成', 'Cut anyway'), ic: 'edit', fn: run('all') }] };
+    if (weak.length && !p.assets.final?.file) return { say: tr(`第 ${weak.join('、')} 镜不太对`, `Shots ${weak.join(', ')} look off`), acts: [{ label: tr('怎么改', 'How to fix'), ic: 'talk', dark: true, fn: () => { L.chatOpen = true; sendChat(S, p.id, tr(`第 ${weak.join('、')} 镜质检分低，怎么改？`, `Shots ${weak.join(', ')} scored low; how to fix?`)); } }, { label: tr('先合成', 'Cut anyway'), ic: 'edit', fn: run('all') }] };
     if (!p.assets.final?.file) return { say: tr('镜头齐了，合成？', 'All shots ready. Cut?'), acts: [{ label: tr('合成', 'Cut'), ic: 'edit', dark: true, fn: run('all') }] };
     return { mood: 'done', say: tr('成片好了', 'Your film is ready'), acts: [{ label: tr('播放', 'Play'), ic: 'play', dark: true, fn: () => { const v = document.querySelector('.filmcard video'); if (v) { v.scrollIntoView({ behavior: 'smooth' }); v.play(); } } }, { label: tr('分支', 'Branch'), ic: 'branch', fn: () => guard(async () => { const c = await api['lab:fork'](p.id, ''); L.id = c.id; localStorage.setItem('sslab.lab', c.id); window.renderLab(S); }) }] };
   }
 
+  const STEP = { read: ['读配方', 'Recipe'], memory: ['我的偏好', 'My taste'], think: ['理解', 'Thinking'], director: ['导演', 'Director'], shots: ['分镜', 'Shots'], camera: ['运镜', 'Camera'], lighting: ['光效', 'Light'], sound: ['声音', 'Sound'] };
+  const stepName = (k) => tr(...(STEP[k] || [k, k]));
+  const secs = (ms) => (ms >= 60000 ? `${Math.floor(ms / 60000)}m${Math.round((ms % 60000) / 1000)}s` : `${Math.max(0, Math.round(ms / 1000))}s`);
+
+  /** The director's steps for one turn: done ✓, running (live timer), failed ✕. */
+  function traceRows(S, rows, live) {
+    const { h } = S;
+    return h('div', { class: 'trace' }, rows.map((r) => h('div', { class: `tr ${r.status}` },
+      h('span', { class: 'tdot' }, r.status === 'done' ? icon('check', 11) : r.status === 'failed' ? icon('x', 11) : null),
+      h('b', {}, stepName(r.step)),
+      h('span', { class: 'tdet', title: r.detail || '' }, r.detail || (r.status === 'running' ? '…' : '')),
+      h('small', { class: live && r.status === 'running' ? 'ttick' : '', 'data-t0': r.t0 || '' }, r.status === 'running' ? (live && r.t0 ? secs(Date.now() - r.t0) : '') : secs(r.ms || 0)))));
+  }
+
+  function planCard(S, p, full) {
+    const { h } = S;
+    const d = p.plan.director;
+    const shots = p.plan.shots;
+    const tot = Math.round(shots.reduce((a, s) => a + (+s.seconds || 0), 0));
+    const acts = d.acts || [];
+    return h('div', { class: `plancard ${full ? 'full' : ''}` },
+      h('div', { class: 'pchead' }, h('b', {}, d.title ? `《${d.title}》` : tr('规划', 'Plan')), h('small', {}, [`${tot}s`, `${shots.length} ${tr('镜', 'shots')}`, d.music?.bpm ? `${d.music.bpm} BPM` : ''].filter(Boolean).join(' · '))),
+      d.logline ? h('p', { class: 'logline' }, d.logline) : null,
+      acts.length ? h('div', { class: 'acts' }, acts.map((a, i) => h('span', { class: `act a${i % 4}`, style: `flex:${Math.max(1, a.seconds || 1)}`, title: a.purpose || '' }, `${a.name} ${Math.round(a.seconds || 0)}s`))) : null,
+      h('div', { class: 'pcfacts' },
+        d.mood_curve ? h('span', { title: tr('情绪曲线', 'Mood') }, icon('fx', 13), d.mood_curve) : null,
+        full && d.style_anchor ? h('span', { title: tr('风格', 'Look') }, icon('image', 13), d.style_anchor) : null,
+        full && d.music?.brief ? h('span', { title: 'BGM' }, icon('music', 13), d.music.brief) : null),
+      (d.characters || []).length || (d.settings || []).length ? h('div', { class: 'cast' },
+        (d.characters || []).map((c) => h('span', { class: 'who', title: `${c.name}：${c.look}` }, h('i', {}, String(c.name || '?').slice(0, 1)), full ? c.name : null)),
+        (d.settings || []).map((x) => h('span', { class: 'where', title: `${x.name}：${x.look}` }, icon('frame', 12), full ? x.name : null))) : null,
+      (p.ingredients || []).length ? h('div', { class: 'contrib' }, (p.ingredients || []).slice(0, 4).map((i) => h('span', { title: i.title },
+        i.preview?.image ? h('img', { src: res(i.preview.image), alt: '' }) : h('span', { class: 'phs' }), `${tr('借', 'borrows ')}${i.role}`))) : null,
+      d.notes ? h('details', { class: 'notes', open: !!full }, h('summary', {}, tr('配方怎么用的', 'How the recipe is used')), h('p', {}, d.notes)) : null,
+      full ? h('div', { class: 'shotlist' }, shots.map((s, i) => h('button', { class: 'srow', onclick: () => { L.shot = i; window.renderLab(S); } },
+        h('i', {}, String(s.n).padStart(2, '0')), h('span', { class: 'mono' }, `${s.seconds}s`), h('span', {}, s.shot_size || ''), h('span', { class: 'grow', title: s.what }, s.what),
+        h('span', { class: 'cw' }, camWord(s.camera)), s.dialogue ? icon('talk', 12) : null, s.sfx ? icon('fx', 12) : null))) : null);
+  }
+
+  function agentMsg(S, p, m, { latest, last, planned }) {
+    const { h, api, guard } = S;
+    const run = (what, shots) => () => guard(async () => { await api['lab:generate'](p.id, { what, shots }); L.running = true; window.renderLab(S); });
+    const rows = m.trace || [];
+    const total = rows.reduce((a, r) => a + (r.ms || 0), 0);
+    return h('div', { class: `amsg ${m.error ? 'err' : ''}` },
+      rows.length ? (latest ? traceRows(S, rows) : h('details', { class: 'tfold' }, h('summary', {}, icon('check', 11), tr(`${rows.length} 步 · ${secs(total)}`, `${rows.length} steps · ${secs(total)}`)), traceRows(S, rows))) : null,
+      m.text ? h('p', { class: 'atext' }, m.text) : null,
+      (m.done?.length || m.learned?.length) ? h('div', { class: 'chips' },
+        (m.done || []).map((x) => h('span', { class: 'c ok' }, icon('check', 11), x)),
+        (m.learned || []).map((l) => h('span', { class: `c ${l.state === '待定' ? 'maybe' : l.state === '已作废' ? 'gone' : 'keep'}`, title: tr('记进需求账本', 'Kept in the ledger') }, l.state === '待定' ? '?' : l.state === '已作废' ? '✕' : '+', ' ', l.text))) : null,
+      planned && p.plan ? planCard(S, p, false) : null,
+      last && m.ask ? h('div', { class: 'askcard' }, h('b', {}, m.ask.question), h('div', { class: 'opts' }, m.ask.options.map((o) => h('button', { class: 'opt', onclick: () => sendChat(S, p.id, o.label, o.label) }, h('b', {}, o.label), o.why ? h('small', {}, o.why) : null)))) : null,
+      last && m.proposals?.length ? h('div', { class: 'props' }, m.proposals.slice(0, 3).map((pr, i) => h('button', { class: `chipbtn ${i === 0 ? 'dark' : ''}`, disabled: L.running, title: pr.label, onclick: run(pr.what, pr.shots) },
+        icon(pr.what === 'keyframes' ? 'image' : pr.what === 'edit' ? 'edit' : pr.what === 'bgm' ? 'music' : 'play', 14), pr.label, est(pr.estimate) ? h('small', {}, est(pr.estimate)) : null))) : null);
+  }
+
+  function chatTab(S, p) {
+    const { h } = S;
+    const chat = (p.chat || []).slice(-24);
+    const agentIdx = chat.map((m, i) => (m.role === 'agent' ? i : -1)).filter((i) => i >= 0);
+    const lastAgent = agentIdx[agentIdx.length - 1];
+    const lastPlanned = [...agentIdx].reverse().find((i) => chat[i].planned);
+    const body = chat.map((m, i) => (m.role === 'user'
+      ? h('div', { class: 'umsg' }, m.text)
+      : agentMsg(S, p, m, { latest: i === lastAgent, last: i === chat.length - 1, planned: i === lastPlanned })));
+    if (L.busy.agent || Object.values(L.busy).some(Boolean)) body.push(h('div', { class: 'amsg live' }, L.trace.length ? traceRows(S, L.trace, true) : h('div', { class: 'typing3' }, h('i'), h('i'), h('i'))));
+    if (!body.length) body.push(h('div', { class: 'bpempty' }, h('span', { class: 'botmini', html: botSvg('idle', 40) }), h('p', {}, tr('说想拍的，我来排导演、分镜、运镜、光和声音', 'Say what to make; I plan direction, shots, camera, light and sound'))));
+    return body;
+  }
+
+  function memTab(S, p) {
+    const { h, api, guard } = S;
+    const ledger = (p.ledger || []);
+    const box = h('div', { class: 'memtab' },
+      h('small', { class: 'mlabel' }, tr('这个实验', 'This experiment')),
+      ledger.length ? ledger.map((l) => h('div', { class: `lrow ${l.state === '待定' ? 'maybe' : l.state === '已作废' ? 'gone' : 'keep'}` }, h('i'), h('span', {}, l.text))) : h('p', { class: 'muted small' }, tr('还没有', 'Nothing yet')),
+      h('small', { class: 'mlabel' }, tr('我的导演 · 跨实验', 'My director · across experiments')));
+    const pbox = h('div', { class: 'pbrief' }, h('div', { class: 'typing3' }, h('i'), h('i'), h('i')));
+    box.append(pbox, h('button', { class: 'chipbtn', onclick: () => window.openPersona(S) }, icon('lib', 14), tr('打开我的导演', 'Open my director')));
+    api['persona:get']().then((v) => {
+      S.put(pbox,
+        h('label', { class: 'ptoggle' }, h('span', {}, tr('越用越懂我', 'Learn from me')), (() => { const c = h('input', { type: 'checkbox' }); c.checked = v.enabled; c.addEventListener('change', () => guard(async () => { await api['persona:set']({ enabled: c.checked }); })); return c; })()),
+        v.taste.length ? h('div', { class: 'chips' }, v.taste.slice(0, 8).map((x) => h('span', { class: `c taste s${Math.ceil(x.strength * 3)}`, title: `×${x.n}` }, x.text))) : h('p', { class: 'muted small' }, tr('还在观察你的习惯', 'Still learning your habits')),
+        v.lessons.length ? h('div', { class: 'lessons' }, v.lessons.slice(0, 3).map((x) => h('div', {}, icon('fx', 12), x.text))) : null);
+    }).catch(() => S.put(pbox, null));
+    return box;
+  }
+
+  function botPanel(S, p) {
+    const { h } = S;
+    const g = guide(S, p);
+    const busy = L.busy.agent || Object.values(L.busy).some(Boolean);
+    const runRow = [...L.trace].reverse().find((x) => x.status === 'running');
+    const tab = L.tab || 'chat';
+    const input = h('input', { placeholder: tr('例如：第 3 镜换推镜', 'e.g. make shot 3 a push-in'), 'aria-label': tr('给导演', 'To the director') });
+    input.value = L.draft || '';
+    input.addEventListener('input', () => { L.draft = input.value; });
+    const send = () => { const t = input.value.trim(); if (!t || L.busy.agent) return; input.value = ''; L.draft = ''; L.tab = 'chat'; sendChat(S, p.id, t); };
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } });
+    const tabs = [['chat', 'talk', tr('对话', 'Chat')], ['plan', 'film', tr('计划', 'Plan')], ['mem', 'mem', tr('记住的', 'Memory')]];
+    const body = h('div', { class: 'bpbody', role: 'tabpanel' },
+      tab === 'chat' ? chatTab(S, p) : tab === 'plan' ? (p.plan ? planCard(S, p, true) : h('p', { class: 'muted small' }, tr('还没有规划', 'No plan yet'))) : memTab(S, p));
+    const panel = h('aside', { class: 'botpanel', 'aria-label': tr('导演', 'Director') },
+      h('header', { class: 'bphead' },
+        h('span', { class: `botface sm ${g.mood || 'idle'}`, html: botSvg(busy ? 'think' : g.mood) }),
+        h('div', { class: 'bpwho' }, h('b', {}, tr('导演', 'Director')),
+          h('small', { class: busy || L.running ? 'live' : '' }, busy ? h('span', {}, `${runRow ? stepName(runRow.step) : tr('想', 'Thinking')} · `, h('span', { class: 'ttick', 'data-t0': runRow?.t0 || L.busySince || '' }, '')) : g.say)),
+        h('div', { class: 'bptabs', role: 'tablist' }, tabs.map(([id, ic, label]) => h('button', { role: 'tab', 'aria-selected': String(tab === id), 'aria-label': label, title: label, class: tab === id ? 'on' : '', onclick: () => { L.tab = id; window.renderLab(S); } }, icon(ic, 17)))),
+        h('button', { class: 'iconbtn ghostbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.chatOpen = false; window.renderLab(S); } }, icon('min', 16))),
+      body,
+      h('footer', { class: 'bpfoot' }, h('label', { class: 'bpinput' }, input), h('button', { class: 'iconbtn dark', 'aria-label': tr('发送', 'Send'), disabled: L.busy.agent, onclick: send }, icon('send', 16))));
+    if (L.focusInput) { L.focusInput = false; setTimeout(() => input.focus(), 0); }
+    return panel;
+  }
+
   function bot(S, p) {
     const { h } = S;
+    document.body.classList.toggle('botopen', !!L.chatOpen);
+    if (L.chatOpen) return botPanel(S, p);
     const g = guide(S, p);
     const bubble = h('div', { class: 'bubble' },
       h('div', { class: `say ${g.typing ? 'typing' : ''}` }, g.say),
       g.acts.length ? h('div', { class: 'acts' }, g.acts.map((a) => h('button', { class: `chipbtn ${a.dark ? 'dark' : ''}`, title: a.title || '', onclick: a.fn }, icon(a.ic, 14), a.label))) : null);
     return h('div', { class: 'botdock' },
-      L.chatOpen ? chatPanel(S, p) : bubble,
-      h('button', { class: `botface ${g.mood || 'idle'}`, 'aria-label': tr('和导演助手说话', 'Talk to the director bot'), title: tr('点我说话', 'Talk to me'), html: botSvg(g.mood), onclick: () => { L.chatOpen = !L.chatOpen; window.renderLab(S); } }));
+      bubble,
+      h('button', { class: `botface ${g.mood || 'idle'}`, 'aria-label': tr('打开导演对话', 'Open the director'), title: tr('点我说话', 'Talk to me'), html: botSvg(g.mood), onclick: () => { L.chatOpen = true; L.focusInput = true; window.renderLab(S); } }));
   }
 
-  function chatPanel(S, p) {
-    const { h } = S;
-    const input = h('input', { placeholder: tr('直接说，例如：第 3 镜换推镜', 'e.g. make shot 3 a push-in'), 'aria-label': tr('给导演助手', 'To the bot') });
-    const send = () => { const t = input.value.trim(); if (!t || L.busy.agent) return; input.value = ''; sendChat(S, p.id, t); };
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } });
-    setTimeout(() => input.focus(), 0);
-    const kept = (p.ledger || []).filter((l) => l.state !== '已作废');
-    return h('div', { class: 'botchat' },
-      h('div', { class: 'log' },
-        (p.chat || []).slice(-14).map((m) => h('div', { class: `msg ${m.role === 'user' ? 'me' : 'ai'} ${m.error ? 'err' : ''}` }, m.text,
-          m.done?.length ? h('small', {}, icon('check', 11), m.done.join(' · ')) : null)),
-        L.busy.agent ? h('div', { class: 'msg ai typing' }, '…') : null),
-      kept.length ? h('details', { class: 'kept' }, h('summary', {}, icon('check', 12), tr(`记住 ${kept.length} 条`, `${kept.length} notes kept`)), kept.map((l) => h('div', { class: l.state === '待定' ? 'assumed' : '' }, l.text))) : null,
-      h('div', { class: 'row' }, input, h('button', { class: 'iconbtn dark', 'aria-label': tr('发送', 'Send'), onclick: send }, icon('send', 16))));
+  // ---------- 我的导演 (personal agent) ----------
+  window.openPersona = async function openPersona(S) {
+    const { h, api, guard } = S;
+    document.querySelector('dialog.persona')?.remove();
+    const dlg = h('dialog', { class: 'persona', 'aria-label': tr('我的导演', 'My director') });
+    const FEED_IC = { learn: 'check', up: 'check', pick: 'check', add: 'plus', qa: 'fx', film: 'film', reflect: 'redo' };
+    const draw = (v) => {
+      const list = (items, empty) => (items.length ? items.map((x) => h('div', { class: 'mrow' }, h('span', { class: 'grow' }, x.text),
+        h('span', { class: 'bar', title: `×${x.n}` }, h('span', { style: `width:${Math.round(x.strength * 100)}%` })), h('small', {}, `×${x.n}`),
+        h('button', { class: 'iconbtn sm ghostbtn', 'aria-label': tr(`忘掉：${x.text}`, `Forget: ${x.text}`), onclick: () => guard(async () => draw(await api['persona:forget'](x.id))) }, icon('x', 12)))) : h('p', { class: 'muted small' }, empty));
+      const toggle = h('input', { type: 'checkbox' });
+      toggle.checked = v.enabled;
+      toggle.addEventListener('change', () => guard(async () => draw(await api['persona:set']({ enabled: toggle.checked }))));
+      S.put(dlg,
+        h('section', { class: 'pside' },
+          h('span', { class: 'botface big done', html: botSvg('done', 58) }),
+          h('h2', {}, tr('我的导演', 'My director')),
+          h('div', { class: 'pstats' }, [[v.stats.experiments || 0, tr('实验', 'runs')], [v.stats.learned || 0, tr('学到', 'learned')], [v.stats.films || 0, tr('成片', 'films')]].map(([n, l]) => h('div', {}, h('b', {}, String(n)), h('small', {}, l)))),
+          h('div', { class: 'grow' }),
+          h('label', { class: 'ptoggle dark' }, h('span', {}, tr('越用越懂我', 'Learn from me')), toggle),
+          h('button', { class: 'pbtn', disabled: v.reflecting, onclick: () => guard(async () => { draw({ ...v, reflecting: true }); draw(await api['persona:reflect']()); }) }, icon('redo', 14), v.reflecting ? tr('整理中…', 'Tidying…') : tr('现在整理', 'Tidy now')),
+          h('button', { class: 'pbtn ghost', onclick: () => confirm(tr('全部忘掉？', 'Forget everything?')) && guard(async () => draw(await api['persona:forget']('all'))) }, tr('全部忘掉', 'Forget all'))),
+        h('section', { class: 'pmid' },
+          h('div', { class: 'pcard' }, h('div', { class: 'phead' }, icon('talk', 16), h('b', {}, tr('口味', 'Taste'))), list(v.taste, tr('多做几个实验，我会记住你反复要求的', 'Make a few films; I keep what you ask for repeatedly'))),
+          h('div', { class: 'pcard' }, h('div', { class: 'phead' }, icon('fx', 16), h('b', {}, tr('经验', 'Lessons')), h('small', { class: 'muted' }, tr('从生成结果里学', 'from results'))), list(v.lessons, tr('还没有踩过坑', 'No lessons yet'))),
+          v.skills.length ? h('div', { class: 'pcard' }, h('div', { class: 'phead' }, icon('lib', 16), h('b', {}, tr('常用技能', 'Go-to skills'))), h('div', { class: 'chips' }, v.skills.map((x) => h('span', { class: 'c keep' }, `${x.title} ×${x.n}`)))) : null),
+        h('section', { class: 'pfeed' }, h('div', { class: 'row' }, h('b', {}, tr('刚学到', 'Recently')), h('div', { class: 'grow' }), h('button', { class: 'iconbtn sm ghostbtn', 'aria-label': tr('关闭', 'Close'), onclick: () => dlg.close() }, icon('x', 15))),
+          v.feed.length ? v.feed.slice(0, 14).map((f) => h('div', { class: 'frow' }, h('span', { class: 'fic' }, icon(FEED_IC[f.icon] || 'check', 13)), h('span', {}, f.text, h('small', {}, ago(f.at))))) : h('p', { class: 'muted small' }, tr('还没有', 'Nothing yet'))));
+    };
+    dlg.addEventListener('close', () => dlg.remove());
+    document.body.append(dlg);
+    dlg.showModal();
+    draw(await api['persona:get']());
+    window.personaRefresh = async () => { if (dlg.isConnected) draw(await api['persona:get']()); };
+  };
+  function ago(iso) {
+    const m = (Date.now() - Date.parse(iso)) / 60000;
+    if (m < 2) return tr('刚刚', 'just now');
+    if (m < 60) return tr(`${Math.round(m)} 分钟前`, `${Math.round(m)} min ago`);
+    if (m < 1440) return tr(`${Math.round(m / 60)} 小时前`, `${Math.round(m / 60)} h ago`);
+    return tr(`${Math.round(m / 1440)} 天前`, `${Math.round(m / 1440)} d ago`);
   }
 
   // Live updates from the main process.
   window.labOnEvent = function (S, e) {
     if (e.type !== 'lab' || e.id !== L.id || S.state.page !== 'lab') return;
     if (e.stage === 'job') { L.running = false; if (e.status === 'failed') S.toast(e.error || 'failed', 'err'); }
+    if (e.stage === 'trace') {
+      const row = L.trace.find((r) => r.step === e.step);
+      if (row) Object.assign(row, { status: e.status, detail: e.detail || row.detail, ms: e.ms });
+      else L.trace.push({ step: e.step, status: e.status, detail: e.detail, ms: e.ms, t0: Date.now() });
+    }
     const a = document.activeElement;
-    if (a && a.closest && a.closest('.lab2') && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) {
+    if (a && a.closest && a.closest('.lab2, .botpanel') && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) {
+      // Don't yank the field the user is typing in; refresh only the live parts.
+      if (e.stage === 'trace') return refreshLive(S);
       if (!L.deferred) {
         L.deferred = true;
         a.addEventListener('blur', () => { L.deferred = false; setTimeout(() => window.renderLab(S).catch(() => {}), 50); }, { once: true });
@@ -377,16 +647,28 @@
       return;
     }
     const now = Date.now();
-    if (now - L.lastEvent < 800 && e.stage !== 'job') return;
+    if (now - L.lastEvent < 800 && e.stage !== 'job' && e.stage !== 'trace') return;
     L.lastEvent = now;
     window.renderLab(S).catch(() => {});
   };
+  // Swap just the live trace in the open drawer, keeping the input as it is.
+  function refreshLive(S) {
+    const live = document.querySelector('.botpanel .amsg.live');
+    if (live) S.put(live, traceRows(S, L.trace, true));
+  }
+  // Running timers tick without a re-render.
+  setInterval(() => {
+    document.querySelectorAll('.ttick[data-t0]').forEach((el) => { const t0 = Number(el.dataset.t0); if (t0) el.textContent = secs(Date.now() - t0); });
+  }, 500);
+  window.personaOnEvent = () => { if (window.personaRefresh) window.personaRefresh().catch(() => {}); };
 
   // From the home page: a new experiment with this brief, straight into the Lab.
   window.labStart = async function (S, brief) {
     const p = await S.api['lab:create']({ brief, duration: S.state.labDuration || 60, ratio: S.state.labRatio || '16:9', ingredients: (S.state.labPending || []).map((x) => x.id) });
     S.state.labPending = [];
     L.id = p.id;
+    L.chatOpen = true;
+    L.tab = 'chat';
     localStorage.setItem('sslab.lab', p.id);
     S.setPage('lab');
     sendChat(S, p.id, brief);

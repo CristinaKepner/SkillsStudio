@@ -12,7 +12,7 @@ Every entry in `resources/catalog.json` is an installable skill that helps an ag
 | `title`, `blurb`, `labels`, `level` | `scripts/library/classify.mjs` |
 | `preview.image`, `preview.video`, `preview.ratio` | `scripts/library/previews.mjs`, copied as `resources/previews/<id>.{jpg,mp4}` |
 
-`labels` use the fixed vocabulary in `scripts/library/taxonomy.mjs`: `use` (广告, 短剧, MV, …), `craft` (运镜, 光效, 转场, 声音, …), `look`, `pipe` (文生视频, 首尾帧, 多参考, …) and `stage`. `stage` names the Lab station a skill serves (director, shots, camera, lighting, sound, generate, edit); the Lab's planner and agent use it to offer skills per station. The library page builds its facet filters from the same vocabulary.
+`labels` use the fixed vocabulary in `src/main/lab/taxonomy.mjs` (re-exported for the scripts by `scripts/library/taxonomy.mjs`; the app also uses it to file the user's own skills): `use` (广告, 短剧, MV, …), `craft` (运镜, 光效, 转场, 声音, …), `look`, `pipe` (文生视频, 首尾帧, 多参考, …) and `stage`. `stage` names the Lab station a skill serves (director, shots, camera, lighting, sound, generate, edit); the Lab's planner and agent use it to offer skills per station. The library page builds its facet filters from the same vocabulary.
 
 ## Pipeline
 
@@ -53,8 +53,15 @@ Third-party material: no source media, creator names, handles or verbatim prompt
 | `plan.mjs` | one call drafts the whole plan from the brief, the requirement ledger and the recipe (each item with the role it lends: 结构, 运镜, 光效, 声音, 风格, …); a station can be re-planned alone |
 | `agent.mjs` | one turn of the director agent: classifies the user's message (refine, constraint, local change, change of direction, …), updates the ledger, applies free planning edits, and proposes paid generation as buttons with a size estimate |
 | `produce.mjs` | reference images → keyframes → clips (Seedance 2.5, first frame = keyframe, `generate_audio` for dialogue and SFX, no music) → BGM (music-only Seedance clips, crossfaded) → ffmpeg edit (normalise, trim, cut/dissolve, BGM ducked under the clips' sound, loudness −16 LUFS) |
-| `ipc.mjs` | the `lab:*` calls |
+| `recommend.mjs` | per station: one observation about the plan (`insights`) and library skills ranked for that station (`recommend`), each with a reason; no model call |
+| `mine.mjs` | My skills: import (folder, SKILL.md, zip), offline keyword labels, model labels (`sslab-labels.json` next to the skill; `by: user` pins them), catalog entries with `path: "mine:<name>"` |
+| `persona.mjs` | 我的导演, the personal agent: signals → observations → memory (taste, lessons, go-to skills) in `<workspace>/agent/persona.json` |
+| `ipc.mjs` | the `lab:*` and `persona:*` calls; streams `trace` events (one per step of a turn) that the drawer shows and the agent's message keeps |
 
 Stations and invalidation: re-planning a station marks the ones after it stale and drops the generated media they make obsolete (a camera change remakes keyframes and clips; a sound change remakes clips and BGM; editing one shot remakes only that shot).
 
 Providers: `settings.provider` is `gateway` (an OpenAI-compatible gateway such as MossHub), `anthropic`, `openai` or `gemini`. `llm.mjs` translates Anthropic-shaped requests for the last three, so reverse engineering, distilling and the Lab work with any of them; the X scout needs Anthropic. Generation always goes through `settings.mediaBaseURL` with the media keys (or the main key when the provider is `gateway`, whose chat calls also go to that address).
+
+## My director (personal agent)
+
+Signals come only from the Lab: ledger items the user puts in force, answers to the agent's questions, skills added to a recipe, clip QA issues, refused first frames, finished films. A signal is first an observation. It becomes memory when it shows up in a second experiment (evidence counts experiments, not mentions), or when reflection keeps it. Reflection runs every 8 turns and after a film: the chat model rewrites taste (≤ 12) and lessons (≤ 8) from the observations, merging and generalising, and drops one-off details. Weight halves every 30 days without a new sighting. Forgotten items are remembered as forgotten and never relearned. The digest (taste, lessons, go-to skills) goes into the agent's and the planner's prompts, marked as overridable by the current brief, and recommendations rank go-to skills and taste matches higher.
