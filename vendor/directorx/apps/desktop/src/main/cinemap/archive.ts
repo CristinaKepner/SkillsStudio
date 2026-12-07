@@ -1,6 +1,7 @@
 import { existsSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { archiveEntry, readArchiveManifest, readRawCatalog } from "./raw-catalog";
+import { matchesOriginalModels, matchesOriginalTemplate } from "./raw-fingerprint";
 import { legacyWorkerCode, missingConverter } from "./legacy-runtime";
 import { getBundledEntry, readBundledCatalog } from "./bundled";
 import type { CinemapCatalog } from "../../shared/cinemap";
@@ -23,7 +24,8 @@ export function readCinemapCatalog(path: string | null): CinemapCatalog {
     if (isRawArchive(root)) {
       const catalog = readRawCatalog(root);
       if (catalog.error || legacyWorkerCode()) return catalog;
-      return { ...catalog, entries: catalog.entries.map(entry => entry.importable
+      const originalModels = matchesOriginalModels(root);
+      return { ...catalog, entries: catalog.entries.map(entry => entry.importable && !(originalModels && matchesOriginalTemplate(root, entry.id))
         ? { ...entry, importable: false, reason: missingConverter } : entry) };
     }
     if (!existsSync(join(root, "index.json"))) throw new Error("index.json missing");

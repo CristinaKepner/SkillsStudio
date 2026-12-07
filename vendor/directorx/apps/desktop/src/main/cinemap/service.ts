@@ -1,4 +1,5 @@
 import { isRawArchive, localArchiveEntry } from "./archive";
+import { matchesOriginalModels, matchesOriginalTemplate } from "./raw-fingerprint";
 import { legacyWorkerCode, missingConverter } from "./legacy-runtime";
 import { cloudSceneEntries } from "./scene-packages";
 import { Worker } from "node:worker_threads";
@@ -79,10 +80,14 @@ async function perform(core: Core, request: CinemapImportRequest & { commandId: 
   if (!entry) throw new Error("scene-package-template-not-found");
   if (!entry.importable) throw new Error(entry.reason ?? "cinemap-unavailable");
   const raw = !bundled && !cloud && isRawArchive(options.archiveRoot);
+  const cloudFallback = raw && !legacyWorkerCode();
+  if (cloudFallback && (!cloudSceneEntries.some(row => row.id === request.templateId) ||
+      !matchesOriginalTemplate(options.archiveRoot, request.templateId) || !matchesOriginalModels(options.archiveRoot)))
+    throw new Error(missingConverter);
   active.add(core);
   try {
-    const prepared = await convert({ cloud: !!cloud, archiveRoot: options.archiveRoot, ...(bundled ? { bundleRoot: options.bundledRoot } : {}),
-      templateId: request.templateId, geometryRoot: core.stageMeshes.root, sceneId: request.commandId }, options, raw);
+    const prepared = await convert({ cloud: !!cloud || cloudFallback, archiveRoot: options.archiveRoot, ...(bundled ? { bundleRoot: options.bundledRoot } : {}),
+      templateId: request.templateId, geometryRoot: core.stageMeshes.root, sceneId: request.commandId }, options, raw && !cloudFallback);
     if (options.isCurrent && !options.isCurrent()) throw new DxError("state.stale", { reason: "cinemap-project-changed" });
     const result = await core.dispatchStageService({ protocol: PROTOCOL, projectId: before.projectId, branchId: before.branchId, expectedHead: before.head,
       commandId: request.commandId, operation: "previs.apply", payload: { nodeId: request.nodeId, sceneId: request.sceneId,

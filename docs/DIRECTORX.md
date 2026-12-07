@@ -4,7 +4,13 @@
 
 ## 场景模板
 
-在「场景库 → 内置场景」可以导入教室、开放办公区、会议室、客厅、卧室、咖啡馆、上海和美国小镇。首次导入从同一个私有 OSS 下载对应模板，之后可复用本机缓存。每个模板会新建一个场次，里面的道具可以分别选择和移动。「空白地形」随应用提供，首次启动即可离线使用。
+在「场景库 → 内置场景」可以导入 19 个完整场景，包括 6 个室内、4 个城市和 9 个自然地形。首次导入从同一个私有 OSS 下载对应模板，之后可复用本机缓存。每个模板会新建一个场次，里面的道具可以分别选择和移动。「空白地形」随应用提供，首次启动即可离线使用。地形绘制仍使用原有的 234 份本机预制网格和伴生植被配方。
+
+本地归档也支持已转换的场景包。选择含 `index.json` 的文件夹即可导入。
+
+旧版归档请先解压，在「场景库 → 本地归档 → 选择归档目录」选择含 `catalog/templates.json` 的文件夹。2026-11-10 的归档有 163 张资料卡，当前转换器可导入其中 19 项。关闭「仅可导入」可查看其余 144 张卡片及各自的限制。
+
+旧归档优先使用本机已安装且通过校验的 DirectorX 转换器。在 macOS 会检查桌面、应用程序目录和用户应用程序目录。也可以通过 `DIRECTORX_LEGACY_APP` 指定原版应用的位置。缺少兼容转换器时，程序会核验本地清单、配方、地形、布局和模型。与已发布模板完全匹配的归档可以使用云端转换结果，修改过的输入需要本机转换器。
 
 ## 云资产
 
@@ -18,7 +24,7 @@
 python3 scripts/directorx-assets/keychain.py
 ```
 
-Windows、Linux 或短期 STS 会话可在启动程序的环境中设置 `DIRECTORX_OSS_ACCESS_KEY_ID`、`DIRECTORX_OSS_ACCESS_KEY_SECRET`，用 STS 时还需 `DIRECTORX_OSS_SESSION_TOKEN`。部署给其他人时，给客户端配置 `oss:GetObject` 读取权限。模型只接收搜索结果及工具回执。
+Windows、Linux 或短期 STS 会话可在启动程序的环境中设置 `DIRECTORX_OSS_ACCESS_KEY_ID`、`DIRECTORX_OSS_ACCESS_KEY_SECRET`，用 STS 时还需 `DIRECTORX_OSS_SESSION_TOKEN`。部署给其他人时，给客户端配置 `oss:GetObject` 读取权限。OSS 凭据由本机后端读取。Agent 用资产 ID 操作，发送预演或参考画面给对话模型前会请求确认。
 
 ## 应用与 Agent
 
@@ -45,6 +51,13 @@ python3 scripts/directorx-assets/prepare.py "<采集资料目录>" "<发布目�
 python3 scripts/directorx-assets/publish.py "<发布目录>"
 ```
 
-完整场景模板使用同一发布前缀的 `scene-packages/`。从包含 `index.json` 的 DirectorX 规范化场景目录复现、校验并发布预设，可运行 `python3 scripts/directorx-assets/scene_packages.py "<规范化场景目录>" --publish`。全部模型可用 `node scripts/directorx-assets/verify-models.mjs "<发布目录>"` 验证。
+完整场景模板位于同一发布前缀的 `scene-packages/`。从原版 DirectorX 随附的 8 个场景和解压后的旧归档生成同一套发布数据：
+
+```sh
+node scripts/directorx-assets/prepare-legacy-scenes.mjs "<旧归档目录>" "<新增模板输出目录>"
+python3 scripts/directorx-assets/scene_packages.py "<原版规范化场景目录>" --legacy-library "<新增模板输出目录>" --publish
+```
+
+全部单体模型可用 `node scripts/directorx-assets/verify-models.mjs "<发布目录>"` 验证。
 
 发布脚本按内容去重，先写资产，再写并回读目录索引。再次执行会核对已有对象。发布新版本时使用新前缀，并同步更新读取端固定的索引校验值。

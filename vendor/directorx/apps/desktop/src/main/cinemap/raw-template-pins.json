@@ -1,0 +1,24 @@
+{
+  "common": "582e1b9ff8e02af4835d75a5bf2e9964d9d2f220016be9a2a856a87c15722f53",
+  "templates": {
+    "city_american_small_town": "a8aa1332f1fecc13adb34eaca33c88eada4df4edec14fb172a406c56f06cb472",
+    "city_base": "941fc5d6cb2219c12fc3809beae1c47c9c9a2b856381b135cafa748b9a69a343",
+    "city_roman_city": "e54b6c63c475d3096d4f40cd7a8c76eb2f59194e6fd58bcebefddb516d57eb18",
+    "city_shanghai": "252cb892e1080e198d44d6bf37cd2e917622a972e3093201cbaa6f903fe41da4",
+    "city_tokyo_shitamachi": "eea87a90f7ac7d9d354904f0eb9ae56da29933804e3393961d39fe7468aff66b",
+    "coast": "9995fed9a854ee655cccb942dd1366474419faa72bfa7f8607387bb50fa3ffd2",
+    "desert_oasis": "29eeacac2c263430bb0702d2e67d04d80f025f694b8735050ec76956be8be9c4",
+    "farm_plain": "9a71ca67309da3d41c0c5f8e1f9bf62114294cc54f63dbf95c6c4d284bba65ac",
+    "in_room_bedroom": "0ca61a56f9a38d9bec9906f982a1735d0f544e3bcde8b89592d67b97d0f29a6f",
+    "in_room_cafe": "5c1027bfc1b1494efa262888e0d9d57d13e6724ddd286637e4f7ef19aa5443f7",
+    "in_room_classroom": "e40a229c0343d510ad1f571cdc895fcfeae6070e391ab80caf22d23f2a054518",
+    "in_room_living": "45a6f739f89458f2d6416b948068716d8f355fcae18c8b39182d6a23187150d1",
+    "in_room_meeting": "569a48f9f12f1d3b0c9295ad4ef22b2e8daf908f6e0715abc03b9fddda10e69b",
+    "in_room_office": "7c3aa5d6abb025d2574e36a1327f5995ad6836c7a41368e66bc50d9a2689f7c7",
+    "lake_island": "5a175aac6dfec33a104c83fef0b90675c36fa4e9e0d84b781b5b5e342b01d6ff",
+    "meadow": "89a770357df14fe7aeac133e365440abbcae3265ef317feb3dce06d8af7c796d",
+    "river_valley": "b958d3f34378603ac0f71bd8c252c6c89c64db5107c6bba72fe5dcb93c526efe",
+    "rural_terraced_valley": "0846c7908f548a44ed73c66803ef4d6dc1508f9cd550d8d8804d708c2d8e0e37",
+    "snow_foothills": "09dd810a72535ff9b78baf3bbbcf4269138333d3d2ee09cde223a8f76f10ac58"
+  }
+}
