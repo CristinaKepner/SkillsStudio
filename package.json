@@ -1,7 +1,7 @@
 {
   "name": "skillslab-studio",
   "productName": "SkillsLab Studio",
-  "version": "0.4.0-beta.5",
+  "version": "0.4.0-beta.6",
   "description": "Find AI-video techniques, reverse-engineer them into template cards, distil them into installable skills with generated previews, and combine videos and skills in a Lab that plans and generates films with dialogue, SFX and music.",
   "main": "src/main/main.mjs",
   "type": "module",
@@ -83,13 +83,37 @@
       "target": [
         "AppImage"
       ],
-      "category": "Development"
+      "category": "Development",
+      "icon": "build/icon.png"
     },
     "win": {
       "target": [
-        "nsis"
-      ]
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
     },
-    "artifactName": "SkillsLab-Studio-${version}-${arch}.${ext}"
+    "artifactName": "SkillsLab-Studio-${version}-${arch}.${ext}",
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SkillsLab Studio",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "SkillsLab-Studio-${version}-setup-${arch}.${ext}"
+    }
   }
 }

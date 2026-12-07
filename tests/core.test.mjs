@@ -164,7 +164,7 @@ test('skill folder, path safety and zip', () => {
   assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'provenance.json'))).version, 2);
   const zip = zipDir(dir, path.join(root, 'out.zip'));
   try {
-    const listing = execFileSync('python3', ['-c', 'import sys,zipfile;z=zipfile.ZipFile(sys.argv[1]);print(z.testzip());print("\\n".join(z.namelist()))', zip]).toString();
+    const listing = execFileSync(process.platform === 'win32' ? 'python' : 'python3', ['-c', 'import sys,zipfile;z=zipfile.ZipFile(sys.argv[1]);print(z.testzip());print("\\n".join(z.namelist()))', zip]).toString();
     assert.ok(listing.startsWith('None'));
     assert.ok(listing.includes('portal-push/SKILL.md'));
     assert.ok(listing.includes('portal-push/references/sources.md'));

@@ -34,14 +34,16 @@ Pipeline and storage: [docs/SKILL_LIBRARY.md](docs/SKILL_LIBRARY.md).
 
 ## Install
 
-1. Download the `.dmg` for your chip from [Releases](../../releases/latest) and drag the app to Applications. The build is not notarised yet, so run this once:
+1. Download from [Releases](../../releases/latest).
+   - **macOS**: the `.dmg` for your chip; drag the app to Applications. The build is not notarised yet, so run this once:
 
-   ```sh
-   xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
-   ```
+     ```sh
+     xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
+     ```
+   - **Windows 10/11 (x64)**: `SkillsLab-Studio-<version>-setup-x64.exe` installs for your user only, no admin needed. It is not signed yet, so SmartScreen asks once: **More info → Run anyway**. The `…-x64.zip` is the same app without an installer. Windows on ARM runs it under emulation.
 
 2. Open it, pick a model provider (MossHub, Anthropic, OpenAI-compatible or Gemini) and paste a key; it is stored in the system keychain. With a model gateway such as MossHub, enter its /v1 address once under Settings → Generation and the same key also drives image, video and sound generation in the Lab; with another provider add a gateway key there. X scouting needs Anthropic. `ant auth login` or `ANTHROPIC_API_KEY` work too. For segment screening, add an OpenAI-compatible endpoint that accepts video (Settings → Segment screening); without one, videos are analysed whole.
-3. Optional: `brew install yt-dlp` for YouTube and Bilibili links. ffmpeg ships with the app.
+3. Optional: yt-dlp for YouTube and Bilibili links (`brew install yt-dlp` on macOS, `winget install yt-dlp` on Windows). ffmpeg ships with the app.
 
 From source, on any platform: `git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm start`.
 

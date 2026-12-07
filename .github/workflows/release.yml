@@ -1,4 +1,4 @@
-name: Build macOS app
+name: Build apps
 
 on:
   workflow_dispatch:
@@ -93,20 +93,86 @@ jobs:
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
-          name: mac-${{ matrix.arch }}
+          name: app-mac-${{ matrix.arch }}
           path: |
             dist/*.dmg
             dist/*.zip
 
+  # Windows x64: an NSIS installer (per user, no admin) and a portable zip. ffmpeg-static ships
+  # a Windows x64 build; Windows on ARM runs it under emulation.
+  build-win:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - name: ffmpeg for win32-x64
+        run: |
+          FF=node_modules/ffmpeg-static/ffmpeg.exe
+          [ -f "$FF" ] || npm_config_arch=x64 node node_modules/ffmpeg-static/install.js
+          size=$(stat -c%s "$FF"); echo "ffmpeg.exe is $size bytes"
+          [ "$size" -gt 30000000 ] || { echo "::error::ffmpeg download looks truncated"; exit 1; }
+          "$FF" -hide_banner -version | head -1
+      # Unsigned: Windows SmartScreen asks once ("More info" → "Run anyway"). Add WIN_CSC_LINK /
+      # WIN_CSC_KEY_PASSWORD as repository secrets to sign it.
+      - name: Build
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: |
+          [ -n "$WIN_CSC_LINK" ] || unset WIN_CSC_LINK WIN_CSC_KEY_PASSWORD
+          unset CSC_LINK CSC_KEY_PASSWORD
+          CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --win --x64 --publish never
+      - name: Inspect the bundle
+        run: |
+          ls -la dist
+          APP="dist/win-unpacked"
+          test -f "$APP/SkillsLab Studio.exe"
+          test -f "$APP/resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg.exe"
+          ls dist/*setup*.exe dist/*.zip
+      # Run the packaged app's self test: the scout driver on a local fixture page and the media
+      # pipeline with the bundled ffmpeg. Results are read from report.json, not stdout.
+      - name: Self test the packaged app
+        timeout-minutes: 8
+        run: |
+          # Native programs get Windows paths, not Git Bash ones.
+          APP="$(cygpath -w "$PWD/dist/win-unpacked")"
+          FF="$APP\\resources\\app.asar.unpacked\\node_modules\\ffmpeg-static\\ffmpeg.exe"
+          OUT="$RUNNER_TEMP\\selftest"
+          "$FF" -hide_banner -loglevel error -f lavfi -i testsrc=duration=4:size=640x360:rate=25 -f lavfi -i testsrc2=duration=4:size=640x360:rate=25 -filter_complex "[0:v][1:v]concat=n=2:v=1[v]" -map "[v]" -pix_fmt yuv420p "$RUNNER_TEMP/clip.mp4"
+          SKILLSLAB_SELFTEST="$(cygpath -w "$PWD/tests/electron-selftest.mjs")" \
+          SELFTEST_PHASES=driver,media SELFTEST_OUT="$OUT" SELFTEST_VIDEO="$RUNNER_TEMP/clip.mp4" SELFTEST_FFMPEG="$FF" \
+          SKILLSLAB_USER_DATA="$RUNNER_TEMP/sslab-ud" \
+          "$APP\\SkillsLab Studio.exe" || true
+          node -e "const r=require(process.argv[1]);const p=Object.entries(r.phases||{});for(const[k,v]of p)console.log(k,v.ok?'OK':'FAILED',v.ms+'ms',v.ok?'':v.error);if(p.length<2||p.some(([,v])=>!v.ok))process.exit(1)" "$OUT\\report.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selftest-win-x64
+          path: ${{ runner.temp }}/selftest
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-win-x64
+          path: |
+            dist/*setup*.exe
+            dist/*.zip
+
   release:
-    needs: build
+    needs: [build, build-win]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          pattern: mac-*
+          pattern: app-*
           path: out
           merge-multiple: true
       - run: ls -la out

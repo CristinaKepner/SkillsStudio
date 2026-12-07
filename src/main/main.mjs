@@ -101,6 +101,8 @@ function createWindow() {
     title: 'SkillsLab Studio',
     backgroundColor: '#0f1115',
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
+    // Windows/Linux: keep the native menu (Alt shows it) out of the way of the app's own top bar.
+    autoHideMenuBar: process.platform !== 'darwin',
     webPreferences: {
       preload: path.join(HERE, '..', 'preload', 'preload.cjs'),
       contextIsolation: true,

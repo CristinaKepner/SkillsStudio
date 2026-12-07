@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Draw build/icon.png (1024×1024 RGBA) without any image library: analytic shapes, 3×
-// supersampling, zlib-deflated PNG. electron-builder turns it into .icns and .ico.
+// Draw build/icon.png (1024×1024 RGBA) without any image library: analytic shapes, 4×
+// supersampling, zlib-deflated PNG. electron-builder turns it into .icns. With no arguments it
+// also writes build/icon.ico for Windows, each size drawn at that size so small ones stay crisp.
 //   node scripts/make-icon.mjs [out.png] [size]
 
 import fs from 'node:fs';
@@ -125,6 +126,32 @@ function crc32(buf) {
   return (c ^ 0xffffffff) >>> 0;
 }
 
+/** Windows icon: a directory of PNG images (Vista and later read PNG entries). */
+function ico(sizes) {
+  const imgs = sizes.map((n) => png(render(n), n));
+  const head = Buffer.alloc(6 + 16 * sizes.length);
+  head.writeUInt16LE(0, 0);
+  head.writeUInt16LE(1, 2);
+  head.writeUInt16LE(sizes.length, 4);
+  let off = head.length;
+  sizes.forEach((n, i) => {
+    const e = 6 + 16 * i;
+    head[e] = n >= 256 ? 0 : n;
+    head[e + 1] = n >= 256 ? 0 : n;
+    head.writeUInt16LE(1, e + 4); // planes
+    head.writeUInt16LE(32, e + 6); // bits per pixel
+    head.writeUInt32LE(imgs[i].length, e + 8);
+    head.writeUInt32LE(off, e + 12);
+    off += imgs[i].length;
+  });
+  return Buffer.concat([head, ...imgs]);
+}
+
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, png(render(SIZE), SIZE));
 console.log(`${OUT} ${SIZE}x${SIZE}`);
+if (!process.argv[2]) {
+  const icoOut = path.join(path.dirname(OUT), 'icon.ico');
+  fs.writeFileSync(icoOut, ico([16, 20, 24, 32, 40, 48, 64, 128, 256]));
+  console.log(icoOut);
+}

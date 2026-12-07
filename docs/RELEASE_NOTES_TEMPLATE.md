@@ -1,7 +1,9 @@
-Download the `.dmg` for your chip. The build is unsigned, so run this once after moving it to Applications:
+**macOS**: download the `.dmg` for your chip. The build is unsigned, so run this once after moving it to Applications:
 
 ```sh
 xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
 ```
 
-Then install ffmpeg (`brew install ffmpeg`), add your Anthropic API key in Settings, and log in to X once in the scout window.
+**Windows 10/11 (x64)**: run `SkillsLab-Studio-…-setup-x64.exe` (installs for your user, no admin). It is unsigned, so SmartScreen asks once: **More info → Run anyway**. The `-x64.zip` is the portable version.
+
+Then pick a model provider in Settings and paste a key. ffmpeg ships with the app; yt-dlp is optional (YouTube and Bilibili links).

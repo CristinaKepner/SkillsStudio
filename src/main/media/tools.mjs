@@ -1,5 +1,6 @@
 // Locate ffmpeg and yt-dlp. GUI apps on macOS do not inherit the shell PATH, so look in the
-// Homebrew and MacPorts locations too. The bundled ffmpeg-static binary is the fallback.
+// Homebrew and MacPorts locations too (and the winget/Scoop/Chocolatey ones on Windows, where
+// names carry .exe). The bundled ffmpeg-static binary is the fallback.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,16 +9,25 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 
-const EXTRA_DIRS = ['/opt/homebrew/bin', '/usr/local/bin', '/opt/local/bin', '/usr/bin', `${process.env.HOME || ''}/.local/bin`];
+const WIN = process.platform === 'win32';
+const env = process.env;
+// Where package managers put tools when the app is not started from a shell: Homebrew/MacPorts
+// on macOS; winget, Scoop and Chocolatey on Windows.
+const EXTRA_DIRS = WIN
+  ? [env.LOCALAPPDATA && path.join(env.LOCALAPPDATA, 'Microsoft', 'WinGet', 'Links'), env.USERPROFILE && path.join(env.USERPROFILE, 'scoop', 'shims'), env.ProgramData && path.join(env.ProgramData, 'chocolatey', 'bin'), 'C:\\ffmpeg\\bin']
+  : ['/opt/homebrew/bin', '/usr/local/bin', '/opt/local/bin', '/usr/bin', `${env.HOME || ''}/.local/bin`];
 
 function which(name) {
-  const dirs = [...(process.env.PATH || '').split(path.delimiter), ...EXTRA_DIRS].filter(Boolean);
+  const dirs = [...(env.PATH || env.Path || '').split(path.delimiter), ...EXTRA_DIRS].filter(Boolean);
+  const exts = WIN ? (env.PATHEXT || '.EXE;.CMD;.BAT').split(';').filter(Boolean).map((x) => x.toLowerCase()) : [''];
   for (const d of dirs) {
-    const p = path.join(d, name);
-    try {
-      fs.accessSync(p, fs.constants.X_OK);
-      if (fs.statSync(p).isFile()) return p;
-    } catch {}
+    for (const ext of exts) {
+      const p = path.join(d, name + ext);
+      try {
+        fs.accessSync(p, fs.constants.X_OK);
+        if (fs.statSync(p).isFile()) return p;
+      } catch {}
+    }
   }
   return null;
 }
