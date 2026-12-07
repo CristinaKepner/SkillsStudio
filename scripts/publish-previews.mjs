@@ -10,10 +10,16 @@
 // (default 3 years) and prints the presigned manifest URL as the preview address. No bucket
 // setting changes; anyone holding that address can read these previews until it expires.
 // Set the address as the SSLAB_PREVIEW_URL repository variable (or in Settings).
+//
+// --dirs may also name skills-data: the template-card folders of the template-engine skills
+// (resources/skills/templates/<name>/templates), which the installers leave out; one zip per
+// skill, fetched by the app when the skill is installed or copied.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import os from 'node:os';
 import { conf, put, presign, setOptions } from './oss-lib.mjs';
+import { zipDir } from '../src/main/distill/distill.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const A = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, arr) => (a.startsWith('--') ? [...acc, [a.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]] : acc), []));
@@ -21,8 +27,25 @@ setOptions({ config: A.config, dry: !!A['dry-run'] });
 const prefix = String(A.prefix || 'skillslab/previews-v1/').replace(/^\/+/, '').replace(/\/?$/, '/');
 const TYPES = { '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4' };
 // Full stills and clips (previews/) and the 400 px thumbnails the library grid shows (thumbs/).
-const ALL_DIRS = ['previews', 'thumbs'];
-const listDir = (d) => { try { return fs.readdirSync(path.join(REPO, 'resources', d)).filter((f) => TYPES[path.extname(f)]).sort().map((f) => `${d}/${f}`); } catch { return []; } };
+const ALL_DIRS = ['previews', 'thumbs', 'skills-data'];
+TYPES['.zip'] = 'application/zip';
+// skills-data/<name>.zip: SKILL.md plus templates/**, zipped from the bundled skill folder.
+const DATA_ROOT = path.join(REPO, 'resources', 'skills', 'templates');
+const STAGE = fs.mkdtempSync(path.join(os.tmpdir(), 'sslab-data-'));
+const dataZips = {};
+for (const name of fs.existsSync(DATA_ROOT) ? fs.readdirSync(DATA_ROOT) : []) {
+  const src = path.join(DATA_ROOT, name);
+  if (!fs.existsSync(path.join(src, 'templates'))) continue;
+  const st = path.join(STAGE, name);
+  fs.mkdirSync(st, { recursive: true });
+  fs.copyFileSync(path.join(src, 'SKILL.md'), path.join(st, 'SKILL.md'));
+  fs.cpSync(path.join(src, 'templates'), path.join(st, 'templates'), { recursive: true });
+  dataZips[`skills-data/${name}.zip`] = zipDir(st, path.join(STAGE, `${name}.zip`));
+}
+const listDir = (d) => {
+  if (d === 'skills-data') return Object.keys(dataZips);
+  try { return fs.readdirSync(path.join(REPO, 'resources', d)).filter((f) => TYPES[path.extname(f)]).sort().map((f) => `${d}/${f}`); } catch { return []; }
+};
 let files = String(A.dirs || ALL_DIRS.join(',')).split(',').flatMap(listDir);
 if (A.only) files = files.filter((f) => f.endsWith(`/${A.only}`));
 
@@ -33,7 +56,7 @@ let i = 0;
 const queue = [...files];
 await Promise.all(Array.from({ length: 6 }, async () => {
   for (let f; (f = queue.shift()); ) {
-    const body = fs.readFileSync(path.join(REPO, 'resources', f));
+    const body = fs.readFileSync(dataZips[f] || path.join(REPO, 'resources', f));
     for (let t = 0; ; t++) {
       try { await put(c, `${prefix}${f}`, body, TYPES[path.extname(f)]); break; } catch (e) { if (t >= 2) throw e; await new Promise((r) => setTimeout(r, 2000 * (t + 1))); }
     }

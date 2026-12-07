@@ -127,20 +127,56 @@ async function servePreview(rel, req) {
   if (fs.existsSync(cached)) return serve(cached);
   const base = String(settings.get('previewBaseURL') || defaults().previewURL || '').replace(/\/+$/, '');
   if (!/^https:\/\//.test(base)) return new Response('no preview source', { status: 404 });
-  if (!pvInflight.has(rel)) {
-    pvInflight.set(rel, (async () => {
-      const url = /\/manifest\.json(\?|$)/.test(base) ? (await previewManifest(base))[rel] : `${base}/${rel}`;
-      if (!url) throw new Error('not in manifest');
+  try { await fetchRemote(rel, cached); } catch { return new Response('not found', { status: 404 }); }
+  return serve(cached);
+}
+
+/** Download one file from the preview address (plain prefix or presigned manifest) into dest. */
+function fetchRemote(key, dest) {
+  if (!pvInflight.has(key)) {
+    pvInflight.set(key, (async () => {
+      const base = String(settings.get('previewBaseURL') || defaults().previewURL || '').replace(/\/+$/, '');
+      if (!/^https:\/\//.test(base)) throw new Error('No preview address is set (Settings › Generation).');
+      const url = /\/manifest\.json(\?|$)/.test(base) ? (await previewManifest(base))[key] : `${base}/${key}`;
+      if (!url) throw new Error(`${key} is not published`);
       const r = await net.fetch(url);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const buf = Buffer.from(await r.arrayBuffer());
-      fs.mkdirSync(path.dirname(cached), { recursive: true });
-      fs.writeFileSync(`${cached}.part`, buf);
-      fs.renameSync(`${cached}.part`, cached);
-    })().finally(() => pvInflight.delete(rel)));
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(`${dest}.part`, buf);
+      fs.renameSync(`${dest}.part`, dest);
+    })().finally(() => pvInflight.delete(key)));
   }
-  try { await pvInflight.get(rel); } catch { return new Response('not found', { status: 404 }); }
-  return serve(cached);
+  return pvInflight.get(key);
+}
+
+// The template-engine skills' card folders (skills/templates/<name>/templates) are not in the
+// installers. Installing or copying such a skill first fetches skills-data/<name>.zip and builds a
+// full copy of the skill in the app's data folder, which the library then reads instead.
+const fullRoot = () => path.join(app.getPath('userData'), 'library-full');
+function needsData(rel) { return /^skills\/templates\/[a-z0-9._-]+$/i.test(rel) && !fs.existsSync(path.join(RESOURCES, rel, 'templates')); }
+async function hydrateSkill(rel) {
+  rel = String(rel).replace(/\/+$/, '');
+  if (!needsData(rel)) return path.join(RESOURCES, rel);
+  const full = path.join(fullRoot(), rel);
+  if (fs.existsSync(path.join(full, 'templates'))) return full;
+  const name = path.basename(rel);
+  const zip = path.join(app.getPath('userData'), 'preview-cache', 'skills-data', `${name}.zip`);
+  await fetchRemote(`skills-data/${name}.zip`, zip);
+  const tmp = path.join(app.getPath('userData'), `library-incoming-${process.pid}`);
+  fs.rmSync(tmp, { recursive: true, force: true });
+  try {
+    installZipBuffer({ buf: fs.readFileSync(zip), name, destRoot: tmp });
+    const stage = `${full}.part`;
+    fs.rmSync(stage, { recursive: true, force: true });
+    copyDir(path.join(RESOURCES, rel), stage);
+    copyDir(path.join(tmp, name, 'templates'), path.join(stage, 'templates'));
+    fs.rmSync(full, { recursive: true, force: true });
+    fs.renameSync(stage, full);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+  return full;
 }
 
 async function confirm(question) {
@@ -746,16 +782,18 @@ function registerIpc() {
     walk(base, '');
     return out.sort();
   });
-  handle('lib:install', (rel) => {
+  handle('lib:install', async (rel) => {
+    if (needsData(String(rel))) await hydrateSkill(rel);
     const src = libPath(rel);
     if (!src || !fs.existsSync(path.join(src, 'SKILL.md'))) throw new Error('Not an installable skill.');
     const target = settings.get('skillsInstallDir');
     fs.mkdirSync(target, { recursive: true });
     return installSkill(src, target);
   });
-  handle('lib:fork', (rel) => {
+  handle('lib:fork', async (rel) => {
     // Copy a library skill into My skills so it can be edited and re-distilled.
-    const src = within(RESOURCES, path.join(RESOURCES, rel));
+    if (needsData(String(rel))) await hydrateSkill(rel);
+    const src = libPath(rel);
     if (!src) throw new Error('bad path');
     const dst = path.join(store.skillsRoot(), path.basename(src));
     if (fs.existsSync(dst)) throw new Error('A skill with this name already exists in My skills.');
@@ -813,6 +851,9 @@ function defaults() {
 function libPath(rel) {
   rel = String(rel || '');
   if (rel.startsWith('mine:')) return within(store.skillsRoot(), path.join(store.skillsRoot(), rel.slice(5)));
+  // A template skill already fetched in full is read from its full copy.
+  const m = rel.match(/^(skills\/templates\/[a-z0-9._-]+)(\/.*)?$/i);
+  if (m && needsData(m[1]) && fs.existsSync(path.join(fullRoot(), m[1], 'templates'))) return within(fullRoot(), path.join(fullRoot(), rel));
   return within(RESOURCES, path.join(RESOURCES, rel));
 }
 

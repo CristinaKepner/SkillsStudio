@@ -67,7 +67,8 @@
       "!node_modules/ffmpeg-static/ffmpeg",
       "!node_modules/ffmpeg-static/ffmpeg.exe",
       "!resources/thumbs/**",
-      "!node_modules/@anthropic-ai/sdk/**/*.js"
+      "!node_modules/@anthropic-ai/sdk/**/*.js",
+      "!resources/skills/templates/*/templates/**"
     ],
     "extraMetadata": {
       "main": "src/main/main.mjs"
