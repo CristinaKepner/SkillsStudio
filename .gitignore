@@ -5,3 +5,4 @@ workspace/
 .DS_Store
 *.log
 .env
+resources/defaults.json

@@ -19,6 +19,7 @@ import { distillSkill, writeSkillFolder, installSkill, zipDir, copyDir } from '.
 import { fetchCatalog, fetchZip, installZipBuffer } from './registry.mjs';
 import { mineEntries, importSkills, classifySkill, guessLabels, readLabels, writeLabels, frontmatter } from './lab/mine.mjs';
 import { cleanLabels } from './lab/taxonomy.mjs';
+import { parseKeys, gatewayBase, probeKeys, planSetup } from './onboard.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -290,7 +291,24 @@ function handle(name, fn) {
 }
 
 function registerIpc() {
-  handle('settings:get', () => ({ ...settings.public(), models: MODELS, providers: PROVIDERS }));
+  handle('settings:get', () => ({ ...settings.public(), models: MODELS, providers: PROVIDERS, defaultGateway: defaults().gatewayURL || '' }));
+  // First run: check pasted gateway keys, then set the whole app up from what they can reach.
+  handle('settings:onboard', async ({ keys: text, baseURL } = {}) => {
+    const base = gatewayBase(baseURL || settings.get('mediaBaseURL') || defaults().gatewayURL);
+    if (!base) throw new Error('需要接口地址');
+    const keys = parseKeys(text);
+    if (!keys.length) throw new Error('需要至少一个 Key');
+    const results = await probeKeys({ base, keys, fetchImpl: (u, i) => net.fetch(u, i) });
+    const plan = planSetup(results, keys, { imageModel: settings.get('imageModel'), videoModel: settings.get('videoModel'), listenModel: settings.get('listenModel') });
+    if (plan.ok) {
+      settings.setApiKey(plan.mainKey);
+      settings.setMediaKey(plan.goodKeys.join('\n'));
+      settings.set({ provider: 'gateway', baseURL: base, mediaBaseURL: base, onboarded: true,
+        ...(plan.model ? { model: plan.model } : {}), ...(plan.imageModel ? { imageModel: plan.imageModel } : {}), ...(plan.videoModel ? { videoModel: plan.videoModel } : {}), ...(plan.listenModel ? { listenModel: plan.listenModel } : {}) });
+    }
+    const { mainKey, goodKeys, ...shown } = plan; // keys never go back to the renderer
+    return { ...shown, base, settings: { ...settings.public(), models: MODELS, providers: PROVIDERS, defaultGateway: defaults().gatewayURL || '' } };
+  });
   handle('settings:setMediaKey', (key) => {
     settings.setMediaKey(String(key || '').trim());
     return settings.public();
@@ -712,6 +730,14 @@ function registerIpc() {
     if (into !== 'claude') classifyMine([name], { force: true });
     return { dir: r.dir, files: r.files.length };
   });
+}
+
+// Build-time defaults (resources/defaults.json, written by the release workflow from repository
+// variables, so no private address lives in the source): {gatewayURL}.
+let defaultsCache = null;
+function defaults() {
+  if (!defaultsCache) { try { defaultsCache = JSON.parse(fs.readFileSync(path.join(RESOURCES, 'defaults.json'), 'utf8')); } catch { defaultsCache = {}; } }
+  return defaultsCache;
 }
 
 // Library paths: "pack/skill" inside the bundled resources, or "mine:<name>" in My skills.

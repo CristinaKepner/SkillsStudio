@@ -91,7 +91,7 @@
 
   function render() {
     applyMode();
-    if (!['home', 'settings', 'library', 'lab', ...LEARN].includes(state.page)) state.page = 'home';
+    if (!['home', 'welcome', 'settings', 'library', 'lab', ...LEARN].includes(state.page)) state.page = 'home';
     document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
     document.querySelectorAll('[data-tip]').forEach((el) => { el.title = t(el.dataset.tip); el.setAttribute('aria-label', t(el.dataset.tip)); });
     const navOf = LEARN.includes(state.page) ? 'learn' : state.page;
@@ -105,7 +105,9 @@
     if (state.page !== 'lab') document.body.classList.remove('botopen');
     document.body.classList.toggle('learn', navOf === 'learn');
     document.documentElement.lang = window.i18n.lang;
-    const pages = { home: renderHome, scout: renderScout, cands: renderCands, skills: renderSkills, library: state.libTab === 'remote' ? renderRemote : renderLibrary, settings: renderSettings, lab: () => window.renderLab(S) };
+    const noKey = state.settings && !state.settings.hasApiKey && state.settings.keySource === 'none';
+    if (state.page === 'home' && noKey && !state.settings.onboarded && !state.skipWelcome) return renderWelcome();
+    const pages = { welcome: renderWelcome, home: renderHome, scout: renderScout, cands: renderCands, skills: renderSkills, library: state.libTab === 'remote' ? renderRemote : renderLibrary, settings: renderSettings, lab: () => window.renderLab(S) };
     (pages[state.page] || renderHome)();
   }
 
@@ -132,13 +134,11 @@
     const noKey = !s.hasApiKey && s.keySource === 'none';
     let main;
     if (noKey) {
-      const keyInput = h('input', { type: 'password', placeholder: t('set.keyPh'), autocomplete: 'off', 'aria-label': t('set.key') });
-      const prov = h('select', { 'aria-label': 'Provider' }, Object.entries(s.providers || {}).map(([id, p]) => h('option', { value: id, selected: id === s.provider }, p.label)));
-      prov.addEventListener('change', () => guard(async () => { const pv = s.providers[prov.value] || {}; state.settings = await api['settings:set']({ provider: prov.value, baseURL: pv.base || '', model: pv.model || s.model }); }));
-      main = h('div', { class: 'keycard' },
-        h('b', {}, t('home.keyTitle')),
-        h('div', { class: 'row' }, prov, keyInput, h('button', { class: 'primary', onclick: () => guard(async () => { state.settings = await api['settings:setKey'](keyInput.value); renderHome(); }) }, t('set.saveKey'))),
-        h('small', {}, t('set.keyHint')));
+      const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);
+      main = h('div', { class: 'keycard nokey' },
+        h('div', { class: 'botface idle', html: window.sslabBot ? window.sslabBot('idle', 40) : '' }),
+        h('b', { class: 'grow' }, tr('还没接上模型', 'No model connected yet')),
+        h('button', { class: 'primary', onclick: () => setPage('welcome') }, tr('去连接', 'Connect')));
     } else {
       const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);
       const mode = () => state.homeMode || 'make';
@@ -195,6 +195,81 @@
       h('main', { class: 'homemain' }, main, h('div', { id: 'homedyn' }))));
     renderHomeCards();
     refreshHome();
+  }
+
+  // ---------- first run: connect a model gateway ----------
+  const KEY_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7a4 4 0 1 0-3.9 4.9L4 19v2h3v-2h2v-2h2l1.1-1.1A4 4 0 0 0 15 7z"/></svg>';
+  const CAP = [['chat', 'M21 12a8 8 0 0 1-12 7l-6 2 2-6a8 8 0 1 1 16-3z', '对话', 'Chat'], ['image', 'M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6', '图像', 'Images'], ['video', 'M23 7l-7 5 7 5zM1 5h15v14H1z', '视频', 'Video'], ['listen', 'M2 12h2M6 8v8M10 5v14M14 8v8M18 10v4M22 12h-2', '听音', 'Listening']];
+  const CAP_MISSING = { chat: ['没有对话模型：实验台和逆向用不了', 'No chat model: the Lab and Learn will not work'], image: ['没有图像模型：不出关键帧', 'No image model: no keyframes'], video: ['没有视频模型：不能出片', 'No video model: no clips'], listen: ['没有：跳过听音质检', 'None: sound QA is skipped'] };
+  const prettyModel = (m) => ({ 'claude-opus-5-5': 'Claude Opus 5.5', 'claude-sonnet-5-5': 'Claude Sonnet 5.5', 'gpt-6.1-sol': 'GPT-6.1', 'gemini-3.1-pro-preview': 'Gemini 3.1 Pro', 'gemini-3.8-flash': 'Gemini 3.8 Flash', 'gpt-image-2.5-sunburst': 'GPT Image 2.5', 'doubao-seedance-2-5-260628': 'Seedance 2.5' }[m] || m);
+
+  function renderWelcome() {
+    const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);
+    const s = state.settings || {};
+    const W = (state.welcome ||= { keys: [''], base: s.mediaBaseURL || s.defaultGateway || '', result: null, busy: false });
+    const ico = (d, n = 20) => h('span', { class: 'ico', html: `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>` });
+    const r = W.result;
+    const step2 = !!(r && r.ok);
+    const say = W.busy ? tr('检查中…', 'Checking…') : step2 ? tr('连上了', 'Connected') : tr('先接上 MossHub', 'Connect MossHub first');
+    let card;
+    if (!step2) {
+      const rows = W.keys.map((k, i) => {
+        const inp = h('input', { type: 'password', value: k, placeholder: 'sk-…', autocomplete: 'off', spellcheck: 'false', 'aria-label': `Key ${i + 1}` });
+        inp.addEventListener('input', () => { W.keys[i] = inp.value; });
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) connect(); });
+        const bad = r && r.keys && r.keys[i] && !r.keys[i].ok ? r.keys[i].error : '';
+        return h('div', { class: 'wkey' },
+          h('label', { class: `wfield ${bad ? 'bad' : ''}` }, inp,
+            h('button', { class: 'wpaste', type: 'button', onclick: async () => { try { const t = await navigator.clipboard.readText(); if (t) { W.keys[i] = t.trim(); inp.value = W.keys[i]; } } catch {} } }, tr('粘贴', 'Paste')),
+            W.keys.length > 1 ? h('button', { class: 'wpaste', type: 'button', 'aria-label': tr('删掉这个 Key', 'Remove this key'), onclick: () => { W.keys.splice(i, 1); renderWelcome(); } }, '×') : null),
+          bad ? h('small', { class: 'werr' }, bad) : null);
+      });
+      const base = h('input', { type: 'text', value: W.base, placeholder: 'https://…/v1', 'aria-label': tr('接口地址', 'Endpoint') });
+      base.addEventListener('input', () => { W.base = base.value; });
+      const connect = () => guard(async () => {
+        if (W.busy) return;
+        W.busy = true; W.result = null; renderWelcome();
+        try {
+          const out = await api['settings:onboard']({ keys: W.keys.join('\n'), baseURL: W.base });
+          if (out.settings) state.settings = out.settings;
+          W.result = out;
+          if (out.ok) W.model = out.model;
+          else W.error = tr('这些 Key 都没连上', 'None of these keys worked');
+        } catch (e) { W.error = e.message; } finally { W.busy = false; renderWelcome(); }
+      });
+      card = h('section', { class: 'wcard' },
+        h('div', { class: 'whead' }, h('span', { class: 'ico', html: KEY_ICON }), h('b', {}, 'MossHub Key'), h('span', { class: 'grow' }), h('small', { class: 'muted' }, tr('可以填多个', 'one or more'))),
+        rows,
+        h('button', { class: 'wadd', type: 'button', onclick: () => { W.keys.push(''); renderWelcome(); } }, tr('+ 再加一个 Key', '+ Another key')),
+        h('details', { class: 'wbase', open: !W.base }, h('summary', {}, W.base ? tr('接口地址 · 已填好', 'Endpoint · filled in') : tr('接口地址', 'Endpoint')), base),
+        W.error && !W.busy ? h('p', { class: 'werr' }, W.error) : null,
+        h('button', { class: 'wgo', disabled: W.busy, onclick: connect }, W.busy ? tr('检查中…', 'Checking…') : tr('连上', 'Connect')),
+        h('div', { class: 'wlinks' },
+          h('button', { class: 'linkish', onclick: () => { state.skipWelcome = true; setPage('settings'); } }, tr('用 Anthropic / OpenAI / Gemini 的 Key', 'Use an Anthropic / OpenAI / Gemini key')),
+          h('button', { class: 'linkish', onclick: () => { state.skipWelcome = true; setPage('home'); } }, tr('稍后', 'Later'))));
+    } else {
+      const capCard = ([id, d, zh, en]) => {
+        const have = r.caps[id] || [];
+        return h('div', { class: `wcap ${have.length ? 'ok' : id === 'listen' ? 'soft' : 'no'}`, title: have.length ? have.join('、') : tr(...CAP_MISSING[id]) },
+          ico(d, 22), h('b', {}, tr(zh, en)), h('small', {}, have.length ? have.map(prettyModel).slice(0, 2).join(' · ') : tr(...CAP_MISSING[id]).split('：')[0]));
+      };
+      card = h('section', { class: 'wcard' },
+        h('div', { class: 'wcaps' }, CAP.map(capCard)),
+        r.chat.length ? h('div', { class: 'wmodels' }, h('small', { class: 'muted' }, tr('导演用哪个模型', 'Director model')),
+          h('div', { class: 'wchips' }, r.chat.slice(0, 5).map((m) => h('button', { class: `fchip big ${W.model === m ? 'on' : ''}`, 'aria-pressed': String(W.model === m), onclick: () => { W.model = m; renderWelcome(); } }, prettyModel(m))))) : null,
+        h('div', { class: 'wkeys' }, r.keys.map((k) => h('div', { class: k.ok ? 'ok' : 'bad' }, h('i'), k.ok ? tr(`Key ${k.n} · ${k.models} 个模型`, `Key ${k.n} · ${k.models} models`) : `Key ${k.n} · ${k.error}`))),
+        h('button', { class: 'wgo', onclick: () => guard(async () => {
+          if (W.model && W.model !== state.settings.model) state.settings = await api['settings:set']({ model: W.model });
+          state.welcome = null;
+          setPage('home');
+        }) }, tr('开始', 'Start')),
+        h('div', { class: 'wlinks' }, h('button', { class: 'linkish', onclick: () => { W.result = null; renderWelcome(); } }, tr('换 Key', 'Change keys'))));
+    }
+    put($view, h('div', { class: 'welcome' },
+      h('div', { class: 'greet' }, h('div', { class: `botface ${W.busy ? 'think' : step2 ? 'done' : 'talk'}`, html: window.sslabBot ? window.sslabBot(W.busy ? 'think' : step2 ? 'done' : 'talk', 46) : '' }), h('div', { class: 'greetbubble' }, say)),
+      h('div', { class: 'wdots', 'aria-hidden': 'true' }, h('span', { class: 'on' }), h('span', { class: step2 ? 'on' : '' })),
+      card));
+    if (!step2) setTimeout(() => { const f = document.querySelector('.welcome .wfield input'); if (f && !f.value && document.activeElement === document.body) f.focus(); }, 0);
   }
 
   // Two doors with pictures: the latest experiment and the library.
@@ -958,7 +1033,10 @@
       h('button', { class: 'primary', onclick: () => window.openPersona(S) }, tr('打开', 'Open')));
     const devCard = h('div', { class: 'card' }, h('label', { class: 'check' }, dev, h('b', {}, t('set.dev'))), h('p', { class: 'muted devhint' }, t('set.devHint')));
     put($view,
-      h('header', { class: 'pagehead' }, h('h1', {}, t('set.title'))), personaCard, devCard, form, genCard);
+      h('header', { class: 'pagehead' }, h('h1', {}, t('set.title'))),
+      h('div', { class: 'card personacard' }, h('span', { class: 'ico wkeyico', html: KEY_ICON }), h('div', { class: 'grow' }, h('b', {}, tr('MossHub Key', 'MossHub key')), h('p', { class: 'muted' }, s.provider === 'gateway' && s.hasApiKey ? tr(`已连接 · ${s.mediaKeyCount} 个 Key · 导演用 ${s.model}`, `Connected · ${s.mediaKeyCount} key(s) · director ${s.model}`) : tr('粘贴 Key，自动检查能用哪些模型并配好', 'Paste keys; the app checks what they reach and sets everything up'))),
+        h('button', { class: 'primary', onclick: () => { state.welcome = null; setPage('welcome'); } }, s.provider === 'gateway' && s.hasApiKey ? tr('重新连接', 'Reconnect') : tr('连接', 'Connect'))),
+      personaCard, devCard, form, genCard);
     // Both cards are saved together; the generation card gets its own button.
     genCard.append(h('div', { class: 'row' }, h('div', { class: 'grow' }), h('button', { class: 'primary', onclick: () => form.querySelector('.row:last-child button.primary').click() }, t('set.save'))));
   }

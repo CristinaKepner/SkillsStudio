@@ -43,6 +43,7 @@ const DEFAULTS = {
   labBudget: 80, // a soft limit shown in the Lab, in the user's currency
   priceImage: 0, // optional unit prices for the Lab's estimates; 0 = show counts only
   priceVideoSecond: 0,
+  onboarded: false, // first-run key setup finished (or skipped)
 };
 
 export class Settings {

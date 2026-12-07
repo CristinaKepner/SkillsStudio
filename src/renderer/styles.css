@@ -701,3 +701,37 @@ body.learn #view > * { max-width: 1100px; margin-left: auto; margin-right: auto;
 .jhead b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tr.failed .tdet { color: var(--err); white-space: normal; }
 .bpwho small.live.stall { color: #B45309; }
+
+/* ---------- first run: connect ---------- */
+.welcome { max-width: 680px; margin: 0 auto; padding: 7vh 24px 64px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.welcome .greet { margin-top: 0; }
+.wdots { display: flex; gap: 8px; } .wdots span { width: 28px; height: 6px; border-radius: 3px; background: var(--line2); } .wdots span.on { background: var(--accent); }
+.wcard { width: 100%; background: var(--panel); border-radius: 26px; box-shadow: var(--lift); padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+.whead { display: flex; align-items: center; gap: 10px; } .whead b { font-size: 17px; }
+.wkey { display: flex; flex-direction: column; gap: 4px; }
+.wfield { display: flex; align-items: center; gap: 6px; height: 52px; border-radius: 16px; background: var(--panel2); padding: 0 8px 0 16px; }
+.wfield.bad { box-shadow: 0 0 0 1.5px var(--err); }
+.wfield input { flex: 1; min-width: 0; border: 0 !important; background: transparent !important; font-size: 16px; padding: 0 !important; outline: none; box-shadow: none !important; }
+.wpaste { height: 34px; padding: 0 12px; border-radius: 10px; font-size: 13px; background: var(--panel); flex: none; }
+.wadd { align-self: flex-start; height: 32px; padding: 0 12px; border: 1px dashed var(--line2); border-radius: 16px; background: transparent; color: var(--text2); font-size: 13px; }
+.wbase summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+.wbase input { margin-top: 8px; }
+.werr { color: var(--err); font-size: 13px; margin: 0; }
+.wgo { height: 52px; border: 0; border-radius: 16px; background: var(--accent); color: var(--accent-ink); font-size: 16px; font-weight: 600; }
+.wgo:hover { background: #262626; }
+.wlinks { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.linkish { height: auto; padding: 0; border: 0; background: none; color: var(--muted); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.wcaps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.wcap { border-radius: 16px; padding: 14px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; }
+.wcap b { font-size: 14px; } .wcap small { font-size: 12px; opacity: .85; overflow-wrap: anywhere; }
+.wcap.ok { background: #EAF4EC; color: #1E5B2E; } .wcap.no { background: #FDECE8; color: #9A2E16; } .wcap.soft { background: #FFF1DA; color: #7A4B00; }
+.wmodels { display: flex; flex-direction: column; gap: 8px; }
+.wchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.fchip.big { height: 40px; padding: 0 16px; border-radius: 20px; font-size: 14px; }
+.wkeys { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text2); }
+.wkeys div { display: flex; align-items: center; gap: 8px; } .wkeys i { width: 8px; height: 8px; border-radius: 4px; background: var(--ok); } .wkeys .bad { color: var(--err); } .wkeys .bad i { background: var(--err); }
+.keycard.nokey { display: flex; align-items: center; gap: 14px; max-width: 760px; width: 100%; margin: 0 auto; }
+.keycard.nokey .botface { width: 52px; height: 52px; animation: none; box-shadow: none; }
+.wkeyico { width: 52px; height: 52px; border-radius: 26px; background: var(--panel2); flex: none; }
+@media (max-width: 640px) { .wcaps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.keycard.nokey { flex-direction: row; }

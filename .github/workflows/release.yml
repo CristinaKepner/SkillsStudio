@@ -38,6 +38,13 @@ jobs:
           chmod 755 "$FF"
           if [ "${{ matrix.arch }}" = arm64 ]; then "$FF" -hide_banner -version | head -1; fi
 
+      # The gateway address is a repository variable, written into the package at build time so
+      # the source carries no private address. Without it, first run asks for the address.
+      - name: Build-time defaults
+        env:
+          GW: ${{ vars.SSLAB_GATEWAY_URL }}
+        run: |
+          if [ -n "$GW" ]; then node -e "require('fs').writeFileSync('resources/defaults.json', JSON.stringify({ gatewayURL: process.env.GW }))"; echo "gateway default set"; else echo "no gateway default"; fi
       # Unsigned by default: ad-hoc signed so Apple Silicon will run it, and users clear the
       # quarantine flag once, as the README explains. Add CSC_LINK / CSC_KEY_PASSWORD /
       # APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID as repository secrets to get a
@@ -119,6 +126,13 @@ jobs:
           size=$(stat -c%s "$FF"); echo "ffmpeg.exe is $size bytes"
           [ "$size" -gt 30000000 ] || { echo "::error::ffmpeg download looks truncated"; exit 1; }
           "$FF" -hide_banner -version | head -1
+      # The gateway address is a repository variable, written into the package at build time so
+      # the source carries no private address. Without it, first run asks for the address.
+      - name: Build-time defaults
+        env:
+          GW: ${{ vars.SSLAB_GATEWAY_URL }}
+        run: |
+          if [ -n "$GW" ]; then node -e "require('fs').writeFileSync('resources/defaults.json', JSON.stringify({ gatewayURL: process.env.GW }))"; echo "gateway default set"; else echo "no gateway default"; fi
       # Unsigned: Windows SmartScreen asks once ("More info" → "Run anyway"). Add WIN_CSC_LINK /
       # WIN_CSC_KEY_PASSWORD as repository secrets to sign it.
       - name: Build
