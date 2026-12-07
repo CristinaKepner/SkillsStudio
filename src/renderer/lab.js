@@ -66,6 +66,8 @@
   const CAM_WORDS = ['一镜到底', '环绕', '推', '拉', '摇', '移', '跟', '升', '降', '航拍', '手持', '甩', '变焦', '俯', '仰', '固定'];
   const camWord = (c) => CAM_WORDS.find((w) => String(c || '').includes(w)) || tr('运镜', 'move');
   const res = (p) => (p ? `sslab://res/${p}` : null);
+  // Older projects stored previews/<id>.jpg only; its thumbnail sits at thumbs/<id>.webp.
+  const thumb = (pv) => (pv ? res(pv.thumb || String(pv.image || '').replace(/^previews\/(.+)\.(jpg|png)$/, 'thumbs/$1.webp')) : null);
   const ws = (p) => (p ? `sslab://ws/${p}?v=${Date.now() >> 14}` : null);
 
   const L = { id: localStorage.getItem('sslab.lab') || null, project: null, busy: {}, running: false, stage: null, shot: null, chatOpen: false, lastEvent: 0, ins: {}, recs: {}, recFilter: {}, redoHint: {}, trace: [], tab: 'chat', draft: '', live: null, job: null };
@@ -132,7 +134,7 @@
         h('div', { class: 'row center' },
           pills([15, 30, 60, 120], duration, (v) => { duration = v; S.state.labDuration = v; }, 'clock', (v) => (v >= 60 ? `${v / 60}m` : `${v}s`)),
           pills(['16:9', '9:16', '1:1'], ratio, (v) => { ratio = v; S.state.labRatio = v; }, 'frame', (v) => v)),
-        pending.length ? h('div', { class: 'tiles center' }, pending.map((x) => h('div', { class: 'tile sm' }, x.image ? h('img', { src: res(x.image), alt: '' }) : h('div', { class: 'ph' }), h('small', {}, x.title)))) : null),
+        pending.length ? h('div', { class: 'tiles center' }, pending.map((x) => h('div', { class: 'tile sm' }, x.image ? h('img', { src: res(String(x.image).replace(/^previews\/(.+)\.(jpg|png)$/, 'thumbs/$1.webp')), alt: '' }) : h('div', { class: 'ph' }), h('small', {}, x.title)))) : null),
       list.length ? h('div', { class: 'labgrid' }, list.map((x) => h('button', { class: 'labitem', onclick: () => { L.id = x.id; localStorage.setItem('sslab.lab', x.id); window.renderLab(S); } },
         x.poster ? h('img', { src: ws(x.poster), alt: '' }) : h('div', { class: 'ph' }, icon('film', 22)),
         h('b', {}, x.title || x.brief.slice(0, 18) || x.id),
@@ -171,7 +173,7 @@
     const cycle = (i) => guard(async () => { const next = ROLES[(ROLES.indexOf(i.role) + 1) % ROLES.length]; L.project = await api['lab:setIngredient'](p.id, i.id, { role: next }); window.renderLab(S); });
     return h('div', { class: 'tiles' },
       (p.ingredients || []).map((i) => h('div', { class: 'tile' },
-        i.preview?.image ? h('img', { src: res(i.preview.image), alt: '' }) : h('div', { class: 'ph' }, icon(i.kind === 'video' ? 'video' : 'lib', 22)),
+        i.preview?.image ? h('img', { src: thumb(i.preview), alt: '' }) : h('div', { class: 'ph' }, icon(i.kind === 'video' ? 'video' : 'lib', 22)),
         h('button', { class: 'role', title: tr(`借${i.role}（点一下换）`, `borrows ${roleName(i.role)} (click to change)`), onclick: () => cycle(i) }, tr(ROLE_CH[i.role] || '·', (ROLE_EN[i.role] || '·').slice(0, 1).toUpperCase())),
         h('button', { class: 'rm', 'aria-label': tr('移除', 'Remove'), onclick: () => guard(async () => { await api['lab:removeIngredient'](p.id, i.id); window.renderLab(S); }) }, icon('x', 12)),
         h('small', { title: i.title }, i.title))),
@@ -199,7 +201,7 @@
       const list = cat.skills.filter((s) => s.installable !== false && (!n || `${s.title || ''} ${s.name} ${s.blurb || ''}`.toLowerCase().includes(n)))
         .sort((a, b) => (b.preview ? 1 : 0) - (a.preview ? 1 : 0)).slice(0, 60);
       S.put(grid, list.map((s) => h('button', { class: `pick ${have.has(s.id) ? 'on' : ''}`, title: s.blurb || '', onclick: () => guard(async () => { L.project = await api[have.has(s.id) ? 'lab:removeIngredient' : 'lab:addIngredient'](p.id, have.has(s.id) ? s.id : { id: s.id }); draw(); }) },
-        s.preview?.image ? h('img', { src: res(s.preview.image), alt: '' }) : h('div', { class: 'ph' }, s.pack === 'mine' ? icon('mem', 20) : null),
+        s.preview?.image ? h('img', { src: thumb(s.preview), alt: '' }) : h('div', { class: 'ph' }, s.pack === 'mine' ? icon('mem', 20) : null),
         h('b', {}, s.title || s.name), s.pack === 'mine' ? h('small', { class: 'muted' }, tr('我的', 'Mine')) : null)));
     };
     q.addEventListener('input', draw);
@@ -323,8 +325,8 @@
         h('div', { class: 'sprechead' }, h('b', {}, tr('推荐给这一环', 'For this station')), h('div', { class: 'grow' }),
           avail.length > 1 ? avail.map(([k, label]) => h('button', { class: `fchip ${f === k ? 'on' : ''}`, 'aria-pressed': String(f === k), onclick: () => { L.recFilter[st] = k; draw(data); } }, label)) : null),
         items.length ? h('div', { class: 'recgrid' }, items.map((x) => h('div', { class: `rec ${added.has(x.id) ? 'in' : ''}`, title: x.blurb },
-          h('div', { class: 'recpic' }, x.preview?.image ? h('img', { src: res(x.preview.image), alt: '', loading: 'lazy' }) : h('div', { class: 'ph' }, icon(st, 22)),
-            h('span', { class: 'why' }, whyName(x.why)), x.preview?.video ? h('span', { class: 'pm' }, icon('play', 10)) : null),
+          h('div', { class: 'recpic' }, x.preview?.image ? h('img', { src: thumb(x.preview), alt: '', loading: 'lazy' }) : h('div', { class: 'ph' }, icon(st, 22)),
+            h('span', { class: 'why' }, whyName(x.why)), x.preview?.video && window.sslabPreview?.canFull() ? h('span', { class: 'pm' }, icon('play', 10)) : null),
           h('div', { class: 'recrow' }, h('b', {}, x.title),
             added.has(x.id) ? h('span', { class: 'iconbtn sm okbtn', 'aria-label': tr('已加入', 'Added') }, icon('check', 14))
               : h('button', { class: 'iconbtn sm dark', 'aria-label': tr(`用在这一环：${x.title}`, `Use here: ${x.title}`), title: tr('用在这一环', 'Use here'), onclick: () => guard(async () => {
@@ -472,9 +474,9 @@
   }
   const ITEM = (k) => {
     const [kind, n] = String(k).split(':');
-    return { ref: tr(`参考图 ${n}`, `Reference ${n}`), kf: tr(`关键帧 ${n}`, `Keyframe ${n}`), clip: tr(`第 ${n} 镜`, `Shot ${n}`), qa: tr(`质检 ${n}`, `QA ${n}`) }[kind] || (k === 'bgm' ? 'BGM' : k === 'edit' ? tr('剪辑合成', 'Cut') : k);
+    return { ref: tr(`参考图 ${n}`, `Reference ${n}`), kf: tr(`关键帧 ${n}`, `Keyframe ${n}`), clip: tr(`第 ${n} 镜`, `Shot ${n}`), qa: tr(`质检 ${n}`, `QA ${n}`) }[kind] || (k === 'bgm' ? 'BGM' : k === 'edit' ? tr('剪辑合成', 'Cut') : k === 'ffmpeg' ? tr('下载 ffmpeg', 'Get ffmpeg') : k);
   };
-  const NOTE = (n) => ({ queued: tr('排队中', 'queued'), pending: tr('排队中', 'queued'), submitted: tr('已提交', 'submitted'), running: tr('生成中', 'rendering'), processing: tr('生成中', 'rendering'), in_progress: tr('生成中', 'rendering'), succeeded: tr('下载中', 'downloading') }[n] || n || '');
+  const NOTE = (n) => ({ queued: tr('排队中', 'queued'), pending: tr('排队中', 'queued'), submitted: tr('已提交', 'submitted'), running: tr('生成中', 'rendering'), processing: tr('生成中', 'rendering'), in_progress: tr('生成中', 'rendering'), succeeded: tr('下载中', 'downloading'), downloading: tr('第一次用，下载中', 'first use, downloading') }[n] || n || '');
   function jobLine(p) {
     const items = Object.entries(L.job?.items || {});
     const run = items.filter(([, x]) => x.status === 'running');
@@ -547,7 +549,7 @@
         (d.characters || []).map((c) => h('span', { class: 'who', title: `${c.name}：${c.look}` }, h('i', {}, String(c.name || '?').slice(0, 1)), full ? c.name : null)),
         (d.settings || []).map((x) => h('span', { class: 'where', title: `${x.name}：${x.look}` }, icon('frame', 12), full ? x.name : null))) : null,
       (p.ingredients || []).length ? h('div', { class: 'contrib' }, (p.ingredients || []).slice(0, 4).map((i) => h('span', { title: i.title },
-        i.preview?.image ? h('img', { src: res(i.preview.image), alt: '' }) : h('span', { class: 'phs' }), tr(`借${i.role}`, `borrows ${roleName(i.role)}`)))) : null,
+        i.preview?.image ? h('img', { src: thumb(i.preview), alt: '' }) : h('span', { class: 'phs' }), tr(`借${i.role}`, `borrows ${roleName(i.role)}`)))) : null,
       d.notes ? h('details', { class: 'notes', open: !!full }, h('summary', {}, tr('配方怎么用的', 'How the recipe is used')), h('p', {}, d.notes)) : null,
       full ? h('div', { class: 'shotlist' }, shots.map((s, i) => h('button', { class: 'srow', onclick: () => { L.shot = i; window.renderLab(S); } },
         h('i', {}, String(s.n).padStart(2, '0')), h('span', { class: 'mono' }, `${s.seconds}s`), h('span', {}, s.shot_size || ''), h('span', { class: 'grow', title: s.what }, s.what),
@@ -766,7 +768,7 @@
       await S.api['lab:addIngredient'](L.id, { id: skill.id });
       return tr('已放进实验台', 'Added to the Lab');
     }
-    S.state.labPending = [...(S.state.labPending || []).filter((x) => x.id !== skill.id), { id: skill.id, title: skill.title || skill.name, image: skill.preview?.image }];
+    S.state.labPending = [...(S.state.labPending || []).filter((x) => x.id !== skill.id), { id: skill.id, title: skill.title || skill.name, image: skill.preview?.thumb || skill.preview?.image }];
     return tr('已放进下一个实验', 'Added to the next experiment');
   };
 })();

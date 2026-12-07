@@ -66,6 +66,13 @@
   // The logo: a lens with a coral iris and a REC light. Same shapes as build/icon.png.
   const MARK = '<svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="24" fill="#121318"/><circle cx="50" cy="52" r="29" fill="#1F2027" stroke="#fff" stroke-width="8"/><circle cx="50" cy="52" r="17" fill="#FF5A36"/><circle cx="50" cy="52" r="7.5" fill="#0A0A0A"/><circle cx="80" cy="20" r="6" fill="#FF5A36"/></svg>';
 
+  // Previews: grids use the small bundled thumbnail; the full still and the clip come through
+  // sslab://pv/ (bundled, cached or fetched from the preview address) when a source exists.
+  const thumbOf = (pv) => (pv ? `sslab://res/${pv.thumb || String(pv.image || '').replace(/^previews\/(.+)\.(jpg|png)$/, 'thumbs/$1.webp')}` : null);
+  const fullOf = (rel) => `sslab://pv/${rel}`;
+  const canFull = () => !!(state.settings && state.settings.previewSource);
+  window.sslabPreview = { thumbOf, fullOf, canFull };
+
   // Helpers shared with lab.js.
   const S = { h, put, api, guard, toast, $view, state, setPage: (p) => setPage(p) };
 
@@ -289,7 +296,7 @@
         h('div', { class: 'doorrow' }, ico('M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3'),
           h('b', {}, last ? tr(`继续：${last.title || last.brief || ''}`, `Continue: ${last.title || last.brief || ''}`) : tr('开始第一个实验', 'Start an experiment')))),
       h('button', { class: 'door', onclick: () => setPage('library') },
-        h('div', { class: 'doorpic mosaic' }, pics.length ? pics.map((x) => h('img', { src: `sslab://res/${x.preview.image}`, alt: '' })) : h('div', { class: 'ph' })),
+        h('div', { class: 'doorpic mosaic' }, pics.length ? pics.map((x) => h('img', { src: thumbOf(x.preview), alt: '' })) : h('div', { class: 'ph' })),
         h('div', { class: 'doorrow' }, ico('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'), h('b', {}, tr('技能库', 'Skill library')), h('span', { class: 'muted' }, cat ? String(cat.skills.length) : ''))));
   }
 
@@ -809,12 +816,12 @@
       const pv = x.preview;
       let vid = null;
       const thumb = h('div', { class: `thumb ${pv && pv.ratio === '9:16' ? 'tall' : ''}` },
-        pv && pv.image ? h('img', { src: res(pv.image), alt: '', loading: 'lazy' }) : h('div', { class: 'ph' }, skillTitle(x).slice(0, 2)),
-        pv && pv.video ? h('span', { class: 'badge play' }, tr('视频', 'video')) : null);
+        pv && pv.image ? h('img', { src: thumbOf(pv), alt: '', loading: 'lazy' }) : h('div', { class: 'ph' }, skillTitle(x).slice(0, 2)),
+        pv && pv.video && canFull() ? h('span', { class: 'badge play' }, tr('视频', 'video')) : null);
       const el = h('button', {
         class: `skillcard pcard ${state.libSel === x.path ? 'sel' : ''}`,
         onclick: () => { state.libSel = x.path; grid.querySelectorAll('.pcard').forEach((c) => c.classList.toggle('sel', c === el)); showLib(x); },
-        onmouseenter: () => { if (pv && pv.video && !vid) { vid = h('video', { src: res(pv.video), muted: true, loop: true, autoplay: true, playsinline: true }); vid.muted = true; thumb.append(vid); } },
+        onmouseenter: () => { if (pv && pv.video && canFull() && !vid) { vid = h('video', { src: fullOf(pv.video), muted: true, loop: true, autoplay: true, playsinline: true }); vid.muted = true; thumb.append(vid); } },
         onmouseleave: () => { if (vid) { vid.remove(); vid = null; } },
       },
         thumb,
@@ -851,8 +858,8 @@
       const pv = x.preview;
       const labels = x.labels || {};
       put(detail,
-        pv && pv.video ? h('video', { class: 'pvideo', src: res(pv.video), poster: pv.image ? res(pv.image) : null, controls: true, loop: true, autoplay: true, muted: true })
-          : pv && pv.image ? h('img', { class: 'pvideo', src: res(pv.image), alt: '' }) : null,
+        pv && pv.video && canFull() ? h('video', { class: 'pvideo', src: fullOf(pv.video), poster: thumbOf(pv), controls: true, loop: true, autoplay: true, muted: true })
+          : pv && pv.image ? h('img', { class: 'pvideo', src: canFull() ? fullOf(pv.image) : thumbOf(pv), alt: '', onerror: (e) => { const t = thumbOf(pv); if (!e.target.src.endsWith(t)) e.target.src = t; } }) : null,
         h('span', { class: 'kind' }, packName(x.pack)),
         h('h2', {}, skillTitle(x)),
         x.blurb ? h('p', { class: 'lead' }, x.blurb) : null,
@@ -975,6 +982,7 @@
         field(tr('视频模型（含原生音频）', 'Video model (native audio)'), inp('videoModel')),
         field(tr('视频分辨率', 'Video resolution'), sel('videoResolution', [['1080p', '1080p'], ['720p', '720p'], ['480p', '480p']])),
         field(tr('听音检查模型', 'Listening model'), inp('listenModel')),
+        field(tr('预览资源地址（大图和预览视频）', 'Preview address (full stills and clips)'), inp('previewBaseURL', 'text', { placeholder: s.previewSource === 'remote' ? tr('已内置', 'built in') : 'https://…' })),
         field(tr('实验预算', 'Lab budget'), inp('labBudget', 'number')),
         field(tr('单张图价格（可选，用于估算）', 'Price per image (optional)'), inp('priceImage', 'number', { step: '0.01' })),
         field(tr('每秒视频价格（可选）', 'Price per video second (optional)'), inp('priceVideoSecond', 'number', { step: '0.01' }))));
@@ -1092,6 +1100,12 @@
     if (e.type === 'error' && e.scope !== 'scout') toast(e.text, 'error');
     if (e.type === 'lab' && window.labOnEvent) window.labOnEvent(S, e);
     if (e.type === 'persona' && window.personaOnEvent) window.personaOnEvent(e);
+    if (e.type === 'tools') {
+      const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);
+      if (e.status === 'downloading') { const pct = e.total ? Math.round((e.got / e.total) * 100) : 0; if (Date.now() - (state.ffToast || 0) > 4000 || pct >= 100) { state.ffToast = Date.now(); toast(tr(`第一次用，正在下载 ffmpeg ${pct}%`, `First use: downloading ffmpeg ${pct}%`)); } }
+      else if (e.status === 'ready' && state.ffToast) { state.ffToast = 0; toast(tr('ffmpeg 好了', 'ffmpeg is ready')); }
+      else if (e.status === 'failed') toast(tr(`ffmpeg 下载失败：${e.error}`, `ffmpeg download failed: ${e.error}`), 'error');
+    }
     if (e.type === 'skill' && e.stage === 'classify' && e.status !== 'running' && state.page === 'library') {
       clearTimeout(libRefresh);
       libRefresh = setTimeout(renderLibrary, 400);

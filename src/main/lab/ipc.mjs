@@ -337,6 +337,7 @@ export function registerLab(svc) {
         fresh.stages.edit = x.stages.edit;
         return s.save(fresh);
       };
+      if (svc.needFfmpeg && !svc.tools().ffmpeg) { ev(id, { stage: 'generate', item: 'ffmpeg', status: 'running', note: 'downloading' }); await svc.needFfmpeg().then(() => ev(id, { stage: 'generate', item: 'ffmpeg', status: 'done' }), (e) => ev(id, { stage: 'generate', item: 'ffmpeg', status: 'failed', error: e.message })); }
       const ctx = { moss: moss(), store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
       try {
         await produce(ctx, what || 'all', shots);

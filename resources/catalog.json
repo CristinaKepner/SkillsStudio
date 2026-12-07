@@ -193,6 +193,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/craft-camera.jpg",
+        "thumb": "thumbs/craft-camera.webp",
         "video": "previews/craft-camera.mp4",
         "ratio": "16:9",
         "generated": true
@@ -232,6 +233,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/craft-composition.jpg",
+        "thumb": "thumbs/craft-composition.webp",
         "video": "previews/craft-composition.mp4",
         "ratio": "16:9",
         "generated": true
@@ -265,6 +267,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/craft-kit.jpg",
+        "thumb": "thumbs/craft-kit.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -302,6 +305,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/craft-lighting.jpg",
+        "thumb": "thumbs/craft-lighting.webp",
         "video": "previews/craft-lighting.mp4",
         "ratio": "16:9",
         "generated": true
@@ -340,6 +344,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/craft-material.jpg",
+        "thumb": "thumbs/craft-material.webp",
         "video": "previews/craft-material.mp4",
         "ratio": "16:9",
         "generated": true
@@ -378,6 +383,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/craft-motion.jpg",
+        "thumb": "thumbs/craft-motion.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -414,6 +420,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/craft-timing.jpg",
+        "thumb": "thumbs/craft-timing.webp",
         "video": "previews/craft-timing.mp4",
         "ratio": "16:9",
         "generated": true
@@ -454,6 +461,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/craft-transition.jpg",
+        "thumb": "thumbs/craft-transition.webp",
         "video": "previews/craft-transition.mp4",
         "ratio": "16:9",
         "generated": true
@@ -495,6 +503,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/music-video.jpg",
+        "thumb": "thumbs/music-video.webp",
         "video": "previews/music-video.mp4",
         "ratio": "16:9",
         "generated": true
@@ -535,6 +544,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/travel-vlog.jpg",
+        "thumb": "thumbs/travel-vlog.webp",
         "video": "previews/travel-vlog.mp4",
         "ratio": "9:16",
         "generated": true
@@ -576,6 +586,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/action-fight.jpg",
+        "thumb": "thumbs/action-fight.webp",
         "video": "previews/action-fight.mp4",
         "ratio": "16:9",
         "generated": true
@@ -616,6 +627,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/brand-tvc.jpg",
+        "thumb": "thumbs/brand-tvc.webp",
         "video": "previews/brand-tvc.mp4",
         "ratio": "16:9",
         "generated": true
@@ -655,6 +667,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/comedy-sketch.jpg",
+        "thumb": "thumbs/comedy-sketch.webp",
         "video": "previews/comedy-sketch.mp4",
         "ratio": "9:16",
         "generated": true
@@ -696,6 +709,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/drama-short.jpg",
+        "thumb": "thumbs/drama-short.webp",
         "video": "previews/drama-short.mp4",
         "ratio": "16:9",
         "generated": true
@@ -736,6 +750,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/emotional-art.jpg",
+        "thumb": "thumbs/emotional-art.webp",
         "video": "previews/emotional-art.mp4",
         "ratio": "16:9",
         "generated": true
@@ -776,6 +791,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/fantasy-adventure.jpg",
+        "thumb": "thumbs/fantasy-adventure.webp",
         "video": "previews/fantasy-adventure.mp4",
         "ratio": "16:9",
         "generated": true
@@ -816,6 +832,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/game-fanfic.jpg",
+        "thumb": "thumbs/game-fanfic.webp",
         "video": "previews/game-fanfic.mp4",
         "ratio": "16:9",
         "generated": true
@@ -856,6 +873,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/guofeng-history.jpg",
+        "thumb": "thumbs/guofeng-history.webp",
         "video": "previews/guofeng-history.mp4",
         "ratio": "16:9",
         "generated": true
@@ -897,6 +915,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/ip-mascot-promo.jpg",
+        "thumb": "thumbs/ip-mascot-promo.webp",
         "video": "previews/ip-mascot-promo.mp4",
         "ratio": "9:16",
         "generated": true
@@ -938,6 +957,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/music-video.jpg",
+        "thumb": "thumbs/music-video.webp",
         "video": "previews/music-video.mp4",
         "ratio": "16:9",
         "generated": true
@@ -978,6 +998,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/scifi.jpg",
+        "thumb": "thumbs/scifi.webp",
         "video": "previews/scifi.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1017,6 +1038,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/series-drama.jpg",
+        "thumb": "thumbs/series-drama.webp",
         "video": "previews/series-drama.mp4",
         "ratio": "9:16",
         "generated": true
@@ -1057,6 +1079,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/suspense-horror.jpg",
+        "thumb": "thumbs/suspense-horror.webp",
         "video": "previews/suspense-horror.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1094,6 +1117,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/narrative-film.jpg",
+        "thumb": "thumbs/narrative-film.webp",
         "video": "previews/narrative-film.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1133,6 +1157,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/reel-restyle.jpg",
+        "thumb": "thumbs/reel-restyle.webp",
         "video": "previews/reel-restyle.mp4",
         "ratio": "9:16",
         "generated": true
@@ -1164,6 +1189,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/skill-advisor.jpg",
+        "thumb": "thumbs/skill-advisor.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -1195,6 +1221,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/director-playbook.jpg",
+        "thumb": "thumbs/director-playbook.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -1237,6 +1264,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/macro-to-wide-product-reveal.jpg",
+        "thumb": "thumbs/macro-to-wide-product-reveal.webp",
         "video": "previews/macro-to-wide-product-reveal.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1280,6 +1308,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/3d-animated-dialogue-scene.jpg",
+        "thumb": "thumbs/3d-animated-dialogue-scene.webp",
         "video": "previews/3d-animated-dialogue-scene.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1323,6 +1352,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/push-in-vfx-transition-reveal.jpg",
+        "thumb": "thumbs/push-in-vfx-transition-reveal.webp",
         "video": "previews/push-in-vfx-transition-reveal.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1366,6 +1396,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/cinematic-tracking-shot.jpg",
+        "thumb": "thumbs/cinematic-tracking-shot.webp",
         "video": "previews/cinematic-tracking-shot.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1407,6 +1438,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/vid2vid-combat-restyling.jpg",
+        "thumb": "thumbs/vid2vid-combat-restyling.webp",
         "video": "previews/vid2vid-combat-restyling.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1448,6 +1480,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/multi-stage-emotion-transition.jpg",
+        "thumb": "thumbs/multi-stage-emotion-transition.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -1488,6 +1521,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/emotional-dissolve-reveal.jpg",
+        "thumb": "thumbs/emotional-dissolve-reveal.webp",
         "video": "previews/emotional-dissolve-reveal.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1528,6 +1562,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/center-anchored-match-cut.jpg",
+        "thumb": "thumbs/center-anchored-match-cut.webp",
         "video": "previews/center-anchored-match-cut.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1569,6 +1604,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/macro-prop-transition-chain.jpg",
+        "thumb": "thumbs/macro-prop-transition-chain.webp",
         "video": "previews/macro-prop-transition-chain.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1610,6 +1646,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/window-portal-world-chain.jpg",
+        "thumb": "thumbs/window-portal-world-chain.webp",
         "video": "previews/window-portal-world-chain.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1651,6 +1688,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/one-take-room-portal-transitions.jpg",
+        "thumb": "thumbs/one-take-room-portal-transitions.webp",
         "video": "previews/one-take-room-portal-transitions.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1691,6 +1729,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/backlit-silhouette-music-video.jpg",
+        "thumb": "thumbs/backlit-silhouette-music-video.webp",
         "video": "previews/backlit-silhouette-music-video.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1731,6 +1770,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/color-block-flavor-cuts.jpg",
+        "thumb": "thumbs/color-block-flavor-cuts.webp",
         "video": "previews/color-block-flavor-cuts.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1775,6 +1815,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/juice-tsunami-world-flip.jpg",
+        "thumb": "thumbs/juice-tsunami-world-flip.webp",
         "video": "previews/juice-tsunami-world-flip.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1818,6 +1859,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/neon-slapstick-hardcut.jpg",
+        "thumb": "thumbs/neon-slapstick-hardcut.webp",
         "video": "previews/neon-slapstick-hardcut.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1860,6 +1902,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/door-push-light-reveal-transition.jpg",
+        "thumb": "thumbs/door-push-light-reveal-transition.webp",
         "video": "previews/door-push-light-reveal-transition.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1903,6 +1946,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/circular-motif-crash-zoom.jpg",
+        "thumb": "thumbs/circular-motif-crash-zoom.webp",
         "video": "previews/circular-motif-crash-zoom.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1946,6 +1990,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/multi-character-longtake-reveal.jpg",
+        "thumb": "thumbs/multi-character-longtake-reveal.webp",
         "video": "previews/multi-character-longtake-reveal.mp4",
         "ratio": "16:9",
         "generated": true
@@ -1989,6 +2034,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/clay-render-scale-reveal.jpg",
+        "thumb": "thumbs/clay-render-scale-reveal.webp",
         "video": "previews/clay-render-scale-reveal.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2031,6 +2077,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/reference-motion-transfer-fpv.jpg",
+        "thumb": "thumbs/reference-motion-transfer-fpv.webp",
         "video": "previews/reference-motion-transfer-fpv.mp4",
         "ratio": "9:16",
         "generated": true
@@ -2071,6 +2118,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/reference-video-relighting.jpg",
+        "thumb": "thumbs/reference-video-relighting.webp",
         "video": "previews/reference-video-relighting.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2112,6 +2160,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/mirror-frame-micro-expression-push.jpg",
+        "thumb": "thumbs/mirror-frame-micro-expression-push.webp",
         "video": "previews/mirror-frame-micro-expression-push.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2155,6 +2204,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/motion-locked-style-switch.jpg",
+        "thumb": "thumbs/motion-locked-style-switch.webp",
         "video": "previews/motion-locked-style-switch.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2197,6 +2247,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/macro-temporal-extension.jpg",
+        "thumb": "thumbs/macro-temporal-extension.webp",
         "video": "previews/macro-temporal-extension.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2239,6 +2290,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/pov-prop-match-whip-montage.jpg",
+        "thumb": "thumbs/pov-prop-match-whip-montage.webp",
         "video": "previews/pov-prop-match-whip-montage.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2280,6 +2332,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/crisis-detail-reaction-montage.jpg",
+        "thumb": "thumbs/crisis-detail-reaction-montage.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -2322,6 +2375,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/product-to-life-warm-cut.jpg",
+        "thumb": "thumbs/product-to-life-warm-cut.webp",
         "video": "previews/product-to-life-warm-cut.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2364,6 +2418,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/reaction-to-fluid-spectacle.jpg",
+        "thumb": "thumbs/reaction-to-fluid-spectacle.webp",
         "video": "previews/reaction-to-fluid-spectacle.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2406,6 +2461,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/step-triggered-style-transition.jpg",
+        "thumb": "thumbs/step-triggered-style-transition.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -2448,6 +2504,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/reference-led-product-howto.jpg",
+        "thumb": "thumbs/reference-led-product-howto.webp",
         "video": "previews/reference-led-product-howto.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2492,6 +2549,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/portal-flight-spatial-reveal.jpg",
+        "thumb": "thumbs/portal-flight-spatial-reveal.webp",
         "video": "previews/portal-flight-spatial-reveal.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2532,6 +2590,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/same-shot-sku-replacement.jpg",
+        "thumb": "thumbs/same-shot-sku-replacement.webp",
         "video": "previews/same-shot-sku-replacement.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2574,6 +2633,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/locked-shot-ad-localization.jpg",
+        "thumb": "thumbs/locked-shot-ad-localization.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -2614,6 +2674,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/tracked-local-edit-reveal.jpg",
+        "thumb": "thumbs/tracked-local-edit-reveal.webp",
         "video": "previews/tracked-local-edit-reveal.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2657,6 +2718,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/event-to-scale-visualization.jpg",
+        "thumb": "thumbs/event-to-scale-visualization.webp",
         "video": "previews/event-to-scale-visualization.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2698,6 +2760,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/horizontal-scroll-pan.jpg",
+        "thumb": "thumbs/horizontal-scroll-pan.webp",
         "video": "previews/horizontal-scroll-pan.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2741,6 +2804,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/prop-led-explainer-sequence.jpg",
+        "thumb": "thumbs/prop-led-explainer-sequence.webp",
         "video": "previews/prop-led-explainer-sequence.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2784,6 +2848,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/single-shot-modular-assembly.jpg",
+        "thumb": "thumbs/single-shot-modular-assembly.webp",
         "video": "previews/single-shot-modular-assembly.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2827,6 +2892,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/miniature-evolution-morph.jpg",
+        "thumb": "thumbs/miniature-evolution-morph.webp",
         "video": "previews/miniature-evolution-morph.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2871,6 +2937,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/museum-guide-dynamic-showcase.jpg",
+        "thumb": "thumbs/museum-guide-dynamic-showcase.webp",
         "video": "previews/museum-guide-dynamic-showcase.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2913,6 +2980,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/fpv-drone-traverse.jpg",
+        "thumb": "thumbs/fpv-drone-traverse.webp",
         "video": "previews/fpv-drone-traverse.mp4",
         "ratio": "16:9",
         "generated": true
@@ -2953,6 +3021,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dynamic-push-pull-long-take.jpg",
+        "thumb": "thumbs/dynamic-push-pull-long-take.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -2993,6 +3062,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ui-to-3d-demo-transition.jpg",
+        "thumb": "thumbs/ui-to-3d-demo-transition.webp",
         "video": "previews/ui-to-3d-demo-transition.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3033,6 +3103,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/prompt-reveal-before-after.jpg",
+        "thumb": "thumbs/prompt-reveal-before-after.webp",
         "video": "previews/prompt-reveal-before-after.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3074,6 +3145,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/lateral-tracking-wipe-transition.jpg",
+        "thumb": "thumbs/lateral-tracking-wipe-transition.webp",
         "video": "previews/lateral-tracking-wipe-transition.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3117,6 +3189,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/anthropomorphic-plant-band.jpg",
+        "thumb": "thumbs/anthropomorphic-plant-band.webp",
         "video": "previews/anthropomorphic-plant-band.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3157,6 +3230,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/motion-reference-staging.jpg",
+        "thumb": "thumbs/motion-reference-staging.webp",
         "video": "previews/motion-reference-staging.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3199,6 +3273,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/cinematic-theatrical-montage.jpg",
+        "thumb": "thumbs/cinematic-theatrical-montage.webp",
         "video": "previews/cinematic-theatrical-montage.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3240,6 +3315,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/monochrome-scale-escalation-montage.jpg",
+        "thumb": "thumbs/monochrome-scale-escalation-montage.webp",
         "video": "previews/monochrome-scale-escalation-montage.mp4",
         "ratio": "9:16",
         "generated": true
@@ -3282,6 +3358,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/retro-sci-fi-melee-beat.jpg",
+        "thumb": "thumbs/retro-sci-fi-melee-beat.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -3323,6 +3400,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/reaction-reverse-reveal.jpg",
+        "thumb": "thumbs/reaction-reverse-reveal.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -3363,6 +3441,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/animated-horror-turn-sequence.jpg",
+        "thumb": "thumbs/animated-horror-turn-sequence.webp",
         "video": "previews/animated-horror-turn-sequence.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3404,6 +3483,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/surreal-contrast-narrative.jpg",
+        "thumb": "thumbs/surreal-contrast-narrative.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -3444,6 +3524,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/micro-clue-narrative-reversal.jpg",
+        "thumb": "thumbs/micro-clue-narrative-reversal.webp",
         "video": "previews/micro-clue-narrative-reversal.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3488,6 +3569,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/scale-reversal-emotional-payoff.jpg",
+        "thumb": "thumbs/scale-reversal-emotional-payoff.webp",
         "video": "previews/scale-reversal-emotional-payoff.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3527,6 +3609,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/emotional-pullback-and-object-reaction.jpg",
+        "thumb": "thumbs/emotional-pullback-and-object-reaction.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -3569,6 +3652,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dual-style-impact-bridge.jpg",
+        "thumb": "thumbs/dual-style-impact-bridge.webp",
         "video": "previews/dual-style-impact-bridge.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3610,6 +3694,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/system-to-person-pressure.jpg",
+        "thumb": "thumbs/system-to-person-pressure.webp",
         "video": "previews/system-to-person-pressure.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3648,6 +3733,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/cinematic-visual-storytelling-beats.jpg",
+        "thumb": "thumbs/cinematic-visual-storytelling-beats.webp",
         "video": "previews/cinematic-visual-storytelling-beats.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3689,6 +3775,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/scale-contrast-reaction-sequence.jpg",
+        "thumb": "thumbs/scale-contrast-reaction-sequence.webp",
         "video": "previews/scale-contrast-reaction-sequence.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3732,6 +3819,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/symbolic-gaze-montage.jpg",
+        "thumb": "thumbs/symbolic-gaze-montage.webp",
         "video": "previews/symbolic-gaze-montage.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3776,6 +3864,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/masked-duelist-story-beats.jpg",
+        "thumb": "thumbs/masked-duelist-story-beats.webp",
         "video": "previews/masked-duelist-story-beats.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3819,6 +3908,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/prop-emotion-scale-reveal.jpg",
+        "thumb": "thumbs/prop-emotion-scale-reveal.webp",
         "video": "previews/prop-emotion-scale-reveal.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3861,6 +3951,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/eerie-apocalyptic-montage.jpg",
+        "thumb": "thumbs/eerie-apocalyptic-montage.webp",
         "video": "previews/eerie-apocalyptic-montage.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3902,6 +3993,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/miniature-prop-relay-montage.jpg",
+        "thumb": "thumbs/miniature-prop-relay-montage.webp",
         "video": "previews/miniature-prop-relay-montage.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3945,6 +4037,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/cold-city-hero-reveal.jpg",
+        "thumb": "thumbs/cold-city-hero-reveal.webp",
         "video": "previews/cold-city-hero-reveal.mp4",
         "ratio": "16:9",
         "generated": true
@@ -3986,6 +4079,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/gesture-payoff-rescue.jpg",
+        "thumb": "thumbs/gesture-payoff-rescue.webp",
         "video": "previews/gesture-payoff-rescue.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4028,6 +4122,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/luminous-prop-story-payoff.jpg",
+        "thumb": "thumbs/luminous-prop-story-payoff.webp",
         "video": "previews/luminous-prop-story-payoff.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4070,6 +4165,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/psychological-contrast-editing.jpg",
+        "thumb": "thumbs/psychological-contrast-editing.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -4109,6 +4205,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/visual-counterproof-cuts.jpg",
+        "thumb": "thumbs/visual-counterproof-cuts.webp",
         "video": "previews/visual-counterproof-cuts.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4151,6 +4248,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/flash-burst-reveal-beats.jpg",
+        "thumb": "thumbs/flash-burst-reveal-beats.webp",
         "video": "previews/flash-burst-reveal-beats.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4192,6 +4290,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/intimate-to-system-scale.jpg",
+        "thumb": "thumbs/intimate-to-system-scale.webp",
         "video": "previews/intimate-to-system-scale.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4233,6 +4332,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/mirrored-blocking-memory-payoff.jpg",
+        "thumb": "thumbs/mirrored-blocking-memory-payoff.webp",
         "video": "previews/mirrored-blocking-memory-payoff.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4274,6 +4374,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/emotional-escalation-insert-cuts.jpg",
+        "thumb": "thumbs/emotional-escalation-insert-cuts.webp",
         "video": "previews/emotional-escalation-insert-cuts.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4315,6 +4416,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/hand-motif-emotional-triptych.jpg",
+        "thumb": "thumbs/hand-motif-emotional-triptych.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -4356,6 +4458,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/spatial-narrative-framing.jpg",
+        "thumb": "thumbs/spatial-narrative-framing.webp",
         "video": "previews/spatial-narrative-framing.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4396,6 +4499,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/scale-jump-climax-montage.jpg",
+        "thumb": "thumbs/scale-jump-climax-montage.webp",
         "video": "previews/scale-jump-climax-montage.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4439,6 +4543,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ai-narrative-shock-and-contrast.jpg",
+        "thumb": "thumbs/ai-narrative-shock-and-contrast.webp",
         "video": "previews/ai-narrative-shock-and-contrast.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4483,6 +4588,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/macro-bullet-time-orbit.jpg",
+        "thumb": "thumbs/macro-bullet-time-orbit.webp",
         "video": "previews/macro-bullet-time-orbit.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4523,6 +4629,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/wide-angle-emotion-blocking.jpg",
+        "thumb": "thumbs/wide-angle-emotion-blocking.webp",
         "video": "previews/wide-angle-emotion-blocking.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4564,6 +4671,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/scar-motif-to-fallout.jpg",
+        "thumb": "thumbs/scar-motif-to-fallout.webp",
         "video": "previews/scar-motif-to-fallout.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4606,6 +4714,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/faux-stopmotion-fable-short.jpg",
+        "thumb": "thumbs/faux-stopmotion-fable-short.webp",
         "video": "previews/faux-stopmotion-fable-short.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4647,6 +4756,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/detail-to-space-suspense.jpg",
+        "thumb": "thumbs/detail-to-space-suspense.webp",
         "video": "previews/detail-to-space-suspense.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4690,6 +4800,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/anthro-action-impact-montage.jpg",
+        "thumb": "thumbs/anthro-action-impact-montage.webp",
         "video": "previews/anthro-action-impact-montage.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4733,6 +4844,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/motivated-long-take-period-film.jpg",
+        "thumb": "thumbs/motivated-long-take-period-film.webp",
         "video": "previews/motivated-long-take-period-film.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4774,6 +4886,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/pov-gaze-horror-reveal.jpg",
+        "thumb": "thumbs/pov-gaze-horror-reveal.webp",
         "video": "previews/pov-gaze-horror-reveal.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4815,6 +4928,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/prop-pivot-parallax-chase.jpg",
+        "thumb": "thumbs/prop-pivot-parallax-chase.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -4854,6 +4968,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/prop-reveal-ironic-framing.jpg",
+        "thumb": "thumbs/prop-reveal-ironic-framing.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -4895,6 +5010,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/symbolic-field-emotion-shots.jpg",
+        "thumb": "thumbs/symbolic-field-emotion-shots.webp",
         "video": "previews/symbolic-field-emotion-shots.mp4",
         "ratio": "16:9",
         "generated": true
@@ -4938,6 +5054,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/cold-warm-eyeline-storytelling.jpg",
+        "thumb": "thumbs/cold-warm-eyeline-storytelling.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -4976,6 +5093,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/comeback-story-evidence-montage.jpg",
+        "thumb": "thumbs/comeback-story-evidence-montage.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5017,6 +5135,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/overhead-flash-lunge-hook.jpg",
+        "thumb": "thumbs/overhead-flash-lunge-hook.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5056,6 +5175,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/talking-head-layered-typography-cards.jpg",
+        "thumb": "thumbs/talking-head-layered-typography-cards.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5096,6 +5216,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/dynamic-talking-head-with-text-flashes.jpg",
+        "thumb": "thumbs/dynamic-talking-head-with-text-flashes.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5138,6 +5259,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/action-vfx-spatial-text.jpg",
+        "thumb": "thumbs/action-vfx-spatial-text.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -5178,6 +5300,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/ai-tutorial-packaging-technique.jpg",
+        "thumb": "thumbs/ai-tutorial-packaging-technique.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5218,6 +5341,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/fourth-wall-scanner-reveal.jpg",
+        "thumb": "thumbs/fourth-wall-scanner-reveal.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5258,6 +5382,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dynamic-typography-cutaways.jpg",
+        "thumb": "thumbs/dynamic-typography-cutaways.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5299,6 +5424,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/layered-keyword-interview.jpg",
+        "thumb": "thumbs/layered-keyword-interview.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5338,6 +5464,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/dynamic-pip-typography.jpg",
+        "thumb": "thumbs/dynamic-pip-typography.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5379,6 +5506,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/dynamic-word-sync-speaker.jpg",
+        "thumb": "thumbs/dynamic-word-sync-speaker.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5418,6 +5546,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/split-screen-reaction-hook.jpg",
+        "thumb": "thumbs/split-screen-reaction-hook.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5458,6 +5587,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/absurd-pov-monologue.jpg",
+        "thumb": "thumbs/absurd-pov-monologue.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5499,6 +5629,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/dynamic-doodle-talking-head.jpg",
+        "thumb": "thumbs/dynamic-doodle-talking-head.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5539,6 +5670,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dynamic-typography-reel.jpg",
+        "thumb": "thumbs/dynamic-typography-reel.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5580,6 +5712,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/viral-hook-flashback-montage.jpg",
+        "thumb": "thumbs/viral-hook-flashback-montage.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5620,6 +5753,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/business-ip-montage-and-contrast.jpg",
+        "thumb": "thumbs/business-ip-montage-and-contrast.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5659,6 +5793,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/floating-priority-layers.jpg",
+        "thumb": "thumbs/floating-priority-layers.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5699,6 +5834,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/monochrome-typography-broll.jpg",
+        "thumb": "thumbs/monochrome-typography-broll.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5739,6 +5875,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/proof-first-grid-tutorial.jpg",
+        "thumb": "thumbs/proof-first-grid-tutorial.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -5777,6 +5914,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dynamic-tutorial-packaging.jpg",
+        "thumb": "thumbs/dynamic-tutorial-packaging.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -5815,6 +5953,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/split-screen-spectacle-commentary.jpg",
+        "thumb": "thumbs/split-screen-spectacle-commentary.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5853,6 +5992,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ai-character-flow-editing.jpg",
+        "thumb": "thumbs/ai-character-flow-editing.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5892,6 +6032,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/overhead-jumpcut-hook.jpg",
+        "thumb": "thumbs/overhead-jumpcut-hook.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5931,6 +6072,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/kinetic-text-bw-hook.jpg",
+        "thumb": "thumbs/kinetic-text-bw-hook.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -5971,6 +6113,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/overhead-doodle-infographic.jpg",
+        "thumb": "thumbs/overhead-doodle-infographic.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6008,6 +6151,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/spatial-tier-list-presentation.jpg",
+        "thumb": "thumbs/spatial-tier-list-presentation.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6049,6 +6193,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/overload-to-ui-reveal.jpg",
+        "thumb": "thumbs/overload-to-ui-reveal.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6085,6 +6230,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dynamic-talking-head-hook.jpg",
+        "thumb": "thumbs/dynamic-talking-head-hook.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6124,6 +6270,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/talking-head-kinetic-pitch.jpg",
+        "thumb": "thumbs/talking-head-kinetic-pitch.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6164,6 +6311,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/absurd-cinematic-cta-cut.jpg",
+        "thumb": "thumbs/absurd-cinematic-cta-cut.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -6202,6 +6350,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/absurd-intrusion-hook.jpg",
+        "thumb": "thumbs/absurd-intrusion-hook.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -6240,6 +6389,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/animated-doodle-talking-head.jpg",
+        "thumb": "thumbs/animated-doodle-talking-head.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6275,6 +6425,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dynamic-typography-talking-head.jpg",
+        "thumb": "thumbs/dynamic-typography-talking-head.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6313,6 +6464,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dynamic-talking-head-montage.jpg",
+        "thumb": "thumbs/dynamic-talking-head-montage.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6354,6 +6506,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/stadium-milestone-celebration.jpg",
+        "thumb": "thumbs/stadium-milestone-celebration.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -6392,6 +6545,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dynamic-typography-and-multicam-hook.jpg",
+        "thumb": "thumbs/dynamic-typography-and-multicam-hook.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6428,6 +6582,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/minimalist-text-cta-sequence.jpg",
+        "thumb": "thumbs/minimalist-text-cta-sequence.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6466,6 +6621,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/interactive-collage-layering.jpg",
+        "thumb": "thumbs/interactive-collage-layering.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6504,6 +6660,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/high-contrast-number-hook.jpg",
+        "thumb": "thumbs/high-contrast-number-hook.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6544,6 +6701,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/business-advice-montage.jpg",
+        "thumb": "thumbs/business-advice-montage.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6582,6 +6740,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/surreal-disruption-hook.jpg",
+        "thumb": "thumbs/surreal-disruption-hook.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -6620,6 +6779,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dynamic-tutorial-packaging-2.jpg",
+        "thumb": "thumbs/dynamic-tutorial-packaging-2.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6658,6 +6818,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/contrast-hook-evidence-montage.jpg",
+        "thumb": "thumbs/contrast-hook-evidence-montage.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6698,6 +6859,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dynamic-talking-head-3d-broll.jpg",
+        "thumb": "thumbs/dynamic-talking-head-3d-broll.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6735,6 +6897,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/fisheye-vignette-monologue.jpg",
+        "thumb": "thumbs/fisheye-vignette-monologue.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6776,6 +6939,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/low-key-fade-out-ending.jpg",
+        "thumb": "thumbs/low-key-fade-out-ending.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6815,6 +6979,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/fisheye-subject-framing-overlay.jpg",
+        "thumb": "thumbs/fisheye-subject-framing-overlay.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -6856,6 +7021,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/floating-ui-workflow-explainer.jpg",
+        "thumb": "thumbs/floating-ui-workflow-explainer.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6896,6 +7062,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dynamic-portrait-packaging.jpg",
+        "thumb": "thumbs/dynamic-portrait-packaging.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6937,6 +7104,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/extreme-angle-emphasis-cut.jpg",
+        "thumb": "thumbs/extreme-angle-emphasis-cut.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -6977,6 +7145,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/single-shot-argument-typography.jpg",
+        "thumb": "thumbs/single-shot-argument-typography.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7017,6 +7186,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/overhead-doodle-monologue.jpg",
+        "thumb": "thumbs/overhead-doodle-monologue.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7055,6 +7225,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dynamic-typography-outro.jpg",
+        "thumb": "thumbs/dynamic-typography-outro.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -7094,6 +7265,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/gesture-day-night-kinetic-type.jpg",
+        "thumb": "thumbs/gesture-day-night-kinetic-type.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -7130,6 +7302,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/karaoke-caption-black-card-reveal.jpg",
+        "thumb": "thumbs/karaoke-caption-black-card-reveal.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7168,6 +7341,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/framing-contrast-explainer-short.jpg",
+        "thumb": "thumbs/framing-contrast-explainer-short.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7207,6 +7381,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/result-first-split-tutorial.jpg",
+        "thumb": "thumbs/result-first-split-tutorial.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7242,6 +7417,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/numbered-style-list-overlay.jpg",
+        "thumb": "thumbs/numbered-style-list-overlay.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7282,6 +7458,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/fisheye-talking-head-spin.jpg",
+        "thumb": "thumbs/fisheye-talking-head-spin.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7324,6 +7501,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/dark-monologue-kinetic-captions.jpg",
+        "thumb": "thumbs/dark-monologue-kinetic-captions.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7365,6 +7543,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/overhead-doodle-explainer.jpg",
+        "thumb": "thumbs/overhead-doodle-explainer.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7405,6 +7584,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/number-hook-podcast-reverse.jpg",
+        "thumb": "thumbs/number-hook-podcast-reverse.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7445,6 +7625,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/snap-cut-kinetic-caption-talking-head.jpg",
+        "thumb": "thumbs/snap-cut-kinetic-caption-talking-head.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7487,6 +7668,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/weapon-metaphor-escalation-ad.jpg",
+        "thumb": "thumbs/weapon-metaphor-escalation-ad.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -7526,6 +7708,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/contrast-hook-result-card-cta.jpg",
+        "thumb": "thumbs/contrast-hook-result-card-cta.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7562,6 +7745,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/tier-list-overlay-reel.jpg",
+        "thumb": "thumbs/tier-list-overlay-reel.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7602,6 +7786,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/kinetic-type-talking-head.jpg",
+        "thumb": "thumbs/kinetic-type-talking-head.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7644,6 +7829,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/talking-head-broll-word-caption-hook.jpg",
+        "thumb": "thumbs/talking-head-broll-word-caption-hook.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7683,6 +7869,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/list-hook-card-to-example.jpg",
+        "thumb": "thumbs/list-hook-card-to-example.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -7722,6 +7909,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/grid-mask-caption-hook.jpg",
+        "thumb": "thumbs/grid-mask-caption-hook.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -7762,6 +7950,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/negation-hook-text-stack.jpg",
+        "thumb": "thumbs/negation-hook-text-stack.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7802,6 +7991,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/caption-relay-montage.jpg",
+        "thumb": "thumbs/caption-relay-montage.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7842,6 +8032,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/greenscreen-cutaway-explainer.jpg",
+        "thumb": "thumbs/greenscreen-cutaway-explainer.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7880,6 +8071,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/countdown-split-tutorial-hook.jpg",
+        "thumb": "thumbs/countdown-split-tutorial-hook.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7923,6 +8115,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/talking-head-to-ai-spectacle-cutaway.jpg",
+        "thumb": "thumbs/talking-head-to-ai-spectacle-cutaway.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -7963,6 +8156,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/react-to-result-split-hook.jpg",
+        "thumb": "thumbs/react-to-result-split-hook.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -8003,6 +8197,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/three-tier-ad-rating-layout.jpg",
+        "thumb": "thumbs/three-tier-ad-rating-layout.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -8043,6 +8238,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/split-screen-reaction-explainer.jpg",
+        "thumb": "thumbs/split-screen-reaction-explainer.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -8082,6 +8278,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/split-screen-proof-stack-hook.jpg",
+        "thumb": "thumbs/split-screen-proof-stack-hook.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -8122,6 +8319,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/gesture-triggered-scene-morph.jpg",
+        "thumb": "thumbs/gesture-triggered-scene-morph.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -8162,6 +8360,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/three-bucket-sorting-overlay.jpg",
+        "thumb": "thumbs/three-bucket-sorting-overlay.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -8202,6 +8401,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/daily-vlog-type-teaser.jpg",
+        "thumb": "thumbs/daily-vlog-type-teaser.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -8241,6 +8441,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/cutout-layer-demo-card.jpg",
+        "thumb": "thumbs/cutout-layer-demo-card.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -8281,6 +8482,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/countdown-list-talking-head.jpg",
+        "thumb": "thumbs/countdown-list-talking-head.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -8323,6 +8525,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/voiceover-matched-texture-montage.jpg",
+        "thumb": "thumbs/voiceover-matched-texture-montage.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -8365,6 +8568,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/talking-head-grid-listicle.jpg",
+        "thumb": "thumbs/talking-head-grid-listicle.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -8408,6 +8612,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/multi-angle-talking-head-hook.jpg",
+        "thumb": "thumbs/multi-angle-talking-head-hook.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -8449,6 +8654,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/split-screen-proof-hook-explainer.jpg",
+        "thumb": "thumbs/split-screen-proof-hook-explainer.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -8490,6 +8696,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/kinetic-caption-mirror-hook.jpg",
+        "thumb": "thumbs/kinetic-caption-mirror-hook.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -8531,6 +8738,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/monochrome-moodboard-collage-explainer.jpg",
+        "thumb": "thumbs/monochrome-moodboard-collage-explainer.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -8573,6 +8781,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/kinetic-keyword-hook-talking-head.jpg",
+        "thumb": "thumbs/kinetic-keyword-hook-talking-head.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -8615,6 +8824,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ip-mascot-multi-role-transition.jpg",
+        "thumb": "thumbs/ip-mascot-multi-role-transition.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -8657,6 +8867,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/emotion-and-world-reveal.jpg",
+        "thumb": "thumbs/emotion-and-world-reveal.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -8698,6 +8909,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/mascot-festival-journey.jpg",
+        "thumb": "thumbs/mascot-festival-journey.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -8740,6 +8952,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/letter-clue-pov-reaction-flashback.jpg",
+        "thumb": "thumbs/letter-clue-pov-reaction-flashback.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -8785,6 +8998,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/game-style-hopping-montage.jpg",
+        "thumb": "thumbs/game-style-hopping-montage.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -8828,6 +9042,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/cinematic-mascot-standoff.jpg",
+        "thumb": "thumbs/cinematic-mascot-standoff.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -8869,6 +9084,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/stylized-comic-montage-cockpit.jpg",
+        "thumb": "thumbs/stylized-comic-montage-cockpit.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -8912,6 +9128,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/ip-space-exploration.jpg",
+        "thumb": "thumbs/ip-space-exploration.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -8953,6 +9170,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/anachronistic-product-placement.jpg",
+        "thumb": "thumbs/anachronistic-product-placement.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -8996,6 +9214,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/soft-surreal-worldbuilding.jpg",
+        "thumb": "thumbs/soft-surreal-worldbuilding.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9038,6 +9257,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/absurd-crisis-contrast.jpg",
+        "thumb": "thumbs/absurd-crisis-contrast.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9080,6 +9300,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/epic-spatial-camera-moves.jpg",
+        "thumb": "thumbs/epic-spatial-camera-moves.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9123,6 +9344,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/cinematic-character-intro-sequence.jpg",
+        "thumb": "thumbs/cinematic-character-intro-sequence.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9165,6 +9387,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/absurd-ip-epic-contrast.jpg",
+        "thumb": "thumbs/absurd-ip-epic-contrast.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9207,6 +9430,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ensemble-scale-contrast.jpg",
+        "thumb": "thumbs/ensemble-scale-contrast.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9252,6 +9476,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/landmark-to-product-morph-quest.jpg",
+        "thumb": "thumbs/landmark-to-product-morph-quest.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9294,6 +9519,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/guofeng-mv-hook-and-release.jpg",
+        "thumb": "thumbs/guofeng-mv-hook-and-release.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9337,6 +9563,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/pet-spirit-ensemble-comedy.jpg",
+        "thumb": "thumbs/pet-spirit-ensemble-comedy.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9381,6 +9608,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/mascot-landmark-morph-journey.jpg",
+        "thumb": "thumbs/mascot-landmark-morph-journey.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9423,6 +9651,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/chapter-card-warm-cold-montage.jpg",
+        "thumb": "thumbs/chapter-card-warm-cold-montage.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9466,6 +9695,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ensemble-performance-montage.jpg",
+        "thumb": "thumbs/ensemble-performance-montage.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9508,6 +9738,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/mascot-parody-scene-transplant.jpg",
+        "thumb": "thumbs/mascot-parody-scene-transplant.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9551,6 +9782,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/retro-modern-brand-comedy-reversal.jpg",
+        "thumb": "thumbs/retro-modern-brand-comedy-reversal.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9594,6 +9826,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/landmark-mascot-world-tour.jpg",
+        "thumb": "thumbs/landmark-mascot-world-tour.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9638,6 +9871,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/retro-cartoon-to-3d-brand-reveal.jpg",
+        "thumb": "thumbs/retro-cartoon-to-3d-brand-reveal.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9680,6 +9914,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/docu-style-fantasy-world-scene.jpg",
+        "thumb": "thumbs/docu-style-fantasy-world-scene.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9722,6 +9957,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/mascot-giant-festival-choreo.jpg",
+        "thumb": "thumbs/mascot-giant-festival-choreo.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9765,6 +10001,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/memory-world-scale-escalation.jpg",
+        "thumb": "thumbs/memory-world-scale-escalation.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9806,6 +10043,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/psychological-pressure-cut-sequence.jpg",
+        "thumb": "thumbs/psychological-pressure-cut-sequence.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9848,6 +10086,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/scale-jump-auction-cut.jpg",
+        "thumb": "thumbs/scale-jump-auction-cut.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9892,6 +10131,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ingredient-world-mascot-transform.jpg",
+        "thumb": "thumbs/ingredient-world-mascot-transform.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9935,6 +10175,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/genre-to-everyday-comedy.jpg",
+        "thumb": "thumbs/genre-to-everyday-comedy.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -9978,6 +10219,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/mythic-shot-ladder.jpg",
+        "thumb": "thumbs/mythic-shot-ladder.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10021,6 +10263,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/found-footage-dv-jumpscare.jpg",
+        "thumb": "thumbs/found-footage-dv-jumpscare.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10065,6 +10308,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/morph-transition-fairytale-ad.jpg",
+        "thumb": "thumbs/morph-transition-fairytale-ad.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10105,6 +10349,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/mascot-breakup-micro-drama.jpg",
+        "thumb": "thumbs/mascot-breakup-micro-drama.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10148,6 +10393,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/storyteller-hook-opener.jpg",
+        "thumb": "thumbs/storyteller-hook-opener.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10190,6 +10436,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/prop-to-landmark-origin-reveal.jpg",
+        "thumb": "thumbs/prop-to-landmark-origin-reveal.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10232,6 +10479,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/mascot-wipe-world-tour.jpg",
+        "thumb": "thumbs/mascot-wipe-world-tour.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10274,6 +10522,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/wipe-reveal-power-reversal.jpg",
+        "thumb": "thumbs/wipe-reveal-power-reversal.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10318,6 +10567,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ip-mascot-chase-and-portal-transitions.jpg",
+        "thumb": "thumbs/ip-mascot-chase-and-portal-transitions.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10360,6 +10610,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/mascot-flying-journey-montage.jpg",
+        "thumb": "thumbs/mascot-flying-journey-montage.webp",
         "video": "previews/mascot-flying-journey-montage.mp4",
         "ratio": "16:9",
         "generated": true
@@ -10405,6 +10656,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/hero-partner-escalation.jpg",
+        "thumb": "thumbs/hero-partner-escalation.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10447,6 +10699,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/romantic-temporal-montage.jpg",
+        "thumb": "thumbs/romantic-temporal-montage.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10489,6 +10742,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/period-couple-micro-expression-cut.jpg",
+        "thumb": "thumbs/period-couple-micro-expression-cut.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10531,6 +10785,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/felt-diorama-micro-world.jpg",
+        "thumb": "thumbs/felt-diorama-micro-world.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10574,6 +10829,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/comedic-scale-jump-and-epic-reveal.jpg",
+        "thumb": "thumbs/comedic-scale-jump-and-epic-reveal.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10616,6 +10872,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/gadget-launch-micro-macro.jpg",
+        "thumb": "thumbs/gadget-launch-micro-macro.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10658,6 +10915,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/action-led-empathy-montage.jpg",
+        "thumb": "thumbs/action-led-empathy-montage.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10701,6 +10959,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/felt-macro-tactile-explainer.jpg",
+        "thumb": "thumbs/felt-macro-tactile-explainer.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10744,6 +11003,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ritual-reveal-awakening-montage.jpg",
+        "thumb": "thumbs/ritual-reveal-awakening-montage.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10788,6 +11048,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ip-mascot-period-drama-contrast.jpg",
+        "thumb": "thumbs/ip-mascot-period-drama-contrast.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -10830,6 +11091,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dual-tone-duel-blocking.jpg",
+        "thumb": "thumbs/dual-tone-duel-blocking.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10874,6 +11136,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/painting-portal-comedy.jpg",
+        "thumb": "thumbs/painting-portal-comedy.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10917,6 +11180,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/symmetric-formation-lone-hero.jpg",
+        "thumb": "thumbs/symmetric-formation-lone-hero.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -10960,6 +11224,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/evidence-reveal-emotional-montage.jpg",
+        "thumb": "thumbs/evidence-reveal-emotional-montage.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11003,6 +11268,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/mixed-media-plush-integration.jpg",
+        "thumb": "thumbs/mixed-media-plush-integration.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11047,6 +11313,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/wuxia-speed-ramp-fight-cut.jpg",
+        "thumb": "thumbs/wuxia-speed-ramp-fight-cut.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11089,6 +11356,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/material-world-ensemble-departure-montag.jpg",
+        "thumb": "thumbs/material-world-ensemble-departure-montag.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11131,6 +11399,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/porthole-wipe-travel-one-take.jpg",
+        "thumb": "thumbs/porthole-wipe-travel-one-take.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11173,6 +11442,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/emotional-scale-shift-concert.jpg",
+        "thumb": "thumbs/emotional-scale-shift-concert.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -11216,6 +11486,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ground-chase-angle-montage.jpg",
+        "thumb": "thumbs/ground-chase-angle-montage.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11258,6 +11529,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/one-take-push-in-confrontation.jpg",
+        "thumb": "thumbs/one-take-push-in-confrontation.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11299,6 +11571,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/moving-light-delayed-reveal.jpg",
+        "thumb": "thumbs/moving-light-delayed-reveal.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -11342,6 +11615,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/studio-to-neon-contrast-cut.jpg",
+        "thumb": "thumbs/studio-to-neon-contrast-cut.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -11384,6 +11658,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ots-to-macro-reveal.jpg",
+        "thumb": "thumbs/ots-to-macro-reveal.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11427,6 +11702,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/numbered-seat-map-one-take.jpg",
+        "thumb": "thumbs/numbered-seat-map-one-take.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11468,6 +11744,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/object-morphing-montage.jpg",
+        "thumb": "thumbs/object-morphing-montage.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11508,6 +11785,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/comic-size-contrast-interaction.jpg",
+        "thumb": "thumbs/comic-size-contrast-interaction.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11547,6 +11825,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ground-collapse-transition.jpg",
+        "thumb": "thumbs/ground-collapse-transition.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11588,6 +11867,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/surreal-spectacle-transition.jpg",
+        "thumb": "thumbs/surreal-spectacle-transition.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11631,6 +11911,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/occlusion-wipe-flythrough.jpg",
+        "thumb": "thumbs/occlusion-wipe-flythrough.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11673,6 +11954,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/first-person-neon-walkthrough.jpg",
+        "thumb": "thumbs/first-person-neon-walkthrough.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11713,6 +11995,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/standoff-ots-sequence.jpg",
+        "thumb": "thumbs/standoff-ots-sequence.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11753,6 +12036,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/anime-combat-sequence.jpg",
+        "thumb": "thumbs/anime-combat-sequence.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11793,6 +12077,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/subject-relay-tracking.jpg",
+        "thumb": "thumbs/subject-relay-tracking.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11834,6 +12119,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/micro-fantasy-interaction.jpg",
+        "thumb": "thumbs/micro-fantasy-interaction.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11877,6 +12163,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/neon-night-standoff-brawl.jpg",
+        "thumb": "thumbs/neon-night-standoff-brawl.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11920,6 +12207,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/fpv-disaster-parkour-longtake.jpg",
+        "thumb": "thumbs/fpv-disaster-parkour-longtake.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -11961,6 +12249,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/scale-contrast-power-reveal.jpg",
+        "thumb": "thumbs/scale-contrast-power-reveal.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12003,6 +12292,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/detail-to-portrait-brand-reveal.jpg",
+        "thumb": "thumbs/detail-to-portrait-brand-reveal.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -12044,6 +12334,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/epic-monster-attack-sequence.jpg",
+        "thumb": "thumbs/epic-monster-attack-sequence.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12087,6 +12378,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/impact-and-arc-action.jpg",
+        "thumb": "thumbs/impact-and-arc-action.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12127,6 +12419,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/fluid-tracking-to-aerial-reveal.jpg",
+        "thumb": "thumbs/fluid-tracking-to-aerial-reveal.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12167,6 +12460,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/fpv-flight-simulation.jpg",
+        "thumb": "thumbs/fpv-flight-simulation.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -12207,6 +12501,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/action-tracking-speed-ramp.jpg",
+        "thumb": "thumbs/action-tracking-speed-ramp.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12250,6 +12545,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/shockwave-crowd-blast-hero.jpg",
+        "thumb": "thumbs/shockwave-crowd-blast-hero.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12291,6 +12587,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/pov-action-chase.jpg",
+        "thumb": "thumbs/pov-action-chase.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12332,6 +12629,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dynamic-stage-performance.jpg",
+        "thumb": "thumbs/dynamic-stage-performance.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -12375,6 +12673,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/dual-color-energy-duel-cuts.jpg",
+        "thumb": "thumbs/dual-color-energy-duel-cuts.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12416,6 +12715,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/single-take-creature-swarm.jpg",
+        "thumb": "thumbs/single-take-creature-swarm.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -12456,6 +12756,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/rube-goldberg-process-montage.jpg",
+        "thumb": "thumbs/rube-goldberg-process-montage.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12496,6 +12797,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/silhouette-suspense-to-closeup.jpg",
+        "thumb": "thumbs/silhouette-suspense-to-closeup.webp",
         "video": "previews/silhouette-suspense-to-closeup.mp4",
         "ratio": "16:9",
         "generated": true
@@ -12537,6 +12839,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/cinematic-combat-sequence.jpg",
+        "thumb": "thumbs/cinematic-combat-sequence.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12578,6 +12881,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/sci-fi-vertical-takeoff.jpg",
+        "thumb": "thumbs/sci-fi-vertical-takeoff.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12618,6 +12922,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/dramatic-stage-speech-video.jpg",
+        "thumb": "thumbs/dramatic-stage-speech-video.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -12658,6 +12963,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dynamic-mechanical-showcase.jpg",
+        "thumb": "thumbs/dynamic-mechanical-showcase.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12701,6 +13007,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/causal-vfx-reaction-sequence.jpg",
+        "thumb": "thumbs/causal-vfx-reaction-sequence.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12744,6 +13051,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/macro-to-interior-flight-bridge.jpg",
+        "thumb": "thumbs/macro-to-interior-flight-bridge.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12787,6 +13095,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/spectacle-escalation-montage.jpg",
+        "thumb": "thumbs/spectacle-escalation-montage.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12828,6 +13137,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/hype-streamer-montage.jpg",
+        "thumb": "thumbs/hype-streamer-montage.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -12872,6 +13182,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/explosion-backlight-action-hook.jpg",
+        "thumb": "thumbs/explosion-backlight-action-hook.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12915,6 +13226,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/cause-effect-prop-vfx-edit.jpg",
+        "thumb": "thumbs/cause-effect-prop-vfx-edit.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12955,6 +13267,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/absurd-sitcom-reaction.jpg",
+        "thumb": "thumbs/absurd-sitcom-reaction.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -12996,6 +13309,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/retro-split-screen-trailer.jpg",
+        "thumb": "thumbs/retro-split-screen-trailer.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -13036,6 +13350,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/backlit-emotional-reveal.jpg",
+        "thumb": "thumbs/backlit-emotional-reveal.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -13079,6 +13394,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/energy-burst-three-cut.jpg",
+        "thumb": "thumbs/energy-burst-three-cut.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -13119,6 +13435,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/suspenseful-escape-sequence.jpg",
+        "thumb": "thumbs/suspenseful-escape-sequence.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -13160,6 +13477,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/absurd-lip-sync-contrast.jpg",
+        "thumb": "thumbs/absurd-lip-sync-contrast.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -13200,6 +13518,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/pov-suspense-sequence.jpg",
+        "thumb": "thumbs/pov-suspense-sequence.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -13241,6 +13560,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/epic-symmetrical-reveal.jpg",
+        "thumb": "thumbs/epic-symmetrical-reveal.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -13283,6 +13603,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/action-combat-sequence.jpg",
+        "thumb": "thumbs/action-combat-sequence.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -13321,6 +13642,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/ai-dance-transfer.jpg",
+        "thumb": "thumbs/ai-dance-transfer.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -13364,6 +13686,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/flash-white-transformation.jpg",
+        "thumb": "thumbs/flash-white-transformation.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -13404,6 +13727,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/contrast-action-climax.jpg",
+        "thumb": "thumbs/contrast-action-climax.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -13445,6 +13769,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/particle-vortex-transition.jpg",
+        "thumb": "thumbs/particle-vortex-transition.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -13488,6 +13813,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/spectacle-to-human-match-cut.jpg",
+        "thumb": "thumbs/spectacle-to-human-match-cut.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -13529,6 +13855,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/fashion-editorial-showcase.jpg",
+        "thumb": "thumbs/fashion-editorial-showcase.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -13569,6 +13896,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/surreal-material-ui-conflict.jpg",
+        "thumb": "thumbs/surreal-material-ui-conflict.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -13612,6 +13940,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/motif-burst-fantasy-loop.jpg",
+        "thumb": "thumbs/motif-burst-fantasy-loop.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -13655,6 +13984,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/formation-dance-punch-in.jpg",
+        "thumb": "thumbs/formation-dance-punch-in.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -13697,6 +14027,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/scale-threat-pullback.jpg",
+        "thumb": "thumbs/scale-threat-pullback.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -13736,6 +14067,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/anime-fight-sequence.jpg",
+        "thumb": "thumbs/anime-fight-sequence.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -13775,6 +14107,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/fourth-wall-break-illusion.jpg",
+        "thumb": "thumbs/fourth-wall-break-illusion.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -13815,6 +14148,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/fpv-spatial-flythrough.jpg",
+        "thumb": "thumbs/fpv-spatial-flythrough.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -13857,6 +14191,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/progressive-reality-reveal.jpg",
+        "thumb": "thumbs/progressive-reality-reveal.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -13897,6 +14232,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ai-dance-pose-transfer.jpg",
+        "thumb": "thumbs/ai-dance-pose-transfer.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -13938,6 +14274,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/neon-portrait-interaction.jpg",
+        "thumb": "thumbs/neon-portrait-interaction.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -13980,6 +14317,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/progressive-brand-ending.jpg",
+        "thumb": "thumbs/progressive-brand-ending.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -14022,6 +14360,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/stop-motion-papercraft.jpg",
+        "thumb": "thumbs/stop-motion-papercraft.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -14063,6 +14402,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/action-match-transformation.jpg",
+        "thumb": "thumbs/action-match-transformation.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -14106,6 +14446,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/continuous-mechanical-reveal.jpg",
+        "thumb": "thumbs/continuous-mechanical-reveal.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -14147,6 +14488,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/quiet-connection-reverse-shot.jpg",
+        "thumb": "thumbs/quiet-connection-reverse-shot.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -14188,6 +14530,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/power-walk-reaction-edit.jpg",
+        "thumb": "thumbs/power-walk-reaction-edit.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -14229,6 +14572,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/fast-pull-out-reveal.jpg",
+        "thumb": "thumbs/fast-pull-out-reveal.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -14272,6 +14616,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/crowd-resonance-pullback.jpg",
+        "thumb": "thumbs/crowd-resonance-pullback.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -14314,6 +14659,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/low-angle-glowing-duel.jpg",
+        "thumb": "thumbs/low-angle-glowing-duel.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -14357,6 +14703,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/chibi-arena-faceoff-finisher.jpg",
+        "thumb": "thumbs/chibi-arena-faceoff-finisher.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -14394,6 +14741,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/single-take-pose-arc.jpg",
+        "thumb": "thumbs/single-take-pose-arc.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -14437,6 +14785,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/continuous-action-tracking.jpg",
+        "thumb": "thumbs/continuous-action-tracking.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -14477,6 +14826,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/action-speed-ramp-montage.jpg",
+        "thumb": "thumbs/action-speed-ramp-montage.webp",
         "video": "previews/action-speed-ramp-montage.mp4",
         "ratio": "16:9",
         "generated": true
@@ -14517,6 +14867,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/action-to-freeze-typography.jpg",
+        "thumb": "thumbs/action-to-freeze-typography.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -14556,6 +14907,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ai-narrative-shot-language.jpg",
+        "thumb": "thumbs/ai-narrative-shot-language.webp",
         "video": "previews/ai-narrative-shot-language.mp4",
         "ratio": "16:9",
         "generated": true
@@ -14594,6 +14946,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/award-ai-short-film-direction.jpg",
+        "thumb": "thumbs/award-ai-short-film-direction.webp",
         "video": "previews/award-ai-short-film-direction.mp4",
         "ratio": "16:9",
         "generated": true
@@ -14635,6 +14988,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/extreme-scale-jump-cut.jpg",
+        "thumb": "thumbs/extreme-scale-jump-cut.webp",
         "video": "previews/extreme-scale-jump-cut.mp4",
         "ratio": "16:9",
         "generated": true
@@ -14678,6 +15032,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/foreground-portal-transition.jpg",
+        "thumb": "thumbs/foreground-portal-transition.webp",
         "video": "previews/foreground-portal-transition.mp4",
         "ratio": "16:9",
         "generated": true
@@ -14718,6 +15073,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/fpv-extreme-speed-flight.jpg",
+        "thumb": "thumbs/fpv-extreme-speed-flight.webp",
         "video": "previews/fpv-extreme-speed-flight.mp4",
         "ratio": "16:9",
         "generated": true
@@ -14758,6 +15114,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/kinetic-typography-packaging.jpg",
+        "thumb": "thumbs/kinetic-typography-packaging.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -14798,6 +15155,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/locked-shot-element-replacement.jpg",
+        "thumb": "thumbs/locked-shot-element-replacement.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -14839,6 +15197,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/macro-tactile-expression.jpg",
+        "thumb": "thumbs/macro-tactile-expression.webp",
         "video": "previews/macro-tactile-expression.mp4",
         "ratio": "16:9",
         "generated": true
@@ -14882,6 +15241,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/macro-to-epic-scale-reveal.jpg",
+        "thumb": "thumbs/macro-to-epic-scale-reveal.webp",
         "video": "previews/macro-to-epic-scale-reveal.mp4",
         "ratio": "16:9",
         "generated": true
@@ -14921,6 +15281,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/micro-expression-closeup-narrative.jpg",
+        "thumb": "thumbs/micro-expression-closeup-narrative.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -14961,6 +15322,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/mixed-media-doodle-overlay.jpg",
+        "thumb": "thumbs/mixed-media-doodle-overlay.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -15002,6 +15364,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ots-emotional-dialogue-progression.jpg",
+        "thumb": "thumbs/ots-emotional-dialogue-progression.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -15045,6 +15408,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/physical-metaphor-prop-driven.jpg",
+        "thumb": "thumbs/physical-metaphor-prop-driven.webp",
         "video": "previews/physical-metaphor-prop-driven.mp4",
         "ratio": "16:9",
         "generated": true
@@ -15088,6 +15452,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/pov-first-person-immersion.jpg",
+        "thumb": "thumbs/pov-first-person-immersion.webp",
         "video": "previews/pov-first-person-immersion.mp4",
         "ratio": "16:9",
         "generated": true
@@ -15132,6 +15497,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/seamless-one-take-camera-moves.jpg",
+        "thumb": "thumbs/seamless-one-take-camera-moves.webp",
         "video": "previews/seamless-one-take-camera-moves.mp4",
         "ratio": "16:9",
         "generated": true
@@ -15173,6 +15539,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/solid-color-flash-number-hook.jpg",
+        "thumb": "thumbs/solid-color-flash-number-hook.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -15214,6 +15581,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/split-screen-evidence-hook.jpg",
+        "thumb": "thumbs/split-screen-evidence-hook.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -15256,6 +15624,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/surreal-physical-disruption.jpg",
+        "thumb": "thumbs/surreal-physical-disruption.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -15299,6 +15668,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ui-meta-visual-breakthrough.jpg",
+        "thumb": "thumbs/ui-meta-visual-breakthrough.webp",
         "video": "previews/ui-meta-visual-breakthrough.mp4",
         "ratio": "16:9",
         "generated": true
@@ -15335,6 +15705,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/viral-short-video-packaging.jpg",
+        "thumb": "thumbs/viral-short-video-packaging.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -15379,6 +15750,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/visual-anchor-match-cut.jpg",
+        "thumb": "thumbs/visual-anchor-match-cut.webp",
         "video": "previews/visual-anchor-match-cut.mp4",
         "ratio": "9:16",
         "generated": true
@@ -15420,6 +15792,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-absence-as-emotion.jpg",
+        "thumb": "thumbs/oss-absence-as-emotion.webp",
         "video": "previews/oss-absence-as-emotion.mp4",
         "ratio": "16:9",
         "generated": true
@@ -15463,6 +15836,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-action-direction-match-cut.jpg",
+        "thumb": "thumbs/oss-action-direction-match-cut.webp",
         "video": "previews/oss-action-direction-match-cut.mp4",
         "ratio": "16:9",
         "generated": true
@@ -15498,6 +15872,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-anti-default-suffix-ab.jpg",
+        "thumb": "thumbs/oss-anti-default-suffix-ab.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -15536,6 +15911,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-audio-source-and-bed.jpg",
+        "thumb": "thumbs/oss-audio-source-and-bed.webp",
         "video": "previews/oss-audio-source-and-bed.mp4",
         "ratio": "16:9",
         "generated": true
@@ -15576,6 +15952,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-audio-track-solo-edit.jpg",
+        "thumb": "thumbs/oss-audio-track-solo-edit.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -15615,6 +15992,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-beat-sync-montage.jpg",
+        "thumb": "thumbs/oss-beat-sync-montage.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -15659,6 +16037,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-blockout-motion-reference.jpg",
+        "thumb": "thumbs/oss-blockout-motion-reference.webp",
         "video": "previews/oss-blockout-motion-reference.mp4",
         "ratio": "16:9",
         "generated": true
@@ -15700,6 +16079,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-boundary-frame-continuation.jpg",
+        "thumb": "thumbs/oss-boundary-frame-continuation.webp",
         "video": "previews/oss-boundary-frame-continuation.mp4",
         "ratio": "16:9",
         "generated": true
@@ -15742,6 +16122,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-breath-float-handheld.jpg",
+        "thumb": "thumbs/oss-breath-float-handheld.webp",
         "video": "previews/oss-breath-float-handheld.mp4",
         "ratio": "16:9",
         "generated": true
@@ -15783,6 +16164,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-breathing-handheld-float.jpg",
+        "thumb": "thumbs/oss-breathing-handheld-float.webp",
         "video": "previews/oss-breathing-handheld-float.mp4",
         "ratio": "16:9",
         "generated": true
@@ -15829,6 +16211,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-camera-lens-anchor.jpg",
+        "thumb": "thumbs/oss-camera-lens-anchor.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -15871,6 +16254,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-camera-move-clone.jpg",
+        "thumb": "thumbs/oss-camera-move-clone.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -15911,6 +16295,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-camera-principle-single-rule.jpg",
+        "thumb": "thumbs/oss-camera-principle-single-rule.webp",
         "video": "previews/oss-camera-principle-single-rule.mp4",
         "ratio": "16:9",
         "generated": true
@@ -15949,6 +16334,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-capability-probe-degrade.jpg",
+        "thumb": "thumbs/oss-capability-probe-degrade.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -15994,6 +16380,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-comic-panel-staging.jpg",
+        "thumb": "thumbs/oss-comic-panel-staging.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -16039,6 +16426,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-concrete-optics-anchor.jpg",
+        "thumb": "thumbs/oss-concrete-optics-anchor.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16080,6 +16468,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-continuous-full-body-motion.jpg",
+        "thumb": "thumbs/oss-continuous-full-body-motion.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16121,6 +16510,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-cut-point-transition-naming.jpg",
+        "thumb": "thumbs/oss-cut-point-transition-naming.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16165,6 +16555,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-cutaway-explainer.jpg",
+        "thumb": "thumbs/oss-cutaway-explainer.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16246,6 +16637,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-director-premise-one-line.jpg",
+        "thumb": "thumbs/oss-director-premise-one-line.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16288,6 +16680,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-dolly-zoom-dread.jpg",
+        "thumb": "thumbs/oss-dolly-zoom-dread.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16332,6 +16725,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-energy-field-physical-feedback.jpg",
+        "thumb": "thumbs/oss-energy-field-physical-feedback.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16372,6 +16766,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-enumerated-native-sfx.jpg",
+        "thumb": "thumbs/oss-enumerated-native-sfx.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16413,6 +16808,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-event-triggered-turns.jpg",
+        "thumb": "thumbs/oss-event-triggered-turns.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16457,6 +16853,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-exploded-view-assembly.jpg",
+        "thumb": "thumbs/oss-exploded-view-assembly.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16499,6 +16896,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-face-identity-lock.jpg",
+        "thumb": "thumbs/oss-face-identity-lock.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16545,6 +16943,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-faceless-character-design.jpg",
+        "thumb": "thumbs/oss-faceless-character-design.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16586,6 +16985,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-first-last-frame-bridge.jpg",
+        "thumb": "thumbs/oss-first-last-frame-bridge.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16629,6 +17029,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-first-last-frame-shot-pair.jpg",
+        "thumb": "thumbs/oss-first-last-frame-shot-pair.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16674,6 +17075,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-five-stage-prompt-skeleton.jpg",
+        "thumb": "thumbs/oss-five-stage-prompt-skeleton.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16716,6 +17118,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-flaw-anchor-consistency.jpg",
+        "thumb": "thumbs/oss-flaw-anchor-consistency.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16759,6 +17162,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-fpv-continuous-flight.jpg",
+        "thumb": "thumbs/oss-fpv-continuous-flight.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16801,6 +17205,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-generated-vs-edited-transition.jpg",
+        "thumb": "thumbs/oss-generated-vs-edited-transition.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16846,6 +17251,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-grade-lock-pre-generation.jpg",
+        "thumb": "thumbs/oss-grade-lock-pre-generation.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16887,6 +17293,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-granularity-first-timing.jpg",
+        "thumb": "thumbs/oss-granularity-first-timing.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16926,6 +17333,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-hand-off-intent-not-implementation.jpg",
+        "thumb": "thumbs/oss-hand-off-intent-not-implementation.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -16967,6 +17375,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-identity-invariant-brief.jpg",
+        "thumb": "thumbs/oss-identity-invariant-brief.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17007,6 +17416,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-identity-reference-omission.jpg",
+        "thumb": "thumbs/oss-identity-reference-omission.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -17049,6 +17459,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-imperfection-realism-anchor.jpg",
+        "thumb": "thumbs/oss-imperfection-realism-anchor.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17092,6 +17503,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-ip-design-language-translation.jpg",
+        "thumb": "thumbs/oss-ip-design-language-translation.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17133,6 +17545,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-keyframe-end-state-sequence.jpg",
+        "thumb": "thumbs/oss-keyframe-end-state-sequence.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17174,6 +17587,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-keyframe-pair-sandwich.jpg",
+        "thumb": "thumbs/oss-keyframe-pair-sandwich.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17216,6 +17630,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-layered-frame-composition.jpg",
+        "thumb": "thumbs/oss-layered-frame-composition.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17258,6 +17673,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-light-anchor-pair.jpg",
+        "thumb": "thumbs/oss-light-anchor-pair.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17300,6 +17716,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-light-sweep-product-reveal.jpg",
+        "thumb": "thumbs/oss-light-sweep-product-reveal.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17341,6 +17758,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-lighting-observable-spec.jpg",
+        "thumb": "thumbs/oss-lighting-observable-spec.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17382,6 +17800,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-lip-sync-speaking-subject.jpg",
+        "thumb": "thumbs/oss-lip-sync-speaking-subject.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -17425,6 +17844,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-living-environment-atmosphere.jpg",
+        "thumb": "thumbs/oss-living-environment-atmosphere.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17465,6 +17885,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-long-shot-segmentation-extend.jpg",
+        "thumb": "thumbs/oss-long-shot-segmentation-extend.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17506,6 +17927,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-match-cut-pairing.jpg",
+        "thumb": "thumbs/oss-match-cut-pairing.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17547,6 +17969,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-match-cut-shape-color.jpg",
+        "thumb": "thumbs/oss-match-cut-shape-color.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17588,6 +18011,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-match-cut-transition.jpg",
+        "thumb": "thumbs/oss-match-cut-transition.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17631,6 +18055,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-material-growth-transformation.jpg",
+        "thumb": "thumbs/oss-material-growth-transformation.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17673,6 +18098,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-material-spread-transition.jpg",
+        "thumb": "thumbs/oss-material-spread-transition.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17714,6 +18140,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-mechanism-over-effect.jpg",
+        "thumb": "thumbs/oss-mechanism-over-effect.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17755,6 +18182,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-media-translation-silhouette.jpg",
+        "thumb": "thumbs/oss-media-translation-silhouette.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17796,6 +18224,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-multi-subject-reference-binding.jpg",
+        "thumb": "thumbs/oss-multi-subject-reference-binding.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17837,6 +18266,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-native-audio-symbol-score.jpg",
+        "thumb": "thumbs/oss-native-audio-symbol-score.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -17873,6 +18303,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-negative-prompt-routing.jpg",
+        "thumb": "thumbs/oss-negative-prompt-routing.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17908,6 +18339,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-negative-risk-only.jpg",
+        "thumb": "thumbs/oss-negative-risk-only.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17948,6 +18380,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-no-reference-image-pure-text.jpg",
+        "thumb": "thumbs/oss-no-reference-image-pure-text.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -17984,6 +18417,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-observable-emotion-cues.jpg",
+        "thumb": "thumbs/oss-observable-emotion-cues.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -18021,6 +18455,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-observable-performance-beats.jpg",
+        "thumb": "thumbs/oss-observable-performance-beats.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18059,6 +18494,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-occlusion-transition.jpg",
+        "thumb": "thumbs/oss-occlusion-transition.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18098,6 +18534,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-occlusion-whip-transition.jpg",
+        "thumb": "thumbs/oss-occlusion-whip-transition.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18137,6 +18574,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-one-take-walkthrough.jpg",
+        "thumb": "thumbs/oss-one-take-walkthrough.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18175,6 +18613,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-orbit-reveal.jpg",
+        "thumb": "thumbs/oss-orbit-reveal.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18214,6 +18653,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-over-shoulder-dialogue.jpg",
+        "thumb": "thumbs/oss-over-shoulder-dialogue.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18253,6 +18693,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-per-scene-reference-scope.jpg",
+        "thumb": "thumbs/oss-per-scene-reference-scope.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18294,6 +18735,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-per-second-beat-timeline.jpg",
+        "thumb": "thumbs/oss-per-second-beat-timeline.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -18334,6 +18776,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-per-shot-four-part-board.jpg",
+        "thumb": "thumbs/oss-per-shot-four-part-board.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18374,6 +18817,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-phone-camera-vlog-look.jpg",
+        "thumb": "thumbs/oss-phone-camera-vlog-look.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -18414,6 +18858,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-prepend-firstframe-endstate.jpg",
+        "thumb": "thumbs/oss-prepend-firstframe-endstate.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18454,6 +18899,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-production-audio-only.jpg",
+        "thumb": "thumbs/oss-production-audio-only.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18494,6 +18940,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-production-audio-only-lock.jpg",
+        "thumb": "thumbs/oss-production-audio-only-lock.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18533,6 +18980,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-prompt-scope-layering.jpg",
+        "thumb": "thumbs/oss-prompt-scope-layering.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18573,6 +19021,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-prop-ownership-single-instance.jpg",
+        "thumb": "thumbs/oss-prop-ownership-single-instance.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18613,6 +19062,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-reference-role-both-halves.jpg",
+        "thumb": "thumbs/oss-reference-role-both-halves.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18653,6 +19103,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-reference-slot-casting.jpg",
+        "thumb": "thumbs/oss-reference-slot-casting.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18691,6 +19142,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-replacement-timeline-inherit.jpg",
+        "thumb": "thumbs/oss-replacement-timeline-inherit.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18734,6 +19186,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-restrained-ending-hold.jpg",
+        "thumb": "thumbs/oss-restrained-ending-hold.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18773,6 +19226,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-risk-scoped-constraints.jpg",
+        "thumb": "thumbs/oss-risk-scoped-constraints.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18813,6 +19267,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-role-labeled-reference-bind.jpg",
+        "thumb": "thumbs/oss-role-labeled-reference-bind.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18855,6 +19310,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-scale-ladder.jpg",
+        "thumb": "thumbs/oss-scale-ladder.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18894,6 +19350,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-scoped-edit-two-sided.jpg",
+        "thumb": "thumbs/oss-scoped-edit-two-sided.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18937,6 +19394,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-season-light-time-passage.jpg",
+        "thumb": "thumbs/oss-season-light-time-passage.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -18978,6 +19436,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-seven-axis-character-spec.jpg",
+        "thumb": "thumbs/oss-seven-axis-character-spec.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19021,6 +19480,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-silent-restrained-closing.jpg",
+        "thumb": "thumbs/oss-silent-restrained-closing.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19061,6 +19521,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-single-primary-camera-move.jpg",
+        "thumb": "thumbs/oss-single-primary-camera-move.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19100,6 +19561,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-single-primary-move.jpg",
+        "thumb": "thumbs/oss-single-primary-move.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19140,6 +19602,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-stage-end-state-long-take.jpg",
+        "thumb": "thumbs/oss-stage-end-state-long-take.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19180,6 +19643,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-stage-granularity-budget.jpg",
+        "thumb": "thumbs/oss-stage-granularity-budget.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19221,6 +19685,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-stepped-stop-motion.jpg",
+        "thumb": "thumbs/oss-stepped-stop-motion.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19263,6 +19728,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-storyboard-to-ordered-shots.jpg",
+        "thumb": "thumbs/oss-storyboard-to-ordered-shots.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19306,6 +19772,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-storyboard-whole-board-r2v.jpg",
+        "thumb": "thumbs/oss-storyboard-whole-board-r2v.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19351,6 +19818,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-style-suffix-stack.jpg",
+        "thumb": "thumbs/oss-style-suffix-stack.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19392,6 +19860,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-symbol-coded-audio-track.jpg",
+        "thumb": "thumbs/oss-symbol-coded-audio-track.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -19434,6 +19903,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-tail-frame-chain.jpg",
+        "thumb": "thumbs/oss-tail-frame-chain.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19474,6 +19944,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-tail-frame-continuation.jpg",
+        "thumb": "thumbs/oss-tail-frame-continuation.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19514,6 +19985,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-targeted-reshoot-edit.jpg",
+        "thumb": "thumbs/oss-targeted-reshoot-edit.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19554,6 +20026,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-term-plus-description.jpg",
+        "thumb": "thumbs/oss-term-plus-description.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19593,6 +20066,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-term-plus-visible-description.jpg",
+        "thumb": "thumbs/oss-term-plus-visible-description.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19634,6 +20108,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-three-bucket-scope-lock-timing.jpg",
+        "thumb": "thumbs/oss-three-bucket-scope-lock-timing.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19674,6 +20149,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-three-layer-sound-bed.jpg",
+        "thumb": "thumbs/oss-three-layer-sound-bed.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19714,6 +20190,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-time-budget-ranges.jpg",
+        "thumb": "thumbs/oss-time-budget-ranges.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19754,6 +20231,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-timed-beat-script.jpg",
+        "thumb": "thumbs/oss-timed-beat-script.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19797,6 +20275,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-tool-named-medium-lock.jpg",
+        "thumb": "thumbs/oss-tool-named-medium-lock.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19840,6 +20319,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-tool-named-texture.jpg",
+        "thumb": "thumbs/oss-tool-named-texture.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19885,6 +20365,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-transformation-beat-timeline.jpg",
+        "thumb": "thumbs/oss-transformation-beat-timeline.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -19924,6 +20405,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-two-hander-dialogue-beat.jpg",
+        "thumb": "thumbs/oss-two-hander-dialogue-beat.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -19965,6 +20447,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-video-extension-directional.jpg",
+        "thumb": "thumbs/oss-video-extension-directional.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20006,6 +20489,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/oss-visible-end-state.jpg",
+        "thumb": "thumbs/oss-visible-end-state.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20046,6 +20530,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/oss-visible-stage-end-state.jpg",
+        "thumb": "thumbs/oss-visible-stage-end-state.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20087,6 +20572,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/cross-repo-production-rules.jpg",
+        "thumb": "thumbs/cross-repo-production-rules.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20129,6 +20615,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/story-driven-video.jpg",
+        "thumb": "thumbs/story-driven-video.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20168,6 +20655,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/single-image-to-film-top-tier-executive-director-skill.jpg",
+        "thumb": "thumbs/single-image-to-film-top-tier-executive-director-skill.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20206,6 +20694,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/multi-panel-grid-to-video-generation.jpg",
+        "thumb": "thumbs/multi-panel-grid-to-video-generation.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20249,6 +20738,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ai-short-drama-one-stop-generation.jpg",
+        "thumb": "thumbs/ai-short-drama-one-stop-generation.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -20293,6 +20783,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/product-commercial.jpg",
+        "thumb": "thumbs/product-commercial.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20335,6 +20826,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/cozy-ai-vlog-creator.jpg",
+        "thumb": "thumbs/cozy-ai-vlog-creator.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -20377,6 +20869,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/wong-kar-wai-style-shorts.jpg",
+        "thumb": "thumbs/wong-kar-wai-style-shorts.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20418,6 +20911,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/david-fincher-style-short-film.jpg",
+        "thumb": "thumbs/david-fincher-style-short-film.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20458,6 +20952,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/wes-anderson-short.jpg",
+        "thumb": "thumbs/wes-anderson-short.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20499,6 +20994,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/miyazaki-inspired-animation-creator.jpg",
+        "thumb": "thumbs/miyazaki-inspired-animation-creator.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20541,6 +21037,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/8-bit-retro-arcade-director.jpg",
+        "thumb": "thumbs/8-bit-retro-arcade-director.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20582,6 +21079,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/awesome-opus5-5-videos.jpg",
+        "thumb": "thumbs/awesome-opus5-5-videos.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20623,6 +21121,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/lemo-opuscar.jpg",
+        "thumb": "thumbs/lemo-opuscar.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20664,6 +21163,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/director-skill-cinematic-director.jpg",
+        "thumb": "thumbs/director-skill-cinematic-director.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20706,6 +21206,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/s1dashu-director-cinematic-drama.jpg",
+        "thumb": "thumbs/s1dashu-director-cinematic-drama.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20775,6 +21276,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/shuohao-novel-storyboard.jpg",
+        "thumb": "thumbs/shuohao-novel-storyboard.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20812,6 +21314,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/drama-skills-short-drama.jpg",
+        "thumb": "thumbs/drama-skills-short-drama.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -20847,6 +21350,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/film-studio-stress-test.jpg",
+        "thumb": "thumbs/film-studio-stress-test.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20888,6 +21392,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/generative-media-visual-style-direction.jpg",
+        "thumb": "thumbs/generative-media-visual-style-direction.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20924,6 +21429,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/fal-cinematography.jpg",
+        "thumb": "thumbs/fal-cinematography.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20954,6 +21460,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/magic-hour-ai-media-quality-review.jpg",
+        "thumb": "thumbs/magic-hour-ai-media-quality-review.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -20992,6 +21499,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/huashu-art-motion.jpg",
+        "thumb": "thumbs/huashu-art-motion.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21030,6 +21538,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/dashi-animationstyle.jpg",
+        "thumb": "thumbs/dashi-animationstyle.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -21069,6 +21578,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/vox-director.jpg",
+        "thumb": "thumbs/vox-director.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21107,6 +21617,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/video-shotcraft.jpg",
+        "thumb": "thumbs/video-shotcraft.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21147,6 +21658,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/90s-magical-girl-anime.jpg",
+        "thumb": "thumbs/90s-magical-girl-anime.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21186,6 +21698,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/a-bite-of-china-aesthetic-short-film.jpg",
+        "thumb": "thumbs/a-bite-of-china-aesthetic-short-film.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21224,6 +21737,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/a-cats-workday.jpg",
+        "thumb": "thumbs/a-cats-workday.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -21263,6 +21777,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/action-previs-storyboard-video.jpg",
+        "thumb": "thumbs/action-previs-storyboard-video.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21304,6 +21819,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/aesthetic-to-video.jpg",
+        "thumb": "thumbs/aesthetic-to-video.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21343,6 +21859,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/akira-toriyama-style-animated-short.jpg",
+        "thumb": "thumbs/akira-toriyama-style-animated-short.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21381,6 +21898,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/ancient-doting-romance-short-drama.jpg",
+        "thumb": "thumbs/ancient-doting-romance-short-drama.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21418,6 +21936,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ang-lee-inspired-shorts.jpg",
+        "thumb": "thumbs/ang-lee-inspired-shorts.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21459,6 +21978,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/animated-dance-mv.jpg",
+        "thumb": "thumbs/animated-dance-mv.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -21497,6 +22017,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/artisan-crafting-creation-process-short-film.jpg",
+        "thumb": "thumbs/artisan-crafting-creation-process-short-film.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21534,6 +22055,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/audio-first-video-creation.jpg",
+        "thumb": "thumbs/audio-first-video-creation.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21571,6 +22093,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/avatar-product-ads.jpg",
+        "thumb": "thumbs/avatar-product-ads.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -21609,6 +22132,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/botanical-documentary-short.jpg",
+        "thumb": "thumbs/botanical-documentary-short.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21649,6 +22173,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/bullet-time-short-film.jpg",
+        "thumb": "thumbs/bullet-time-short-film.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21691,6 +22216,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/chaplin-style-silent-short-film.jpg",
+        "thumb": "thumbs/chaplin-style-silent-short-film.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21733,6 +22259,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/chen-kaige-cinematic-aesthetic.jpg",
+        "thumb": "thumbs/chen-kaige-cinematic-aesthetic.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21772,6 +22299,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/cinematic-lightcraft.jpg",
+        "thumb": "thumbs/cinematic-lightcraft.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21814,6 +22342,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/classic-3d-j-horror-folklore-style.jpg",
+        "thumb": "thumbs/classic-3d-j-horror-folklore-style.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21856,6 +22385,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/classic-anime-op-ed-maker.jpg",
+        "thumb": "thumbs/classic-anime-op-ed-maker.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21898,6 +22428,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/classic-broadway-style-video.jpg",
+        "thumb": "thumbs/classic-broadway-style-video.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -21942,6 +22473,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/collage-animation-script-driven.jpg",
+        "thumb": "thumbs/collage-animation-script-driven.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -21983,6 +22515,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/creative-brand-logo-video.jpg",
+        "thumb": "thumbs/creative-brand-logo-video.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22026,6 +22559,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/cyber-megastructure-hard-sci-fi-short-film.jpg",
+        "thumb": "thumbs/cyber-megastructure-hard-sci-fi-short-film.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22070,6 +22604,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/dark-chinese-mythic-fantasy-black-myth-wukong-style.jpg",
+        "thumb": "thumbs/dark-chinese-mythic-fantasy-black-myth-wukong-style.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22111,6 +22646,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/david-lynch-surreal-dream-cinema.jpg",
+        "thumb": "thumbs/david-lynch-surreal-dream-cinema.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22153,6 +22689,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/dimensional-screen-break-experience.jpg",
+        "thumb": "thumbs/dimensional-screen-break-experience.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -22194,6 +22731,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/e-commerce-product-visual-suite.jpg",
+        "thumb": "thumbs/e-commerce-product-visual-suite.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22237,6 +22775,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/eva-inspired-video-style.jpg",
+        "thumb": "thumbs/eva-inspired-video-style.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22279,6 +22818,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/east-asian-arthouse-film-emotion-driven-atmosphere.jpg",
+        "thumb": "thumbs/east-asian-arthouse-film-emotion-driven-atmosphere.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22321,6 +22861,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/eastern-aesthetic-ambience-video.jpg",
+        "thumb": "thumbs/eastern-aesthetic-ambience-video.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -22363,6 +22904,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/eastwood-style-western.jpg",
+        "thumb": "thumbs/eastwood-style-western.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22405,6 +22947,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/ensemble-intro-animation.jpg",
+        "thumb": "thumbs/ensemble-intro-animation.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22447,6 +22990,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/epic-giant-monster-disaster-film.jpg",
+        "thumb": "thumbs/epic-giant-monster-disaster-film.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22488,6 +23032,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/fpv-tour.jpg",
+        "thumb": "thumbs/fpv-tour.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22528,6 +23073,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/fantasy-comic-style-action-sequence-upgrade.jpg",
+        "thumb": "thumbs/fantasy-comic-style-action-sequence-upgrade.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22568,6 +23114,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/fashion-showcase-video.jpg",
+        "thumb": "thumbs/fashion-showcase-video.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -22607,6 +23154,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/first-person-pov-short-film-general.jpg",
+        "thumb": "thumbs/first-person-pov-short-film-general.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22646,6 +23194,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/gta-6-life-demo.jpg",
+        "thumb": "thumbs/gta-6-life-demo.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22685,6 +23234,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/game-demo-video-designer.jpg",
+        "thumb": "thumbs/game-demo-video-designer.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22724,6 +23274,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/game-of-thronesstyle-cinematic-aesthetic.jpg",
+        "thumb": "thumbs/game-of-thronesstyle-cinematic-aesthetic.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22763,6 +23314,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/grand-chinese-color-zhang-yimou-film-aesthetics.jpg",
+        "thumb": "thumbs/grand-chinese-color-zhang-yimou-film-aesthetics.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22802,6 +23354,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/hand-drawn-style-travel-vlog.jpg",
+        "thumb": "thumbs/hand-drawn-style-travel-vlog.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -22840,6 +23393,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/hans-zimmer-inspired-epic-music-video.jpg",
+        "thumb": "thumbs/hans-zimmer-inspired-epic-music-video.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22877,6 +23431,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/hermes-scarf-illustration-style.jpg",
+        "thumb": "thumbs/hermes-scarf-illustration-style.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22916,6 +23471,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/hitchcockian-suspense.jpg",
+        "thumb": "thumbs/hitchcockian-suspense.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22955,6 +23511,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/hong-kong-folk-horror-comedy.jpg",
+        "thumb": "thumbs/hong-kong-folk-horror-comedy.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -22993,6 +23550,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/humanistic-documentary-film.jpg",
+        "thumb": "thumbs/humanistic-documentary-film.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23031,6 +23589,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/humanized-cat-shorts.jpg",
+        "thumb": "thumbs/humanized-cat-shorts.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -23071,6 +23630,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ins-subject-anchor-zoom-transitions.jpg",
+        "thumb": "thumbs/ins-subject-anchor-zoom-transitions.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -23110,6 +23670,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/image-to-beat-motion-video.jpg",
+        "thumb": "thumbs/image-to-beat-motion-video.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -23150,6 +23711,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/immersive-handheld-tracking-shot.jpg",
+        "thumb": "thumbs/immersive-handheld-tracking-shot.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23190,6 +23752,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/immersive-interior-design-tour.jpg",
+        "thumb": "thumbs/immersive-interior-design-tour.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -23231,6 +23794,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/industrial-product-commercial-video.jpg",
+        "thumb": "thumbs/industrial-product-commercial-video.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23270,6 +23834,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ink-wash-martial-arts-video.jpg",
+        "thumb": "thumbs/ink-wash-martial-arts-video.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23310,6 +23875,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/into-the-world-cup.jpg",
+        "thumb": "thumbs/into-the-world-cup.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23349,6 +23915,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/j-pop-idol-mv.jpg",
+        "thumb": "thumbs/j-pop-idol-mv.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -23389,6 +23956,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/japanese-anime-style-manga-dramas.jpg",
+        "thumb": "thumbs/japanese-anime-style-manga-dramas.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23428,6 +23996,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/jia-zhangke-style-short-film.jpg",
+        "thumb": "thumbs/jia-zhangke-style-short-film.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23468,6 +24037,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/john-ford-inspired-style.jpg",
+        "thumb": "thumbs/john-ford-inspired-style.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23509,6 +24079,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/jurassic-park-style-short-film.jpg",
+        "thumb": "thumbs/jurassic-park-style-short-film.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23549,6 +24120,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/king-hu-wuxia-aesthetic.jpg",
+        "thumb": "thumbs/king-hu-wuxia-aesthetic.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23588,6 +24160,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/korean-baseball-live-tv-broadcast-shots-personalized.jpg",
+        "thumb": "thumbs/korean-baseball-live-tv-broadcast-shots-personalized.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23628,6 +24201,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/kurosawa-style-short-film.jpg",
+        "thumb": "thumbs/kurosawa-style-short-film.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23668,6 +24242,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/lego-minifigure-shorts.jpg",
+        "thumb": "thumbs/lego-minifigure-shorts.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -23709,6 +24284,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/lana-del-rey-the-great-gatsby.jpg",
+        "thumb": "thumbs/lana-del-rey-the-great-gatsby.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23750,6 +24326,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ling-cage-style-apocalyptic-sci-fi-short.jpg",
+        "thumb": "thumbs/ling-cage-style-apocalyptic-sci-fi-short.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23790,6 +24367,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/m-countdown-stage-workshop.jpg",
+        "thumb": "thumbs/m-countdown-stage-workshop.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23830,6 +24408,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/manifesto-driven-concept-short.jpg",
+        "thumb": "thumbs/manifesto-driven-concept-short.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23871,6 +24450,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/masaaki-yuasa-style-animated-short.jpg",
+        "thumb": "thumbs/masaaki-yuasa-style-animated-short.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23910,6 +24490,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/methodology-video-builder.jpg",
+        "thumb": "thumbs/methodology-video-builder.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23948,6 +24529,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/millennial-chinese-dreamcore.jpg",
+        "thumb": "thumbs/millennial-chinese-dreamcore.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -23989,6 +24571,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/miller-esque-wasteland-punk-style.jpg",
+        "thumb": "thumbs/miller-esque-wasteland-punk-style.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24028,6 +24611,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/million-view-viral-wool-felt-animation-skill.jpg",
+        "thumb": "thumbs/million-view-viral-wool-felt-animation-skill.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -24068,6 +24652,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/million-dollar-cinematic-long-take.jpg",
+        "thumb": "thumbs/million-dollar-cinematic-long-take.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24108,6 +24693,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/miniature-world-creative-short-film.jpg",
+        "thumb": "thumbs/miniature-world-creative-short-film.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24148,6 +24734,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/music-to-video-uploaded-music.jpg",
+        "thumb": "thumbs/music-to-video-uploaded-music.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -24184,6 +24771,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/nba-live-tv-broadcast-shots-personalized-customization.jpg",
+        "thumb": "thumbs/nba-live-tv-broadcast-shots-personalized-customization.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24225,6 +24813,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/narrative-short-film-voice-reference.jpg",
+        "thumb": "thumbs/narrative-short-film-voice-reference.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24267,6 +24856,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/narrative-driven-aesthetic-video.jpg",
+        "thumb": "thumbs/narrative-driven-aesthetic-video.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24307,6 +24897,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/nolan-inspired-storytelling.jpg",
+        "thumb": "thumbs/nolan-inspired-storytelling.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24348,6 +24939,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/one-take-commercial.jpg",
+        "thumb": "thumbs/one-take-commercial.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -24391,6 +24983,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/one-take-film-short.jpg",
+        "thumb": "thumbs/one-take-film-short.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24432,6 +25025,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/panel-talk-show.jpg",
+        "thumb": "thumbs/panel-talk-show.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24473,6 +25067,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/pet-kid-pov-comedy.jpg",
+        "thumb": "thumbs/pet-kid-pov-comedy.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -24514,6 +25109,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/pet-9-to-5-vlog.jpg",
+        "thumb": "thumbs/pet-9-to-5-vlog.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -24556,6 +25152,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/premium-3d-period-short-drama.jpg",
+        "thumb": "thumbs/premium-3d-period-short-drama.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24598,6 +25195,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/product-visual-tvc-advertising-promotion.jpg",
+        "thumb": "thumbs/product-visual-tvc-advertising-promotion.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24639,6 +25237,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/reference-to-video-remix.jpg",
+        "thumb": "thumbs/reference-to-video-remix.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24681,6 +25280,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/retro-kung-fu-comedy.jpg",
+        "thumb": "thumbs/retro-kung-fu-comedy.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24723,6 +25323,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ridley-scott-shorts.jpg",
+        "thumb": "thumbs/ridley-scott-shorts.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24763,6 +25364,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/romantic-tension-short.jpg",
+        "thumb": "thumbs/romantic-tension-short.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24806,6 +25408,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/satoshi-kon-dream-anime.jpg",
+        "thumb": "thumbs/satoshi-kon-dream-anime.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24848,6 +25451,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/sci-fi-live-action-films.jpg",
+        "thumb": "thumbs/sci-fi-live-action-films.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24889,6 +25493,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/script-to-video-script-upload-required.jpg",
+        "thumb": "thumbs/script-to-video-script-upload-required.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24929,6 +25534,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/shanghai-animation-shorts.jpg",
+        "thumb": "thumbs/shanghai-animation-shorts.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -24969,6 +25575,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/shinkai-inspired-anime-shorts.jpg",
+        "thumb": "thumbs/shinkai-inspired-anime-shorts.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25007,6 +25614,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/short-drama-preproduction-visual-kit.jpg",
+        "thumb": "thumbs/short-drama-preproduction-visual-kit.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25043,6 +25651,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/single-asset-to-video.jpg",
+        "thumb": "thumbs/single-asset-to-video.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25083,6 +25692,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/soft-cute-3d-healing-animation.jpg",
+        "thumb": "thumbs/soft-cute-3d-healing-animation.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25122,6 +25732,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/star-in-any-video.jpg",
+        "thumb": "thumbs/star-in-any-video.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25162,6 +25773,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/stardew-valley-pixel-art-nostalgic-short.jpg",
+        "thumb": "thumbs/stardew-valley-pixel-art-nostalgic-short.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25201,6 +25813,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/stickman-style-educational-narrative-short-videos.jpg",
+        "thumb": "thumbs/stickman-style-educational-narrative-short-videos.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25240,6 +25853,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/story-driven-video-video-prompt-reuse-storyboard.jpg",
+        "thumb": "thumbs/story-driven-video-video-prompt-reuse-storyboard.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25277,6 +25891,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/story-driven-video-v28.jpg",
+        "thumb": "thumbs/story-driven-video-v28.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25316,6 +25931,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/surreal-pop-aesthetic-concept-video-generation.jpg",
+        "thumb": "thumbs/surreal-pop-aesthetic-concept-video-generation.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25356,6 +25972,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/taiwanese-accent-short-drama-studio-v2.jpg",
+        "thumb": "thumbs/taiwanese-accent-short-drama-studio-v2.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -25397,6 +26014,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/takarazuka-revue-stage-performance-aesthetics.jpg",
+        "thumb": "thumbs/takarazuka-revue-stage-performance-aesthetics.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25439,6 +26057,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/takeshi-kitano-blue-tone-short.jpg",
+        "thumb": "thumbs/takeshi-kitano-blue-tone-short.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25480,6 +26099,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/tarantino-style-conflict-short.jpg",
+        "thumb": "thumbs/tarantino-style-conflict-short.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25521,6 +26141,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/tarkovsky-poetic-shorts.jpg",
+        "thumb": "thumbs/tarkovsky-poetic-shorts.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25563,6 +26184,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/the-godfather-aesthetic.jpg",
+        "thumb": "thumbs/the-godfather-aesthetic.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25605,6 +26227,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/themed-transformation-effects-video.jpg",
+        "thumb": "thumbs/themed-transformation-effects-video.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -25646,6 +26269,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/toy-ip-design-kit.jpg",
+        "thumb": "thumbs/toy-ip-design-kit.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25687,6 +26311,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/traditional-craft-documentary.jpg",
+        "thumb": "thumbs/traditional-craft-documentary.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25726,6 +26351,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/travel-vlog-master-v2-0-cinematic-travel-vlog-generati.jpg",
+        "thumb": "thumbs/travel-vlog-master-v2-0-cinematic-travel-vlog-generati.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25766,6 +26392,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/tsui-hark-film-aesthetic-new-wave-wuxia-liaozhai-fanta.jpg",
+        "thumb": "thumbs/tsui-hark-film-aesthetic-new-wave-wuxia-liaozhai-fanta.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25806,6 +26433,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/ukiyo-e-aesthetic-short-film.jpg",
+        "thumb": "thumbs/ukiyo-e-aesthetic-short-film.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -25846,6 +26474,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/unboxing-first-impressions-product-ads.jpg",
+        "thumb": "thumbs/unboxing-first-impressions-product-ads.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -25885,6 +26514,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/urban-memory-narrative-short.jpg",
+        "thumb": "thumbs/urban-memory-narrative-short.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25925,6 +26555,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/villeneuve-style-microfilms.jpg",
+        "thumb": "thumbs/villeneuve-style-microfilms.webp",
         "ratio": "16:9",
         "generated": true
       }
@@ -25965,6 +26596,7 @@
       "level": "入门",
       "preview": {
         "image": "previews/your-girlfriend-is-online-pov.jpg",
+        "thumb": "thumbs/your-girlfriend-is-online-pov.webp",
         "ratio": "9:16",
         "generated": true
       }
@@ -26006,6 +26638,7 @@
       "level": "进阶",
       "preview": {
         "image": "previews/peripheral-vision-12-shot-jewelry-ad-vlog.jpg",
+        "thumb": "thumbs/peripheral-vision-12-shot-jewelry-ad-vlog.webp",
         "ratio": "9:16",
         "generated": true
       }

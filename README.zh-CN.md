@@ -27,7 +27,7 @@
 ![技能库](docs/img/library-zh.png)
 
 - **内容**：322 条逆向的参考视频（Higgsfield、LibTV 赛事作品、开源 Seedance 视频），149 条导演技能，114 条从开源提示词仓库改写的技法（MIT / CC BY 4.0，见 `resources/skills/oss/THIRD_PARTY.md`），23 个按技法聚类蒸馏的技能，以及题材草稿、工艺维度和模板引擎。
-- **预览**：633 张 AI 生成的预览图和 122 段带声音的预览短片，鼠标悬停就播放。
+- **预览**：633 张 AI 生成的预览图和 122 段带声音的预览短片。安装包只带缩略图，大图和短片用到时再加载并缓存。鼠标悬停就播放。
 - **筛选**：用途（广告、短剧、MV……）、工艺（运镜、光效、转场、声音……）、风格、生成管线，以及它服务实验台的哪一环。
 - **我的技能**：把 `SKILL.md`、技能文件夹或 zip 拖进页面（或点「导入技能」），会马上按同一套分类归好：先离线按关键词分，再由模型细分，放在「我的」里。分类不对可以改，改过的不会被覆盖。
 - 任何技能都能一键装进 Claude Code。
@@ -68,9 +68,9 @@
      ```sh
      xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
      ```
-   - **Windows 10/11（x64）**：`SkillsLab-Studio-<版本>-setup-x64.exe`，只装给当前用户，不需要管理员权限。目前没有签名，第一次打开 SmartScreen 会拦一下：点「更多信息 → 仍要运行」。`…-win-x64.zip` 是免安装版。ARM 版 Windows 通过模拟运行。
+   - **Windows 10/11（x64）**：`SkillsLab-Studio-<版本>-setup-x64.exe`，只装给当前用户，不需要管理员权限。目前没有签名，第一次打开 SmartScreen 会拦一下：点「更多信息 → 仍要运行」。`…-portable-x64.exe` 是免安装版，双击就能用。ARM 版 Windows 通过模拟运行。
 2. 打开后选择对话模型提供方（MossHub 等模型网关、Anthropic、OpenAI 兼容或 Gemini）并填入 Key，它会存进系统钥匙串。选模型网关时，在「设置 → 生成」填一次网关的 /v1 地址，同一个 Key 也用于实验台的图像、视频和声音生成；其他提供方需要在那里另填一个网关 Key。X 侦察需要 Anthropic。也可以用 `ant auth login` 或 `ANTHROPIC_API_KEY`。要启用片段筛选，在「设置 → 视频筛选」里填一个兼容 OpenAI、能接收视频的接口；不填就整段分析。
-3. 可选：yt-dlp，用来下载 YouTube、B 站链接（macOS 用 `brew install yt-dlp`，Windows 用 `winget install yt-dlp`）。ffmpeg 已随 App 附带。
+3. 可选：yt-dlp，用来下载 YouTube、B 站链接（macOS 用 `brew install yt-dlp`，Windows 用 `winget install yt-dlp`）。ffmpeg 会在第一次需要时自动下载（约 30 MB），电脑上已装的会直接用。
 
 从源码运行（任何平台）：`git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm start`。
 

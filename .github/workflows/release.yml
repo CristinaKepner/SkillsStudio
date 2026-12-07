@@ -23,28 +23,14 @@ jobs:
       - run: npm ci
       - run: npm test
 
-      # ffmpeg-static downloads a binary for the machine running npm. Fetch the one that
-      # matches the target, or the Intel build would ship an arm64 ffmpeg.
-      - name: ffmpeg for ${{ matrix.arch }}
-        run: |
-          rm -f node_modules/ffmpeg-static/ffmpeg
-          npm_config_arch=${{ matrix.arch }} node node_modules/ffmpeg-static/install.js
-          FF=node_modules/ffmpeg-static/ffmpeg
-          lipo -archs "$FF"
-          # A truncated download still looks like a binary and crashes later; check the size,
-          # and run it when it is native to the runner.
-          size=$(stat -f%z "$FF"); echo "ffmpeg is $size bytes"
-          [ "$size" -gt 30000000 ] || { echo "::error::ffmpeg download looks truncated"; exit 1; }
-          chmod 755 "$FF"
-          if [ "${{ matrix.arch }}" = arm64 ]; then "$FF" -hide_banner -version | head -1; fi
-
       # The gateway address is a repository variable, written into the package at build time so
       # the source carries no private address. Without it, first run asks for the address.
       - name: Build-time defaults
         env:
           GW: ${{ vars.SSLAB_GATEWAY_URL }}
+          PV: ${{ vars.SSLAB_PREVIEW_URL }}
         run: |
-          if [ -n "$GW" ]; then node -e "require('fs').writeFileSync('resources/defaults.json', JSON.stringify({ gatewayURL: process.env.GW }))"; echo "gateway default set"; else echo "no gateway default"; fi
+          node -e "const d={};if(process.env.GW)d.gatewayURL=process.env.GW;if(process.env.PV)d.previewURL=process.env.PV;require('fs').writeFileSync('resources/defaults.json',JSON.stringify(d));console.log('defaults:',Object.keys(d).join(', ')||'none')"
       # Unsigned by default: ad-hoc signed so Apple Silicon will run it, and users clear the
       # quarantine flag once, as the README explains. Add CSC_LINK / CSC_KEY_PASSWORD /
       # APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID as repository secrets to get a
@@ -58,12 +44,12 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           if [ -n "$CSC_LINK" ]; then
-            npx electron-builder --mac dmg zip --${{ matrix.arch }} --publish never
+            npx electron-builder --mac dmg --${{ matrix.arch }} --publish never
           else
             # Unset secrets arrive as empty strings; electron-builder then reads CSC_LINK="" as a
             # certificate path (the project folder) and fails with "not a file".
             unset CSC_LINK CSC_KEY_PASSWORD APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID
-            CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac dmg zip --${{ matrix.arch }} --publish never -c.mac.identity=-
+            CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac dmg --${{ matrix.arch }} --publish never -c.mac.identity=-
           fi
 
       - name: Inspect the bundle
@@ -71,12 +57,14 @@ jobs:
           APP=$(ls -d dist/mac*/"SkillsLab Studio.app" | head -1)
           echo "APP=$APP" >> "$GITHUB_ENV"
           want=$([ "${{ matrix.arch }}" = x64 ] && echo x86_64 || echo arm64)
-          for bin in "$APP/Contents/MacOS/SkillsLab Studio" "$APP/Contents/Resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg"; do
+          for bin in "$APP/Contents/MacOS/SkillsLab Studio"; do
             got=$(lipo -archs "$bin"); echo "$bin: $got"
             [ "$got" = "$want" ] || { echo "::error::$bin is $got, expected $want"; exit 1; }
           done
           codesign -dv "$APP" 2>&1 | head -5 || true
-          ls -la dist/*.dmg dist/*.zip
+          ls -la dist/*.dmg
+          # Installers stay under 100 MB: no ffmpeg (fetched on first use), thumbnails only.
+          for f in dist/*.dmg; do s=$(stat -f%z "$f"); echo "$f $((s/1048576)) MB"; [ "$s" -lt 104857600 ] || { echo "::error::$f is over 100 MB"; exit 1; }; done
 
       # Launch the packaged app and run the self test against it: the scout driver on a local
       # fixture page (gates included) and the media pipeline with the bundled ffmpeg.
@@ -84,7 +72,7 @@ jobs:
         if: matrix.arch == 'arm64'
         timeout-minutes: 6
         run: |
-          FF="$APP/Contents/Resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg"
+          FF="$PWD/node_modules/ffmpeg-static/ffmpeg"
           "$FF" -hide_banner -loglevel error -f lavfi -i testsrc=duration=4:size=640x360:rate=25 -f lavfi -i testsrc2=duration=4:size=640x360:rate=25 -filter_complex "[0:v][1:v]concat=n=2:v=1[v]" -map "[v]" -pix_fmt yuv420p /tmp/clip.mp4
           SKILLSLAB_SELFTEST="$PWD/tests/electron-selftest.mjs" \
           SELFTEST_PHASES=driver,media SELFTEST_OUT=/tmp/selftest SELFTEST_VIDEO=/tmp/clip.mp4 SELFTEST_FFMPEG="$FF" \
@@ -101,11 +89,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: app-mac-${{ matrix.arch }}
-          path: |
-            dist/*.dmg
-            dist/*.zip
+          path: dist/*.dmg
 
-  # Windows x64: an NSIS installer (per user, no admin) and a portable zip. ffmpeg-static ships
+  # Windows x64: an NSIS installer (per user, no admin) and a portable exe. ffmpeg-static ships
   # a Windows x64 build; Windows on ARM runs it under emulation.
   build-win:
     runs-on: windows-latest
@@ -119,7 +105,7 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm test
-      - name: ffmpeg for win32-x64
+      - name: ffmpeg for the self test (not packaged)
         run: |
           FF=node_modules/ffmpeg-static/ffmpeg.exe
           [ -f "$FF" ] || npm_config_arch=x64 node node_modules/ffmpeg-static/install.js
@@ -131,8 +117,9 @@ jobs:
       - name: Build-time defaults
         env:
           GW: ${{ vars.SSLAB_GATEWAY_URL }}
+          PV: ${{ vars.SSLAB_PREVIEW_URL }}
         run: |
-          if [ -n "$GW" ]; then node -e "require('fs').writeFileSync('resources/defaults.json', JSON.stringify({ gatewayURL: process.env.GW }))"; echo "gateway default set"; else echo "no gateway default"; fi
+          node -e "const d={};if(process.env.GW)d.gatewayURL=process.env.GW;if(process.env.PV)d.previewURL=process.env.PV;require('fs').writeFileSync('resources/defaults.json',JSON.stringify(d));console.log('defaults:',Object.keys(d).join(', ')||'none')"
       # Unsigned: Windows SmartScreen asks once ("More info" → "Run anyway"). Add WIN_CSC_LINK /
       # WIN_CSC_KEY_PASSWORD as repository secrets to sign it.
       - name: Build
@@ -148,8 +135,8 @@ jobs:
           ls -la dist
           APP="dist/win-unpacked"
           test -f "$APP/SkillsLab Studio.exe"
-          test -f "$APP/resources/app.asar.unpacked/node_modules/ffmpeg-static/ffmpeg.exe"
-          ls dist/*setup*.exe dist/*.zip
+          ls dist/*setup*.exe dist/*portable*.exe
+          for f in dist/*setup*.exe dist/*portable*.exe; do s=$(stat -c%s "$f"); echo "$f $((s/1048576)) MB"; [ "$s" -lt 104857600 ] || { echo "::error::$f is over 100 MB"; exit 1; }; done
       # Run the packaged app's self test: the scout driver on a local fixture page and the media
       # pipeline with the bundled ffmpeg. Results are read from report.json, not stdout.
       - name: Self test the packaged app
@@ -157,7 +144,7 @@ jobs:
         run: |
           # Native programs get Windows paths, not Git Bash ones.
           APP="$(cygpath -w "$PWD/dist/win-unpacked")"
-          FF="$APP\\resources\\app.asar.unpacked\\node_modules\\ffmpeg-static\\ffmpeg.exe"
+          FF="$(cygpath -w "$PWD/node_modules/ffmpeg-static/ffmpeg.exe")"
           OUT="$RUNNER_TEMP\\selftest"
           "$FF" -hide_banner -loglevel error -f lavfi -i testsrc=duration=4:size=640x360:rate=25 -f lavfi -i testsrc2=duration=4:size=640x360:rate=25 -filter_complex "[0:v][1:v]concat=n=2:v=1[v]" -map "[v]" -pix_fmt yuv420p "$RUNNER_TEMP/clip.mp4"
           SKILLSLAB_SELFTEST="$(cygpath -w "$PWD/tests/electron-selftest.mjs")" \
@@ -176,7 +163,7 @@ jobs:
           name: app-win-x64
           path: |
             dist/*setup*.exe
-            dist/*.zip
+            dist/*portable*.exe
 
   release:
     needs: [build, build-win]

@@ -268,3 +268,19 @@ test('first JSON object extraction', async () => {
   assert.equal(firstJsonObject('no json here'), null);
   assert.deepEqual(parseJsonReply({ content: [{ type: 'text', text: '{"t":1}\n\nThat is the card. {not json}' }] }), { t: 1 });
 });
+
+test('ffmpeg download: unpacks, test-runs, and refuses a truncated or broken binary', { skip: process.platform === 'win32' }, async () => {
+  const { downloadFfmpeg, ffmpegUrl } = await import('../src/main/media/tools.mjs');
+  const zlib = await import('node:zlib');
+  assert.match(ffmpegUrl('darwin', 'arm64'), /ffmpeg-static\/releases\/download\/b[\d.]+\/ffmpeg-darwin-arm64\.gz$/);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ff-'));
+  const serve = (buf) => async () => new Response(zlib.gzipSync(buf), { headers: { 'content-length': '0' } });
+  const good = Buffer.concat([Buffer.from('#!/bin/sh\necho ffmpeg version test\nexit 0\n#'), Buffer.alloc(5_100_000, 120)]);
+  const seen = [];
+  const dest = await downloadFfmpeg({ fetchImpl: serve(good), dest: path.join(dir, 'ffmpeg'), onProgress: (p) => seen.push(p.got) });
+  assert.ok(fs.existsSync(dest) && seen.length);
+  await assert.rejects(downloadFfmpeg({ fetchImpl: serve(Buffer.from('tiny')), dest: path.join(dir, 'b') }), /truncated/);
+  const broken = Buffer.concat([Buffer.from('#!/bin/sh\nexit 3\n#'), Buffer.alloc(5_100_000, 120)]);
+  await assert.rejects(downloadFfmpeg({ fetchImpl: serve(broken), dest: path.join(dir, 'c') }), /does not run/);
+  assert.ok(!fs.existsSync(path.join(dir, 'c')) && !fs.existsSync(path.join(dir, 'c.part')));
+});

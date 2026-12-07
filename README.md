@@ -27,7 +27,7 @@ Learn techniques from great videos, then combine them into your own film: direct
 ![The skill library](docs/img/library-en.png)
 
 - **What is in it**: 322 reverse-engineered reference videos (Higgsfield, LibTV competition entries, open-source Seedance videos), 149 director skills, 114 techniques rewritten from open-source prompting guides (MIT / CC BY 4.0, see `resources/skills/oss/THIRD_PARTY.md`), 23 skills distilled per technique cluster, plus genre drafts, craft dimensions and template engines.
-- **Previews**: 633 AI-generated stills and 122 short clips with sound. Hover a card to play it.
+- **Previews**: 633 AI-generated stills and 122 short clips with sound. The app carries small thumbnails; full stills and clips load on demand and are cached. Hover a card to play it.
 - **Filters**: use (ad, short drama, MV, …), craft (camera, lighting, transitions, sound, …), look, generation pipeline, and the Lab station each skill serves.
 - **My skills**: drop a `SKILL.md`, a skill folder or a zip on the page (or press **Import**). It is filed into the same vocabulary at once, by keywords offline and then by the model, and shows up under **Mine**. You can correct the labels; your edits stick.
 - Any skill installs into Claude Code with one click.
@@ -68,9 +68,9 @@ A personal agent that gets better the more you use the Lab, from your own work o
      ```sh
      xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
      ```
-   - **Windows 10/11 (x64)**: `SkillsLab-Studio-<version>-setup-x64.exe` installs for your user only, no admin needed. It is not signed yet, so SmartScreen asks once: **More info → Run anyway**. The `…-win-x64.zip` is the same app without an installer. Windows on ARM runs it under emulation.
+   - **Windows 10/11 (x64)**: `SkillsLab-Studio-<version>-setup-x64.exe` installs for your user only, no admin needed. It is not signed yet, so SmartScreen asks once: **More info → Run anyway**. The `…-portable-x64.exe` runs without installing. Windows on ARM runs it under emulation.
 2. Open it, pick a model provider (MossHub or another model gateway, Anthropic, OpenAI-compatible, or Gemini) and paste a key; it is stored in the system keychain. With a gateway, enter its /v1 address once under Settings → Generation and the same key also drives image, video and sound generation in the Lab; with another provider add a gateway key there. X scouting needs Anthropic. `ant auth login` or `ANTHROPIC_API_KEY` work too. For segment screening, add an OpenAI-compatible endpoint that accepts video (Settings → Segment screening); without one, videos are analysed whole.
-3. Optional: yt-dlp for YouTube and Bilibili links (`brew install yt-dlp` on macOS, `winget install yt-dlp` on Windows). ffmpeg ships with the app.
+3. Optional: yt-dlp for YouTube and Bilibili links (`brew install yt-dlp` on macOS, `winget install yt-dlp` on Windows). ffmpeg is fetched automatically the first time it is needed (about 30 MB), unless one is already installed.
 
 From source, on any platform: `git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm start`.
 

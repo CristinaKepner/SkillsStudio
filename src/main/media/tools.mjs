@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
@@ -66,13 +67,72 @@ function runnable(p) {
 }
 
 let cache = null;
+let downloadDir = null;
+/** Where a downloaded ffmpeg is kept (the app's data folder); set once at startup. */
+export function setToolsDir(dir) { downloadDir = dir; }
+const ffName = () => (WIN ? 'ffmpeg.exe' : 'ffmpeg');
+const downloaded = () => (downloadDir ? runnable(path.join(downloadDir, ffName())) : null);
+
 export function findTools(overrides = {}) {
   if (cache && !overrides.refresh) return cache;
   cache = {
-    ffmpeg: runnable(overrides.ffmpeg) || which('ffmpeg') || bundledFfmpeg(),
+    ffmpeg: runnable(overrides.ffmpeg) || which('ffmpeg') || bundledFfmpeg() || downloaded(),
     ytdlp: overrides.ytdlp || which('yt-dlp'),
   };
   return cache;
+}
+
+// The installers do not carry ffmpeg (it is ~80 MB). The first time it is needed and none is on
+// the machine, the same static build ffmpeg-static uses is fetched from its public GitHub release,
+// checked by running it, and kept in the app's data folder.
+export const FFMPEG_RELEASE = 'b6.1.1';
+export const ffmpegUrl = (platform = process.platform, arch = process.arch) => `https://github.com/eugeneware/ffmpeg-static/releases/download/${FFMPEG_RELEASE}/ffmpeg-${platform}-${arch}.gz`;
+let pending = null;
+
+/** Fetch, unpack, sign (macOS) and test-run a static ffmpeg into dest. */
+export async function downloadFfmpeg({ fetchImpl = fetch, onProgress, dest, url = ffmpegUrl() }) {
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  const r = await fetchImpl(url, { redirect: 'follow' });
+  if (!r.ok) throw new Error(`ffmpeg download failed: HTTP ${r.status}`);
+  const total = Number(r.headers.get('content-length')) || 0;
+  const chunks = [];
+  let got = 0;
+  const reader = r.body.getReader();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(Buffer.from(value));
+    got += value.length;
+    onProgress?.({ got, total });
+  }
+  const bin = zlib.gunzipSync(Buffer.concat(chunks));
+  if (bin.length < 5e6) throw new Error('ffmpeg download looks truncated');
+  const tmp = `${dest}.part`;
+  fs.writeFileSync(tmp, bin, { mode: 0o755 });
+  try {
+    // Apple Silicon only runs signed code; an ad-hoc signature is enough for a local binary.
+    if (process.platform === 'darwin') await run('/usr/bin/codesign', ['--force', '--sign', '-', tmp], { allowFail: true, timeoutMs: 60000 }).catch(() => {});
+    await run(tmp, ['-hide_banner', '-version'], { timeoutMs: 60000 });
+  } catch (e) {
+    fs.rmSync(tmp, { force: true });
+    throw new Error(`downloaded ffmpeg does not run: ${e.message}`);
+  }
+  fs.renameSync(tmp, dest);
+  return dest;
+}
+/**
+ * Make sure an ffmpeg is available; download it if not. fetchImpl is Electron's net.fetch.
+ * onProgress({got, total}) while downloading. Resolves to the ffmpeg path.
+ */
+export function ensureFfmpeg({ fetchImpl = fetch, onProgress, overrides = {} } = {}) {
+  const have = findTools({ ...overrides, refresh: true }).ffmpeg;
+  if (have) return Promise.resolve(have);
+  if (!downloadDir) return Promise.reject(new Error('ffmpeg not found'));
+  pending ||= (async () => {
+    await downloadFfmpeg({ fetchImpl, onProgress, dest: path.join(downloadDir, ffName()) });
+    return findTools({ ...overrides, refresh: true }).ffmpeg || path.join(downloadDir, ffName());
+  })().finally(() => { pending = null; });
+  return pending;
 }
 
 /** Run a command, collecting stdout/stderr. Rejects on non-zero exit unless allowFail. */

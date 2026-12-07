@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { TAXONOMY, STAGE_ZH } from './library/taxonomy.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -328,13 +329,24 @@ function buildOss(entries, packs) {
 }
 
 // Labels (scripts/library/classify.mjs) and previews (scripts/library/previews.mjs) are keyed by
-// entry id. Previews are copied as small files: previews/<id>.jpg and previews/<id>.mp4.
+// entry id. Previews are copied as small files: previews/<id>.jpg and previews/<id>.mp4, plus a
+// 400 px WebP thumbnail, thumbs/<id>.webp. The installers carry only the thumbnails; the app
+// fetches full stills and clips from the preview address (see servePreview in main.mjs).
+const FFMPEG = process.env.SSLAB_FFMPEG || 'ffmpeg';
+function thumb(src, dst) {
+  if (fs.existsSync(dst) && fs.statSync(dst).mtimeMs >= fs.statSync(src).mtimeMs) return true;
+  const r = spawnSync(FFMPEG, ['-v', 'error', '-y', '-i', src, '-vf', "scale='if(gte(iw,ih),min(400,iw),-2)':'if(gte(iw,ih),-2,min(400,ih))'", '-c:v', 'libwebp', '-quality', '60', dst]);
+  return r.status === 0 && fs.existsSync(dst);
+}
 function attachLabelsAndPreviews(entries) {
   let labels = {};
   try { labels = JSON.parse(fs.readFileSync(path.join(LIBRARY, 'labels', 'labels.json'), 'utf8')); } catch {}
   const pdir = path.join(OUT, 'previews');
   fs.rmSync(pdir, { recursive: true, force: true });
   fs.mkdirSync(pdir, { recursive: true });
+  const tdir = path.join(OUT, 'thumbs');
+  fs.mkdirSync(tdir, { recursive: true });
+  const keep = new Set();
   const n = { images: 0, videos: 0, labelled: 0 };
   for (const e of entries) {
     const l = labels[e.id];
@@ -348,6 +360,7 @@ function attachLabelsAndPreviews(entries) {
     if (fs.existsSync(path.join(src, 'poster.jpg'))) {
       fs.copyFileSync(path.join(src, 'poster.jpg'), path.join(pdir, `${safe}.jpg`));
       preview.image = `previews/${safe}.jpg`;
+      if (thumb(path.join(src, 'poster.jpg'), path.join(tdir, `${safe}.webp`))) { preview.thumb = `thumbs/${safe}.webp`; keep.add(`${safe}.webp`); }
       n.images++;
     }
     if (fs.existsSync(path.join(src, 'preview.mp4'))) {
@@ -362,6 +375,8 @@ function attachLabelsAndPreviews(entries) {
     } catch {}
     if (preview.image) e.preview = preview;
   }
+  for (const f of fs.readdirSync(tdir)) if (!keep.has(f)) fs.rmSync(path.join(tdir, f));
+  n.thumbs = keep.size;
   return n;
 }
 
@@ -396,7 +411,7 @@ function main() {
   if (nd) packs.push({ id: 'director', title: { zh: `导演技能（${nd} 条，可单独安装）`, en: `Director skills (${nd}, install one at a time)` } });
   const np = attachLabelsAndPreviews(entries);
   const catalog = { schema: 'sslab.catalog/2', built: new Date().toISOString().slice(0, 10), packs, taxonomy: TAXONOMY, stageNames: STAGE_ZH, skills: entries };
-  console.log(`previews: ${np.images} stills, ${np.videos} videos; labels: ${np.labelled}/${entries.length}`);
+  console.log(`previews: ${np.images} stills, ${np.videos} videos, ${np.thumbs} thumbs; labels: ${np.labelled}/${entries.length}`);
   fs.writeFileSync(path.join(OUT, 'catalog.json'), JSON.stringify(catalog, null, 2));
   console.log(`catalog: ${entries.length} skills in ${packs.length} packs; files ${stats.files}, dropped keys ${stats.droppedKeys}, dropped quote lines ${stats.droppedLines}, scrubbed strings ${stats.scrubbed}`);
 }

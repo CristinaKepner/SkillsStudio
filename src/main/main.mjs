@@ -10,7 +10,7 @@ import { ScoutBrowser, scoutSession } from './scout/driver.mjs';
 import { runScout } from './scout/agent.mjs';
 import { makeClient, MODELS, PROVIDERS } from './llm.mjs';
 import { registerLab } from './lab/ipc.mjs';
-import { findTools } from './media/tools.mjs';
+import { findTools, ensureFfmpeg, setToolsDir } from './media/tools.mjs';
 import { fetchVideo, importLocalFile, isXPost, canonicalXUrl } from './media/fetch.mjs';
 import { analyzeVideo, extractFrames, pickFrames } from './media/analyze.mjs';
 import { screenVideo, shotsInSegments } from './media/screen.mjs';
@@ -63,6 +63,16 @@ function tools() {
   return findTools({ ffmpeg: settings.get('ffmpegPath') || undefined, ytdlp: settings.get('ytdlpPath') || undefined, refresh: true });
 }
 
+/** ffmpeg, downloading it the first time if the machine has none; progress goes to the window. */
+let ffNote = 0;
+function needFfmpeg() {
+  return ensureFfmpeg({
+    fetchImpl: (u, i) => net.fetch(u, i),
+    overrides: { ffmpeg: settings.get('ffmpegPath') || undefined },
+    onProgress: ({ got, total }) => { const now = Date.now(); if (now - ffNote > 500) { ffNote = now; emit({ type: 'tools', status: 'downloading', got, total }); } },
+  }).then((p) => { emit({ type: 'tools', status: 'ready', ffmpeg: p }); return p; }, (e) => { emit({ type: 'tools', status: 'failed', error: e.message }); throw e; });
+}
+
 function within(root, p) {
   const r = path.resolve(root) + path.sep;
   const q = path.resolve(p);
@@ -74,11 +84,40 @@ function registerProtocol() {
   protocol.handle('sslab', async (req) => {
     const u = new URL(req.url);
     const rel = decodeURIComponent(u.pathname).replace(/^\/+/, '');
+    if (u.hostname === 'pv') return servePreview(rel, req);
     const base = u.hostname === 'ws' ? settings.get('workspace') : u.hostname === 'res' ? RESOURCES : null;
     const file = base && within(base, path.join(base, rel));
     if (!file || !fs.existsSync(file)) return new Response('not found', { status: 404 });
     return net.fetch(pathToFileURL(file).toString(), { headers: req.headers });
   });
+}
+
+// sslab://pv/previews/<id>.(jpg|mp4): full-size previews. The installers carry only small
+// thumbnails; full stills and clips come from the bundled folder when present (source runs),
+// else a local cache, else the preview address (settings, or the build-time default), and are
+// cached on first view.
+const pvInflight = new Map();
+async function servePreview(rel, req) {
+  if (!/^previews\/[A-Za-z0-9._-]+\.(jpg|png|webp|mp4)$/.test(rel)) return new Response('bad path', { status: 400 });
+  const bundled = path.join(RESOURCES, rel);
+  const cached = path.join(app.getPath('userData'), 'preview-cache', rel);
+  const serve = (f) => net.fetch(pathToFileURL(f).toString(), { headers: req.headers });
+  if (fs.existsSync(bundled)) return serve(bundled);
+  if (fs.existsSync(cached)) return serve(cached);
+  const base = String(settings.get('previewBaseURL') || defaults().previewURL || '').replace(/\/+$/, '');
+  if (!/^https:\/\//.test(base)) return new Response('no preview source', { status: 404 });
+  if (!pvInflight.has(rel)) {
+    pvInflight.set(rel, (async () => {
+      const r = await net.fetch(`${base}/${rel}`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const buf = Buffer.from(await r.arrayBuffer());
+      fs.mkdirSync(path.dirname(cached), { recursive: true });
+      fs.writeFileSync(`${cached}.part`, buf);
+      fs.renameSync(`${cached}.part`, cached);
+    })().finally(() => pvInflight.delete(rel)));
+  }
+  try { await pvInflight.get(rel); } catch { return new Response('not found', { status: 404 }); }
+  return serve(cached);
 }
 
 async function confirm(question) {
@@ -155,8 +194,8 @@ async function stepAnalyze(id, signal) {
   if (!c.media) throw new Error('Video not downloaded yet.');
   store.update(id, (x) => ({ ...x, status: 'analyzing', error: null }));
   emit({ type: 'cand', id });
+  await needFfmpeg();
   const t = tools();
-  if (!t.ffmpeg) throw new Error('ffmpeg not found. Install it with: brew install ffmpeg');
   fs.rmSync(candPath(id, 'frames'), { recursive: true, force: true });
   fs.rmSync(candPath(id, 'screen.json'), { force: true });
   const analysis = await analyzeVideo({
@@ -246,6 +285,7 @@ async function runJob(id, steps, opts = {}) {
   if (jobs.has(id)) throw new Error('This candidate is already being processed.');
   const ac = new AbortController();
   jobs.set(id, ac);
+  await needFfmpeg().catch(() => {});
   // Screening sits between analysis and reverse engineering whenever it is set up.
   if (steps.includes('analyze') && steps.includes('reverse') && !steps.includes('screen') && settings.screenConfig()) {
     steps = [...steps];
@@ -291,7 +331,7 @@ function handle(name, fn) {
 }
 
 function registerIpc() {
-  handle('settings:get', () => ({ ...settings.public(), models: MODELS, providers: PROVIDERS, defaultGateway: defaults().gatewayURL || '' }));
+  handle('settings:get', () => ({ ...settings.public(), models: MODELS, providers: PROVIDERS, defaultGateway: defaults().gatewayURL || '', previewSource: previewSource() }));
   // First run: check pasted gateway keys, then set the whole app up from what they can reach.
   handle('settings:onboard', async ({ keys: text, baseURL } = {}) => {
     const base = gatewayBase(baseURL || settings.get('mediaBaseURL') || defaults().gatewayURL);
@@ -732,6 +772,12 @@ function registerIpc() {
   });
 }
 
+/** Whether full previews can be shown: bundled with a source checkout, or a preview address set. */
+function previewSource() {
+  if (fs.existsSync(path.join(RESOURCES, 'previews'))) return 'bundled';
+  return /^https:\/\//.test(String(settings.get('previewBaseURL') || defaults().previewURL || '')) ? 'remote' : '';
+}
+
 // Build-time defaults (resources/defaults.json, written by the release workflow from repository
 // variables, so no private address lives in the source): {gatewayURL}.
 let defaultsCache = null;
@@ -790,6 +836,7 @@ function buildMenu() {
 
 app.whenReady().then(() => {
   settings = new Settings();
+  setToolsDir(path.join(app.getPath('userData'), 'tools'));
   store = new Store(settings.get('workspace'));
   browser = new ScoutBrowser({ allowedHosts: () => settings.allowedHosts(), confirm, onEvent: (e) => emit({ ...e, scope: 'scout' }) });
   registerProtocol();
@@ -799,6 +846,7 @@ app.whenReady().then(() => {
     win: () => win,
     candStore: () => store,
     mineRoot: () => store.skillsRoot(),
+    needFfmpeg,
     importVideo: async (src) => {
       const { candidate } = store.upsert({ file: src, source_label: path.basename(src), user_note: '实验台参考视频' }, { origin: 'file' });
       const m = await importLocalFile(src, store.candDir(candidate.id));
