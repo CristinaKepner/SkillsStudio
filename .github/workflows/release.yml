@@ -64,9 +64,11 @@ jobs:
           VER=$(node -p "require('./package.json').version")
           ln -s /Applications "$DIR/Applications"
           OUT="dist/SkillsLab-Studio-$VER-${{ matrix.arch }}.dmg"
-          hdiutil create -volname "SkillsLab Studio" -srcfolder "$DIR" -ov -format ULMO "$OUT"
+          # hdiutil on the hosted runners sometimes answers "Resource busy"; try again.
+          for i in 1 2 3 4; do hdiutil create -volname "SkillsLab Studio" -srcfolder "$DIR" -ov -format ULMO "$OUT" && break; [ $i = 4 ] && exit 1; echo "hdiutil busy, retry $i"; sleep $((i * 15)); done
           echo "ULMO default: $(stat -f%z "$OUT") bytes"
           # A higher LZMA level, if this hdiutil accepts it; keep whichever is smaller.
+          sleep 5
           if hdiutil create -volname "SkillsLab Studio" -srcfolder "$DIR" -ov -format ULMO -imagekey lzma-level=9 /tmp/l9.dmg >/dev/null 2>&1; then
             echo "ULMO level 9: $(stat -f%z /tmp/l9.dmg) bytes"
             [ "$(stat -f%z /tmp/l9.dmg)" -lt "$(stat -f%z "$OUT")" ] && mv /tmp/l9.dmg "$OUT"
