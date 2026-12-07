@@ -63,7 +63,14 @@ jobs:
           DIR=$(dirname "$APP")
           VER=$(node -p "require('./package.json').version")
           ln -s /Applications "$DIR/Applications"
-          hdiutil create -volname "SkillsLab Studio" -srcfolder "$DIR" -ov -format ULMO "dist/SkillsLab-Studio-$VER-${{ matrix.arch }}.dmg"
+          OUT="dist/SkillsLab-Studio-$VER-${{ matrix.arch }}.dmg"
+          hdiutil create -volname "SkillsLab Studio" -srcfolder "$DIR" -ov -format ULMO "$OUT"
+          echo "ULMO default: $(stat -f%z "$OUT") bytes"
+          # A higher LZMA level, if this hdiutil accepts it; keep whichever is smaller.
+          if hdiutil create -volname "SkillsLab Studio" -srcfolder "$DIR" -ov -format ULMO -imagekey lzma-level=9 /tmp/l9.dmg >/dev/null 2>&1; then
+            echo "ULMO level 9: $(stat -f%z /tmp/l9.dmg) bytes"
+            [ "$(stat -f%z /tmp/l9.dmg)" -lt "$(stat -f%z "$OUT")" ] && mv /tmp/l9.dmg "$OUT"
+          fi
           rm "$DIR/Applications"
           du -sh "$APP/Contents/Frameworks/"* "$APP/Contents/Resources/"* | sort -h | tail -8
           du -sh "$APP/Contents/Frameworks/Electron Framework.framework/Versions/A/"*/* 2>/dev/null | sort -h | tail -8
@@ -80,7 +87,7 @@ jobs:
           codesign -dv "$APP" 2>&1 | head -5 || true
           ls -la dist/*.dmg
           # Installers stay under 100 MB: no ffmpeg (fetched on first use), thumbnails only.
-          for f in dist/*.dmg; do s=$(stat -f%z "$f"); echo "$f $((s/1048576)) MB"; [ "$s" -lt 104857600 ] || { echo "::error::$f is over 100 MB"; exit 1; }; done
+          for f in dist/*.dmg; do s=$(stat -f%z "$f"); echo "$f $((s/1048576)) MB ($s bytes)"; [ "$s" -lt 104857600 ] || { echo "::error::$f is over 100 MB"; exit 1; }; done
 
       # Launch the packaged app and run the self test against it: the scout driver on a local
       # fixture page (gates included) and the media pipeline with the bundled ffmpeg.
