@@ -27,10 +27,33 @@ export const MODELS = [
 /**
  * @param {object} cfg {apiKey, baseURL, authMode: 'x-api-key'|'bearer', fetchImpl}
  */
+function compatBaseURL(value, provider) {
+  const base = (value || '').trim();
+  if (!base) {
+    throw new Error(provider === 'gateway'
+      ? 'Chat gateway URL is missing. In Settings, enter the chat base URL or Generation → Endpoint.'
+      : 'Chat API base URL is missing. Enter it in Settings.');
+  }
+  let url;
+  try { url = new URL(base); } catch {}
+  if (!url || !['https:', 'http:'].includes(url.protocol) || !/^https?:\/\//i.test(base)
+      || url.username || url.password || url.search || url.hash) {
+    throw new Error('Invalid chat API base URL. In Settings, use a complete HTTP(S) base URL without credentials, query, or fragment.');
+  }
+  return url.href.replace(/\/+$/, '');
+}
+
+function compatHttpError(status, data) {
+  const message = status === 503
+    ? 'HTTP 503: The chat endpoint could not serve this model. Wait briefly, then use Settings → Test Connection with the same provider and model.'
+    : `HTTP ${status}: ${JSON.stringify(data).slice(0, 300)}`;
+  return Object.assign(new Error(message), { status });
+}
+
 export function makeClient(cfg) {
   const provider = cfg.provider || 'anthropic';
   if (provider !== 'anthropic') {
-    const base = (cfg.baseURL || PROVIDERS[provider]?.base || '').replace(/\/+$/, '');
+    const base = compatBaseURL(cfg.baseURL?.trim() || PROVIDERS[provider]?.base, provider);
     const c = { __provider: provider, __sslabBase: base, __key: cfg.apiKey, __fetch: cfg.fetchImpl || fetch };
     c.messages = { create: (p, o) => createMessage(c, p, o) };
     return c;
@@ -282,7 +305,7 @@ async function compatCreate(client, params, { signal } = {}) {
     const body = { contents, systemInstruction: { parts: [{ text: systemText(params) }] }, generationConfig: { maxOutputTokens: max, ...(wantsJson ? { responseMimeType: 'application/json' } : {}) } };
     const r = await f(`${client.__sslabBase}/v1beta/models/${encodeURIComponent(params.model)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': client.__key }, body: JSON.stringify(body), signal: sig });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}: ${JSON.stringify(d).slice(0, 300)}`), { status: r.status });
+    if (!r.ok) throw compatHttpError(r.status, d);
     const cand = d.candidates?.[0];
     text = (cand?.content?.parts || []).filter((x) => !x.thought).map((x) => x.text || '').join('');
     stop = cand?.finishReason === 'MAX_TOKENS' ? 'max_tokens' : 'end_turn';
@@ -309,9 +332,9 @@ async function compatCreate(client, params, { signal } = {}) {
         last = null;
         break;
       }
-      last = Object.assign(new Error(`HTTP ${r.status}: ${JSON.stringify(d).slice(0, 300)}`), { status: r.status });
+      last = compatHttpError(r.status, d);
       if (r.status === 400 && body.response_format) { delete body.response_format; continue; }
-      if (r.status < 500 && r.status !== 429) break;
+      if ((r.status < 500 && r.status !== 429) || i === 2) break;
       await new Promise((ok) => setTimeout(ok, 3000 * (i + 1)));
     }
     if (last) throw last;
