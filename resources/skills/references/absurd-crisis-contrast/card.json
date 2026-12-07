@@ -1,0 +1,196 @@
+{
+ "title": "灾难反差幽默与视距跳跃调度",
+ "one_line": "通过宏大灾难与日常打工人焦虑的强烈反差制造幽默，并利用视距跳跃和低机位仰拍强化视觉张力。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 23.06,
+  "shot_count": 6,
+  "pace": "舒缓而有节奏，约每分钟8剪"
+ },
+ "hook": "巨大的火球划破唯美的雪山晚霞，随后瞬间切至火球逼近的特写，迅速建立危机感。",
+ "structure": [
+  "危机降临 (Hook)",
+  "特写压迫 (Escalation)",
+  "反差幽默 (Comic Relief)",
+  "绝望铺垫 (Setup)",
+  "反派压迫 (Villain Reveal)",
+  "英雄救场 (Payoff)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 4,
+   "end_s": 8.17,
+   "shot_size": "EWS",
+   "angle": "eye level",
+   "camera_move": "pan",
+   "subject_action": "巨大的火球从晚霞天空中斜向坠落，砸向雪山间的红色大桥和巨大的雪人雕像。",
+   "lighting": "晚霞暖光与雪地冷光对比",
+   "transition_in": "open",
+   "purpose": "交代宏大的灾难环境与危机。",
+   "reconstruction_prompt": "A cinematic wide shot of a giant flaming meteor falling from a sunset sky towards a red suspension bridge and a giant snowman statue in a snowy mountain landscape, 3d animation style."
+  },
+  {
+   "idx": 2,
+   "start_s": 8.17,
+   "end_s": 10.63,
+   "shot_size": "CU",
+   "angle": "low",
+   "camera_move": "push in",
+   "subject_action": "火球垂直向下俯冲，占据画面中心，光芒耀眼。",
+   "lighting": "强烈的火光，高对比度",
+   "transition_in": "cut",
+   "purpose": "通过视距的急剧拉近，强化火球坠落的压迫感和速度感。",
+   "reconstruction_prompt": "Extreme close up of a glowing flaming meteor falling straight down against a twilight sky, intense fire light, 3d animation style."
+  },
+  {
+   "idx": 3,
+   "start_s": 31.3,
+   "end_s": 37.03,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "桥面断裂，一群雪人站在边缘。前景是一个穿着蓝色外卖服的雪人，抱着一杯果茶，表情委屈焦虑。",
+   "lighting": "明亮的日光，柔和的3D渲染光",
+   "transition_in": "cut",
+   "purpose": "引入反差幽默，将宏大灾难转化为外卖员怕超时的日常焦虑。",
+   "reconstruction_prompt": "Medium close up of a cute 3d snowman wearing a blue delivery helmet and uniform, holding a cup of fruit tea, looking sad and anxious, standing on a cracked bridge with other snowmen in the background, Pixar style."
+  },
+  {
+   "idx": 4,
+   "start_s": 37.03,
+   "end_s": 40,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "另一个戴着蓝色毛线帽的雪人骑着小电驴，闭着眼睛表情绝望。",
+   "lighting": "柔和的逆光，背景有雾气",
+   "transition_in": "cut",
+   "purpose": "延续绝望情绪，交代桥塌了的客观事实。",
+   "reconstruction_prompt": "Medium close up of a sad 3d snowman wearing a blue beanie and scarf, sitting on a blue scooter, eyes closed in despair, foggy background, Pixar style."
+  },
+  {
+   "idx": 5,
+   "start_s": 80,
+   "end_s": 83.1,
+   "shot_size": "MS",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "一个巨大的单眼外星怪物披着红披风站在桥上，表情严肃，背景是无数微小的雪人。",
+   "lighting": "顶光，突出怪物的体积感",
+   "transition_in": "cut",
+   "purpose": "利用低机位仰拍塑造反派的巨大体型和压迫感。",
+   "reconstruction_prompt": "Low angle shot of a giant, round, one-eyed alien monster with a red cape standing on a bridge, looking menacing, tiny snowmen in the background, 3d animation style."
+  },
+  {
+   "idx": 6,
+   "start_s": 83.1,
+   "end_s": 87.73,
+   "shot_size": "MCU",
+   "angle": "low",
+   "camera_move": "tilt up",
+   "subject_action": "一个肌肉发达、穿着超人服装的雪人举起一块巨大的岩石，然后向上跃起。",
+   "lighting": "明亮的日光，英雄光环",
+   "transition_in": "cut",
+   "purpose": "英雄登场，低机位仰拍凸显力量感与救场气势。",
+   "reconstruction_prompt": "Low angle shot of a muscular 3d snowman wearing a superhero costume and a crown, lifting a giant boulder above his head and jumping up, clear blue sky background, Pixar style."
+  }
+ ],
+ "style": {
+  "palette": "冷暖对比强烈（晚霞的橙红与雪地的冷蓝），角色色彩鲜艳（外卖服的蓝、披风的红）。",
+  "lighting": "高质量的3D动画光影，包含全局光照、柔和的阴影和边缘逆光。",
+  "lens_and_texture": "模拟大光圈镜头的景深效果，材质具有毛绒感（雪人）和粗糙感（岩石、怪物皮肤）。",
+  "graphics_and_text": "底部居中的白色黑边无衬线中文字幕。"
+ },
+ "sound_guess": "猜测包含：呼啸的陨石坠落音效、宏大的管弦乐（对应危机与英雄登场）、滑稽或略带忧伤的轻音乐（对应外卖员焦虑时）、角色的配音（带有委屈和绝望的语气）。",
+ "techniques": [
+  {
+   "name": "灾难场景中的反差幽默",
+   "how": "在设计灾难或紧张情节时，不要让角色表现出常规的生死恐惧，而是让他们为极其日常、琐碎的职业烦恼（如外卖超时、打卡迟到）感到焦虑。通过台词和委屈的表情将这种微小的烦恼与宏大的灾难并置。",
+   "evidence_shots": [
+    3,
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "视距跳跃强化压迫感",
+   "how": "先用一个极远景（EWS）交代巨大的威胁正在逼近（如陨石、海啸），然后直接硬切到该威胁的特写（CU），省去中间景别。这种视觉跳跃会打破观众的安全距离，瞬间提升压迫感。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "低机位仰拍塑造力量反差",
+   "how": "在表现反派的压迫感或英雄的力量感时，将摄像机放置在极低的位置仰拍角色。搭配角色举起重物或俯视镜头的动作，可以在视觉上放大角色的体积和威慑力。",
+   "evidence_shots": [
+    5,
+    6
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Kling或Runway Gen-2"
+  ],
+  "pipeline": "先在Midjourney中生成具有一致性Pixar风格的角色和场景关键帧，然后导入AI视频大模型进行图生视频（image-to-video），最后在CapCut等剪辑软件中拼接、配音并添加字幕。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定故事冲突：设定一个宏大的危机背景（如外星人入侵、世界末日），并为主角设定一个接地气的卑微职业（如打工人、快递员）。",
+  "编写剧本：设计角色的台词，使其在危机面前只关心自己的KPI或日常琐事，形成反差。",
+  "图像生成：使用Midjourney生成3D动画风格的场景全景图、威胁逼近的特写图，以及主角带有特定情绪（委屈、绝望）的半身像。使用低视角提示词生成反派和英雄。",
+  "视频生成：将图像导入视频生成工具，使用局部运动笔刷或提示词控制威胁物的逼近、角色微表情变化和英雄的动作。",
+  "剪辑与声效：将视频片段按照“远景交代->特写压迫->反差幽默->力量展现”的逻辑剪辑。添加灾难音效、滑稽配乐和角色配音，最后加上字幕。"
+ ],
+ "skill_draft": {
+  "name": "absurd-crisis-contrast",
+  "description": "在宏大的灾难或危机场景中，插入角色对日常琐事（如打卡、外卖超时）的焦虑，通过强烈的反差制造幽默感和共鸣。适用于微电影、动画短片或病毒视频的喜剧桥段设计。",
+  "when_to_use": [
+   "我想加一点黑色幽默",
+   "灾难片太严肃了怎么搞笑",
+   "如何让非人类角色引起打工人的共鸣"
+  ],
+  "inputs": [
+   "危机事件 (如：世界末日、怪兽破坏)",
+   "主角职业 (如：外卖员、程序员)",
+   "日常焦虑点 (如：怕差评、怕没保存)"
+  ],
+  "workflow": [
+   "确立场面：生成一个宏大、危险的背景环境，交代 {危机事件} 正在发生。",
+   "角色特写：镜头切至主角，展现其 {主角职业} 的典型装扮。",
+   "情绪刻画：让角色的表情呈现出极度的委屈或焦虑，但并非因为生死，而是因为 {日常焦虑点}。",
+   "台词设计：添加匹配的字幕台词，直接表达对 {日常焦虑点} 的担忧，无视背景的灾难。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "crisis_establishing_shot",
+    "template": "A cinematic wide shot of {危机事件} happening in the background, dramatic lighting, epic scale, 3d animation style."
+   },
+   {
+    "name": "absurd_character_reaction",
+    "template": "Medium close up of a cute 3d character dressed as a {主角职业}, looking extremely anxious and sad about {日常焦虑点}, with the {危机事件} slightly visible in the blurred background, Pixar style, highly detailed."
+   }
+  ],
+  "qa_checklist": [
+   "背景是否具有足够的灾难感或危机感？",
+   "角色的服饰特征是否清晰表明了其职业？",
+   "角色的表情是否呈现出与生死无关的日常焦虑？",
+   "字幕台词是否点明了这种反差幽默？"
+  ],
+  "pitfalls": [
+   "角色表现得过于惊恐，失去了反差幽默的效果。",
+   "灾难背景不够宏大，导致反差不够强烈。",
+   "职业特征不明显，观众无法第一时间get到打工人的梗。"
+  ]
+ },
+ "uncertainties": [
+  "具体的视频生成模型是Kling、Runway还是Pika无法确切判断，因为当前高水准的模型都能达到类似效果。",
+  "角色的配音是真人录制还是AI克隆语音无从知晓。",
+  "原静音视频中的音效设计全为推测。"
+ ]
+}

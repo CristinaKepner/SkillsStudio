@@ -1,0 +1,197 @@
+{
+ "title": "实景口播结合手绘涂鸦动效",
+ "one_line": "在实景风格的口播视频中叠加手绘线条和涂鸦动效，将抽象观点具象化，大幅提升视觉趣味和记忆点。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 14.67,
+  "shot_count": 6,
+  "pace": "中等节奏，约24剪次/分钟"
+ },
+ "hook": "人物仰卧在草地上直视镜头讲话，画面中心随即浮现手绘结构图，打破常规构图。",
+ "structure": [
+  "场景设定与引言",
+  "涂鸦罗列结构化观点",
+  "视觉高潮：涂鸦特效发散",
+  "实物结合涂鸦的趣味演绎"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 16.4,
+   "end_s": 19.73,
+   "shot_size": "MCU",
+   "angle": "overhead",
+   "camera_move": "static",
+   "subject_action": "人物躺在草地上对着手机说话，头顶上方出现手绘四点连线图形与数字。",
+   "lighting": "自然柔和光，低对比度",
+   "transition_in": "open",
+   "purpose": "引入结构化概念。",
+   "reconstruction_prompt": "Overhead shot of a young woman with curly hair lying on grass surrounded by fallen apples, holding a smartphone near her mouth like a mic, talking, natural outdoor lighting."
+  },
+  {
+   "idx": 2,
+   "start_s": 19.73,
+   "end_s": 23.4,
+   "shot_size": "MCU",
+   "angle": "overhead",
+   "camera_move": "static",
+   "subject_action": "人物伸手指向不同方向，配合手势依次出现带有手绘边框的英文关键词。",
+   "lighting": "自然柔和光",
+   "transition_in": "cut",
+   "purpose": "具象化展示四个核心观点。",
+   "reconstruction_prompt": "Overhead shot of a young woman lying on grass with fallen apples, gesturing with her hands pointing upwards, looking at camera, talking, natural lighting."
+  },
+  {
+   "idx": 3,
+   "start_s": 32.4,
+   "end_s": 35.47,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物盘腿坐在院子里说话，画面以她为中心向外扩散出多圈手绘波纹线条。",
+   "lighting": "傍晚柔和漫反射光",
+   "transition_in": "cut",
+   "purpose": "用视觉特效强调“影响力”或“发散”的抽象感受。",
+   "reconstruction_prompt": "Wide shot of a woman sitting cross-legged on a patio in a garden surrounded by fallen apples, talking into a smartphone, wooden fence background, soft evening light."
+  },
+  {
+   "idx": 4,
+   "start_s": 35.47,
+   "end_s": 36.77,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物继续说话，手中拿起一个绿苹果。",
+   "lighting": "傍晚柔和漫反射光",
+   "transition_in": "cut",
+   "purpose": "为下一个视觉梗做动作铺垫。",
+   "reconstruction_prompt": "Wide shot of a woman sitting cross-legged in a garden, holding a green apple, talking, wooden fence background."
+  },
+  {
+   "idx": 5,
+   "start_s": 36.77,
+   "end_s": 37.33,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "景别拉近，人物将苹果举在脸旁，苹果下方画出火柴人身体，上方写着单词。",
+   "lighting": "傍晚柔和漫反射光",
+   "transition_in": "cut",
+   "purpose": "利用实物结合涂鸦制造幽默的隐喻（将苹果拟人化）。",
+   "reconstruction_prompt": "Medium close-up of a woman sitting in a garden holding a green apple up next to her face, talking into a phone, wooden fence background."
+  },
+  {
+   "idx": 6,
+   "start_s": 37.33,
+   "end_s": 39.7,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "切回全景，人物放下苹果，继续用手势辅助表达。",
+   "lighting": "傍晚柔和漫反射光",
+   "transition_in": "cut",
+   "purpose": "结束特殊视觉展示，回归常规口播状态。",
+   "reconstruction_prompt": "Wide shot of a woman sitting cross-legged in a garden, gesturing while talking into a smartphone, surrounded by fallen apples, evening."
+  }
+ ],
+ "style": {
+  "palette": "大地色系为主（草绿、泥土褐、做旧木色），配以服装的深青色和苹果的红绿点缀。",
+  "lighting": "户外自然光，阴天或黄昏时的柔和漫反射，无强烈阴影。",
+  "lens_and_texture": "偏写实的摄影质感，画质清晰；叠加的涂鸦为粗糙、抖动的纯白线条，形成强反差。",
+  "graphics_and_text": "居中粗体无衬线白色字幕；粗糙手绘风格的白色动态框、波纹线及手写体英文。"
+ },
+ "sound_guess": "人物清晰的近场语音独白；可能带有微弱的户外自然环境音（风声、虫鸣）；推测无背景音乐或仅有极简氛围音。",
+ "techniques": [
+  {
+   "name": "手绘涂鸦动效包装",
+   "how": "1. 在后期软件中提取视频关键帧。2. 根据人物台词内容，使用白色画笔工具绘制粗糙的线条、外框或手写文字。3. 为涂鸦添加2-3帧的轻微形变或使用“湍流位移”效果，使其产生定格动画般的抖动感。4. 根据人物手势或视线设置涂鸦的出现时机。",
+   "evidence_shots": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "transferable": true
+  },
+  {
+   "name": "实物锚点虚实结合",
+   "how": "1. 拍摄时让人物手持具有特征的道具（如苹果）。2. 后期将该道具作为视觉中心，在其周围绘制涂鸦（如画上身体将其拟人化）。3. 配合跳剪，瞬间展示这一幽默画面。",
+   "evidence_shots": [
+    4,
+    5,
+    6
+   ],
+   "transferable": true
+  },
+  {
+   "name": "情绪化波动线条",
+   "how": "在人物表达具有“力量”、“扩散”等抽象情感的词汇时，以人物为中心，向外逐层绘制并扩展同心波纹线条，将无形的语气具象为视觉冲击。",
+   "evidence_shots": [
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney (基础图像)",
+   "Runway Gen-2 或 Kling (图生视频)",
+   "HeyGen 或 Hedra (可能的音频驱动口播)"
+  ],
+  "pipeline": "生成人物基础视频 -> 剪辑软件（如 Premiere/CapCut）进行粗剪与跳剪 -> 导入 After Effects 或使用专门涂鸦插件逐帧绘制抖动白线特效 -> 添加自动字幕。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "构思文案，标记出需要强调的结构化词汇和可以用来做隐喻的具象物品。",
+  "生成或拍摄一段具有独特场景设定的口播素材，确保人物手势丰富。",
+  "在剪辑软件中完成基础剪辑，在需要强调重点时使用跳剪拉近景别。",
+  "在后期合成软件中，使用白色笔刷为关键词添加手绘边框，为抽象概念添加发散线条。",
+  "在包含实物的镜头上叠加简笔画，将实物融入涂鸦结构中，制造反差趣味。"
+ ],
+ "skill_draft": {
+  "name": "animated-doodle-talking-head",
+  "description": "为基础口播视频添加手绘涂鸦动效。当讲解结构化观点或提及具体事物时，通过在画面上叠加白色手绘线条、边框或简笔画，将抽象概念具象化，提升视频视觉表现力。",
+  "when_to_use": [
+   "罗列干货要点时",
+   "描述抽象情绪或概念时",
+   "需要利用画面中现有道具制造幽默感时"
+  ],
+  "inputs": [
+   "口播视频素材",
+   "对应关键台词的时间轴提示",
+   "涂鸦设计意向（如：文字框、波纹、实物拟人）"
+  ],
+  "workflow": [
+   "定位视频中涉及关键要点或夸张表达的时间段。",
+   "根据{涂鸦意向}，设计纯白色、边缘粗糙的手绘风格图形。",
+   "将图形叠加在视频上，并添加高频微小的位移/形变效果，模拟定格动画的抖动感。",
+   "若涉及实物互动，需跟踪实物位置，使手绘线条与实物（如将物品作为头部画出身体）准确咬合。",
+   "检查动效出现时机是否与音频重音或人物手势完全匹配。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "doodle_generation_concept",
+    "template": "Create a rough, jittery, white hand-drawn style animation of {shape_or_text}. The animation should feel like a stop-motion sketch over live-action, expressing the concept of {concept}."
+   },
+   {
+    "name": "base_video_prompt",
+    "template": "{shot_size} of {subject} in {setting}, looking directly at the camera and talking expressively with hand gestures. {lighting} lighting, realistic cinematic texture."
+   }
+  ],
+  "qa_checklist": [
+   "涂鸦线条是否为明显的纯白色且带有手绘粗糙感？",
+   "涂鸦是否具备定格动画般的抖动特效，而非平滑移动？",
+   "涂鸦特效的出现是否与讲者的台词或手势精准卡点？",
+   "画面主体是否被涂鸦过度遮挡？"
+  ],
+  "pitfalls": [
+   "涂鸦元素过于复杂精细，失去手绘的拙劣感与真实感。",
+   "动画过度平滑（如直接使用缓动关键帧），破坏了涂鸦应有的定格跳跃感。",
+   "在无信息量的过渡句中滥用涂鸦，导致视觉疲劳。"
+  ]
+ },
+ "uncertainties": [
+  "视频是纯AI生成还是真人拍摄后处理，尤其是口播口型的准确度。",
+  "实际音频的内容、语调以及是否有背景音乐支持节奏。"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "surreal-physical-disruption",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:22:29.304Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "极简帧切变装特效",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "荒诞物理侵入转折",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "超现实物理破坏视觉钩子",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "地面意外塌陷转场",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "荒诞喜剧反差剪辑",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "好莱坞警匪风格反差萌",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "卡通IP史诗感反差整活",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "反差悬疑高潮剪辑",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "从 8 条参考视频中提取了“物理破坏与超现实荒诞转折”的通用结构，抽象了从日常或严肃基调，到荒诞物理侵入（坠落、塌陷、画风突变），再到极致情绪与光影反转的标准化管线，去除了原视频的具体IP与物品特征，沉淀为可泛化至任何反差场景的叙事与视听技巧。",
+ "files": [
+  "SKILL.md",
+  "templates/prompts.json"
+ ]
+}

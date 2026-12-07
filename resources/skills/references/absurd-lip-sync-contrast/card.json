@@ -1,0 +1,132 @@
+{
+ "title": "影视级名人荒诞口型驱动",
+ "one_line": "通过影视级名人特写与荒诞无厘头台词的结合，利用AI口型驱动制造强烈的戏剧反差。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 9.87,
+  "shot_count": 3,
+  "pace": "平缓，依赖台词节奏，约18剪辑/分钟"
+ },
+ "hook": "严肃凝视镜头配合“AI将取代所有工作”的字幕，建立以假乱真的严肃议题基调。",
+ "structure": [
+  "严肃陈述 (铺垫)",
+  "荒诞转折 (反差)",
+  "疯狂爆发 (高潮)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 2.53,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子表情严肃地盯着镜头，嘴部配合台词张合。",
+   "lighting": "戏剧性侧光，背景暗色。",
+   "transition_in": "open",
+   "purpose": "建立严肃氛围并引入话题。",
+   "reconstruction_prompt": "Cinematic close-up of a man looking sternly at the camera, dark dramatic lighting, shallow depth of field, 8k."
+  },
+  {
+   "idx": 2,
+   "start_s": 2.53,
+   "end_s": 5.98,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子在听证会场景中眼眶含泪，委屈地念出台词。",
+   "lighting": "柔和的面部打光，背景环境光亮。",
+   "transition_in": "cut",
+   "purpose": "利用悲情演技与荒诞台词制造反差喜剧效果。",
+   "reconstruction_prompt": "Cinematic close-up of a man crying in a congressional hearing room, emotional expression, soft lighting, depth of field."
+  },
+  {
+   "idx": 3,
+   "start_s": 5.98,
+   "end_s": 9.87,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子双眼圆睁，表情疯狂地咆哮台词。",
+   "lighting": "冷色调背光，面部高对比度。",
+   "transition_in": "cut",
+   "purpose": "将情绪推向癫狂的最高潮，强化荒诞感。",
+   "reconstruction_prompt": "Cinematic close-up of a dark-haired man with intense wide eyes and a manic expression, sci-fi background with blue screens, dramatic lighting."
+  }
+ ],
+ "style": {
+  "palette": "电影级暗调，冷暖对比强烈。",
+  "lighting": "强调面部轮廓的戏剧性打光。",
+  "lens_and_texture": "浅景深，高清电影镜头质感，真实皮肤纹理。",
+  "graphics_and_text": "画面居中大字号白色无衬线字幕，带深色阴影。"
+ },
+ "sound_guess": "原视频极可能有配合口型的高质量TTS语音，语调严肃但内容荒诞；目前提供的文件无音轨。",
+ "techniques": [
+  {
+   "name": "严肃画面的荒诞口型驱动",
+   "how": "1. 生成情绪饱满（严肃、悲伤、疯狂）的人物特写静图。2. 编写与画面情绪极度不符的无厘头台词。3. 使用TTS生成匹配情绪的语音。4. 用口型驱动工具让静图开口说话。5. 画面中央叠加大字幕强化梗的效果。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Hedra",
+   "CapCut"
+  ],
+  "pipeline": "Midjourney生成高质量特写 -> TTS生成语音 -> Hedra/HeyGen进行图生视频口型驱动 -> 剪辑软件添加居中字幕。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定三个递进的情绪状态（如：自信、破防、癫狂）。",
+  "使用AI绘画工具生成对应情绪的电影级人物特写静图。",
+  "撰写三句式荒诞台词，与画面情绪形成反差。",
+  "使用TTS工具生成带有相应情绪的语音。",
+  "将静图和语音导入口型驱动工具生成动态视频。",
+  "在剪辑软件中拼接视频，并添加居中大字号字幕。"
+ ],
+ "skill_draft": {
+  "name": "absurd-lip-sync-contrast",
+  "description": "生成具有强烈戏剧反差的口型驱动视频。适用于用户希望利用“一本正经地胡说八道”来制作搞笑meme或讽刺内容的场景。",
+  "when_to_use": [
+   "我想做一个搞笑的反差meme视频",
+   "让严肃人物说网络热梗"
+  ],
+  "inputs": [
+   "人物设定",
+   "情绪递进",
+   "荒诞台词"
+  ],
+  "workflow": [
+   "根据{人物设定}和{情绪递进}，构建3个高质量面部特写提示词。",
+   "为每张特写分配一句{荒诞台词}。",
+   "指导用户用AI绘画生成底图，并用TTS和口型驱动工具生成视频。",
+   "提示用户在剪辑中拼接并添加居中大字幕。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "电影级情绪特写",
+    "template": "Cinematic extreme close-up of a {character_type}, exhibiting a {emotion} expression, highly detailed face, dramatic lighting, shallow depth of field, 8k, photorealistic."
+   }
+  ],
+  "qa_checklist": [
+   "人物面部是否占据画面主体？",
+   "画面情绪是否饱满且具电影感？",
+   "台词与画面情绪是否形成强烈反差？"
+  ],
+  "pitfalls": [
+   "人物面部过小导致口型驱动效果不佳。",
+   "台词不够荒诞，缺乏戏剧反差感。"
+  ]
+ },
+ "uncertainties": [
+  "原视频的具体TTS音色",
+  "具体使用的口型驱动大模型（如Hedra, HeyGen或SadTalker）",
+  "字幕中的拼写错误（如avecade stoast）是刻意设计的梗还是AI生成的幻觉"
+ ]
+}

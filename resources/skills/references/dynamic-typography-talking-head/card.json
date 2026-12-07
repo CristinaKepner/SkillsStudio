@@ -1,0 +1,167 @@
+{
+ "title": "动态排版口播包装",
+ "one_line": "通过巨型动态排版、强视觉反差和无缝动作匹配，将普通口播升级为高完播率的视觉大片。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 22.36,
+  "shot_count": 4,
+  "pace": "节奏明快，每分钟约10个镜头切换，排版动画与语速紧密贴合"
+ },
+ "hook": "巨型无衬线字体填满屏幕，配合强烈的黑白/彩色对比，瞬间打破常规口播的沉闷感。",
+ "structure": [
+  "巨型文字钩子",
+  "全屏排版转场",
+  "色块图示讲解",
+  "无缝变装演示"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 6.52,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子手持麦克风说话，画面上方和中间交替出现巨大的关键词文本和绿色竖条。",
+   "lighting": "柔和面部主光，暗调背景配暖色氛围灯",
+   "transition_in": "open",
+   "purpose": "强化关键词，用强烈的视觉冲击力留住观众。",
+   "reconstruction_prompt": "A man in a black t-shirt speaking into a professional studio microphone, dimly lit room with warm accent lights, large bold white text 'talking' overlaid at the top, cinematic lighting, vertical video format --ar 9:16"
+  },
+  {
+   "idx": 2,
+   "start_s": 6.52,
+   "end_s": 8.24,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "全屏纯文本图形动画，从红底白字快速切换到浅蓝底黑字带红色色块。",
+   "lighting": "平面的图形色彩",
+   "transition_in": "cut",
+   "purpose": "视觉重置，清晰划分视频章节。",
+   "reconstruction_prompt": "Minimalist bold typography graphic, number 1 and text 'Framing and composition' in black and white on a light blue background with a bright red rectangular block, clean design --ar 9:16"
+  },
+  {
+   "idx": 3,
+   "start_s": 8.24,
+   "end_s": 18,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子继续口播，画面叠加半透明模糊遮罩和鲜艳的红色标签框，辅助说明。",
+   "lighting": "同镜头1",
+   "transition_in": "cut",
+   "purpose": "直观演示信息层级，避免纯说的枯燥。",
+   "reconstruction_prompt": "A man speaking into a microphone, an overlaid frosted glass semi-transparent box, and a bright red rectangular text box at the bottom, modern UI design overlay --ar 9:16"
+  },
+  {
+   "idx": 4,
+   "start_s": 18,
+   "end_s": 22.36,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "画面缩小并嵌入带有红蓝纹理的画框中，男子在讲解时瞬间戴上帽子并拿着手机，随后又变回原样。",
+   "lighting": "同镜头1",
+   "transition_in": "cut",
+   "purpose": "图解构图安全区，利用无缝变装保持视觉新鲜感。",
+   "reconstruction_prompt": "A video frame shrunk inside a light blue canvas with red hatched borders, a man inside the frame wearing a black cap and holding a smartphone, a green 'safe zone' pill tag on his chest --ar 9:16"
+  }
+ ],
+ "style": {
+  "palette": "黑白灰主体，辅以高饱和的红、绿、蓝作为强调色",
+  "lighting": "精致的演播室灯光，主光柔和，背景有层次",
+  "lens_and_texture": "清晰锐利，背景适度虚化（浅景深）",
+  "graphics_and_text": "巨型无衬线字体（如Helvetica或Futura），毛玻璃半透明遮罩，高饱和纯色方块"
+ },
+ "sound_guess": "清脆的人声（可能经过AI增强或EQ处理），密集的UI音效（如swoosh, pop, click）配合文字和色块的出现，底层可能有低调的节奏鼓点。高确信度推测。",
+ "techniques": [
+  {
+   "name": "巨型动态排版",
+   "how": "1. 提取单句口播的核心词；2. 在剪辑软件中将该词放大至几乎填满屏幕宽度；3. 设置关键帧让文字随读音瞬间出现或伴随缩放动画；4. 叠加快节奏音效。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "视觉图解与UI化包装",
+   "how": "使用剪辑软件的形状工具生成纯色方块或利用模糊特效（Blur）制作毛玻璃背景，置于人像与文字之间，用来高亮特定区域（如安全区演示）。",
+   "evidence_shots": [
+    3,
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "无缝动作匹配（变装）",
+   "how": "1. 保持相机绝对静止；2. 录制一遍完整的口播；3. 换装/拿道具后，尽量在相同位置重复刚才的动作和台词；4. 在动作最快的一帧（如手挥过）进行裁切拼接。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Adobe After Effects (排版与遮罩)",
+   "CapCut / Premiere Pro (剪辑与音效)",
+   "Adobe Podcast (可能用于人声增强)"
+  ],
+  "pipeline": "实拍录制多条素材 -> 剪辑软件中进行多机位或动作匹配粗剪 -> 导入AE或在CapCut高级版中添加巨型排版和色块动画 -> 铺设转场与UI音效。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "撰写脚本并提炼出3-5个需要巨型排版强调的关键词。",
+  "架设固定机位，布置专业灯光和麦克风，录制口播。如需变装，中途换装并重复动作。",
+  "在剪辑软件中完成粗剪，对齐无缝变装的动作点。",
+  "制作排版动画：插入巨型无衬线文本、全屏色彩转场和毛玻璃标签框。",
+  "为每一个文字出现、色块变化添加对应的UI音效（Whoosh, Pop），导出成片。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-typography-talking-head",
+  "description": "为普通口播视频添加巨型动态文字、全屏色块转场和UI化的高亮标签，通过强烈的视觉反差和排版设计提升视频完播率。适用于知识分享、观点输出类内容。",
+  "when_to_use": [
+   "我想让枯燥的口播变得更有视觉冲击力",
+   "帮我做一个带巨大文字特效的短视频",
+   "需要模仿那种排版很酷的知识博主视频"
+  ],
+  "inputs": [
+   "原口播视频素材",
+   "提取出的核心关键词列表",
+   "品牌主色调（可选）"
+  ],
+  "workflow": [
+   "分析音频，确定关键词出现的时间戳。",
+   "在对应时间点生成巨型无衬线文本，宽度占满屏幕80%以上，持续0.5-1秒。",
+   "在段落切换处，插入纯色底色+对比色文字的全屏排版画面作为转场（持续1-2秒）。",
+   "在需要解释概念时，叠加带有毛玻璃效果（Frosted glass）的半透明底框和鲜艳的标签（如红色、绿色）。",
+   "同步添加匹配的音效提示。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "text_overlay",
+    "template": "Add bold, sans-serif text '{keyword}' scaled to 80% screen width at timestamp {time}, using {color} against a contrasting background, appearing with a pop animation."
+   },
+   {
+    "name": "graphic_transition",
+    "template": "Create a 1.5s full-screen graphic transition: {bg_color} background with {text_color} bold text '{chapter_title}' and a geometric {accent_color} shape."
+   }
+  ],
+  "qa_checklist": [
+   "文字是否足够大，形成了强烈的视觉冲击？",
+   "排版动画是否与讲话节奏完美对齐？",
+   "色彩对比是否清晰，有没有使用纯色块或半透明遮罩增强层次感？"
+  ],
+  "pitfalls": [
+   "文字显示时间过长或过短，导致无法看清或拖沓。",
+   "使用的字体太细或花哨，降低了辨识度和现代感。",
+   "滥用排版导致画面杂乱，没有突出真正的核心词。"
+  ]
+ },
+ "uncertainties": [
+  "具体的排版动画是用AE手动制作还是使用了现成的CapCut/PR模板。",
+  "是否使用了提词器，以及确切的收音和后期音频处理工作流。"
+ ]
+}

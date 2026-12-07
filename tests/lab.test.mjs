@@ -165,3 +165,20 @@ test('media client routes by model and fails over on 402', async () => {
   assert.ok(calls.some(([u, k]) => u === '/images/generations' && k === 'k2'));
   assert.deepEqual(firstJson('```json\n{"a":1}\n```'), { a: 1 });
 });
+
+test('a 402 sidelines a key only briefly, and the real error shows when all are out', async () => {
+  let funded = false;
+  let posts = 0;
+  const fetchImpl = async (url) => {
+    if (url.endsWith('/models')) return new Response(JSON.stringify({ data: [{ id: 'img' }] }));
+    posts++;
+    return funded ? new Response(JSON.stringify({ data: [{ b64_json: Buffer.from('ok').toString('base64') }] })) : new Response(JSON.stringify({ error: { code: 'insufficient_quota' } }), { status: 402 });
+  };
+  const m = createMoss({ base: 'https://m.example/v1', keys: ['k1', 'k2'], fetchImpl });
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'moss-')), 'a.png');
+  await assert.rejects(m.generateImage({ prompt: 'x', model: 'img', file }), /HTTP 402/);
+  assert.equal(posts, 2); // each key once, no loop
+  funded = true; // the user tops up: works at once, no restart
+  await m.generateImage({ prompt: 'x', model: 'img', file });
+  assert.equal(fs.readFileSync(file, 'utf8'), 'ok');
+});

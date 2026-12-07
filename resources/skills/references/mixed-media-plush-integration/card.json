@@ -1,0 +1,265 @@
+{
+ "title": "毛绒治愈风虚实结合短片",
+ "one_line": "通过极致的超写实毛绒材质和打破次元壁的虚实交互，营造强烈的冷暖反差与治愈感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 17.73,
+  "shot_count": 11,
+  "pace": "中等节奏，约37剪/分钟"
+ },
+ "hook": "特写镜头下，一个逼真的毛绒精灵正在缝制绿色毛毡布，瞬间建立极具触感的材质世界。",
+ "structure": [
+  "毛绒世界奇观",
+  "立体文字转场",
+  "极速穿梭过渡",
+  "现实苏醒",
+  "虚实角色互动"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 44.47,
+   "end_s": 45.5,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "毛绒榴莲精灵用针线缝制绿色毛毡布料。",
+   "lighting": "柔和暖光，高饱和度。",
+   "transition_in": "open",
+   "purpose": "展示极致的毛绒材质细节，建立触感。",
+   "reconstruction_prompt": "Extreme close up, a cute plush durian character sewing a piece of green felt fabric with a silver needle, highly detailed needle felt texture, soft warm lighting, macro photography."
+  },
+  {
+   "idx": 2,
+   "start_s": 45.5,
+   "end_s": 46.77,
+   "shot_size": "WS",
+   "angle": "slightly high",
+   "camera_move": "push in",
+   "subject_action": "三个半剖面造型的水果毛绒精灵在草地上欢快走动，背景是草莓屋。",
+   "lighting": "明亮的阳光，色彩缤纷。",
+   "transition_in": "cut",
+   "purpose": "展现奇幻毛绒世界的全貌与活力。",
+   "reconstruction_prompt": "Wide shot, three cute plush fruit characters walking on an orange felt path, background features strawberry houses and felt palm trees, 3D animated style, bright sunny lighting, vibrant colors."
+  },
+  {
+   "idx": 3,
+   "start_s": 46.77,
+   "end_s": 48.33,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "水果精灵们在树下野餐，桌上摆着微缩甜点。",
+   "lighting": "柔和漫反射光。",
+   "transition_in": "cut",
+   "purpose": "展示角色关系与童趣氛围。",
+   "reconstruction_prompt": "Medium shot, cute plush fruit characters having a picnic on a green felt blanket under a felt tree, miniature cakes and tea cups, needle felt texture, soft lighting, 3D rendering."
+  },
+  {
+   "idx": 4,
+   "start_s": 48.33,
+   "end_s": 49.3,
+   "shot_size": "WS",
+   "angle": "high",
+   "camera_move": "speed ramp, push down",
+   "subject_action": "由云朵/毛绒构成的巨大汉字“真的好”从粉色天空中极速坠落。",
+   "lighting": "夕阳逆光，带有强烈的速度线模糊。",
+   "transition_in": "cut",
+   "purpose": "视觉奇观，将叙事文本实体化为画面元素。",
+   "reconstruction_prompt": "High angle, giant 3D Chinese characters '真的好' made of white fluffy clouds falling from a pink sunset sky towards a green felt tree, strong motion blur, dynamic composition."
+  },
+  {
+   "idx": 5,
+   "start_s": 49.3,
+   "end_s": 52,
+   "shot_size": "WS",
+   "angle": "low",
+   "camera_move": "tilt up",
+   "subject_action": "毛绒文字“天气真的好冷啊”落在草坡上，精灵们坐在文字旁。",
+   "lighting": "温暖的夕阳，背光轮廓。",
+   "transition_in": "cut",
+   "purpose": "完成文字落地，承接高潮情绪。",
+   "reconstruction_prompt": "Low angle, giant 3D fluffy text sitting on a green felt hill under a fluffy green tree, cute plush fruit characters sitting next to the text, pink sunset sky, warm backlighting, needle felt style."
+  },
+  {
+   "idx": 6,
+   "start_s": 56,
+   "end_s": 58.63,
+   "shot_size": "EWS",
+   "angle": "eye level",
+   "camera_move": "FPV, speed ramp",
+   "subject_action": "主观视角极速穿过一条毛绒质感的绿色管道，冲向橙色光芒。",
+   "lighting": "强烈的中心高光，边缘暗角。",
+   "transition_in": "cut",
+   "purpose": "时空穿梭感，用于连接两个不同次元的世界。",
+   "reconstruction_prompt": "FPV flying through a surreal tunnel made of green felt, rushing towards a bright glowing orange light at the end of the tunnel, speed blur, cinematic lighting."
+  },
+  {
+   "idx": 7,
+   "start_s": 58.63,
+   "end_s": 61.13,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "裹着白色羽绒服的短发女孩缓缓睁开眼睛。",
+   "lighting": "冷色调，暗调，冷暖对比（环境冷，人物肤色中性）。",
+   "transition_in": "cut",
+   "purpose": "建立现实世界的清冷基调与人物状态。",
+   "reconstruction_prompt": "Close up, a young Asian woman with short black hair wrapped tightly in a thick white duvet, opening her eyes, cinematic lighting, cool blue moody tones, realistic photography."
+  },
+  {
+   "idx": 8,
+   "start_s": 61.13,
+   "end_s": 62.37,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女孩坐在沙发上，四个毛绒水果精灵悬浮/站在她面前的茶几上。",
+   "lighting": "房间冷绿调，水果精灵自带暖调反光。",
+   "transition_in": "cut",
+   "purpose": "虚实同框，魔法入侵现实。",
+   "reconstruction_prompt": "Medium shot, a young woman wrapped in a white duvet sitting on a blue sofa in a dark teal room, four cute 3D plush fruit characters standing on the coffee table in front of her, realistic mixed with 3D animation."
+  },
+  {
+   "idx": 9,
+   "start_s": 62.37,
+   "end_s": 63.7,
+   "shot_size": "ECU",
+   "angle": "profile",
+   "camera_move": "static",
+   "subject_action": "女孩的脸靠近毛绒精灵，眼神交汇。",
+   "lighting": "冷色背景，面部有柔和补光。",
+   "transition_in": "cut",
+   "purpose": "拉近情感距离，强化角色间的羁绊。",
+   "reconstruction_prompt": "Extreme close up, profile of a young Asian woman looking intensely at a cute plush avocado character, dark blue background, sharp focus, contrasting textures of human skin and plush toy."
+  },
+  {
+   "idx": 10,
+   "start_s": 63.7,
+   "end_s": 64.7,
+   "shot_size": "CU",
+   "angle": "slightly high",
+   "camera_move": "static",
+   "subject_action": "一只真实的人手伸出食指，轻轻触碰毛绒精灵的额头。",
+   "lighting": "柔和顶光，突出绒毛质感。",
+   "transition_in": "cut",
+   "purpose": "直接的物理接触，打破次元壁。",
+   "reconstruction_prompt": "Close up, a realistic human hand reaching out with index finger to gently touch a 3D plush peach character standing on a table, soft lighting, sharp focus on the touch point."
+  },
+  {
+   "idx": 11,
+   "start_s": 64.7,
+   "end_s": 66.2,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "毛绒精灵坐在格纹毯子上，底部散发出温暖的金色魔法光粒。",
+   "lighting": "暗环境，底部暖色发光特效。",
+   "transition_in": "cut",
+   "purpose": "具象化“温暖”的魔力，完成治愈主题。",
+   "reconstruction_prompt": "Close up, a cute plush orange character sitting on a green plaid blanket, glowing warm golden magical particles emitting from its base, dark background, cozy magical atmosphere."
+  }
+ ],
+ "style": {
+  "palette": "奇幻世界为高明度暖色（橙/粉/黄），现实世界为低明度冷色（深青/蓝）。",
+  "lighting": "奇幻世界多用明亮阳光与柔和漫反射，现实世界采用电影感暗调与局部暖色光源。",
+  "lens_and_texture": "大量使用微距镜头（Macro）和浅景深，极其强调“羊毛毡（needle felt）”和“超细短绒”的材质肌理。",
+  "graphics_and_text": "将文本转化为三维毛绒材质融入场景中；底部有常规的白字字幕。"
+ },
+ "sound_guess": "治愈系轻音乐（吉他/钢琴为主），带有轻柔的魔法音效（如星光闪烁）和布料摩擦的Foley音效。可能有温柔的女性旁白。",
+ "techniques": [
+  {
+   "name": "超统一毛绒材质构建",
+   "how": "在图像生成提示词中全局使用 'needle felt texture', 'soft plush', 'fuzz' 等材质修饰词，并配合 'macro photography' 放大材质细节，确保角色、环境甚至特效都呈现一致的毛绒触感。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "三维文本实体化融入",
+   "how": "将需要传达的核心文案（如“天气冷”）直接作为3D模型或利用AI生成带有特定材质（云朵/毛绒）的立体文字，结合大动态运镜使其作为物理实体降落或存在于场景中。",
+   "evidence_shots": [
+    4,
+    5
+   ],
+   "transferable": true
+  },
+  {
+   "name": "低成本虚实同框交互",
+   "how": "分别生成“真实人物”和“3D卡通角色”的图像。在提示词中设定一致的环境光（如冷色调房间），通过局部重绘或精准的图生图控制，让人手/人眼与卡通角色产生视线交汇或物理触碰（如指尖点击）。",
+   "evidence_shots": [
+    8,
+    9,
+    10
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney v6",
+   "Runway Gen-3",
+   "Kling",
+   "CapCut"
+  ],
+  "pipeline": "Midjourney 负责生成极高材质精度的关键帧（毛绒世界和现实人物） -> 局部重绘确保角色一致性 -> 视频模型（Runway/Kling）生成流畅运镜和微小动作 -> 后期软件合成光效与剪辑。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定冷暖反差主题，设计真实人物与奇幻材质角色（如黏土、折纸、毛绒）。",
+  "使用 MJ 生成奇幻世界的微距材质图像，确保材质词全局统一。",
+  "生成3D实体化文案的图像，利用图生视频工具生成大动态坠落/转场。",
+  "生成真实人物在特定环境（如暗调房间）的图像。",
+  "利用垫图或局部重绘，生成人物与奇幻角色同框交互（对视、触碰）的画面。",
+  "将图像输入视频大模型，控制摄像机运动，最后在剪辑软件中添加魔法光效和治愈音效。"
+ ],
+ "skill_draft": {
+  "name": "mixed-media-plush-integration",
+  "description": "融合写实人类世界与3D毛绒奇幻世界的视频技法。通过统一毛绒材质、实体化3D文字以及虚实角色的眼神与触碰交互，营造强烈的冷暖反差与治愈感。适用于品牌情感短片或治愈系视觉叙事。",
+  "when_to_use": [
+   "想表达打破次元壁的治愈故事",
+   "需要展示特定材质（如毛绒、黏土）的微观细节",
+   "希望将文案以更有创意的方式融入画面"
+  ],
+  "inputs": [
+   "现实主体（如：疲惫的上班族）",
+   "奇幻角色（如：毛绒咖啡豆）",
+   "核心文案（如：休息一下）"
+  ],
+  "workflow": [
+   "生成奇幻角色的微距毛绒质感关键帧，强调材质细节。",
+   "将{核心文案}生成为具有相同材质的3D立体文字，并融入奇幻场景。",
+   "生成{现实主体}在冷色调/压抑环境中的写实画面。",
+   "生成{现实主体}与奇幻角色同框的画面，确保光影匹配，并包含视线交汇或指尖触碰的特写。",
+   "使用图生视频工具为关键帧添加微动和运镜，最后剪辑并添加暖色光效。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "毛绒角色特写",
+    "template": "Extreme close up, a cute {fantasy_character}, highly detailed needle felt texture, soft plush, macro photography, warm studio lighting."
+   },
+   {
+    "name": "虚实交互特写",
+    "template": "Close up, a realistic human hand gently touching a 3D plush {fantasy_character}, {environment_lighting}, sharp focus on the touch point, contrasting textures."
+   }
+  ],
+  "qa_checklist": [
+   "奇幻元素的毛绒/毛毡材质是否清晰可见？",
+   "现实与奇幻角色同框时，环境光影是否统一？",
+   "是否有明确的物理或视线交互动作？"
+  ],
+  "pitfalls": [
+   "材质词使用不一致，导致部分画面失去毛绒感。",
+   "虚实同框时缺乏光影互动，导致角色像生硬的贴图。",
+   "视频生成时动作幅度过大，导致毛绒材质崩坏或变形。"
+  ]
+ },
+ "uncertainties": [
+  "3D文字坠落的镜头是纯AI生成还是借助了CGI软件（如Blender）辅助。",
+  "虚实同框镜头是否使用了绿幕实拍素材与AI背景合成。",
+  "具体的音频设计细节（因无声无法确认）。"
+ ]
+}

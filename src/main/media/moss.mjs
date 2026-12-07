@@ -30,7 +30,11 @@ export function createMoss(cfg) {
   let loading = null;
   const rr = new Map();
   const taskKeys = new Map();
-  const broke = new Set(); // keys that answered 402 (out of balance) this session
+  // key → when it last answered 402. MossHub reserves balance per request, so a 402 can be momentary
+  // (or cured by a top-up): the key sits out for a minute, not for the whole session.
+  const broke = new Map();
+  const BROKE_MS = cfg.brokeMs ?? 60000;
+  const isBroke = (key) => Date.now() - (broke.get(key) ?? -Infinity) < BROKE_MS;
   const keyOfError = new WeakMap();
 
   function loadKeys() {
@@ -50,32 +54,38 @@ export function createMoss(cfg) {
     return loading;
   }
 
-  async function keyFor(model) {
+  /** A key that can use this model, preferring ones with balance; `avoid` holds keys already tried. */
+  async function keyFor(model, avoid) {
     const ks = await loadKeys();
     if (!ks.length) throw new Error('No media key configured.');
-    const ok = ks.filter((k) => (!model || k.models.has(model)) && !broke.has(k.key));
-    // A gateway that does not list models: fall back to the first key.
-    const pick = ok.length ? ok : ks.every((k) => !k.models.size) ? ks : [];
+    const listed = ks.filter((k) => !model || k.models.has(model));
+    // A gateway that does not list models: any key may work.
+    let pick = listed.length ? listed : ks.every((k) => !k.models.size) ? ks : [];
     if (!pick.length) throw new Error(`None of the media keys can use ${model}.`);
+    if (avoid) pick = pick.filter((k) => !avoid.has(k.key));
+    if (!pick.length) return null;
+    const funded = pick.filter((k) => !isBroke(k.key));
+    if (funded.length) pick = funded; // all sitting out: still try one, so the real error shows
     const i = (rr.get(model) || 0) % pick.length;
     rr.set(model, i + 1);
     return pick[i].key;
   }
 
   async function call(pathname, opts = {}) {
-    try {
-      return await callOnce(pathname, opts);
-    } catch (e) {
-      // Out of balance on this key: try the next key that can use the same model.
-      if (/HTTP 402/.test(String(e.message)) && !opts.pinned) {
-        for (let i = 0; i < 3; i++) {
-          broke.add(opts.key || keyOfError.get(e));
-          let next;
-          try { next = await keyFor(opts.body?.model); } catch { throw e; }
-          try { return await callOnce(pathname, { ...opts, key: next }); } catch (e2) { if (!/HTTP 402/.test(String(e2.message))) throw e2; opts = { ...opts, key: next }; }
-        }
+    const tried = new Set();
+    let key = opts.key;
+    for (;;) {
+      try {
+        return await callOnce(pathname, { ...opts, key });
+      } catch (e) {
+        if (!/HTTP 402/.test(String(e.message)) || opts.pinned) throw e;
+        // Out of balance on this key: move on to another one that can use the same model.
+        const used = key || keyOfError.get(e);
+        broke.set(used, Date.now());
+        tried.add(used);
+        key = await keyFor(opts.body?.model, tried);
+        if (!key) throw e;
       }
-      throw e;
     }
   }
 
@@ -150,6 +160,7 @@ export function createMoss(cfg) {
   async function submitVideo({ prompt, model = 'doubao-seedance-2-5-260628', duration = 5, resolution = '1080p', ratio = '16:9', assets, generateAudio = true, watermark = false, signal }) {
     const frames = assets?.some((a) => /frame/.test(a.role));
     const body = { model, prompt, duration, resolution, ratio: frames ? 'adaptive' : ratio, watermark, ...(assets?.length ? { assets } : {}), ...(/seedance/.test(model) ? { generate_audio: !!generateAudio } : {}) };
+    const tried = new Set();
     let key = await keyFor(model);
     let d;
     for (let i = 0; ; i++) {
@@ -159,7 +170,14 @@ export function createMoss(cfg) {
         // …and not when the provider itself rejected it (upstream 4xx: content or parameter refusal).
         const rejected = /"upstream_status":4\d\d/.test(msg);
         const notSent = !rejected && (/"dispatch_state":"not_sent"/.test(msg) || /upstream_unavailable|HTTP 429/.test(msg));
-        if (/HTTP 402/.test(msg) && i < 2) { broke.add(key); key = await keyFor(model); continue; }
+        if (/HTTP 402/.test(msg)) {
+          broke.set(key, Date.now());
+          tried.add(key);
+          const next = await keyFor(model, tried);
+          if (!next) throw e;
+          key = next;
+          continue;
+        }
         if (notSent && i < 4) { await sleep(15000 * (i + 1)); continue; }
         throw e;
       }

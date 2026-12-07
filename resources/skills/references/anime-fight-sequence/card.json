@@ -1,0 +1,171 @@
+{
+ "title": "动漫格斗动作分镜",
+ "one_line": "通过多角度切换和特写镜头展现2D动漫风格的激烈格斗动作。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 7.04,
+  "shot_count": 4,
+  "pace": "中速，约25剪/分钟"
+ },
+ "hook": "两位动漫角色在铁笼中摆出格斗对峙姿态。",
+ "structure": [
+  "对峙",
+  "攻击",
+  "反击",
+  "特写"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 2.33,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "两名角色在铁笼内保持格斗准备姿态，轻微晃动。",
+   "lighting": "平涂阴影，均匀照明",
+   "transition_in": "open",
+   "purpose": "交代环境与敌我双方位置。",
+   "reconstruction_prompt": "2d anime style, wide shot, two male fighters in a cage dojo, one in black tank top and blue headphones, one in white karate gi, fighting stance."
+  },
+  {
+   "idx": 2,
+   "start_s": 2.33,
+   "end_s": 4,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "黑衣角色跃起使出高扫腿，白衣角色格挡。",
+   "lighting": "平涂阴影，均匀照明",
+   "transition_in": "cut",
+   "purpose": "展现主动攻击动作。",
+   "reconstruction_prompt": "2d anime style, medium shot, fighter in black tank top doing a high kick, opponent in white karate gi blocking, dynamic combat."
+  },
+  {
+   "idx": 3,
+   "start_s": 4,
+   "end_s": 5.54,
+   "shot_size": "WS",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "白衣角色向前踢击，黑衣角色向后闪避。",
+   "lighting": "顶部荧光灯光源，高对比",
+   "transition_in": "cut",
+   "purpose": "通过仰拍增强反击的气势。",
+   "reconstruction_prompt": "2d anime style, low angle shot, fighter in white karate gi kicking forward, opponent in black dodging, fluorescent ceiling lights, cage background."
+  },
+  {
+   "idx": 4,
+   "start_s": 5.54,
+   "end_s": 7.04,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "黑衣角色面部特写，眼神锐利地注视前方。",
+   "lighting": "面部精细阴影，眼部高光",
+   "transition_in": "cut",
+   "purpose": "动作后的情绪定格与人物塑造。",
+   "reconstruction_prompt": "2d anime style, close up, male fighter with black hair and purple eyes, blue headphones around neck, intense stare, detailed face."
+  }
+ ],
+ "style": {
+  "palette": "暗色调冷灰背景，角色以黑白为主，带有高饱和度蓝色点缀",
+  "lighting": "2D赛璐璐平涂阴影，高对比度",
+  "lens_and_texture": "清晰的动漫线条，无明显镜头畸变",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "原片无音频。推测适合快节奏战斗BGM及拳脚相加的物理打击音效。",
+ "techniques": [
+  {
+   "name": "动态视角切换",
+   "how": "将连贯的格斗动作拆分为不同景别（全景、中景、仰拍、特写），每次攻防转换配合一次剪辑和视角变化。",
+   "evidence_shots": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "多镜头角色一致性",
+   "how": "在提示词中固定角色的核心视觉特征（如“黑色背心”、“蓝色耳机”、“白色空手道服”），确保切镜时不穿帮。",
+   "evidence_shots": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Seedance",
+   "Midjourney (生成关键帧)"
+  ],
+  "pipeline": "先使用图像模型生成统一画风和角色的四张分镜图，随后导入Seedance等图生视频工具生成动态，最后在剪辑软件中拼合。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "设计两名角色的核心外观特征及对战场景。",
+  "撰写四个镜头的图像提示词：全景对峙、中景攻击、低视角反击、单人特写。",
+  "使用图像AI生成四张画风与角色一致的关键帧图像。",
+  "将图像导入AI视频工具，可添加运动笔刷或动作参考来引导格斗动作。",
+  "在剪辑软件中将四段视频拼接，调整节奏并添加打击音效。"
+ ],
+ "skill_draft": {
+  "name": "anime-fight-sequence",
+  "description": "生成多视角2D动漫格斗场景，包含对峙、攻击、反击与特写四个节拍。适用于动作动画或热血混剪制作。",
+  "when_to_use": [
+   "我想做一个动漫打斗视频",
+   "生成两个角色的对决分镜",
+   "制作动作类动画短片"
+  ],
+  "inputs": [
+   "角色A特征",
+   "角色B特征",
+   "场景描述"
+  ],
+  "workflow": [
+   "设定场景和双角色特征，提取核心服装关键词。",
+   "生成全景视角下的双人对峙画面。",
+   "生成角色A发动攻击的中景动态画面。",
+   "生成角色B反击的低视角画面，强化视觉冲击。",
+   "生成角色A的面部特写，用于情绪收尾。",
+   "将四帧图像转为视频并按顺序拼接。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "对峙",
+    "template": "2d anime style, wide shot, {character_A} and {character_B} in fighting stance, facing each other, {scene_background}."
+   },
+   {
+    "name": "攻击",
+    "template": "2d anime style, medium shot, {character_A} attacking {character_B} with a kick, dynamic action pose, {scene_background}."
+   },
+   {
+    "name": "反击",
+    "template": "2d anime style, low angle shot, {character_B} counter-attacking {character_A}, intense combat, {scene_background}."
+   },
+   {
+    "name": "特写",
+    "template": "2d anime style, close up face of {character_A}, intense expression, detailed eyes, {scene_background}."
+   }
+  ],
+  "qa_checklist": [
+   "四个镜头中的角色特征是否保持一致？",
+   "景别是否按照全景、中景、低视角全景、特写变化？",
+   "视觉风格是否为标准的2D平涂动漫风？"
+  ],
+  "pitfalls": [
+   "AI生成大幅度肢体动作时容易出现结构崩坏。",
+   "镜头切换时角色服装或配饰细节丢失。",
+   "缺乏音效支持会导致画面打击感减弱。"
+  ]
+ },
+ "uncertainties": [
+  "Seedance中是否使用了特定的Video2Video参考视频来约束动作幅度。",
+  "原作者是否在生成后进行了帧插值或局部重绘修复。"
+ ]
+}

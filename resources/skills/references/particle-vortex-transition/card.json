@@ -1,0 +1,162 @@
+{
+ "title": "水天镜像与粒子漩涡转场",
+ "one_line": "极简环境下的平滑推镜起手，由主体手势触发粒子化消散特效，最终以俯视漩涡俯冲完成超现实转场。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 14.92,
+  "shot_count": 4,
+  "pace": "平稳，12剪/分钟"
+ },
+ "hook": "阴郁水天相接的完美倒影中，镜头向发光长裙的神秘女子缓慢推近。",
+ "structure": [
+  "环境建立",
+  "动作触发",
+  "粒子消散特效",
+  "俯冲漩涡转场"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 3.37,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "女子静立于水面之上，裙子上的蓝色花纹闪烁发光。",
+   "lighting": "冷调阴天漫反射，主体自带冷光",
+   "transition_in": "open",
+   "purpose": "建立空灵的超现实场景和神秘氛围。",
+   "reconstruction_prompt": "A woman in a glowing blue floral dress standing on a perfect salt flat mirror reflection, cloudy dark sky, wide shot, slow push in --ar 16:9"
+  },
+  {
+   "idx": 2,
+   "start_s": 3.37,
+   "end_s": 6.33,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子直视镜头，抬手做出打响指或捏诀的动作。",
+   "lighting": "冷色调，面部柔和补光",
+   "transition_in": "cut",
+   "purpose": "提供动作特写，作为后续特效爆发的视觉锚点和触发器。",
+   "reconstruction_prompt": "Close up of an asian woman looking at camera, raising hand to make a snapping gesture, glowing collar, dark cloudy background --ar 16:9"
+  },
+  {
+   "idx": 3,
+   "start_s": 6.33,
+   "end_s": 7.25,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子的身体和衣物开始化作黑色飞鸟向四周散开。",
+   "lighting": "冷色调，高对比度",
+   "transition_in": "cut",
+   "purpose": "展示核心粒子消散特效。",
+   "reconstruction_prompt": "Medium shot, black birds bursting out from a woman's body, flying around, dark surreal atmosphere, salt flat --ar 16:9"
+  },
+  {
+   "idx": 4,
+   "start_s": 7.25,
+   "end_s": 15.12,
+   "shot_size": "MS",
+   "angle": "overhead",
+   "camera_move": "crane to push in",
+   "subject_action": "鸟群环绕旋转，视角急速升空转为俯视，鸟群化为深渊漩涡，镜头俯冲坠入中心黑洞。",
+   "lighting": "冷暗色调，中心极度暗沉",
+   "transition_in": "cut",
+   "purpose": "提供强烈视觉冲击力，利用黑暗中心完成无缝转场点。",
+   "reconstruction_prompt": "Camera flying up to overhead top down view, a huge flock of black birds forming a massive dark spinning whirlpool, diving into the dark center, surreal VFX --ar 16:9"
+  }
+ ],
+ "style": {
+  "palette": "冷灰、深蓝、发光青色、纯黑",
+  "lighting": "全局阴郁漫反射与主体自发光结合的低调照明",
+  "lens_and_texture": "清晰锐利，无噪点的数字CG质感",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "猜测环境音为空灵的合成器Pad与风声，配合手势触发音效，结尾漩涡伴有低频轰鸣与群鸟振翅声。",
+ "techniques": [
+  {
+   "name": "特写触发粒子特效",
+   "how": "使用特写镜头交代主体动作（如打响指），随后切回中景，通过视频生成模型的Prompt控制主体化为指定粒子（如鸟、蝴蝶、树叶）消散。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "俯冲漩涡无缝转场",
+   "how": "控制镜头从水平转为俯视拉升，令群体元素旋转形成漩涡。最后运镜强行推进漩涡的纯黑中心，为下个场景提供Alpha遮罩或黑场拼接点。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Seedance"
+  ],
+  "pipeline": "Midjourney生成关键帧确定美术风格，导入Seedance通过图生视频结合运镜Prompt（如push in, pan up to top down, dive into）分段生成，最后在CapCut剪辑。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "生成一张大场景对称构图的主体全景图片作为起始帧。",
+  "图生视频：输入推镜头指令生成开场。",
+  "生成主体手部动作的半身特写图片，生成微动视频。",
+  "图生视频：使用 'subject dissolving into [元素], flying out' 生成特效爆发镜头。",
+  "图生视频：使用 'overhead view, [元素] swirling into a dark vortex, camera diving in' 生成转场镜头，剪接黑洞处。"
+ ],
+ "skill_draft": {
+  "name": "particle-vortex-transition",
+  "description": "创建动作触发的主体消散特效，并衔接俯视漩涡俯冲转场。适用于魔幻、超现实题材的视觉高潮或无缝场景切换。",
+  "when_to_use": [
+   "我想做主角化作蝙蝠群飞散的特效",
+   "做一个炫酷的吸入黑洞转场"
+  ],
+  "inputs": [
+   "主体描述",
+   "环境描述",
+   "粒子元素 (如：乌鸦、落叶、花瓣)"
+  ],
+  "workflow": [
+   "生成建立镜头：包含 {主体} 和 {环境} 的缓慢推镜全景。",
+   "生成动作镜头：{主体} 的近景触发动作。",
+   "生成特效镜头：{粒子元素} 从 {主体} 身上爆发散开。",
+   "生成转场镜头：俯视视角下，{粒子元素} 形成漩涡，镜头俯冲进中心。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "establishing_shot",
+    "template": "{主体} standing in {环境}, dark atmospheric lighting, wide shot, slow push in"
+   },
+   {
+    "name": "action_shot",
+    "template": "Close up of {主体}, performing a triggering hand gesture, looking at camera"
+   },
+   {
+    "name": "vfx_shot",
+    "template": "{粒子元素} bursting out from {主体}, flying around, surreal atmosphere"
+   },
+   {
+    "name": "transition_shot",
+    "template": "Camera moves to overhead top down view, {粒子元素} forming a massive dark spinning whirlpool, diving into the dark center hole"
+   }
+  ],
+  "qa_checklist": [
+   "粒子元素是否符合设定且动感明显",
+   "转场镜头的最终帧是否足够暗以方便剪辑"
+  ],
+  "pitfalls": [
+   "AI视频模型可能难以理解复杂的俯视拉升再俯冲的连续运镜，可能需要借助轨迹控制工具。",
+   "粒子化特效容易糊成单纯的噪点，需要在Prompt中强调粒子的具体种类并提升画质权重。"
+  ]
+ },
+ "uncertainties": [
+  "具体的提示词权重和轨迹控制笔刷的具体画法。",
+  "漩涡特效是否有通过AE进行后期的扭曲或遮罩合成加工。",
+  "视频全过程的实际声音设计方案。"
+ ]
+}

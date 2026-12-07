@@ -1,0 +1,145 @@
+{
+ "title": "赛博舞台唱跳与一秒变装",
+ "one_line": "通过特写后拉配合一秒变装，结合多机位快剪呈现极具张力的舞台唱跳。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 11.8,
+  "shot_count": 3,
+  "pace": "快速，约15剪/分钟"
+ },
+ "hook": "特写镜头直怼脸部，随后快速后撤并瞬间完成惊艳变装，紧抓眼球。",
+ "structure": [
+  "hook (特写后拉)",
+  "reveal (瞬间变装与伴舞出现)",
+  "escalation (舞台热舞与纸屑特效)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 4.9,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "pull out",
+   "subject_action": "女孩面对麦克风唱歌，镜头后拉过程中瞬间穿上粉色皮草，背景出现黑衣伴舞。",
+   "lighting": "明亮的舞台霓虹光，紫色调，边缘光。",
+   "transition_in": "open",
+   "purpose": "利用高颜值特写留人，通过后拉与变装制造视觉惊喜。",
+   "reconstruction_prompt": "Anime style beautiful girl with pink pigtails, rhinestone headphones, black leather top, singing into a vintage microphone. Camera pulls back. Suddenly a pink fluffy coat appears on her. Two men in black suits dancing in background. Cyberpunk stage, neon lights."
+  },
+  {
+   "idx": 2,
+   "start_s": 4.9,
+   "end_s": 7.33,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女孩手持麦克风架热舞，伴舞齐舞，背景有“夜”字霓虹灯。",
+   "lighting": "霓虹紫粉色舞台灯光。",
+   "transition_in": "cut",
+   "purpose": "切换视角，保持舞蹈的高能量与节奏感。",
+   "reconstruction_prompt": "Beautiful girl with pink pigtails, rhinestone headphones, black leather top, pink fluffy coat dancing energetically with a vintage microphone stand. Two men in black suits dancing behind her. Neon Chinese character sign in background. Stage lighting."
+  },
+  {
+   "idx": 3,
+   "start_s": 7.33,
+   "end_s": 11.8,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女孩继续热舞，金色纸屑飘落，背景变更为“巴黎”霓虹灯。",
+   "lighting": "动态舞台射灯，霓虹光。",
+   "transition_in": "cut",
+   "purpose": "引入纸屑特效，将舞台氛围推向高潮。",
+   "reconstruction_prompt": "Beautiful girl with pink pigtails, pink fluffy coat dancing with a vintage microphone stand. Golden confetti falling. Two men in black suits dancing behind her. Neon signs in background. High energy concert atmosphere."
+  }
+ ],
+ "style": {
+  "palette": "赛博霓虹色调（高饱和紫、粉、蓝）与黑色对比。",
+  "lighting": "舞台追光，强烈的背景霓虹发光与人物轮廓光。",
+  "lens_and_texture": "高清质感，带有轻微的舞台烟雾和纸屑特效。",
+  "graphics_and_text": "背景融入霓虹灯管文字（“夜”、“巴黎”）。"
+ },
+ "sound_guess": "快节奏的流行舞曲（Pop/Dance），带有强烈的鼓点，可能伴有欢呼声音效（推测）。",
+ "techniques": [
+  {
+   "name": "特写后拉与无缝变装",
+   "how": "生成两段素材：无外套特写和带外套中景。在剪辑中，利用镜头后拉的过程，在音乐重音处硬切，形成瞬间穿上衣服的错觉。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "多层次舞台氛围构建",
+   "how": "在提示词中加入伴舞 (backup dancers)、霓虹灯牌 (neon signs) 和飘落纸屑 (confetti falling)，丰富画面层次和表演张力。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Seedance",
+   "CapCut"
+  ],
+  "pipeline": "Midjourney生成基础角色图 -> Seedance图生视频并套用舞蹈/运镜模板 -> CapCut卡点剪辑完成变装与多机位切换。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "构思角色形象与舞台风格，确定变装前后的两套服装。",
+  "生成变装前的特写起幅图，以及变装后带伴舞的舞台中景图。",
+  "使用AI视频工具（如Seedance），对特写施加“后拉”运镜，对中景施加“舞蹈”动作。",
+  "导入剪辑软件，在镜头后撤、音乐重音处进行画面替换，实现变装效果。",
+  "添加纸屑等特效及强节奏音乐，完成导出。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-stage-performance",
+  "description": "运用镜头后拉、一秒变装和背景伴舞等视觉技巧，生成极具张力和节奏感的舞台唱跳视频。",
+  "when_to_use": [
+   "我想做一个女团唱跳视频",
+   "帮我生成一个舞台表演的炫酷视频",
+   "怎么做一秒变装的跳舞视频"
+  ],
+  "inputs": [
+   "subject_description",
+   "stage_style",
+   "outfit_1",
+   "outfit_2"
+  ],
+  "workflow": [
+   "根据 {subject_description} 和 {outfit_1} 生成主体面部特写起幅。",
+   "根据 {subject_description}, {outfit_2} 和 {stage_style} 生成包含伴舞的舞台中景。",
+   "使用视频模型对特写图施加“zoom out”运镜，对全景图施加“dancing”动作提示词。",
+   "在特写镜头后撤的过程中进行剪辑，接上全景画面，形成瞬间变装错觉。",
+   "叠加彩纸飘落 (confetti) 和霓虹光效强化氛围。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "close_up_start",
+    "template": "Extreme close-up of {subject_description} wearing {outfit_1}, smiling, singing into a microphone, {stage_style} lighting, neon glow, high quality."
+   },
+   {
+    "name": "wide_stage_dance",
+    "template": "Medium shot of {subject_description} wearing {outfit_2}, dancing energetically. Two backup dancers behind. {stage_style} background with neon signs, golden confetti falling, dynamic concert lighting, high quality."
+   }
+  ],
+  "qa_checklist": [
+   "视频开头是否为面部特写？",
+   "是否有明显的镜头后拉动作？",
+   "是否成功实现了服装的瞬间切换？",
+   "背景是否有伴舞和舞台特效（如纸屑、霓虹灯）？"
+  ],
+  "pitfalls": [
+   "变装前后人物脸部特征不一致（需保持角色一致性）。",
+   "镜头后拉速度与剪辑点不匹配，导致变装穿帮。"
+  ]
+ },
+ "uncertainties": [
+  "Seedance 中使用的具体舞蹈模板和控制参数。",
+  "变装过渡是否使用了特定的局部重绘或专属转场功能。"
+ ]
+}

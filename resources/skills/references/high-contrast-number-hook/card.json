@@ -1,0 +1,138 @@
+{
+ "title": "极简反差数字钩子",
+ "one_line": "用暗调人物口播与高饱和纯色背景的极简数字形成强烈视觉反差，制造认知冲击。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 6.56,
+  "shot_count": 3,
+  "pace": "极快，文字驱动的闪现剪辑，约25切/分钟"
+ },
+ "hook": "前3秒暗调口播叠加高频弹出的核心关键词，迅速交代背景并拉满悬念。",
+ "structure": [
+  "背景铺垫 (人物口播)",
+  "悬念引入 (极简画面)",
+  "数字冲击 (变色递进)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 4.84,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "年轻女子在暗调环境中对着微型麦克风说话，画面中央持续闪现白色粗体关键词。",
+   "lighting": "Low-key，暗调，强阴影对比",
+   "transition_in": "open",
+   "purpose": "建立人设与场景，交代背景信息并引出悬念。",
+   "reconstruction_prompt": "MCU of a young woman wearing a black hoodie in a dark room, low key lighting, holding a small microphone, speaking directly to camera, cinematic shadow, realistic, 9:16."
+  },
+  {
+   "idx": 2,
+   "start_s": 4.84,
+   "end_s": 5.6,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "纯浅灰背景，画面正中央出现黑色加粗文字“$3,”。",
+   "lighting": "纯色平面光",
+   "transition_in": "cut",
+   "purpose": "画风突变，用极简画面制造视觉断层，开始揭晓数字。",
+   "reconstruction_prompt": "A solid light grey 9:16 background image."
+  },
+  {
+   "idx": 3,
+   "start_s": 5.6,
+   "end_s": 6.56,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "纯橙黄背景，画面正中央出现红色加粗文字“$3,7”。",
+   "lighting": "纯色平面光",
+   "transition_in": "cut",
+   "purpose": "通过强烈的色彩碰撞和递进的数字，完成视觉与心理的双重冲击。",
+   "reconstruction_prompt": "A solid orange 9:16 background image."
+  }
+ ],
+ "style": {
+  "palette": "前半段暗黑/低饱和，后半段高明度/高饱和撞色（灰黑 vs 黄红）",
+  "lighting": "电影级暗调与扁平纯色光的极致对比",
+  "lens_and_texture": "高清数字质感，人物背景有浅景深",
+  "graphics_and_text": "居中、粗体无衬线/衬线混合字体，高频弹出，无复杂动效"
+ },
+ "sound_guess": "快节奏人声口播，推测文字弹出时配有干脆的打字机或“Pop”音效。",
+ "techniques": [
+  {
+   "name": "极简反差转场",
+   "how": "在实拍/复杂生成的口播画面后，直接硬切至纯色背景加极简文字的画面，利用画面信息量的骤降吸引注意力。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "递进式数字闪现",
+   "how": "不一次性放出完整数字，而是通过短促的镜头（如0.7秒）逐个数字/符号递进展示（如先出“$3,”，再出“$3,7”），并配合背景与文字颜色的突变。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2",
+   "CapCut"
+  ],
+  "pipeline": "AI生成暗调人物口播视频 -> 导入剪辑软件 -> 添加纯色背景素材 -> 配合配音节奏添加居中粗体文字及变色效果。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "撰写包含惊人数字或结果的短文案作为钩子。",
+  "生成或拍摄一段具有电影感暗调光影的人物口播视频。",
+  "在剪辑软件中，将口播视频剪至悬念处，随后插入多张高饱和纯色背景图。",
+  "在纯色背景上使用粗体字，随着配音节奏逐个字/词递进展示核心数字。",
+  "为每个跳出的文字添加清脆的音效。"
+ ],
+ "skill_draft": {
+  "name": "high-contrast-number-hook",
+  "description": "创建一个具有强烈视觉反差的短视频钩子。先用暗调人物口播交代背景，随后快速硬切至高饱和纯色背景，用极简粗体字逐段揭晓令人震惊的数字或结果，制造认知冲击。",
+  "when_to_use": [
+   "需要展示惊人收益、成本或时间数据的商业Vlog",
+   "想要在前3秒迅速抓住用户眼球的干货分享视频"
+  ],
+  "inputs": [
+   "悬念铺垫文案",
+   "核心冲击数据（分段揭晓）",
+   "口播人物特征"
+  ],
+  "workflow": [
+   "生成带有暗调光影（Low-key）的人物口播镜头。",
+   "生成或创建多张高饱和纯色背景（如白、黄、红）。",
+   "在口播画面中央添加高频弹出的字幕词组。",
+   "在悬念节点硬切至纯色背景，配合文案节奏，逐个字符递进显示核心数据，并变换背景/文字颜色。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "low_key_spokesperson",
+    "template": "MCU of {character_description} in a dark room, low key lighting, holding a small microphone, speaking directly to camera, cinematic shadow, highly detailed, 9:16."
+   }
+  ],
+  "qa_checklist": [
+   "口播画面与纯色背景的明暗/色彩反差是否足够强烈？",
+   "文字弹出频率是否足够快（每词/每数字停留不超过1秒）？",
+   "文字是否居中且足够粗大？"
+  ],
+  "pitfalls": [
+   "纯色背景停留时间过长，导致节奏拖沓",
+   "字体过细或颜色对比度不足，影响阅读冲击力"
+  ]
+ },
+ "uncertainties": [
+  "原视频的具体AI视频生成模型（人物口型是否精准同步）",
+  "具体的音效设计细节（由于音频无法听清）"
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "title": "爆款AI实操教程钩子与包装",
+ "one_line": "通过上下分屏的夸张反应对比效果，并以高质感的3D动效UI引出教程，迅速抓人眼球。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 21,
+  "shot_count": 2,
+  "pace": "慢速剪辑，依赖画面内动效"
+ },
+ "hook": "开篇三段式分屏，中间展示暗黑到明亮的惊艳视频转换，配以大字直击痛点。",
+ "structure": [
+  "效果展示与反应",
+  "品牌与高光混剪",
+  "切入实操界面"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 9.1,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "上下分屏展示真人表情和手部，中间展示3D动画从阴暗场景无缝转场到夏日场景，真人表情从疑惑变为惊叹。",
+   "lighting": "顶部为室内暖光，中间视频由暗冷转为明亮暖调。",
+   "transition_in": "open",
+   "purpose": "强烈的视觉对比和真人反应作为钩子，激发观众好奇心。",
+   "reconstruction_prompt": "A 3-way vertical split screen. Top: close-up of a young man reacting with surprise. Middle: 3D animated cinematic shot transforming from a dark moody forest to a sunny grassy backyard. Bottom: close-up of hands. Bold text overlaid."
+  },
+  {
+   "idx": 2,
+   "start_s": 9.1,
+   "end_s": 21,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "黑色背景浮现荧光绿3D日历UI，随后以画中画形式快速展示AI生成的视频片段，最后推入软件界面。",
+   "lighting": "暗调背景，高饱和度荧光绿UI发光效果。",
+   "transition_in": "cut",
+   "purpose": "提升视频质感，展示过往成果建立专业度，平滑过渡到教学步骤。",
+   "reconstruction_prompt": "Dark minimalist background with floating 3D neon green UI elements, calendar grid, bold 3D text, and floating screens showing 3D animated clips. High contrast, glowing effects, motion graphics style."
+  }
+ ],
+ "style": {
+  "palette": "黑灰底色，辅以高亮荧光绿和白色。",
+  "lighting": "实拍为柔和室内光，UI为自发光特效。",
+  "lens_and_texture": "实拍清晰，UI带有轻微辉光和景深模糊。",
+  "graphics_and_text": "醒目无衬线粗体字幕，带阴影；3D动态UI元素。"
+ },
+ "sound_guess": "强节奏的电子乐，配合UI动画有明显的Whoosh和点击音效。（猜测，音频无声）",
+ "techniques": [
+  {
+   "name": "三分屏反应式钩子",
+   "how": "1. 画面垂直分三份。2. 顶部放夸张反应人脸。3. 中间放最精彩的特效片段。4. 底部放手部或辅助画面。5. 中心叠加痛点文字。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "高级感3D空间UI包装",
+   "how": "1. 在AE中建深色背景。2. 导入UI开启3D图层并设景深。3. 用发光特效点缀关键元素。4. 将作品以画中画排列在Z轴运动。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Higgsfield (视频生成)",
+   "After Effects (动效包装)",
+   "CapCut (剪辑)"
+  ],
+  "pipeline": "AI生成核心视频 -> 实拍人物反应 -> AE制作3D UI动画 -> 剪辑软件多轨排版与加字。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "准备极具视觉冲击力的'Before & After'视频素材。",
+  "拍摄自己观看该视频的夸张面部反应及手部动作。",
+  "在剪辑软件建立9:16画布，上中下三分布局，中间放核心视频，添加提问式大字标题。",
+  "使用深色背景与品牌色发光文字，闪现过往作品，推镜头切入录屏教程。"
+ ],
+ "skill_draft": {
+  "name": "split-screen-reaction-hook",
+  "description": "创建高转化率的三分屏教学钩子。适用于展示惊艳的AI转换效果，通过强情绪引导抓住注意力。",
+  "when_to_use": [
+   "我要做教程视频开头",
+   "如何展示生成的炫酷视频",
+   "设计爆款拆解的钩子"
+  ],
+  "inputs": [
+   "核心展示视频",
+   "真人反应素材",
+   "钩子文案"
+  ],
+  "workflow": [
+   "将项目设置为9:16比例。",
+   "屏幕顶端30%放面部，中间40%放核心视频，底部30%放手部。",
+   "确保中间视频惊艳转换瞬间，顶部人物表情同步剧烈变化。",
+   "在画面中央偏上添加粗体、高对比度的提问式标题。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "hook-text",
+    "template": "为展示 {topic} 的视频生成简短有力的英文钩子标题，不超过4个词，如 'HOW TO DO THIS'。"
+   }
+  ],
+  "qa_checklist": [
+   "画面是否填满无黑边？",
+   "中间视频是否是视觉最高光？",
+   "人物反应是否与视频变化对齐？",
+   "文字是否清晰且未遮挡关键内容？"
+  ],
+  "pitfalls": [
+   "反应过于平淡，无法带动情绪。",
+   "核心视频铺垫太长，观众提前划走。",
+   "画面元素过多显得杂乱。"
+  ]
+ },
+ "uncertainties": [
+  "具体的AI生成工具组合",
+  "BGM和音效细节",
+  "UI动画是否使用了特定插件模板"
+ ]
+}

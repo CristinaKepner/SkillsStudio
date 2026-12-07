@@ -1,0 +1,246 @@
+{
+ "title": "卡通IP史诗感反差整活",
+ "one_line": "将国民级卡通IP置于严肃暗黑的中世纪史诗战争场景中，通过极其专业的电影视听规格与荒诞设定的巨大反差制造强烈的幽默感与震撼力。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 21.88,
+  "shot_count": 10,
+  "pace": "沉稳的史诗节奏，中速剪辑结合关键动作重音"
+ },
+ "hook": "一支冷箭射中带有可爱雪王图案的战旗，结合暗黑冰雪的背景，瞬间建立起荒诞又严肃的史诗观感。",
+ "structure": [
+  "引子：IP战旗与史诗场景的碰撞",
+  "铺垫：冰雪城邦遭遇宏大的灾难打击",
+  "危机：战损传令兵绝望急报敌情",
+  "反转出场：卡通IP化身冷酷君王",
+  "高潮：两军列阵对垒的战争奇观"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 1.08,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "一面印有雪王图案的暗红色战旗在风雪中飘摇，一支箭矢突然射中旗面。",
+   "lighting": "阴暗、冰冷的青蓝色调",
+   "transition_in": "open",
+   "purpose": "开门见山地交代荒诞元素与严肃战争环境的结合，作为视觉钩子。",
+   "reconstruction_prompt": "Cinematic close up of a torn dark red battle flag with a cute snowman wearing a crown logo, an arrow stuck in the flag, flying in a blizzard, medieval castle in the background, dark fantasy style, cold blue tones, photorealistic."
+  },
+  {
+   "idx": 2,
+   "start_s": 1.08,
+   "end_s": 3.58,
+   "shot_size": "WS",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "巨大的圆形陨石从阴沉的天空中砸向中世纪建筑群。",
+   "lighting": "阴暗低压的阴天光照",
+   "transition_in": "cut",
+   "purpose": "渲染大军压境或灾难降临的史诗级危机感。",
+   "reconstruction_prompt": "Low angle shot looking up at giant boulders falling from a dark cloudy sky towards a medieval fortress, ominous atmosphere, epic disaster movie style, photorealistic."
+  },
+  {
+   "idx": 3,
+   "start_s": 3.58,
+   "end_s": 5.92,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "石块砸中木造房屋，建筑瞬间解体，木刺和粉尘四处飞溅。",
+   "lighting": "低饱和度，充满灰尘漫射",
+   "transition_in": "cut",
+   "purpose": "展现破坏的威力，强化灾难的真实感和压迫感。",
+   "reconstruction_prompt": "Medium shot of a medieval wooden building exploding and collapsing into splinters and dust, flying debris, cinematic action scene, heavy snow, desaturated colors."
+  },
+  {
+   "idx": 4,
+   "start_s": 8,
+   "end_s": 12.88,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "dynamic",
+   "subject_action": "一个满脸血污的传令兵在冰雪覆盖的军队大殿中滑跪，抬头绝望地汇报军情。",
+   "lighting": "电影感室内高反差布光，大门透入冷色天光",
+   "transition_in": "cut",
+   "purpose": "通过NPC的严肃表演和悲壮氛围，极大地反衬即将出场的IP的荒诞感。",
+   "reconstruction_prompt": "Wide shot of a massive dark gothic hall lined with medieval soldiers, a blood-stained messenger kneeling in the center on the snowy floor looking up, dramatic daylight from the entrance, cinematic lighting, highly detailed."
+  },
+  {
+   "idx": 5,
+   "start_s": 12.88,
+   "end_s": 14.92,
+   "shot_size": "MCU",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "标志性的卡通人物身披红披风，手持冰淇淋权杖，面无表情地端坐在暗黑王座上。",
+   "lighting": "高反差轮廓光，背景压暗",
+   "transition_in": "cut",
+   "purpose": "完成视觉反差的巅峰：可爱的形象与极具压迫感的君王构图形成强烈反讽。",
+   "reconstruction_prompt": "Medium close up of a cute 3D snowman mascot wearing a crown and red cape, holding a golden ice cream scepter, sitting on a dark gothic throne, looking extremely serious, epic rim lighting, highly detailed dark fantasy background."
+  },
+  {
+   "idx": 6,
+   "start_s": 14.92,
+   "end_s": 16.29,
+   "shot_size": "CU",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "金色的权杖底部重重地敲击在布满冰雪的石板地上。",
+   "lighting": "冷色调，强调金属反光与阴影",
+   "transition_in": "cut",
+   "purpose": "通过局部动作特写展现君王的威严与决断，配合音效产生震撼感。",
+   "reconstruction_prompt": "Extreme close up of the base of a golden scepter striking a dark stone floor covered in light snow, cinematic lighting, high contrast."
+  },
+  {
+   "idx": 7,
+   "start_s": 129.29,
+   "end_s": 131.63,
+   "shot_size": "EWS",
+   "angle": "overhead",
+   "camera_move": "push in",
+   "subject_action": "视角俯瞰一座宏伟的中世纪防线城市，城外密密麻麻的军队集结，天空乌云密布，浓烟四起。",
+   "lighting": "史诗般宏大阴郁的冷灰调",
+   "transition_in": "cut",
+   "purpose": "交代宏大的战争全景，建立史诗电影的世界观。",
+   "reconstruction_prompt": "Aerial extreme wide shot of a massive medieval city covered in snow, surrounded by huge armies, dark stormy clouds, pillars of smoke, epic fantasy war scene, highly detailed, Lord of the Rings style."
+  },
+  {
+   "idx": 8,
+   "start_s": 131.63,
+   "end_s": 132.58,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "印有卡通图案的战旗剧烈飘动，背景是列阵完毕的庞大军队。",
+   "lighting": "风雪交加的阴天漫反射",
+   "transition_in": "cut",
+   "purpose": "将代表势力的图腾与庞大的战争机器结合，进行战前情绪铺垫。",
+   "reconstruction_prompt": "Close up of a dark red battle flag with a cute snowman logo waving fiercely in the wind, background is a massive medieval army in blurred depth of field, cold blue winter lighting."
+  },
+  {
+   "idx": 9,
+   "start_s": 132.58,
+   "end_s": 133.58,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "战旗在城墙边飘扬，背景延伸至冰封的海面或旷野。",
+   "lighting": "风雪交加的阴天漫反射",
+   "transition_in": "cut",
+   "purpose": "丰富剪辑素材，维持紧张的战前氛围。",
+   "reconstruction_prompt": "Close up of a war flag with a cute snowman logo flapping in the blizzard, stone wall on the left, frozen landscape in the background, cinematic cold tones."
+  },
+  {
+   "idx": 10,
+   "start_s": 133.58,
+   "end_s": 136.88,
+   "shot_size": "EWS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "迷雾之中，两支庞大的古代军队在冰雪平原上列阵对峙，气氛肃杀。",
+   "lighting": "雾气弥漫的冷蓝色调，史诗级远景光照",
+   "transition_in": "cut",
+   "purpose": "作为高潮画面的开端，完美复刻史诗级冷兵器战争片的经典对垒构图。",
+   "reconstruction_prompt": "Epic extreme wide shot of two massive medieval armies facing each other on a vast snowy plain, thick mist separating them, symmetrical composition, dark cinematic lighting, highly detailed."
+  }
+ ],
+ "style": {
+  "palette": "极低饱和度的冷色调，以冰蓝色、青灰色、黑色为主，局部点缀暗红色（战旗/披风）。",
+  "lighting": "电影感高反差布光，大面积阴影，侧逆光勾勒轮廓，阴天柔和且压抑的环境光。",
+  "lens_and_texture": "模拟电影镜头的景深与胶片质感，画面带有风雪、灰尘、战损划痕等真实物理细节。",
+  "graphics_and_text": "底部居中放置细体衬线字体的严肃正剧向字幕，开篇带有生成工具声明的水印。"
+ },
+ "sound_guess": "推测使用了好莱坞史诗战争级别的管弦乐（沉重的号角与太鼓），配合极其写实的物理音效（弓箭扎入布料、巨石砸毁木屋、权杖击打石板的混响），以及语气沉重、绝望的男性配音（传令兵的嘶吼）。",
+ "techniques": [
+  {
+   "name": "严肃视听与荒诞元素的极致反差",
+   "how": "保持场景的极低饱和度、高反差布光和物理真实感（如战损、风雪、血污），仅将核心元素（如领主、旗帜）替换为卡通IP，绝不因为IP可爱而改变环境的残酷基调。",
+   "evidence_shots": [
+    1,
+    4,
+    5
+   ],
+   "transferable": true
+  },
+  {
+   "name": "史诗级尺度感营造",
+   "how": "大量使用航拍极远景俯瞰城邦、低机位仰拍巨大坠落物、深焦镜头展现整齐划一的军队阵列，并在大场面中穿插极具质感和细节的特写（如权杖撞击地面）。",
+   "evidence_shots": [
+    2,
+    6,
+    7,
+    10
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney v6",
+   "LibTV",
+   "Kling",
+   "CapCut"
+  ],
+  "pipeline": "使用 Midjourney 生成极具电影感和统一冷色调的高质量关键帧（将IP形象融合进暗黑奇幻风格），导入 AI 视频生成平台（画面水印显示为LibTV）进行局部动态化或运镜生成，最后在 CapCut 中进行混剪，加上史诗级配乐、好莱坞级别物理音效及配音。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "选题碰撞：选择一个极度大众化且形象可爱的IP（如快餐品牌吉祥物、萌系动画角色），设定一个极其惨烈、严肃的架空世界观（如中世纪战争、末日废土）。",
+  "图像生成：使用 Midjourney 生成基础帧。Prompt 需强调环境的恶劣与史诗感（8k, highly detailed, cinematic lighting, epic fantasy），同时在画面视觉中心放入 IP 元素或变体。",
+  "视频生成：将图像导入图生视频大模型。针对大场景使用缓慢的运镜推进，针对特写镜头使用运动笔刷让旗帜飘动、风雪飞舞、人物动作发生变化。",
+  "声效包装：寻找极具压迫感的管弦乐作为底噪，为每一个动作添加真实的 Foley 音效（如沉重的脚步声、金属碰撞声、风声），并用深沉严肃的男低音配音念出包含 IP 梗的台词。",
+  "后期剪辑：采用快慢结合的节奏，将环境大远景与IP特写、人物悲壮的反应镜头进行交叉蒙太奇组接，强化戏剧张力。"
+ ],
+ "skill_draft": {
+  "name": "absurd-ip-epic-contrast",
+  "description": "将可爱的卡通IP置于极其严肃、宏大、暗黑的史诗战争或灾难场景中，通过视听规格的巨大反差制造震撼力与幽默感。适用于品牌营销整活或病毒式二创视频。",
+  "when_to_use": [
+   "用户想做一个有反差感的IP二创",
+   "需要将萌系角色做成硬核大片",
+   "品牌想拍一支充满自嘲和史诗感的搞怪广告"
+  ],
+  "inputs": [
+   "卡通IP名称或核心视觉特征",
+   "严肃的史诗场景设定（如：中世纪围城、外星人入侵）"
+  ],
+  "workflow": [
+   "构思反差世界观：将IP的核心元素转化为严肃设定（例如将卖奶茶转化为争夺领土），设计绝望的危机情境。",
+   "生成环境大远景：以极高规格的电影质感（低饱和、冷色调、高反差）生成场景大远景（EWS），不出现IP，只渲染压抑氛围。",
+   "生成严肃配角特写：生成战损、绝望的配角NPC（如士兵、传令兵），表现局势的危急。",
+   "生成IP反差登场：将卡通人物放置在权力中心（如王座、战场中央），保持其原本可爱的造型，但赋予严肃阴暗的光影。",
+   "音效与配乐：必须使用正统的好莱坞史诗配乐和写实环境音，加上完全不出戏的悲壮配音念出台词。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "epic_establishing_shot",
+    "template": "Epic extreme wide shot of {严肃的史诗场景设定}, highly detailed, cinematic lighting, desaturated colors, grim atmosphere, volumetric fog, Lord of the Rings style, 8k resolution, photorealistic."
+   },
+   {
+    "name": "ip_character_reveal",
+    "template": "Medium close up of {卡通IP核心视觉特征} sitting on a dark imposing throne in a gloomy medieval hall, looking very serious, dramatic rim lighting, cinematic shadows, highly detailed dark fantasy background."
+   },
+   {
+    "name": "ip_symbol_flag",
+    "template": "Close up of a war-torn battle flag featuring the logo of {卡通IP核心视觉特征}, waving heavily in the wind, {严肃的史诗场景设定} in the blurred background, cold cinematic lighting."
+   }
+  ],
+  "qa_checklist": [
+   "场景色调是否足够严肃压抑（如冷色、低饱和度）？",
+   "是否出现了宏大的场景全景与精细的局部特写对比？",
+   "IP形象是否在保持辨识度的前提下完美融入了环境的光影？",
+   "音频是否完全采用了严肃史诗片级别的配乐和写实音效？"
+  ],
+  "pitfalls": [
+   "画面色彩过于鲜艳，导致丧失史诗大片感，反差失效。",
+   "配音或音乐故意搞笑，破坏了‘一本正经胡说八道’的戏剧张力。",
+   "缺乏人类NPC角色（如传令兵）的绝望情绪衬托，难以建立真实的危机感。"
+  ]
+ },
+ "uncertainties": [
+  "具体的音频轨道未直接提供，台词配音的语调与背景音效的具体混音比例仅为推测。",
+  "未能确定图像转视频的具体大模型，推测为Kling或同代视频生成工具，视频中带有的 LibTV 水印可能为某种二次包装平台。"
+ ]
+}

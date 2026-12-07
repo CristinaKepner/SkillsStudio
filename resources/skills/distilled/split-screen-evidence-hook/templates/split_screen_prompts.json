@@ -1,0 +1,6 @@
+{
+ "hook_prompts": {
+  "reaction_top": "Vertical 9:16 split screen. Top: static MCU of a person reacting with escalating surprise. Bottom: cinematic looping clip of {topic}. Massive bold text '{hook_word}' overlapping the border.",
+  "countdown_ui": "Motion graphic template, vertical 9:16. Minimalist dark background, a progress bar filling up with '{accent_color}', bold text 'TUTORIAL IN {seconds}s', clean typography."
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "ots-emotional-dialogue-progression",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:22:47.755Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "3D动画正反打与情绪转折",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "冷暖对切与视线正反打：人狼无声结缘段落",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "《时恋》信件线索段：过肩对话→主观视角读信→特写反应→回忆叠化",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "品牌吉祥物「被抛弃」情感短剧开场：正反打加三段微表情",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "正反打与过肩镜头对峙解析",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "逆光帷幕揭示与情感特写快切",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "青春校园静谧正反打",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "萌系IP闯入古装冤案：反差蒙太奇",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "归纳了8个参考视频中关于空间站位、视线匹配与正反打的共性技巧，剥离了具体IP和对话语境，提炼出通过过肩镜头、光影冷暖对比和微表情快切实现情绪递进的通用管线。根据要求大幅精简了描述的冗余度，突出高层逻辑与剪辑节奏。",
+ "files": [
+  "SKILL.md",
+  "templates/ots_prompts.json"
+ ]
+}

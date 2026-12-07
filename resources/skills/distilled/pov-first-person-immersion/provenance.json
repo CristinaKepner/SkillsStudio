@@ -1,0 +1,60 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "pov-first-person-immersion",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:24:40.866Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "POV递物串联：多人多场景快切",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "荒谬第一人称视角独白",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "IP太空漫游与互动",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "贴地追逐与多视角越障剪辑",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "洪水古城 FPV 跑酷长镜头",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "第一人称沉浸式飞行运镜",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "第一人称视角汽车追逐与漂移",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "FPV无人机空间穿越",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "视线匹配与主观视点悬疑剪辑",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "本版本通过分析9个精选的第一人称与主观视点参考视频，总结并抽象出具有强迁移性的POV底层结构。吸纳了用户反馈，剔除了特定视频的具体剧情与作者信息，提炼出“交互递物、贴地极速、视线悬疑、极端角度”四大结构分类。细化了前景锚点设计、物理级运动模糊控制与视差原理，补充了适用于不同场景的标准化提示词模板与QA防坑清单，确保技能可全面迁移至各种AI视频生成模型（如Kling/Runway/Seedance）。",
+ "files": [
+  "SKILL.md",
+  "templates/prompts.json",
+  "references/technique.md"
+ ]
+}

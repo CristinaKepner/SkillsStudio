@@ -1,0 +1,239 @@
+{
+ "title": "萌宠动画喜剧节奏与史诗感运镜",
+ "one_line": "通过极具反差的景别切换、夸张的神态特写蒙太奇和大尺度拉宽镜头，将日常萌宠的干饭小事拍出喜剧效果与史诗感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 21.1,
+  "shot_count": 9,
+  "pace": "快慢结合，铺垫舒缓，喜剧动作极快，结尾抒情平缓"
+ },
+ "hook": "开篇毛茸茸的小黄鸟在唯美的落花中发呆，随后突接极特写制造打喷嚏的悬念，利用萌感反差迅速抓住眼球。",
+ "structure": [
+  "萌态铺垫与悬念建立",
+  "动作爆发完成喜剧闭环",
+  "夸张情绪与贪吃蒙太奇",
+  "史诗感大拉宽情绪升华"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 32,
+   "end_s": 35.67,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "小黄鸟坐在地上，细小的黄花不断飘落在它头上，它抬头张开嘴巴酝酿喷嚏。",
+   "lighting": "温暖的逆光，柔和的电影感阳光",
+   "transition_in": "open",
+   "purpose": "建立环境，展示角色萌态并为接下来的动作做情绪铺垫。",
+   "reconstruction_prompt": "A cute fluffy yellow cockatiel sitting on the ground, tiny yellow flowers falling on its head, looking up with beak slightly open, soft cinematic sunlight, warm color palette, 3d animation style, Pixar style."
+  },
+  {
+   "idx": 2,
+   "start_s": 35.67,
+   "end_s": 37.67,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "一朵小花精准地落在小鸟的鼻尖上。",
+   "lighting": "暖光，焦点清晰集中在鼻尖",
+   "transition_in": "cut",
+   "purpose": "利用景别突变聚焦微小动作，制造即将打喷嚏的喜剧悬念。",
+   "reconstruction_prompt": "Extreme close up of a fluffy yellow cockatiel's face, a tiny yellow flower landing exactly on its beak between the nostrils, macro photography, shallow depth of field, 3d animation style."
+  },
+  {
+   "idx": 3,
+   "start_s": 37.67,
+   "end_s": 38.73,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "小鸟闭着眼睛打喷嚏，将周围的黄色小花震得飞向屏幕。",
+   "lighting": "明亮的暖光",
+   "transition_in": "cut",
+   "purpose": "动作爆发，完成前两镜的悬念，形成喜剧闭环。",
+   "reconstruction_prompt": "A cute yellow cockatiel sneezing, eyes tightly closed, blowing away many tiny yellow flowers floating in the air toward the camera, sunny environment, 3d animation style."
+  },
+  {
+   "idx": 4,
+   "start_s": 81.33,
+   "end_s": 83.17,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "小鸟和松鼠并排站立，双眼冒出夸张的星星反光，嘴边挂着长长的口水。",
+   "lighting": "明亮，背景有红色光斑虚化（bokeh）",
+   "transition_in": "cut",
+   "purpose": "用动漫画的夸张神态表现对食物的极度渴望。",
+   "reconstruction_prompt": "A cute fluffy yellow cockatiel and a chipmunk standing side by side, both having anime-style glowing starry eyes and drooling profusely from their mouths, red berries heavily blurred in background, comedic 3d animation style."
+  },
+  {
+   "idx": 5,
+   "start_s": 83.17,
+   "end_s": 83.97,
+   "shot_size": "CU",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "松鼠毛茸茸的爪子在一大堆红果子中疯狂抓取。",
+   "lighting": "暖光，高饱和度",
+   "transition_in": "cut",
+   "purpose": "蒙太奇的一部分，表现贪食的动作。",
+   "reconstruction_prompt": "Close up of a chipmunk's furry paws rapidly grabbing bright red berries from a large pile, shallow depth of field, 3d animation style."
+  },
+  {
+   "idx": 6,
+   "start_s": 83.97,
+   "end_s": 84.73,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "小鸟的脸紧紧贴在黄色的谷物堆里，眼神狂热。",
+   "lighting": "明亮的侧光突出质感",
+   "transition_in": "cut",
+   "purpose": "通过极特写增强疯狂进食的喜剧效果。",
+   "reconstruction_prompt": "Extreme close up of a yellow cockatiel's face buried in a pile of yellow millet seeds, intense and crazy staring eyes, comic exaggeration, 3d animation style."
+  },
+  {
+   "idx": 7,
+   "start_s": 84.73,
+   "end_s": 85.73,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "松鼠的脸部大特写，双颊被食物塞得极度圆鼓，眼神透出满足。",
+   "lighting": "柔和自然的暖光",
+   "transition_in": "cut",
+   "purpose": "展示进食后的满足感，夸张脸颊体积萌化观众。",
+   "reconstruction_prompt": "Extreme close up of a cute chipmunk's face looking directly at camera, cheeks hilariously stuffed and swollen with food, expression of deep satisfaction, furry texture, 3d animation style."
+  },
+  {
+   "idx": 8,
+   "start_s": 85.73,
+   "end_s": 87.73,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "从小鸟的过肩视角看去，松鼠坐在庞大的红果子堆里咀嚼，脸颊鼓鼓的。",
+   "lighting": "逆光，果子有晶莹的反光",
+   "transition_in": "cut",
+   "purpose": "交代两个角色的空间关系与大饱口福后的状态。",
+   "reconstruction_prompt": "Over the shoulder shot from behind a yellow cockatiel, looking at a chipmunk sitting in a massive mountain of bright red berries chewing food with stuffed cheeks, sunny backlight, 3d animation style."
+  },
+  {
+   "idx": 9,
+   "start_s": 120.03,
+   "end_s": 128,
+   "shot_size": "EWS",
+   "angle": "high",
+   "camera_move": "pull out",
+   "subject_action": "从小鸟在强光中的特写开始，镜头极速向后拉远，展现它在金黄色的广袤森林和弯曲河流上空飞翔，天空漫布紫金色的晚霞和丁达尔光线。",
+   "lighting": "绚丽的晚霞光，强烈的丁达尔效应（耶稣光），高反差",
+   "transition_in": "cut",
+   "purpose": "以极大的空间反差营造极致的自由感、释怀感和史诗感。",
+   "reconstruction_prompt": "Camera rapidly pulls out from a close up of a flying yellow bird to reveal an epic vast landscape, endless rolling hills of golden forest, a winding river, distant mountains, breathtaking purple and gold sunset sky, strong god rays piercing through the clouds, majestic cinematic lighting, 3d animation masterpiece."
+  }
+ ],
+ "style": {
+  "palette": "整体以金黄色、暖橘红为主，搭配自然环境的紫色、粉色天空。",
+  "lighting": "电影感全局光照，大量使用逆光、唯美光斑（Bokeh）和显著的丁达尔光效。",
+  "lens_and_texture": "模拟大光圈镜头的浅景深效果，3D毛发材质极为细腻精致，呈现出顶配皮克斯级别的CG质感。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "推测有可爱的打喷嚏音效；蒙太奇部分有快速的卡通吞咽、咀嚼音效；结尾的拉宽镜头配合了宏大、空灵的管弦乐升华情绪（因未听见原声，基于视觉节奏猜测）。",
+ "techniques": [
+  {
+   "name": "极特写喜剧悬念（Comic Anticipation via ECU）",
+   "how": "在角色酝酿动作（如打喷嚏）时，突然切入引发动作微小诱因（如落在鼻尖的花）的极特写，保持1-2秒，然后再切回中景展示动作爆发。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "夸张情绪蒙太奇（Exaggerated Emotion Montage）",
+   "how": "将表现同一情绪（如贪嘴）的多个短镜头（星星眼流口水、狂抓果子、脸埋食物、脸颊塞满）以不到1秒的节奏快速剪辑在一起，形成视觉冲击。",
+   "evidence_shots": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "transferable": true
+  },
+  {
+   "name": "史诗级拉宽情绪升华（Epic Pull-out Reveal）",
+   "how": "在视频高潮或结尾，使用图生视频工具强烈的后拉（zoom out）运镜指令，从角色的近景一直拉远到宏大的自然全景，配合丁达尔光等大气光效，带来情感上的释放。",
+   "evidence_shots": [
+    9
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney v6",
+   "Runway Gen-2",
+   "Kling",
+   "CapCut"
+  ],
+  "pipeline": "先用 Midjourney 跑出高质量的 3D 毛发角色和分镜关键帧（保证一致性），再导入 Kling 或 Runway 等视频模型通过图生视频添加动作和运镜（如局部的落花、打喷嚏动作连拍，以及结尾的 pull out 提示词），最后在 CapCut 中进行快节奏剪辑和配乐。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "设计角色并使用 Midjourney 生成一套具有相同美术风格（3D, soft lighting, furry）的关键帧，包括发呆、极特写诱因物、动作爆发、夸张神态和飞翔特写。",
+  "将图像导入视频生成大模型，中近景镜头使用较小的 motion 保证角色稳定，诱因特写可通过局部笔刷让物品落下。",
+  "夸张特写镜头（如星星眼、流口水）可以依赖原图的夸张表现，在视频模型中只做轻微眨眼或摇晃。",
+  "最后的风景镜头需要输入带鸟的高清长宽比原图，使用如 'rapid camera pull back, revealing epic wide landscape' 的指令强制大范围运镜。",
+  "在剪辑软件中，将悬念特写拉长定格，将进食蒙太奇剪碎到 1 秒内，最后接入长达 6-8 秒的拉宽镜头。"
+ ],
+ "skill_draft": {
+  "name": "comedic-scale-jump-and-epic-reveal",
+  "description": "通过特写到全景的剧烈景别切换和夸张的表情动作蒙太奇，为萌系角色动画制造强烈的喜剧反差感，并在片尾用大拉宽运镜完成史诗感升华。",
+  "when_to_use": [
+   "想要短片节奏有明显的张弛对比时",
+   "需要表现角色对某物极度渴望或贪婪的搞笑时刻时",
+   "希望视频结尾有壮阔的情感释放和治愈感时"
+  ],
+  "inputs": [
+   "角色描述 (character_desc)",
+   "诱发动作的微小物品 (trigger_item)",
+   "结尾的宏大场景 (epic_environment)"
+  ],
+  "workflow": [
+   "生成铺垫镜头：展示 {character_desc} 处于安静状态，酝酿某个反应。",
+   "生成悬念镜头（ECU）：切入极特写，定格 {trigger_item} 触碰角色的瞬间。",
+   "生成爆发镜头：退回中景，展示角色夸张的动作反应（如喷嚏、跳起）。",
+   "生成情绪蒙太奇：连续生成3-4个短镜头，展现角色夸张的神态（如眼睛发光、流口水、脸颊塞满等）。",
+   "生成史诗结尾（Pull-out）：从角色的特写开始，使用强烈的后拉运镜指令，展示角色处于广阔的 {epic_environment} 中，配合顶级光效。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "Trigger ECU",
+    "template": "Extreme close up of {character_desc}'s face, a {trigger_item} landing exactly on its nose, macro photography, comic anticipation, 3d animation style."
+   },
+   {
+    "name": "Exaggeration Montage",
+    "template": "Close up of {character_desc} with glowing anime starry eyes and drooling profusely, hilarious expression, shallow depth of field, 3d animation style."
+   },
+   {
+    "name": "Epic Reveal",
+    "template": "Camera rapidly pulls out backward from a close up of {character_desc}, revealing a breathtaking, vast {epic_environment}, strong cinematic god rays, magnificent lighting, 3d animation masterpiece."
+   }
+  ],
+  "qa_checklist": [
+   "极特写镜头是否准确聚焦在了诱发动作的微小物品上？",
+   "蒙太奇部分的镜头切换是否足够密集且充满夸张感？",
+   "最后的拉宽镜头是否有明显的向后空间位移感和宏大光影？"
+  ],
+  "pitfalls": [
+   "AI 视频模型在处理急速后拉运镜时，容易导致背景扭曲或角色融化，可能需要将拉宽过程分成两段生成或多次抽卡。",
+   "极特写镜头如果景深不够浅，观众无法立刻注意到微小的诱发物品，会导致喜剧悬念失效。"
+  ]
+ },
+ "uncertainties": [
+  "完全无法听到音频，猜测的打喷嚏、咀嚼声和管弦配乐仅基于视觉规律和此类短片的常见处理方式。",
+  "角色的一致性极高，尚不确定是靠 Midjourney cref 强行锁住，还是训练了专属的 LoRA。"
+ ]
+}

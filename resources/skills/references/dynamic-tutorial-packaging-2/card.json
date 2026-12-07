@@ -1,0 +1,240 @@
+{
+ "title": "动态运镜与大字报教学包装",
+ "one_line": "结合极简大字幕、极强的前后景深与动态环绕运镜，将枯燥教程转化为高频视觉刺激的短片。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 15.76,
+  "shot_count": 9,
+  "pace": "快节奏，约 34 次剪辑/分钟"
+ },
+ "hook": "在前3秒内，通过带有夸张前景遮挡的主观/客观镜头快速切换，配合超大号单字字幕，瞬间击中观众痛点。",
+ "structure": [
+  "痛点场景呈现 (钩子)",
+  "反面案例列举",
+  "解决方案转折",
+  "结合UI界面的保姆级动态演示 (高潮)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 1.32,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子直视镜头，前景是巨大的柔光箱边缘和手机支架，大字报字幕弹出。",
+   "lighting": "高对比度影棚光，背景有几何投影。",
+   "transition_in": "open",
+   "purpose": "建立强烈的视觉层次，抛出核心话题。",
+   "reconstruction_prompt": "Medium close up of a man looking at camera, extreme shallow depth of field, blurred large softbox and phone on tripod in extreme foreground, high contrast studio lighting, geometric shadows on background wall --ar 9:16"
+  },
+  {
+   "idx": 2,
+   "start_s": 1.32,
+   "end_s": 2.6,
+   "shot_size": "MCU",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "男子坐在白色桌前敲击笔记本电脑。",
+   "lighting": "明亮且均匀的顶光/侧光。",
+   "transition_in": "cut",
+   "purpose": "展示枯燥呆板的常规工作状态。",
+   "reconstruction_prompt": "High angle medium close up of a man typing on a laptop at a white desk, bright clean lighting, minimalist office environment --ar 9:16"
+  },
+  {
+   "idx": 3,
+   "start_s": 2.6,
+   "end_s": 3.64,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "焦点在前景录像中的手机屏幕上，背景男子双臂交叉被虚化。",
+   "lighting": "高对比度，突出屏幕背光与人物轮廓。",
+   "transition_in": "cut",
+   "purpose": "用设备第一视角强化固定机位的局限性。",
+   "reconstruction_prompt": "Close up of a smartphone on a tripod recording a video, screen in sharp focus, a man with crossed arms heavily blurred in the background, cinematic depth of field --ar 9:16"
+  },
+  {
+   "idx": 4,
+   "start_s": 3.64,
+   "end_s": 4.92,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子双手张开讲话，前景依然有柔光箱和手机遮挡。",
+   "lighting": "高对比度影棚光。",
+   "transition_in": "cut",
+   "purpose": "镜头回到主讲人，引入解决思路。",
+   "reconstruction_prompt": "Medium close up of a man talking with open hand gestures, blurred softbox in foreground, cinematic studio lighting --ar 9:16"
+  },
+  {
+   "idx": 5,
+   "start_s": 4.92,
+   "end_s": 6.16,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子侧身手持手机并专注观看。",
+   "lighting": "柔和侧光。",
+   "transition_in": "cut",
+   "purpose": "引出手机作为创作工具的核心地位。",
+   "reconstruction_prompt": "Medium shot, side profile of a man holding and looking at a smartphone, soft side lighting, modern interior --ar 9:16"
+  },
+  {
+   "idx": 6,
+   "start_s": 6.96,
+   "end_s": 9.2,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "orbit",
+   "subject_action": "男子盘腿坐在地上，背靠橙色沙发看书，镜头围绕他缓慢平滑环绕。",
+   "lighting": "温馨的室内环境光，背景墙有投影。",
+   "transition_in": "cut",
+   "purpose": "直观展示动态环绕运镜的视觉效果。",
+   "reconstruction_prompt": "Wide shot of a man sitting cross-legged on a rug reading a book, leaning against an orange sofa, smooth orbital camera movement, cozy modern lighting --ar 9:16"
+  },
+  {
+   "idx": 7,
+   "start_s": 9.2,
+   "end_s": 10.96,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "handheld",
+   "subject_action": "过肩视角，单手在手机屏幕上滑动浏览图片。",
+   "lighting": "昏暗背景，突出手机屏幕光。",
+   "transition_in": "cut",
+   "purpose": "切入实操教学细节。",
+   "reconstruction_prompt": "Over the shoulder close up of a hand holding a smartphone, thumb scrolling through an image gallery app, dim room lighting --ar 9:16"
+  },
+  {
+   "idx": 8,
+   "start_s": 10.96,
+   "end_s": 14.44,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "从全屏手机界面平滑缩放/分屏过渡到男子手持手机的画面，并带有相机录像UI遮罩。",
+   "lighting": "高对比度，背景有射灯光斑。",
+   "transition_in": "zoom",
+   "purpose": "将屏幕录制与现实拍摄无缝结合，增强科技感。",
+   "reconstruction_prompt": "Medium shot of a man holding a smartphone in front of him, camera recording UI overlay, cinematic lighting with geometric shadows on the wall --ar 9:16"
+  },
+  {
+   "idx": 9,
+   "start_s": 14.44,
+   "end_s": 16.56,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "handheld",
+   "subject_action": "特写手机屏幕上的相册界面，屏幕外带有一层录像UI框架遮罩。",
+   "lighting": "背景较暗，突出屏幕。",
+   "transition_in": "cut",
+   "purpose": "收尾展示最终成品界面，强化指导意义。",
+   "reconstruction_prompt": "Close up of a hand holding a smartphone showing a photo gallery app, camera viewfinder graphic overlay, blurred background --ar 9:16"
+  }
+ ],
+ "style": {
+  "palette": "黑、白、深灰为主，辅以橙色（沙发）作为视觉跳跃点。",
+  "lighting": "典型的影视级影棚光（Key-fill-back），高对比度，背景墙运用切割光斑增加肌理。",
+  "lens_and_texture": "极浅景深，大光圈定焦镜头质感，画面干净清晰且现代。",
+  "graphics_and_text": "超大号无衬线粗体英文字母，居中排版，通常一屏仅展示1-2个词，部分镜头带有相机的取景框UI遮罩（如 REC, 电量, 边框）。"
+ },
+ "sound_guess": "推测使用了快节奏的底噪节拍（Lo-Fi Beat或鼓点），男声旁白语速较快，每次字幕弹跳和镜头切换时配有干脆的音效（如 Whoosh 或 Pop ），增强踩点感。",
+ "techniques": [
+  {
+   "name": "极简大字报配合高频切镜",
+   "how": "提取文案中最核心的单词。在剪辑软件中将无衬线字体放大至横向填满大半个屏幕。配合1-2秒的极简短镜头，让字幕像闪卡一样随节拍跳出。",
+   "evidence_shots": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9
+   ],
+   "transferable": true
+  },
+  {
+   "name": "夸张的前景遮挡与景深构建",
+   "how": "构图时故意将与主题相关的物体（如三脚架、灯箱、手机屏幕）置于极贴近镜头的位置。将焦点对准后方的人物，使前景极度虚化，打破平面感。",
+   "evidence_shots": [
+    1,
+    3,
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "平滑缩放分屏转场 (Smooth Zoom Transition)",
+   "how": "将手机屏幕录制画面与实拍人物拿手机的画面对齐。利用关键帧进行快速的画面缩小（Zoom Out），从纯屏幕UI退回到完整的物理空间中，形成连贯的虚实结合。",
+   "evidence_shots": [
+    8
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney v6",
+   "Runway Gen-2 / Kling",
+   "CapCut / After Effects"
+  ],
+  "pipeline": "用Midjourney生成具有高度统一面部和影棚光影的关键帧 -> 导入视频模型并输入明确的运镜指令（如 orbit, push in）-> 在AE或CapCut中剪辑，添加超大字幕与相机UI叠加层。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "提炼干货脚本，拆解出每句1-2个核心词用于大字幕展示。",
+  "设计3种构图：带有重度前景遮挡的中景、特写UI的过肩视角、展示环境的全身视角。",
+  "使用AI绘图生成这些构图的高质感静态图像，保持人物特征统一，背景加入几何光影。",
+  "使用视频模型对环境视角添加'缓慢环绕 (orbit)'运镜，对中景保持静止。",
+  "在剪辑软件中以1-2秒一刀的速度拼接，添加相机录制UI遮罩层，最后居中排版超大号无衬线字幕。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-tutorial-packaging",
+  "description": "通过高频景深机位切换、超大单字字幕、UI遮挡与环绕运镜，将平淡的教学内容包装成极具节奏感和视觉冲击力的爆款短视频。",
+  "when_to_use": [
+   "制作自媒体教学干货",
+   "需要提升枯燥操作展示的完播率",
+   "希望打造专业且现代的创作者人设"
+  ],
+  "inputs": [
+   "教学痛点与步骤文案",
+   "核心关键词列表（用于大字幕）",
+   "需要展示的工具或界面"
+  ],
+  "workflow": [
+   "生成带夸张前景遮挡（如支架/屏幕）的静止对白镜头关键帧。",
+   "生成包含主体操作工具的宽视野镜头，并在AI视频中施加环绕运镜。",
+   "生成第一人称特写UI视角的素材。",
+   "导入剪辑工具，按极快节奏（~2秒/镜）组接，在UI特写和人物镜头间做缩放转场。",
+   "全片叠加录像取景框UI，并在画面正中央添加占据大半屏幕的粗体弹跳字幕。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "前景遮挡痛点静画",
+    "template": "Medium close up of a {subject} looking at camera, extreme shallow depth of field, blurred large {tool_or_object} in the extreme foreground, cinematic high contrast lighting --ar 9:16"
+   },
+   {
+    "name": "动态环绕演示镜头",
+    "template": "Wide shot of a {subject} doing {action} in a {environment}, smooth orbital camera movement, cinematic lighting --ar 9:16"
+   }
+  ],
+  "qa_checklist": [
+   "前三秒是否有强烈的视觉景深对比？",
+   "字幕是否足够大且每屏字数极少？",
+   "是否包含至少一个动态环绕运镜和一次UI虚实结合转场？"
+  ],
+  "pitfalls": [
+   "机位全部为平视，缺乏前景元素导致画面扁平。",
+   "字幕句子过长，挡住人物且显得像普通字幕条。",
+   "动作指导镜头运镜过快，导致观众看不清操作细节。"
+  ]
+ },
+ "uncertainties": [
+  "无法从无声视频中确切判断音效的踩点密度。",
+  "无法确定人物素材是真实拍摄后重度调色，还是纯AI一致性生成。",
+  "镜头8的分屏平滑过渡可能是借助特定后期插件实现的。"
+ ]
+}

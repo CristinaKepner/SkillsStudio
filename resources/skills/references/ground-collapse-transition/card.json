@@ -1,0 +1,149 @@
+{
+ "title": "地面意外塌陷转场",
+ "one_line": "通过地面意外塌陷的物理下坠动作，将温馨的日常场景瞬间切换为惊险的地下探索场景。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 6.89,
+  "shot_count": 3,
+  "pace": "中等节奏，约 26 剪辑/分钟"
+ },
+ "hook": "女孩与白狼在雪地中温馨互动，建立安全且轻松的氛围。",
+ "structure": [
+  "温馨互动",
+  "意外塌陷",
+  "掉落新场景"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 3.42,
+   "end_s": 6.71,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女孩在雪地森林中抚摸白狼，白狼享受地闭上眼睛，女孩微笑。",
+   "lighting": "明亮的日间自然光，暖色调高光。",
+   "transition_in": "open",
+   "purpose": "建立角色关系与初始的安全感，为后续的突变做铺垫。",
+   "reconstruction_prompt": "2D animation, Disney style, a blonde girl in winter clothes petting a white wolf in a snowy pine forest, warm sunlight, happy expressions, peaceful."
+  },
+  {
+   "idx": 2,
+   "start_s": 6.71,
+   "end_s": 8.38,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女孩脚下的雪地冰层突然破裂，女孩举起双手惊呼着向下坠落，白狼在洞口旁惊讶地看着她。",
+   "lighting": "明亮的日间自然光，与上一镜保持一致。",
+   "transition_in": "cut",
+   "purpose": "触发转折事件，利用下坠的动势作为场景转换的连接点。",
+   "reconstruction_prompt": "2D animation, Disney style, a blonde girl falling into a cracked hole in the snowy ground, surprised and scared expression, arms raised, a white wolf looking at her in shock, snowy forest background."
+  },
+  {
+   "idx": 3,
+   "start_s": 8.38,
+   "end_s": 10.31,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女孩跌坐在冰蓝色的洞穴地面上，白狼站在她身边，背景中有一具拿着地图的骷髅。",
+   "lighting": "幽暗的冷蓝色环境光，阴影较重，带有神秘感。",
+   "transition_in": "cut",
+   "purpose": "展示全新的地下环境，引入冒险元素（骷髅和地图），完成情绪与剧情的切换。",
+   "reconstruction_prompt": "2D animation, Disney style, a blonde girl sitting on the icy floor of a blue ice cave, a white wolf beside her, a skeleton holding a treasure map in the background, stalactites, cool blue lighting, mysterious atmosphere."
+  }
+ ],
+ "style": {
+  "palette": "地表：明亮的雪白、冷杉绿、暖肤色；地下：冷峻的冰蓝色、暗青色。",
+  "lighting": "从明亮通透的平光突变为幽暗高对比度的冷色光。",
+  "lens_and_texture": "清晰平滑的 2D 动画质感，类似经典的欧美3D转2D童话风格。",
+  "graphics_and_text": "右下角有半透明的 'AI generated' 水印。"
+ },
+ "sound_guess": "原视频无音频。推测：第一镜为轻松温馨的管弦乐；第二镜伴随巨大的冰层碎裂声和女孩的惊呼；第三镜音乐骤停，转为低沉悬疑的氛围音效和洞穴回声。",
+ "techniques": [
+  {
+   "name": "物理坠落转场",
+   "how": "设计一个具有脆弱地表（如冰面、木板、陷阱）的场景。先生成地表破裂、角色失重下坠的关键动作镜头，紧接一个角色在全新（通常光线较暗）场景落地的镜头。在剪辑时，利用角色下坠的视觉动线直接硬切，将两个截然不同的空间合理衔接。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "光影与色调突变调动情绪",
+   "how": "在同一段剧情中，有意识地设计两个场景的光影对立。前半段使用高亮度、暖色光来营造安全感；转场后立刻切换为低照度、冷色光，通过视觉上的反差瞬间将观众的情绪从放松拉入紧张。",
+   "evidence_shots": [
+    1,
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney (生成角色和场景的关键帧)",
+   "Runway Gen-2 或 Pika (图生视频，带有动作提示)"
+  ],
+  "pipeline": "首先使用 Midjourney 结合垫图或角色一致性功能，生成风格统一的三个关键帧（平稳、坠落、落地）。然后导入视频生成模型，通过 Prompt 控制坠落的物理动作。最后在剪辑软件中组合。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "构思两层空间：安全明亮的表层空间，以及未知幽暗的隐藏空间。",
+  "生成镜头 A：主角在表层空间进行日常互动，确立视觉风格和角色形象。",
+  "生成镜头 B：地表发生物理破坏（塌陷/碎裂），主角呈现明显失重下坠的姿态。",
+  "生成镜头 C：主角在隐藏空间着陆，画面中需要出现能引发新剧情的物品（如线索、怪物）。",
+  "在剪辑中将 B 和 C 紧密相连，如有条件，在 C 的起始处添加轻微的镜头震动以强化落地感。"
+ ],
+ "skill_draft": {
+  "name": "ground-collapse-transition",
+  "description": "生成一个角色由于地面意外塌陷而坠入新场景的视频段落，通过物理下坠动作实现场景的快速转换与情绪基调的逆转。",
+  "when_to_use": [
+   "需要快速将主角引入地下城或隐藏密室时",
+   "想要打破平静日常，突然引入惊险剧情时",
+   "需要用物理转场连接上下两个截然不同的空间时"
+  ],
+  "inputs": [
+   "主角描述 (character_desc)",
+   "地表安全场景描述 (surface_scene_desc)",
+   "地下未知场景描述 (underground_scene_desc)",
+   "动画或视觉风格 (style)"
+  ],
+  "workflow": [
+   "步骤 1：生成主角在地表场景中平静互动的起幅镜头，确立风格与安全感。",
+   "步骤 2：生成地表破裂，主角惊恐下坠的动作镜头，强调失重感。",
+   "步骤 3：生成主角在地下新场景落地的落幅镜头，并展示新环境的特征或冒险线索。",
+   "步骤 4：检查三个镜头中角色的外观一致性，确保下坠的动作能够连贯衔接落地。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "shot-1-peaceful",
+    "template": "{style}, {character_desc} is peacefully interacting in {surface_scene_desc}, bright lighting, calm atmosphere, medium shot."
+   },
+   {
+    "name": "shot-2-collapse",
+    "template": "{style}, the ground breaks, {character_desc} is falling down into a hole in {surface_scene_desc}, surprised and scared expression, arms raised, dynamic action, wide shot."
+   },
+   {
+    "name": "shot-3-landing",
+    "template": "{style}, {character_desc} landing on the floor in {underground_scene_desc}, looking around, mysterious atmosphere, dim lighting, wide shot."
+   }
+  ],
+  "qa_checklist": [
+   "主角的服装和特征在三个镜头中是否保持了基本一致？",
+   "镜头 2 中是否清晰地呈现了地面破裂和向下的坠落动作？",
+   "镜头 1 和镜头 3 的光影色调是否有足够的反差？"
+  ],
+  "pitfalls": [
+   "生成下坠动作时角色发生严重的形体扭曲。",
+   "下坠动作幅度过小，导致剪辑时像瞬间移动而不是物理掉落。",
+   "地下场景的风格偏离设定过远，导致前后不像同一个世界。"
+  ]
+ },
+ "uncertainties": [
+  "具体使用了哪款图生视频模型（右下角的 AI generated 水印较泛化，无法精确定位平台）。",
+  "原作者是否使用了额外的 ControlNet 技巧来保持 2D 角色的高度一致性。",
+  "原视频没有音频，声音设计仅为推测。"
+ ]
+}

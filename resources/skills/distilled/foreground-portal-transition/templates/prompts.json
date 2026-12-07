@@ -1,0 +1,5 @@
+{
+ "push_in_door": "Cinematic {aspect_ratio}, camera pushes in continuously. Inside a dark {interior_scene}, a {character} opens a {door_type}. Camera follows closely behind, passing through the doorframe. As the frame clears the lens, the scene bursts into bright {exterior_scene}. Continuous forward motion, exposure adjusts smoothly from dark to light, volumetric lighting from the front.",
+ "lateral_wipe": "Lateral tracking shot moving steadily to the {direction}, tracking {character}. Background is {scene_A}. In the extreme foreground, out-of-focus {occluder_object} passes rapidly across the lens, momentarily filling the frame. As it wipes away, the background has seamlessly transitioned to {scene_B}. The camera speed and character position remain identical. Shallow depth of field.",
+ "motion_blur_portal": "High speed FPV flythrough. Camera accelerates toward {macro_object}, plunging directly into it. Heavy directional motion blur fills the screen as textures rush past. The blur resolves seamlessly into {target_scene}, maintaining the extreme forward momentum. Unified backlight logic, continuous take illusion."
+}

@@ -1,0 +1,220 @@
+{
+ "title": "动漫角色高燃动作对决",
+ "one_line": "通过远景冲刺建置与近景高速肉搏的硬切交替，配合夸张的能量光效，营造极具视觉冲击力的动漫对决。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 14.49,
+  "shot_count": 8,
+  "pace": "极快，动作主导的凌厉剪辑"
+ },
+ "hook": "大远景展示两名角色在甲板上高速对冲，瞬间硬切近景肉搏连击。",
+ "structure": [
+  "空间建置与对冲",
+  "近身高速连击",
+  "特写蓄力爆发",
+  "大招释放与受击反馈"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 3.9,
+   "shot_size": "EWS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "两名角色从甲板两侧相向高速奔跑冲刺。",
+   "lighting": "明亮的日光，高对比度",
+   "transition_in": "open",
+   "purpose": "建置对峙空间与拉满开场张力。",
+   "reconstruction_prompt": "Wide shot, anime style, two fighters running towards each other from opposite sides of a wooden ship deck, blue sky, ocean background."
+  },
+  {
+   "idx": 2,
+   "start_s": 3.9,
+   "end_s": 6.5,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "两人在画面中央快速出拳对轰，背景带有速度线。",
+   "lighting": "明亮日光",
+   "transition_in": "cut",
+   "purpose": "承接冲刺动作，释放力量感。",
+   "reconstruction_prompt": "Medium close up, side view, two anime characters clashing fists rapidly, motion blur, horizontal action lines background, clear sky."
+  },
+  {
+   "idx": 3,
+   "start_s": 6.5,
+   "end_s": 7,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "肉搏对轰继续，动作幅度加大。",
+   "lighting": "明亮日光",
+   "transition_in": "cut",
+   "purpose": "延续并升级格斗强度。",
+   "reconstruction_prompt": "Medium close up, side view, anime characters exchanging fast punches, impact sparks, dynamic action."
+  },
+  {
+   "idx": 4,
+   "start_s": 7.63,
+   "end_s": 8.67,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "类似镜头2的快速交锋。",
+   "lighting": "明亮日光",
+   "transition_in": "cut",
+   "purpose": "保持动作节奏连贯性。",
+   "reconstruction_prompt": "Medium close up, anime fighters trading blows, intense action, horizontal speed lines."
+  },
+  {
+   "idx": 5,
+   "start_s": 8.67,
+   "end_s": 10.22,
+   "shot_size": "CU",
+   "angle": "low",
+   "camera_move": "push in",
+   "subject_action": "角色咬牙蓄力，周身爆发金色能量光环。",
+   "lighting": "强烈的自发光特效照亮面部",
+   "transition_in": "cut",
+   "purpose": "为终极攻击做情绪和视觉铺垫。",
+   "reconstruction_prompt": "Close up, low angle, anime character with black spiky hair, angry expression, glowing golden aura, powering up, bright dramatic lighting."
+  },
+  {
+   "idx": 6,
+   "start_s": 10.22,
+   "end_s": 12.43,
+   "shot_size": "MCU",
+   "angle": "dutch",
+   "camera_move": "static",
+   "subject_action": "角色挥出重拳，拳头前端爆发出巨大的金色能量环。",
+   "lighting": "金色能量波作为主光源",
+   "transition_in": "cut",
+   "purpose": "展现大招释放的爆发力。",
+   "reconstruction_prompt": "Medium shot, anime character throwing a powerful punch, massive golden energy ring and glowing light emitting from the fist."
+  },
+  {
+   "idx": 7,
+   "start_s": 12.43,
+   "end_s": 14.1,
+   "shot_size": "MS",
+   "angle": "low",
+   "camera_move": "push in",
+   "subject_action": "巨大的金色能量波横扫甲板向前推进。",
+   "lighting": "强烈的金色特效光",
+   "transition_in": "cut",
+   "purpose": "具象化攻击的威力和规模。",
+   "reconstruction_prompt": "Medium shot, enormous glowing golden energy wave shooting across a wooden deck, anime character in background following through the punch."
+  },
+  {
+   "idx": 8,
+   "start_s": 14.1,
+   "end_s": 15.12,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "受击角色在甲板上向后滑行，脚下激起大量白烟/气流。",
+   "lighting": "明亮日光",
+   "transition_in": "cut",
+   "purpose": "展示受击反馈，闭环动作逻辑。",
+   "reconstruction_prompt": "Wide shot, anime character sliding backwards on a wooden deck, resisting a force, white smoke trails from feet."
+  }
+ ],
+ "style": {
+  "palette": "高饱和，蓝（天/海）、暖黄（光效）、红/橙（服装）对比强烈。",
+  "lighting": "明亮的漫反射平光结合强烈的自发光特效。",
+  "lens_and_texture": "2D赛璐璐平涂风格，硬边缘阴影，伴随速度线与动态模糊。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "无音频。推测原视频带有高频格斗音效、能量轰鸣声及热血快节奏BGM配乐。",
+ "techniques": [
+  {
+   "name": "动接动冲击剪辑",
+   "how": "在远景角色冲刺即将接触的瞬间，直接硬切至近景出拳相撞的画面，省去多余的中间移动过程，大幅强化打击感。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "动漫蓄力释放视觉结构",
+   "how": "按顺序呈现：面部特写（带发光特效）蓄力 -> 动作爆发（发招） -> 特效大透视推镜（弹道） -> 远景滑行（受击反馈），形成完整的力量传递链条。",
+   "evidence_shots": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney (Niji 6)",
+   "Seedance"
+  ],
+  "pipeline": "使用 Midjourney Niji 生成分镜关键帧 -> 导入图生视频工具生成动作和特效 -> 剪辑软件中严格对齐节奏硬切拼接。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "设计对决场景，确定核心动作帧：冲刺、交锋、蓄力、大招、击退。",
+  "生成一致风格的动漫底图：1张远景对冲，2张近景格斗，1张特写蓄力，1张特效波，1张击退。",
+  "使用视频模型添加局部动态（光效流动、速度线、肢体挥动）。",
+  "在剪辑中按动作接触点进行硬切，利用速度线和特效光掩盖AI形变。"
+ ],
+ "skill_draft": {
+  "name": "anime-combat-sequence",
+  "description": "Generates a high-impact anime fight sequence using a wide-to-close structure, power-up closeups, and energy blast VFX. Use when the user requests a dynamic, shonen-style battle scene.",
+  "when_to_use": [
+   "User wants an anime fight scene",
+   "User asks for a dynamic battle montage",
+   "User needs a shonen style action sequence"
+  ],
+  "inputs": [
+   "Character A description",
+   "Character B description",
+   "Environment setting",
+   "Primary VFX color"
+  ],
+  "workflow": [
+   "Generate EWS of Character A and B dashing towards each other in {Environment setting}.",
+   "Generate MCU of fast-paced hand-to-hand combat with motion lines.",
+   "Generate CU of Character A powering up with {Primary VFX color} glowing aura.",
+   "Generate MS of a massive {Primary VFX color} energy attack pushing forward.",
+   "Generate WS of Character B sliding backward, resisting the impact with smoke FX."
+  ],
+  "prompt_templates": [
+   {
+    "name": "Dash",
+    "template": "Wide shot, anime style, {Character A} and {Character B} running towards each other, {Environment setting}, high speed, dynamic angle, high contrast."
+   },
+   {
+    "name": "Clash",
+    "template": "Medium close up, side view, {Character A} and {Character B} clashing fists rapidly, motion blur, action lines background, anime combat style."
+   },
+   {
+    "name": "Power-up",
+    "template": "Close up, low angle, {Character A} angry expression, glowing {Primary VFX color} aura, powering up, intense lighting, anime style."
+   },
+   {
+    "name": "Blast",
+    "template": "Medium shot, enormous glowing {Primary VFX color} energy wave shooting forward, {Environment setting}, high impact, anime VFX."
+   }
+  ],
+  "qa_checklist": [
+   "Transitions from wide to close match the action points.",
+   "Aura and energy colors remain consistent across shots.",
+   "Motion blur or speed lines are visible in melee shots."
+  ],
+  "pitfalls": [
+   "AI generating heavily distorted limbs during fast combat.",
+   "Inconsistent character outfits between wide and close shots.",
+   "Lack of spatial logic between the attack direction and hit feedback."
+  ]
+ },
+ "uncertainties": [
+  "具体的图生视频底层模型（可能是Kling, Pika或Runway）",
+  "原片是否有定制的BGM用于辅助剪辑踩点"
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "title": "极速缩放力量觉醒",
+ "one_line": "利用缓慢推脸特写到宏大远景的极速切换，结合巨型特效实体，营造极具冲击力的超能力觉醒高潮。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 11.8,
+  "shot_count": 3,
+  "pace": "慢速推进转急速爆发"
+ },
+ "hook": "指尖亮起紫光，镜头开始不可抗拒地向角色面部缓慢推进。",
+ "structure": [
+  "能量积聚",
+  "比例反差揭示",
+  "爆发清场"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 3.43,
+   "end_s": 11.27,
+   "shot_size": "MS to ECU",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "女人竖起发光的手指，发光印记转移至额头，镜头最终推入她发光的双眼。",
+   "lighting": "自然日光，强烈的紫色/金色特效发光。",
+   "transition_in": "open",
+   "purpose": "积聚视觉张力，暗示体内能量即将失控。",
+   "reconstruction_prompt": "A woman standing in front of a white building, raising one finger. Glowing purple magical energy on her finger and forehead. Slow camera push in to extreme close up of her glowing golden eyes. Cinematic lighting."
+  },
+  {
+   "idx": 2,
+   "start_s": 11.27,
+   "end_s": 13.2,
+   "shot_size": "EWS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "画面切至极远景，女人显得极小，其背后出现巨大的半透明发光神明幻象。黑衣特工向她冲刺，天空有UFO。",
+   "lighting": "日光，巨大的绿色/金色神圣辉光。",
+   "transition_in": "cut",
+   "purpose": "利用人小景大的极致比例反差，展现角色力量的宏大层级。",
+   "reconstruction_prompt": "Extreme wide shot. A tiny woman standing in a plaza. Behind her, a massive glowing translucent ethereal goddess avatar made of golden light. UFOs in the sky. Men in black suits running towards her. Epic scale."
+  },
+  {
+   "idx": 3,
+   "start_s": 13.2,
+   "end_s": 15.23,
+   "shot_size": "EWS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "狂暴的紫色闪电从女人位置向外呈放射状爆发，将冲上来的特工击飞。",
+   "lighting": "高频闪烁的紫色电光。",
+   "transition_in": "cut",
+   "purpose": "完成动作高潮，释放累积的张力。",
+   "reconstruction_prompt": "Extreme wide shot. A massive purple lightning explosion radiating from a woman in the center of a plaza. A giant glowing ethereal goddess avatar behind her. Men in black suits are blown away by the shockwave. Epic cinematic action."
+  }
+ ],
+ "style": {
+  "palette": "冷白背景对比高饱和的紫色与金色特效。",
+  "lighting": "平光基底，强烈的特效自发光（Emissive）。",
+  "lens_and_texture": "电影感，平滑推镜，CG特效感强烈。",
+  "graphics_and_text": "右下角 Yapper 水印。"
+ },
+ "sound_guess": "渐强的史诗管弦乐或Shepard音调起手，特写切远景时伴随重低音轰鸣（Bass Drop），随后是密集的雷击与爆炸音效。（推测）",
+ "techniques": [
+  {
+   "name": "极速比例反差剪辑",
+   "how": "将推至极特写（眼部）的缓慢镜头，直接硬切至包含极小人物与极庞大背景实体的超远景镜头，制造视觉失重感。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "递进式局部发光",
+   "how": "在长推镜头中，让发光特效从肢体末端（手指）转移至躯干（额头），最后汇聚于双眼，引导视线并强化能量注入感。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "巨型幻象叠加清场",
+   "how": "在远景画面背景叠加半透明的巨型法相，前景中心使用放射状冲击波特效击退群演，形成多层次的空间压迫。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Yapper",
+   "Runway Gen-3",
+   "CapCut"
+  ],
+  "pipeline": "Midjourney 生成极特写与超远景基础图；视频模型处理图生视频（缓慢推镜与静止）；后期软件合成闪电特效、光晕及剪辑。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "设定角色、场景、特效颜色及巨型召唤物设定。",
+  "生成两张核心图像：角色半身施法图、角色极小且背后有巨型实体的全景图。",
+  "用视频工具使图1执行缓慢推镜头至眼部特写。",
+  "用视频工具使图2保持运镜静止，但加入向外爆发的冲击动态。",
+  "在剪辑中将图1推至极致时硬切图2。",
+  "后期叠加放射状闪电特效与重低音音效增强爆发力。"
+ ],
+ "skill_draft": {
+  "name": "scale-contrast-power-reveal",
+  "description": "渲染角色力量觉醒的视觉组合技：长推镜头至面部特写积聚能量，随后极速切至超远景展示巨型特效实体与冲击波。适用于超能力觉醒或神明降临场景。",
+  "when_to_use": [
+   "需要表现角色力量大爆发",
+   "展示巨型召唤物或法相",
+   "营造强烈的视觉压迫与比例反差"
+  ],
+  "inputs": [
+   "character_description",
+   "environment",
+   "vfx_color",
+   "giant_entity_description",
+   "attack_type"
+  ],
+  "workflow": [
+   "生成推镜头起手式：角色在环境中施法，镜头缓慢推至眼部特写，增加局部发光。",
+   "生成全景揭示：极大视角切入，展示角色背后的巨型能量实体，确立比例反差。",
+   "生成动作收尾：巨型实体或角色释放放射状AOE技能，击退杂兵。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "energy_buildup",
+    "template": "Medium shot to extreme close up. {character_description} standing in {environment}. Glowing {vfx_color} magical energy building up on their face. Slow camera push in to extreme close up of their glowing eyes. Epic."
+   },
+   {
+    "name": "scale_reveal",
+    "template": "Extreme wide shot. {character_description} standing tiny in the center of {environment}. Behind them, a massive glowing translucent {giant_entity_description} made of {vfx_color} light. Epic scale."
+   },
+   {
+    "name": "action_payoff",
+    "template": "Extreme wide shot. Massive {vfx_color} {attack_type} explosion radiating from {character_description} in {environment}. Enemies are blown away by the shockwave. A giant glowing {giant_entity_description} looms behind."
+   }
+  ],
+  "qa_checklist": [
+   "镜头1是否成功推至极度特写",
+   "镜头2是否呈现了人小景大的极致比例反差",
+   "特效爆发是否具备向外辐射的动态"
+  ],
+  "pitfalls": [
+   "推镜头过快导致情绪铺垫不足",
+   "远景中角色占比过大，丧失巨型实体的压迫感",
+   "后期特效过于杂乱遮挡主体剪影"
+  ]
+ },
+ "uncertainties": [
+  "原视频是纯AI直接生成还是使用了大量后期AE合成发光与闪电特效",
+  "音频的具体设计细节"
+ ]
+}

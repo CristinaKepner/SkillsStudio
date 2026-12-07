@@ -1,0 +1,105 @@
+{
+ "title": "悬浮UI动效工作流展示",
+ "one_line": "通过带有科技感的悬浮UI动效和打字机效果，直观且平滑地演示AI生图的前后对比与操作过程。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 5,
+  "shot_count": 1,
+  "pace": "极缓"
+ },
+ "hook": "深邃背景中浮现出带有霓虹绿高光的生成器UI面板，瞬间确立科技教程基调。",
+ "structure": [
+  "原图UI展示",
+  "模拟打字输入新提示词",
+  "无缝淡入新图结果"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 33.2,
+   "end_s": 38.2,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "UI卡片悬浮于画面中央，旧图片框清空，下方输入框模拟打字动画输入新提示词，随后新图片在原框内淡入。底部有粗体字幕随语音逐字高亮。",
+   "lighting": "UI界面自发光，背景为带有微小粒子的暗色空间。",
+   "transition_in": "open",
+   "purpose": "将抽象的AI生图过程具象化为易懂的UI交互动画。",
+   "reconstruction_prompt": "UI mockup of an AI image generation app, dark mode with neon green accents, floating in a dark ethereal background with subtle dust particles, 3D perspective."
+  }
+ ],
+ "style": {
+  "palette": "深灰/黑色为主，霓虹绿（#CCFF00）作为强烈的强调色。",
+  "lighting": "暗调环境，界面元素自带柔和荧光。",
+  "lens_and_texture": "干净锐利的矢量UI图形，配以背景轻微的噪点与粒子质感。",
+  "graphics_and_text": "拟物化UI面板居中；底部带有大字号动态跟随高亮字幕。"
+ },
+ "sound_guess": "清晰的英语男声解说，可能伴有轻微的键盘打字音效和UI交互的‘滴’声。",
+ "techniques": [
+  {
+   "name": "拟物UI工作流包装",
+   "how": "1. 在Figma等软件设计深色模式的AI工具UI外壳。2. 将前后两张图片素材嵌入UI的图片展示区。3. 在AE中将UI图层开启3D，添加缓慢的位移模拟悬浮。4. 对提示词文本使用‘打字机’预设，同时用透明度关键帧实现旧图到新图的淡入淡出。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Figma",
+   "After Effects",
+   "CapCut"
+  ],
+  "pipeline": "先生成所需的源图片和目标图片 -> 在设计软件中绘制UI界面拆分图层 -> 导入动效软件制作悬浮、打字和图片切换动画 -> 剪辑软件添加配音与高亮字幕。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "准备教学需要的原图和修改后的对比图。",
+  "提取用于改变画面的关键提示词。",
+  "制作或套用一个具有科技感的UI卡片模板，包含图片区和文本框。",
+  "在后期软件中合成，让提示词随解说逐字显现，同时触发图片切换。",
+  "添加背景氛围音和逐字高亮字幕强化观感。"
+ ],
+ "skill_draft": {
+  "name": "floating-ui-workflow-explainer",
+  "description": "构建带有3D悬浮感的科技风UI面板动画，通过模拟真实软件交互（如打字输入、进度加载）来直观讲解AI工具的使用原理和前后对比。",
+  "when_to_use": [
+   "科普AI工具操作步骤",
+   "展示提示词对画面的具体影响",
+   "需要将枯燥的图文教程视频化包装时"
+  ],
+  "inputs": [
+   "原图素材",
+   "结果图素材",
+   "核心提示词文本",
+   "解说音频"
+  ],
+  "workflow": [
+   "搭建深色带微粒的质感背景。",
+   "导入预设好的UI面板分层素材。",
+   "对齐音频，制作提示词框的打字机动画。",
+   "打字完成后，在UI图片区使用淡入或扫光特效切换至结果图。",
+   "为整体面板添加轻微的缩放或位置漂移，增加动态感。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "科技感背景素材",
+    "template": "Dark ethereal background space with floating glowing dust particles, deep depth of field, 8k resolution."
+   }
+  ],
+  "qa_checklist": [
+   "UI界面文字是否在手机端清晰可读",
+   "打字动画的节奏是否与解说语速匹配",
+   "整体配色是否保持深色与单一高亮色的对比"
+  ],
+  "pitfalls": [
+   "UI面板包含过多无用按钮导致视觉失焦",
+   "动画速度过快，观众来不及阅读提示词内容"
+  ]
+ },
+ "uncertainties": [
+  "UI界面的确切制作软件（网页原型录屏还是纯后期合成）",
+  "是否使用了特定的插件生成背景粒子"
+ ]
+}

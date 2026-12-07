@@ -1,0 +1,5 @@
+{
+ "base_footage_generation": "Vertical {shot_size} of {subject} positioned in the {placement} of the frame. The {negative_space_area} of the frame is empty negative space featuring {background_texture} for graphics overlay. Realistic lighting.",
+ "doodle_overlay_style": "Rough, jittery, pure white hand-drawn style outline of {concept}, stop-motion sketch animation feel, transparent background.",
+ "collage_cutout_style": "Square flat graphic of {item}, strictly monochromatic in {color} palette, sharp edges, no shadows, paper cutout style."
+}

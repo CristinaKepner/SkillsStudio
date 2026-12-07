@@ -1,0 +1,203 @@
+{
+ "title": "动态排版与画中画B-roll剪辑法",
+ "one_line": "通过侧光口播、动态排版字幕与带白边的快速B-roll闪现，保持高信息密度与视觉吸引力。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 14.4,
+  "shot_count": 7,
+  "pace": "快节奏，约29剪切/分钟"
+ },
+ "hook": "暗调背景下的人物侧光口播，配合随语音跳跃放大的中心字幕，瞬间抓住注意力。",
+ "structure": [
+  "痛点陈述 (口播+动态字幕)",
+  "论点过渡 (纯色数字卡片)",
+  "快速论证 (画中画B-roll+单字字幕)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 8.72,
+   "end_s": 15.76,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子面对镜头讲述，屏幕中央随语音依次弹出单词，关键词标红或放大。",
+   "lighting": "强侧光(Key light)，背景纯黑，高对比度。",
+   "transition_in": "open",
+   "purpose": "建立语境并陈述核心痛点。",
+   "reconstruction_prompt": "Medium close up of a man talking to camera, strong side lighting, deep black background, cinematic contrast."
+  },
+  {
+   "idx": 2,
+   "start_s": 20.6,
+   "end_s": 22,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "显示剪辑软件的双显示器工作台，画面居中，带有粗白边框，叠加单词'content'。",
+   "lighting": "屏幕发光与环境暗光。",
+   "transition_in": "cut",
+   "purpose": "视觉化展示工作场景。",
+   "reconstruction_prompt": "Close up of dual computer monitors showing video editing software in a dark room, glowing screens."
+  },
+  {
+   "idx": 3,
+   "start_s": 22,
+   "end_s": 24.44,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子在办公室内讲述，叠加单词'even'。",
+   "lighting": "柔和的主光，背景有屏幕补光。",
+   "transition_in": "cut",
+   "purpose": "延续叙事，场景切换防视觉疲劳。",
+   "reconstruction_prompt": "Medium close up of a man talking to camera in a home office setting, soft lighting, monitors in background."
+  },
+  {
+   "idx": 4,
+   "start_s": 24.44,
+   "end_s": 25.24,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "纯蓝色背景，中心显示大号数字'no. 2'。",
+   "lighting": "平面的图形纯色。",
+   "transition_in": "cut",
+   "purpose": "结构化叙事，提示新要点。",
+   "reconstruction_prompt": "Solid bright blue background."
+  },
+  {
+   "idx": 5,
+   "start_s": 25.24,
+   "end_s": 26.4,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "屏幕上的视频文件列表，带有粗白边框，叠加单词'your'。",
+   "lighting": "屏幕光。",
+   "transition_in": "cut",
+   "purpose": "快速B-roll维持节奏。",
+   "reconstruction_prompt": "Extreme close up of a computer screen showing a list of MP4 video files."
+  },
+  {
+   "idx": 6,
+   "start_s": 26.4,
+   "end_s": 27.12,
+   "shot_size": "MS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "男子坐在相机和柔光箱前录制的背影，带有粗白边框，叠加单词'start'。",
+   "lighting": "室内自然光与设备灯光。",
+   "transition_in": "cut",
+   "purpose": "展示幕后制作过程。",
+   "reconstruction_prompt": "Over the shoulder shot of a man sitting in front of a camera on a tripod and a large softbox light in a room."
+  },
+  {
+   "idx": 7,
+   "start_s": 27.12,
+   "end_s": 27.96,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "相机监视器屏幕特写，显示正在录制的男子，带有粗白边框，叠加单词'result.'。",
+   "lighting": "屏幕发光。",
+   "transition_in": "cut",
+   "purpose": "展示最终结果，闭环叙事。",
+   "reconstruction_prompt": "Close up of a camera monitor displaying a man talking, dark background surrounding the camera."
+  }
+ ],
+ "style": {
+  "palette": "主画面黑白灰暗调，转场卡片使用高饱和蓝，强调文字使用亮红。",
+  "lighting": "主口播采用强烈的单侧光（类似伦勃朗光）搭配全黑背景；B-roll多为屏幕光或自然光。",
+  "lens_and_texture": "清晰锐利的数字影像，B-roll通过添加纯白背景形成画中画（拍立得相纸）质感。",
+  "graphics_and_text": "粗体无衬线与优雅衬线体混搭，居中对齐，随语音逐字跳出，核心词放大或变色。"
+ },
+ "sound_guess": "清晰的男声旁白，推测配有轻微的UI音效（如pop或whoosh）以配合字幕弹出。",
+ "techniques": [
+  {
+   "name": "动态逐字排版 (Kinetic Typography)",
+   "how": "提取口播音频文案，使用剪辑软件的自动字幕功能，设置为单字或短语居中弹出。将表达情绪或重点的词汇单独调整字号（放大）和颜色（如红色）。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "带边框画中画B-roll (Bordered B-roll Flash)",
+   "how": "将补充说明的B-roll素材缩放至屏幕的70-80%，底层添加纯白色背景图层形成边框。将片段裁剪至0.5-1.5秒，紧密贴合单个单词的发音节奏插入。",
+   "evidence_shots": [
+    2,
+    5,
+    6,
+    7
+   ],
+   "transferable": true
+  },
+  {
+   "name": "高对比纯色卡片转场 (Solid Card Transition)",
+   "how": "在论点切换时，插入0.5-1秒的高饱和度纯色背景（如克莱因蓝），配合巨大的序号或引导词，形成强烈的视觉断点。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "CapCut",
+   "Premiere Pro"
+  ],
+  "pipeline": "实拍口播与B-roll -> 粗剪并去除停顿 -> 识别语音生成动态字幕 -> 调整字幕排版与颜色 -> 将B-roll素材制作成画中画并对齐字幕插入 -> 添加转场卡片",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "在全黑背景下使用单侧主光录制口播视频。",
+  "收集与内容相关的B-roll素材（屏幕录制、工作场景等）。",
+  "精剪口播音频，保持紧凑节奏。",
+  "添加居中动态字幕，对关键词进行放大和变色处理。",
+  "在需要视觉刺激的节点，将B-roll素材缩小并垫上白底，以快剪形式插入。",
+  "在段落之间插入纯色背景加文字的卡片作为过渡。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-typography-cutaways",
+  "description": "为口播视频添加居中动态逐字字幕，并在关键节点插入带白色边框的快节奏B-roll闪现，以极高信息密度吸引观众。",
+  "when_to_use": [
+   "制作硬核知识分享或观点输出视频",
+   "需要提升观众停留时间与完播率",
+   "口播画面单一，需要视觉辅助刺激"
+  ],
+  "inputs": [
+   "主口播视频及音频",
+   "补充说明的B-roll视频或图片",
+   "品牌主题色或强调色"
+  ],
+  "workflow": [
+   "识别口播音频，生成居中对齐的单字/短语字幕序列。",
+   "定位文案中的重音与核心词，应用强调色并放大字号。",
+   "挑选与核心词对应的B-roll素材，缩放至80%，底层添加纯白背景框。",
+   "将画中画B-roll裁剪至0.5-1.5秒，精准对齐该核心词的发音时间插入轨道。",
+   "在内容模块切换处，插入1秒时长的纯主题色背景卡片及序号文字。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "b-roll_visuals",
+    "template": "Cinematic close-up of {subject_matter}, suitable for a quick cutaway, clean composition, high definition."
+   }
+  ],
+  "qa_checklist": [
+   "字幕弹出是否与语音节奏完美咬合？",
+   "画中画B-roll是否留有明显的白色边框？",
+   "B-roll闪现时间是否控制在1.5秒以内避免拖沓？",
+   "关键词是否获得了充分的视觉强调？"
+  ],
+  "pitfalls": [
+   "字幕动画过于花哨导致阅读困难。",
+   "B-roll插入时机不对，破坏了原有的语音节奏。",
+   "口播背景杂乱，削弱了侧光的高级感与字幕的清晰度。"
+  ]
+ },
+ "uncertainties": [
+  "具体的字幕动画预设来自哪个特定剪辑软件（CapCut的预设概率大）。",
+  "是否使用了细微的SFX（音效）来增强字幕的打击感，因原始音频未提供音量细节无法确诊。"
+ ]
+}

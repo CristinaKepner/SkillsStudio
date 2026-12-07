@@ -1,0 +1,55 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "action-speed-ramp-montage",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:21:08.909Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "复古科幻近身肉搏：慢动作打击与音画对位剪辑",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "动漫角色高燃动作对决",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "双色能量兵器对撞：高速对打剪辑模板",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "AI动作电影感近身格斗运镜与剪辑",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "武侠水墨升格战：快慢交替的多角度打戏",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "AI 赛车张力混剪技法",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "拟人动物史诗冒险：疑虑→利落动作→力量悬殊的受击反馈",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "废墟天台双人近身搏击",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "本版本通过分析 8 个涉及复古科幻、国风武侠、动漫以及电影级近身肉搏的高分参考卡片，抽象出了跨题材通用的“动作拆解与速度斜坡”技法。重点吸取了用户反馈中对于“打击感”和“规避 AI 全身崩坏”的需求，将原本依赖 AI 自身动作生成的管线，转化为利用局部特写、尺度跳切（Jump Cuts）、命中粒子遮挡与后期速度斜坡（Speed Ramp）的工业化视听拆解方案。将打斗抽象为通用的“蓄力—爆发—反馈”节拍表，不仅大幅降低了 AI 视频的废片率，更提升了最终成片的物理冲击力与视听张力。",
+ "files": [
+  "SKILL.md",
+  "templates/prompts.json",
+  "references/technique.md"
+ ]
+}

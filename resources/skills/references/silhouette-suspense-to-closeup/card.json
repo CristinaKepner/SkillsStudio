@@ -1,0 +1,130 @@
+{
+ "title": "剪影悬念与情绪特写转场",
+ "one_line": "通过长镜头的深景深剪影逼近营造悬念，随后突切至强情绪特写释放张力。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 15.08,
+  "shot_count": 2,
+  "pace": "极慢，长时间悬念铺垫后突切，约4剪/分钟"
+ },
+ "hook": "过肩视角展示破败环境，镜头缓慢向远处神秘剪影推进，快速建立紧张感。",
+ "structure": [
+  "悬念铺垫 (深景深缓慢推进)",
+  "高潮释放 (突切面部特写)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 13.08,
+   "shot_size": "OTS",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "镜头越过前景角色肩膀，缓慢向通道深处站立的神秘剪影逼近。",
+   "lighting": "霓虹背光，高对比度冷色调，暗部偏蓝紫。",
+   "transition_in": "open",
+   "purpose": "建立空间关系与神秘悬念，拉长心理时间。",
+   "reconstruction_prompt": "Retro anime style, over-the-shoulder shot, foreground character looking down a dark corridor, silhouette of a mysterious person in the background distance, abandoned room, neon purple and teal lighting, high contrast, cinematic, slowly pushing in."
+  },
+  {
+   "idx": 2,
+   "start_s": 13.08,
+   "end_s": 15.08,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "角色面部特写，雨水/汗水滑落，表情紧张愤怒，微微喘息。",
+   "lighting": "霓虹光斑，冷色调，面部均匀打光。",
+   "transition_in": "cut",
+   "purpose": "释放积攒的紧张情绪，给出强烈的视觉与心理冲击。",
+   "reconstruction_prompt": "Retro anime style, close-up of a woman's face, intense angry expression, sweating, rain drops, wet hair, neon lights in background, high detail."
+  }
+ ],
+ "style": {
+  "palette": "紫/蓝冷色调搭配局部霓虹粉光",
+  "lighting": "高对比度背光，赛博朋克霓虹光感",
+  "lens_and_texture": "90年代复古赛璐璐动画风格，轻微噪点与做旧",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "推测无原声。适合低沉环境音（水滴、电流），切特写时加入重音或雷声。",
+ "techniques": [
+  {
+   "name": "深景深剪影悬念",
+   "how": "利用过肩镜头建立前后景纵深。前景清晰，背景人物处理为逆光剪影。配合缓慢向前的推镜头，制造压抑与未知感。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "节奏突变释放情绪",
+   "how": "将悬念镜头拉长至10秒以上，不展示结果，直接硬切至角色的面部大特写反应，形成节奏反差。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2 / Kling"
+  ],
+  "pipeline": "先生成复古动漫风格的起止关键帧，图生视频控制缓慢推进与面部微表情，最后剪辑拼接。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "构思场景：设定一个带有纵深的幽暗环境（如走廊、窄巷）。",
+  "生成图1：过肩视角，前景角色背影，背景深处为逆光剪影。",
+  "生成图2：同风格前景角色的面部大特写，带有强烈情绪（愤怒/惊恐）。",
+  "视频生成：对图1应用持续的缓慢向前推进运镜；对图2应用面部微表情控制（喘息/流汗）。",
+  "剪辑：图1保留足够长度（约10秒）积累悬念，随后硬切至图2特写结束。"
+ ],
+ "skill_draft": {
+  "name": "silhouette-suspense-to-closeup",
+  "description": "生成一段通过长镜头缓慢推向背景剪影营造悬念，随后突切至角色情绪特写的视频。适用于表现惊悚、对峙或剧情转折。",
+  "when_to_use": [
+   "需要制造紧张悬念",
+   "角色面对未知威胁",
+   "悬疑惊悚氛围"
+  ],
+  "inputs": [
+   "场景设定",
+   "前景角色描述",
+   "情绪状态"
+  ],
+  "workflow": [
+   "生成带有纵深感的过肩剪影图片。",
+   "生成同角色的强烈情绪特写图片。",
+   "将图1转换为缓慢推进的长镜头视频。",
+   "将图2转换为微动态表情视频。",
+   "剪辑拼接，长镜头铺垫后硬切特写。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "深景深过肩镜头",
+    "template": "Retro anime style, over the shoulder shot of {foreground_character} looking at a dark silhouette of a person in the distance, {setting}, cinematic lighting, neon colors, mysterious atmosphere."
+   },
+   {
+    "name": "情绪特写",
+    "template": "Retro anime style, extreme close-up of {foreground_character}'s face, {emotion} expression, {environmental_details}, detailed eyes, cinematic lighting."
+   }
+  ],
+  "qa_checklist": [
+   "图1是否有明显的前景和背景剪影层次？",
+   "视频1是否有平滑且极慢的向前推进运镜？",
+   "图2是否能清晰传达设定的情绪？",
+   "剪辑节奏是否为长铺垫接短促高潮？"
+  ],
+  "pitfalls": [
+   "背景剪影过亮导致失去神秘感。",
+   "长镜头时间不足，无法积累足够的心理张力。",
+   "两镜头的画风或光影质感脱节。"
+  ]
+ },
+ "uncertainties": [
+  "原视频使用的具体图生视频模型未知，不同模型对动画风格的推镜头稳定性差异较大。",
+  "是否有特定音效配合剪辑点未知。"
+ ]
+}

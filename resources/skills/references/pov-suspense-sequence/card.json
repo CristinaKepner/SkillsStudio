@@ -1,0 +1,168 @@
+{
+ "title": "视线匹配与主观视点悬疑剪辑",
+ "one_line": "通过“人物注视-主观视点-躲避反打”的经典视线匹配，利用百叶窗作为视觉媒介，营造强烈的悬疑与紧张感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 8,
+  "shot_count": 4,
+  "pace": "紧凑悬疑，约30剪/分钟"
+ },
+ "hook": "女人神色慌张地走向窗户并透过百叶窗向外窥视，迅速建立悬念。",
+ "structure": [
+  "起因（走向窗户）",
+  "注视（特写观察）",
+  "威胁（主观视角看到驶来的车）",
+  "反应（惊慌躲避）"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 0.82,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女人在昏暗房间内拿起桌上的钥匙，转身走向窗户。",
+   "lighting": "低调照明，冷色环境光与窗外霓虹灯对比",
+   "transition_in": "open",
+   "purpose": "交代环境与人物动作，引导视线。",
+   "reconstruction_prompt": "Medium shot, a woman in a dark motel room grabbing keys from a desk, turning towards a window with blinds, cinematic lighting, neon light from outside."
+  },
+  {
+   "idx": 2,
+   "start_s": 0.82,
+   "end_s": 2.4,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女人透过百叶窗向外看，神情紧张恐惧。",
+   "lighting": "面部受窗外光源照亮，高对比度",
+   "transition_in": "cut",
+   "purpose": "展现人物情绪，为接下来的主观镜头做铺垫。",
+   "reconstruction_prompt": "Close up of a woman's face looking through window blinds, fearful expression, neon light reflecting on her face, dark room, cinematic."
+  },
+  {
+   "idx": 3,
+   "start_s": 2.4,
+   "end_s": 3.45,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "主观视角：透过百叶窗看到一辆打着远光灯的汽车在黑暗的停车场驶来。",
+   "lighting": "极暗环境，刺眼的车头灯",
+   "transition_in": "cut",
+   "purpose": "揭示威胁来源，增强代入感。",
+   "reconstruction_prompt": "POV shot looking through window blinds, a car with bright headlights approaching in a dark parking lot at night, suspenseful atmosphere."
+  },
+  {
+   "idx": 4,
+   "start_s": 3.45,
+   "end_s": 8,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女人惊恐地从窗边后退，将背贴在墙上躲避。",
+   "lighting": "低调照明，人物退入阴影中",
+   "transition_in": "cut",
+   "purpose": "展示人物对威胁的反应，推高紧张情绪。",
+   "reconstruction_prompt": "Medium shot, a woman backing away from a window in fear, hiding by pressing her back against the wall in a dark room, dramatic shadows."
+  }
+ ],
+ "style": {
+  "palette": "冷色调为主，蓝绿色与霓虹粉红形成对比",
+  "lighting": "低调照明（Low-key），高对比度，局部霓虹光源",
+  "lens_and_texture": "电影感，轻微噪点，浅景深",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "推测原片若有声音，应为低频悬疑环境音、汽车引擎声及急促的呼吸声。",
+ "techniques": [
+  {
+   "name": "视线匹配与主观视点 (Eyeline Match & POV)",
+   "how": "1. 拍摄人物看向某处的特写；2. 剪入人物所看事物的主观镜头，保留相同的前景遮挡物（如百叶窗）；3. 切回人物对该事物的反应。",
+   "evidence_shots": [
+    2,
+    3,
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "前景遮挡营造窥视感",
+   "how": "在人物特写和主观镜头中，均加入百叶窗、门缝等前景遮挡物，限制视野，增加心理压迫感。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2",
+   "Pika"
+  ],
+  "pipeline": "Midjourney生成风格一致的关键帧 -> 图生视频工具（如Runway/Pika）添加局部动态 -> 剪辑软件完成视线匹配剪辑",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "构思悬疑场景、威胁来源及前景遮挡物",
+  "生成人物走向观察点的起幅镜头",
+  "生成人物透过遮挡物观察的特写镜头",
+  "生成带有相同遮挡物的主观视角威胁逼近镜头",
+  "生成人物做出惊恐反应并躲避的镜头",
+  "按“动作-注视-主观-反应”的逻辑进行剪辑"
+ ],
+ "skill_draft": {
+  "name": "pov-suspense-sequence",
+  "description": "生成一段包含‘观察-主观视点-反应’的悬疑视频片段，适用于制造紧张感、展示角色面临未知威胁的场景。",
+  "when_to_use": [
+   "需要制造悬疑与紧张感",
+   "表现角色被追踪或偷窥",
+   "展示危险逼近的过程"
+  ],
+  "inputs": [
+   "角色描述",
+   "场景描述",
+   "威胁事物描述",
+   "前景遮挡物（如百叶窗、门缝、树丛）"
+  ],
+  "workflow": [
+   "生成角色在{场景}中准备观察的镜头。",
+   "生成带有{前景遮挡物}的角色面部特写，表现紧张情绪。",
+   "生成带有相同{前景遮挡物}的POV镜头，展示{威胁事物}逼近。",
+   "生成角色惊恐躲避的反应镜头。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "Shot 1: Action",
+    "template": "Medium shot, {character} in {setting}, moving towards {cover_object}, cinematic lighting, dark and suspenseful atmosphere."
+   },
+   {
+    "name": "Shot 2: Look",
+    "template": "Close up of {character}'s face looking through {cover_object}, fearful expression, dramatic lighting reflecting on face, cinematic."
+   },
+   {
+    "name": "Shot 3: POV",
+    "template": "POV shot looking through {cover_object}, {threat} approaching in the distance, dark {setting}, suspenseful, high contrast."
+   },
+   {
+    "name": "Shot 4: Reaction",
+    "template": "Medium shot, {character} backing away from {cover_object} in fear, hiding, {setting}, dramatic shadows, cinematic."
+   }
+  ],
+  "qa_checklist": [
+   "特写镜头和POV镜头是否共用相同的前景遮挡物",
+   "POV镜头的视线方向与光影是否与特写镜头匹配",
+   "角色的情绪变化是否连贯合理"
+  ],
+  "pitfalls": [
+   "POV镜头缺乏前景遮挡，导致主观代入感减弱",
+   "四个镜头的光影风格不统一，破坏场景连贯性"
+  ]
+ },
+ "uncertainties": [
+  "具体的图生视频模型及运动控制参数",
+  "原视频是否使用了局部重绘来保持百叶窗的一致性"
+ ]
+}

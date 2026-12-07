@@ -1,0 +1,265 @@
+{
+ "title": "商业演讲快剪蒙太奇",
+ "one_line": "通过高频多视角的场景快切与居中动态大字幕，将抽象的商业干货具象化并保持高吸引力。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 12.56,
+  "shot_count": 11,
+  "pace": "极快，约52次剪辑/分钟"
+ },
+ "hook": "开篇直接给出俯拍敲击键盘的代入感画面，配合居中大词建立专业紧凑的商业氛围。",
+ "structure": [
+  "工作状态引入",
+  "多场景视觉例证",
+  "彩色/黑白时空对比叙事"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 21.52,
+   "end_s": 23.88,
+   "shot_size": "WS",
+   "angle": "overhead",
+   "camera_move": "static",
+   "subject_action": "女子在木桌前用笔记本电脑打字并抬头。",
+   "lighting": "明亮的自然光，中等对比度",
+   "transition_in": "open",
+   "purpose": "建立专业专注的初始工作状态。",
+   "reconstruction_prompt": "Overhead shot of a woman typing on a laptop at a wooden desk, looking up, bright natural lighting, professional setting."
+  },
+  {
+   "idx": 2,
+   "start_s": 23.88,
+   "end_s": 25.28,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "展示社交媒体主页的UI界面。",
+   "lighting": "干净的纯白背景与屏幕发光",
+   "transition_in": "cut",
+   "purpose": "将“观众”或“流量”概念具象化。",
+   "reconstruction_prompt": "Clean UI screenshot mockup of an Instagram profile page, minimal white background, modern interface."
+  },
+  {
+   "idx": 3,
+   "start_s": 25.28,
+   "end_s": 26.72,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子侧面面对麦克风说话，屏幕显示视频会议。",
+   "lighting": "柔和室内光，背景有补光灯",
+   "transition_in": "cut",
+   "purpose": "展示线上沟通与播客录制场景。",
+   "reconstruction_prompt": "Side profile of a woman speaking into a podcast microphone at a desk, monitor showing a video call, professional ring light in background."
+  },
+  {
+   "idx": 4,
+   "start_s": 26.72,
+   "end_s": 28.16,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "相机监视器特写，画面中女子正举着手机自拍。",
+   "lighting": "屏幕高光，环境偏暗",
+   "transition_in": "cut",
+   "purpose": "呈现内容创作者的幕后视角。",
+   "reconstruction_prompt": "Close up of a camera field monitor on a desk, screen displaying a woman holding a phone recording herself, cinematic."
+  },
+  {
+   "idx": 5,
+   "start_s": 61.56,
+   "end_s": 62.24,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子站立并用手势进行演讲表达。",
+   "lighting": "暖色调影棚光，背景有窗影",
+   "transition_in": "cut",
+   "purpose": "建立演讲者的权威感与正式感。",
+   "reconstruction_prompt": "Medium shot of a woman gesturing as if presenting, plain background with warm window shadow lighting."
+  },
+  {
+   "idx": 6,
+   "start_s": 62.24,
+   "end_s": 63.48,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子在讲台上持麦克风走动，背后是幻灯片。",
+   "lighting": "明亮的会议室顶部打光",
+   "transition_in": "cut",
+   "purpose": "展示线下公共演讲的真实场景。",
+   "reconstruction_prompt": "Wide shot of a woman walking on a stage with a microphone, large presentation screen in the background, modern auditorium."
+  },
+  {
+   "idx": 7,
+   "start_s": 63.48,
+   "end_s": 64.68,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "handheld",
+   "subject_action": "女子穿梭在户外的侧面跟拍。",
+   "lighting": "清晰的户外阳光与蓝天",
+   "transition_in": "cut",
+   "purpose": "打破室内沉闷，引入生活化动态过渡。",
+   "reconstruction_prompt": "Tracking shot of a woman in a blazer walking outdoors, side profile, clear blue sky, natural sunlight."
+  },
+  {
+   "idx": 8,
+   "start_s": 64.68,
+   "end_s": 65.4,
+   "shot_size": "CU",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "过肩视角拍摄双手在笔记本上操作计划表。",
+   "lighting": "昏暗室内，屏幕背光",
+   "transition_in": "cut",
+   "purpose": "拉近距离，强调执行与细节。",
+   "reconstruction_prompt": "Over the shoulder shot of hands typing on a laptop showing a digital planner, dim cozy indoor lighting."
+  },
+  {
+   "idx": 9,
+   "start_s": 65.4,
+   "end_s": 66.08,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子与剧组人员在摄影机旁大笑。",
+   "lighting": "黑白滤镜，高对比度明亮影棚光",
+   "transition_in": "cut",
+   "purpose": "利用黑白画面闪回表现过往回忆或幕后故事。",
+   "reconstruction_prompt": "Black and white wide shot of a woman laughing with a film crew next to a tripod cinema camera in a bright studio."
+  },
+  {
+   "idx": 10,
+   "start_s": 66.08,
+   "end_s": 66.68,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子手持麦克风直视镜头讲话。",
+   "lighting": "黑白滤镜，柔和面部光",
+   "transition_in": "cut",
+   "purpose": "直面观众输出核心观点。",
+   "reconstruction_prompt": "Black and white close up of a woman speaking directly into a handheld microphone, soft lighting."
+  },
+  {
+   "idx": 11,
+   "start_s": 66.68,
+   "end_s": 67.48,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子坐在书桌前对着专业悬臂麦克风讲话。",
+   "lighting": "黑白滤镜，侧边窗户自然光",
+   "transition_in": "cut",
+   "purpose": "延续黑白风格，刻画深度访谈感。",
+   "reconstruction_prompt": "Black and white medium shot of a woman speaking at a desk with a podcast microphone, bookshelf in background."
+  }
+ ],
+ "style": {
+  "palette": "现代商务配色，穿插高对比度黑白画面。",
+  "lighting": "自然光与影棚光混合，整体通透锐利。",
+  "lens_and_texture": "清晰的数字高清电影质感，无明显噪点。",
+  "graphics_and_text": "居中的白色粗体无衬线大字，单词级别动态闪现。"
+ },
+ "sound_guess": "推测有极具节奏感的背景音乐、主讲人清晰自信的画外音，以及配合画面切换的轻微转场音效。",
+ "techniques": [
+  {
+   "name": "多场景视觉例证蒙太奇",
+   "how": "将核心演讲音频拆解，为每个概念设计具体的场景（如工作、开会、UI界面），通过1-2秒的快剪拼接。",
+   "evidence_shots": [
+    1,
+    2,
+    3,
+    4,
+    8
+   ],
+   "transferable": true
+  },
+  {
+   "name": "黑白时空对比法",
+   "how": "在后半段使用黑白画面展示“幕后”或“过去”，与彩色的“现在”形成视觉差异，丰富叙事层次。",
+   "evidence_shots": [
+    9,
+    10,
+    11
+   ],
+   "transferable": true
+  },
+  {
+   "name": "单词高频冲击字幕",
+   "how": "在画面正中心使用极大号粗体字，每次仅显示1-2个词，字随音出，强制吸引视觉焦点。",
+   "evidence_shots": [
+    1,
+    2,
+    3,
+    4,
+    9,
+    10
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney (生成高质量底图)",
+   "Runway Gen-2 / Pika (图生微动态视频)",
+   "剪映 / CapCut (智能字幕与卡点剪辑)"
+  ],
+  "pipeline": "AI生成多场景图片 -> 转为微动态视频 -> 导入剪辑软件排列节奏 -> 添加单字闪现实用字幕。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "录制或导入一段清晰、富有干货逻辑的演讲音频。",
+  "将音频文案按意群切分，提炼出关键名词/动词，规划出10个以上的对应视觉场景。",
+  "利用AI工具生成所需场景的高清动态视频素材，注意包含部分黑白风格素材以备高潮处使用。",
+  "在剪辑软件中将素材按平均1-2秒的长度对齐音频节奏快剪。",
+  "使用文本工具生成居中、超大号、无衬线的白色字幕，设置单次只显示1个词条并配合朗读节奏闪现。"
+ ],
+ "skill_draft": {
+  "name": "business-advice-montage",
+  "description": "生成快节奏的商业干货蒙太奇短片，通过多视角工作场景、UI界面和黑白幕后画面的快切，配合居中大字动态字幕，提升内容专业感。",
+  "when_to_use": [
+   "制作商业教育类短视频",
+   "包装个人IP演讲片段",
+   "需要视觉化枯燥的说理内容时"
+  ],
+  "inputs": [
+   "一段演讲音频或带节奏的文案",
+   "视频主角身份描述 (如: 独立开发者, 摄影师)"
+  ],
+  "workflow": [
+   "分析输入文案，提取用于生成画面的关键动作与场景词汇。",
+   "根据主角身份，生成对应的工作场景（彩色）和幕后/访谈场景（黑白）。",
+   "将静态场景转化为带有轻微运镜的短视频素材。",
+   "依照语音节奏进行高频剪辑，在屏幕正中央添加单次仅展示一两词的粗体动态字幕。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "彩色工作场景",
+    "template": "{shot_size} of a {subject} working on {task} in a {environment}, {lighting}, sharp focus, cinematic, modern."
+   },
+   {
+    "name": "黑白幕后场景",
+    "template": "Black and white {shot_size} of a {subject} {action}, {environment}, soft lighting, documentary style, realistic."
+   }
+  ],
+  "qa_checklist": [
+   "镜头切换频率是否达到每分钟40次以上?",
+   "是否有效穿插了至少3个完全不同的视角或场景?",
+   "中央字幕是否足够大且不会遮挡人物面部核心情绪?"
+  ],
+  "pitfalls": [
+   "画面过度静止导致像幻灯片播放",
+   "字幕字数太多导致观众来不及阅读",
+   "全程同一种色调导致后期视觉疲劳"
+  ]
+ },
+ "uncertainties": [
+  "不确定素材是纯实拍混剪还是AI生成",
+  "音频的具体文本内容及BGM风格",
+  "是否对UI界面进行了特殊后期合成"
+ ]
+}

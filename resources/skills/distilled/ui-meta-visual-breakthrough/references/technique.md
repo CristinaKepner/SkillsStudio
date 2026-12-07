@@ -1,0 +1,4 @@
+### Reference Techniques
+- **Prompt Reveal Transition & Endless Zoom**: Extracted from Ref 1, Ref 2, Ref 4. Uses UI panels as pre-transition overlays, utilizing motion blur and match cuts to transition seamlessly from a software interface into the generated reality.
+- **UI Physicality & Conflict**: Extracted from Ref 7. Turns error messages and system UI into 3D conceptual cages or physical elements interacting with the generated subjects.
+- **Fourth Wall & Screen-in-Screen Breaking**: Extracted from Ref 3, Ref 5, Ref 8, Ref 9. Employs extreme Z-axis motion (fish-eye approaches), physical screen recordings, or hand-drawn frames combined with shatter effects to create cross-dimensional illusions.

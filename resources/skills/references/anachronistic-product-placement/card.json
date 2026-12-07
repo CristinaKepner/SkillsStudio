@@ -1,0 +1,126 @@
+{
+ "title": "神仙反差萌产品植入",
+ "one_line": "将古典神话人物与现代快消品结合，利用庄重神态与现代物品的视觉冲突制造幽默感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 8.73,
+  "shot_count": 2,
+  "pace": "平缓流畅"
+ },
+ "hook": "月老一脸慈祥地端起一杯现代珍珠奶茶，瞬间打破神话的严肃感。",
+ "structure": [
+  "神仙特写",
+  "展示专属现代饮品",
+  "多角色场景过渡"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 15.27,
+   "end_s": 17.07,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "白须红袍的月老端坐，面前出现一杯珍珠奶茶。",
+   "lighting": "明亮、柔和的仙境漫反射光",
+   "transition_in": "open",
+   "purpose": "建立人物与产品的反差视觉基调。",
+   "reconstruction_prompt": "A cinematic medium close-up of an ancient Chinese deity with a white beard in a red robe, sitting in a misty heavenly palace, a plastic cup of boba milk tea in front of him, photorealistic, 8k."
+  },
+  {
+   "idx": 2,
+   "start_s": 17.07,
+   "end_s": 24,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "月老手中的奶茶杯发生变化，随后画面平滑过渡到嫦娥端着饮品，哪吒在背景中。",
+   "lighting": "明亮、柔和的仙境漫反射光",
+   "transition_in": "morph",
+   "purpose": "连续展示不同神仙与对应饮品的组合。",
+   "reconstruction_prompt": "A beautiful Chinese goddess in a flowing blue dress sitting in a misty heavenly palace, holding a modern plastic cup of iced tea, another deity in red armor in the background, ethereal lighting, 8k."
+  }
+ ],
+ "style": {
+  "palette": "神话仙境的白、金、蓝，对比奶茶杯的鲜艳红黄",
+  "lighting": "柔和的全局光照，带有梦幻的逆光轮廓",
+  "lens_and_texture": "中焦段，浅景深，高清晰度的CG质感",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "轻快幽默的国风配乐，配合吸管喝水的拟音与搞笑配音（推测）。",
+ "techniques": [
+  {
+   "name": "古今反差视觉绑定",
+   "how": "在AI生图阶段，强制将具有高度特征的古典人物与现代快消品写在同一Prompt中，要求人物保持原本的严肃或神圣姿态，仅通过物品产生违和感。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "平滑幻觉转场",
+   "how": "利用AI视频生成模型在较长生成时间下易发生的形态渐变（Morph）特性，或在剪辑中使用强叠化，将一个神仙的镜头无缝过渡到另一个。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney v6",
+   "Runway Gen-2",
+   "Kling"
+  ],
+  "pipeline": "Midjourney生成包含人物与产品的静态图 -> 导入图生视频模型添加云雾与微表情 -> 剪辑软件拼接转场",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "选取目标人物（历史/神话）与现代产品。",
+  "撰写生图提示词，强调人物的古典服饰、庄重神态以及现代产品的具体材质（如塑料杯、吸管）。",
+  "多次生成图像，挑选人物手部握持产品最自然的画面。",
+  "使用图生视频工具，添加轻微的镜头推拉或人物呼吸微动。",
+  "在剪辑软件中通过叠化或遮罩，将不同角色的片段串联。"
+ ],
+ "skill_draft": {
+  "name": "anachronistic-product-placement",
+  "description": "将历史或神话等严肃题材人物与现代快消品结合，利用古今元素的视觉冲撞与人物的一本正经制造幽默反差，适用于跨界营销与趣味短片。",
+  "when_to_use": [
+   "制作跨界联名广告",
+   "需要为产品注入趣味与病毒传播属性",
+   "设计脑洞大开的反差视觉"
+  ],
+  "inputs": [
+   "character (古典或严肃人物)",
+   "product (现代物品)",
+   "setting (环境场景)"
+  ],
+  "workflow": [
+   "提取角色核心视觉特征。",
+   "构建结合角色的反差提示词。",
+   "生成静态图像并筛选握持动作。",
+   "转化为动态视频，控制微小幅度。",
+   "组装片段，可添加幽默音效强化反差。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "character_product_shot",
+    "template": "A cinematic medium close-up of {character} wearing traditional intricate clothing, sitting solemnly in {setting}, holding a modern {product}, highly detailed, ethereal soft lighting, photorealistic, 8k."
+   }
+  ],
+  "qa_checklist": [
+   "人物的服饰与神态是否符合传统设定？",
+   "现代产品是否清晰且具有现代工业材质感？",
+   "握持物品的手部是否自然无畸形？"
+  ],
+  "pitfalls": [
+   "AI生成手部与复杂物品交互易出现畸形，需多次重绘手部。",
+   "人物表情若过于现代或夸张，会削弱反差带来的幽默感。"
+  ]
+ },
+ "uncertainties": [
+  "镜头2中杯子和人物的无缝渐变是模型自然生成的幻觉（Hallucination）还是后期使用了高级Morph特效。",
+  "原始音频是否包含特定的配音台词以强化KPI压力的叙事。"
+ ]
+}

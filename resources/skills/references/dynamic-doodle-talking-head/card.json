@@ -1,0 +1,186 @@
+{
+ "title": "手绘风动态涂鸦口播视频",
+ "one_line": "结合手绘线条与动态文字特效将抽象概念具象化，配合多变视角的实拍打造生动有趣的户外口播视频。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 18.88,
+  "shot_count": 6,
+  "pace": "节奏明快，通过高频的视觉特效变换和视点切换来保持观众的注意力。"
+ },
+ "hook": "以俯拍视角展示人物躺在草地上，画面中出现手绘线条连接四个点并浮现文字，迅速建立视觉新奇感。",
+ "structure": [
+  "俯拍引入概念",
+  "并列信息拆解与特效展现",
+  "场景切换与连线视觉强化",
+  "低视角仰拍总结与核心观点输出"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 16.5,
+   "end_s": 19.73,
+   "shot_size": "MS",
+   "angle": "overhead",
+   "camera_move": "static",
+   "subject_action": "人物躺在草地上对着镜头说话，画面中手绘白线连接四个圆圈，随后变幻成文字特效。",
+   "lighting": "柔和的户外自然光，肤色还原真实。",
+   "transition_in": "open",
+   "purpose": "以奇特的视角和动画特效吸引注意力，引入视频的核心主题。",
+   "reconstruction_prompt": "Overhead shot of a young curly-haired woman lying on green grass scattered with apples, looking up at the camera. Hand-drawn white animated doodle square graphics overlaid on the footage."
+  },
+  {
+   "idx": 2,
+   "start_s": 19.73,
+   "end_s": 23.4,
+   "shot_size": "MS",
+   "angle": "overhead",
+   "camera_move": "static",
+   "subject_action": "人物躺在草地上继续说话并用手势比划，四个带有手绘涂鸦边框的文本框依次弹出。",
+   "lighting": "柔和的户外自然光。",
+   "transition_in": "cut",
+   "purpose": "清晰地将抽象的概念拆解为四个并列的视觉模块，辅助观众理解。",
+   "reconstruction_prompt": "Overhead shot of a young curly-haired woman lying on green grass scattered with apples, gesturing with her hands. Four white hand-drawn doodle text boxes appear sequentially on the grass."
+  },
+  {
+   "idx": 3,
+   "start_s": 28,
+   "end_s": 31.93,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物盘腿坐在铺满苹果的庭院地面上说话，白色的手绘曲线将画面中的四个文本框串联起来。",
+   "lighting": "户外自然光，带有一定的黄昏氛围。",
+   "transition_in": "cut",
+   "purpose": "切换场景缓解视觉疲劳，利用连线特效展示概念之间的关联性。",
+   "reconstruction_prompt": "Wide shot of a woman sitting cross-legged on a patio covered in apples with a wooden fence in the background. Wobbly hand-drawn white lines connect floating text bubbles around her."
+  },
+  {
+   "idx": 4,
+   "start_s": 31.93,
+   "end_s": 32.4,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物随手抛接一个苹果。",
+   "lighting": "户外自然光。",
+   "transition_in": "cut",
+   "purpose": "插入短暂的动作空镜，调节口播的节奏。",
+   "reconstruction_prompt": "Wide shot of a woman sitting cross-legged on an apple-covered patio, tossing a green apple slightly in the air."
+  },
+  {
+   "idx": 5,
+   "start_s": 32.4,
+   "end_s": 35.47,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物坐在地上讲述，画面中以人物为中心向外辐射出手绘的同心波纹特效。",
+   "lighting": "户外自然光。",
+   "transition_in": "cut",
+   "purpose": "通过强烈的辐射波纹视觉特效，强调当前话语的力量感或重要性。",
+   "reconstruction_prompt": "Wide shot of a woman sitting cross-legged on an apple-covered patio talking. Animated hand-drawn white concentric wavy circles radiate outward from her body."
+  },
+  {
+   "idx": 6,
+   "start_s": 45.27,
+   "end_s": 49.78,
+   "shot_size": "MCU",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "人物低头直视镜头说话并整理头发，深红色的粗体字幕在画面上方逐字闪现。",
+   "lighting": "天空作为背景的高亮自然光，面部补光均匀。",
+   "transition_in": "cut",
+   "purpose": "极具压迫感和亲近感的视角，配合醒目的红色字体，输出最后的核心观点。",
+   "reconstruction_prompt": "Low angle worm's eye view of a curly-haired woman looking down directly into the camera lens, talking and touching her hair against a bright sky background. Bold red typography flashes word by word."
+  }
+ ],
+ "style": {
+  "palette": "自然绿、大地色系为主，配合画面末尾的深红色字体形成视觉反差。",
+  "lighting": "漫反射的户外自然光，整体氛围放松且清晰。",
+  "lens_and_texture": "清晰的高清数字视频质感，带有后期叠加的扁平化手绘涂鸦线条覆盖层。",
+  "graphics_and_text": "大量的白色手绘风涂鸦线条、手绘边框包裹的白色文字，以及结尾处的深红色粗体动态字幕。"
+ },
+ "sound_guess": "人物清晰的说话声（口播），可能伴随轻松的户外环境音（虫鸣鸟叫）或轻微的lo-fi背景音乐。手绘特效出现时可能有音效（如粉笔书写声、气泡音等）。（基于常规短视频手法推测）",
+ "techniques": [
+  {
+   "name": "手绘涂鸦特效具象化抽象信息",
+   "how": "1. 在剪辑软件（如CapCut或After Effects）中导入素材。2. 听译音频，找到需要列举并列概念的节点。3. 使用手绘风格的贴纸或蒙版画笔，添加带有边框的涂鸦文本框。4. 配合说话的节奏，添加进入动画（如弹出、书写），并在不同文本框之间绘制手绘风连线。",
+   "evidence_shots": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "transferable": true
+  },
+  {
+   "name": "多变视角的户外口播机位",
+   "how": "1. 寻找一个色彩丰富的户外场景并布置相关道具（如散落的水果）。2. 设置非常规机位：将摄像机悬挂或用支架固定在人物正上方拍摄仰卧俯拍；将摄像机放在人物脚边向上拍摄低视角仰拍。3. 将这些独特视角的素材与常规的平视全景素材穿插剪辑。",
+   "evidence_shots": [
+    1,
+    2,
+    3,
+    6
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "CapCut",
+   "Adobe After Effects"
+  ],
+  "pipeline": "相机实拍视频素材 -> 导入剪辑软件进行基础粗剪 -> 添加语音识别字幕并排版 -> 使用关键帧或特效模板添加手绘涂鸦动画与波纹 -> 调整颜色并导出。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "构思4个需要并列讲述的核心观点，撰写口播文案。",
+  "选取户外自然场景，准备与主题匹配的背景道具，分别拍摄俯拍（躺下）、平视（坐下）和仰拍（靠近镜头）的口播素材。",
+  "在剪辑软件中组接口播片段，确保音频流畅连贯无废话。",
+  "在关键节点添加手绘风的方框、线条和同心波纹特效，精确配合文案的节奏出现。",
+  "为结尾仰拍段落添加醒目的动态字幕（如红色粗体），并为涂鸦动画配上相应的音效以增强质感。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-doodle-talking-head",
+  "description": "为口播视频添加多视角的机位切换，并结合手绘风涂鸦线条与动态文字框，将抽象的步骤或要素具象化，增强视频表现力与趣味性。",
+  "when_to_use": [
+   "当用户需要讲解并列的几个概念或步骤时",
+   "当传统的口播视频显得枯燥，需要提升视觉留存时",
+   "创作户外生活方式类知识分享视频时"
+  ],
+  "inputs": [
+   "核心概念列表（如4个要素）",
+   "实拍口播素材（含俯拍、平视、仰拍视角）",
+   "口播音频与逐字稿"
+  ],
+  "workflow": [
+   "分析文案结构，标记出需要重点展示的并列概念或需要强调的关键词段落。",
+   "组接口播视频素材：引入概念时使用俯拍视角，阐述详细内容时使用平视镜头，最后总结时使用低视角仰拍。",
+   "在俯拍和平视画面中，使用剪辑工具添加手绘风格的涂鸦图形（如手绘方框、连接线、同心圆辐射波纹）。",
+   "将核心概念以文字形式嵌入手绘方框中，并配合说话节奏依次弹出显示。",
+   "在低视角仰拍的总结段落，使用强对比度颜色的动态粗体字幕在画面空白处依次闪现。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "Visual Effects Instructions",
+    "template": "Create an edit of a {subject_description} speaking to the camera from a {camera_angle}. Overlay animated hand-drawn white doodle graphics like {doodle_type} that surround the subject and contain text like '{key_concept}' timed with the audio."
+   }
+  ],
+  "qa_checklist": [
+   "特效是否具有真实的手绘涂鸦质感并带有轻微的动态抖动？",
+   "涂鸦框和连接线的出现时间是否与口播内容完美对齐？",
+   "是否包含了俯拍、平视、仰拍三种视角的切换以打破视觉单调？",
+   "视觉包装和文字是否没有遮挡人物主体的面部表情？"
+  ],
+  "pitfalls": [
+   "过度使用手绘特效导致画面杂乱无章",
+   "特效出现的时间点与音频节奏脱节",
+   "仰拍视角如果镜头焦段过广容易造成人脸严重畸变，需要控制好距离与角度"
+  ]
+ },
+ "uncertainties": [
+  "具体的录音设备（推测使用了隐藏麦克风或手机直录），无法确认音质情况。",
+  "手绘特效是手动在AE中逐帧绘制跟踪的，还是直接使用了现成的CapCut模板素材。",
+  "画面边缘出现的类似三脚架或固定夹具的物体是否是故意穿帮以增加真实感。"
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "title": "爆款教程：遮罩转场与分屏实操包装",
+ "one_line": "通过极具视觉冲击力的转场开篇，结合清晰的分屏实操演示与动态大字，打造高完播率教程。",
+ "format": {
+  "aspect": "4:3",
+  "duration_s": 12.81,
+  "shot_count": 6,
+  "pace": "快节奏，频繁的场景与排版切换，约每分钟17切"
+ },
+ "hook": "画面上半部分突现遮罩视频框，配合极大的动态无衬线文字，瞬间抓住观众眼球。",
+ "structure": [
+  "视觉冲击开场",
+  "口播引入主题",
+  "软件界面实操",
+  "效果预览与总结"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 2.7,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "pan",
+   "subject_action": "人物拿着相机走过城市斑马线，画面上方叠加了另一个视频的遮罩块，中心出现大号文字。",
+   "lighting": "自然日光",
+   "transition_in": "open",
+   "purpose": "利用视觉奇观和强烈的排版作为Hook吸引注意力。",
+   "reconstruction_prompt": "A person walking across a city crosswalk holding a camera, cinematic street photography, daylight, realistic."
+  },
+  {
+   "idx": 2,
+   "start_s": 2.7,
+   "end_s": 4.34,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "创作者坐在书桌前，手持微型麦克风对着镜头说话，两侧出现大号文字。",
+   "lighting": "室内暖色氛围光，暗调对比",
+   "transition_in": "cut",
+   "purpose": "建立人设，直接向观众介绍本期教程主题。",
+   "reconstruction_prompt": "A person sitting at a desk in a dimly lit room, talking to the camera, holding a small microphone, warm cinematic lighting."
+  },
+  {
+   "idx": 3,
+   "start_s": 4.34,
+   "end_s": 5.27,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "纯白背景上出现紫色加黑色的软件名称文字。",
+   "lighting": "无高光阴影的平面打光",
+   "transition_in": "cut",
+   "purpose": "作为章节标题卡，明确教程使用的软件。",
+   "reconstruction_prompt": "Minimalist white background with clean purple and black typography in the center."
+  },
+  {
+   "idx": 4,
+   "start_s": 16.72,
+   "end_s": 19.05,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "软件界面录屏，光标在效果面板中搜索特定转场。",
+   "lighting": "屏幕自发光",
+   "transition_in": "cut",
+   "purpose": "展示具体工具的位置，提供干货信息。",
+   "reconstruction_prompt": "Screen recording of a video editing software interface, dark mode UI, clear text."
+  },
+  {
+   "idx": 5,
+   "start_s": 19.05,
+   "end_s": 22.89,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "分屏布局，左侧为时间线操作，右侧为视频预览，光标拖拽效果，画面左下角依次闪现单字字幕。",
+   "lighting": "屏幕自发光",
+   "transition_in": "cut",
+   "purpose": "同时展示操作动作与最终视觉效果，提高教学效率。",
+   "reconstruction_prompt": "Split screen layout showing a video editing timeline on the left and video playback on the right, set against a minimalist desktop background."
+  },
+  {
+   "idx": 6,
+   "start_s": 22.89,
+   "end_s": 24.16,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "创作者继续对镜头讲话，画面中心出现大号总结性文字。",
+   "lighting": "室内暖色氛围光",
+   "transition_in": "cut",
+   "purpose": "完成知识点交付，引导互动。",
+   "reconstruction_prompt": "A person sitting at a desk in a dimly lit room, gesturing and talking to the camera, warm cinematic lighting."
+  }
+ ],
+ "style": {
+  "palette": "整体偏暗调，以暖棕色和屏幕幽蓝色为主，文字使用高对比度纯白。",
+  "lighting": "口播部分使用柔和的室内暖光，录屏部分为UI自发光。",
+  "lens_and_texture": "清晰锐利的数码质感，无明显噪点或滤镜。",
+  "graphics_and_text": "居中、极大字号的无衬线粗体动态字幕，跟随语音节奏高频切换。"
+ },
+ "sound_guess": "推测有节奏感强的电子鼓点BGM，清晰的人声旁白，以及鼠标点击或文字出现的WHOOSH音效。",
+ "techniques": [
+  {
+   "name": "动态大字排版法",
+   "how": "提炼解说词的核心关键词，使用大号无衬线粗体字，放置在画面视觉中心（或人物两侧），每1-2秒随语音节奏切换，保持视觉刺激。",
+   "evidence_shots": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "transferable": true
+  },
+  {
+   "name": "教程分屏展示法",
+   "how": "在剪辑软件中将背景设为一张干净的壁纸。将录屏素材裁剪或缩放为两部分：左侧保留时间线操作区，右侧保留监视器预览区。让观众直观看到操作与结果的对应。",
+   "evidence_shots": [
+    5
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Premiere Pro",
+   "CapCut (可能用于快速生成大字字幕)"
+  ],
+  "pipeline": "实拍口播与录屏导入剪辑软件 -> 粗剪卡点 -> 制作分屏画中画布局 -> 添加逐字/逐词大号动态字幕 -> 最终调色。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "构思教程知识点，拍摄一段有动感的B-roll作为视频开头。",
+  "在暖光环境下拍摄口播讲解片段。",
+  "录制软件内的实操过程（包含面板搜索、拖拽和预览）。",
+  "在剪辑软件中搭建分屏布局，裁切录屏画面。",
+  "根据配音节奏，在各镜头的核心位置添加极具视觉冲击力的大号粗体字幕。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-tutorial-packaging",
+  "description": "使用大号居中动态字幕和分屏UI布局来包装枯燥的软件教程，提升视频的视觉冲击力、节奏感和完播率。",
+  "when_to_use": [
+   "制作软件操作教程",
+   "需要提高口播类视频的视觉丰富度",
+   "枯燥知识点的快速交付"
+  ],
+  "inputs": [
+   "实拍口播视频素材",
+   "屏幕录制素材",
+   "旁白音频或文案"
+  ],
+  "workflow": [
+   "提取文案中的核心关键词（如动词、总结性名词）。",
+   "在口播画面中叠加极大字号的无衬线粗体文字，随语音节奏瞬间切入/切出。",
+   "将录屏画面拆分为操作区（左）和结果预览区（右），并排叠加在简洁的背景图上。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "talking_head_setup",
+    "template": "A {gender} sitting at a desk in a dimly lit {room_type}, talking directly to the camera, holding a microphone, moody warm cinematic lighting."
+   },
+   {
+    "name": "split_screen_background",
+    "template": "Minimalist desktop wallpaper in {color_theme} tones, clean and uncluttered, perfect for picture-in-picture overlay."
+   }
+  ],
+  "qa_checklist": [
+   "字幕字号是否足够大且对比度强烈？",
+   "字幕切换是否与语音重音完美对齐？",
+   "分屏布局中的UI文本是否依然清晰可读？"
+  ],
+  "pitfalls": [
+   "字幕停留时间过长导致拖沓",
+   "分屏时将录屏画面缩得太小，导致观众看不清操作细节",
+   "大字幕遮挡了演示中的关键画面"
+  ]
+ },
+ "uncertainties": [
+  "具体的背景音乐曲目及音效设计细节",
+  "第一镜中遮罩特效的具体图层混合模式",
+  "创作者使用的微型麦克风具体品牌型号"
+ ]
+}

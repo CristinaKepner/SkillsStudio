@@ -1,0 +1,123 @@
+{
+ "title": "怀旧物件形变蒙太奇",
+ "one_line": "通过高质感的微距特写与AI形变无缝转场，将不同的怀旧物件连接，营造沉浸式的意识流氛围。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 8.3,
+  "shot_count": 2,
+  "pace": "舒缓，7.93 cuts/min"
+ },
+ "hook": "两个孩童在复古建筑前奔跑，迅速将观众拉入纯真的童年回忆。",
+ "structure": [
+  "童年奔跑 (铺垫)",
+  "雨中递送 (发展)",
+  "书信书写 (形变转场)",
+  "茶杯特写 (情绪落点)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 1.07,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "pan",
+   "subject_action": "两个男孩在老房子前的草坪上牵手奔跑。",
+   "lighting": "阴天，柔和自然光",
+   "transition_in": "open",
+   "purpose": "设定年代背景与纯真基调。",
+   "reconstruction_prompt": "Wide shot, two young boys running hand in hand on a lawn in front of an old weathered house, overcast soft lighting, cinematic."
+  },
+  {
+   "idx": 2,
+   "start_s": 1.07,
+   "end_s": 8.3,
+   "shot_size": "CU",
+   "angle": "eye level to high",
+   "camera_move": "static with AI morph",
+   "subject_action": "画面从雨中手持玩偶，平滑形变为手持钢笔写信，最后形变为桌上的茶杯。",
+   "lighting": "暗调，侧逆光，高对比度",
+   "transition_in": "cut",
+   "purpose": "用象征性物件串联记忆，渲染怀旧与思念情绪。",
+   "reconstruction_prompt": "Extreme close up, continuous morphing sequence: hands holding a doll under dripping leaves smoothly morphs into hands writing a letter with a pen, then morphs into a teacup on a saucer. High texture, water droplets, moody cinematic lighting, macro."
+  }
+ ],
+ "style": {
+  "palette": "泥土色调，暗绿、棕色与暖黄交织",
+  "lighting": "阴雨天暗调，强调侧逆光与高光反射",
+  "lens_and_texture": "微距镜头，景深极浅，突出雨水、纸张与瓷器的质感",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "雨声环境音，纸笔摩擦声，舒缓复古的钢琴或弦乐背景乐（推测）。",
+ "techniques": [
+  {
+   "name": "AI物件形变长镜头",
+   "how": "利用视频生成工具的图生视频或提示词演变功能，在单次生成中输入多个主体的连续变化（如玩偶->写信->茶杯），或通过后期软件交叉溶解，形成无缝超现实转场。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "高质感微距特写",
+   "how": "在提示词中强调“Extreme close-up”、“macro photography”，并指定具有反光或纹理的材质（如水滴、纸张、陶瓷）结合侧逆光。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Seedance"
+  ],
+  "pipeline": "Midjourney生成关键帧 -> Seedance图生视频及形变生成 -> CapCut拼接调色与音效设计",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定主题与3-4个具备共同视觉元素的象征性物件",
+  "生成对应物件的高质感微距特写图片",
+  "使用视频大模型生成视频，利用文本提示词引导画面从图A向图B演变，或在后期叠化",
+  "在剪辑软件中拼接，添加动作匹配的拟音（如雨声、写字声）增强真实感"
+ ],
+ "skill_draft": {
+  "name": "object-morphing-montage",
+  "description": "创建通过AI形变无缝连接多个微距特写物件的长镜头，用于表达回忆、时间流逝或梦境。当用户要求“无缝转场”、“物品演变”或“怀旧蒙太奇”时触发。",
+  "when_to_use": [
+   "表现时间流逝",
+   "意识流或梦境叙事",
+   "展示系列相关的物件"
+  ],
+  "inputs": [
+   "主题氛围",
+   "起始物件",
+   "中间/结束物件"
+  ],
+  "workflow": [
+   "设计一组具有共同视觉元素（如水滴、特定光影）的物件序列",
+   "编写包含形变指令的视频生成提示词，强调微距和质感",
+   "生成带有极浅景深的高细节视频",
+   "后期连接并添加环境与动作音效"
+  ],
+  "prompt_templates": [
+   {
+    "name": "Morphing Transition",
+    "template": "Extreme close up, {mood} atmosphere, smooth morphing transition from {object_1} to {object_2}, macro photography, shallow depth of field, high texture, {lighting} lighting, cinematic."
+   }
+  ],
+  "qa_checklist": [
+   "物件是否发生平滑的形变转场？",
+   "镜头是否保持微距和浅景深？",
+   "光影与质感是否连贯统一？"
+  ],
+  "pitfalls": [
+   "形变过程过于突兀或产生崩坏的伪影",
+   "不同物件的色彩和光影差异过大，导致割裂感"
+  ]
+ },
+ "uncertainties": [
+  "确切的AI生成模型是原生支持长时形变，还是在后期软件中通过融图叠化实现",
+  "背景音乐的具体情感基调与配器"
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "title": "草地俯拍自白与动态涂鸦排版",
+ "one_line": "通过独特的草地俯拍视角和手绘风格动态排版，将口述内容转化为沉浸式视觉体验。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 14,
+  "shot_count": 3,
+  "pace": "节奏适中，主要依靠画面内丰富的文字和图形动画推动视觉变化。"
+ },
+ "hook": "独特的俯拍视角下人物直视镜头，配合首秒弹出的粗体文字，迅速抓住注意力。",
+ "structure": [
+  "俯拍自白钩子",
+  "抽象概念引入",
+  "核心要点拆解"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 7,
+   "shot_size": "MS",
+   "angle": "overhead",
+   "camera_move": "static",
+   "subject_action": "女子躺在草地上，拿手机对镜头说话并伴有手势，粗体单词随语音逐个弹出。",
+   "lighting": "柔和自然光，肤色还原良好。",
+   "transition_in": "open",
+   "purpose": "建立场景基调，用动态文字吸引注意力。",
+   "reconstruction_prompt": "Overhead top-down shot of a young woman with curly hair lying on green grass with fallen apples, wearing a dark shirt, holding a smartphone, talking to the camera. Natural cinematic lighting."
+  },
+  {
+   "idx": 2,
+   "start_s": 16.4,
+   "end_s": 19.73,
+   "shot_size": "MS",
+   "angle": "overhead",
+   "camera_move": "static",
+   "subject_action": "女子继续讲述，头顶出现手绘的四个相连圆圈图案，随后弹出字幕。",
+   "lighting": "柔和自然光。",
+   "transition_in": "cut",
+   "purpose": "引入核心概念，用手绘图形增加画面趣味。",
+   "reconstruction_prompt": "Overhead top-down shot of a young woman with curly hair lying on green grass, talking and gesturing. Natural cinematic lighting."
+  },
+  {
+   "idx": 3,
+   "start_s": 19.73,
+   "end_s": 23.4,
+   "shot_size": "MS",
+   "angle": "overhead",
+   "camera_move": "static",
+   "subject_action": "画面出现手绘“4 Pillars”，随后女子周围依次弹出带边框的关键词，女子配合手势指向方块。",
+   "lighting": "柔和自然光。",
+   "transition_in": "cut",
+   "purpose": "视觉化呈现四个核心支柱，结构清晰且互动性强。",
+   "reconstruction_prompt": "Overhead top-down shot of a young woman with curly hair lying on green grass, smiling and pointing around her head. Natural cinematic lighting."
+  }
+ ],
+ "style": {
+  "palette": "绿色主色调（草地），深蓝色（衣物），暖棕色（肤色）与白色（高亮文字）形成对比。",
+  "lighting": "柔和的自然漫反射光，带微暖色调。",
+  "lens_and_texture": "高清晰度，草地纹理真实，整体带胶片质感。",
+  "graphics_and_text": "粗体无衬线字体（随音弹出）、白色手绘涂鸦线条与手写体文字。"
+ },
+ "sound_guess": "推测为清晰的口述人声，可能带有轻微自然环境底噪，配合文字弹出的清脆音效（如Pop）。",
+ "techniques": [
+  {
+   "name": "动态跟随字幕",
+   "how": "提取讲述关键词，使用粗体无衬线字体，在人物发言瞬间让文字在头部周围空白处快速弹出，微调字号和位置增加错落感。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "抽象概念手绘视觉化",
+   "how": "在后期软件中添加手绘风格的白色线条和边框。当讲述结构化内容时，让人物预留手势，后期将涂鸦方块贴合手势依次弹出。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "沉浸式俯拍构图",
+   "how": "摄像机固定在人物正上方。人物平躺，利用纹理丰富的背景填满画面，直视镜头讲述，打破常规站立视角的沉闷。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2 / Kling",
+   "CapCut / After Effects"
+  ],
+  "pipeline": "先用Midjourney生成俯视构图静帧，导入AI视频模型生成微动和口型同步视频，最后在剪辑软件中添加动态字幕和手绘动效。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "将讲述文本拆解为短句和结构化关键词。",
+  "生成一张具有俯拍视角的人物静帧图像，留出排版空间。",
+  "使用图生视频或数字人工具让人物产生说话和轻微肢体动作。",
+  "将视频导入剪辑软件，根据配音在空白处逐字添加粗体弹出字幕。",
+  "为核心要点添加手绘风格边框或图形，配合人物动作依次出现。"
+ ],
+ "skill_draft": {
+  "name": "overhead-doodle-monologue",
+  "description": "制作俯拍视角的自白视频，人物躺在纹理背景上讲述，配合动态弹出的粗体字幕和手绘图形排版，将口述内容视觉化，增强吸引力。",
+  "when_to_use": [
+   "制作观点分享或科普短视频",
+   "需要打破常规站立口述的单调感",
+   "希望通过创意排版提升视频质感"
+  ],
+  "inputs": [
+   "讲述文案",
+   "背景纹理描述",
+   "主角特征",
+   "核心要点关键词"
+  ],
+  "workflow": [
+   "提取文案关键词和结构化要点。",
+   "生成主角躺在指定背景上的俯拍静帧，头部周围留白。",
+   "驱动图像生成带有微动作的说话视频。",
+   "录制配音并对齐口型。",
+   "根据语音节奏添加粗体动态字幕。",
+   "为要点制作手绘图形边框，设计动画依次出现。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "俯拍静帧生成",
+    "template": "Overhead top-down shot of {subject_description} lying on {background_texture}, looking directly at the camera. Empty space around the head for text. Natural lighting, high details."
+   }
+  ],
+  "qa_checklist": [
+   "是否为纯正的俯拍视角？",
+   "动态文字是否与语音节奏精准对齐？",
+   "手绘图形是否清晰并增强了内容的结构感？"
+  ],
+  "pitfalls": [
+   "人物面部过暗或受背景反光影响",
+   "文字弹出太快导致阅读困难",
+   "排版元素过多遮挡面部表情"
+  ]
+ },
+ "uncertainties": [
+  "原始音频的语速与音效设计",
+  "具体使用的视频生成或口型同步模型",
+  "手绘涂鸦是AI生成还是纯后期素材"
+ ]
+}

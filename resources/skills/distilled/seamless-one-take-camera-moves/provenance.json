@@ -1,0 +1,69 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "seamless-one-take-camera-moves",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:20:17.629Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "一镜到底平滑跟随跟拍",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "国风长卷平移转场",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "货币演变微缩连续镜头",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "连续推拉长镜头交互",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "雨夜霓虹·一镜到底主观跟拍",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "单镜头跟随与升降格动作生成",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "固定机位的单镜头姿态展示",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "独裁者与方阵：单主角对称群控长镜头",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "编号座位单镜到底：角色入座的情绪反差梗",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "微缩世界穿越链：道具引导的一镜到底换景",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "单镜推近·权威对峙",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "该技能版本提炼自 11 个一镜到底的优秀参考卡片，放弃了对单一视频内容的复写，归纳出通过推拉焦点转移、道具光爆穿越、前景走位遮挡、微缩连续形变和身体姿态流转等 5 种不使用传统剪辑完成长镜头叙事的核心策略，并提供了匹配不同场景的通用操作流和提示词模板。",
+ "files": [
+  "SKILL.md",
+  "templates/prompts.json"
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "title": "第一人称视角汽车追逐与漂移",
+ "one_line": "通过前景遮挡构建强烈的第一人称代入感，结合前车的突发漂移动作，营造电影级紧张氛围。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 5.88,
+  "shot_count": 1,
+  "pace": "缓慢，0剪辑/分钟"
+ },
+ "hook": "透过模糊的仪表盘，一辆复古旅行车在金色夕阳下的沙漠公路上疾驰。",
+ "structure": [
+  "第一人称视角跟随",
+  "前车突发漂移打转",
+  "扬起沙尘并定格"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 5.88,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "前车在公路上行驶，突然向右侧漂移打转，车身横向停住并扬起大量沙尘。",
+   "lighting": "黄金时刻，暖色调逆光",
+   "transition_in": "open",
+   "purpose": "建立主角视角，通过前车的突发动作制造视觉冲击和悬念。",
+   "reconstruction_prompt": "POV shot from inside a car, looking past the dashboard and rearview mirror. A vintage station wagon is driving ahead on a desert highway. Golden hour lighting. The station wagon suddenly drifts and spins laterally, kicking up a large cloud of dust."
+  }
+ ],
+ "style": {
+  "palette": "暖金色，土黄色，暗青色",
+  "lighting": "夕阳逆光，高对比度",
+  "lens_and_texture": "宽荧幕质感，前景极度虚化（景深浅）",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "引擎轰鸣声，轮胎摩擦地面的尖锐声，风噪（基于画面推测，原视频无声）。",
+ "techniques": [
+  {
+   "name": "前景遮挡构图 (Foreground Framing)",
+   "how": "在图像生成阶段，明确提示加入前景元素（如仪表盘、后视镜、窗框）并将其虚化，强制确立第一人称视角（POV）。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "物理环境互动 (Physical Interaction Prompting)",
+   "how": "在视频生成提示词中，不仅描述主体的动作（漂移/打转），还必须加入伴随的物理特效（如扬起沙尘、火花、水花），以增强动作的真实感和重量感。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-3 Alpha",
+   "Luma Dream Machine"
+  ],
+  "pipeline": "先用 Midjourney 生成带前景虚化的 POV 视角静态图像，再导入图生视频大模型，输入明确的动作和物理特效提示词进行动态生成。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定追逐场景的环境、前方的目标主体以及第一人称视角的前景元素。",
+  "使用图像生成工具生成首帧，确保前景元素虚化，焦点对准中景的目标。",
+  "使用视频生成工具（图生视频），提示词中强调相机的推进感（camera moves forward）以及目标的剧烈动作与粒子特效（如扬尘）。"
+ ],
+ "skill_draft": {
+  "name": "pov-action-chase",
+  "description": "生成带有强烈第一人称代入感的追逐与突发动作视频。适用于动作片、逃生场景或需要建立紧张感的主观视角画面。",
+  "when_to_use": [
+   "需要展现第一人称视角的追逐戏码",
+   "强调前方目标的突发动作（如摔倒、漂移、爆炸）",
+   "构建沉浸式的叙事紧张感"
+  ],
+  "inputs": [
+   "环境背景 (Environment)",
+   "前景遮挡物 (Foreground Elements)",
+   "目标主体 (Subject)",
+   "突发动作及特效 (Action and Effects)"
+  ],
+  "workflow": [
+   "调用图像大模型，利用前景遮挡公式生成景深分明的首帧图像。",
+   "调用图生视频模型，传入首帧，编写强调摄像机前移与主体动作的提示词。",
+   "检查生成的视频是否维持了第一人称视角，以及动作是否产生合理的环境互动（扬尘等）。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "首帧图像生成",
+    "template": "POV shot from {viewer_position}, looking past highly blurred {foreground_elements}. A {subject} is moving ahead in {environment}. Cinematic lighting, shallow depth of field."
+   },
+   {
+    "name": "视频动态生成",
+    "template": "Camera moves forward dynamically. The {subject} suddenly {action}, creating {particle_effects}."
+   }
+  ],
+  "qa_checklist": [
+   "前景是否保持稳定且适度虚化？",
+   "主体的突发动作是否流畅且幅度足够？",
+   "是否伴随了合理的环境粒子特效（如沙尘）？"
+  ],
+  "pitfalls": [
+   "未指定前景导致 POV 视角失效，变成普通的跟随镜头。",
+   "动作提示词过于平淡，导致模型只生成简单的位移而没有戏剧性的动作转折。",
+   "忽略了环境特效，导致动作显得轻飘且不真实。"
+  ]
+ },
+ "uncertainties": [
+  "具体的图生视频模型（Runway/Luma/Kling均有可能）。",
+  "原视频无声音，音效设计纯属推测。"
+ ]
+}

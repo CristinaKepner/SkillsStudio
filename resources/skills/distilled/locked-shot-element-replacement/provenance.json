@@ -1,0 +1,50 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "locked-shot-element-replacement",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:25:30.011Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "同镜头商品换款：保留表演，替换 SKU",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "锁定镜头骨架的多地区广告换版",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "同轨运镜的局部换材对比",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "单镜头模块组装：从底座到完整建筑",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "手一抬，白天变夜晚：实拍街道指令式变身",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "古今反差品牌喜剧：古风空镜变出现代门店 + 特写情绪反转",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "先有甜筒后有经典：道具破局与图纸到实景的形状对仗",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "综合了 7 条参考卡片的共性特征，提炼出“保留视觉骨架、替换局部变量”的核心技法。规范了从底层素材准备、关键帧重绘到时间轴蒙太奇对齐的完整管线。特别吸收了“用物理动作触发编辑”、“UI 界面画内包装”以及“利用硬切跳变制造魔术感”的后期策略，去除了对具体物体和场景特征的依赖，形成完全通用的可迁移技能手册。",
+ "files": [
+  "SKILL.md",
+  "templates/prompts.json",
+  "references/technique.md"
+ ]
+}

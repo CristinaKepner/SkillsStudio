@@ -1,0 +1,142 @@
+{
+ "title": "动态口播与3D空间字幕B-roll穿插",
+ "one_line": "将绿幕口播与极具视觉冲击力的AI生成B-roll及空间环绕3D动态字幕交替剪辑，打造高完播率短视频。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 6.66,
+  "shot_count": 3,
+  "pace": "极快节奏，频繁的A/B-roll跳切，约27剪次/分钟。"
+ },
+ "hook": "镜头直接切入带有醒目红色粗体字的合同特写，迅速通过悬念抓取注意力。",
+ "structure": [
+  "细节特写隐喻",
+  "主讲人直视镜头陈述",
+  "超现实夸张场景强化"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 3.77,
+   "end_s": 5.17,
+   "shot_size": "ECU",
+   "angle": "overhead",
+   "camera_move": "static",
+   "subject_action": "桌面上放置着一份合同和一支笔，上方印有红色粗体文字。",
+   "lighting": "暖色调，高对比度电影光。",
+   "transition_in": "open",
+   "purpose": "建立上下文，引入话题焦点。",
+   "reconstruction_prompt": "Extreme close up of a business contract on a desk, a sleek pen resting on it, 'AI FRAMES' printed in bold red, warm cinematic lighting, shallow depth of field --ar 9:16"
+  },
+  {
+   "idx": 2,
+   "start_s": 5.17,
+   "end_s": 7.5,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "主讲人直视镜头富有激情地解说，胸前悬浮着发光的3D图形徽章。",
+   "lighting": "带有红色轮廓光的暗调演播室布光。",
+   "transition_in": "cut",
+   "purpose": "与观众建立直接联系并传递核心信息。",
+   "reconstruction_prompt": "Medium close up of a handsome man in a grey polo shirt speaking directly to the camera, animated expression, dimly lit room with red brick wall in the background, cinematic lighting --ar 9:16"
+  },
+  {
+   "idx": 3,
+   "start_s": 7.5,
+   "end_s": 10.23,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子在屋顶被车砸穿的房屋前自拍，巨大的3D文字在人物和背景间浮动。",
+   "lighting": "明朗的日光，高饱和度。",
+   "transition_in": "cut",
+   "purpose": "利用夸张的视觉隐喻强化文案表达。",
+   "reconstruction_prompt": "Wide shot of a man taking a selfie in front of a suburban house, a car crashed into the roof of the house, sunny day, cinematic, surreal disaster scene --ar 9:16"
+  }
+ ],
+ "style": {
+  "palette": "冷暖对比强烈，口播为红灰暗调，B-roll为明亮蓝绿。",
+  "lighting": "电影级质感，轮廓光明显。",
+  "lens_and_texture": "清晰锐利，带有3D渲染的数字光泽感。",
+  "graphics_and_text": "穿插空间环绕式3D动态字幕及发光悬浮图标。"
+ },
+ "sound_guess": "推测有快节奏的底层鼓点伴奏，清晰的人声解说，配合Whoosh转场音效和打字机/撞击重音。",
+ "techniques": [
+  {
+   "name": "3D空间环绕字幕",
+   "how": "在AE中对视频进行3D摄像机反求，在Z轴不同深度放置文本层，使字幕穿插在人物与背景之间。",
+   "evidence_shots": [
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "超现实隐喻B-roll",
+   "how": "提炼文案中的痛点或情绪，使用AI生成视觉上极其夸张（如灾难、巨物）的场景作为B-roll。",
+   "evidence_shots": [
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2",
+   "After Effects"
+  ],
+  "pipeline": "实拍或数字人口播 -> AI图生视频生成夸张B-roll素材 -> 在AE中进行摄像机追踪合成3D字幕 -> 剪辑软件最终合成。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "录制主讲人绿幕口播，注意肢体语言的张力。",
+  "根据文案提取关键词，用AI生成具有视觉反差和夸张元素的B-roll素材。",
+  "抠像替换口播背景，将口播与B-roll每2-3秒进行交叉剪辑。",
+  "在B-roll环节导入后期软件，添加带有透视关系和Z轴深度的动态3D字幕。",
+  "添加转场音效和底层氛围音乐完成混音。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-talking-head-3d-broll",
+  "description": "制作融合口播、夸张AI生成B-roll与空间3D环绕字幕的快节奏短视频，用于抓住观众眼球并解释复杂或枯燥概念。",
+  "when_to_use": [
+   "文案枯燥需要视觉刺激时",
+   "需要制作爆款解说类视频时",
+   "想通过视觉隐喻强化情绪时"
+  ],
+  "inputs": [
+   "解说文案",
+   "主讲人绿幕视频",
+   "B-roll视觉隐喻描述"
+  ],
+  "workflow": [
+   "处理主讲人素材，替换为质感虚拟演播室背景。",
+   "依据描述生成具有视觉冲击力的B-roll视频片段。",
+   "按文案节奏，将口播画面与B-roll素材高频跳切。",
+   "在B-roll画面中合成具有Z轴深度的3D字幕，高亮核心词汇。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "surreal-b-roll",
+    "template": "Wide shot of {subject} doing {action} in front of a {location} with a {surreal_element} happening in the background, {lighting}, cinematic, highly detailed --ar 9:16"
+   },
+   {
+    "name": "detail-b-roll",
+    "template": "Extreme close up of {object} on a {surface}, {details}, cinematic lighting, shallow depth of field --ar 9:16"
+   }
+  ],
+  "qa_checklist": [
+   "B-roll视觉是否足够夸张吸睛？",
+   "字幕是否具有空间景深感而非简单2D贴图？",
+   "单镜头时长是否控制在3秒以内？"
+  ],
+  "pitfalls": [
+   "3D字幕遮挡了画面核心主体",
+   "口播与B-roll色彩反差过小导致缺乏冲击力"
+  ]
+ },
+ "uncertainties": [
+  "无法确定主讲人是真人实拍抠像还是AI生成的数字人。",
+  "具体的3D字幕是全手动AE制作还是使用了特定的快捷模板插件。",
+  "由于静音，无法确认音效编排的具体细节。"
+ ]
+}

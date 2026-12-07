@@ -1,0 +1,125 @@
+{
+ "title": "AI视频局部重绘与材质替换展示",
+ "one_line": "通过“原片+UI指令录屏+重绘后视频”的结构，直观展现AI对特定主体和环境的精准替换能力。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 12.25,
+  "shot_count": 2,
+  "pace": "舒缓，展示性剪辑，约10剪/分钟"
+ },
+ "hook": "直接展示机械臂抓取吐司的流畅物理交互，建立动作预期。",
+ "structure": [
+  "原片展示",
+  "UI指令揭示",
+  "重绘效果验证"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 7.04,
+   "shot_size": "MS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "白色机械臂从案板抓起白吐司，放入烤面包机；片尾弹出UI指令面板。",
+   "lighting": "均匀平光，高饱和度",
+   "transition_in": "open",
+   "purpose": "交代基础物理动作与环境，并用UI面板引出修改指令。",
+   "reconstruction_prompt": "A white robotic arm picking up a slice of white bread from a cutting board and placing it into a white toaster, green wall and blue table background, high angle shot."
+  },
+  {
+   "idx": 2,
+   "start_s": 7.04,
+   "end_s": 12.25,
+   "shot_size": "MS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "银色仿生机械手抓起全麦吐司，放入烤面包机；动作轨迹与上一镜完全一致。",
+   "lighting": "冷白顶光，金属反光",
+   "transition_in": "cut",
+   "purpose": "验证UI指令的执行结果，展示动作一致性与材质替换的精准度。",
+   "reconstruction_prompt": "A silver anthropomorphic robotic hand picking up a slice of whole wheat toast from a cutting board and placing it into a white toaster, clean white-grey industrial lab environment, metal racks, grey-white workbench, white lab lighting, high angle shot."
+  }
+ ],
+ "style": {
+  "palette": "原片高饱和（绿/蓝），重绘后低饱和冷色调（灰/白/银）",
+  "lighting": "原片均匀平光，重绘后冷白实验室顶光",
+  "lens_and_texture": "清晰的监控/工业相机广角视角",
+  "graphics_and_text": "深色UI指令弹窗；左上角白色无衬线说明文字（精准编辑环境及材质）"
+ },
+ "sound_guess": "原视频完全静音。推测实际应用中可添加：机械伺服电机运作声、UI弹窗提示音、科技感环境底噪。",
+ "techniques": [
+  {
+   "name": "UI指令前置转场 (Prompt Reveal Transition)",
+   "how": "在原视频动作结束前，叠加深色半透明的UI输入框和提示词文本，停留1-2秒让观众阅读，然后硬切到应用了该提示词的生成结果。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "保持物理轨迹的局部重绘 (Motion-Consistent Inpainting)",
+   "how": "使用支持视频图生视频(V2V)或局部重绘的AI模型，固定原视频的动作轨迹（如ControlNet Depth/Canny），仅通过提示词改变指定主体的材质和背景环境。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Seedance 2.5"
+  ],
+  "pipeline": "获取基础视频 -> 导入Seedance 2.5输入图文指令进行视频重绘 -> 录制/制作UI弹窗素材 -> 在剪辑软件中拼合原片、UI弹窗与重绘视频",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "准备一段具有明确物理交互动作的基础视频（实拍或生成）。",
+  "使用视频重绘工具，输入提示词替换其中的主体材质或背景，生成新视频。",
+  "制作一张包含修改指令的UI界面截图，背景设为半透明。",
+  "在剪辑软件中，将原视频和新视频拼接。",
+  "在转场处上方叠加UI截图，持续1.5-2秒。",
+  "添加必要的解说文字和音效。"
+ ],
+ "skill_draft": {
+  "name": "prompt-reveal-before-after",
+  "description": "展示AI视频重绘或风格转换效果的结构。通过在原视频结尾叠加提示词控制面板，紧接重绘后的对比视频，直观体现AI的精准控制力与编辑逻辑。",
+  "when_to_use": [
+   "展示AI工具的局部重绘能力",
+   "对比视频的编辑前后效果",
+   "制作AI生视频工具的教程案例"
+  ],
+  "inputs": [
+   "基础动作视频",
+   "包含修改指令的UI界面图/录屏",
+   "重绘后的目标视频"
+  ],
+  "workflow": [
+   "播放基础视频，完整展示一次核心动作。",
+   "在基础视频末尾，淡入UI界面及提示词弹窗，遮挡部分画面，停留1.5-2秒。",
+   "硬切至重绘后的视频，展示与前段相同时间线的新画面。",
+   "可在新画面左上角添加简短的文字说明总结效果。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "UI Instruction",
+    "template": "修改@视频1，将{原主体}替换为{新主体图片/描述}；将抓取的物品替换为{新物品}；将原本的{原环境描述}，替换为{新环境描述}，背景有{环境细节}。"
+   }
+  ],
+  "qa_checklist": [
+   "前后视频的动作轨迹是否完全对齐连贯",
+   "UI弹窗的文字停留时间是否足够阅读",
+   "替换后的主体材质光影是否融入新环境"
+  ],
+  "pitfalls": [
+   "UI面板停留时间过短，观众无法看清修改意图",
+   "前后视频帧未对齐，导致动作产生跳跃感"
+  ]
+ },
+ "uncertainties": [
+  "基础视频（原片）是三维软件渲染的、实拍的，还是另一轮AI生成的",
+  "局部重绘的具体遮罩方式（模型自动识别还是人工绘制Mask）"
+ ]
+}

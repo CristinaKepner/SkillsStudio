@@ -1,0 +1,103 @@
+{
+ "title": "Seedance 虚拟偶像舞蹈生成",
+ "one_line": "通过 Seedance 平台将静态人物图像转化为流畅的韩舞风格视频。",
+ "format": {
+  "aspect": "3:4",
+  "duration_s": 10.07,
+  "shot_count": 1,
+  "pace": "无剪辑，单镜头一镜到底，0 cuts/min"
+ },
+ "hook": "逼真的人物模型配合动感的起手舞蹈动作迅速抓住眼球。",
+ "structure": [
+  "起势",
+  "舞蹈展示",
+  "比心收尾"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 10.07,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "年轻女子在影棚内跳舞，双手从脸侧挥动，到胸前交叉，最后在胸前比心。",
+   "lighting": "明亮的影棚柔光，右侧有暖色轮廓光。",
+   "transition_in": "open",
+   "purpose": "完整展示人物形象与流畅的舞蹈动作。",
+   "reconstruction_prompt": "A beautiful young Asian woman, long dark hair, wearing a white cropped cardigan, beige crop top, denim shorts with leopard print trim, dancing in a bright minimalist photography studio, track lights on ceiling, magazine rack in background, soft studio lighting, photorealistic, 8k, highly detailed."
+  }
+ ],
+ "style": {
+  "palette": "明亮的中性色调，白、米、蓝为主，辅以暖光点缀。",
+  "lighting": "高调平光",
+  "lens_and_texture": "清晰锐利的数码摄影质感，无明显景深模糊。",
+  "graphics_and_text": "左上角有'AI生成'水印。"
+ },
+ "sound_guess": "推测配有节奏感强的K-pop或抖音热门舞曲。",
+ "techniques": [
+  {
+   "name": "AI 舞蹈动作迁移",
+   "how": "1. 准备一张高质量的人物全身或半身站立图。2. 在 Seedance 等支持姿态控制的AI视频工具中导入图片。3. 选择目标舞蹈模板。4. 生成视频。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Seedance",
+   "Stable Diffusion"
+  ],
+  "pipeline": "Text-to-Image 生成人物底图 -> Seedance 导入底图并应用舞蹈模板 -> 导出视频。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "使用 AI 绘图工具生成一张符合要求的人物全身照，背景干净。",
+  "登录 Seedance 平台。",
+  "上传人物图，选择库中的舞蹈动作模板。",
+  "等待云端渲染完成并下载视频。",
+  "在剪辑软件中添加踩点音乐。"
+ ],
+ "skill_draft": {
+  "name": "ai-dance-pose-transfer",
+  "description": "将静态人物图像转换为流畅的舞蹈视频。适用于用户想要让原创角色或虚拟偶像跳舞的场景。",
+  "when_to_use": [
+   "我想让这个角色跳舞",
+   "生成一段女团舞视频",
+   "图片转舞蹈"
+  ],
+  "inputs": [
+   "一张清晰的人物正面全身/半身图",
+   "指定的舞蹈风格或参考视频"
+  ],
+  "workflow": [
+   "分析人物图像的清晰度和背景。",
+   "调用姿态迁移视频模型（如Seedance）。",
+   "将目标舞蹈动作映射到输入图像上。",
+   "输出生成的舞蹈视频。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "人物底图生成",
+    "template": "Full body shot of {subject_description}, standing straight, facing camera, wearing {clothing}, {background_setting}, studio lighting, photorealistic, 8k."
+   }
+  ],
+  "qa_checklist": [
+   "人物面部是否保持一致",
+   "肢体动作是否流畅无严重扭曲",
+   "背景是否稳定无闪烁"
+  ],
+  "pitfalls": [
+   "输入图像人物被遮挡导致生成残缺",
+   "衣物过于复杂导致动作生成时穿模",
+   "背景太杂乱影响骨骼识别"
+  ]
+ },
+ "uncertainties": [
+  "具体的参考舞蹈源视频",
+  "是否经过了后期的面部修复(ADetailer)",
+  "搭配的精确背景音乐"
+ ]
+}

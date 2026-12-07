@@ -1,0 +1,60 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "ui-meta-visual-breakthrough",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:21:47.522Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "工业产品3D装配AI工作流演示",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "AI视频局部重绘与材质替换展示",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "末日惊悚蒙太奇与破壁视听",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "动态场景替换与3D空间字幕",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "手绘拼贴风交互解说",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "绿幕口播 + 3D剖面动画的原理拆解包装",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "超现实材质隐喻与UI报错特效融合",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "跨次元屏幕互动错觉",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "扫描仪检测Meme",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "综合了9条参考视频中关于UI界面、转场与跨次元互动的技巧。将原视频中具体的工业装配、末日惊悚或动物展示抽象化，提取出了“UI指令前置转场”、“UI实体化冲突”、“Z轴鱼眼逼近破壁”和“屏幕嵌套实拍”等具有极高通用性的元视觉构建策略。强化了后期软件合成UI文字的必要性，以规避AI模型直接生成文字时的崩坏痛点，精准响应了用户“将枯燥展示转化为新奇元视觉体验”的需求。",
+ "files": [
+  "SKILL.md",
+  "templates/prompts.json",
+  "references/technique.md"
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "setup_scene": "{style}, a {character} peacefully interacting in {safe_baseline_scene}, soft natural lighting, calm atmosphere, medium shot.",
+ "physical_destruction": "Wide shot, a {absurd_intruder} suddenly crashes violently into {baseline_scene}, causing massive physical destruction, {debris_type} bursting and flying everywhere, dynamic action, highly detailed.",
+ "extreme_reaction": "Extreme close-up of {character}'s face, eyes wide open, mouth agape in absolute shock and disbelief, suddenly illuminated by intense dramatic {color_shift} lighting, high contrast.",
+ "mismatched_standoff": "Over-the-shoulder shot past serious/threatening entities aiming at {absurd_cute_or_mundane_subject}, extreme contrast between serious cinematic atmosphere and the absurd subject, dramatic lighting.",
+ "falling_transition": "Wide shot, the ground breaks apart, {character} falling down into the abyss, arms raised, conveying weightlessness and gravity, dynamic action."
+}

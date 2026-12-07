@@ -1,0 +1,137 @@
+{
+ "title": "虚实结合：微缩奇幻生物与现实交互",
+ "one_line": "通过微距特写与比例反差，展现微型奇幻生物与真实人物、宠物的生动物理交互。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 15.1,
+  "shot_count": 2,
+  "pace": "极慢 (Very slow), ~4 cuts/min"
+ },
+ "hook": "极具质感的掌心微距特写中，一只晶莹剔透的微型蓝龙缓缓舒展双翼。",
+ "structure": [
+  "微距特写展示",
+  "生物动作起伏",
+  "跨次元物理交互",
+  "全景揭示"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 4.38,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "掌心上的微缩半透明蓝龙从趴伏状态苏醒，缓缓站立并展开双翼。",
+   "lighting": "暖色环境光，强背光勾勒半透明晶体材质",
+   "transition_in": "open",
+   "purpose": "建立微观比例、材质质感及奇幻基调。",
+   "reconstruction_prompt": "Macro close-up, a miniature translucent {creature} standing on a human palm, unfolding its wings. Shallow depth of field, warm cinematic lighting, glowing details, photorealistic."
+  },
+  {
+   "idx": 2,
+   "start_s": 4.38,
+   "end_s": 15.1,
+   "shot_size": "CU to MS",
+   "angle": "eye level",
+   "camera_move": "pull out, pan",
+   "subject_action": "微型龙向橘猫鼻子喷出蓝色冷火，猫咪眯眼躲闪。随后镜头拉远，展现男子托举微型龙，猫咪在旁注视的全局场景。",
+   "lighting": "室内柔和暖光与微型龙的蓝色冷光源形成对比",
+   "transition_in": "cut",
+   "purpose": "通过真实的物理交互和视线交汇，增强奇幻元素的现实可信度。",
+   "reconstruction_prompt": "A tiny {creature} breathes {magic_effect} onto the nose of a {real_animal}. The {real_animal} squints. Camera pulls back to reveal a {person} holding out their hand, with the {real_animal} watching. Cinematic lighting, photorealistic integration."
+  }
+ ],
+ "style": {
+  "palette": "暖木色调与冷色魔法蓝的强对比",
+  "lighting": "柔和室内环境光，局部背光，冷暖光源对冲",
+  "lens_and_texture": "微距镜头，浅景深，高分辨率皮肤纹理与动物毛发",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "环境白噪音，细微的晶体摩擦声，魔法微光音效，猫咪呼吸声（基于画面推测，原视频无声）。",
+ "techniques": [
+  {
+   "name": "微缩比例反差构建",
+   "how": "将奇幻生物放置在具有明确尺寸认知的日常承载物（如手掌、桌面）上，通过微距镜头和浅景深强化微小感。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "强制物理与视线交互",
+   "how": "在提示词中明确描述奇幻生物的动作（如喷火）和现实主体的生理反应（如眯眼、注视），迫使AI生成强关联的虚实互动。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "动态运镜揭示环境",
+   "how": "利用运镜（如拉远、平移）从局部特写过渡到中景，将单一互动扩展为完整的故事场景。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Seedance",
+   "Midjourney"
+  ],
+  "pipeline": "大概率先用Midjourney生成高质量的微距奇幻生物与人物/动物互动的关键帧，再输入Seedance进行图生视频及运镜控制。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定微型奇幻生物的设定及其现实承载物（如：微型凤凰与猫咪）。",
+  "生成第一镜：微距特写展示生物在承载物上的苏醒或舒展动作。",
+  "生成第二镜：明确描述生物对现实主体施加动作及主体的真实反应，并设定拉远运镜。",
+  "在剪辑软件中拼接，添加魔法音效及环境音以增强真实感。"
+ ],
+ "skill_draft": {
+  "name": "micro-fantasy-interaction",
+  "description": "生成微缩奇幻生物与现实世界（人物/宠物）进行物理互动的视频技能。适用于需要展示虚实结合、尺寸反差萌或魔法降临现实场景的需求。",
+  "when_to_use": [
+   "想展示微小奇幻生物",
+   "需要虚实结合的魔法场景",
+   "表现宠物与魔法元素的互动"
+  ],
+  "inputs": [
+   "creature_description (奇幻生物的外观与材质)",
+   "anchor_subject (现实互动对象，如手、猫、狗)",
+   "interaction_action (生物施加的魔法动作及现实对象的反应)"
+  ],
+  "workflow": [
+   "设定微距视角，构建微型生物与现实承载物的比例关系。",
+   "强化材质对比：生物的奇幻质感（发光、半透明）对比现实主体的真实纹理。",
+   "设计交互动作，明确要求AI生成现实主体的对应生理反应（如眯眼、躲避）。",
+   "加入镜头拉远或平移，展示整体环境。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "微距起幅",
+    "template": "Macro close-up, a miniature {creature_description} standing on {anchor_subject}. Shallow depth of field, warm cinematic lighting, glowing details, photorealistic."
+   },
+   {
+    "name": "互动与揭示",
+    "template": "A tiny {creature_description} performs {interaction_action} towards a {anchor_subject}. The {anchor_subject} reacts naturally. Camera pulls back to reveal the surrounding environment. Cinematic, photorealistic integration."
+   }
+  ],
+  "qa_checklist": [
+   "生物与现实对象的尺寸比例是否合理且保持一致？",
+   "现实对象对奇幻生物的动作是否有明显的自然反馈？",
+   "微距景深的模糊过渡是否自然，未造成主体崩坏？"
+  ],
+  "pitfalls": [
+   "多主体交互时AI容易发生肢体融合或手指畸变。",
+   "微型生物的光源未在现实对象上产生正确的光斑或阴影映射。",
+   "运镜幅度过大导致环境结构变形。"
+  ]
+ },
+ "uncertainties": [
+  "是否使用了参考图（Image-to-Video）还是纯文生视频。",
+  "镜头2中高度动态的拉远运镜是单次生成还是多段合成的。",
+  "角色面部特征是否使用了特定的名人垫图（神似埃迪·雷德梅恩）。"
+ ]
+}

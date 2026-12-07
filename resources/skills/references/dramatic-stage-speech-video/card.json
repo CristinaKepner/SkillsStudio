@@ -1,0 +1,154 @@
+{
+ "title": "夸张情绪舞台演讲",
+ "one_line": "通过极致夸张的面部特写与极具戏剧张力的舞台动作，打造极具感染力的情绪类短片。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 14.6,
+  "shot_count": 4,
+  "pace": "紧凑爆发，约16剪/分钟"
+ },
+ "hook": "极度夸张、满头大汗的面部微距特写直击视觉。",
+ "structure": [
+  "情绪爆发钩子",
+  "全景舞台展现",
+  "动作推向高潮",
+  "观众反馈收尾"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 4.7,
+   "shot_size": "ECU",
+   "angle": "low",
+   "camera_move": "push in",
+   "subject_action": "主角满头大汗，表情极度夸张，整理领带并愤怒呼喊。",
+   "lighting": "舞台聚光灯，高反差。",
+   "transition_in": "open",
+   "purpose": "瞬间抓住眼球，传递极端情绪。",
+   "reconstruction_prompt": "ECU, low angle, sweating man in suit screaming, exaggerated expression, adjusting tie, spotlight, dramatic shadows."
+  },
+  {
+   "idx": 2,
+   "start_s": 4.7,
+   "end_s": 7.5,
+   "shot_size": "WS",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "主角在红毯舞台上激动演讲，身后是大字LED屏。",
+   "lighting": "舞台逆光与红光交织。",
+   "transition_in": "cut",
+   "purpose": "交代环境与舞台氛围。",
+   "reconstruction_prompt": "WS, low angle, man shouting on stage, huge red glowing Chinese text on LED screen, stage lights."
+  },
+  {
+   "idx": 3,
+   "start_s": 8,
+   "end_s": 13.72,
+   "shot_size": "MS",
+   "angle": "low",
+   "camera_move": "push in",
+   "subject_action": "镜头跟随背影，主角双膝跪倒滑行，随后双臂高举。",
+   "lighting": "舞台逆光，高对比轮廓光。",
+   "transition_in": "cut",
+   "purpose": "将戏剧张力推向最高潮。",
+   "reconstruction_prompt": "MS from behind, low angle, man sliding on knees on red carpet, raising hands in victory, stage backlighting."
+  },
+  {
+   "idx": 4,
+   "start_s": 13.72,
+   "end_s": 15.1,
+   "shot_size": "WS",
+   "angle": "high",
+   "camera_move": "pan",
+   "subject_action": "台下大量观众起立鼓掌欢呼。",
+   "lighting": "环境暖光。",
+   "transition_in": "cut",
+   "purpose": "展示反馈，圆满收尾。",
+   "reconstruction_prompt": "WS, large crowd standing and clapping enthusiastically, warm event lighting."
+  }
+ ],
+ "style": {
+  "palette": "红、黑、暖黄，强对比。",
+  "lighting": "高反差舞台光，聚光灯与逆光结合。",
+  "lens_and_texture": "高清锐利，电影质感。",
+  "graphics_and_text": "背景大屏醒目红色发光汉字。"
+ },
+ "sound_guess": "推测为极具爆发力的演讲原声，配激昂管弦乐与欢呼音效。",
+ "techniques": [
+  {
+   "name": "微距夸张情绪特写",
+   "how": "使用ECU结合仰拍，提示词强调特征（sweating, exaggerated），配合聚光灯凸显质感。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "背影跪滑高潮塑造",
+   "how": "低机位跟随背影，描述连贯动作（sliding on knees, raising hands），结合逆光营造史诗感。",
+   "evidence_shots": [
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Seedance",
+   "Runway Gen-2"
+  ],
+  "pipeline": "Midjourney生图 -> Seedance/Runway赋予夸张动态 -> CapCut剪辑。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "构思核心情绪与场景。",
+  "生成四张关键帧：面部特写、全景舞台、背影高潮、观众反馈。",
+  "图生视频，用prompt控制动作幅度。",
+  "快节奏剪辑并配高燃BGM。"
+ ],
+ "skill_draft": {
+  "name": "dramatic-stage-speech-video",
+  "description": "生成极具情绪张力的舞台演讲短片，用夸张特写和戏剧动作感染观众。",
+  "when_to_use": [
+   "我想做一个极其振奋人心的演讲视频",
+   "需要一个情绪爆发的舞台画面"
+  ],
+  "inputs": [
+   "主角特征描述",
+   "演讲主题"
+  ],
+  "workflow": [
+   "生成情绪爆发特写。",
+   "生成带背景文字的全景舞台镜头。",
+   "生成主角戏剧动作的背影镜头。",
+   "生成观众反馈镜头。",
+   "组合并添加音效。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "情绪特写",
+    "template": "ECU, low angle, sweating {subject} screaming passionately, exaggerated expression, spotlight."
+   },
+   {
+    "name": "高潮背影",
+    "template": "MS from behind, low angle, {subject} sliding on knees on stage towards audience, raising hands, dramatic backlighting."
+   }
+  ],
+  "qa_checklist": [
+   "面部表情是否足够夸张？",
+   "舞台灯光是否具高反差？",
+   "是否有明显戏剧性肢体动作？"
+  ],
+  "pitfalls": [
+   "人物表情易崩坏",
+   "背影与正脸连贯性难控制"
+  ]
+ },
+ "uncertainties": [
+  "具体图生视频模型",
+  "背景大屏文字的精准生成方式",
+  "原始音频内容"
+ ]
+}

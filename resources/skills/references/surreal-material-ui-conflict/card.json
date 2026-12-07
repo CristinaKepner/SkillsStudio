@@ -1,0 +1,242 @@
+{
+ "title": "超现实材质隐喻与UI报错特效融合",
+ "one_line": "通过照片拼贴材质的巨鲸意象与报错系统UI的强烈对抗，将AI生成限制转化为极具视觉冲击力的超现实短片。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 12.03,
+  "shot_count": 10,
+  "pace": "快速剪辑，每分钟约48切"
+ },
+ "hook": "一只由无数拍立得照片构成的巨鲸冲破同样由照片组成的墙壁，激起巨大的水花。",
+ "structure": [
+  "照片巨鲸冲破束缚 (Hook)",
+  "海面跃起与照片风暴喷发 (Escalation)",
+  "UI报错与玻璃缸囚禁 (Conflict)",
+  "坠落深渊与全息线框化 (Payoff)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 1.73,
+   "shot_size": "MCU",
+   "angle": "low",
+   "camera_move": "tilt",
+   "subject_action": "一只完全由拍立得照片构成的鲸鱼从一面照片墙中冲出，伴随着四溅的水花。",
+   "lighting": "高调，明亮的自然光，偏蓝调。",
+   "transition_in": "open",
+   "purpose": "作为钩子吸引注意力，并确立核心的超现实照片材质设定。",
+   "reconstruction_prompt": "A massive whale made entirely of polaroid photos bursting out of a curved wall also made of polaroid photos, huge water splash, bright cinematic lighting, surreal photography, dynamic angle."
+  },
+  {
+   "idx": 2,
+   "start_s": 1.73,
+   "end_s": 4.05,
+   "shot_size": "WS",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "照片鲸鱼跃出海面，大量照片如水滴般在空中飞舞环绕。",
+   "lighting": "明亮的阳光，湛蓝的天空与海洋。",
+   "transition_in": "cut",
+   "purpose": "展示全景，强化主体与环境的互动，升级视觉奇观。",
+   "reconstruction_prompt": "A whale constructed from polaroid photos breaching the ocean surface, polaroid photos flying in the air around it like water droplets, clear blue sky, dynamic action, photorealistic."
+  },
+  {
+   "idx": 3,
+   "start_s": 4.05,
+   "end_s": 5.55,
+   "shot_size": "MCU",
+   "angle": "low",
+   "camera_move": "push in",
+   "subject_action": "鲸鱼张开大嘴，一股由照片组成的巨大龙卷风从口中喷发直冲云霄。",
+   "lighting": "明亮的阳光，高对比度。",
+   "transition_in": "cut",
+   "purpose": "将材质特效推向高潮，形成夸张的粒子喷发视觉效果。",
+   "reconstruction_prompt": "Close up of a whale made of polaroid photos opening its mouth, a massive swirling tornado of polaroid photos erupting from its mouth into the blue sky, surreal, highly detailed concept art."
+  },
+  {
+   "idx": 4,
+   "start_s": 5.55,
+   "end_s": 7.1,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "红色发光的UI文字“POLICY UPDATE”和“RESTRICTION”构成一个3D框，框住了一条全息线框鲸鱼。",
+   "lighting": "幽暗背景，红色霓虹发光。",
+   "transition_in": "cut",
+   "purpose": "引入冲突，将系统报错UI具象化为囚禁主体的牢笼。",
+   "reconstruction_prompt": "3D glowing red neon text saying 'POLICY UPDATE' and 'RESTRICTION' forming a cubic frame, inside the frame is a wireframe hologram of a whale, dark background, cyberpunk UI style."
+  },
+  {
+   "idx": 5,
+   "start_s": 7.1,
+   "end_s": 7.9,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "一个几何金属球体在水下击碎了厚重的玻璃墙，照片碎片在水中漂浮。",
+   "lighting": "水下冷色调，偏蓝。",
+   "transition_in": "cut",
+   "purpose": "隐喻打破限制或受到重创的瞬间。",
+   "reconstruction_prompt": "A geometric metallic sphere shattering a thick glass wall underwater, polaroid photos floating in the water, cinematic lighting, high speed photography."
+  },
+  {
+   "idx": 6,
+   "start_s": 7.9,
+   "end_s": 8.65,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "照片鲸鱼被困在水下巨大的玻璃缸中，玻璃表面不断弹出红色的“ERROR”印章提示。",
+   "lighting": "水下幽暗蓝光，红色UI光强对比。",
+   "transition_in": "cut",
+   "purpose": "直观展现主体被系统完全压制与囚禁。",
+   "reconstruction_prompt": "A whale made of photos trapped inside a large glass tank underwater, floating photos, glowing red 'ERROR' stamp overlays on the glass, surreal concept art."
+  },
+  {
+   "idx": 7,
+   "start_s": 8.65,
+   "end_s": 9.53,
+   "shot_size": "WS",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "鲸鱼重重地坠入玻璃缸的沙底，激起巨大的沙尘和照片碎片。",
+   "lighting": "水下环境，浑浊昏暗。",
+   "transition_in": "cut",
+   "purpose": "表现主体的坠落与无力感。",
+   "reconstruction_prompt": "A whale crashing into the sandy bottom inside a giant glass tank underwater, kicking up huge clouds of sand and polaroid photos, dramatic lighting, cinematic."
+  },
+  {
+   "idx": 8,
+   "start_s": 9.53,
+   "end_s": 10.37,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "黑暗的废墟中，一束聚光灯照亮一个小玻璃缸，鲸鱼静止在缸中，周围漂浮着碎石。",
+   "lighting": "黑暗环境，强烈的顶部聚光灯。",
+   "transition_in": "cut",
+   "purpose": "氛围转入极度压抑，突出孤独与被陈列的状态。",
+   "reconstruction_prompt": "A small glass display tank sitting in a dark ruined landscape, a single spotlight shining down on it, inside the tank is a whale sculpture, floating rocks in the background, cinematic, moody."
+  },
+  {
+   "idx": 9,
+   "start_s": 10.37,
+   "end_s": 11.03,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "鲸鱼眼睛的特写，缓慢眨眼，皮肤呈现出光滑的暗灰色质感。",
+   "lighting": "柔和的暗调光。",
+   "transition_in": "cut",
+   "purpose": "建立情感共鸣，展现绝望或失去活力的眼神。",
+   "reconstruction_prompt": "Extreme close up of a whale's eye, smooth dark grey skin texture, moody lighting, highly detailed, photorealistic."
+  },
+  {
+   "idx": 10,
+   "start_s": 11.03,
+   "end_s": 12.03,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "玻璃缸顶部带有“SEEDANCE 2.0 - IMAGE UPLOAD: DISABLED”标牌，缸内的鲸鱼变成了发光的白色线框全息图，底部散落着照片。",
+   "lighting": "黑暗背景，全息图发出冷白光。",
+   "transition_in": "cut",
+   "purpose": "揭示核心隐喻（AI工具的图像上传限制），完成叙事闭环。",
+   "reconstruction_prompt": "A glass tank in a dark room, a sign on top reads 'SEEDANCE 2.0 - IMAGE UPLOAD: DISABLED', inside the tank is a glowing white wireframe hologram of a whale, polaroid photos scattered on the floor of the tank, cyberpunk, surreal."
+  }
+ ],
+ "style": {
+  "palette": "前期以明亮的蔚蓝、白色为主，后期转为幽暗的深灰、深蓝，并以刺眼的UI红色作为强烈的视觉对比。",
+  "lighting": "从高调的自然日光过渡到低调的深海光效及戏剧性的聚光灯，强调情绪的急转直下。",
+  "lens_and_texture": "清晰锐利的数字摄影质感，照片材质具有真实的纸张反光，后期带有全息投影的发光质感。",
+  "graphics_and_text": "红色发光UI文字（POLICY UPDATE, RESTRICTION, ERROR），以及顶部标牌文字（SEEDANCE 2.0 - IMAGE UPLOAD: DISABLED）。"
+ },
+ "sound_guess": "推测包含巨大的水花声、纸张飞舞的摩擦声、UI报错的刺耳电子音效（Buzzer）、玻璃碎裂声，以及带有赛博朋克风格的沉重低音BGM。",
+ "techniques": [
+  {
+   "name": "超现实材质替换与粒子化",
+   "how": "1. 确定主体（如鲸鱼）和替换材质（如照片）。2. 在提示词中明确描述主体由该材质构成（'made entirely of...'）。3. 结合动作生成材质剥离或喷发的粒子效果（'tornado of photos erupting'）。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "系统UI报错与叙事融合",
+   "how": "1. 将屏幕UI元素（如红框、ERROR字样）作为3D实体或叠加层引入画面。2. 让UI元素与主体发生互动（如框住主体、在玻璃上弹出）。3. 利用UI文字直接传达核心冲突或隐喻。",
+   "evidence_shots": [
+    4,
+    6,
+    10
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2 / Pika",
+   "After Effects"
+  ],
+  "pipeline": "先使用图像生成工具生成具有特定材质（照片）的鲸鱼关键帧，然后使用AI视频工具生成动态。UI报错文字和最后的标牌极大概率是在后期软件（如AE）中合成，以确保文字的准确性和发光特效的质感。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "1. 构思一个代表自由或庞大力量的主体（如飞鸟、巨兽），并选择一种具有隐喻意义的日常材质（如报纸、代码片段）进行替换。",
+  "2. 生成主体由该材质构成的图像，并让其处于突破某种边界的动态中（如冲破墙壁、跃出水面）。",
+  "3. 使用视频生成工具让材质产生粒子化的解体或喷发效果，增强视觉冲击力。",
+  "4. 设计一个代表'限制'的容器（如玻璃缸、牢笼），生成主体被困其中的画面。",
+  "5. 在后期软件中添加醒目的UI报错提示（如红色的ERROR、WARNING），叠加在画面上，形成系统压制主体的叙事。",
+  "6. 最后一镜通过文字或材质转变（如变成线框），点明主题。"
+ ],
+ "skill_draft": {
+  "name": "surreal-material-ui-conflict",
+  "description": "生成一个由奇特材质构成的主体，经历爆发后被系统UI报错限制并困住的视觉隐喻短片。适用于表达打破常规、遭遇系统限制、技术故障等主题。",
+  "when_to_use": [
+   "我想表达被规则束缚",
+   "做一个赛博朋克风的报错特效",
+   "将动物用奇怪的材质表现并被困住"
+  ],
+  "inputs": [
+   "subject (主体，如老虎、飞鸟)",
+   "material (构成材质，如发票、扑克牌)",
+   "restriction_text (限制文字，如 ACCESS DENIED)",
+   "container (限制容器，如全息展柜、铁笼)"
+  ],
+  "workflow": [
+   "生成主体由{material}构成的爆发性动作画面（冲破障碍、材质飞舞）。",
+   "生成主体被困在{container}中的低调压抑画面。",
+   "在后期或通过强控制生成添加红色发光的{restriction_text}等UI报错元素。",
+   "将画面按从高昂到压抑的情绪曲线剪辑，配合UI音效。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "material_burst",
+    "template": "A massive {subject} made entirely of {material} bursting out of a wall, {material} flying in the air like a tornado, dynamic action, bright cinematic lighting, surreal highly detailed."
+   },
+   {
+    "name": "trapped_with_ui",
+    "template": "A {subject} trapped inside a {container} in a dark room, glowing red neon text saying '{restriction_text}' floating around it, cyberpunk UI style, moody lighting, surreal concept art."
+   }
+  ],
+  "qa_checklist": [
+   "主体是否清晰地展现出由指定材质构成？",
+   "是否有材质飞舞/解体的粒子感动态？",
+   "UI报错文字是否醒目且带有警示感（如红色发光）？",
+   "前后场景的氛围是否有强烈的反差（自由/明亮 vs 被困/幽暗）？"
+  ],
+  "pitfalls": [
+   "材质纹理过于杂乱导致看不清主体轮廓。",
+   "UI文字生成拼写错误（若用AI直接生成），建议后期合成文字。",
+   "前后镜头的主体一致性较差。"
+  ]
+ },
+ "uncertainties": [
+  "UI文字和红色边框是AI视频模型直接生成的，还是后期在AE/PR中合成的（考虑到文字的准确性，后期合成可能性较大）。",
+  "确切使用的AI视频模型（虽然视频中提到了Seedance 2.0，但这可能是meta-joke或创作者实际使用的工具）。",
+  "原始音频缺失，音效设计纯属推测。"
+ ]
+}

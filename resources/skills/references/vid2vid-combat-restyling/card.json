@@ -1,0 +1,115 @@
+{
+ "title": "中世纪武打场景重绘",
+ "one_line": "利用视频重绘（Vid2Vid）技术，将普通双人武打素材转换为中世纪风格的对决场景，保留原始动作。",
+ "format": {
+  "aspect": "4:3",
+  "duration_s": 8.1,
+  "shot_count": 2,
+  "pace": "缓慢，每分钟7个镜头"
+ },
+ "hook": "两名身穿中世纪皮甲的战士在石堡上摆出硬核格斗姿态，气氛紧张。",
+ "structure": [
+  "对峙态势建立",
+  "试探性动作"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 5.29,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "两名战士保持格斗站姿，重心微调，互相试探。",
+   "lighting": "漫反射自然光，阴天低对比度。",
+   "transition_in": "open",
+   "purpose": "建立人物形象、服装风格与对决环境。",
+   "reconstruction_prompt": "Two men in medieval leather armor facing each other in a fighting stance, on a stone castle platform, overcast sky, distant mountains, realistic, cinematic."
+  },
+  {
+   "idx": 2,
+   "start_s": 5.29,
+   "end_s": 8.1,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "左侧战士向前迈出微小一步，保持防御姿态。",
+   "lighting": "漫反射自然光，阴天低对比度。",
+   "transition_in": "cut",
+   "purpose": "推进动作，打破静态对峙。",
+   "reconstruction_prompt": "Two men in medieval leather armor in a fighting stance, the left man steps forward slightly, stone platform, overcast sky, mountains."
+  }
+ ],
+ "style": {
+  "palette": "低饱和度大地色系（棕、灰、暗绿）。",
+  "lighting": "柔和的阴天自然光。",
+  "lens_and_texture": "写实电影感，清晰的皮革与石材纹理。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "推测为环境风声或低沉的紧张氛围音（原视频无明显声音）。",
+ "techniques": [
+  {
+   "name": "视频风格迁移 (Vid2Vid Restyling)",
+   "how": "1. 导入基础武打视频。2. 提取骨骼或深度特征。3. 输入目标风格提示词（如中世纪、皮甲）。4. 调整重绘幅度以保留原动作并替换外观。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "ComfyUI (AnimateDiff + ControlNet)",
+   "DomoAI"
+  ],
+  "pipeline": "提取原视频动作特征 -> 结合中世纪提示词进行Vid2Vid重绘 -> 保持帧连贯性输出。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "准备一段基础的双人对打视频素材。",
+  "确定目标视觉风格并编写对应提示词（服装、背景、光影）。",
+  "导入支持视频重绘的AI工具（如DomoAI或ComfyUI工作流）。",
+  "设置适当的重绘幅度，确保动作不走形的同时改变服装和背景。",
+  "导出视频并进行色彩微调。"
+ ],
+ "skill_draft": {
+  "name": "vid2vid-combat-restyling",
+  "description": "将普通真人格斗视频转换为特定主题（如中世纪、科幻）的电影级场景，保留原始武术动作，替换服装与背景环境。",
+  "when_to_use": [
+   "需要将素人武打视频包装成大片",
+   "改变现有动作视频的时代背景"
+  ],
+  "inputs": [
+   "原动作视频",
+   "目标风格描述",
+   "目标场景描述"
+  ],
+  "workflow": [
+   "分析原视频动作捕捉关键帧",
+   "应用用户定义的环境与服装提示词",
+   "使用Vid2Vid模型渲染新视频",
+   "检查动作连贯性"
+  ],
+  "prompt_templates": [
+   {
+    "name": "restyling_prompt",
+    "template": "Two warriors fighting in {style} armor, taking a combat stance on {setting}, {lighting} lighting, highly detailed, realistic, cinematic."
+   }
+  ],
+  "qa_checklist": [
+   "动作是否与原视频一致",
+   "服装和背景是否符合目标风格",
+   "画面是否出现严重的闪烁或肢体扭曲"
+  ],
+  "pitfalls": [
+   "重绘幅度过高导致动作变形",
+   "背景过于复杂导致人物边缘融合"
+  ]
+ },
+ "uncertainties": [
+  "原视频的具体动作幅度",
+  "具体使用的Vid2Vid模型名称",
+  "是否包含音频"
+ ]
+}

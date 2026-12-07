@@ -1,0 +1,166 @@
+{
+ "title": "反差悬疑高潮剪辑",
+ "one_line": "利用正反打剪辑与幼女持重武器的强视觉反差，迅速推高戏剧张力与冲突感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 11.25,
+  "shot_count": 4,
+  "pace": "快节奏动作剪辑，约21次剪接/分钟"
+ },
+ "hook": "幼女突然举起与其体型极不相称的霰弹枪直指镜头，打破预期。",
+ "structure": [
+  "武器展示与威胁建立",
+  "过肩视角开火反击",
+  "敌人受击倒地",
+  "战后情绪特写"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 4,
+   "end_s": 11.58,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "pull out",
+   "subject_action": "女孩从门/抽屉处拿出霰弹枪，举枪瞄准镜头并完成上膛动作。",
+   "lighting": "室内暗调，戏剧性侧光",
+   "transition_in": "open",
+   "purpose": "建立角色反差与致命威胁。",
+   "reconstruction_prompt": "MCU of a young girl in a plaid shirt aiming a shotgun directly at the camera, racking the pump, tense expression, dim cinematic indoor lighting."
+  },
+  {
+   "idx": 2,
+   "start_s": 11.58,
+   "end_s": 12.46,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "过肩视角，女孩朝破门而入的蒙面歹徒开枪，一名歹徒中弹。",
+   "lighting": "门外自然亮光与室内暗调对比",
+   "transition_in": "cut",
+   "purpose": "展现开火动作与敌对目标，推进冲突。",
+   "reconstruction_prompt": "OTS shot past a girl aiming a shotgun at the front door, masked intruders breaking in, one getting shot and falling, dynamic action."
+  },
+  {
+   "idx": 3,
+   "start_s": 12.46,
+   "end_s": 13.46,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "蒙面歹徒持手枪向后仰面倒出门外。",
+   "lighting": "室外自然光",
+   "transition_in": "cut",
+   "purpose": "呈现攻击效果，完成正反打闭环。",
+   "reconstruction_prompt": "MS of a masked intruder in a hoodie falling backwards out of a doorway, holding a handgun, daylight background."
+  },
+  {
+   "idx": 4,
+   "start_s": 13.46,
+   "end_s": 15.25,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "女孩略微放下枪，呼吸急促，再次做出上膛准备动作。",
+   "lighting": "室内环境光",
+   "transition_in": "cut",
+   "purpose": "定格战后紧张情绪，延续悬疑感。",
+   "reconstruction_prompt": "MCU of a young girl in a plaid shirt holding a shotgun, breathing heavily, tense expression, living room background."
+  }
+ ],
+ "style": {
+  "palette": "冷暖强对比（室内暗黄，室外冷白）",
+  "lighting": "自然光与高对比度环境暗光",
+  "lens_and_texture": "浅景深，电影感轻微颗粒",
+  "graphics_and_text": "左上角'AI生成'水印"
+ },
+ "sound_guess": "推测有沉重的霰弹枪上膛声、巨大枪声、破门碎裂声及紧张的低频环境音效支撑动作。",
+ "techniques": [
+  {
+   "name": "动作正反打组接",
+   "how": "镜头A给出开火者过肩视角（带关系），镜头B直接硬切至受击者倒地动作，利用视觉惯性连接因果。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "强反差符号构建",
+   "how": "将极具杀伤力的重型道具（如霰弹枪）分配给视觉上最弱势的角色（如幼女），直接拉满画面张力。",
+   "evidence_shots": [
+    1,
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Seedance",
+   "Midjourney"
+  ],
+  "pipeline": "Midjourney生成关键帧图像 -> Seedance图生视频（附加局部动态控制如上膛） -> CapCut硬切剪辑",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "设计弱势角色与重型武器的视觉组合。",
+  "生成角色持武器瞄准及操作特写的视频素材。",
+  "生成带角色背影的过肩视角开火镜头。",
+  "生成敌人受击倒地镜头，保持光影环境一致。",
+  "将素材按'威胁展示->开火->受击->反应'顺序硬切组接。"
+ ],
+ "skill_draft": {
+  "name": "contrast-action-climax",
+  "description": "生成具有强戏剧张力的动作高潮片段，通过弱势角色反杀与正反打剪辑，适用于悬疑对峙场景。",
+  "when_to_use": [
+   "需要制作反杀高潮",
+   "角色形象与暴力行为需建立强烈反差"
+  ],
+  "inputs": [
+   "弱势角色设定",
+   "重型武器",
+   "反派设定",
+   "场景环境"
+  ],
+  "workflow": [
+   "生成角色持武器操作特写。",
+   "生成过肩视角开火镜头。",
+   "生成反派受击倒地镜头。",
+   "生成角色战后紧张反应。",
+   "按动作逻辑进行正反打硬切剪辑。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "Character Threat",
+    "template": "MCU of {character} aiming a {weapon} at the camera, tense expression, {lighting}"
+   },
+   {
+    "name": "Action POV",
+    "template": "OTS shot past {character} firing {weapon} at {villain} breaking into {scene}, dynamic action"
+   },
+   {
+    "name": "Villain Hit",
+    "template": "MS of {villain} falling backwards in {scene}, hit by impact"
+   },
+   {
+    "name": "Aftermath",
+    "template": "MCU of {character} holding {weapon}, breathing heavily, tense aftermath in {scene}"
+   }
+  ],
+  "qa_checklist": [
+   "是否建立了清晰的正反打空间关系？",
+   "角色与武器的体型反差是否足够明显？",
+   "动作视线是否匹配？"
+  ],
+  "pitfalls": [
+   "AI生成复杂枪械和手部操作易出现结构变形",
+   "正反打镜头容易发生越轴，导致空间混乱"
+  ]
+ },
+ "uncertainties": [
+  "确切的图生视频提示词及运动笔刷设置",
+  "是否使用了参考视频或控制网以维持枪械结构",
+  "具体音效设计细节"
+ ]
+}

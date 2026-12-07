@@ -1,0 +1,251 @@
+{
+ "title": "高能DJ风直播促单视觉技法",
+ "one_line": "通过夸张的主播动作、霓虹灯效、悬浮画中画和模拟直播间UI，营造极具感染力和促单氛围的短视频。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 14.9,
+  "shot_count": 10,
+  "pace": "快节奏，充满视觉冲击力，镜头切换频繁且伴随大量特效叠加"
+ },
+ "hook": "戴墨镜金项链的主播在霓虹背景下做出夸张的肢体动作，瞬间确立狂热的高能基调。",
+ "structure": [
+  "高能开场 (High-energy intro)",
+  "情绪铺垫 (Build-up)",
+  "画中画高燃展示 (PiP showcase)",
+  "极限促单 (Ultimate call-to-action)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 2.23,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "戴墨镜、金项链的男子坐在电竞椅上，随着节奏剧烈晃动身体，嘴里在喊话。",
+   "lighting": "明亮的主光源打在人物面部，背景是强烈的红蓝紫霓虹灯效。",
+   "transition_in": "open",
+   "purpose": "抓住观众眼球，建立人物夸张、社会摇的DJ人设。",
+   "reconstruction_prompt": "A Chinese man wearing black sunglasses, a thick gold chain, and a tight black t-shirt, sitting in a white and black gaming chair, energetic and exaggerated body movement, mouth open shouting, cyberpunk neon lights background with glowing beams, highly detailed, photorealistic."
+  },
+  {
+   "idx": 2,
+   "start_s": 2.23,
+   "end_s": 2.98,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子站在DJ打碟机前操作，画面弹出巨大的红黄相间3D文字“牌面！安排！”。",
+   "lighting": "高对比度霓虹灯光。",
+   "transition_in": "cut",
+   "purpose": "利用巨大的文字特效增强视觉冲击力，传递情绪价值。",
+   "reconstruction_prompt": "A Chinese man wearing sunglasses and a gold chain, operating a DJ mixing console, energetic, cyberpunk neon lights background, vibrant colors."
+  },
+  {
+   "idx": 3,
+   "start_s": 2.98,
+   "end_s": 3.95,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子坐回电竞椅，继续夸张地晃动身体和喊麦。",
+   "lighting": "红蓝紫霓虹灯光。",
+   "transition_in": "cut",
+   "purpose": "延续高能情绪，为后续的展示做铺垫。",
+   "reconstruction_prompt": "A Chinese man wearing sunglasses and a gold chain, sitting in a gaming chair, rocking body enthusiastically, studio microphone on the right, neon lights background."
+  },
+  {
+   "idx": 4,
+   "start_s": 3.95,
+   "end_s": 5.07,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子单手举起指向天空，表情霸气。",
+   "lighting": "霓虹灯光，人物面部补光充足。",
+   "transition_in": "cut",
+   "purpose": "动作引导，预示即将放出“大招”或展示核心内容。",
+   "reconstruction_prompt": "A Chinese man wearing sunglasses and a gold chain, sitting in a gaming chair, pointing one index finger up to the sky, dominating expression, neon lights background."
+  },
+  {
+   "idx": 5,
+   "start_s": 5.07,
+   "end_s": 6.62,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子手握麦克风激情喊话，画面四周开始浮现出圆角的画中画视频框，展示跑车和美女。",
+   "lighting": "霓虹灯光背景，整体色调偏紫红。",
+   "transition_in": "cut",
+   "purpose": "引入画中画特效，开始密集展示能够刺激欲望的素材（香车美女）。",
+   "reconstruction_prompt": "A Chinese man wearing sunglasses and a gold chain, holding a professional studio microphone, singing or shouting passionately, neon lights background."
+  },
+  {
+   "idx": 6,
+   "start_s": 6.62,
+   "end_s": 10.87,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子持续对着麦克风输出，四周的画中画视频不断切换，展示美女、发射的火箭、飞驰的跑车。",
+   "lighting": "霓虹灯光，色彩绚丽。",
+   "transition_in": "cut",
+   "purpose": "通过快速切换的画中画和高能的喊麦，将情绪推向高潮。",
+   "reconstruction_prompt": "A Chinese man wearing sunglasses and a gold chain, holding a microphone, shouting enthusiastically, sitting in a gaming chair, neon laser lights background."
+  },
+  {
+   "idx": 7,
+   "start_s": 10.87,
+   "end_s": 11.53,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子继续喊麦，画中画展示不同的豪车在公路上行驶。",
+   "lighting": "霓虹灯光。",
+   "transition_in": "cut",
+   "purpose": "维持高昂的情绪密度和视觉丰富度。",
+   "reconstruction_prompt": "A Chinese man wearing sunglasses and a gold chain, holding a microphone close to his mouth, singing passionately, neon lights background."
+  },
+  {
+   "idx": 8,
+   "start_s": 11.53,
+   "end_s": 12.55,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "动作与前一个镜头类似，画中画内容更新为其他颜色的跑车。",
+   "lighting": "霓虹灯光。",
+   "transition_in": "cut",
+   "purpose": "持续的视觉刺激，保持节奏紧凑。",
+   "reconstruction_prompt": "A Chinese man wearing sunglasses and a gold chain, holding a microphone, energetic performance, neon lights background."
+  },
+  {
+   "idx": 9,
+   "start_s": 12.55,
+   "end_s": 13.05,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子张大嘴巴激情呐喊，画中画再次出现美女和跑车。",
+   "lighting": "霓虹灯光。",
+   "transition_in": "cut",
+   "purpose": "为最终的促单环节做最后的冲刺蓄力。",
+   "reconstruction_prompt": "A Chinese man wearing sunglasses and a gold chain, holding a microphone, mouth wide open yelling, neon lights background."
+  },
+  {
+   "idx": 10,
+   "start_s": 13.05,
+   "end_s": 15.1,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子突然站起，一脚踩在椅子上，手握麦克风大喊。画面布满舞台烟雾，同时叠加了逼真的直播间UI（头像、弹幕、礼物、点赞），以及满屏飘动的“下单”艺术字。",
+   "lighting": "背景变为烟雾缭绕的舞台光效，主体依然明亮。",
+   "transition_in": "cut",
+   "purpose": "终极促单。利用肢体动作的爆发和模拟真实直播间的UI特效，制造极强的紧迫感和下单冲动。",
+   "reconstruction_prompt": "A Chinese man wearing sunglasses and a gold chain, standing up with one knee resting on a gaming chair, holding a microphone, shouting aggressively, dense stage smoke, neon lights background, full body energy."
+  }
+ ],
+ "style": {
+  "palette": "赛博朋克霓虹色调（深空蓝、荧光紫、亮粉、镭射红）搭配人物的纯黑服饰形成反差。",
+  "lighting": "夸张的舞台/夜店布光，背景是高亮度的LED线条和光斑，人物面部采用平整且明亮的主光去除了阴影。",
+  "lens_and_texture": "广角镜头感，焦点清晰，带有典型的AI生成视频的平滑质感，无明显噪点。",
+  "graphics_and_text": "极度夸张的后期包装：巨大的3D描边艺术字（“牌面！安排！”）、带白色柔边和投影的悬浮画中画（PiP）、全套高仿直播间交互UI界面（弹幕滚动、礼物连击、点赞红心），以及满屏飘动的小型“下单”贴纸。"
+ },
+ "sound_guess": "推测使用了BPM在128以上的重低音土嗨电音/DJ舞曲作为底噪，配合主播撕裂般的高亢喊麦配音（“家人们”、“上车”等话术），在文字弹出和画面切换时带有重击（Whoosh/Hit）音效。",
+ "techniques": [
+  {
+   "name": "悬浮画中画蒙太奇 (Floating PiP Montage)",
+   "how": "1. 生成或拍摄一段主播持续高能讲话的基础视频。2. 准备多段能够刺激目标受众的B-roll素材（如豪车、美女、钞票等）。3. 在剪辑软件（如CapCut/剪映）中，将B-roll素材作为画中画层导入，缩小比例，添加圆角和轻微的发光/阴影效果。4. 将这些画中画错落有致地分布在主播周围的空白区域，并随音乐节奏快速硬切更换画中画的内容，保持主画面不切，从而在不打断主播情绪连贯性的前提下提供高密度的信息刺激。",
+   "evidence_shots": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "transferable": true
+  },
+  {
+   "name": "伪造直播间高潮视效 (Fake Live-Stream Climax VFX)",
+   "how": "1. 在视频的高潮部分（如促单环节），让主体做出突破常规画幅的动作（如突然站起、凑近镜头）。2. 在后期中叠加一层预先制作好的、带有透明通道的“直播间UI”视频模板（包含疯狂滚动的弹幕、不断弹出的礼物特效、右上角的在线人数飙升）。3. 添加满屏随机浮动或闪烁的核心转化文案（如“下单”、“抢”），并配合舞台烟雾贴纸叠加，制造出一种“直播间已经抢疯了”的虚假但极具感染力的群体效应。",
+   "evidence_shots": [
+    10
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Kling",
+   "Runway Gen-2",
+   "CapCut"
+  ],
+  "pipeline": "1. 使用Midjourney生成具有一致性特征的DJ主播图片以及背景。2. 将图片导入Kling或Runway Gen-2生成带大动作的口型视频。3. 分别生成画中画需要的B-roll视频。4. 在剪映/CapCut中进行复杂的后期合成，包括画中画排版、添加3D文字特效、叠加烟雾素材以及最后的直播间UI遮罩。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定新视频的人设（如：西装革履的成功导师、赛博朋克风的带货AI），并构思几句极具煽动性的喊话文案。",
+  "使用图像生成工具生成主体的多张关键帧（坐着说话、站起来激动指着镜头等），背景需留出足够的空间。",
+  "使用图生视频大模型将这些关键帧转化为视频，提示词需强调夸张的肢体语言和嘴部动作。",
+  "针对你想推销的产品或概念，生成或收集3-5段视觉冲击力强的B-roll短视频。",
+  "将主体视频拖入剪辑软件主轨道，根据喊话节奏进行剪辑。",
+  "在主播情绪开始高涨时，引入B-roll视频作为画中画，排布在人物两侧，每隔1-2秒切换一次画中画内容。",
+  "在视频最后3秒的促单环节，叠加全套的“模拟直播间UI”素材，并在屏幕上铺满闪烁的促单指令文字（如“立即购买”）。",
+  "配上极具节奏感的BGM和激情澎湃的配音，添加相应的UI音效。"
+ ],
+ "skill_draft": {
+  "name": "hype-streamer-montage",
+  "description": "Generates a high-energy, simulated live-stream video featuring a hype-man host, floating picture-in-picture (PiP) showcases, and aggressive fake live-stream UI overlays to drive urgency. Trigger when the user wants a highly persuasive, aggressive sales video or a parody of hype-streamer culture.",
+  "when_to_use": [
+   "Create a hype video selling a course with luxury cars flying around.",
+   "Make a live stream parody where a DJ aggressively promotes my new app.",
+   "I want a high-energy sales video with a fake live chat and 'buy now' text everywhere."
+  ],
+  "inputs": [
+   "Host persona (e.g., 'crypto bro', 'motivational speaker', 'streetwear DJ')",
+   "Background style (e.g., 'neon cyberpunk', 'luxury penthouse')",
+   "B-roll subjects for PiP (e.g., 'sports cars, rockets, stacks of money')",
+   "Call-to-action text (e.g., 'BUY NOW', 'SUBSCRIBE')"
+  ],
+  "workflow": [
+   "Generate base images of the {Host persona} in the {Background style}, ensuring they have aggressive, energetic poses (e.g., shouting, pointing, standing up suddenly).",
+   "Convert these images to dynamic videos using an image-to-video model, prioritizing large motion and expressive facial animation.",
+   "Generate 3-5 short, looping B-roll clips based on {B-roll subjects for PiP}.",
+   "Composite the video: Place the B-roll clips as rounded picture-in-picture floating panels around the host, switching them rapidly (every 1-2 seconds).",
+   "For the final climax segment, composite a fake live-stream UI overlay (scrolling chat, flying hearts, gift animations) on top of the footage.",
+   "Overlay the {Call-to-action text} as bold, floating, and flashing 3D text graphics across the screen during the climax."
+  ],
+  "prompt_templates": [
+   {
+    "name": "host_base_image",
+    "template": "A highly energetic {Host persona}, sitting in a chair, leaning forward aggressively, shouting into a microphone, exaggerated body language, {Background style} background with dynamic lighting, vibrant colors, hyper-realistic, 8k."
+   },
+   {
+    "name": "host_climax_image",
+    "template": "A highly energetic {Host persona}, suddenly standing up, one foot on the chair, pointing directly at the camera, dominating pose, shouting aggressively, dense stage smoke, {Background style} background, dramatic lighting, highly detailed."
+   },
+   {
+    "name": "b_roll_clip",
+    "template": "Dynamic cinematic shot of {B-roll subject}, fast motion, high contrast, vibrant colors, photorealistic."
+   }
+  ],
+  "qa_checklist": [
+   "Does the host display exaggerated, high-energy movements?",
+   "Are there floating PiP panels displaying the B-roll subjects?",
+   "Does the final segment include a fake live-stream UI overlay?",
+   "Is the Call-to-action text prominently featured and flashing/floating at the end?"
+  ],
+  "pitfalls": [
+   "Generating a host that is too static or lacks energy, ruining the hype vibe.",
+   "Making the PiP panels too large, covering the host's face.",
+   "Forgetting the fake UI overlay, which is crucial for the 'live urgency' effect.",
+   "Using low-tempo music (if audio is added later); this format requires very fast, aggressive audio to work."
+  ]
+ },
+ "uncertainties": [
+  "具体使用了哪个人像生成和视频生成模型（Midjourney+Runway/Kling是猜测）。",
+  "背景音乐和配音的具体内容，因为原视频静音，只能根据画面推测是强节奏的电音和喊麦。"
+ ]
+}

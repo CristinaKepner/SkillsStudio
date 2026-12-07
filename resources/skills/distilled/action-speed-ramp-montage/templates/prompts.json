@@ -1,0 +1,6 @@
+{
+ "charge_wide": "Wide shot, {char_a} and {char_b} facing off in {env}, {lighting}, high contrast, dramatic shadows, wide angle perspective, tension.",
+ "charge_ecu": "Extreme close up on {focus_detail}, {lighting} highlighting the textures, subtle camera drift, preparing to strike, intense focus.",
+ "burst_impact": "Macro close up of the exact impact moment: {weapon_or_fist} striking {target}, extremely heavy impact, {particles} bursting outward, heavy motion blur, handheld camera shake, cinematic low-key lighting.",
+ "feedback_slide": "High-angle wide shot, {char_b} sliding backwards violently across the ground, {debris} kicking up from their feet, resisting the enormous impact force, dynamic motion, epic scale."
+}

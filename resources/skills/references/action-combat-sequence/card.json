@@ -1,0 +1,166 @@
+{
+ "title": "AI动作电影感近身格斗运镜与剪辑",
+ "one_line": "通过手持感运镜、动作卡点剪辑与景别切换，构建高燃流畅的近身格斗场景。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 9.53,
+  "shot_count": 4,
+  "pace": "快节奏，动作导向，约 25 剪/分钟"
+ },
+ "hook": "两人在狭窄走廊中瞬间爆发激烈的近距离踢打与格挡。",
+ "structure": [
+  "近身交锋",
+  "距离拉开与对峙",
+  "情绪特写",
+  "场景切换与突发反击"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 11.6,
+   "end_s": 13.1,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "handheld",
+   "subject_action": "黑衣男用手臂格挡白裤男的高扫踢，动作连贯激烈。",
+   "lighting": "冷色调，顶部走廊灯光，对比度强。",
+   "transition_in": "open",
+   "purpose": "建立冲突，展现激烈的物理对抗。",
+   "reconstruction_prompt": "Two men engaged in close-quarters hand-to-hand combat in a dim corridor, one man in a black jacket blocking a high kick from a man in a black shirt and white pants, dynamic action, motion blur."
+  },
+  {
+   "idx": 2,
+   "start_s": 13.1,
+   "end_s": 14.13,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "白裤男落地站定呈格斗姿态，对手被击退至画面边缘。",
+   "lighting": "冷色调，走廊环境光。",
+   "transition_in": "match cut",
+   "purpose": "展示动作结果，拉开空间距离准备下一回合。",
+   "reconstruction_prompt": "A man in a black shirt and white pants landing in a wide combat stance in a dark hallway, fists clenched, intense body language, wide shot."
+  },
+  {
+   "idx": 3,
+   "start_s": 14.13,
+   "end_s": 15.03,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "白裤男面露怒色，死死盯住前方。",
+   "lighting": "面部有清晰的顶光轮廓。",
+   "transition_in": "cut",
+   "purpose": "放大情绪反应，建立紧张感与压迫感。",
+   "reconstruction_prompt": "Medium close up of an Asian man with an angry, intense expression in a dim hallway, staring sharply forward, cinematic lighting, high contrast."
+  },
+  {
+   "idx": 4,
+   "start_s": 15.03,
+   "end_s": 21.13,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "handheld",
+   "subject_action": "身穿战术背心的男子正在废墟中打电话，突然被袭，迅速下蹲躲避并展开反击。",
+   "lighting": "自然侧光，废墟环境偏灰暗。",
+   "transition_in": "cut",
+   "purpose": "转移场景，通过突发袭击再次拉升动作戏的肾上腺素。",
+   "reconstruction_prompt": "A man in black tactical gear holding a phone in an abandoned concrete building, suddenly ducking to dodge an attack from another man, seamlessly transitioning into tactical hand-to-hand combat, shaky cam."
+  }
+ ],
+ "style": {
+  "palette": "低饱和度冷色调（黑、白、灰、冷蓝）",
+  "lighting": "高对比度顶光与侧光，突出肌肉与服装质感",
+  "lens_and_texture": "模拟手持摄影的晃动感，强烈的动作动态模糊",
+  "graphics_and_text": "右上角有YouArt和Seedance 2.0水印"
+ },
+ "sound_guess": "原视频无音频。推测匹配了沉重的打击音效（拳脚相加、格挡声）、紧张的低频BGM以及受击时的重音卡点。",
+ "techniques": [
+  {
+   "name": "动作连贯匹配剪辑 (Action Match Cut)",
+   "how": "在前一个镜头动作发力的瞬间（如踢腿命中或格挡）进行剪辑，下一个镜头接续该动作的后摇或落地姿态。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "情绪缓冲特写 (Reaction Buffer)",
+   "how": "在两段激烈的全景/中景打斗之间，插入0.5-1秒的角色面部特写，展现愤怒或惊讶，控制节奏并积蓄下一波打斗的能量。",
+   "evidence_shots": [
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "突发动作转场 (Surprise Attack Transition)",
+   "how": "新场景以相对静态的动作（如打电话）开场，在1秒内迅速引入画外攻击打破平静，形成强烈的视觉反差。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Seedance 2.0"
+  ],
+  "pipeline": "大概率采用视频生视频 (Video-to-Video) 工作流，输入真人动作捕捉或电影打斗素材作为控制参考，通过Seedance进行风格化转绘，最后在后期软件中进行卡点剪辑。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "构思动作拆解：将连贯的格斗拆解为“攻击/格挡”、“落地对峙”、“情绪特写”、“反击”四个节拍。",
+  "准备参考视频：录制或寻找真人动作视频作为骨骼/运动参考，确保物理规律准确。",
+  "分镜生成：使用视频生成大模型（结合视频参考或精准的动作提示词）分别生成中景打斗、特写和躲避反击的素材。",
+  "后期剪辑：在动作发力点（受击瞬间）切镜，确保视觉动量在不同景别间无缝传递。"
+ ],
+ "skill_draft": {
+  "name": "action-combat-sequence",
+  "description": "生成一段快节奏的近身格斗视频序列。通过手持中景、动作连贯匹配剪辑、情绪特写以及突发反击等多种景别和节奏的切换，营造具有电影感的动作场景。",
+  "when_to_use": [
+   "需要制作燃向动作混剪",
+   "生成电影级别的打斗场景",
+   "需要表现角色的战术素养与反应能力"
+  ],
+  "inputs": [
+   "character_a_desc",
+   "character_b_desc",
+   "environment",
+   "combat_style"
+  ],
+  "workflow": [
+   "生成中景镜头：角色A与角色B发生激烈的肢体碰撞与格挡，带有强烈的动态模糊。",
+   "生成全景镜头：承接上一动作，展示一方被击退或双方拉开距离的对峙姿态。",
+   "生成特写镜头：聚焦其中一方带有杀气或愤怒的面部表情。",
+   "生成突发镜头：切换场景或角度，角色在平静状态下突遭袭击并迅速闪避反击。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "clash_shot",
+    "template": "Medium shot, {character_a_desc} and {character_b_desc} engaged in intense close-quarters {combat_style} in {environment}, dynamic action, motion blur, handheld camera."
+   },
+   {
+    "name": "reaction_shot",
+    "template": "Close up, {character_a_desc} showing an intense, angry expression in {environment}, cinematic lighting, pushing in."
+   },
+   {
+    "name": "surprise_attack",
+    "template": "Medium shot, {character_b_desc} standing casually in {environment}, suddenly ducking to avoid a surprise attack, immediately shifting into a combat stance, shaky cam."
+   }
+  ],
+  "qa_checklist": [
+   "各镜头之间的角色外观是否保持基本一致？",
+   "动作过渡是否有逻辑（例如攻击与受击的因果关系）？",
+   "镜头是否有足够的手持晃动感以增强动作张力？"
+  ],
+  "pitfalls": [
+   "AI在生成快速肢体动作时容易出现多余的手臂或腿，需要反复抽卡或使用严格的视频参考。",
+   "特写镜头与全景镜头的光影方向不一致，破坏空间连贯性。"
+  ]
+ },
+ "uncertainties": [
+  "具体的音频配乐和音效卡点策略（原视频静音）。",
+  "生成过程中是否使用了真人动作视频作为 ControlNet/V2V 的底层参考。"
+ ]
+}

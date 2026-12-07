@@ -1,0 +1,260 @@
+{
+ "title": "强反差爆款口播包装",
+ "one_line": "利用高反差全屏大字报和黑白/画中画等多视角切换，打破传统口播的沉闷感，制造极强的视觉冲击力。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 18.44,
+  "shot_count": 10,
+  "pace": "极快，结合情绪递进的快速剪辑"
+ },
+ "hook": "主讲人直视镜头抛出悬念后，画面突变为高饱和度纯色背景加巨大数字的快速跳动，瞬间拉升期待值并制造落差。",
+ "structure": [
+  "设置悬念 (口播)",
+  "数字暴击 (全屏文字排版)",
+  "情绪定调 (黑白B-roll)",
+  "多维视角展示 (多机位与媒介画中画)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 4.84,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "主讲人在昏暗环境下面对镜头讲话，手持小物件。画面中央配有跟随语音的字幕。",
+   "lighting": "暗调，侧面轮廓光源，营造质感。",
+   "transition_in": "open",
+   "purpose": "人物出场，抛出核心前提，吸引注意力。",
+   "reconstruction_prompt": "A medium close-up of a woman talking directly to the camera in a dimly lit room, moody cinematic lighting, side light, holding a small object."
+  },
+  {
+   "idx": 2,
+   "start_s": 4.84,
+   "end_s": 5.6,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "纯白背景上出现黑色的粗体数字片段。",
+   "lighting": "无光影，纯色平面。",
+   "transition_in": "cut",
+   "purpose": "利用纯色背景制造视觉突变，强调关键数字的第一部分。",
+   "reconstruction_prompt": "A solid white vertical frame with bold black text '$3,' in the center, minimalist design."
+  },
+  {
+   "idx": 3,
+   "start_s": 5.6,
+   "end_s": 6.56,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "背景变为高饱和度的黄色，数字更新且颜色变为红色。",
+   "lighting": "无光影，纯色平面。",
+   "transition_in": "cut",
+   "purpose": "色彩突变，进一步强化视觉刺激和紧张感。",
+   "reconstruction_prompt": "A solid bright yellow vertical frame with bold red text '$3,7' in the center, minimalist design."
+  },
+  {
+   "idx": 4,
+   "start_s": 6.56,
+   "end_s": 10.12,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "黑底白字，先展示完整数字，随后大号粗体文字逐行堆叠填满屏幕。",
+   "lighting": "无光影，纯黑平面。",
+   "transition_in": "cut",
+   "purpose": "完整揭示痛点数据，并抛出全片的核心主题（血的教训）。",
+   "reconstruction_prompt": "A solid black vertical frame with bold white text stacking line by line, dynamic typography graphic."
+  },
+  {
+   "idx": 5,
+   "start_s": 10.12,
+   "end_s": 10.92,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "主讲人戴眼镜面对镜头讲话，画面处理为黑白。",
+   "lighting": "柔和自然光，黑白高对比度。",
+   "transition_in": "cut",
+   "purpose": "切入叙事时空，用黑白表示“过去”或“惨痛经历”。",
+   "reconstruction_prompt": "Black and white medium close-up of a woman with glasses talking to the camera, wearing a hoodie."
+  },
+  {
+   "idx": 6,
+   "start_s": 10.92,
+   "end_s": 11.8,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "展示无人的双显示器办公桌面，黑白画面。",
+   "lighting": "屏幕发光与环境暗光对比，黑白。",
+   "transition_in": "cut",
+   "purpose": "补充工作状态的空镜头，保持节奏。",
+   "reconstruction_prompt": "Black and white medium shot of a modern dark desk setup with dual glowing monitors and a laptop."
+  },
+  {
+   "idx": 7,
+   "start_s": 21.52,
+   "end_s": 23.88,
+   "shot_size": "WS",
+   "angle": "overhead",
+   "camera_move": "static",
+   "subject_action": "俯拍视角，主讲人坐在桌前操作电脑，抬头看向镜头。",
+   "lighting": "顶部明亮自然光。",
+   "transition_in": "cut",
+   "purpose": "打破平视视角的单调，增加空间层次感。",
+   "reconstruction_prompt": "An overhead high-angle shot of a woman sitting at a wooden desk using a laptop, looking up at the camera, modern bright interior."
+  },
+  {
+   "idx": 8,
+   "start_s": 23.88,
+   "end_s": 25.28,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "展示社交媒体（Instagram）的个人主页UI截图。",
+   "lighting": "亮色调扁平化设计。",
+   "transition_in": "cut",
+   "purpose": "通过UI界面交代背景信息或受众属性，丰富视觉媒介。",
+   "reconstruction_prompt": "A clean screen graphic overlay of a social media profile page on a plain light background."
+  },
+  {
+   "idx": 9,
+   "start_s": 25.28,
+   "end_s": 26.72,
+   "shot_size": "MS",
+   "angle": "side",
+   "camera_move": "static",
+   "subject_action": "侧面视角，主讲人面对电脑屏幕（视频会议），桌上有补光灯和麦克风。",
+   "lighting": "电脑屏幕和补光灯提供主光源。",
+   "transition_in": "cut",
+   "purpose": "展示真实的工作/直播场景，增加内容的纪实感。",
+   "reconstruction_prompt": "A side profile shot of a woman sitting at a desk with a large softbox light and a studio microphone, looking at a monitor."
+  },
+  {
+   "idx": 10,
+   "start_s": 26.72,
+   "end_s": 28.16,
+   "shot_size": "CU",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "特写镜头拍摄桌面上的相机监视器，监视器屏幕内显示主讲人面对镜头比耶。",
+   "lighting": "监视器屏幕发光，周围环境较暗。",
+   "transition_in": "cut",
+   "purpose": "利用媒介嵌套（画中画）制造视觉趣味性，展示幕后感。",
+   "reconstruction_prompt": "A close-up shot of a camera external monitor sitting on a dark desk. The monitor screen displays a woman holding up a peace sign. Soft background blur."
+  }
+ ],
+ "style": {
+  "palette": "主时间线口播为暗调/自然色，大字报采用极简高对比度纯色（黑/白/黄/红），闪回回忆片段为黑白灰。",
+  "lighting": "口播部分多用侧向轮廓光营造电影感，大字报无光影纯平面，B-roll多为自然光或屏幕光。",
+  "lens_and_texture": "清晰锐利的数字感，无明显胶片做旧，UI和排版文字边缘锐利。",
+  "graphics_and_text": "大量使用无衬线粗体字（Bold），剧中居中排版，辅以UI截图和跟随语音的动态字幕。"
+ },
+ "sound_guess": "推测有强节奏感的鼓点或电子节奏音乐配合剪辑点；大字报出现时可能有低频的‘砰’或‘唰’的音效；主讲人的人声口播清晰且经过了压缩处理。",
+ "techniques": [
+  {
+   "name": "高反差全屏大字报 (High-Contrast Full-Screen Typography)",
+   "how": "在常规实拍口播中间，突然切入1-2秒的纯色背景图（白、黄、黑等），配合极大的粗体字居中显示核心数据或痛点。多张图片快速连续切换，文字可以通过逐字堆叠来增强视觉动感。",
+   "evidence_shots": [
+    2,
+    3,
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "黑白情绪闪回 (B&W Emotional Flashback)",
+   "how": "将描述“过去”、“错误经验”或“干活过程”的B-roll素材在后期去色处理成黑白，与主时间线的彩色影像形成强烈的视觉和情绪区隔。",
+   "evidence_shots": [
+    5,
+    6
+   ],
+   "transferable": true
+  },
+  {
+   "name": "多维画中画视角 (Multi-cam & Meta-screen framing)",
+   "how": "打破单一的平视镜头。引入高机位俯拍、侧边工作照，甚至直接拍摄相机监视器屏幕、手机屏幕，或直接全屏插入UI截图，丰富“讲故事”的媒介形态。",
+   "evidence_shots": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney (生成高质量的空镜头和UI素材)",
+   "CapCut / Premiere Pro (用于高频剪辑和文字排版)"
+  ],
+  "pipeline": "录制主A-roll素材 -> 设计纯色背景大字报序列 -> 收集/生成不同视角和黑白风格的B-roll素材 -> 在剪辑软件中踩点铺设文字，混剪多视角素材，最后添加字幕和音效。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定脚本的‘大冲突’或‘核心痛点’（如损失的金额、踩过的坑）。",
+  "拍摄一段情绪饱满、直视镜头的暗调口播作为开场悬念。",
+  "制作3-4张极简纯色背景（白、黄、黑）的大字报图片，用粗体无衬线字体突出核心数字和钩子文案。",
+  "拍摄或AI生成几段工作场景的B-roll，包含平视、俯拍、侧拍等不同视角，将部分处理成黑白。",
+  "拍摄或制作一个带有‘画中画’元素的镜头（如：录制相机监视器的画面，或截取社交媒体主页）。",
+  "在剪辑软件中，将大字报以极快节奏（0.5-1秒）紧接在悬念后切入，随后用音乐节奏串联黑白片段与多视角素材。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-typography-and-multicam-hook",
+  "description": "Generates a fast-paced video structure intercutting a talking head with full-screen bold typography hooks, black-and-white cutaways, and alternative camera angles (overhead, screen-in-screen) to maintain high visual engagement.",
+  "when_to_use": [
+   "The user wants a high-energy hook for an informational video.",
+   "The video is about 'lessons learned', financial losses, or dramatic transformations.",
+   "The user wants to break up a boring talking-head video with dynamic visual elements."
+  ],
+  "inputs": [
+   "topic_and_hook_text",
+   "key_metric_or_number",
+   "subject_appearance"
+  ],
+  "workflow": [
+   "Generate an initial dramatic talking-head shot establishing the premise.",
+   "Create a sequence of 2-3 solid color text slides (e.g., white, yellow, black) building up the {key_metric_or_number} and the main hook statement.",
+   "Generate black-and-white B-roll shots showing the subject working, struggling, or in a flashback state.",
+   "Generate alternative angle shots of the subject (e.g., overhead desk shot, side profile in a studio setting).",
+   "Generate a 'meta' shot, such as focusing on a camera monitor that displays the subject, or a clean UI mockup related to the topic.",
+   "Assemble the shots with rapid cuts, explicitly matching the stark text reveals to audio beats or transition sound effects."
+  ],
+  "prompt_templates": [
+   {
+    "name": "typography_slide",
+    "template": "A solid {color} vertical frame with bold {text_color} text '{text_content}' in the center, minimalist design, stark contrast."
+   },
+   {
+    "name": "bw_b_roll",
+    "template": "Black and white video of {subject_appearance} doing {activity}, medium shot, cinematic lighting, documentary style."
+   },
+   {
+    "name": "overhead_shot",
+    "template": "Overhead high-angle shot looking down at {subject_appearance} sitting at a desk doing {activity}, looking up at the camera, clean modern setup."
+   },
+   {
+    "name": "meta_monitor_shot",
+    "template": "A close-up of a camera external monitor sitting on a desk. The monitor screen clearly displays {subject_appearance} doing {action}. Soft background blur."
+   }
+  ],
+  "qa_checklist": [
+   "Is the typography stark, bold, and using completely solid background colors?",
+   "Are the flashback/process B-roll shots visually distinct (e.g., black and white)?",
+   "Are there multiple camera angles (overhead, side, meta-screen) besides the frontal talking head?",
+   "Does the pacing feel extremely fast and impactful during the text reveals?"
+  ],
+  "pitfalls": [
+   "The text is too small, uses a hard-to-read font, or lacks color contrast.",
+   "The B&W footage looks like a mistake rather than a deliberate stylistic choice.",
+   "The transition into the typography segment is too slow, losing the 'jump scare' element."
+  ]
+ },
+ "uncertainties": [
+  "具体的背景音乐类型和音效设计无法听到，只能根据剪辑节奏推测为强鼓点或特效音。",
+  "无法确定人物镜头是完全由真人实拍还是运用了AI换脸技术。",
+  "极快的大字报切换中是否带有微小的推拉变焦或特效过渡，受限于关键帧采样无法100%确认。"
+ ]
+}

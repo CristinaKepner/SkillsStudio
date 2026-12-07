@@ -1,0 +1,190 @@
+{
+ "title": "逆光帷幕揭示与情感特写快切",
+ "one_line": "通过帷幕拉开结合强逆光塑造戏剧性出场，随后用密集的人物落泪特写正反打推高情绪，最终黑场落幅引出片名。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 10.73,
+  "shot_count": 6,
+  "pace": "前缓后急，在高潮情绪点处进行快速剪辑（约33切/分钟）"
+ },
+ "hook": "黑色帷幕向两侧缓缓拉开，强烈的逆光从缝隙中刺出，带来极强的视觉期待。",
+ "structure": [
+  "帷幕揭示",
+  "群像出场",
+  "情感特写连击",
+  "单人高潮独白",
+  "黑场片名"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 4.37,
+   "end_s": 9.4,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "黑色的幕布向两侧拉开，三位主角站在舞台中央望向镜头，强烈的聚光灯从他们正后方打来。",
+   "lighting": "强逆光，高对比度，背景有暖色舞台点光源。",
+   "transition_in": "open",
+   "purpose": "营造史诗感与神秘感，戏剧性地引出主角群。",
+   "reconstruction_prompt": "A dark theater curtain slowly opens to reveal a group of three young adults, one woman and two men, standing on a stage. Strong cinematic backlight shines directly from behind them, initially creating silhouettes, then exposing their faces as the camera pushes in. Warm glowing bokeh lights in the background, dramatic atmosphere."
+  },
+  {
+   "idx": 2,
+   "start_s": 9.4,
+   "end_s": 10.03,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "金发女子看着镜头微笑，眼中含着泪水。",
+   "lighting": "暖色轮廓光，脸部有柔和的补光，背景是虚化的化妆镜灯泡。",
+   "transition_in": "cut",
+   "purpose": "展示角色被深深打动的反应，开启情感高潮。",
+   "reconstruction_prompt": "Close up of a beautiful blonde young woman smiling gently, looking directly at the camera, her eyes glossy with unshed tears. Cinematic warm lighting, soft rim light on her hair, blurred background with makeup vanity lights, 85mm lens, shallow depth of field."
+  },
+  {
+   "idx": 3,
+   "start_s": 10.03,
+   "end_s": 10.62,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "黑发男子凝视镜头，一滴眼泪从脸颊滑落。",
+   "lighting": "暖色轮廓光，背景虚化光斑。",
+   "transition_in": "cut",
+   "purpose": "延续并加深悲伤或感动的情绪。",
+   "reconstruction_prompt": "Extreme close up of a dark-haired young man's face, deeply emotional expression, looking directly into the lens, a single tear rolling down his cheek. Warm cinematic lighting, strong rim light, blurred vanity lights in the background."
+  },
+  {
+   "idx": 4,
+   "start_s": 10.62,
+   "end_s": 11.23,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "卷发男子眼含热泪，嘴角带着欣慰的微表情。",
+   "lighting": "暖色调，轮廓光，背景散景。",
+   "transition_in": "cut",
+   "purpose": "完成三人情感反应的排比，将情绪推至顶点。",
+   "reconstruction_prompt": "Close up of a young man with curly hair, highly emotional expression with a subtle smile, glossy teary eyes looking at the camera. Cinematic warm lighting, out of focus warm circular lights in the background."
+  },
+  {
+   "idx": 5,
+   "start_s": 11.23,
+   "end_s": 13.65,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "卷发男子对着镜头说话，背后有极强的光源。",
+   "lighting": "极强的正后方聚光灯（Spotlight），在头部周围形成光晕（Halo effect）。",
+   "transition_in": "cut",
+   "purpose": "全片的总结性陈述或情感爆发点。",
+   "reconstruction_prompt": "Medium close up of a young man with curly hair wearing a white shirt and black tie, talking directly to the camera. A very strong bright spotlight is directly behind his head, creating a brilliant halo effect and lens flare. Warm atmospheric stage lighting in the background."
+  },
+  {
+   "idx": 6,
+   "start_s": 13.65,
+   "end_s": 15.1,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "纯黑背景上出现白色文字“SEEDANCE 2”。",
+   "lighting": "无，纯黑底白字。",
+   "transition_in": "cut",
+   "purpose": "干净利落的结尾，揭示片名。",
+   "reconstruction_prompt": "White bold sans-serif text reading 'SEEDANCE 2' perfectly centered on a solid black background."
+  }
+ ],
+ "style": {
+  "palette": "暖色调为主（黑、金、深棕），通过深色背景与明亮的光源形成强烈对比。",
+  "lighting": "极致的逆光（Backlight/Rim light）美学，辅以舞台点光源作为背景点缀。",
+  "lens_and_texture": "大光圈浅景深，唯美的背景圆形散景（Bokeh），轻微的镜头光晕。",
+  "graphics_and_text": "结尾居中、无衬线粗体、纯白色的片名字幕。"
+ },
+ "sound_guess": "由于原片无声，推测配有宏大抒情的管弦乐或慢速钢琴曲，在帷幕拉开时有环境音效，在特写快切时可能有配合心跳声或音乐重音的音效。",
+ "techniques": [
+  {
+   "name": "逆光帷幕揭示 (Backlit Curtain Reveal)",
+   "how": "使用深色的幕布填满画面作为起幅，幕布从中央向两侧拉开，同时在幕布正后方放置强光源。这样人物在显露的最初阶段会呈现剪影，随后摄像机向前推进，人物脸部细节才逐渐清晰。这种手法极大地增强了出场的史诗感和期待感。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "情绪特写快切连击 (Emotional CU Montage)",
+   "how": "在群像建立后，迅速（每0.6秒左右）切入每个角色的面部大特写。要求所有特写保持一致的光影风格（暖色轮廓光+虚化背景），且人物都要表现出极致的情感（眼含热泪、流泪、强颜欢笑）。这种视觉排比能在极短时间内将观众的代入感推向高潮。",
+   "evidence_shots": [
+    2,
+    3,
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney (生成基础图像以保证灯光和人物质感的一致性)",
+   "Runway Gen-2 或 Pika (图生视频，控制幕布拉开和人物微表情)"
+  ],
+  "pipeline": "先用 Midjourney 生成具备统一舞台逆光风格的全景图和单人特写图。利用 AI 视频工具的局部运动笔刷（Motion Brush）控制幕布拉开，并通过提示词生成流泪和说话的动态。最后在 CapCut 等剪辑软件中进行快节奏拼接并添加结尾黑场文字。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定题材和主角群，构思一个暗调、带有聚光灯或逆光环境的场景（如剧院、废墟或太空舱）。",
+  "使用 AI 图像工具生成一张幕布/大门紧闭的图，以及一张遮挡物打开后主角群站在强逆光下的中景图。",
+  "为主角群中的每个成员生成面部特写图，提示词需强调“眼含热泪”、“轮廓光”、“背景散景”。",
+  "将图片导入 AI 视频生成工具，让遮挡物打开；让特写图中的人物产生微小的面部动态（眨眼、流泪）。",
+  "在剪辑软件中排版：先放置揭示画面的长镜头（约5秒），随后连续快切3-4个人物的情绪特写（每个约0.6秒），最后切入单人总结镜头，直接接黑场和纯色标题文字。"
+ ],
+ "skill_draft": {
+  "name": "backlit-emotional-reveal",
+  "description": "创建一个极具戏剧性的出场序列：通过物理遮挡物（如帷幕）的拉开和强逆光揭示群像，随后紧接一组快速的人物落泪/感动特写，最后以黑场标题收尾。适用于预告片高潮或感人故事的结尾。",
+  "when_to_use": [
+   "我要做一个感人的预告片结尾",
+   "帮我生成一个戏剧性的人物集体出场",
+   "如何表现一群人被深深打动的时刻"
+  ],
+  "inputs": [
+   "主角群的描述（如：三位宇航员、一群年轻舞者）",
+   "场景设定（必须是暗调环境，如：舞台、太空舱）",
+   "结尾出现的片名文字"
+  ],
+  "workflow": [
+   "生成遮挡物打开的起幅长镜头，配合强逆光和 {场景设定} 展现 {主角群} 的轮廓，随后相机推进看清面部。",
+   "为 {主角群} 中的每个成员分别生成面部大特写镜头，统一使用暖色逆光和背景光斑，人物表情设定为感动、流泪或含泪微笑。",
+   "生成一个居中人物的开口说话镜头，背后设置极强的聚光灯造成光晕。",
+   "生成一张黑底白字的 {片名文字} 图像。",
+   "将生成的素材按以下节奏剪辑：长镜头揭示(5秒) -> 特写1(0.6秒) -> 特写2(0.6秒) -> 特写3(0.6秒) -> 说话镜头(2秒) -> 片名(1.5秒)。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "Reveal Shot",
+    "template": "A dark barrier slowly opening to reveal {主角群} standing in the center of a {场景设定}. Strong cinematic backlight shining directly from behind them, initially creating a silhouette effect, then revealing their faces as the camera pushes in. Warm glowing lights in the background. High contrast, epic dramatic atmosphere."
+   },
+   {
+    "name": "Emotional CU",
+    "template": "Extreme close up of {主角群中某个角色的描述}'s face, looking directly at the camera, highly emotional, glossy eyes with a single tear falling. Cinematic lighting, strong rim light on hair, out of focus lights in the background. Photorealistic, 85mm lens."
+   },
+   {
+    "name": "Climax Statement",
+    "template": "Medium close up of {主角群中居中角色的描述}, speaking to the camera. A very strong bright spotlight directly behind the head creating a lens flare and bright halo effect. Dramatic cinematic lighting in a {场景设定}."
+   }
+  ],
+  "qa_checklist": [
+   "第一个镜头是否具有物理遮挡物打开和强烈的逆光效果？",
+   "特写镜头的人物情绪是否到位（含泪/落泪）？",
+   "所有镜头是否保持了一致的光影风格（高对比逆光+背景散景）？",
+   "剪辑节奏是否在特写处明显加快？"
+  ],
+  "pitfalls": [
+   "特写镜头的光源方向与全景不匹配（如特写变成了平淡的顺光）。",
+   "AI 生成帷幕拉开动画时发生严重形变，破坏了真实感（建议多抽卡或使用运动笔刷精确控制）。",
+   "特写镜头剪得太长，导致高潮部分情绪拖沓，丧失了排比的冲击力。"
+  ]
+ },
+ "uncertainties": [
+  "由于缺少音频，无法确定特写快切时是否有配合的重音音效或特定的音乐节拍踩点。",
+  "无法确定生成帷幕拉开效果所使用的具体 AI 视频模型，处理这种复杂的物理遮挡和光影变化的难度较大。"
+ ]
+}

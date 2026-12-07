@@ -1,0 +1,128 @@
+{
+ "title": "悬浮分层信息展示",
+ "one_line": "通过手势配合悬浮的三段式图文，直观且具有互动感地展示信息的优先级。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 7.77,
+  "shot_count": 2,
+  "pace": "舒缓，约9.5剪辑/分钟"
+ },
+ "hook": "前3秒利用手势动作与悬浮图文的配合，迅速建立优先级层级视觉框架。",
+ "structure": [
+  "引出主题框架",
+  "分层展示具体内容"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 3.77,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物面对镜头讲话，双手在不同高度做平移和下压手势，画面同时显示三层图文信息。",
+   "lighting": "柔和室内光，背景自然光",
+   "transition_in": "open",
+   "purpose": "建立三段式视觉结构，展示第一组分层信息。",
+   "reconstruction_prompt": "A man in a t-shirt standing indoors, talking to the camera, gesturing horizontally with his hands at different heights."
+  },
+  {
+   "idx": 2,
+   "start_s": 3.77,
+   "end_s": 7.77,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物继续讲话和做手势，悬浮的图片和底层文字内容发生切换。",
+   "lighting": "柔和室内光，背景自然光",
+   "transition_in": "cut",
+   "purpose": "展示第二组分层信息，保持视觉框架不变。",
+   "reconstruction_prompt": "A man in a t-shirt standing indoors, talking to the camera, gesturing horizontally with his hands."
+  }
+ ],
+ "style": {
+  "palette": "中性灰底色配合彩色悬浮图片",
+  "lighting": "生活化室内自然光",
+  "lens_and_texture": "手机前置广角镜头，清晰无滤镜",
+  "graphics_and_text": "粗体白字黑边标题分三层排列，下方配有网格状图片和白色说明小字。"
+ },
+ "sound_guess": "口语化的直接讲解人声，可能配有不喧宾夺主的轻快背景音乐（推测）。",
+ "techniques": [
+  {
+   "name": "三段式视觉分区",
+   "how": "将竖屏画面垂直均分为上中下三部分，分别添加代表高、中、低优先级的标题，并在下方插入对应配图。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "手势与图文互动",
+   "how": "录制时预留手势空间，后期在对应高度添加图文层，使手势动作（如平移框选）与图文位置相吻合。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "手机相机",
+   "CapCut / 剪映"
+  ],
+  "pipeline": "手机固定拍摄人物讲解及手势 -> 导入剪辑软件 -> 添加文本层 -> 使用画中画添加图片 -> 调整图文位置排版。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "提炼三个层级的信息主题（如：必须做、可以做、不要做）及相关配图。",
+  "固定手机拍摄，人物居中讲解，并在上、中、下三个高度做出手势配合。",
+  "将视频导入剪辑软件。",
+  "添加三个粗体描边文本作为层级标题，固定在画面上中下位置。",
+  "利用画中画功能导入配图，缩放并排列在对应标题下方，添加说明文字。",
+  "微调图文出现的时间轴，使其与人物的手势动作同步。"
+ ],
+ "skill_draft": {
+  "name": "floating-priority-layers",
+  "description": "在人物讲解视频中添加三段式悬浮图文，配合手势展示信息优先级。适用于知识分享、分类盘点等场景。",
+  "when_to_use": [
+   "展示优先级",
+   "分类盘点",
+   "对比不同重要性的事物"
+  ],
+  "inputs": [
+   "带手势配合的人物讲解视频",
+   "三个层级的分类标题",
+   "各层级对应的图片素材和说明文字"
+  ],
+  "workflow": [
+   "分析视频中人物手势的高度和时间点。",
+   "将画面垂直划分为上、中、下三个区域。",
+   "在各区域添加对应的层级标题（添加黑色描边保证辨识度）。",
+   "将配图作为画中画插入标题下方，并添加辅助说明文字。",
+   "同步图文元素的时间轴与手势动作。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "raw_footage",
+    "template": "A person standing in the center of a 9:16 frame, talking to the camera, making horizontal hand gestures at head level, chest level, and waist level to indicate {topic}."
+   }
+  ],
+  "qa_checklist": [
+   "图文是否明显分为三层结构？",
+   "文字是否清晰易读且不被背景干扰？",
+   "图文位置是否与人物手势高度匹配？",
+   "画面是否显得过于拥挤？"
+  ],
+  "pitfalls": [
+   "人物手势动作过大遮挡文字内容",
+   "单层配图过多导致画面杂乱",
+   "背景过于凌乱影响图文阅读"
+  ]
+ },
+ "uncertainties": [
+  "具体的音频内容和背景配乐风格",
+  "图片素材是否使用了特定的一键排版模板"
+ ]
+}

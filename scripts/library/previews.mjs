@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { DIRS, REPO, args, pool, readJson, writeJson } from './config.mjs';
-import { chatJSON, generateImage, generateVideo } from './moss.mjs';
+import { chatJSON, generateImage, submitVideo, pollVideo, downloadVideo } from './moss.mjs';
 
 const A = args();
 process.env.SSLAB_MOSS_SESSION ||= 'sslab-library-previews';
@@ -72,12 +72,62 @@ function sh(argv) {
   execFileSync(FFMPEG, ['-v', 'error', '-y', ...argv], { stdio: 'pipe' });
 }
 
+// Balance is reserved per request, so a 402 often clears once other requests settle: wait and try
+// again. When several items in a row run out of retries the balance is really gone: stop.
+let dry = 0;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function withBalance(fn) {
+  for (let i = 0; ; i++) {
+    if (dry >= 4) throw new Error('stopped: the gateway balance is used up');
+    try {
+      const r = await fn();
+      dry = 0;
+      return r;
+    } catch (e) {
+      if (!/HTTP 402/.test(String(e.message))) throw e;
+      if (i >= 3) { dry++; throw e; }
+      await sleep(60000 * (i + 1));
+    }
+  }
+}
+
+/** Generate a clip; the task id is saved on submit, so an interrupted run resumes the paid task. */
+async function makeClip(d, spec) {
+  const raw = path.join(d, 'raw.mp4');
+  const pending = path.join(d, 'pending.json');
+  const run = async (assets) => {
+    let task = readJson(pending)?.taskId;
+    if (!task) {
+      task = await withBalance(() => submitVideo({ prompt: spec.video_prompt, duration: 5, resolution: VIDEO_RES, ratio: spec.ratio, assets, generateAudio: true }));
+      writeJson(pending, { taskId: task, textOnly: !assets });
+    }
+    try {
+      await pollVideo(task);
+    } catch (e) {
+      if (/^Video (failed|cancel|expired)/.test(String(e.message))) fs.rmSync(pending, { force: true });
+      throw e;
+    }
+    await downloadVideo(task, raw);
+    const textOnly = !!readJson(pending)?.textOnly;
+    fs.rmSync(pending, { force: true });
+    writeJson(path.join(d, 'video.json'), { taskId: task, resolution: VIDEO_RES, textOnly, at: new Date().toISOString() });
+  };
+  const b64 = fs.readFileSync(path.join(d, 'still.png')).toString('base64');
+  try {
+    await run([{ role: 'first_frame', url: `data:image/png;base64,${b64}` }]);
+  } catch (e) {
+    // The video model refuses some first frames (photoreal faces): make it from the text alone.
+    if (!/upstream_status":4\d\d|HTTP 400|^Error: Video failed|^Video failed/.test(String(e.message))) throw e;
+    await run(undefined);
+  }
+}
+
 async function still(s) {
   const d = dirOf(s);
   const spec = readJson(path.join(d, 'spec.json'));
   if (!spec) return 'no spec';
   const png = path.join(d, 'still.png');
-  if (!fs.existsSync(png)) await generateImage({ prompt: spec.image_prompt, model: IMAGE_MODEL, size: spec.ratio === '9:16' ? '1024x1536' : '1536x1024', file: png });
+  if (!fs.existsSync(png)) await withBalance(() => generateImage({ prompt: spec.image_prompt, model: IMAGE_MODEL, size: spec.ratio === '9:16' ? '1024x1536' : '1536x1024', file: png }));
   const poster = path.join(d, 'poster.jpg');
   if (!fs.existsSync(poster)) sh(['-i', png, '-vf', `scale=${spec.ratio === '9:16' ? '-2:800' : '800:-2'}`, '-q:v', '4', poster]);
   return 'ok';
@@ -89,11 +139,7 @@ async function video(s) {
   const out = path.join(d, 'preview.mp4');
   if (!spec || fs.existsSync(out)) return 'skip';
   const raw = path.join(d, 'raw.mp4');
-  if (!fs.existsSync(raw)) {
-    const b64 = fs.readFileSync(path.join(d, 'still.png')).toString('base64');
-    const r = await generateVideo({ prompt: spec.video_prompt, duration: 5, resolution: VIDEO_RES, assets: [{ role: 'first_frame', url: `data:image/png;base64,${b64}` }], generateAudio: true, file: raw });
-    writeJson(path.join(d, 'video.json'), { taskId: r.taskId, model: r.model, resolution: VIDEO_RES, at: new Date().toISOString() });
-  }
+  if (!fs.existsSync(raw)) await makeClip(d, spec);
   // H.264 for Chromium, small enough to ship: 540p, CRF 28, AAC 96k, fast start.
   sh(['-i', raw, '-vf', `scale=${spec.ratio === '9:16' ? '-2:720' : '-2:540'}`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', out]);
   return 'ok';
@@ -120,11 +166,18 @@ if (!A['images-only']) {
     .filter((s) => s.pack !== 'oss' || MOTION_KINDS.has(s.kind))
     .filter((s) => s.pack !== 'references' || fs.existsSync(path.join(dirOf(s), 'preview.mp4')) || refs++ < refCap)
     .slice(0, Number(A['video-limit'] || 400));
+  const left = vids.filter((s) => !fs.existsSync(path.join(dirOf(s), 'preview.mp4')));
+  console.log(`videos: ${vids.length} selected, ${left.length} to make (${left.length * 5} s at ${VIDEO_RES})`);
   let vi = 0;
   const vres = await pool(vids, Number(A['video-concurrency'] || 6), async (s) => {
-    const r = await video(s);
-    console.log(`video ${++vi}/${vids.length} ${s.id} ${r}`);
-    return r;
+    try {
+      const r = await video(s);
+      console.log(`video ${++vi}/${vids.length} ${s.id} ${r}`);
+      return r;
+    } catch (e) {
+      console.log(`video ${++vi}/${vids.length} ${s.id} FAILED ${String(e.message).slice(0, 160)}`);
+      throw e;
+    }
   });
   const bad = vres.filter((r) => !r.ok);
   console.log(`videos: ${vres.length - bad.length} ok, ${bad.length} failed${bad[0] ? ' — ' + bad[0].error : ''}`);

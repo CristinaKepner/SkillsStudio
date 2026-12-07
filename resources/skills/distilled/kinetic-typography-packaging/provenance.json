@@ -1,0 +1,50 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "kinetic-typography-packaging",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:18:07.479Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "动态排版与画中画B-roll剪辑法",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "留白画中画动态排版包装",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "动态排版口播包装",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "强反差爆款口播包装",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "大字动态排版口播包装：钩子、章节卡与所说即所见",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "自拍痛点口播 + 逐词大字幕 + 多机位B-roll快切钩子",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "暗光动态逐字字幕口播",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "基于7个高赞参考视频归纳了动态排版与口播包装技能。提取了巨型无衬线字体排版、带白边的画中画B-roll、黑白情绪闪回、高反差纯色大字报转场以及“一词一镜”的快切节奏。根据用户反馈，去除了对特定剪辑软件（如CapCut/AE）的依赖，将重点放在可迁移的画面空间布局、色彩限制（最多3种强调色）和严格对齐语音重音的包装策略上。",
+ "files": [
+  "SKILL.md",
+  "templates/prompts.json",
+  "references/technique.md"
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "title": "AI实操教程包装与景深切换技巧",
+ "one_line": "通过前置设备的浅景深切换、居中大字动效与界面录屏交替，打造高专业度与快节奏的教程短片。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 15.36,
+  "shot_count": 7,
+  "pace": "紧凑明快，约27切/分钟"
+ },
+ "hook": "前3秒利用前景手机屏幕与后景人物的虚实对焦切换，配合居中大字迅速抓住眼球并抛出痛点。",
+ "structure": [
+  "痛点与场景引入",
+  "多机位解说展示",
+  "实操界面与提示词揭秘"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 1.32,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "人物站立面对镜头，前景为一台正在录制的手机。",
+   "lighting": "专业影棚布光，高对比度",
+   "transition_in": "open",
+   "purpose": "建立画中画层次感，抛出话题。",
+   "reconstruction_prompt": "Medium shot of a {subject} standing in a modern studio, a smartphone on a stand in the foreground showing their face, cinematic depth of field, photorealistic."
+  },
+  {
+   "idx": 2,
+   "start_s": 1.32,
+   "end_s": 2.6,
+   "shot_size": "MS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "人物坐在白色办公桌前敲击笔记本电脑。",
+   "lighting": "自然光与环境暖光，侧背光",
+   "transition_in": "cut",
+   "purpose": "展示工作场景的切换。",
+   "reconstruction_prompt": "High angle shot of a {subject} typing on a laptop at a white desk, modern office, clean lighting."
+  },
+  {
+   "idx": 3,
+   "start_s": 2.6,
+   "end_s": 3.64,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "聚焦三脚架上的手机屏幕，屏幕内的人物清晰，背景中真实的人物被虚化。",
+   "lighting": "电影感布光，背景光斑",
+   "transition_in": "cut",
+   "purpose": "强化拍摄设备与专业感。",
+   "reconstruction_prompt": "Close up of a smartphone on a tripod showing a recording interface, the {subject} is in the blurred background, cinematic bokeh."
+  },
+  {
+   "idx": 4,
+   "start_s": 3.64,
+   "end_s": 4.92,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物直视镜头解说，双手做手势，左侧露出柔光箱。",
+   "lighting": "主光源明确，面部光影立体",
+   "transition_in": "cut",
+   "purpose": "直接对话观众，增强说服力。",
+   "reconstruction_prompt": "Medium shot of a {subject} talking directly to the camera, gesturing with hands, a softbox light visible on the left edge, cinematic studio lighting."
+  },
+  {
+   "idx": 5,
+   "start_s": 10.96,
+   "end_s": 14.44,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "pull out",
+   "subject_action": "从手持手机的UI界面切换回人物持手机查看的画面，带有录制框UI。",
+   "lighting": "顶光与背景轮廓光",
+   "transition_in": "cut",
+   "purpose": "从软件界面过渡到人物解说。",
+   "reconstruction_prompt": "Medium shot of a {subject} holding a white smartphone, looking at the screen, modern studio background, sharp focus."
+  },
+  {
+   "idx": 6,
+   "start_s": 14.44,
+   "end_s": 16.56,
+   "shot_size": "CU",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "手持手机，屏幕显示视频素材库滑动界面。",
+   "lighting": "暗调背景，屏幕发光照亮手指",
+   "transition_in": "cut",
+   "purpose": "展示具体软件操作与素材池。",
+   "reconstruction_prompt": "Close up of a hand holding a smartphone in vertical mode, screen displaying a video gallery app, dark blurred background."
+  },
+  {
+   "idx": 7,
+   "start_s": 16.56,
+   "end_s": 21.16,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "AI视频生成软件的纯屏幕录制，展示输入框打字过程（运镜提示词）。",
+   "lighting": "软件深色模式原色",
+   "transition_in": "cut",
+   "purpose": "干货揭秘，提供可复用的提示词价值。",
+   "reconstruction_prompt": "Screen recording of a dark-mode AI video generation software interface, showing image inputs and a text prompt being typed."
+  }
+ ],
+ "style": {
+  "palette": "深灰、黑色背景辅以人物衣着的纯色，UI元素为白/亮绿色。",
+  "lighting": "高对比度影棚布光，注重背景层次与人物轮廓光。",
+  "lens_and_texture": "极浅的景深（大光圈效果），画面锐利具有数字电影质感。",
+  "graphics_and_text": "居中超大号无衬线粗体字（白色/黄色），覆盖红绿色相机录制UI框。"
+ },
+ "sound_guess": "强节奏的电子鼓点背景乐，配合机械打字声、快门声以及主讲人清晰的口播（推测）。",
+ "techniques": [
+  {
+   "name": "虚实景深切换",
+   "how": "在画面前景放置手机或监视器，通过AI提示词或后期模糊，实现对焦在屏幕内画面与背景真实人物的景深对比。",
+   "evidence_shots": [
+    1,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "极简大字排版",
+   "how": "将口播文案精简为单个词汇，使用极粗字体居中放置在画面视觉中心，配合节拍快速闪现。",
+   "evidence_shots": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "transferable": true
+  },
+  {
+   "name": "录屏与实拍交替",
+   "how": "将人物讲解（或伪实拍）片段与纯软件UI的屏幕录像剪辑在一起，增强视频的“教程干货”属性。",
+   "evidence_shots": [
+    5,
+    6,
+    7
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Kling / Runway Gen-3",
+   "CapCut"
+  ],
+  "pipeline": "先用MJ生成各机位高质量人物静帧，导入视频大模型生成微动视频，录制真实或仿制的UI界面，最后在剪辑软件中加特效字与边框。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "撰写教程脚本文案，提炼每句的核心词组用于大字包装。",
+  "设定固定的人物与场景，生成多角度（如正视、侧俯视、带前景设备）的高清底层图像。",
+  "使用视频生成模型将底图转化为具有细微动作与浅景深效果的视频片段。",
+  "录制或制作需要讲解的软件界面实操视频（如打字输入提示词）。",
+  "将生成的素材导入剪辑软件，踩点剪辑，添加居中大号文本、相机UI贴纸及音效。"
+ ],
+ "skill_draft": {
+  "name": "ai-tutorial-packaging-technique",
+  "description": "制作极具专业感和节奏感的干货教程视频。通过画中画景深切换、大字动效与实操录屏交替，抓住观众注意力，适用于工具推荐、知识分享场景。",
+  "when_to_use": [
+   "我想做一条AI工具的教程短片",
+   "帮我包装一个专业感强的干货分享视频",
+   "如何让我的口播解说视频不枯燥"
+  ],
+  "inputs": [
+   "教程主题与讲解文案",
+   "需展示的软件/工具界面",
+   "主讲人物及场景设定"
+  ],
+  "workflow": [
+   "拆解输入文案，提取核心关键词（1-2个词/句）用于画面中央大字显示。",
+   "设计3-4个多视角的解说机位（包含带前景手机的画中画视角、正面直视视角）。",
+   "生成对应机位的高清视频素材，强调浅景深与电影感光影。",
+   "准备工具界面的屏幕录制片段（如界面滑动、文本输入）。",
+   "按照紧凑节奏穿插剪辑解说画面与录屏画面，叠加居中大字与相机UI元素。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "画中画景深机位",
+    "template": "Close up of a smartphone on a tripod showing a recording interface, the {subject} is in the blurred background, {setting}, cinematic depth of field, studio lighting."
+   },
+   {
+    "name": "直视解说机位",
+    "template": "Medium shot of a {subject} talking directly to the camera, gesturing with hands, {setting} background, professional softbox lighting, photorealistic."
+   }
+  ],
+  "qa_checklist": [
+   "前3秒是否包含具有吸引力的景深或视角切换？",
+   "居中文字是否足够简练、字号是否够大？",
+   "视频后半段是否有效穿插了实际界面的操作演示？"
+  ],
+  "pitfalls": [
+   "文字提炼不够，满屏长句导致观众阅读困难。",
+   "实景生成素材与UI录屏片段色彩割裂，缺乏统一的包装元素（如相框UI）。"
+  ]
+ },
+ "uncertainties": [
+  "原视频的具体音频轨道和口播细节",
+  "使用的具体图生视频模型（Kling、Runway或其他）",
+  "手机画中画效果是纯AI一次生成还是后期绿幕合成"
+ ]
+}

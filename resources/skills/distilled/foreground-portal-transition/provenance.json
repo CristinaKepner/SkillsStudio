@@ -1,0 +1,65 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "foreground-portal-transition",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:19:05.942Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "群像长镜头揭示：微观特写拉远与前景遮挡穿梭",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "高速穿梭转场与悬浮空间揭示",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "推门明暗转场：暗室到逆光花海的一镜跟拍",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "人物多场景穿梭",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "《信落之处》：前景遮挡揭示与漫天信件的情绪具象化",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "IP吉祥物「四重身份」变身短片的调度法",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "遮挡式一镜到底飞行穿梭",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "微距穿透式穿越：蛛网→田野→高铁→车厢",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "圆窗穿透式环游长镜",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "框景穿窗:一镜串起五个世界",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "综合了10个参考视频的共性，提炼出「物理框架或遮挡物充当转场入口」的通用技法。忽略了具体的时空叙事，重点提取了推门明暗转场、横移遮挡、圆窗/洞口穿透以及满屏运动模糊的生成与缝合管线。总结了通过保持唯一的运动矢量、制造明暗对比框景以及设计前景虚焦扫过画面来隐藏 AI 生成接缝的实操方法。",
+ "files": [
+  "SKILL.md",
+  "templates/prompts.json",
+  "references/technique.md"
+ ]
+}

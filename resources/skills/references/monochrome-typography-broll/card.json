@@ -1,0 +1,212 @@
+{
+ "title": "黑白B-Roll动态排版混剪",
+ "one_line": "结合纯色章节卡、极简黑白B-Roll与居中单字排版，打造高对比度且快节奏的视觉冲击。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 7.32,
+  "shot_count": 8,
+  "pace": "极快节奏，卡点剪辑（65 cuts/min）"
+ },
+ "hook": "鲜艳的纯蓝背景搭配优雅的衬线体数字，瞬间重置视觉并提示新章节。",
+ "structure": [
+  "章节卡提示",
+  "工作流B-Roll快剪",
+  "结果展示与互动"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 24.44,
+   "end_s": 25.24,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "纯蓝背景中心显示白色文本'no. 2'。",
+   "lighting": "平光，高饱和度纯色",
+   "transition_in": "open",
+   "purpose": "视觉重置与章节分割",
+   "reconstruction_prompt": "纯蓝色背景，正中心有白色优雅衬线字体写着'no. 2'，极简主义"
+  },
+  {
+   "idx": 2,
+   "start_s": 25.24,
+   "end_s": 26.4,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "屏幕上竖排的视频文件列表，中心叠加文本'your'。",
+   "lighting": "屏幕自发光，高对比度黑白",
+   "transition_in": "cut",
+   "purpose": "引入素材与上下文",
+   "reconstruction_prompt": "黑白微距摄影，电脑屏幕上的视频文件列表，高对比度，像素纹理"
+  },
+  {
+   "idx": 3,
+   "start_s": 26.4,
+   "end_s": 27.12,
+   "shot_size": "MS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "男子背对镜头坐在摄像机前准备录制，中心叠加文本'start'。",
+   "lighting": "侧逆光，高对比度黑白",
+   "transition_in": "cut",
+   "purpose": "展示录制动作的起始",
+   "reconstruction_prompt": "黑白摄影，男子坐在补光灯和三脚架摄像机前，背影，工作室环境，暗调"
+  },
+  {
+   "idx": 4,
+   "start_s": 27.12,
+   "end_s": 27.96,
+   "shot_size": "CU",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "相机翻转屏特写，屏幕里显示坐着的男子，中心叠加文本'result.'。",
+   "lighting": "屏幕发光与环境暗调对比",
+   "transition_in": "cut",
+   "purpose": "提供录制的元视角",
+   "reconstruction_prompt": "黑白摄影，特写单反相机的翻转监视屏，屏幕里显示一个正坐着的男人，背景模糊"
+  },
+  {
+   "idx": 5,
+   "start_s": 27.96,
+   "end_s": 28.96,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子侧身戴着耳机在多屏电脑前剪辑，中心叠加文本'Understand'。",
+   "lighting": "屏幕主光源，高对比度黑白",
+   "transition_in": "cut",
+   "purpose": "展示后期制作过程",
+   "reconstruction_prompt": "黑白摄影，侧面视角，年轻男子戴着头戴式耳机在昏暗房间的多屏幕电脑前打字工作"
+  },
+  {
+   "idx": 6,
+   "start_s": 28.96,
+   "end_s": 29.72,
+   "shot_size": "CU",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "笔记本电脑与显示器上的剪辑软件界面，中心叠加文本'content'。",
+   "lighting": "屏幕发光，极简黑白",
+   "transition_in": "cut",
+   "purpose": "聚焦工作内容细节",
+   "reconstruction_prompt": "黑白摄影，高角度拍摄昏暗桌面，笔记本电脑和外接显示器上运行着视频剪辑软件时间线"
+  },
+  {
+   "idx": 7,
+   "start_s": 29.72,
+   "end_s": 30.44,
+   "shot_size": "MS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "工作台正面全景，包含麦克风与显示设备，中心叠加文本'achieve'。",
+   "lighting": "环境漫反射，高对比度黑白",
+   "transition_in": "cut",
+   "purpose": "展示完整工作空间",
+   "reconstruction_prompt": "黑白摄影，创作者的桌面环境，正前方视角，包含专业麦克风、笔记本电脑、大显示器"
+  },
+  {
+   "idx": 8,
+   "start_s": 30.44,
+   "end_s": 31.56,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子正对镜头双手戴上耳机，中心叠加文本'your'。",
+   "lighting": "正面柔光，背景暗调黑白",
+   "transition_in": "cut",
+   "purpose": "打破第四面墙，建立观众连接",
+   "reconstruction_prompt": "黑白摄影，年轻男子正对镜头，双手正把头戴式降噪耳机戴到耳朵上，直视镜头，暗背景"
+  }
+ ],
+ "style": {
+  "palette": "极简黑白灰，点缀单点高饱和度纯色（如克莱因蓝）。",
+  "lighting": "B-Roll采用高对比度暗调布光，突出屏幕等局部光源。",
+  "lens_and_texture": "清晰的数码质感，微距镜头保留屏幕像素纹理。",
+  "graphics_and_text": "居中对齐的白色粗体单字，无特效，视觉极简。"
+ },
+ "sound_guess": "带有强烈鼓点的快节奏背景音乐，配合旁白朗读屏幕上的单词，高度贴合卡点。",
+ "techniques": [
+  {
+   "name": "黑白去色与文字高亮",
+   "how": "将B-Roll素材完全去色，降低背景干扰，在画面正中心叠加白色的单字文本，使文字在低饱和背景中脱颖而出。",
+   "evidence_shots": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "transferable": true
+  },
+  {
+   "name": "极简纯色章节卡",
+   "how": "使用高饱和度纯色作为背景，配以大字号数字或标题，持续约0.8秒，用强烈的色彩反差打断视觉惯性并引入新主题。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Premiere Pro",
+   "CapCut"
+  ],
+  "pipeline": "实拍素材导入剪辑软件 -> B-Roll批量去色并加对比度 -> 根据旁白音频波形切片 -> 添加颜色卡与居中文本层。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "提炼口播文案中的核心关键词，并规划对应的B-Roll画面。",
+  "拍摄或获取相关B-Roll，在后期中全部调整为高对比度黑白画面。",
+  "制作一张高饱和纯色的章节过渡卡。",
+  "按照音频节奏（约每秒一切）在轨道上拼接B-Roll片段。",
+  "在每个黑白片段的视觉中心叠加对应的白色单字文本。"
+ ],
+ "skill_draft": {
+  "name": "monochrome-typography-broll",
+  "description": "通过黑白B-Roll、高饱和章节卡与居中单词排版，制作高对比度、快节奏的转场混剪，适合口播包装。",
+  "when_to_use": [
+   "需要为静态口播添加动态视觉转场时",
+   "拆解工作流或操作步骤时",
+   "强调核心关键词时"
+  ],
+  "inputs": [
+   "B-Roll素材或生成提示词",
+   "对应的单字/短语文本列表",
+   "品牌/主题高饱和颜色"
+  ],
+  "workflow": [
+   "生成纯色背景加文本的章节提示卡。",
+   "处理B-Roll素材，将其去色并提升对比度转化为黑白风格。",
+   "按0.8至1.2秒的短促节奏剪辑B-Roll序列。",
+   "在每个B-Roll片段正中心叠加对应的白色单字文本。",
+   "将章节卡与B-Roll序列组合拼接。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "b-roll-prompt",
+    "template": "黑白摄影，高对比度暗调，{subject}在{environment}中进行{action}，电影感质感，极简构图 --ar 9:16"
+   },
+   {
+    "name": "chapter-card",
+    "template": "纯{color}色背景，正中心有白色的优雅衬线字体写着'{text}'，极简主义设计 --ar 9:16"
+   }
+  ],
+  "qa_checklist": [
+   "B-Roll画面是否为纯黑白且具备高对比度？",
+   "叠加文本是否严格居中且字数极少（单词为主）？",
+   "镜头切换是否干净利落（硬切无特效）？"
+  ],
+  "pitfalls": [
+   "黑白B-Roll的中心区域过亮，导致白色文字难以辨认。",
+   "单个镜头时长过短或文本过长，观众来不及阅读。"
+  ]
+ },
+ "uncertainties": [
+  "具体的音频节奏点细节",
+  "使用的个别素材是实拍还是图库内容"
+ ]
+}

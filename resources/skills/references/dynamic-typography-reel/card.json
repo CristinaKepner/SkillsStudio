@@ -1,0 +1,160 @@
+{
+ "title": "动态排版播客切片",
+ "one_line": "通过全彩与黑白的强烈色彩对比以及空间感三维动态排版，提升单调口播视频的视觉张力。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 25.5,
+  "shot_count": 4,
+  "pace": "极慢（依靠画面内部包装维持节奏，而非剪辑）"
+ },
+ "hook": "暖色调画面中，纯色背景上凭空出现带有景深感的巨大白色文字，紧跟人物演讲节奏。",
+ "structure": [
+  "3D文字空间钩子",
+  "黑白画面反差铺垫",
+  "红字情绪递进",
+  "波点转场回归全彩"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 7.03,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子坐在导演椅上讲话，伴随手势；白色排版文字在其身后交替出现。",
+   "lighting": "柔和的暖色影棚平光",
+   "transition_in": "open",
+   "purpose": "建立场景，通过空间感文字抓住注意力。",
+   "reconstruction_prompt": "A man sitting on a wooden director's chair against a solid warm beige background, speaking, hand gestures, full color, soft studio lighting."
+  },
+  {
+   "idx": 2,
+   "start_s": 7.03,
+   "end_s": 16,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子继续讲话，画面变为纯黑白，鲜红色的大字号排版文字在人物前方跳跃出现。",
+   "lighting": "黑白/去色",
+   "transition_in": "cut",
+   "purpose": "制造强烈的视觉反差，强调核心文案。",
+   "reconstruction_prompt": "A man sitting on a wooden director's chair against a solid light gray background, speaking, holding a book, black and white photography, flat lighting."
+  },
+  {
+   "idx": 3,
+   "start_s": 20,
+   "end_s": 24.2,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "黑白画面延续，男子低头看书后抬头，红字继续配合语音出现。",
+   "lighting": "黑白/去色",
+   "transition_in": "cut",
+   "purpose": "延续黑白红的情绪铺垫。",
+   "reconstruction_prompt": "A man sitting on a wooden director's chair against a solid light gray background, looking down at a small book, black and white photography."
+  },
+  {
+   "idx": 4,
+   "start_s": 24.2,
+   "end_s": 29.5,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "画面通过半调波点效果转场回全彩暖色调，白色文字在人物身前出现。",
+   "lighting": "柔和的暖色影棚平光",
+   "transition_in": "halftone wipe / cut",
+   "purpose": "视觉释放，回归现实色彩完成段落。",
+   "reconstruction_prompt": "A man sitting on a wooden director's chair against a solid warm beige background, speaking, holding a book, full color, soft studio lighting."
+  }
+ ],
+ "style": {
+  "palette": "暖米色、黑色、白色、鲜红色",
+  "lighting": "无强烈阴影的柔和影棚平光",
+  "lens_and_texture": "清晰数码感，穿插半调波点（Halftone）网纹特效",
+  "graphics_and_text": "极具冲击力的无衬线粗体大字号排版。部分做3D空间遮挡（置于人物后），部分做2D叠加（置于黑白画面前）。"
+ },
+ "sound_guess": "充满激情的男性外文演讲声，极简环境音，无明显背景音乐。",
+ "techniques": [
+  {
+   "name": "3D空间感动态排版",
+   "how": "使用后期软件（如AE）将人物主体抠像（Roto）分离为独立图层。将文字图层放置在背景层之上、人物层之下，制作缩放和出现动画。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "黑白与红单色反差",
+   "how": "将视频片段去色（Desaturate）为黑白，并在画面最上层叠加高饱和度的鲜红色文字，形成视觉焦点。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "半调波点转场",
+   "how": "在黑白与全彩画面的交接处，添加半调（Halftone）或网点特效作为过渡动画，增加设计的波普艺术感。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "After Effects (用于抠像与排版)",
+   "CapCut (用于基础剪辑)"
+  ],
+  "pipeline": "极大概率为实拍视频（或高保真AI视频）输入 -> 后期软件精细抠像分层 -> 添加文字层与颜色映射（LUT/去色） -> 渲染输出。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "获取一段人物在纯色背景前演讲的口播视频。",
+  "使用抠像工具将人物主体与背景分离。",
+  "在开篇段落，将白色大号文字置于人物后方、背景前方，配合语音入场。",
+  "在中段高潮部分，将底层视频调整为黑白，并在最顶层叠加鲜红色文字。",
+  "使用波点特效转场，将结尾段落恢复为全彩画面。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-typography-reel",
+  "description": "为口播视频添加3D空间遮挡文字、黑白红强烈色彩反差以及波点转场的包装技能，提升视觉冲击力。",
+  "when_to_use": [
+   "需要包装单调的播客/口播切片",
+   "想给演讲视频增加动态大字号字幕",
+   "制作带有强烈色彩反差的短视频"
+  ],
+  "inputs": [
+   "一段人物口播视频",
+   "对应的关键文案内容"
+  ],
+  "workflow": [
+   "1. 提取视频人物蒙版（Mask），分离前后景。",
+   "2. 根据文案时间轴，在背景层与人物层之间插入基础排版文字。",
+   "3. 选取情绪高昂的片段，将该段视频去色，并将文字改为亮红色且置于顶层。",
+   "4. 在色彩切换处应用半调/波点转场效果。",
+   "5. 检查文字出现节奏是否与语音完美咬合。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "base_video_generation",
+    "template": "A {subject_description} sitting on a chair against a solid {background_color} background, talking enthusiastically, soft studio flat lighting, 4k."
+   }
+  ],
+  "qa_checklist": [
+   "3D文字是否被人物自然遮挡且边缘无毛边？",
+   "黑白画面中的红字是否足够显眼？",
+   "文字卡点是否准确？"
+  ],
+  "pitfalls": [
+   "原始视频背景过于杂乱，导致抠像边缘闪烁。",
+   "文字选用了纤细或带衬线的字体，失去力量感。",
+   "排版动画过于复杂，分散了对人物表达的注意力。"
+  ]
+ },
+ "uncertainties": [
+  "原视频是否完全由AI生成，还是实拍加后期。",
+  "具体的波点转场使用的确切预设或插件。"
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "title": "留白画中画动态排版包装",
+ "one_line": "通过粗体居中文字与大留白画中画布局，将普通口播升级为极具视觉冲击力的快节奏短片。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 14.4,
+  "shot_count": 7,
+  "pace": "快节奏，高频切镜配合文字弹出，约29切/分钟"
+ },
+ "hook": "半暗调侧光下人物直视镜头，醒目的红白动态文字瞬间抓住视觉焦点。",
+ "structure": [
+  "痛点陈述",
+  "场景展示",
+  "递进强调",
+  "幕后花絮闪现"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 8.72,
+   "end_s": 15.76,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子面对镜头讲话，画面出现多组红白相间的动态文字。",
+   "lighting": "戏剧性侧光，背景全黑，右侧主光源",
+   "transition_in": "open",
+   "purpose": "建立专业且严肃的基调，提出核心观点。",
+   "reconstruction_prompt": "MCU of a man with glasses speaking, dark background, dramatic side lighting."
+  },
+  {
+   "idx": 2,
+   "start_s": 20.6,
+   "end_s": 22,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "显示器工作区画面，被包裹在宽大的白色边框中，中央叠加文字。",
+   "lighting": "屏幕光与环境暗光对比",
+   "transition_in": "cut",
+   "purpose": "展示工作环境，提供视觉上下文。",
+   "reconstruction_prompt": "A computer setup with two monitors showing editing software in a dark room."
+  },
+  {
+   "idx": 3,
+   "start_s": 22,
+   "end_s": 24.44,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子在工作室背景前讲话，居中出现白色粗体字。",
+   "lighting": "背景有显示器亮光，人物面部补光均匀",
+   "transition_in": "cut",
+   "purpose": "切换场景打破单调，继续口播输出。",
+   "reconstruction_prompt": "MCU of a man in a dark studio with a glowing monitor behind him."
+  },
+  {
+   "idx": 4,
+   "start_s": 24.44,
+   "end_s": 25.24,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "纯蓝背景上出现巨大的数字组合。",
+   "lighting": "平光",
+   "transition_in": "cut",
+   "purpose": "作为视觉休止符和结构分隔。",
+   "reconstruction_prompt": "Solid blue background with a large typography graphic."
+  },
+  {
+   "idx": 5,
+   "start_s": 25.24,
+   "end_s": 26.4,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "黑底视频文件列表滚动，外围有宽白边，中央叠加文字。",
+   "lighting": "屏幕发光",
+   "transition_in": "cut",
+   "purpose": "展现工作量和过程细节。",
+   "reconstruction_prompt": "Macro shot of a computer screen scrolling through video files."
+  },
+  {
+   "idx": 6,
+   "start_s": 26.4,
+   "end_s": 27.12,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "黑白画面的幕后视角，男子坐在巨大的柔光箱前，外围宽白边。",
+   "lighting": "黑白高对比，柔光箱作为光源",
+   "transition_in": "cut",
+   "purpose": "增加真实感与幕后揭秘感。",
+   "reconstruction_prompt": "Behind the scenes shot of a man sitting in front of a large softbox, black and white."
+  },
+  {
+   "idx": 7,
+   "start_s": 27.12,
+   "end_s": 27.96,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "黑白画面，特写相机监视器里的男子，外围宽白边。",
+   "lighting": "黑白高对比",
+   "transition_in": "cut",
+   "purpose": "强化“制作中”的元视角。",
+   "reconstruction_prompt": "Close up of a camera monitor showing a man speaking, black and white."
+  }
+ ],
+ "style": {
+  "palette": "黑、白、红、蓝，高对比度",
+  "lighting": "戏剧性侧光（Chiaroscuro）与屏幕发光",
+  "lens_and_texture": "清晰的数码质感，穿插黑白滤镜",
+  "graphics_and_text": "巨大的无衬线与衬线混合字体，居中动态弹出，红白相间"
+ },
+ "sound_guess": "清晰有力的男声口播，可能伴随文字弹出的音效（whoosh/pop），无明显背景音乐。",
+ "techniques": [
+  {
+   "name": "留白画中画布局 (White Border Layout)",
+   "how": "将原视频素材缩小至画面比例的60%-70%，放置在纯白背景上，形成类似相框的视觉效果。",
+   "evidence_shots": [
+    2,
+    5,
+    6,
+    7
+   ],
+   "transferable": true
+  },
+  {
+   "name": "居中动态粗体排版 (Centered Kinetic Typography)",
+   "how": "提取口播核心词，使用极粗的字体（如Helvetica Black或特定衬线体），设置缩放或淡入动画，直接叠加在画面正中央。",
+   "evidence_shots": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "transferable": true
+  },
+  {
+   "name": "多重元视角混剪 (Meta-Perspective B-roll)",
+   "how": "穿插拍摄设备屏幕、软件界面、文件列表等幕后（BTS）素材，使用黑白滤镜与主画面区分。",
+   "evidence_shots": [
+    2,
+    5,
+    6,
+    7
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Premiere Pro",
+   "After Effects",
+   "CapCut"
+  ],
+  "pipeline": "实拍口播与B-roll素材 -> 在剪辑软件中构建留白画中画序列 -> 使用AE或剪辑软件的字幕插件制作卡点动态文字 -> 调色与黑白处理",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "录制主体口播视频，使用暗背景和强侧光。",
+  "收集相关幕后B-roll（如软件界面、设备屏幕），部分处理为黑白。",
+  "将B-roll缩小尺寸，放置于纯白底色轨道上方，制作画中画。",
+  "听译音频，提炼关键词，在画面正中央添加大号粗体文字，配合语音节奏出现。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-pip-typography",
+  "description": "通过宽白边画中画布局与居中巨型动态文字，将枯燥的口播或屏幕录制素材包装成具有高级感和快节奏的短视频。",
+  "when_to_use": [
+   "素材比较单一需要增加视觉趣味时",
+   "制作知识分享或幕后揭秘类视频时",
+   "需要强调核心关键词时"
+  ],
+  "inputs": [
+   "主讲人口播视频",
+   "相关的B-roll或屏幕录制素材",
+   "口播文案"
+  ],
+  "workflow": [
+   "剪辑口播主干，剔除无声停顿。",
+   "将B-roll素材缩小至70%，底部铺设纯白背景层。",
+   "为特定B-roll添加黑白滤镜以区分层级。",
+   "提取文案中的强情绪词，使用大号粗体字体放置于屏幕正中央。",
+   "为文字添加缩放弹出动画，对齐发音节点。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "typography_style",
+    "template": "Use bold, oversized {font_type} font in {text_color}, centered on screen. Animate with a quick pop-in effect synced to the word '{keyword}'."
+   },
+   {
+    "name": "pip_layout",
+    "template": "Scale the video track '{b_roll_clip}' down to {scale_percent}%. Place a solid {background_color} matte underneath."
+   }
+  ],
+  "qa_checklist": [
+   "文字是否足够大且位于视觉中心？",
+   "画中画的留白边框是否均匀？",
+   "文字弹出是否严格对齐语音节奏？"
+  ],
+  "pitfalls": [
+   "文字颜色与背景对比度不够导致看不清",
+   "文字停留时间过长拖慢节奏",
+   "画中画素材过于杂乱失去焦点"
+  ]
+ },
+ "uncertainties": [
+  "具体的字体名称",
+  "文字弹出时是否叠加了特定音效",
+  "AI工具是否参与了字幕的自动生成与排版"
+ ]
+}

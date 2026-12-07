@@ -1,0 +1,129 @@
+{
+ "title": "复古80年代分屏预告片",
+ "one_line": "通过上下分屏与高饱和霓虹色彩，结合静态标题与动态角色蒙太奇，重现80年代电视预告片质感。",
+ "format": {
+  "aspect": "8:9",
+  "duration_s": 13.17,
+  "shot_count": 2,
+  "pace": "中等"
+ },
+ "hook": "强烈的霓虹撞色与夸张的80年代角色造型在分屏中瞬间吸睛。",
+ "structure": [
+  "静态标题展示",
+  "角色动作蒙太奇",
+  "霓虹场景定格收尾"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 12,
+   "end_s": 19.2,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "上半屏固定标题；下半屏角色先进行手部摆姿势，随后画面切换至角色驾驶粉色敞篷车。",
+   "lighting": "高饱和度霓虹光与高对比度硬光",
+   "transition_in": "open",
+   "purpose": "建立复古氛围并介绍主要角色。",
+   "reconstruction_prompt": "Split screen. Top: 80s synthwave neon title card. Bottom: 1980s retro {subject} posing, then driving a pink convertible, vibrant neon lighting, VHS aesthetic."
+  },
+  {
+   "idx": 2,
+   "start_s": 24,
+   "end_s": 29.97,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "pull out",
+   "subject_action": "上半屏标题不变；下半屏角色在霓虹影院前直视镜头并伸手指引，随后下半屏切至金色标题黑底字幕。",
+   "lighting": "背景丰富的霓虹灯牌发光，主体面部打光均匀",
+   "transition_in": "cut",
+   "purpose": "情绪推向高潮，定格信息完成预告呼吁。",
+   "reconstruction_prompt": "Split screen. Top: 80s synthwave neon title. Bottom: 1980s retro {subject} standing in front of a neon cinema marquee, camera pulls out, subject points at camera, then cuts to golden retro text. VHS style."
+  }
+ ],
+ "style": {
+  "palette": "品红、青蓝、亮金",
+  "lighting": "高对比度霓虹灯与硬质舞台光",
+  "lens_and_texture": "复古VHS录像带画质，轻微噪点",
+  "graphics_and_text": "80s合成波发光字体，上下居中对齐的模型标注文字"
+ },
+ "sound_guess": "推测搭配了80年代合成器流行乐(Synthwave)及复古电视播音员旁白。",
+ "techniques": [
+  {
+   "name": "上下分屏对比蒙太奇",
+   "how": "在剪辑软件中创建1:1或4:5画布，上半部分放置静态标题图像或视频，下半部分放置动作蒙太奇视频，中间用黑线或文字分割。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "合成波复古视觉风格化",
+   "how": "在提示词中大量使用80s synthwave, neon colors, retro wave等关键词，后期叠加VHS噪点滤镜与色差特效。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Sora",
+   "Seedance"
+  ],
+  "pipeline": "文生图制作顶部标题与底部角色首帧 -> 图生视频生成具体动作 -> CapCut中进行上下分屏拼接与文字叠加",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "设计并生成具有合成波风格的静态标题图",
+  "分段生成复古风格角色的动态视频（特写、动作、全景）",
+  "导入剪辑软件，将画面上下分屏对齐",
+  "添加复古VHS滤镜与额外标注文字，匹配合成器音乐"
+ ],
+ "skill_draft": {
+  "name": "retro-split-screen-trailer",
+  "description": "生成80年代复古分屏预告片。适用于怀旧混剪或视频模型效果对比展示。",
+  "when_to_use": [
+   "制作怀旧风格视频",
+   "视频生成模型效果对比",
+   "复古预告片"
+  ],
+  "inputs": [
+   "顶部标题文本",
+   "底部主体描述",
+   "动作与场景描述"
+  ],
+  "workflow": [
+   "生成顶部静态霓虹标题图像",
+   "生成底部角色连贯动作的多个视频片段",
+   "在视频编辑器中将两者上下拼接",
+   "添加VHS复古滤镜与分割线文字"
+  ],
+  "prompt_templates": [
+   {
+    "name": "title_card",
+    "template": "80s synthwave neon title reading '{title}', retro grid background, vibrant colors"
+   },
+   {
+    "name": "character_video",
+    "template": "1980s retro style {subject} doing {action} at {location}, vibrant neon lighting, cinematic, VHS aesthetic"
+   }
+  ],
+  "qa_checklist": [
+   "上下屏幕严格居中对齐",
+   "色彩具备霓虹高饱和度特征",
+   "具有明显的80年代年代感"
+  ],
+  "pitfalls": [
+   "分屏边界模糊或比例失调",
+   "画面过于现代清晰，缺少复古质感"
+  ]
+ },
+ "uncertainties": [
+  "具体使用的背景音乐类型",
+  "下半屏的蒙太奇是单次生成包含转场，还是后期剪辑拼接而成"
+ ]
+}

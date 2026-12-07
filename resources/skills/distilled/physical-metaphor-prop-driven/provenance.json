@@ -1,0 +1,47 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "physical-metaphor-prop-driven",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:25:52.054Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "道具映射情绪与生长奇观",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "把愿望变成可追逐的发光道具",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "道具打断欢愉，高低视点升级追逐",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "国风MV三幕式：片名卡撞屏·水墨爆白·借物喻人",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "刀锋拟物反转广告",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "秘密道具揭示与广告牌反讽",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "纸艺微缩 · 红图钉接力蒙太奇",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "files": [
+  "SKILL.md"
+ ]
+}

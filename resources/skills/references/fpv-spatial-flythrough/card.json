@@ -1,0 +1,101 @@
+{
+ "title": "FPV无人机空间穿越",
+ "one_line": "模拟FPV无人机的高速飞行，实现建筑内外空间的无缝穿越与全景展示。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 8,
+  "shot_count": 1,
+  "pace": "平缓连贯，0剪辑/分钟"
+ },
+ "hook": "第一人称视角高速掠过吊桥，直冲树屋内部。",
+ "structure": [
+  "外部逼近",
+  "内部穿梭",
+  "飞出俯瞰"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 8,
+   "shot_size": "WS",
+   "angle": "动态倾斜",
+   "camera_move": "FPV, push in, roll",
+   "subject_action": "镜头从树屋外飞入室内，穿过卧室和楼梯间，最后从另一侧飞出，展现广阔的森林日落。",
+   "lighting": "黄金时刻，逆光，暖色调，高对比度。",
+   "transition_in": "open",
+   "purpose": "展示树屋复杂的空间结构和周围环境的宏大感。",
+   "reconstruction_prompt": "FPV drone shot, flying through a wooden treehouse, entering from a rope bridge, passing a bedroom, exiting through large windows to reveal a vast forest at sunset, golden hour lighting, wide angle lens, continuous smooth motion."
+  }
+ ],
+ "style": {
+  "palette": "暖木色，金黄色，森林绿。",
+  "lighting": "黄金时刻逆光，体积光。",
+  "lens_and_texture": "超广角镜头，边缘轻微畸变，速度感。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "源视频无声。建议添加无人机低频嗡嗡声、风声和森林白噪音。",
+ "techniques": [
+  {
+   "name": "FPV连续空间穿越",
+   "how": "在提示词中明确指定“FPV drone shot”，并按时间顺序描述镜头经过的路径（如：从A进入，穿过B，从C飞出）。使用支持大动态运镜的模型。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Kling",
+   "Luma Dream Machine",
+   "Runway Gen-3 Alpha"
+  ],
+  "pipeline": "文本生成视频（Text-to-Video），或使用图生视频（Image-to-Video）控制首帧建筑外观。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定穿越路径：起点、内部、终点全景。",
+  "编写提示词，使用“FPV drone flythrough”作为核心触发词。",
+  "输入视频生成模型，结合广角（wide angle）指令强化透视。",
+  "多次抽卡以获得空间逻辑连贯的结果。"
+ ],
+ "skill_draft": {
+  "name": "fpv-spatial-flythrough",
+  "description": "生成FPV无人机视角的连续穿梭视频，实现室内外空间的无缝衔接与动态展示。适用于建筑漫游或奇观展示。",
+  "when_to_use": [
+   "需要展示复杂建筑结构时",
+   "需要视觉冲击力的一镜到底时"
+  ],
+  "inputs": [
+   "起点场景",
+   "内部场景",
+   "终点场景",
+   "光影氛围"
+  ],
+  "workflow": [
+   "将场景拼接成连贯的飞行路径。",
+   "整合为包含FPV指令的英文提示词。",
+   "调用视频模型进行生成。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "text-to-video-fpv",
+    "template": "FPV drone shot, continuous flying through {start_scene}, entering the {interior_scene}, and exiting to reveal {end_scene}, {lighting_style}, wide angle lens, dynamic motion."
+   }
+  ],
+  "qa_checklist": [
+   "镜头是否保持连续推进",
+   "空间内外转换是否自然",
+   "是否有广角畸变和倾斜的FPV特征"
+  ],
+  "pitfalls": [
+   "空间转换时模型产生结构坍塌",
+   "飞行速度过快导致画面模糊"
+  ]
+ },
+ "uncertainties": [
+  "生成视频的具体模型（当前多个先进模型均可实现）",
+  "是否使用了首帧图像控制"
+ ]
+}

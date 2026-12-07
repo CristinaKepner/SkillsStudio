@@ -1,0 +1,5 @@
+{
+ "fpv_dive": "FPV drone footage, ultra-wide angle. Starting by diving down {start_high_point}, flying extremely fast and low along {ground_path}, narrowly shooting through a tight {narrow_gap}, and suddenly emerging into a vast view of {wide_open_end}, dynamic motion blur, extreme speed.",
+ "pov_flight": "FPV, first-person view, hands holding {vehicle_prop} in the lower frame, moving fast forward through {environment}, {lighting}, dynamic motion blur, extreme speed, wind blowing edge details.",
+ "parkour_longtake": "Continuous FPV tracking shot, no cuts: diving from the sky towards {subject} at {high_point}, smoothly transitioning to close third-person follow as subject {action} down {structure}, finally landing on {moving_target}, dynamic motion blur, realistic physics."
+}

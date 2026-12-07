@@ -1,0 +1,50 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "mixed-media-doodle-overlay",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:24:39.523Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "手绘风动态涂鸦口播视频",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "俯拍草地留白与手绘涂鸦图解",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "实景口播结合手绘涂鸦动效",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "草地俯拍自白与动态涂鸦排版",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "俯拍口述＋手绘分类卡片",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "同色系情绪板拼贴讲解体",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "真人贴纸讲解＋动态图层海报",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "综合了 7 张参考卡片，抽象出了“2D 手绘涂鸦与拼贴元素叠加至写实背景”的核心工作流。舍弃了原参考中具体的“草地”、“蓝色”等题材局限，提炼出具有高度可迁移性的空间留白法则、手势锚定机制、定格动画抖动质感以及信息的逐级显现结构，强化了该技能在口播视频中的信息图解（Infographics）与视觉分层能力。",
+ "files": [
+  "SKILL.md",
+  "templates/prompts.json",
+  "references/technique.md"
+ ]
+}

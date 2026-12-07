@@ -1,0 +1,150 @@
+{
+ "title": "递进式黑场落版结尾",
+ "one_line": "通过景别跳跃（广角环境-中景人像-远景航拍）与黑场文字渐变，完成情绪升华与品牌留存。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 7.5,
+  "shot_count": 3,
+  "pace": "舒缓递进，每分钟约24剪"
+ },
+ "hook": "夜空绚烂的烟花与熙攘人群瞬间抓住视觉焦点。",
+ "structure": [
+  "喧闹市井",
+  "温情特写",
+  "宏大航拍",
+  "黑场落版"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 7.57,
+   "end_s": 8.93,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "夜市人群熙攘，夜空烟花绽放。",
+   "lighting": "暖色夜景，烟花强光源",
+   "transition_in": "open",
+   "purpose": "建立热闹繁华的环境氛围。",
+   "reconstruction_prompt": "Wide shot, bustling traditional Chinese night market, large crowd, bright fireworks exploding in the night sky, warm lighting, cinematic."
+  },
+  {
+   "idx": 2,
+   "start_s": 8.93,
+   "end_s": 10.03,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男孩趴在竹椅背上微微微笑。",
+   "lighting": "柔和自然光，浅景深",
+   "transition_in": "cut",
+   "purpose": "用具体人物特写拉近心理距离，注入温情。",
+   "reconstruction_prompt": "Medium close up, Asian boy resting his chin on his arms on a bamboo chair back, outdoor teahouse street setting, blurred background with pedestrians, soft warm cinematic lighting."
+  },
+  {
+   "idx": 3,
+   "start_s": 10.03,
+   "end_s": 15.07,
+   "shot_size": "EWS",
+   "angle": "overhead",
+   "camera_move": "static",
+   "subject_action": "暮色城市亮灯，画面中央出现标语，随后视频画面渐隐至全黑，仅保留文字。",
+   "lighting": "冷暖对比的傍晚城市光",
+   "transition_in": "cut",
+   "purpose": "宏大收束，凸显城市品牌标语。",
+   "reconstruction_prompt": "Extreme wide aerial shot, modern city with winding river at dusk, mountains in background, city lights glowing, cinematic sunset lighting, hyper-detailed."
+  }
+ ],
+ "style": {
+  "palette": "暖黄/橙（市井）与冷蓝/黑（航拍）对比",
+  "lighting": "夜景氛围光与局部柔光",
+  "lens_and_texture": "人像大光圈浅景深，航拍高锐度全景深",
+  "graphics_and_text": "居中白色无衬线标题，画面渐隐后保留"
+ },
+ "sound_guess": "推测配有舒缓大气的管弦乐及烟花环境音效。",
+ "techniques": [
+  {
+   "name": "情绪递进景别组合",
+   "how": "按“大场面（热烈） -> 人物特写（安静） -> 超远景（宏大）”顺序剪辑，制造视觉呼吸感。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "留白黑场落版",
+   "how": "在视频软件中，将最后一个航拍素材末尾不透明度打关键帧降至0（露出黑底），并将纯文本层时长延至视频黑场之后。",
+   "evidence_shots": [
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Kling",
+   "CapCut"
+  ],
+  "pipeline": "AI生图定视觉 -> 图生视频获取微动效 -> 剪辑软件拼接并制作黑场文字特效。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "提炼目标的三个核心元素：代表性活动、典型受众面孔、全景地标。",
+  "生成一致风格的静态图。",
+  "转为轻微动态视频（控制幅度以防画面崩坏）。",
+  "导入剪辑软件，按上述景别逻辑排列。",
+  "在末尾添加居中文字层，为底层视频添加淡出至黑动画。"
+ ],
+ "skill_draft": {
+  "name": "progressive-brand-ending",
+  "description": "用于生成具有品牌辨识度和情绪升华的视频结尾。采用“喧闹环境广角-安静人物特写-宏大航拍渐黑出字”的固定结构。",
+  "when_to_use": [
+   "制作城市宣传片结尾",
+   "品牌广告情绪落版",
+   "风光混剪收尾"
+  ],
+  "inputs": [
+   "核心场景/活动",
+   "人物特征",
+   "宏大景观/地标",
+   "品牌Slogan"
+  ],
+  "workflow": [
+   "生成体现核心场景的热闹广角镜头。",
+   "生成安静温情的人物中特写，背景虚化。",
+   "生成暮色/夜景的宏大航拍镜头。",
+   "组合镜头，在航拍段落叠加Slogan，并将视频图层淡出至纯黑，保留文字。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "场景镜头",
+    "template": "Wide shot, bustling {core_scene}, large crowd, {dynamic_element}, warm lighting, cinematic."
+   },
+   {
+    "name": "人物镜头",
+    "template": "Medium close up, {character_features} in {setting}, blurred background, soft cinematic lighting."
+   },
+   {
+    "name": "航拍镜头",
+    "template": "Extreme wide aerial shot, {landscape_or_city} at dusk, glowing lights, cinematic sunset lighting, hyper-detailed."
+   }
+  ],
+  "qa_checklist": [
+   "三个镜头的景别是否具备明显跳跃感？",
+   "结尾视频画面是否平滑淡出至全黑？",
+   "文字在黑场中是否绝对居中且清晰？"
+  ],
+  "pitfalls": [
+   "人物特写背景过于杂乱抢戏",
+   "航拍镜头运镜过快导致文字难以阅读",
+   "淡出黑场时间过短显得突兀"
+  ]
+ },
+ "uncertainties": [
+  "原视频是否使用了特定局部重绘控制烟花和水流",
+  "原配乐的确切节奏点"
+ ]
+}

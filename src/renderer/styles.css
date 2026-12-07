@@ -439,3 +439,54 @@ dialog.picker input[type=search] { flex: 1; height: 42px; border-radius: 21px; }
 .bubble { max-width: 320px; }
 .fullmd summary { cursor: pointer; font-size: 13px; padding: 6px 0; } .skilldetail .tags { margin-top: 2px; }
 .chip.small.more { border-style: dashed; color: var(--muted); }
+/* logo mark and bot moods */
+.mark { display: inline-flex; line-height: 0; }
+.wordmark { display: inline-flex; align-items: center; gap: 8px; }
+.brand .mark svg { width: 24px; height: 24px; }
+.botface svg { width: 44px; height: 44px; overflow: visible; }
+.botface.big svg { width: 58px; height: 58px; }
+.botface .iris, .botface .rec, .botface .waves { transform-box: fill-box; transform-origin: center; }
+.botface.idle .iris { animation: irislook 6s ease-in-out infinite; }
+.botface.think .rec, .botface.talk .rec { animation: rec 1s steps(2) infinite; }
+.botface.think { animation: bob .9s ease-in-out infinite; }
+.botface.talk .waves { animation: waves 1s ease-in-out infinite; }
+.botface.done .iris { animation: none; }
+@keyframes irislook { 0%, 40%, 100% { transform: translate(0, 0); } 50%, 70% { transform: translate(2px, -1px); } 80% { transform: translate(-2px, 0); } }
+@keyframes rec { 50% { opacity: .15; } }
+@keyframes waves { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .botface, .botface * { animation: none !important; } }
+
+/* ---------- home: a hub ---------- */
+.home.hub .homemain, .home.hub.empty .homemain { max-width: 1040px; padding: 28px 32px 80px; gap: 26px; justify-content: flex-start; flex: none; }
+.home.hub .topnav { gap: 4px; }
+.navicon { width: 42px; height: 42px; padding: 0; border: 0; border-radius: 21px; background: transparent; color: var(--text2); display: inline-flex; align-items: center; justify-content: center; }
+.navicon:hover { background: var(--panel); box-shadow: var(--ring); color: var(--text); }
+.greet { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4vh; }
+.greet .botface { width: 64px; height: 64px; border-radius: 32px; }
+.greet .botface svg { width: 46px; height: 46px; }
+.greetbubble { background: var(--panel); border-radius: 18px 18px 18px 4px; box-shadow: var(--ring); padding: 10px 18px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.home.hub .composer { width: 100%; max-width: 760px; margin: 0 auto; align-items: center; padding: 8px; gap: 8px; border-radius: 30px; }
+.home.hub .composer textarea { min-width: 0; padding: 10px 6px; }
+.modeseg { flex: none; display: flex; background: var(--panel2); border-radius: 22px; padding: 3px; }
+.modeseg button { height: 38px; padding: 0 14px; border: 0; border-radius: 19px; background: none; color: var(--muted); font-size: 14px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.modeseg button.on { background: var(--panel); color: var(--text); box-shadow: var(--ring); }
+.homecards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.door { height: auto; padding: 10px; border: 0; border-radius: 22px; background: var(--panel); box-shadow: var(--ring); text-align: left; color: inherit; display: flex; flex-direction: column; gap: 4px; min-width: 0; transition: box-shadow .15s, transform .15s; }
+.door:hover { box-shadow: var(--lift); transform: translateY(-2px); }
+.doorpic { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--panel2); }
+.doorpic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.doorpic .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #0A0A0A; }
+.doorpic.mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; background: none; }
+.doorpic.mosaic img { position: static; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; min-height: 0; }
+.doortag { position: absolute; left: 12px; top: 12px; font-size: 12px; color: #fff; background: rgba(0,0,0,.5); padding: 2px 10px; border-radius: 10px; font-family: var(--mono); }
+.doorplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; border-radius: 25px; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; }
+.doorrow { display: flex; align-items: center; gap: 10px; padding: 10px 6px 4px; min-width: 0; }
+.doorrow b { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+.home.hub #homedyn .recent { font-size: 13px; color: var(--muted); font-weight: 500; }
+@media (max-width: 760px) { .homecards { grid-template-columns: 1fr; } .modeseg button span + * { display: none; } }
+/* library detail: actions wrap instead of running out of the panel */
+.detailactions { flex-wrap: wrap; }
+.detailactions button { white-space: nowrap; }
+.composer [hidden] { display: none !important; }
+.doorpic .ph { background: var(--panel2); }
+.doorpic .ph .botface.big { width: 96px; height: 96px; border-radius: 48px; margin: 0; }

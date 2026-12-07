@@ -1,0 +1,55 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "split-screen-evidence-hook",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:19:52.377Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "爆款AI实操教程钩子与包装",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "口播锚点＋超现实插片的反差包装",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "真人夸张口播 + 倒计时进度条 + AI 样片混剪的教程开场",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "上下分屏「How to do this」钩子 + 日历倒计时案例轮播",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "上下分屏口播 · 大字幕反差剪辑",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "上下分屏「爆款证据堆叠」钩子",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "复古80年代分屏预告片",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "成品先行的复古游戏教程分屏",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "基于 8 条优秀短视频的提炼。统一了“一静一动”的分屏构图原则，并规范了从“展示奇观”、“数据/UI证据堆叠”到“转入实操/倒计时”的钩子升级链路，不再受限于具体的游戏、软件或AI模型，而是抽象为一套具有极强跨领域可迁移性的强留存起手式。",
+ "files": [
+  "SKILL.md",
+  "templates/split_screen_prompts.json",
+  "references/technique.md"
+ ]
+}

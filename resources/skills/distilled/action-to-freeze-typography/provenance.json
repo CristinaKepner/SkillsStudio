@@ -1,0 +1,45 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "action-to-freeze-typography",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:26:47.645Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "俯拍死躺→暴起贴脸：闪白转场钩子",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "伤痕回声：从义肢细节到摔落余波",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "群像对峙与角色张力登场",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "双色西部对峙：定格花字与枪口正反打",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "IP吉祥物地标巡游：姿态呼应+定格标语",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "复古橡皮管动画×默片字幕卡×跨次元品牌高光转场",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "整合了俯拍闪白钩子、伤痕摔落余波、武侠动静群像、西部对峙定格、地标巡游定格与橡皮管动画写实转场的6张参考卡片。归纳出不限题材的通用“极动到极静”视听打法，明确了动作接定格特写、硬切静止余波、以及配套花字出现的时机与排版规范，剔除了原卡片中特定的题材限制。",
+ "files": [
+  "SKILL.md",
+  "templates/prompts.json",
+  "references/technique.md"
+ ]
+}

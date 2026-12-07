@@ -1,0 +1,50 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "solid-color-flash-number-hook",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:23:49.247Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "反差感口播与纯色文字快闪",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "卡点数字大字报与黑白纪实钩子",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "极简反差数字钩子",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "数字悬念＋播客正反打",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "半句否定钩子 + 三级大字幕口播模板",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "分屏数据钩子+白底 UI 推焦揭秘：爆款解说包装",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "暗底口播：用价格数字制造观点冲突",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "基于 7 条获批的参考卡片和用户反馈，提炼了「纯色图文快闪与数字符号钩子」的核心机制，剥离了具体的业务内容和原作者信息。专注于跨领域的通用做法，提炼了高饱和纯色背景配合巨大数字打断视觉惯性的工作流、递进式展示技巧、提示词模板及针对停留时间与排版复杂度的避坑指南。",
+ "files": [
+  "SKILL.md",
+  "templates/prompts.json",
+  "references/technique.md"
+ ]
+}

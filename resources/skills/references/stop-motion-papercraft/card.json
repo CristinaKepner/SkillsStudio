@@ -1,0 +1,174 @@
+{
+ "title": "国风定格纸雕动画",
+ "one_line": "通过立体纸雕多图层纵深与定格动画抽帧感，结合实物光影呈现传统节日氛围。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 17.33,
+  "shot_count": 5,
+  "pace": "舒缓平稳"
+ },
+ "hook": "镜头穿过红色镂空窗框，推入多层纸雕山水宫殿，瞬间建立立体书质感。",
+ "structure": [
+  "场景纵深引入",
+  "人物登场",
+  "道具互动",
+  "特效高潮特写"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 3.9,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "穿过前景窗框，展现后方静态的纸雕宫殿与山峦图层。",
+   "lighting": "全局柔光，模拟影棚微缩模型照明。",
+   "transition_in": "open",
+   "purpose": "确立立体纸雕空间感与视觉基调。",
+   "reconstruction_prompt": "Stop-motion 3D papercut art, traditional {setting}, multi-layered composition, frame-within-a-frame, studio lighting, crisp paper edges."
+  },
+  {
+   "idx": 2,
+   "start_s": 3.9,
+   "end_s": 5.9,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "纸雕人物微笑站立，身体有轻微关节微动。",
+   "lighting": "柔和面光，纸张边缘有轻微阴影。",
+   "transition_in": "cut",
+   "purpose": "引入主角并展示定格动画质感。",
+   "reconstruction_prompt": "Stop-motion 3D papercut, cute {subject}, facing camera, detailed {clothing}, soft shadow."
+  },
+  {
+   "idx": 3,
+   "start_s": 5.9,
+   "end_s": 9.77,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物转身将大号镂空纸张贴在门上。",
+   "lighting": "柔光，强调镂空道具的透光与立体感。",
+   "transition_in": "cut",
+   "purpose": "展示叙事动作，增加画面元素的丰富度。",
+   "reconstruction_prompt": "Stop-motion 3D papercut, {subject} interacting with large paper {prop}, {setting} background."
+  },
+  {
+   "idx": 4,
+   "start_s": 19.27,
+   "end_s": 23.93,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "两名人物手持道具互动交谈。",
+   "lighting": "柔和漫反射光。",
+   "transition_in": "cut",
+   "purpose": "双人互动强化叙事与节日氛围。",
+   "reconstruction_prompt": "Stop-motion 3D papercut, two {subjects} holding {prop}, interacting, {setting} background."
+  },
+  {
+   "idx": 5,
+   "start_s": 23.93,
+   "end_s": 26.83,
+   "shot_size": "CU",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "道具产生明亮的金色火花粒子溅射效果。",
+   "lighting": "暖色高光，由火花提供局部光源。",
+   "transition_in": "cut",
+   "purpose": "利用特效制造视觉高潮与收尾。",
+   "reconstruction_prompt": "Close up, 3D papercut style {prop}, emitting glowing spark particle effects, bright light, dark background."
+  }
+ ],
+ "style": {
+  "palette": "中国红、青绿、明黄。",
+  "lighting": "微缩模型棚拍柔光，局部阴影强化厚度。",
+  "lens_and_texture": "清晰锐利，纸张边缘有真实厚度，定格动画特有的抽帧顿挫感。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "无音频轨（推测原配为欢快国风民乐及纸张摩擦音效）。",
+ "techniques": [
+  {
+   "name": "多层立体纸雕构图",
+   "how": "通过框中框（如窗框）作为前景，将中景建筑和远景山水作为独立图层排列，配合摄像机缓慢推进，产生强烈的视差与纵深感。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "定格抽帧质感模拟",
+   "how": "在图像或视频生成提示词中加入'stop-motion animation'，限制人物动作幅度，保留纸片关节的机械拼凑感，避免过度平滑。",
+   "evidence_shots": [
+    2,
+    3,
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "静态材质与动态粒子反差",
+   "how": "在全纸质的静态材质场景中，于高潮段落引入发光粒子（火花）特效，通过动静结合产生视觉冲击。",
+   "evidence_shots": [
+    5
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney (底图)",
+   "Runway / Kling (图生视频)",
+   "AE / CapCut (粒子特效合成)"
+  ],
+  "pipeline": "AI生成多层纸雕风格底图 -> 视频模型进行微动效处理与运镜推拉 -> 后期软件叠加真实的火花粒子特效。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定主题，拆分出前景（画框）、中景（主体）、远景（背景）三个视觉层级。",
+  "使用MJ生成具备物理厚度与物理阴影的纸雕风格静帧。",
+  "导入视频生成工具，添加定格动画提示词，使用小幅度镜头推进(Push in)。",
+  "如需高潮特效，在后期软件中针对特定画面合成发光粒子或特效素材。"
+ ],
+ "skill_draft": {
+  "name": "stop-motion-papercraft",
+  "description": "生成立体纸雕质感与定格动画抽帧风格的视频，适用于文化展示、节日庆典与童话叙事。",
+  "when_to_use": [
+   "制作节日贺卡或庆典视频",
+   "展示手工艺或非遗文化",
+   "需要微缩定格质感的童话叙事"
+  ],
+  "inputs": [
+   "Subject (核心人物或物体)",
+   "Setting (场景与图层)",
+   "Color_Palette (主色调)"
+  ],
+  "workflow": [
+   "构思多层结构，设定前景框架与后景深度。",
+   "使用文本生成纸雕材质底图，强调'paper thickness'与'studio lighting'。",
+   "使用图生视频生成微动效，加入'stop-motion'参数降低丝滑度以保留顿挫感。",
+   "对关键特写镜头叠加发光粒子特效以提升视觉张力。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "papercut_base_image",
+    "template": "Stop-motion 3D papercut art, {subject} in {setting}, {color_palette} color palette, multi-layered composition, frame-within-a-frame, paper thickness, physical shadows, studio miniature lighting, 8k, highly detailed --ar 16:9"
+   }
+  ],
+  "qa_checklist": [
+   "边缘是否有明显的纸张厚度与物理阴影？",
+   "运动是否呈现定格动画特有的轻微机械顿挫感？",
+   "构图是否具有明确的前、中、后多图层纵深？"
+  ],
+  "pitfalls": [
+   "AI生成过度平滑，失去定格动画的顿挫感。",
+   "光影扁平化，导致画面像普通2D插画而非立体纸雕。",
+   "背景景深虚化过度，破坏了微缩模型的实物感。"
+  ]
+ },
+ "uncertainties": [
+  "具体的视频生成模型版本。",
+  "火花粒子特效是视频模型直接生成的偶然效果，还是后期软件独立添加合成的。"
+ ]
+}

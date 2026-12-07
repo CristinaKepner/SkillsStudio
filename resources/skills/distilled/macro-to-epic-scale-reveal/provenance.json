@@ -1,0 +1,70 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "macro-to-epic-scale-reveal",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:19:30.099Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "白模到成片的尺度揭示双屏对比",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "事件爆发到尺度拉远的科普可视化",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "黑白史诗·尺度阶梯蒙太奇",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "冷灰都市英雄揭示 + 机械特写递进",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "从私人小物到无尽工位：复古科幻叙事的尺度反差",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "演唱会情绪爆发与极速拉爆转场",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "极速缩放力量觉醒",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "科幻飞行器升空长镜头",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "极速拉远揭示 (Fast Pull-out Reveal)",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "泪目共鸣·极速后拉揭示",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "盛唐大空间运镜与视觉一致性",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "本版本通过分析11张经过验证的参考卡片，提取了“从极小到极大”的普适性运镜节奏与尺度跳变逻辑。根据用户反馈，彻底移除了单一特定题材（如仅限天文、演唱会）的限制，将“极速后拉揭示宏大尺度”提炼为跨领域的通用叙事技巧。强化了“微观起幅遮蔽信息”与“宏观全景瞬间爆发”的前后对比，并补充了一镜到底极速后拉与尺度阶梯硬切两种实现路径，以及光影对切、声音扩大的实操指导。",
+ "files": [
+  "SKILL.md",
+  "templates/prompts.json",
+  "references/technique.md"
+ ]
+}

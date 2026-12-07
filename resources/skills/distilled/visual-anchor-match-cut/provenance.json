@@ -1,0 +1,50 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "visual-anchor-match-cut",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:18:24.066Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "居中锚点匹配剪辑：一球串八景",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "跨时空反差喜剧叙事",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "圆形母题 + Crash Zoom 匹配转场的梦境长流",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "动作触发古风变装",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "雪王闯关：跨游戏画风穿越转场",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "仙侠御空飞行连续运镜与转场",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "锁定动作的多风格匹配切换",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "本版本从7条参考视频和用户反馈中归纳了跨镜头“视觉锚点”的核心逻辑。摒弃了针对特定场景的描述，提炼出三大可迁移的匹配剪辑支柱：几何物体居中锁定、动作势能遮罩顺接、以及构图骨架完全重合。增加了Crash Zoom穿透、动作解耦换画风的具体提示词模板与像素级验收清单，确保智能体能指导生成全程不漂移、平滑过渡的反差视觉大片。",
+ "files": [
+  "SKILL.md",
+  "templates/prompts.json",
+  "references/technique.md"
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "title": "荒诞喜剧反差剪辑",
+ "one_line": "通过将严肃的黑白荒诞画面与情景喜剧式的真实困惑反应相衔接，制造强烈的喜剧冲突与笑点。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 15.59,
+  "shot_count": 5,
+  "pace": "节奏明快，切镜干脆，约19切/分钟"
+ },
+ "hook": "开场展示极具视觉冲击力的黑白荒诞历史画面，紧接着切入人物的真实困惑反应。",
+ "structure": [
+  "荒诞设定",
+  "现实反应",
+  "场景建立",
+  "冲突升级",
+  "情绪释放"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 2.21,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "三人在工厂环境中，前排女性身形比例极其夸张，表情严肃。",
+   "lighting": "高对比度黑白电影光影",
+   "transition_in": "open",
+   "purpose": "建立荒诞且严肃的视觉前提，吸引注意力。",
+   "reconstruction_prompt": "1940s black and white film still, three people in a factory, woman in foreground with exaggeratedly large chest, serious expressions, cinematic lighting"
+  },
+  {
+   "idx": 2,
+   "start_s": 2.21,
+   "end_s": 4.71,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "戴眼镜的秃顶老人坐在沙发上，手扶额头，表情似笑非笑且困惑。",
+   "lighting": "柔和温暖的室内居家光线",
+   "transition_in": "cut",
+   "purpose": "对前序画面的现实反应，点明喜剧基调。",
+   "reconstruction_prompt": "Older bald man with glasses, grey sweater, sitting on couch, hand touching forehead, looking confused and amused, sitcom lighting"
+  },
+  {
+   "idx": 3,
+   "start_s": 4.71,
+   "end_s": 8.13,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "两名男子在厨房岛台吃外卖，右侧胖男子拿着手机边说边比划。",
+   "lighting": "明亮的情景喜剧室内光",
+   "transition_in": "cut",
+   "purpose": "建立双人对话场景，引入日常感。",
+   "reconstruction_prompt": "Two older men at a kitchen island, takeout food on counter. Bald man in black jacket, heavier man in blue polo shirt holding phone and gesturing, sitcom style"
+  },
+  {
+   "idx": 4,
+   "start_s": 26.99,
+   "end_s": 31.95,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "两人发生争执，秃顶男子双手激动地比划解释。",
+   "lighting": "明亮的情景喜剧室内光",
+   "transition_in": "cut",
+   "purpose": "通过夸张肢体语言升级对话冲突。",
+   "reconstruction_prompt": "Two older men arguing at a kitchen island. Bald man in black jacket gesturing broadly with both hands, the other man in blue polo listening in disbelief"
+  },
+  {
+   "idx": 5,
+   "start_s": 31.95,
+   "end_s": 34.45,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "秃顶男子绝望地举起双手大喊。",
+   "lighting": "明亮的情景喜剧室内光",
+   "transition_in": "cut",
+   "purpose": "释放情绪，完成喜剧包袱的收尾。",
+   "reconstruction_prompt": "Older bald man with glasses and black jacket, throwing both hands up in the air in total exasperation, yelling, bright sitcom kitchen background"
+  }
+ ],
+ "style": {
+  "palette": "开场黑白单色，后续为自然温暖的日常色彩",
+  "lighting": "开场为电影感强对比，后续为均匀明亮的电视情景剧布光",
+  "lens_and_texture": "标准中焦镜头，画面清晰无明显滤镜，模仿多机位情景剧质感",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "无音频。推测配有情景喜剧标志性的轻快背景乐、罐头笑声以及角色之间急促的对话声。",
+ "techniques": [
+  {
+   "name": "跨次元荒诞蒙太奇",
+   "how": "先生成一段风格极度严肃（如黑白老电影）但内容荒诞离谱的画面，紧接着硬切到现代日常环境中某人的困惑反应，利用风格和内容的双重反差制造笑点。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "固定机位情景剧调度",
+   "how": "采用固定的中景机位拍摄两人对话，画面保持稳定，将视觉重点完全让位于角色的夸张表情和肢体动作（如挥舞双手）。",
+   "evidence_shots": [
+    3,
+    4,
+    5
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2",
+   "Kling"
+  ],
+  "pipeline": "使用 Midjourney 生成一致性角色与场景的静态图像，通过图生视频工具生成微动效果（如说话、挥手），最后在剪辑软件中进行硬切组接。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "构思一个极度荒诞且具有视觉冲击力的假想场景（如科幻、历史题材中的恶搞画面）。",
+  "设计一个对应的现实日常场景，包含两个具有喜剧性格的角色。",
+  "使用图像生成工具分别制作：荒诞场景图、主角看电视的反应图、主角与朋友争吵的对话图。",
+  "将图像导入视频生成工具，添加适度的肢体动作（如手势、面部表情）。",
+  "将素材导入剪辑软件，严格按照“荒诞画面 -> 反应 -> 争论 -> 情绪爆发”的节奏进行无缝硬切。"
+ ],
+ "skill_draft": {
+  "name": "absurd-sitcom-reaction",
+  "description": "生成一段包含‘荒诞脑洞画面’与‘现实无语反应’的喜剧对比短片，适用于吐槽或搞笑类短视频制作。",
+  "when_to_use": [
+   "我想做一个搞笑对比视频",
+   "帮我生成一个离谱画面和主角的无语反应",
+   "制作一段情景喜剧式的吐槽剪辑"
+  ],
+  "inputs": [
+   "荒诞场景的具体描述（年代、风格、离谱元素）",
+   "主角的外貌特征及所在日常场景"
+  ],
+  "workflow": [
+   "根据输入的荒诞场景描述，生成具有特定电影风格（如黑白、科幻）的夸张起幅图像并转视频。",
+   "根据主角特征，生成一张主角在舒适环境中表现出‘困惑/无语’的反应图像并转视频。",
+   "生成主角与另一配角在日常环境（如厨房、客厅）中激烈争论的中景图像并转视频。",
+   "生成主角情绪爆发（如绝望举手、抓狂）的特写图像并转视频。",
+   "按顺序硬切拼接视频，确保节奏明快。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "absurd_hook",
+    "template": "{style} film still, {setting}, {absurd_element}, serious expressions, cinematic lighting"
+   },
+   {
+    "name": "reaction_shot",
+    "template": "{character_description}, sitting in a comfortable {everyday_setting}, touching forehead, looking extremely confused and amused, sitcom lighting"
+   },
+   {
+    "name": "argument_climax",
+    "template": "{character_description}, throwing both hands up in the air in total exasperation, arguing, {everyday_setting} background"
+   }
+  ],
+  "qa_checklist": [
+   "开场画面是否具有明显的风格化与荒诞感？",
+   "反应镜头的灯光与场景是否足够日常、接地气？",
+   "人物的肢体动作是否夸张且具有喜剧效果？"
+  ],
+  "pitfalls": [
+   "荒诞画面不够严肃，导致反差感不足。",
+   "对话镜头的运镜过于复杂，破坏了情景喜剧的固定机位质感。"
+  ]
+ },
+ "uncertainties": [
+  "原视频的具体提示词和使用的确切AI视频模型，以及肢体动作是如何精准控制的（可能是通过垫视频或特定控制网）。",
+  "缺失的音频轨道具体包含怎样的音效和台词，这部分对喜剧效果至关重要。"
+ ]
+}

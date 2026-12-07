@@ -1,0 +1,6 @@
+{
+ "anchor_prompt_prefix": "{anchor_object} is perfectly centered in the frame, diameter taking up approximately {percentage}% of the frame height, detailed with {material_and_micro_details}. ",
+ "crash_zoom_out": "Macro shot directly facing a {hole_object}, centered composition. The center is a pitch-black circular void. The camera crashes forward into the center of the hole at extreme speed, intense radial motion blur, the black hole takes up 40% of the screen in the final frames.",
+ "crash_zoom_in": "Extreme macro shot directly facing a {corresponding_hole_object}, centered composition. The circular void's diameter and position perfectly match the previous shot. Extremely shallow depth of field. The camera continues to push into the center for a split second before stabilizing.",
+ "action_style_transfer": "Using the provided action structure as a base. The subject maintains the exact same skeletal pose, line of sight, and prop placement. Transform the visual style into {target_style}. Alter only the color palette, line art characteristics, and texture representation. Do not introduce new movements, maintain identical perspective and composition."
+}

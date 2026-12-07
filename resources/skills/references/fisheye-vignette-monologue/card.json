@@ -1,0 +1,97 @@
+{
+ "title": "街头鱼眼口播包装",
+ "one_line": "利用夸张的高位鱼眼透视和圆形暗角，将枯燥的单人口播转化为极具街头张力的个性画面。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 9.76,
+  "shot_count": 1,
+  "pace": "平缓的单镜头长播"
+ },
+ "hook": "夸张的鱼眼畸变和黑圈暗角瞬间建立起强烈的街头主观视角。",
+ "structure": [
+  "风格化视角呈现",
+  "主体口播互动"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 6.3,
+   "end_s": 16.06,
+   "shot_size": "WS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "男子在镜头前口播，身体随说话节奏有轻微晃动与手部动作。",
+   "lighting": "阴天柔和自然光，低对比度。",
+   "transition_in": "open",
+   "purpose": "提供风格化和沉浸感的主视角，使常规口播生动有趣。",
+   "reconstruction_prompt": "High-angle fisheye lens shot, circular black vignette, a man wearing a black trapper hat and black puffer jacket standing in a gritty urban alleyway, looking up at the camera and talking."
+  }
+ ],
+ "style": {
+  "palette": "冷色调，以黑、灰和暗红砖墙为主。",
+  "lighting": "柔和自然光，无明显硬阴影。",
+  "lens_and_texture": "夸张的鱼眼镜头，强烈的圆形暗角，微量胶片颗粒。",
+  "graphics_and_text": "主体胸前带有白色居中的动态跟读字幕。"
+ },
+ "sound_guess": "快节奏Hip-hop背景音与带有环境底噪的清晰人声独白（推测）。",
+ "techniques": [
+  {
+   "name": "鱼眼暗角构图法",
+   "how": "1. 提示词加入'fisheye lens'和'circular black vignette'。2. 指定视角为'high-angle'和'looking up at camera'。3. 选择有纵深感的街头背景。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2"
+  ],
+  "pipeline": "Midjourney生成带鱼眼暗角的关键帧 -> 图生视频工具生成微动 -> 剪辑软件添加动态字幕。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定口播主题与人物街头穿搭。",
+  "使用AI绘图生成高位鱼眼视角、带圆形暗角的人物静帧。",
+  "导入AI视频工具生成人物轻微晃动和说话动作。",
+  "在剪辑软件中将画面与配音对齐，并在画面中央添加动态字幕。"
+ ],
+ "skill_draft": {
+  "name": "fisheye-vignette-monologue",
+  "description": "应用高位鱼眼镜头与圆形暗角效果，创建具有街头前卫风格的口播镜头，打破常规平视镜头的单调感。",
+  "when_to_use": [
+   "制作个性化口播",
+   "表现街头或叛逆风格"
+  ],
+  "inputs": [
+   "subject_description",
+   "background_environment"
+  ],
+  "workflow": [
+   "将鱼眼镜头和高位俯视加入构图指令。",
+   "添加圆形暗角以增强窥视感。",
+   "描述人物抬头看镜头的姿态。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "fisheye_base",
+    "template": "Extreme high-angle fisheye lens shot, heavy circular black vignette, {subject_description} standing in {background_environment}, looking up directly at the camera, talking and gesturing, edgy urban photography style."
+   }
+  ],
+  "qa_checklist": [
+   "是否有黑圈暗角？",
+   "是否呈现鱼眼球形畸变？",
+   "是否为高机位俯视？"
+  ],
+  "pitfalls": [
+   "暗角过大遮挡主体",
+   "面部过度变形"
+  ]
+ },
+ "uncertainties": [
+  "具体的嘴型同步工具（可能使用了HeyGen等数字人工具）",
+  "原声配乐风格"
+ ]
+}

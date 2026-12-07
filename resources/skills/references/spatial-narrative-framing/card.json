@@ -1,0 +1,171 @@
+{
+ "title": "AI叙事短片空间与视点调度",
+ "one_line": "通过动态跟拍、画中画构图和前景遮挡，在定格动画风格中构建强烈的空间反差与史诗感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 18.95,
+  "shot_count": 4,
+  "pace": "舒缓沉浸，注重空间感建立，约12剪辑/分钟"
+ },
+ "hook": "男孩翻出老虎窗，镜头在屋顶平滑侧移，展现极具纵深感的欧洲小镇街道。",
+ "structure": [
+  "动作跟随与纵深",
+  "室内压抑与双重画框",
+  "主观视点与外界向往",
+  "宏大远景与起飞高潮"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 82.56,
+   "end_s": 89,
+   "shot_size": "MS",
+   "angle": "high",
+   "camera_move": "pan",
+   "subject_action": "男孩从阁楼窗户爬出，沿着屋顶边缘向右爬向梯子。",
+   "lighting": "柔和日间自然光，漫反射质感。",
+   "transition_in": "open",
+   "purpose": "建立角色与危险环境的空间关系，利用街道纵深增强视觉张力。",
+   "reconstruction_prompt": "Stop-motion animation style, 3D claymation. A boy climbs out of a roof window and crawls right towards a ladder. Camera tracks sideways. Deep perspective of a 1930s European town street in the background. Soft daylight."
+  },
+  {
+   "idx": 2,
+   "start_s": 181.56,
+   "end_s": 186.56,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子在黑暗房间里，小心翼翼地从半开的门后探出头观察。",
+   "lighting": "暗调，高对比度，门缝微光与右侧窗户天光对比。",
+   "transition_in": "cut",
+   "purpose": "利用门框形成画中画，制造室内压抑感与偷窥悬疑感。",
+   "reconstruction_prompt": "Stop-motion animation style. Split composition. Left: a man cautiously peeks from behind a half-open door in a dark room. Right: a dark wall with a sliver of light from a window. High contrast, moody lighting."
+  },
+  {
+   "idx": 3,
+   "start_s": 186.56,
+   "end_s": 188.9,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "透过布满灰尘的窗户，看到外面晴朗天空中飘着红色风筝。",
+   "lighting": "明亮户外日光，与前镜形成强烈明暗对比。",
+   "transition_in": "cut",
+   "purpose": "作为前一镜头的视线落点(POV)，突显对窗外自由的渴望。",
+   "reconstruction_prompt": "Stop-motion animation style. View from inside a dark dusty attic looking out through a framed window. Outside, a bright sky over European tiled roofs, a red kite flying. Bright daylight."
+  },
+  {
+   "idx": 4,
+   "start_s": 405.98,
+   "end_s": 411.15,
+   "shot_size": "EWS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "巨大绿色风筝翼占据左侧前景，屋顶上人物拉着风筝线，背景是城镇全景。",
+   "lighting": "温暖夕阳逆光，丰富的体积光。",
+   "transition_in": "cut",
+   "purpose": "提供宏大史诗感，前景遮挡增强画面立体感和起飞气势。",
+   "reconstruction_prompt": "Stop-motion animation style. Extreme wide high angle shot of a 1930s European town at golden hour. In the left foreground, part of a giant green kite wing blocks the view. On a roof below, tiny figures hold kite strings. Volumetric lighting, epic scale."
+  }
+ ],
+ "style": {
+  "palette": "低饱和复古色调（棕、灰），辅以高饱和红色作为视觉焦点。",
+  "lighting": "电影感柔光，强调明暗对比与体积光。",
+  "lens_and_texture": "定格/粘土动画质感，微距景深感与手工微缩模型边缘。",
+  "graphics_and_text": "右上角电影节Logo水印。"
+ },
+ "sound_guess": "推测包含管弦乐配乐（悬疑转宏大），以及风声、木头摩擦声等拟音。",
+ "techniques": [
+  {
+   "name": "动态跟拍与纵深透视",
+   "how": "摄像机平行于主体动作移动，同时在背景中放置极深的透视点（如长街道），以产生视差和空间规模感。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "画中画与视点剪辑",
+   "how": "利用环境元素（门、窗）框住主体制造幽闭感，随后切入主体透过另一个画框（窗户）看到的明亮主观视点（POV），形成强烈反差。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "前景遮挡构建宏大感",
+   "how": "在极度靠近镜头的前景处放置巨大物体，与背景中微小的主体和广阔的风景形成对比，强调史诗般的比例。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2",
+   "Luma Dream Machine"
+  ],
+  "pipeline": "图生视频。先用Midjourney生成高质量定格动画风格关键帧，再用视频模型配合运镜提示词生成动态，最后在剪辑软件中组接。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定叙事节拍：动作、观察、发现、高潮。",
+  "使用AI绘图工具生成风格统一（如定格动画）的各节拍关键帧。",
+  "为动作镜头生成带有深远背景透视的图像，并使用图生视频工具的'侧移'控制。",
+  "为观察段落生成门框内的暗调室内图，以及窗框内的明亮室外图，进行POV剪辑。",
+  "为高潮生成带有巨大前景遮挡物的极远景图像。",
+  "组接片段，确保视线匹配，并添加环境音效。"
+ ],
+ "skill_draft": {
+  "name": "spatial-narrative-framing",
+  "description": "生成包含纵深跟拍、画中画POV和前景遮挡的定格动画风格叙事序列，用于构建强烈的空间反差与史诗感。",
+  "when_to_use": [
+   "需要具有强烈空间对比的电影感序列",
+   "制作定格动画风格的冒险场景",
+   "展示角色望向宏大事物的视点"
+  ],
+  "inputs": [
+   "主体描述",
+   "环境设定",
+   "渴望/关注的目标对象"
+  ],
+  "workflow": [
+   "生成{主体}在{环境}中移动的侧向跟拍镜头，背景需有极深的透视。",
+   "生成{主体}在狭窄空间内透过门缝或缝隙观察的压抑镜头。",
+   "生成透过窗框看向明亮{环境}中{目标对象}的主观视点镜头。",
+   "生成{环境}的极远景，画面极度前景处有与{目标对象}相关的巨大遮挡物。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "tracking_depth",
+    "template": "Stop-motion animation style. {主体} moving sideways across the foreground. Deep perspective of {环境} in the background. Cinematic lighting, tracking shot."
+   },
+   {
+    "name": "frame_in_frame_pov",
+    "template": "Stop-motion animation style. View from inside a dark room looking out through a window frame. Outside, {目标对象} in a bright {环境}. High contrast."
+   },
+   {
+    "name": "epic_foreground",
+    "template": "Stop-motion animation style. Extreme wide high angle shot of {环境}. In the extreme foreground, a massive part of {目标对象} blocks the view. Tiny {主体} in the distance. Epic scale, volumetric lighting."
+   }
+  ],
+  "qa_checklist": [
+   "镜头1是否具有深远的背景透视？",
+   "室内镜头与POV镜头之间是否有明显的明暗对比？",
+   "最终镜头是否利用前景元素建立了宏大的比例感？"
+  ],
+  "pitfalls": [
+   "AI视频的运镜可能会导致深远透视发生扭曲。",
+   "不同景别下角色外观可能不一致。",
+   "远景中的前景元素可能会与背景融合，失去立体感。"
+  ]
+ },
+ "uncertainties": [
+  "确切的AI视频生成模型版本。",
+  "在AI风格化之前是否使用了3D软件进行基础的白模预演(Blocking)。",
+  "具体的音效设计和配乐细节。"
+ ]
+}

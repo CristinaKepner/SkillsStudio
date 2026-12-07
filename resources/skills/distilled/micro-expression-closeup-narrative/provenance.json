@@ -1,0 +1,55 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "micro-expression-closeup-narrative",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:23:34.745Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "复杂情绪微表情长镜头",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "镜框内的极缓推镜·微表情长镜头",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "拟人微表情到流体世界的广告升级",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "暮光回响：执手三段式情绪收束",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "古今反差品牌喜剧：古风空镜变出现代门店 + 特写情绪反转",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "夸张情绪舞台演讲",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "影视级名人荒诞口型驱动",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "古风情侣微表情卡点：中秋吃月饼梗",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "综合8张获批卡片，提取了“微表情特写”这一通用叙事框架。本版本学习了将抽象情绪转化为物理事件（如流泪、咀嚼、瞪眼）的提示词撰写技巧，固化了长焦浅景深与极缓推镜结合的运镜公式。同时明确了通过字幕替代口型动作、用冻结其余身体部位来保障面部稳定性的 AI 视频生成策略，广泛兼容深刻情感流露与喜剧反转等多种叙事场景。",
+ "files": [
+  "SKILL.md",
+  "templates/prompts.json",
+  "references/technique.md"
+ ]
+}

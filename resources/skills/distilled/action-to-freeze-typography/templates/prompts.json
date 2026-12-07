@@ -1,0 +1,5 @@
+{
+ "action_shot": "Extreme dynamic shot, {subject} performs a fast and aggressive {action}, intense physical interaction with {environment}, flying debris, strong motion blur, high energy.",
+ "stillness_shot": "Extreme close-up/Wide shot, {subject} in a state of absolute stillness, {still_state}, near-zero movement, frozen moment, high-contrast lighting, leaving negative space on the {position} for text overlay.",
+ "typography_overlay": "At the exact frame of the cut/freeze, overlay {font_style} text '{keyword}' at {position}, size {scale} of screen width, with {effect} to ensure readability against the background."
+}

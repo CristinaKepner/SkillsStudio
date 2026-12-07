@@ -1,0 +1,168 @@
+{
+ "title": "动态场景替换与3D空间字幕",
+ "one_line": "通过动作驱动AI场景无缝变换，结合界面缩放与3D透视字幕，打造极具视觉冲击力的技术展示。",
+ "format": {
+  "aspect": "4:3",
+  "duration_s": 20.67,
+  "shot_count": 4,
+  "pace": "中等节奏，穿插快速特效转场"
+ },
+ "hook": "人物打响指瞬间，背景画面精准从白天无缝切换至夜晚。",
+ "structure": [
+  "动作触发特效",
+  "屏幕缩放穿梭",
+  "工作场景展示",
+  "3D字幕号召(CTA)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 4.53,
+   "end_s": 6.53,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子在日间街道行走并对着镜头说话。",
+   "lighting": "自然日光，高对比度",
+   "transition_in": "open",
+   "purpose": "建立场景背景，铺垫即将发生的视觉转折。",
+   "reconstruction_prompt": "Realistic video of a man walking and gesturing on a suburban street in daylight, clear sky."
+  },
+  {
+   "idx": 2,
+   "start_s": 6.53,
+   "end_s": 10.23,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子打响指，背景瞬间变夜；再次打响指，背景车辆消失。",
+   "lighting": "夜间路灯，深蓝天空",
+   "transition_in": "match cut",
+   "purpose": "展示核心技术亮点，提供强视觉刺激。",
+   "reconstruction_prompt": "Realistic video of a man walking on a suburban street at night, glowing street lamps, dark blue sky, no cars in the background."
+  },
+  {
+   "idx": 3,
+   "start_s": 10.23,
+   "end_s": 17.47,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "镜头快速推入软件界面，展示AE工程与AI聊天窗口。",
+   "lighting": "屏幕自发光",
+   "transition_in": "whip",
+   "purpose": "无缝转入幕后制作流程展示。",
+   "reconstruction_prompt": "Screen recording of video editing software UI and AI chat window zooming in quickly."
+  },
+  {
+   "idx": 4,
+   "start_s": 28.27,
+   "end_s": 36,
+   "shot_size": "MS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "男子在暗室使用笔记本，3D字幕环绕四周，最后画面变模糊突出CTA文本。",
+   "lighting": "暗调，暖色烛光与冷色屏幕光对比",
+   "transition_in": "cut",
+   "purpose": "营造专注氛围并引导观众评论互动。",
+   "reconstruction_prompt": "Cinematic shot of a man typing on a laptop at a wooden desk in a dark room, lit by candles and laptop screen."
+  }
+ ],
+ "style": {
+  "palette": "日夜冷暖对比（日间亮白/夜间深蓝），结尾橙蓝对比（烛光/屏幕）。",
+  "lighting": "从自然平光过渡到强对比度的人造光源与局部照明。",
+  "lens_and_texture": "实拍质感，带有明显的UI屏幕像素感及结尾浅景深模糊。",
+  "graphics_and_text": "透视跟随的3D粗体无衬线白色字幕，部分关键词高亮为红色。"
+ },
+ "sound_guess": "推测包含人声解说(VO)、响指音效、UI缩放转场音效(Swoosh)及强节奏背景音乐。",
+ "techniques": [
+  {
+   "name": "动作触发的AI场景重绘",
+   "how": "1. 拍摄含动作(如打响指)的连续实拍素材。2. 使用AI视频工具重绘特定帧后的背景(如转夜/擦除物体)并保持人物不变。3. 在动作发生点精准硬切两段素材。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "空间透视3D字幕(CTA)",
+   "how": "1. 在AE中使用3D Camera Tracker反求实拍画面。2. 将文本图层转为3D层并分布在不同的Z轴深度。3. 视频末尾添加摄像机镜头模糊效果(Lens Blur)，仅让CTA文本保持清晰。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "无限缩放界面转场",
+   "how": "1. 缩放放大实拍画面的一点。2. 将软件录屏素材的中心点对齐放大位置。3. 添加运动模糊(Motion Blur)并进行快速交叉溶解转场。",
+   "evidence_shots": [
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "After Effects",
+   "Higgsfield/AI Video Gen",
+   "Claude"
+  ],
+  "pipeline": "实拍录制 -> AI工具处理视频局部重绘 -> 导入AE进行镜头拼接、UI缩放转场与3D字幕追踪包装。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "录制主体在场景中走动并带有标志性动作（如打响指）的素材。",
+  "将视频片段导入AI工具，生成环境风格变化或物体移除的替换素材。",
+  "在剪辑软件中以动作发生瞬间为剪切点，无缝拼接原素材与AI替换素材。",
+  "录制操作界面，利用缩放与运动模糊制作从实拍推入界面的转场。",
+  "对结尾素材进行3D摄像机反求，添加有空间深度的字幕，结尾做全屏模糊突出互动指令。"
+ ],
+ "skill_draft": {
+  "name": "action-vfx-spatial-text",
+  "description": "基于动作触发AI场景变换（如日夜交替/去物），并结合UI缩放穿梭与3D透视字幕的高级后期包装技巧。适用于技术展示或高完播率教学短片。",
+  "when_to_use": [
+   "展示AI修图/视频生成能力",
+   "制作需要强视觉钩子的干货教学",
+   "需要视觉引导以提升互动率的结尾"
+  ],
+  "inputs": [
+   "包含标志性动作的人物实拍视频",
+   "操作录屏素材",
+   "目标场景变换要求",
+   "各节点文案与CTA指令"
+  ],
+  "workflow": [
+   "提取实拍关键动作帧，使用AI工具生成对应场景变换的视频片段。",
+   "在动作发生点（如打响指处）对齐前后两段素材，实现无缝切轨。",
+   "应用快速缩放（Zoom In）并配合运动模糊进入录屏画面。",
+   "对收尾素材进行3D摄像机追踪，将文本层置于不同Z轴坐标系。",
+   "在视频最后一秒对底层视频添加景深模糊，突出处于前端的交互引导词。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "Scene Transition",
+    "template": "Convert the video background from {current_state} to {target_state}, keep the subject {subject_action} completely unchanged."
+   },
+   {
+    "name": "Object Removal",
+    "template": "Seamlessly remove {objects_to_remove} from the background while maintaining scene lighting consistency."
+   }
+  ],
+  "qa_checklist": [
+   "动作转场是否精准卡在同一帧",
+   "AI生成的替换背景是否存在明显闪动",
+   "UI界面推入是否具备流畅的运动模糊",
+   "3D字幕是否牢牢锁定在空间坐标中而不滑动"
+  ],
+  "pitfalls": [
+   "实拍素材手持抖动过大导致AI重绘无法精准匹配主体边缘",
+   "3D空间字幕排版密集遮挡了人物主体动作",
+   "转场缺少环境音效和Swoosh音效配合，导致视觉突兀"
+  ]
+ },
+ "uncertainties": [
+  "原片是否对人物进行过精细的抠像遮罩辅助过场",
+  "使用的具体底层AI视频模型",
+  "确切的背景音乐风格与音效层次"
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "title": "扫描仪检测Meme",
+ "one_line": "通过打破第四面墙的扫描仪视角和特写屏幕上的反转文字，制造冷幽默效果。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 10.11,
+  "shot_count": 3,
+  "pace": "冷幽默慢节奏，11.87 cuts/min"
+ },
+ "hook": "面无表情的火柴人角色直视镜头，用扫描仪向观众发射红色激光。",
+ "structure": [
+  "互动扫描",
+  "特写揭晓",
+  "冷漠反应"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 6,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "角色挥手，将扫描仪对准镜头发出红色激光，随后低头查看扫描仪。",
+   "lighting": "均匀平铺的柔光",
+   "transition_in": "open",
+   "purpose": "打破第四面墙，建立与观众的互动并铺垫悬念。",
+   "reconstruction_prompt": "3D render of a deadpan stick figure holding a barcode scanner, solid grey background, aiming scanner directly at camera with a red laser beam."
+  },
+  {
+   "idx": 2,
+   "start_s": 6,
+   "end_s": 7.38,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "戴黑手套的手握着扫描仪，屏幕上显示LCD像素文字'100% Gay'。",
+   "lighting": "突出设备质感的影棚光",
+   "transition_in": "cut",
+   "purpose": "揭晓检测结果，抛出笑点。",
+   "reconstruction_prompt": "Extreme close up of a barcode scanner digital LCD screen displaying the text '100% Gay', held by a black glove, grey background."
+  },
+  {
+   "idx": 3,
+   "start_s": 7.38,
+   "end_s": 10.11,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "角色放下扫描仪，保持面无表情，直勾勾盯着镜头。",
+   "lighting": "均匀平铺的柔光",
+   "transition_in": "cut",
+   "purpose": "留白，用角色的冷漠反应强化幽默感。",
+   "reconstruction_prompt": "3D render of a deadpan stick figure lowering a barcode scanner, staring blankly forward, solid grey background."
+  }
+ ],
+ "style": {
+  "palette": "黑白灰为主，红色激光作为视觉焦点",
+  "lighting": "平坦、无明显阴影的卡通光照",
+  "lens_and_texture": "干净的3D卡通质感结合写实工业产品细节",
+  "graphics_and_text": "设备屏幕上的复古LCD像素字体"
+ },
+ "sound_guess": "推测包含扫描仪的'滴'声提示音，以及刻意留白的静音尴尬停顿（无背景音乐）。",
+ "techniques": [
+  {
+   "name": "第四面墙互动",
+   "how": "让角色将工具直指镜头中心，配合光效（如激光）模拟对观众的物理扫描动作。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "特写文字反转",
+   "how": "用无缝硬切进入设备屏幕的极限特写，直接用文字呈现Punchline，比动作或语音更具视觉冲击力。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-3 Alpha",
+   "CapCut"
+  ],
+  "pipeline": "AI生成静帧起点 -> 视频大模型生成动作 -> 剪辑软件中可能进行了屏幕文字的追踪替换或合成。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "生成一张角色手持检测设备直视镜头的图片。",
+  "生成一张该设备屏幕的极限特写图片，包含笑点文字（或后期添加文字）。",
+  "用图生视频工具让角色做出'对准镜头->查看设备->放下设备'的动作。",
+  "在剪辑软件中按'扫描动作 -> 屏幕特写 -> 放下设备'的节奏组装，添加扫描音效。"
+ ],
+ "skill_draft": {
+  "name": "fourth-wall-scanner-reveal",
+  "description": "生成角色用设备扫描观众并揭晓搞笑结果的视频。适用于打破第四面墙的互动meme。",
+  "when_to_use": [
+   "制作鉴定观众成分的幽默视频",
+   "需要打破第四面墙的互动桥段"
+  ],
+  "inputs": [
+   "character_description",
+   "device_name",
+   "punchline_text"
+  ],
+  "workflow": [
+   "生成角色用{device_name}直指镜头的开场画面及动画。",
+   "生成{device_name}屏幕的极限特写，清晰显示{punchline_text}。",
+   "生成角色放下设备、面无表情盯镜头的反应画面。",
+   "按顺序硬切组装，并在特写画面前加入设备扫描音效。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "scan_action",
+    "template": "3D render of {character_description} holding a {device_name}, aiming it directly at the camera with a scanning light, solid background."
+   },
+   {
+    "name": "screen_reveal",
+    "template": "Extreme close up of a {device_name} digital screen displaying the text '{punchline_text}', photorealistic."
+   }
+  ],
+  "qa_checklist": [
+   "角色是否直接与镜头互动？",
+   "特写镜头中的文字拼写是否准确且易读？",
+   "结尾是否有足够的静止时间来沉淀笑点？"
+  ],
+  "pitfalls": [
+   "AI生成的屏幕文字容易拼写错误，需后期修正。",
+   "中景和特写镜头间的设备外观不统一。"
+  ]
+ },
+ "uncertainties": [
+  "屏幕上的文字'100% Gay'是AI直接生成的还是后期合成的。",
+  "原视频的具体音频内容（因电平极低无法听清）。",
+  "具体使用的视频生成模型（Luma, Kling或Runway均可实现）。"
+ ]
+}

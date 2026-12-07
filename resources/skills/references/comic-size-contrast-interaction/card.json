@@ -1,0 +1,117 @@
+{
+ "title": "骑士挠龙痒痒喜剧动画",
+ "one_line": "通过2D动画风格和强烈的体型反差，展现了一个幽默的单镜头角色互动场景。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 10.03,
+  "shot_count": 1,
+  "pace": "一镜到底无剪辑"
+ },
+ "hook": "庞大凶猛的巨龙与手持羽毛的小骑士形成极具喜感的体型对比。",
+ "structure": [
+  "体型对比展示",
+  "小骑士靠近",
+  "羽毛挠痒",
+  "巨龙大笑反应"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 10.03,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "小骑士拿着一根白羽毛走到大绿龙面前，挠它的圆肚皮；巨龙随后仰头大笑，举起双爪。",
+   "lighting": "平直的2D动画光影，色彩饱和度适中。",
+   "transition_in": "open",
+   "purpose": "完整展示两个角色的互动过程及戏剧性的夸张反应。",
+   "reconstruction_prompt": "Studio Ghibli style, 2D retro animation. A giant green dragon with a round belly sits in a rocky cave. A tiny knight in armor with a red plume stands before it, holding a large white feather. The knight tickles the dragon's belly with the feather. The dragon throws its head back and laughs heartily. Static wide shot."
+  }
+ ],
+ "style": {
+  "palette": "大地色系为主，龙的暗绿色与洞穴的棕褐色构成主色调。",
+  "lighting": "均匀的赛璐璐动画照明，无强烈明暗对比。",
+  "lens_and_texture": "复古2D手绘动画质感，线条清晰。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "原片无音频。适合添加洞穴环境音、盔甲碰撞声、羽毛沙沙声及巨龙爽朗的笑声。",
+ "techniques": [
+  {
+   "name": "体型反差互动生成",
+   "how": "在提示词中同时明确大体型主体（giant）和小体型主体（tiny），并赋予它们一个打破常规的互动动作（如挠痒痒），以制造喜剧冲突。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "复古2D动画风格控制",
+   "how": "使用'Studio Ghibli style'、'2D retro animation'等词汇锁定画风，确保视频生成时维持平直的光影和清晰的边缘线。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Seedance"
+  ],
+  "pipeline": "大概率先用图像模型生成极具反差的初始帧图，再导入Seedance使用图生视频功能，配以具体的动作指令（tickle, laugh）生成连续动态。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "构思一对具有强烈体型反差和性格反差的角色（如猛兽与萌物）。",
+  "生成一张全景（WS）视角的2D风格静态图，确保两个角色都在画幅内且相对位置合理。",
+  "将图像导入视频生成工具（如Seedance）。",
+  "输入交互动作提示词，强调动作触发（小角色）与夸张反馈（大角色）。",
+  "导出视频，若需要可后期配上滑稽的音效。"
+ ],
+ "skill_draft": {
+  "name": "comic-size-contrast-interaction",
+  "description": "生成具有强烈体型反差的两个角色进行幽默互动的2D动画单镜头。适用于喜剧短片或角色反差萌展示。",
+  "when_to_use": [
+   "需要表现搞笑角色互动时",
+   "制造体型反差带来的喜剧效果时"
+  ],
+  "inputs": [
+   "大型角色描述",
+   "小型角色描述",
+   "搞笑互动动作",
+   "场景背景"
+  ],
+  "workflow": [
+   "设定大小角色及搞笑道具/动作",
+   "生成包含两者的2D起始帧",
+   "使用视频模型让小角色对大角色执行动作",
+   "确保大角色产生夸张的喜剧反馈"
+  ],
+  "prompt_templates": [
+   {
+    "name": "image_generation",
+    "template": "Studio Ghibli style, 2D retro animation. A giant {large_character} sits in a {setting}. A tiny {small_character} stands before it, holding a {prop}. Wide shot."
+   },
+   {
+    "name": "video_generation",
+    "template": "The tiny {small_character} uses the {prop} to {action} the giant {large_character}. The giant {large_character} reacts by {exaggerated_reaction}. Smooth 2D animation."
+   }
+  ],
+  "qa_checklist": [
+   "两角色体型比例是否悬殊",
+   "互动动作是否发生且清晰",
+   "大角色的反馈动作是否夸张生动",
+   "2D手绘风格是否保持稳定"
+  ],
+  "pitfalls": [
+   "视频化过程中角色发生融合或变形",
+   "大角色没有明显反馈导致互动失效",
+   "2D风格向3D渲染偏移"
+  ]
+ },
+ "uncertainties": [
+  "是否完全由文生视频一次性生成，还是采用了图生视频工作流。",
+  "Seedance模型中控制局部动作（如仅小骑士移动和巨龙大笑）的具体参数权重。"
+ ]
+}

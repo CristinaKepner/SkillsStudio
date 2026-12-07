@@ -1,0 +1,44 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "fpv-extreme-speed-flight",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:26:42.287Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "FPV穿越机地貌视效飞行",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "第一人称沉浸式飞行运镜",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "FPV无人机空间穿越",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "洪水古城 FPV 跑酷长镜头",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "吉祥物寻宝·地貌化物：御剑劈石取杖与梯田卷筒形变",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "品牌IP环球冒险：反差特写引爆追逐 + 画框破界/穿云转场换地图",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "从6个获批参考中提炼了通用 FPV 高速运镜技巧：整合了巨物落差俯冲、穿缝空间反差、POV前景静动对比（手持道具）、连续空间穿越以及融合高空俯冲与第三人称跟随的跑酷一镜到底公式，剥离了特定的品牌或IP信息，形成普适的速度视觉管线。",
+ "files": [
+  "SKILL.md",
+  "templates/fpv_prompts.json"
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "title": "FPV穿越机地貌视效飞行",
+ "one_line": "模拟FPV穿越机极速俯冲与窄缝穿梭，制造强烈的空间落差与视觉释放感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 19.5,
+  "shot_count": 2,
+  "pace": "极快，无剪辑点的沉浸式长镜头节奏"
+ },
+ "hook": "起点即是万丈悬崖与瀑布，直接极速俯冲瞬间拉满视觉张力。",
+ "structure": [
+  "高空俯冲",
+  "贴地巡航",
+  "极限穿缝",
+  "豁然开朗开阔全景"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 4,
+   "end_s": 15.5,
+   "shot_size": "EWS",
+   "angle": "高俯角转平视",
+   "camera_move": "极速向下推进倾冲 (FPV Dive)",
+   "subject_action": "视角从悬崖高点沿瀑布俯冲，贴着水面与乱石高速平飞，最后掠过古村落屋顶。",
+   "lighting": "明亮自然光，高对比度",
+   "transition_in": "open",
+   "purpose": "建立宏大空间尺度与极强的速度感。",
+   "reconstruction_prompt": "FPV drone footage, diving down a steep cliff alongside a cascading waterfall, transitioning to flying extremely fast and low over a rocky river, approaching a medieval stone village, sunny day, dynamic motion blur, ultra-wide angle."
+  },
+  {
+   "idx": 2,
+   "start_s": 16,
+   "end_s": 24,
+   "shot_size": "WS to CU to EWS",
+   "angle": "平视",
+   "camera_move": "极速向前推进",
+   "subject_action": "视角掠过屋顶后，急速钻入狭窄幽暗的岩石缝隙，穿出后瞬间展现开阔的山谷与远处的雪山。",
+   "lighting": "峡谷内为阴影，穿出后为明亮日光",
+   "transition_in": "cut",
+   "purpose": "利用狭窄到开阔的空间突变，制造压抑后释放的强烈心理反差。",
+   "reconstruction_prompt": "FPV drone flying low over stone roofs, accelerating into a dark narrow rocky crevice, suddenly emerging into a vast sunlit green valley with a winding river and snow-capped mountains in the distance, extreme speed, thrilling contrast."
+  }
+ ],
+ "style": {
+  "palette": "自然大地色，翠绿，晴空蓝，冷白",
+  "lighting": "强烈的直射日光，带有山体与裂缝的硬阴影",
+  "lens_and_texture": "超广角运动相机镜头感，边缘动态模糊强烈",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "推测包含高频的穿越机桨叶呼啸声（电机声）、呼啸的风声以及瀑布的水流轰鸣声（猜测）。",
+ "techniques": [
+  {
+   "name": "巨物落差俯冲 (FPV Dive)",
+   "how": "使用图生视频，首尾帧设置极大的海拔落差。提示词中强调'FPV drone dive'、'extreme speed'和'dynamic motion blur'。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "穿缝空间反差 (Gap Shooting Effect)",
+   "how": "在提示词中人为制造空间阻断感。描述依次为：开局场景 -> 通过狭窄通道(narrow gap/crevice) -> 骤然进入广阔场景(suddenly emerging into a vast/wide open space)。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Kling",
+   "Runway Gen-3 Alpha"
+  ],
+  "pipeline": "文本/图像到视频生成模型，使用包含强空间结构（高山、裂缝）的起始图像作为参考，配合特定FPV运镜提示词。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定源场景的起点（高处/开阔处）、中继点（低谷/狭窄处）和终点（全景）。",
+  "生成或准备一张具有极大纵深感或高度落差的起始图片。",
+  "编写包含'FPV drone flight', 'ultra-wide angle', 'extreme speed'的提示词，描述飞行轨迹。",
+  "生成视频后，在剪辑软件中可以适当增加边缘模糊或速度变化（Speed Ramp）增强视觉冲击。"
+ ],
+ "skill_draft": {
+  "name": "fpv-drone-traverse",
+  "description": "生成具有强烈速度感和空间落差的FPV穿越机第一视角视频。适用于需要展现极限运动、宏大地貌或制造震撼开场视觉的场景。",
+  "when_to_use": [
+   "用户要求极速飞行的第一视角",
+   "需要展现从高到低或从窄到宽的强烈地貌反差",
+   "需要极限运动感的开场镜头"
+  ],
+  "inputs": [
+   "起点场景描述 (如: 摩天大楼顶部/火山口)",
+   "途经的狭窄或贴地路径 (如: 街道/树冠/峡谷裂缝)",
+   "终点豁然开朗的场景 (如: 大海/广阔平原)"
+  ],
+  "workflow": [
+   "构建包含起点、路径和终点的线性空间序列。",
+   "将序列填入FPV运镜提示词模板。",
+   "确保提示词包含动作修饰语：diving down, flying extremely fast, emerging into。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "FPV俯冲与穿缝",
+    "template": "FPV drone footage, ultra-wide angle, dynamic motion blur. Starting by diving down {start_high_point}, then flying extremely fast and low along {ground_pathway}, narrowly shooting through a tight {narrow_gap}, and suddenly emerging into a vast, breathtaking view of {wide_open_end_scene}."
+   }
+  ],
+  "qa_checklist": [
+   "画面是否具有明显的广角畸变和速度感？",
+   "是否成功表现了明显的空间高度下降或穿梭狭窄空间的动作？",
+   "背景和前景是否出现严重的扭曲或穿模现象？"
+  ],
+  "pitfalls": [
+   "运镜过于缓慢，变成了普通航拍机而非穿越机。",
+   "AI在穿越狭窄缝隙时容易将两边的物体错误融合（穿模）。",
+   "由于运动速度过快，导致画面完全糊掉丢失细节。"
+  ]
+ },
+ "uncertainties": [
+  "原视频的具体生成模型（Seedance可能是平台名而非底层模型）。",
+  "是否使用了关键帧插值或多次生成拼接来完成长距离的穿梭逻辑。"
+ ]
+}

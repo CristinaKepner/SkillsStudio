@@ -1,0 +1,14 @@
+[
+ {
+  "name": "一镜到底极速后拉揭示 (One-Shot Fast Pull-out)",
+  "template": "Cinematic shot, starts with an extreme close up of {micro_anchor}, fast camera pull out rapidly to reveal a massive {epic_reveal}, {action} occurring in the epic environment, {lighting_and_vibe}, epic scale, high contrast, immense spatial depth."
+ },
+ {
+  "name": "微观起幅铺垫 (Micro Start for Cut)",
+  "template": "Extreme close up of {micro_anchor}, frame completely filled with detailed textures, background strongly blurred/dark, {lighting_and_vibe}, intense mood, static camera or micro movements."
+ },
+ {
+  "name": "宏大比例硬切全景 (Epic Scale Reveal for Cut)",
+  "template": "Extreme wide shot, a tiny {subject} positioned in the center/foreground, surrounded by an overwhelmingly massive {epic_reveal}, {action} radiating outward, intense {lighting_and_vibe}, breathtaking scale contrast, hyper-detailed."
+ }
+]

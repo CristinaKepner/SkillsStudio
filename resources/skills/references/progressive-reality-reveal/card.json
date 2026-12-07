@@ -1,0 +1,143 @@
+{
+ "title": "递进式虚实揭秘转场",
+ "one_line": "通过将主体从最终渲染场景退回建模软件，再过渡到现实展台，实现虚实结合的产品展示。",
+ "format": {
+  "aspect": "3:4",
+  "duration_s": 6.17,
+  "shot_count": 3,
+  "pace": "中速，约29剪辑/分钟"
+ },
+ "hook": "霓虹赛博朋克风的跑车飞驰瞬间抓住眼球。",
+ "structure": [
+  "高完成度渲染展示",
+  "退回创作工作区",
+  "现实物理展台揭秘"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 8.83,
+   "end_s": 9.73,
+   "shot_size": "MS",
+   "angle": "low",
+   "camera_move": "push in",
+   "subject_action": "红色跑车在积水的霓虹街道上向前行驶。",
+   "lighting": "赛博朋克霓虹光，高对比度",
+   "transition_in": "open",
+   "purpose": "展示最终渲染效果，吸引注意力。",
+   "reconstruction_prompt": "Red sports car driving on a wet street at night, neon lights, cyberpunk city, reflections, cinematic lighting."
+  },
+  {
+   "idx": 2,
+   "start_s": 9.73,
+   "end_s": 12.27,
+   "shot_size": "MS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "跑车变为素模状态，置于3D建模软件界面中。",
+   "lighting": "中性棚拍光",
+   "transition_in": "match cut",
+   "purpose": "揭示创作过程，打破第四面墙。",
+   "reconstruction_prompt": "Screen capture of 3D modeling software interface, displaying a clay model of a sports car, UI elements, dark mode, isometric view."
+  },
+  {
+   "idx": 3,
+   "start_s": 12.27,
+   "end_s": 15,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "pull out",
+   "subject_action": "素模跑车静置于极简画廊的白色展台上，带有App图标悬浮。",
+   "lighting": "明亮高调，漫反射",
+   "transition_in": "cut",
+   "purpose": "落地现实场景，引出产品或工具品牌。",
+   "reconstruction_prompt": "Clay model of a sports car resting on a white minimalist display pedestal in a bright modern gallery, high key lighting, photorealistic."
+  }
+ ],
+ "style": {
+  "palette": "从高饱和霓虹色过渡到深灰UI，最后转为高调纯白。",
+  "lighting": "赛博朋克夜景 -> 软件中性光 -> 现实高调光",
+  "lens_and_texture": "湿滑反光 -> 哑光素模 -> 干净物理材质",
+  "graphics_and_text": "镜头2包含软件UI，镜头3包含居中的App图标叠加。"
+ },
+ "sound_guess": "无音频（基于元数据）。",
+ "techniques": [
+  {
+   "name": "递进式现实揭秘 (Progressive Reality Reveal)",
+   "how": "1. 确定同一主体；2. 生成三种状态：最终渲染、软件界面、现实展台；3. 按“虚->实”顺序剪辑。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "主体匹配剪辑 (Subject Match Cut)",
+   "how": "在图生视频或垫图生成时，保持主体（如跑车）在画面中的比例、位置和朝向基本一致，仅改变环境和材质。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2 / Luma"
+  ],
+  "pipeline": "Midjourney生成三张构图一致的图像 -> 图生视频工具添加微动效 -> 剪辑软件中拼接并叠加UI及图标。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "用AI绘画工具生成三张同一视角、同一主体但环境材质不同的图像（渲染图、UI界面图、展台图）。",
+  "将图像导入AI视频工具，生成微妙的运镜（如缓慢推进或拉出）。",
+  "在剪辑软件中按顺序拼接，确保切点在主体位置重合处。",
+  "如有需要，后期叠加真实的软件UI框或品牌Logo。"
+ ],
+ "skill_draft": {
+  "name": "progressive-reality-reveal",
+  "description": "生成从高保真渲染退回软件界面，再到现实物理展台的三段式递进视频。适用于展示设计过程或宣传创作工具。",
+  "when_to_use": [
+   "展示产品的3D创作过程",
+   "宣传设计工具或软件",
+   "表现从虚拟到现实的创意概念"
+  ],
+  "inputs": [
+   "subject (主体对象)",
+   "render_style (最终渲染风格)"
+  ],
+  "workflow": [
+   "生成{render_style}环境下的{subject}图像。",
+   "生成3D软件UI界面中{subject}素模状态的图像，保持视角一致。",
+   "生成极简白色展台上{subject}素模的图像，保持视角一致。",
+   "将三张图转为视频并按“渲染->软件->展台”顺序剪辑。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "render_scene",
+    "template": "{subject} in {render_style} environment, cinematic lighting, highly detailed"
+   },
+   {
+    "name": "ui_scene",
+    "template": "3D software interface dark mode showing a clay model of {subject}, isometric angle, neutral studio light"
+   },
+   {
+    "name": "real_scene",
+    "template": "Clay model of {subject} on a white minimalist display pedestal in a bright modern art gallery, photorealistic"
+   }
+  ],
+  "qa_checklist": [
+   "三个画面中的主体轮廓和位置是否高度重合？",
+   "场景递进是否符合逻辑顺序？"
+  ],
+  "pitfalls": [
+   "主体在不同场景下形状畸变过大导致跳视。",
+   "软件界面的UI生成出乱码，需后期替换。"
+  ]
+ },
+ "uncertainties": [
+  "镜头2中的软件UI和镜头3中的App图标是直接AI生成的，还是后期在剪辑软件中贴图合成的（后者可能性更大）。"
+ ]
+}

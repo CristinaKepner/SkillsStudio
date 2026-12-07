@@ -1,0 +1,140 @@
+{
+ "title": "特写推轨与特效穿梭转场",
+ "one_line": "通过镜头推进至产品特写，无缝衔接抽象光效穿梭，再拉出展现新场景，实现空间与情绪的转换。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 8.4,
+  "shot_count": 3,
+  "pace": "节奏明快，约21剪辑/分钟"
+ },
+ "hook": "人物戴上耳机，镜头快速推进至极近特写，迅速抓取注意力。",
+ "structure": [
+  "产品佩戴与推镜头沉浸",
+  "特效隧道视觉穿梭",
+  "拉镜头展现全新活力场景"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 2.43,
+   "end_s": 5.83,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "金发女子在城市背景下戴上头戴式耳机，闭眼沉醉。",
+   "lighting": "明亮日间阳光，高对比度",
+   "transition_in": "open",
+   "purpose": "展示产品佩戴效果，通过推镜头引导观众进入角色的内心世界。",
+   "reconstruction_prompt": "A blonde woman in a yellow top and white jacket in a modern city skyline. She puts on silver over-ear headphones and closes her eyes. Bright sunlight. Camera pushes in rapidly to an extreme close-up of her face and the headphones."
+  },
+  {
+   "idx": 2,
+   "start_s": 5.83,
+   "end_s": 6.8,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "fast forward push",
+   "subject_action": "抽象的蓝色声波、发光线条与字符形成隧道，快速向前穿梭。",
+   "lighting": "暗背景与蓝色霓虹发光",
+   "transition_in": "cut",
+   "purpose": "作为视觉桥梁，具象化音乐带来的沉浸感与空间跨越。",
+   "reconstruction_prompt": "Abstract sci-fi visual effect. Fast forward movement through a glowing blue digital tunnel made of soundwaves, light streaks, and floating letters. High tech, motion blur."
+  },
+  {
+   "idx": 3,
+   "start_s": 6.8,
+   "end_s": 10.83,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "pull out",
+   "subject_action": "镜头从泳池和迪斯科球拉出，展现一名黑发女子戴着同款耳机随乐起舞。",
+   "lighting": "明亮漫反射阳光",
+   "transition_in": "cut",
+   "purpose": "带出新场景与氛围，展现产品带来的活力与情绪感染力。",
+   "reconstruction_prompt": "A sunny outdoor pool party scene with floating flamingos and disco balls. Camera pulls back to reveal a stylish young woman with short black hair wearing silver over-ear headphones, dancing happily."
+  }
+ ],
+ "style": {
+  "palette": "明亮高饱和，主打蓝、白、黄及粉色点缀。",
+  "lighting": "硬朗的自然阳光与高光反射，质感通透。",
+  "lens_and_texture": "现代高清广告质感，色彩明快。",
+  "graphics_and_text": "特效段落隐约包含发光字符，无外挂字幕。"
+ },
+ "sound_guess": "推测为动感流行舞曲（EDM），转场时带有强烈的“嗖嗖”空间穿梭音效与重低音节拍。",
+ "techniques": [
+  {
+   "name": "推拉结合与特效穿梭 (Push-Pull VFX Transition)",
+   "how": "1. 拍摄或生成场景一，镜头向前推进至产品极近特写。2. 生成一段向前的隧道穿梭特效。3. 生成场景二，镜头向后拉出展现环境。4. 将三者拼接，保持视觉动势（向前->向前->向后）的流畅衔接。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2",
+   "CapCut"
+  ],
+  "pipeline": "先用图生图生成关键帧，再用视频大模型配合运镜提示词（Push in / Pull out）生成动态，最后在剪辑软件中组合并卡点。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定产品及两个反差或递进的场景设定（如：办公室 -> 海滨）。",
+  "生成场景一关键帧，包含主体使用产品；生成场景二关键帧，展现新环境的互动。",
+  "生成一段符合主题的抽象穿梭视觉特效（如：星际、粒子隧道）。",
+  "使用视频模型，控制场景一镜头推进（Push In），场景二镜头拉出（Pull Out）。",
+  "在剪辑软件中按“场景一 -> 特效 -> 场景二”排序，将切换点对齐音乐重拍。"
+ ],
+ "skill_draft": {
+  "name": "push-in-vfx-transition-reveal",
+  "description": "通过镜头推至产品特写，切入抽象特效隧道穿梭，随后拉出展现新场景。适用于强调沉浸感与场景转换的现代产品广告。",
+  "when_to_use": [
+   "制作动感时尚的产品广告",
+   "需要连接两个截然不同或跨度较大的场景时",
+   "展现产品带来的沉浸式体验"
+  ],
+  "inputs": [
+   "product_description",
+   "scene_1",
+   "scene_2",
+   "vfx_theme"
+  ],
+  "workflow": [
+   "Step 1: 生成场景一视频，主体在 {scene_1} 使用 {product_description}，镜头急速推进至极近特写 (rapid push in)。",
+   "Step 2: 生成穿梭转场视频，视觉主题为 {vfx_theme}，画面呈隧道状快速向前穿梭 (fast forward tunnel)。",
+   "Step 3: 生成场景二视频，主体在 {scene_2} 中，镜头从局部拉出展现全景 (pull back to reveal)。",
+   "Step 4: 将三段素材拼接，确保视觉动势与音乐节拍匹配。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "scene_1_push_in",
+    "template": "A stylish subject in {scene_1}, using {product_description}. Cinematic lighting. Camera pushes in rapidly to an extreme close-up of the product."
+   },
+   {
+    "name": "vfx_tunnel",
+    "template": "Abstract visual effect. Fast forward movement through a glowing digital tunnel made of {vfx_theme}, high speed, motion blur."
+   },
+   {
+    "name": "scene_2_pull_out",
+    "template": "A vibrant {scene_2} setting. Camera pulls back to reveal a subject wearing {product_description}, moving happily. Commercial ad style."
+   }
+  ],
+  "qa_checklist": [
+   "场景一的推进是否足够靠近产品？",
+   "中间的特效是否具有强烈的隧道穿梭感？",
+   "场景二是否通过拉出动作成功交代了新环境？"
+  ],
+  "pitfalls": [
+   "推拉镜头速度过慢，导致视觉张力不足。",
+   "特效段落的色调与前后场景脱节过大，显得生硬。"
+  ]
+ },
+ "uncertainties": [
+  "原始音频的具体节奏与音效设计。",
+  "具体的视频生成模型版本及运镜控制参数。"
+ ]
+}

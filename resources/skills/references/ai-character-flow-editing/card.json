@@ -1,0 +1,293 @@
+{
+ "title": "爆款口播：动态排版与背景流转",
+ "one_line": "通过人物抠像结合背景无缝切换，叠加穿插于人物前后的动态排版与高频B-roll剪辑，打造极具视觉冲击力的口播视频。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 21.94,
+  "shot_count": 13,
+  "pace": "极快，充满视觉刺激与信息密度，约24剪辑/分钟"
+ },
+ "hook": "以美元特写和暗黑工作场景极速切入，主讲人出现后背景瞬间从室内切换至迪拜，配合跳跃的文字瞬间抓住观众眼球。",
+ "structure": [
+  "视觉冲击钩子",
+  "动态背景与排版展示痛点",
+  "黑白B-roll快速混剪强化专业人设"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 3.72,
+   "end_s": 4.44,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "特写展示100美元钞票上本杰明·富兰克林的眼睛。",
+   "lighting": "均匀平光，略带复古色调。",
+   "transition_in": "open",
+   "purpose": "以金钱符号作为强有力的视觉和心理钩子，吸引注意力。",
+   "reconstruction_prompt": "Extreme close up of Benjamin Franklin's eye on a 100 US dollar bill, high detail, macro photography."
+  },
+  {
+   "idx": 2,
+   "start_s": 4.44,
+   "end_s": 5.12,
+   "shot_size": "MCU",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "男子在黑暗的房间里面对电脑打字，窗外是城市夜景。",
+   "lighting": "暗光环境，屏幕光作为主光源照亮面部，高对比度。",
+   "transition_in": "cut",
+   "purpose": "建立人物“努力工作”的场景上下文，承接开头的悬念。",
+   "reconstruction_prompt": "A young man wearing glasses typing on a laptop in a dark room, illuminated only by the screen, high angle shot, city lights visible through the window behind him, cinematic lighting."
+  },
+  {
+   "idx": 3,
+   "start_s": 5.12,
+   "end_s": 8.72,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "主讲人对镜头说话并比出手势，画面突然缩小并加上边框，随后背景无缝切换为迪拜天际线，动态文字在画面中跳跃出现。",
+   "lighting": "人物带有明显的轮廓光（Rim Light），背景为迪拜清晨或傍晚的柔和自然光。",
+   "transition_in": "cut",
+   "purpose": "正式引入主讲人，通过炫酷的背景切换和排版展示技术实力，留住观众。",
+   "reconstruction_prompt": "A young man wearing glasses and a black t-shirt talking to the camera, standing in front of a hazy Dubai skyline with the Burj Khalifa in the background, warm cinematic lighting, rim light on the subject."
+  },
+  {
+   "idx": 4,
+   "start_s": 8.72,
+   "end_s": 15.76,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "主讲人在纯色渐变背景前讲话，巨大的文字（包含红色和倾斜特效）在人物背后和身前交错出现。",
+   "lighting": "戏剧性侧光，人物从暗色背景中凸显。",
+   "transition_in": "cut",
+   "purpose": "利用空间感极强的动态排版强调核心痛点（例如价格竞争），增强说服力。",
+   "reconstruction_prompt": "Portrait of a young man with glasses and a black shirt talking, set against a dark grey gradient background, dramatic studio lighting, half of the face in shadow."
+  },
+  {
+   "idx": 5,
+   "start_s": 24.44,
+   "end_s": 25.24,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "纯蓝色背景上出现巨大的浅紫色衬线字体“no. 2”。",
+   "lighting": "无方向性平面光，图形化展示。",
+   "transition_in": "cut",
+   "purpose": "作为段落分隔符，清晰提示接下来的内容要点。",
+   "reconstruction_prompt": "Minimalist graphic design, the text 'no. 2' in elegant serif font on a solid vibrant blue background."
+  },
+  {
+   "idx": 6,
+   "start_s": 25.24,
+   "end_s": 26.4,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "屏幕特写，显示一排排视频文件列表，白色文字“your”叠加在上方。",
+   "lighting": "屏幕自发光。",
+   "transition_in": "cut",
+   "purpose": "作为B-roll混剪的开始，视觉化呈现“视频素材”的概念。",
+   "reconstruction_prompt": "Macro shot of a computer monitor displaying a vertical list of video files with MP4 extensions, glowing text, dark background."
+  },
+  {
+   "idx": 7,
+   "start_s": 26.4,
+   "end_s": 27.12,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "黑白画面，主讲人坐在灯光和相机设备前准备录制，文字“start”出现在画面中央。",
+   "lighting": "黑白高对比度，柔光箱作为光源。",
+   "transition_in": "cut",
+   "purpose": "展示幕后工作状态（BTS），增加真实感和专业度。",
+   "reconstruction_prompt": "Black and white photo of a man sitting in front of a camera on a tripod and a large softbox light in a studio setting, back view."
+  },
+  {
+   "idx": 8,
+   "start_s": 27.12,
+   "end_s": 27.96,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "黑白画面，特写相机的监视器屏幕，屏幕里是主讲人，花体字“result.”叠加在画面上。",
+   "lighting": "黑白，主要依靠屏幕背光。",
+   "transition_in": "cut",
+   "purpose": "继续B-roll的节奏，强化“拍摄与结果”的关联。",
+   "reconstruction_prompt": "Black and white close up shot of a camera monitor displaying a person sitting and talking, studio equipment visible in the dark background."
+  },
+  {
+   "idx": 9,
+   "start_s": 27.96,
+   "end_s": 28.96,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "黑白侧拍，主讲人戴着耳机在双屏电脑前剪辑视频，文字“Understand”出现。",
+   "lighting": "黑白，屏幕光照亮面部侧面。",
+   "transition_in": "cut",
+   "purpose": "展现深度工作的状态，配合口播内容强调“理解内容”的重要性。",
+   "reconstruction_prompt": "Black and white profile shot of a man wearing over-ear headphones working on a laptop with a large external monitor displaying video editing software, dark room."
+  },
+  {
+   "idx": 10,
+   "start_s": 28.96,
+   "end_s": 29.72,
+   "shot_size": "MS",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "暗调彩色画面，俯拍工作桌面，显示器上是复杂的剪辑时间线，文字“content”出现。",
+   "lighting": "暗光，屏幕发光。",
+   "transition_in": "cut",
+   "purpose": "展现剪辑工程的复杂性，突显专业技能。",
+   "reconstruction_prompt": "High angle shot of a dark desk setup with a laptop and a large monitor showing a complex video editing timeline, moody lighting."
+  },
+  {
+   "idx": 11,
+   "start_s": 29.72,
+   "end_s": 30.44,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "彩色画面，另一个视角的桌面，显示器显示网页，下方有麦克风，文字“achieve”出现。",
+   "lighting": "柔和的室内环境光。",
+   "transition_in": "cut",
+   "purpose": "展示不同的工作场景，保持画面的快速变化。",
+   "reconstruction_prompt": "A modern desk setup with a monitor displaying a website, a laptop, and a microphone on a boom arm in the foreground, well-lit room."
+  },
+  {
+   "idx": 12,
+   "start_s": 30.44,
+   "end_s": 31.56,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "黑白画面，主讲人面对镜头戴上头戴式耳机，文字“your”在头顶出现。",
+   "lighting": "黑白，正面柔光。",
+   "transition_in": "cut",
+   "purpose": "以带有仪式感的动作（戴耳机）作为情绪转折，引导观众进入专注状态。",
+   "reconstruction_prompt": "Black and white portrait of a man looking directly at the camera while putting on over-ear headphones with both hands, dark background."
+  },
+  {
+   "idx": 13,
+   "start_s": 31.56,
+   "end_s": 32.06,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "彩色画面，正面拍摄双屏工作站，显示剪辑软件和视频通话界面，文字“only”出现。",
+   "lighting": "屏幕光为主，背景墙面有微弱反光。",
+   "transition_in": "cut",
+   "purpose": "结束B-roll混剪段落，将视觉焦点重新引向具体的软件操作层面。",
+   "reconstruction_prompt": "A dual monitor desk setup in a dimly lit room, the top monitor showing video editing software and the bottom laptop showing a video conference call."
+  }
+ ],
+ "style": {
+  "palette": "整体偏暗调，以黑白灰为主基调，配合人物衣服的黑色。在关键文字和图形上使用高饱和度的红色、蓝色和亮白色进行点缀。",
+  "lighting": "口播部分采用具有戏剧性的轮廓光（Rim Light），使人物与背景分离；B-roll部分多为暗光或黑白高对比度照明，营造高级感。",
+  "lens_and_texture": "口播使用中长焦镜头以获得自然的浅景深和面部比例；黑白B-roll带有些许胶片颗粒感（Grain）以增加质感。",
+  "graphics_and_text": "大量使用沉浸式动态排版（Kinetic Typography）。结合粗体无衬线字与优雅的花体字，文字不仅作为信息传递，更作为视觉元素在人物前后穿插，伴随缩放、扭曲和颜色变化。"
+ },
+ "sound_guess": "推测使用了快节奏、重低音的电子音乐（如Phonk或Cyberpunk风格）。包含密集的Sound Design：画面切换时的Whoosh/Swoosh音效，大字出现时的重击音效（Impact），以及环境音（如键盘敲击声）来增强沉浸感。",
+ "techniques": [
+  {
+   "name": "沉浸式动态排版（3D空间感文字）",
+   "how": "在AE或专业剪辑软件中，将人物从原背景中抠出（Rotobrush或绿幕）。创建多个文字图层，将其分别放置在人物图层的上方（前景）和下方（背景）。为文字添加缩放、平移关键帧，使其配合口播节奏弹出或划过，营造出文字围绕人物的空间感。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "口播背景无缝流转",
+   "how": "拍摄时保证主体光线稳定且边缘清晰。使用AI工具（如Midjourney生成背景，结合ComfyUI工作流保持人物一致性）或传统的抠像技术，在讲述到特定关键词（如“世界各地”）时，瞬间将背景替换为匹配的场景（如迪拜），人物动作保持连贯。",
+   "evidence_shots": [
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "情绪流黑白B-roll卡点混剪",
+   "how": "收集大量与主题相关的幕后工作素材（BTS）。在剪辑时将这些素材去色处理成黑白，以增加画面的高级感和统一性。根据背景音乐的重拍，以极快的节奏（0.5-1秒/镜头）进行剪辑，并在每个镜头中央叠加简短的引导词。",
+   "evidence_shots": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "After Effects",
+   "Premiere Pro",
+   "CapCut",
+   "Midjourney (背景生成)"
+  ],
+  "pipeline": "绿幕/干净背景实拍 -> 视频导入After Effects进行人物抠像分离图层 -> 导入或生成新背景 -> 在AE中制作穿插于人物前后的动态文字动画 -> 导出后在Premiere或CapCut中加入黑白B-roll素材进行快节奏混剪 -> 添加音效与配乐。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "撰写口播文案，标记出需要用大字强调的关键词和适合插入B-roll的情绪转折点。",
+  "在光线充足、背景干净（最好是绿幕）的环境下录制口播，主光侧打，背面增加轮廓光。",
+  "拍摄或收集相关的B-roll素材（如打字、看屏幕、设备特写），将部分B-roll调色为高对比度黑白。",
+  "使用剪辑软件的智能抠像或绿幕抠图功能，将人物主体分离为独立图层。",
+  "设计背景：根据文案生成或寻找高质量的背景图片/视频，放置在人物图层下方。",
+  "制作动态排版：将提取的关键词使用粗大字体排版，利用图层层级关系，将部分文字放在人物后，部分放在人物前。添加弹出、缩放的动画关键帧。",
+  "按照节奏将口播片段与黑白B-roll进行交叉剪辑，B-roll部分加快剪辑频率。",
+  "添加丰富的音效（转场风声、打击声）以强化视觉动作的冲击力。"
+ ],
+ "skill_draft": {
+  "name": "ai-character-flow-editing",
+  "description": "用于制作具有高完播率和视觉冲击力的口播短视频。通过抠像、动态背景替换、穿插于人物前后的动态排版以及快速黑白B-roll剪辑，极大提升视频的专业感。",
+  "when_to_use": [
+   "我想做一个不仅是干讲的口播视频",
+   "如何让我的知识分享类短视频更有视觉冲击力",
+   "教我做这种文字在人物前后飞的特效视频"
+  ],
+  "inputs": [
+   "口播文案与录音",
+   "绿幕或干净背景的口播原始视频素材",
+   "相关的B-roll视频素材（可选）"
+  ],
+  "workflow": [
+   "分析{口播文案}，提取3-5个核心关键词用于动态排版，并规划B-roll插入的时机。",
+   "对{口播原始视频素材}进行抠像处理，将人物主体与背景分离为两个图层。",
+   "根据文案语境，为人物下方图层匹配或生成合适的动态背景。",
+   "设计动态排版：将提取的关键词使用醒目的字体，分别放置在人物图层的上方和下方，添加随语音节奏弹出的关键帧动画。",
+   "将{B-roll视频素材}处理为黑白高对比度风格，在文案解释或情绪铺垫处，进行0.5-1秒的快速卡点混剪。",
+   "为所有的文字出现和画面转场添加Whoosh/Impact音效，输出最终视频。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "背景生成",
+    "template": "A cinematic background suitable for a talking head video, {scene_description, e.g., a modern dark office setup / a glowing cyberpunk city skyline}, out of focus, shallow depth of field, moody lighting, 8k resolution."
+   },
+   {
+    "name": "B-roll生成",
+    "template": "Black and white cinematic shot of {action, e.g., hands typing on a glowing keyboard / someone putting on headphones}, high contrast, dramatic shadows, professional studio lighting."
+   }
+  ],
+  "qa_checklist": [
+   "人物抠像边缘是否干净，是否有残留的背景色？",
+   "动态文字是否与人物形成了明显的空间前后关系？",
+   "B-roll段落的剪辑节奏是否明显快于常规口播段落？",
+   "关键画面的切换和文字的出现是否有匹配的音效支持？"
+  ],
+  "pitfalls": [
+   "抠像时人物动作幅度过大导致边缘模糊或穿帮。",
+   "动态文字过多或停留时间过短，导致观众无法看清信息。",
+   "B-roll素材的风格与口播主画面差异过大，显得突兀（使用黑白处理可有效规避此问题）。"
+  ]
+ },
+ "uncertainties": [
+  "原帖提到'using a single reference image'来实现角色在不同背景下的一致性，这暗示可能使用了结合IP-Adapter的AI视频生成工作流（如ComfyUI），而非传统的实拍+抠像。从画面观察很难绝对断定，因为最终效果与高质量抠像非常接近。",
+  "视频的具体背景配乐和音效细节无法从无声数据中提取，仅能基于该类视频的常规套路进行推测。"
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "title": "网格转场与动态排版教程",
+ "one_line": "通过快节奏的效果展示开场，结合动态排版和手遮镜头完成引人入胜的教程包装。",
+ "format": {
+  "aspect": "4:3",
+  "duration_s": 10.93,
+  "shot_count": 6,
+  "pace": "快节奏，约33剪辑/分钟"
+ },
+ "hook": "开篇直接展示炫酷的网格分割转场效果，配合巨大的动态文字，瞬间抓住眼球。",
+ "structure": [
+  "效果展示",
+  "引入教程",
+  "软件展示",
+  "行动呼吁",
+  "手遮镜头收尾"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 2.7,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "pan",
+   "subject_action": "人物走过街道，画面上方叠加小窗视频，大字弹出。",
+   "lighting": "自然光",
+   "transition_in": "open",
+   "purpose": "展示最终效果，吸引注意力。",
+   "reconstruction_prompt": "A person walking across a city street, daytime, with a smaller video inset on top."
+  },
+  {
+   "idx": 2,
+   "start_s": 2.7,
+   "end_s": 4.34,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子对镜头说话，文字在身旁弹出。",
+   "lighting": "室内暖光，侧逆光",
+   "transition_in": "cut",
+   "purpose": "引入教程主题。",
+   "reconstruction_prompt": "A young man in a dark t-shirt sitting in a dimly lit room, talking to the camera."
+  },
+  {
+   "idx": 3,
+   "start_s": 4.34,
+   "end_s": 5.27,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "白底黑紫字显示软件名称。",
+   "lighting": "无",
+   "transition_in": "cut",
+   "purpose": "交代使用的工具。",
+   "reconstruction_prompt": "White background with purple and black text."
+  },
+  {
+   "idx": 4,
+   "start_s": 5.27,
+   "end_s": 6.05,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "handheld",
+   "subject_action": "展示笔记本屏幕上的剪辑软件界面。",
+   "lighting": "屏幕光",
+   "transition_in": "cut",
+   "purpose": "展示实操过程。",
+   "reconstruction_prompt": "Close up of a laptop screen showing a video editing software interface."
+  },
+  {
+   "idx": 5,
+   "start_s": 29.46,
+   "end_s": 33.8,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子对镜头说话，多个单词在周围交替弹出。",
+   "lighting": "室内暖光，侧逆光",
+   "transition_in": "cut",
+   "purpose": "行动呼吁，引导互动。",
+   "reconstruction_prompt": "A young man in a dark t-shirt sitting in a dimly lit room, talking to the camera, gesturing."
+  },
+  {
+   "idx": 6,
+   "start_s": 33.8,
+   "end_s": 34.34,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子伸手遮挡镜头，画面缩小。",
+   "lighting": "室内暖光",
+   "transition_in": "cut",
+   "purpose": "干脆利落的结尾。",
+   "reconstruction_prompt": "A young man reaching his hand directly towards the camera lens to cover it."
+  }
+ ],
+ "style": {
+  "palette": "暗色调为主，辅以高对比度的白色文字",
+  "lighting": "室内暖光，侧逆光营造立体感",
+  "lens_and_texture": "清晰的数字视频质感",
+  "graphics_and_text": "粗体无衬线字体，动态弹出，画面中央或人物周围分布"
+ },
+ "sound_guess": "强烈的音效（如嗖嗖声）配合文字弹出，清晰的人声解说，可能带有节奏感强的背景音乐（猜测）。",
+ "techniques": [
+  {
+   "name": "动态排版",
+   "how": "将口播文本提取为单字或词组，根据语音节奏逐个打在屏幕上。调整大小、位置（如环绕人物），并添加轻微的缩放关键帧。",
+   "evidence_shots": [
+    2,
+    5
+   ],
+   "transferable": true
+  },
+  {
+   "name": "手遮镜头转场",
+   "how": "拍摄时人物将手伸向镜头完全遮挡光线。剪辑时在画面变黑瞬间切出，或配合画面缩小动画用于结尾。",
+   "evidence_shots": [
+    6
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Premiere Pro"
+  ],
+  "pipeline": "实拍视频 -> Premiere Pro剪辑 -> 添加文字和动画 -> 导出",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "拍摄带口播的视频，结尾包含手遮镜头动作。",
+  "录制需要展示的软件或效果画面。",
+  "导入剪辑软件，按'效果-引入-实操-呼吁-结尾'结构剪辑。",
+  "根据语音节奏添加粗体动态字幕。",
+  "在结尾手遮镜头处添加缩放动画结束。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-typography-outro",
+  "description": "为口播教程添加动态文字排版与手遮镜头结尾。适用于知识分享类视频。",
+  "when_to_use": [
+   "制作软件教程",
+   "增强口播表现力"
+  ],
+  "inputs": [
+   "口播素材",
+   "文本内容"
+  ],
+  "workflow": [
+   "1. 粗剪口播与演示画面。",
+   "2. 提取关键词，添加粗体字幕。",
+   "3. 匹配语音节奏，制作文字弹出动画。",
+   "4. 截取手遮镜头画面作为视频结尾。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "text_anim",
+    "template": "生成字幕：内容{text}，字体{font}，动画{animation}，位置{position}。"
+   }
+  ],
+  "qa_checklist": [
+   "字幕与语音同步",
+   "文字醒目不遮挡主体",
+   "结尾转场干脆"
+  ],
+  "pitfalls": [
+   "文字过多",
+   "动画拖沓"
+  ]
+ },
+ "uncertainties": [
+  "具体的背景音乐风格",
+  "网格分割转场的具体制作步骤（片段中未完整展示）"
+ ]
+}

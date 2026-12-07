@@ -1,0 +1,155 @@
+{
+ "title": "AI叙事短片：喜剧冲突与反差视听",
+ "one_line": "通过夸张的形变、虚实结合的特效与突发的视听冲击，构建极具戏剧张力的反转叙事。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 21.51,
+  "shot_count": 3,
+  "pace": "节奏紧凑，充满突发性动作与场景硬切"
+ },
+ "hook": "将角色买热狗的日常瞬间与电梯遇险的惊恐状态进行无缝跳切，迅速抓住眼球。",
+ "structure": [
+  "日常铺垫与突发冲突",
+  "虚幻世界向现实过渡",
+  "极致反转与流体视觉冲击"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 24,
+   "end_s": 32,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男主买热狗后场景突变，他在电梯内极度惊恐地贴着墙，旁边是一位牵着面露凶光小狗的女士。",
+   "lighting": "柔和的城市日光转为电梯内冷色调顶光",
+   "transition_in": "open",
+   "purpose": "建立角色的倒霉人设，利用强烈的反差制造喜剧效果。",
+   "reconstruction_prompt": "3d animated style, a nervous man in a white shirt holding a hotdog, cornered in an elevator, wide eyes, terrified expression, a woman in a floral dress pulling a crazy dog on a leash towards him."
+  },
+  {
+   "idx": 2,
+   "start_s": 176,
+   "end_s": 181.51,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "戴着AR眼镜的男主走在街头，身边的全息宠物发生毛刺故障并消失，他顺势伸手掏口袋。",
+   "lighting": "温暖的日落逆光与霓虹灯氛围",
+   "transition_in": "cut",
+   "purpose": "交代世界观设定，展示虚拟与现实的无缝转换。",
+   "reconstruction_prompt": "3d animated style, medium shot of a man wearing tech sunglasses walking on a crowded city street at golden hour, a holographic cute mascot floating next to him glitching, neon signs in background."
+  },
+  {
+   "idx": 3,
+   "start_s": 400,
+   "end_s": 408,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男主跪在地上查看玩具狗，突然被金属管重击头部，爆发出夸张的红色流体，随后倒地黑屏。",
+   "lighting": "昏暗的室内夜景，局部冷光源",
+   "transition_in": "cut",
+   "purpose": "制造极度震撼的剧情转折，用夸张的暴力美学打破预期。",
+   "reconstruction_prompt": "3d animated style, medium shot, a man kneeling on the floor in a dim building lobby looking at a toy dog, suddenly a blurred weapon strikes his head causing a massive exaggerated burst of red fluid, dynamic action, dark atmosphere."
+  }
+ ],
+ "style": {
+  "palette": "美式3D动画风格的丰富色彩，高对比度",
+  "lighting": "电影感打光，注重环境光与角色轮廓光的结合",
+  "lens_and_texture": "3D渲染质感，带有轻微的胶片颗粒和景深模糊",
+  "graphics_and_text": "右上角电影节劳雷尔标志水印"
+ },
+ "sound_guess": "欢快的日常音乐突变为紧张的弦乐，配以AR音效、重击声与流体飞溅声（猜测）。",
+ "techniques": [
+  {
+   "name": "情绪跳切与夸张形变",
+   "how": "将人物的日常动作与极具威胁的幽闭环境（如电梯）进行硬切，通过放大的瞳孔、僵硬的肢体等夸张表现制造戏剧反差。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "虚拟现实无缝转场",
+   "how": "利用Glitch（毛刺）特效让画面中的虚拟元素消失，同时人物做出现实中的连贯动作（如伸手摸口袋），在逻辑上完成虚实交接。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "突发性视觉冲击",
+   "how": "在低动态场景中，毫无征兆地从画外引入快速运动的物体击打焦点，配合夸张的流体粒子特效和镜头剧烈晃动。",
+   "evidence_shots": [
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-3 / Sora",
+   "After Effects"
+  ],
+  "pipeline": "Midjourney生成一致性风格关键帧 -> AI视频模型生成动态 -> AE叠加Glitch毛刺、流体爆发特效及镜头抖动。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "设定一个‘日常变怪诞’的核心概念，编写包含硬切和极端反转的剧本。",
+  "使用图像模型生成具有统一3D动画质感的高反差场景关键帧。",
+  "通过视频生成模型让角色动起来，提示词中强调‘terrified expression’等极端情绪词汇。",
+  "在后期软件中处理特殊转场：为AR元素添加全息毛刺消失动画；为转折点添加流体素材及Camera Shake。",
+  "设计强反差音效，强化突发动作的物理冲击感。"
+ ],
+ "skill_draft": {
+  "name": "ai-narrative-shock-and-contrast",
+  "description": "生成带有强烈视听反差和突发事件的动画短片。适用于用户想要制作包含“喜剧惊吓”、“虚实结合过渡”或“突发动作转折”的叙事视频。",
+  "when_to_use": [
+   "想做带有反转的搞笑动画",
+   "需要制作AR/VR概念视频",
+   "希望视频有极强的视觉冲击力"
+  ],
+  "inputs": [
+   "主角形象",
+   "日常场景",
+   "突发危机场景",
+   "特效类型（如AR毛刺或流体爆发）"
+  ],
+  "workflow": [
+   "设计对比强烈的日常与危机场景，并在关键帧中体现角色的极端情绪变化。",
+   "生成包含虚拟元素的过渡镜头，提示词中加入'hologram, glitch effect'。",
+   "设计突发冲击镜头，利用'sudden blurred object entering frame, massive fluid burst'等词引导动作。",
+   "在剪辑中加入硬切（Hard Cut）和画面抖动以强化物理冲击感。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "极端情绪反差",
+    "template": "3d animated style, {character_description} cornered in {claustrophobic_environment}, holding {everyday_object}, extremely terrified expression, wide eyes, facing {threat_description}, cinematic lighting."
+   },
+   {
+    "name": "AR虚实过渡",
+    "template": "3d animated style, {character_description} wearing tech glasses walking in {environment}, a cute {virtual_creature} floating nearby, {virtual_creature} is glitching and pixelating, neon lighting."
+   },
+   {
+    "name": "突发物理冲击",
+    "template": "3d animated style, {character_description} kneeling in {dim_environment}, suddenly hit by {striking_object} from out of frame, massive exaggerated burst of {fluid_type}, dynamic camera angle."
+   }
+  ],
+  "qa_checklist": [
+   "角色的情绪变化是否足够夸张且具有对比性？",
+   "虚拟元素的消失是否有特效与人物动作的合理承接？",
+   "突发冲击镜头的爆发力是否足够，是否有强烈的视觉反馈？"
+  ],
+  "pitfalls": [
+   "动作幅度太小，导致转折平淡无奇。",
+   "特效缺乏后期处理，看起来像生成错误而不是刻意的设计。"
+  ]
+ },
+ "uncertainties": [
+  "具体使用的视频大模型未知，可能是Sora或Gen-3。",
+  "流体爆发和毛刺效果是纯AI生成还是后期合成无法完全确定。",
+  "具体的音效设计（原视频音频极小，多为推测）。"
+ ]
+}

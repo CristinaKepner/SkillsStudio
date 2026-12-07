@@ -1,0 +1,103 @@
+{
+ "title": "情绪释放与叠化转场",
+ "one_line": "通过从面部特写到包含叙事线索的中景叠化转场，完成情绪的升华与背景交待。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 7.34,
+  "shot_count": 1,
+  "pace": "舒缓延展"
+ },
+ "hook": "极具感染力的喜极而泣面部特写，瞬间抓住观众同理心。",
+ "structure": [
+  "情绪顶点",
+  "画面叠化",
+  "释然与线索揭示"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 12,
+   "end_s": 19.34,
+   "shot_size": "CU转MS",
+   "angle": "平视",
+   "camera_move": "固定",
+   "subject_action": "女子喜极而泣的特写，缓慢叠化至她坐在窗前的中景，电脑屏幕显示录取通知，她望向窗外情绪平复。",
+   "lighting": "暖调黄昏光，侧逆光",
+   "transition_in": "open",
+   "purpose": "将内在浓烈情绪外化，并自然过渡到交代故事起因的客观环境。",
+   "reconstruction_prompt": "Shot 1: Extreme close-up of a young East Asian woman, crying tears of joy. Shot 2: Medium shot of the same woman sitting by a study window at dusk, looking out peacefully, a laptop showing 'Acceptance Letter'. (Connected by dissolve)"
+  }
+ ],
+ "style": {
+  "palette": "暖橙色调与暗部的冷色对比",
+  "lighting": "柔和的黄昏侧逆光，勾勒人物轮廓",
+  "lens_and_texture": "电影感柔焦，微弱胶片颗粒",
+  "graphics_and_text": "电脑屏幕上的'Acceptance Letter'伪UI"
+ },
+ "sound_guess": "舒缓且带有情绪推升的钢琴或弦乐，可能有轻微呼吸声。（推测，无实际音频）",
+ "techniques": [
+  {
+   "name": "情绪递进式叠化转场",
+   "how": "在剪辑中，将情绪最高点的特写片段与平复情绪、交代环境的中景片段叠加。使用2-3秒的交叉溶解（Cross Dissolve），让特写的残影短暂保留在环境之上，形成心理与现实的交织。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Kling或Runway Gen-2",
+   "CapCut"
+  ],
+  "pipeline": "先分别生成特写和中景两段高质量视频，然后在剪辑软件中通过交叉溶解转场拼接。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定核心情绪及引发该情绪的道具/场景。",
+  "生成画面A：人物极端情绪的面部特写，保持特定光影（如黄昏）。",
+  "生成画面B：包含线索道具的中景，人物情绪平复，光影与A一致。",
+  "在剪辑软件中将A置于B前，添加2秒以上的叠化转场。"
+ ],
+ "skill_draft": {
+  "name": "emotional-dissolve-reveal",
+  "description": "当用户需表现强烈情绪释放并交代背景故事时使用。通过生成特写和中景两个片段，并指导使用长叠化剪辑，实现内在情感与外部现实的唯美过渡。",
+  "when_to_use": [
+   "表达喜极而泣、释然等复杂情绪收尾时",
+   "需要将人物内心状态与外部线索平滑连接时"
+  ],
+  "inputs": [
+   "主角特征",
+   "核心情绪",
+   "线索道具或环境"
+  ],
+  "workflow": [
+   "生成提示词A：创建主角处于核心情绪的极致面部特写。",
+   "生成提示词B：创建主角情绪平复的中景，画面包含线索道具。",
+   "输出剪辑建议：指示用户将两段视频以2-3秒的叠化（Dissolve）连接。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "情绪特写",
+    "template": "Extreme close-up of {subject}, showing intense {emotion}, eyes welling up, warm cinematic lighting, high detail."
+   },
+   {
+    "name": "环境线索",
+    "template": "Medium shot of {subject} sitting in {environment}, feeling relieved and peaceful. A {prop_clue} is visible, matching lighting from previous shot, cinematic composition."
+   }
+  ],
+  "qa_checklist": [
+   "两段素材的光影方向和色调是否一致？",
+   "线索道具（如屏幕文字）是否清晰且符合逻辑？"
+  ],
+  "pitfalls": [
+   "前后画面光比反差过大，导致叠化过程显得脏乱。",
+   "特写情绪不够饱满，缺乏转场前的情感张力。"
+  ]
+ },
+ "uncertainties": [
+  "不确定这是单条Prompt直接生成的内置转场，还是后期剪辑拼接（推测为后者）。",
+  "无音频，无法确认音效对情绪渲染的具体辅助作用。"
+ ]
+}

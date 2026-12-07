@@ -1,0 +1,138 @@
+{
+ "title": "苹果花园叙事与极低视角转场",
+ "one_line": "通过自然环境置景与极具冲击力的超低仰角镜头切换，配合动态排版强化口述信息的感染力。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 7.8,
+  "shot_count": 2,
+  "pace": "中等节奏，约15剪辑/分钟"
+ },
+ "hook": "画面主体盘腿坐在铺满落苹果的花园中，手持手机讲话，配合醒目大字标题吸引注意力。",
+ "structure": [
+  "环境与主体展示",
+  "极低视角视觉强调"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 40,
+   "end_s": 45.27,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "女子盘腿坐在铺满苹果的花园中，手持手机录音并做手势，上方出现动态文本。",
+   "lighting": "自然光，阴天柔和，略带暗调",
+   "transition_in": "open",
+   "purpose": "交代环境，建立叙事氛围，引出产品或核心概念。",
+   "reconstruction_prompt": "A woman with curly hair sitting cross-legged in a garden, wooden fence in background, many apples scattered on the grass and pavement in the foreground, holding a smartphone near her mouth like a microphone, gesturing with one hand, cinematic lighting, moody natural light."
+  },
+  {
+   "idx": 2,
+   "start_s": 45.27,
+   "end_s": 47.8,
+   "shot_size": "MCU",
+   "angle": "extreme low",
+   "camera_move": "static",
+   "subject_action": "极低仰角拍摄女子，她看着镜头讲话并摊开一只手，背景是天空和树叶，天空中出现红色文字。",
+   "lighting": "自然光，天空为亮背景",
+   "transition_in": "cut",
+   "purpose": "打破常规视角，制造视觉冲击，强调关键信息。",
+   "reconstruction_prompt": "Worm's-eye view, extreme low angle looking up at a woman with curly hair holding a smartphone, gesturing with open palm, background is bright sky and green tree leaves, daytime."
+  }
+ ],
+ "style": {
+  "palette": "自然大地色系：深绿、棕色、暗红（苹果）、灰蓝（衣服）",
+  "lighting": "柔和的自然漫射光，背景天空微过曝",
+  "lens_and_texture": "清晰锐利，带有轻微的电影质感调色",
+  "graphics_and_text": "醒目的白色复古衬线体大标题，搭配无衬线体逐行字幕；以及加粗的红色强调文字"
+ },
+ "sound_guess": "女声口播讲解（基于动作推测），可能配有轻柔的环境音或Lo-Fi背景音乐。",
+ "techniques": [
+  {
+   "name": "超低仰角视觉强调",
+   "how": "在平铺直叙的中远景讲解后，突然切换到极低仰角（虫眼视角）拍摄人物，利用视角反差强调关键词。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "具象化环境置景",
+   "how": "在常规场景中大量散落特定物品（如苹果），打破日常感，营造隐喻氛围，增加视觉丰富度。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "空间化动态排版",
+   "how": "将标题和字幕作为画面构图的一部分（如占据上半部分留白或天空），并根据语音节奏逐行出现。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2",
+   "CapCut"
+  ],
+  "pipeline": "使用图生视频模型生成主体讲述片段（或实拍后AI风格化），随后在剪辑软件中添加动态排版文字。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定核心文案，在正常视角和强调视角之间划分节点。",
+  "使用AI图像工具生成包含特定主题置景的广角基准图，以及极低仰角的主体特写图。",
+  "将图像导入视频生成模型生成微动视频，保持主体讲话动作。",
+  "在剪辑软件中拼接两段素材，于切角处制造节奏感。",
+  "在画面留白处添加空间感极强的动态文字排版。"
+ ],
+ "skill_draft": {
+  "name": "extreme-angle-emphasis-cut",
+  "description": "用于口播或信息传递类视频。通过在陈述常规信息时使用平视广角，在讲出核心观点时骤切至极低仰角特写，配合主题置景和空间排版，增强视觉冲击力。",
+  "when_to_use": [
+   "想要强调视频核心金句时",
+   "口播视频需要增加视觉变化时",
+   "希望营造戏剧化叙事氛围时"
+  ],
+  "inputs": [
+   "主体描述",
+   "主题置景物品",
+   "核心强调词"
+  ],
+  "workflow": [
+   "生成场景A：包含大量{主题置景物品}的广角平视环境，人物在其中讲话。",
+   "生成场景B：极低仰角（虫眼视角）的人物特写，背景为天空。",
+   "剪辑时，在讲述核心理念的瞬间从场景A硬切至场景B。",
+   "在画面留白处添加醒目的动态文字排版。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "wide_thematic_shot",
+    "template": "A wide shot of {subject_description} sitting in a {environment}, ground is heavily covered with scattered {thematic_items}, holding a phone like a mic, talking, cinematic, moody lighting"
+   },
+   {
+    "name": "extreme_low_angle",
+    "template": "Worm's-eye view, extreme low angle looking up at {subject_description} holding a phone and gesturing, background is clear bright sky, dramatic perspective"
+   }
+  ],
+  "qa_checklist": [
+   "是否包含一个平视广角镜头和一个极低仰角镜头？",
+   "广角镜头中是否有明显的主题置景物品散落？",
+   "文字排版是否融入了画面构图的留白处？"
+  ],
+  "pitfalls": [
+   "极低仰角镜头的人物面部容易变形或光线过暗",
+   "散落物品过于杂乱导致画面失去焦点",
+   "文字排版遮挡了人物面部表情"
+  ]
+ },
+ "uncertainties": [
+  "视频是完全AI生成还是实拍加AI特效",
+  "原视频的具体口播语音和背景音乐风格",
+  "动态文字是在AI生成阶段包含还是后期合成"
+ ]
+}

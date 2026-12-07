@@ -1,0 +1,6 @@
+{
+ "interaction_pov": "{aspect_ratio}, FPV, first-person view, eye-level. Hands reaching out from the bottom foreground, handing a {prop} to a {character} standing in {environment}. The character looks directly into the lens and reacts. The {prop} is sharply in focus, {lighting}, shallow depth of field, intimate and highly immersive.",
+ "high_speed_pov": "{aspect_ratio}, FPV drone shot/POV shot, fast forward push-in. Hands holding {controls} stable in the lower frame, speeding through {environment}. Extreme low angle tracking near the ground, {particle_effects} interacting with the foreground. Dynamic motion blur on the edges, wide-angle lens distortion, high-speed cinematic action.",
+ "suspense_eyeline_pov": "{aspect_ratio}, POV shot looking directly through {foreground_cover}. A {target} is approaching in the distance within {environment}. The {foreground_cover} is slightly out of focus in the immediate foreground, framing the shot tightly. High contrast cinematic lighting, suspenseful atmosphere.",
+ "extreme_angle_pov": "{aspect_ratio}, Extreme low angle POV, looking directly up at a {character} who is looking down and interacting with the camera lens. The character is holding {prop}. Wide-angle distortion, intense character gaze, highly immersive."
+}

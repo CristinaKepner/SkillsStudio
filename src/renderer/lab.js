@@ -39,7 +39,19 @@
     s.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[name] || ''}"/></svg>`;
     return s;
   };
-  const BOT = '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="12" width="24" height="18" rx="7" fill="#fff"/><circle cx="16" cy="21" r="2.4" fill="#0A0A0A"/><circle cx="24" cy="21" r="2.4" fill="#0A0A0A"/><path d="M20 12V7" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="6" r="2" fill="#F2B84B"/><path d="M17 26h6" stroke="#0A0A0A" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  // The guide bot: a one-eyed camera. The eye is the logo's lens; the antenna is its REC light.
+  // mood → [iris x, iris y, lid path (white, covers part of the eye)]
+  const MOODS = {
+    idle: [32, 35, ''],
+    think: [36, 31, 'M18 31q14-9 28 0V20H18z'],
+    talk: [32, 35, ''],
+    done: [32, 33, 'M17 50V37q15-10 30 0v13z'],
+  };
+  const botSvg = (mood = 'idle', size = 44) => {
+    const [ix, iy, lid] = MOODS[mood] || MOODS.idle;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><path d="M46 14l4-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle class="rec" cx="51" cy="7" r="3.2" fill="#FF5A36"/><rect x="8" y="14" width="48" height="42" rx="17" fill="#fff"/><circle cx="32" cy="35" r="13" fill="#0A0A0A"/><g class="iris"><circle cx="${ix}" cy="${iy}" r="7.5" fill="#FF5A36"/><circle cx="${ix - 3}" cy="${iy - 3}" r="2.6" fill="#fff"/></g>${lid ? `<path d="${lid}" fill="#fff"/>` : ''}${mood === 'talk' ? '<path class="waves" d="M3 30q-2 5 0 10M60 30q2 5 0 10" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>' : ''}</svg>`;
+  };
+  window.sslabBot = botSvg;
 
   const STAGES = [['director', '导演', 'Direct'], ['shots', '分镜', 'Shots'], ['camera', '运镜', 'Camera'], ['lighting', '光效', 'Light'], ['sound', '声音', 'Sound'], ['generate', '生成', 'Make'], ['edit', '剪辑', 'Cut']];
   const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题材', '表演', '转场'];
@@ -105,7 +117,7 @@
     box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) go(); });
     put($view, h('div', { class: 'lab2 start' },
       h('div', { class: 'starthero' },
-        h('div', { class: 'botface big', html: BOT }),
+        h('div', { class: 'botface big', html: botSvg('talk', 58) }),
         h('div', { class: 'row' }, box, h('button', { class: 'gobtn', 'aria-label': tr('开始', 'Start'), onclick: go }, icon('send', 18))),
         h('div', { class: 'row center' },
           pills([15, 30, 60, 120], duration, (v) => { duration = v; S.state.labDuration = v; }, 'clock', (v) => (v >= 60 ? `${v / 60}m` : `${v}s`)),
@@ -305,13 +317,13 @@
     const run = (what, shots) => () => guard(async () => { await api['lab:generate'](p.id, { what, shots }); L.running = true; window.renderLab(S); });
     const last = [...(p.chat || [])].reverse().find((m) => m.role === 'agent');
     const isLast = last && last === p.chat[p.chat.length - 1];
-    if (L.busy.agent) return { say: tr('想一想…', 'Thinking…'), typing: true, acts: [] };
+    if (L.busy.agent) return { say: tr('想一想…', 'Thinking…'), typing: true, mood: 'think', acts: [] };
     if (L.running) {
       const done = Object.values(p.assets.clips).filter((c) => c.file).length;
-      return { say: tr(`生成中 · ${done}/${p.plan?.shots.length || 0} 镜`, `Making · ${done}/${p.plan?.shots.length || 0}`), acts: [] };
+      return { say: tr(`生成中 · ${done}/${p.plan?.shots.length || 0} 镜`, `Making · ${done}/${p.plan?.shots.length || 0}`), mood: 'think', acts: [] };
     }
-    if (isLast && last.ask) return { say: last.ask.question, acts: last.ask.options.map((o) => ({ label: o.label, title: o.why, ic: 'check', fn: () => sendChat(S, p.id, o.label, o.label) })) };
-    if (isLast && last.proposals?.length) return { say: short(last.text), acts: last.proposals.slice(0, 2).map((pr, i) => ({ label: pr.label.length > 10 ? pr.label.slice(0, 10) + '…' : pr.label, title: `${pr.label} · ${est(pr.estimate)}`, ic: pr.what === 'keyframes' ? 'image' : pr.what === 'edit' ? 'edit' : 'play', dark: i === 0, fn: run(pr.what, pr.shots) })) };
+    if (isLast && last.ask) return { mood: 'talk', say: last.ask.question, acts: last.ask.options.map((o) => ({ label: o.label, title: o.why, ic: 'check', fn: () => sendChat(S, p.id, o.label, o.label) })) };
+    if (isLast && last.proposals?.length) return { mood: 'talk', say: short(last.text), acts: last.proposals.slice(0, 2).map((pr, i) => ({ label: pr.label.length > 10 ? pr.label.slice(0, 10) + '…' : pr.label, title: `${pr.label} · ${est(pr.estimate)}`, ic: pr.what === 'keyframes' ? 'image' : pr.what === 'edit' ? 'edit' : 'play', dark: i === 0, fn: run(pr.what, pr.shots) })) };
     if (!p.ingredients?.length && !p.plan) return { say: tr('挑 1–3 个参考？', 'Pick 1–3 references?'), acts: [{ label: tr('去挑', 'Pick'), ic: 'plus', dark: true, fn: () => openPicker(S, p) }, { label: tr('直接排', 'Just plan'), ic: 'director', fn: () => sendChat(S, p.id, tr('开始规划', 'Start planning')) }] };
     if (!p.plan) return { say: tr('我来排分镜？', 'Shall I plan the shots?'), acts: [{ label: tr('开始', 'Start'), ic: 'director', dark: true, fn: () => sendChat(S, p.id, tr('开始规划', 'Start planning')) }] };
     const shots = p.plan.shots;
@@ -322,7 +334,7 @@
     if (noClip.length) return { say: tr(`还差 ${noClip.length} 镜`, `${noClip.length} shots to go`), acts: [{ label: tr('生成镜头', 'Make clips'), ic: 'play', dark: true, fn: run('clips') }, { label: tr('出片', 'Make film'), ic: 'generate', fn: run('all') }] };
     if (weak.length && !p.assets.final?.file) return { say: tr(`第 ${weak.join('、')} 镜不太对`, `Shots ${weak.join(', ')} look off`), acts: [{ label: tr('怎么改', 'How to fix'), ic: 'talk', dark: true, fn: () => sendChat(S, p.id, tr(`第 ${weak.join('、')} 镜质检分低，怎么改？`, `Shots ${weak.join(', ')} scored low; how to fix?`)) }, { label: tr('先合成', 'Cut anyway'), ic: 'edit', fn: run('all') }] };
     if (!p.assets.final?.file) return { say: tr('镜头齐了，合成？', 'All shots ready. Cut?'), acts: [{ label: tr('合成', 'Cut'), ic: 'edit', dark: true, fn: run('all') }] };
-    return { say: tr('成片好了', 'Your film is ready'), acts: [{ label: tr('播放', 'Play'), ic: 'play', dark: true, fn: () => { const v = document.querySelector('.filmcard video'); if (v) { v.scrollIntoView({ behavior: 'smooth' }); v.play(); } } }, { label: tr('分支', 'Branch'), ic: 'branch', fn: () => guard(async () => { const c = await api['lab:fork'](p.id, ''); L.id = c.id; localStorage.setItem('sslab.lab', c.id); window.renderLab(S); }) }] };
+    return { mood: 'done', say: tr('成片好了', 'Your film is ready'), acts: [{ label: tr('播放', 'Play'), ic: 'play', dark: true, fn: () => { const v = document.querySelector('.filmcard video'); if (v) { v.scrollIntoView({ behavior: 'smooth' }); v.play(); } } }, { label: tr('分支', 'Branch'), ic: 'branch', fn: () => guard(async () => { const c = await api['lab:fork'](p.id, ''); L.id = c.id; localStorage.setItem('sslab.lab', c.id); window.renderLab(S); }) }] };
   }
 
   function bot(S, p) {
@@ -333,7 +345,7 @@
       g.acts.length ? h('div', { class: 'acts' }, g.acts.map((a) => h('button', { class: `chipbtn ${a.dark ? 'dark' : ''}`, title: a.title || '', onclick: a.fn }, icon(a.ic, 14), a.label))) : null);
     return h('div', { class: 'botdock' },
       L.chatOpen ? chatPanel(S, p) : bubble,
-      h('button', { class: `botface ${L.busy.agent ? 'busy' : ''}`, 'aria-label': tr('和导演助手说话', 'Talk to the director bot'), title: tr('点我说话', 'Talk to me'), html: BOT, onclick: () => { L.chatOpen = !L.chatOpen; window.renderLab(S); } }));
+      h('button', { class: `botface ${g.mood || 'idle'}`, 'aria-label': tr('和导演助手说话', 'Talk to the director bot'), title: tr('点我说话', 'Talk to me'), html: botSvg(g.mood), onclick: () => { L.chatOpen = !L.chatOpen; window.renderLab(S); } }));
   }
 
   function chatPanel(S, p) {
@@ -368,6 +380,16 @@
     if (now - L.lastEvent < 800 && e.stage !== 'job') return;
     L.lastEvent = now;
     window.renderLab(S).catch(() => {});
+  };
+
+  // From the home page: a new experiment with this brief, straight into the Lab.
+  window.labStart = async function (S, brief) {
+    const p = await S.api['lab:create']({ brief, duration: S.state.labDuration || 60, ratio: S.state.labRatio || '16:9', ingredients: (S.state.labPending || []).map((x) => x.id) });
+    S.state.labPending = [];
+    L.id = p.id;
+    localStorage.setItem('sslab.lab', p.id);
+    S.setPage('lab');
+    sendChat(S, p.id, brief);
   };
 
   // From the library: put a skill into the current experiment, or into the next one.

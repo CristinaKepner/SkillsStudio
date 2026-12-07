@@ -1,0 +1,4 @@
+{
+ "image_first_frame": "Cinematic [SHOT_SIZE] of [SUBJECT], [LIGHTING], [INITIAL_STATE]. 85mm lens, shallow depth of field, blurred background.",
+ "video_generation": "Slow constant dolly-in. Subject remains perfectly still. Transitions from [EMOTION_A] to [EMOTION_B]. Starts with [ACTION_1], then [ACTION_2], finally [ACTION_3]. No reframing."
+}

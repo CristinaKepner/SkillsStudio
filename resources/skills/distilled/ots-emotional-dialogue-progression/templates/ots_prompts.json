@@ -1,0 +1,5 @@
+{
+ "establishing_shot": "{style}, wide shot, {character_A} and {character_B} facing each other in {scene}, {lighting}, cinematic.",
+ "ots_shot": "{style}, over the shoulder shot, blurred back of {foreground_char} in foreground, focusing on {background_char} looking {expression}, {lighting}, shallow depth of field.",
+ "close_up_reaction": "{style}, extreme close up of {character} face, {micro_expression}, dramatic rim lighting, blurred background."
+}

@@ -1,0 +1,183 @@
+{
+ "title": "荒诞物理侵入转折",
+ "one_line": "用荒诞物理破坏打破日常构图，接极限特写与空间悬浮文字引发好奇。",
+ "format": {
+  "aspect": "4:3",
+  "duration_s": 8.96,
+  "shot_count": 5,
+  "pace": "快节奏，约33剪/分钟"
+ },
+ "hook": "天降武士刀刺穿沙发，瞬间打破平静日常。",
+ "structure": [
+  "日常铺垫",
+  "荒诞破坏",
+  "情绪放大",
+  "悬念抛出",
+  "产品过渡"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 3.04,
+   "end_s": 5.34,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子在贴满海报的房间内喝饮料，腿上放着电脑。",
+   "lighting": "暖调主光，色彩对比强烈",
+   "transition_in": "open",
+   "purpose": "建立日常场景基调。",
+   "reconstruction_prompt": "Medium shot, a man drinking from a black can, sitting in a modern room with colorful posters, warm lighting."
+  },
+  {
+   "idx": 2,
+   "start_s": 5.34,
+   "end_s": 6.84,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "武士刀天降刺入绿色沙发，棉絮飞溅，男子惊恐闪避并掉落电脑。",
+   "lighting": "明亮均匀布光",
+   "transition_in": "cut",
+   "purpose": "制造视觉冲击与叙事转折。",
+   "reconstruction_prompt": "Wide shot, symmetrical composition, a katana dropping into a green sofa, cotton stuffing flying, a man jumping back in shock, colorful posters."
+  },
+  {
+   "idx": 3,
+   "start_s": 6.84,
+   "end_s": 7.92,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "男子瞪大双眼张嘴，展现极度震惊。",
+   "lighting": "面部高光突出神态",
+   "transition_in": "cut",
+   "purpose": "放大戏剧冲突与情绪感染力。",
+   "reconstruction_prompt": "Extreme close up of a man's face with a highly shocked expression, eyes wide open, warm cinematic lighting."
+  },
+  {
+   "idx": 4,
+   "start_s": 7.92,
+   "end_s": 9.47,
+   "shot_size": "CU",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "武士刀插在沙发中，周围环绕3D动态悬浮文字。",
+   "lighting": "聚焦顶部高光",
+   "transition_in": "cut",
+   "purpose": "利用视觉奇观抛出文案悬念。",
+   "reconstruction_prompt": "Close up of a katana embedded in a green tufted sofa, cotton stuffing around the blade, dark background, cinematic lighting."
+  },
+  {
+   "idx": 5,
+   "start_s": 9.47,
+   "end_s": 12,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "画面快速过渡至动态产品展示（基于文本推测）。",
+   "lighting": "高对比度展示光",
+   "transition_in": "cut",
+   "purpose": "承接悬念，引出核心产品。",
+   "reconstruction_prompt": "Dynamic close up product shot, sleek modern lighting, fast-paced transition."
+  }
+ ],
+ "style": {
+  "palette": "高饱和对比色（蓝、绿、品红）",
+  "lighting": "偏暖的影棚布光与局部高光",
+  "lens_and_texture": "锐利现代数字电影质感",
+  "graphics_and_text": "空间3D悬浮追踪排版，左侧有HUD样式贴图"
+ },
+ "sound_guess": "强鼓点电子节奏，配合冷兵器突刺（Whoosh/Thud）音效，可能含快语速旁白（推测）。",
+ "techniques": [
+  {
+   "name": "荒诞物理侵入",
+   "how": "在常规全景中突然引入突兀物体破坏场景，必须伴随物理反馈（如飞溅的棉絮）增强真实感。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "空间3D文字排版",
+   "how": "特写拍摄侵入物空镜，后期通过三维摄像机反求植入文字，使文字与侵入物产生遮挡与环绕关系。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "极限反应剪辑",
+   "how": "动作发生后紧接一个极度夸张的面部特写，时长控制在1秒左右。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2",
+   "After Effects"
+  ],
+  "pipeline": "Midjourney生成视觉基调与连贯场景 -> AI视频模型控制局部动态（天降、受惊） -> AE处理3D文字追踪与UI贴图 -> 剪辑软件卡点音效。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "设定一个日常场景及一个反常的破坏性物体。",
+  "生成日常动作、物体破坏瞬间、人物夸张惊吓特写三组镜头。",
+  "生成破坏物特写静帧/微动视频。",
+  "在后期软件中为特写镜头添加空间追踪的3D文案。",
+  "结合音效进行快速卡点剪辑，随后接入产品画面。"
+ ],
+ "skill_draft": {
+  "name": "absurd-intrusion-hook",
+  "description": "Creates a fast-paced hook featuring a normal scene disrupted by an absurd physical intrusion, followed by an extreme reaction and 3D text tracking.",
+  "when_to_use": [
+   "需制作高完播率开场钩子",
+   "引出具颠覆性功能的产品",
+   "追求荒诞幽默的视觉风格"
+  ],
+  "inputs": [
+   "日常场景 {setting}",
+   "荒诞侵入物 {object}",
+   "悬念文案 {copy}"
+  ],
+  "workflow": [
+   "构建对称居中的日常场景起幅。",
+   "设计侵入物破坏场景的动态，添加物理破坏细节（碎片/飞溅物）。",
+   "生成人物极度震惊的面部极限特写。",
+   "生成侵入物特写空镜，后期合成空间遮挡的悬浮文案。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "setup-and-intrusion",
+    "template": "Wide shot, symmetrical composition, a person in {setting}. Suddenly a {object} crashes down, causing flying debris and shock. Vibrant colors, cinematic lighting."
+   },
+   {
+    "name": "extreme-reaction",
+    "template": "Extreme close up of a person's face showing intense shock, eyes wide open. Cinematic lighting, matching {setting} colors."
+   },
+   {
+    "name": "object-closeup",
+    "template": "Close up of the {object} embedded in the {setting}, debris around it, dark background, cinematic lighting, negative space."
+   }
+  ],
+  "qa_checklist": [
+   "侵入物是否具有真实的物理破坏反馈？",
+   "人物情绪特写是否足够极致？",
+   "特写镜头是否为后期文字留足了干净空间？"
+  ],
+  "pitfalls": [
+   "侵入动作缺乏物理互动反馈，显得像劣质贴图。",
+   "前后镜头色彩断层，失去场景连贯性。"
+  ]
+ },
+ "uncertainties": [
+  "Shot 5的具体画面（无关键帧）",
+  "精确的音效设计和背景乐曲目",
+  "视频生成的具体平台（如Sora/Runway/Kling）"
+ ]
+}

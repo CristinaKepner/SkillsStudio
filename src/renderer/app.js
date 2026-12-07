@@ -63,6 +63,9 @@
     }
   });
 
+  // The logo: a lens with a coral iris and a REC light. Same shapes as build/icon.png.
+  const MARK = '<svg width="22" height="22" viewBox="0 0 100 100" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="24" fill="#121318"/><circle cx="50" cy="52" r="29" fill="#1F2027" stroke="#fff" stroke-width="8"/><circle cx="50" cy="52" r="17" fill="#FF5A36"/><circle cx="50" cy="52" r="7.5" fill="#0A0A0A"/><circle cx="80" cy="20" r="6" fill="#FF5A36"/></svg>';
+
   // Helpers shared with lab.js.
   const S = { h, put, api, guard, toast, $view, state, setPage: (p) => setPage(p) };
 
@@ -124,22 +127,39 @@
         h('div', { class: 'row' }, prov, keyInput, h('button', { class: 'primary', onclick: () => guard(async () => { state.settings = await api['settings:setKey'](keyInput.value); renderHome(); }) }, t('set.saveKey'))),
         h('small', {}, t('set.keyHint')));
     } else {
-      const box = h('textarea', { id: 'homeinput', rows: 1, placeholder: t('home.placeholder'), 'aria-label': t('home.placeholder') });
+      const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);
+      const mode = () => state.homeMode || 'make';
+      const PH = { make: tr('说想拍的，例如：咖啡馆清晨，第一位客人', 'Say what to make, e.g. a café at dawn, the first customer'), learn: tr('贴一个视频链接，或拖进视频', 'Paste a video link, or drop a video') };
+      const box = h('textarea', { id: 'homeinput', rows: 1, placeholder: PH[mode()], 'aria-label': PH[mode()] });
       box.value = state.homeDraft;
       const grow = () => {
         box.style.height = 'auto';
-        box.style.height = Math.min(220, box.scrollHeight) + 'px';
+        box.style.height = Math.min(180, box.scrollHeight) + 'px';
       };
+      const seg = h('div', { class: 'modeseg', role: 'group', 'aria-label': tr('模式', 'Mode') });
+      const attach = h('button', { class: 'icon', 'aria-label': t('home.attach'), title: t('home.attach'), html: ICON_CLIP, onclick: () => guard(async () => { const c = await api['cand:addFile']({}); if (c) { state.homeMode = 'learn'; refreshHome(); } }) });
+      const setMode = (m) => {
+        state.homeMode = m;
+        box.placeholder = PH[m];
+        box.setAttribute('aria-label', PH[m]);
+        attach.hidden = m !== 'learn';
+        put(seg, [['make', tr('做片子', 'Make'), 'M23 7l-7 5 7 5zM1 5h15v14H1z'], ['learn', tr('学技法', 'Learn'), 'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z']].map(([id, label, d]) =>
+          h('button', { class: m === id ? 'on' : '', 'aria-pressed': String(m === id), onclick: () => { setMode(id); box.focus(); } },
+            h('span', { class: 'ico', html: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>` }), label)));
+      };
+      setMode(mode());
       const go = async () => {
         const text = box.value.trim();
         if (!text) return;
         state.homeDraft = '';
         box.value = '';
         grow();
+        if (mode() === 'make' && !/^https?:\/\//i.test(text)) return window.labStart(S, text);
         await submitHome({ text });
       };
       box.addEventListener('input', () => {
         state.homeDraft = box.value;
+        if (/^\s*https?:\/\//i.test(box.value) && mode() !== 'learn') setMode('learn');
         grow();
       });
       box.addEventListener('keydown', (e) => {
@@ -149,31 +169,48 @@
         }
       });
       main = [
-        h('div', { class: 'composer' },
-          box,
-          h('button', { class: 'icon', 'aria-label': t('home.attach'), title: t('home.attach'), html: ICON_CLIP, onclick: () => guard(async () => { const c = await api['cand:addFile']({}); if (c) refreshHome(); }) }),
-          h('button', { class: 'send', 'aria-label': t('home.go'), title: t('home.go'), html: ICON_GO, onclick: go })),
-        h('div', { class: 'examples' }, ['home.ex1', 'home.ex2', 'home.ex3'].map((k) => h('button', { onclick: () => { box.value = t(k); state.homeDraft = box.value; grow(); box.focus(); } }, t(k)))),
+        h('div', { class: 'greet' }, h('div', { class: 'botface idle', html: window.sslabBot ? window.sslabBot('idle', 46) : '' }), h('div', { class: 'greetbubble' }, tr('今天拍点什么？', 'What are we making today?'))),
+        h('div', { class: 'composer' }, seg, box, attach, h('button', { class: 'send', 'aria-label': t('home.go'), title: t('home.go'), html: ICON_GO, onclick: go })),
+        h('div', { id: 'homecards', class: 'homecards' }),
       ];
       setTimeout(() => {
         grow();
         if (!document.activeElement || document.activeElement === document.body) box.focus();
       }, 0);
     }
-    put($view, h('div', { class: `home ${state.homeEmpty !== false ? 'empty' : ''}`, id: 'home' },
+    const navBtn = (page, label, d) => h('button', { class: 'navicon', 'aria-label': label, title: label, onclick: () => setPage(page) },
+      h('span', { class: 'ico', html: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>` }));
+    put($view, h('div', { class: 'home hub', id: 'home' },
       h('header', { class: 'topbar' },
-        h('span', { class: 'wordmark' }, 'SkillsLab'),
+        h('span', { class: 'wordmark' }, h('span', { class: 'mark', html: MARK }), 'SkillsLab'),
         h('nav', { class: 'topnav', 'aria-label': 'SkillsLab' },
-          h('button', { class: 'linkish', onclick: () => setPage('library') }, t('nav.library')),
-          h('button', { class: 'linkish', onclick: () => setPage('lab') }, t('nav.lab')),
-          h('button', { class: 'linkish', onclick: () => guard(async () => { state.settings = await api['settings:set']({ devMode: !isDev() }); render(); }) }, isDev() ? t('home.devOn') : t('home.devOff')),
-          h('button', { class: 'linkish', onclick: () => setPage('settings') }, t('nav.settings')))),
-      h('main', { class: 'homemain' },
-        h('div', { class: 'hero' }, h('h1', {}, t('home.title')), h('p', {}, t('home.sub'))),
-        main,
-        h('div', { id: 'homedyn' })),
-      h('footer', { class: 'homefoot' }, t('home.foot'))));
+          navBtn('library', t('nav.library'), 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'),
+          navBtn('lab', t('nav.lab'), 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3'),
+          navBtn('settings', t('nav.settings'), 'M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1'))),
+      h('main', { class: 'homemain' }, main, h('div', { id: 'homedyn' }))));
+    renderHomeCards();
     refreshHome();
+  }
+
+  // Two doors with pictures: the latest experiment and the library.
+  async function renderHomeCards() {
+    const box = document.getElementById('homecards');
+    if (!box) return;
+    const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);
+    const [labs, cat] = await Promise.all([api['lab:list']().catch(() => []), api['lib:catalog']().catch(() => null)]);
+    const last = (labs || [])[0];
+    const pics = cat ? cat.skills.filter((x) => x.preview && x.preview.image).sort((a, b) => (b.preview.video ? 1 : 0) - (a.preview.video ? 1 : 0)).slice(0, 6) : [];
+    const ico = (d) => h('span', { class: 'ico', html: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>` });
+    put(box,
+      h('button', { class: 'door', onclick: () => setPage('lab') },
+        h('div', { class: 'doorpic' }, last && last.poster ? h('img', { src: `sslab://ws/${last.poster}`, alt: '' }) : h('div', { class: 'ph' }, h('div', { class: 'botface big idle', html: window.sslabBot ? window.sslabBot('idle', 58) : '' })),
+          last ? h('span', { class: 'doortag' }, `v${last.version || 1}`) : null,
+          last && last.poster ? h('span', { class: 'doorplay', html: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#fff"/></svg>' }) : null),
+        h('div', { class: 'doorrow' }, ico('M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3'),
+          h('b', {}, last ? tr(`继续：${last.title || last.brief || ''}`, `Continue: ${last.title || last.brief || ''}`) : tr('开始第一个实验', 'Start an experiment')))),
+      h('button', { class: 'door', onclick: () => setPage('library') },
+        h('div', { class: 'doorpic mosaic' }, pics.length ? pics.map((x) => h('img', { src: `sslab://res/${x.preview.image}`, alt: '' })) : h('div', { class: 'ph' })),
+        h('div', { class: 'doorrow' }, ico('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'), h('b', {}, tr('技能库', 'Skill library')), h('span', { class: 'muted' }, cat ? String(cat.skills.length) : ''))));
   }
 
   async function refreshHome() {

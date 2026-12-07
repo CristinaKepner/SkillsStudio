@@ -1,0 +1,53 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "extreme-scale-jump-cut",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:22:08.976Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "落日逆光剪影说唱 MV：全景↔大特写踩拍硬切",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "霓虹黑色幽默：景别反差 + 硬切静音",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "剧场感高反差叙事蒙太奇",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "冷调悬念 + 暖调危机蒙太奇：AI 叙事短片的景别跳切与空镜收尾",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "《脑力外包》转折段：宏观空镜递进与低角度对称正脸施压",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "说书人惊堂开场：国风AI短片的悬念节奏模板",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "极速缩放力量觉醒",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "纸艺微缩 · 红图钉接力蒙太奇",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "changelog": "从 8 条获批卡片中提取了「极端景别跳切与压迫感建构」的核心机制。去除了具体 IP、单条剧情内容及特定作者信息，提炼出跨题材通用的空间尺度反差（舍弃中景的 ECU ↔ EWS 硬切）、光效明暗对切、声音峰值硬切转静音等结构化手法，确立了无平滑过渡的生成与剪辑管线。",
+ "files": [
+  "SKILL.md"
+ ]
+}

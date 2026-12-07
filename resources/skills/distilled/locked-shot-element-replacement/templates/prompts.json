@@ -1,0 +1,5 @@
+{
+ "base_skeleton": "{aspect_ratio}, {shot_size}, locked camera. {subject_description} performing {trigger_action}. Background is {initial_setting}. Clear spatial anchors. Stable composition.",
+ "variable_swap": "Maintain exact composition, subject pose, and perspective. Only change {target_variable} to {new_value}. Update lighting to {new_lighting_conditions} while preserving subject identity and contact shadows. No random geometry changes.",
+ "ui_overlay": "Create a {style} UI panel at {position}. Display text: '{command}'. Sync text completion and 'Enter' action with the exact frame of the video transition."
+}

@@ -1,0 +1,101 @@
+{
+ "title": "冰雪巨兽与飞龙冲锋运镜",
+ "one_line": "利用群兽冲锋与飞龙掠过的动态交替，配合复合运镜强化空间纵深与大场面气势。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 5.2,
+  "shot_count": 1,
+  "pace": "长镜头，无剪辑"
+ },
+ "hook": "压迫感十足的重甲巨兽群在冰面上迎面狂奔。",
+ "structure": [
+  "群兽迎面冲锋",
+  "飞龙越过头顶入画",
+  "镜头跟随飞龙远去"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 9.87,
+   "end_s": 15.07,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "pull out to push in",
+   "subject_action": "重甲巨兽迎面狂奔，随后一条白龙从镜头后方飞出掠过兽群，飞向冰川深处。",
+   "lighting": "冷色调，漫反射天光，高对比。",
+   "transition_in": "open",
+   "purpose": "建立史诗感与速度感，展现多主体复杂的空间运动。",
+   "reconstruction_prompt": "Cinematic wide shot, armored horned beasts charging on a frozen lake, camera pulling back. A white dragon flies overhead from behind the camera, camera pushes forward to follow it into an icy canyon. Cold blue lighting, epic fantasy, dynamic motion."
+  }
+ ],
+ "style": {
+  "palette": "冰蓝色，冷灰色，暗黑色",
+  "lighting": "阴天漫反射，冰面带反光",
+  "lens_and_texture": "广角，运动模糊，冰雪颗粒质感",
+  "graphics_and_text": "左上角AI生成水印"
+ },
+ "sound_guess": "猜想：沉重的脚步声、冰面碎裂声、飞龙掠过的巨大呼啸声、史诗管弦乐。",
+ "techniques": [
+  {
+   "name": "多主体空间接力运镜",
+   "how": "1. 设定第一主体迎面运动，镜头后退。2. 引入速度更快的第二主体从镜头后方入画超越。3. 镜头顺势改变方向，变为跟随第二主体前进。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Seedance"
+  ],
+  "pipeline": "Midjourney生成冰雪巨兽起步图，导入Seedance使用复杂文本提示词或轨迹控制生成视频，包含运镜反转。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "构思两个速度不同的主体（如：奔跑的步兵与呼啸的战机）。",
+  "生成包含环境背景与第一主体迎面运动的基础图像。",
+  "在视频生成工具中，用提示词分段描述动作：A迎面冲来，B从后方飞过。",
+  "配合镜头控制：Zoom Out 转 Zoom In，或配合运镜笔刷。"
+ ],
+ "skill_draft": {
+  "name": "subject-relay-tracking",
+  "description": "创建一个长镜头，通过引入速度更快的第二主体从后方入画超越第一主体，并顺势改变镜头运动方向（如从后退转为跟随），适用于宏大战场与速度感表达。",
+  "when_to_use": [
+   "需要表现大场面速度感",
+   "单镜头展示多维兵种配合",
+   "需要极具视觉冲击力的3D空间穿梭感"
+  ],
+  "inputs": [
+   "环境场景",
+   "慢速第一主体",
+   "快速第二主体"
+  ],
+  "workflow": [
+   "定义场景与光影基调。",
+   "生成第一主体迎面运动的画面基底。",
+   "用提示词或运动笔刷引导第二主体从镜头后方冲出。",
+   "设置镜头先拉远后推进的复合运动参数。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "主体接力生成提示词",
+    "template": "Cinematic shot in {environment}. A group of {slow_subject} charging forward, camera pulling back. Suddenly, a {fast_subject} flies overhead from behind the camera, overtaking them. Camera follows the {fast_subject} into the distance. {lighting} lighting, dynamic motion blur."
+   }
+  ],
+  "qa_checklist": [
+   "第一主体是否有迎面压迫感？",
+   "第二主体入画是否平滑且具速度感？",
+   "镜头方向切换是否自然？"
+  ],
+  "pitfalls": [
+   "AI可能无法完美理解两次方向相反的运镜导致画面扭曲。",
+   "第二主体突然出现易导致画面结构崩坏或产生残影。"
+  ]
+ },
+ "uncertainties": [
+  "是否通过单次Prompt直接生成，还是使用了关键帧插值。",
+  "Seedance具体的运镜控制参数（Pan/Zoom幅度）。"
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "title": "俯拍草地留白与手绘涂鸦图解",
+ "one_line": "利用俯拍视角的画面留白，结合动态手绘涂鸦和文字，将口播内容具象化为空间图解。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 11.4,
+  "shot_count": 2,
+  "pace": "平缓，约11剪辑/分钟"
+ },
+ "hook": "非常规的草地俯卧视角，配合画面上方的大面积留白，迅速吸引观众注意力。",
+ "structure": [
+  "俯拍视角引入",
+  "手绘骨架搭建",
+  "核心要点逐个浮现"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 12,
+   "end_s": 19.73,
+   "shot_size": "MCU",
+   "angle": "overhead",
+   "camera_move": "static",
+   "subject_action": "人物躺在草地上手持手机讲话，画面上方依次出现手绘圆圈、线条及“4 Pillars”字样。",
+   "lighting": "柔和自然光，低对比度。",
+   "transition_in": "open",
+   "purpose": "建立空间关系，利用留白引出核心主题框架。",
+   "reconstruction_prompt": "Overhead shot, top-down angle, a woman with curly hair lying on green grass holding a smartphone, talking to camera, leaving the top half of the frame empty, soft natural lighting."
+  },
+  {
+   "idx": 2,
+   "start_s": 19.73,
+   "end_s": 23.4,
+   "shot_size": "MCU",
+   "angle": "overhead",
+   "camera_move": "static",
+   "subject_action": "人物在草地上变换姿势并指向上方，手绘方框与四个关键词依次在头部上方空白处弹出。",
+   "lighting": "柔和自然光，低对比度。",
+   "transition_in": "cut",
+   "purpose": "配合手势动作，逐一展示并强调四个核心要点。",
+   "reconstruction_prompt": "Overhead shot, a woman lying on green grass pointing upwards, curly hair, dark shirt, smiling, soft outdoor lighting, blank space at the top."
+  }
+ ],
+ "style": {
+  "palette": "生机绿（草地）与深蓝/黑（衣物）对比，白色涂鸦高光。",
+  "lighting": "漫反射自然光，肤色还原自然。",
+  "lens_and_texture": "高清数字质感，草地纹理清晰。",
+  "graphics_and_text": "手绘风白色线条边框，粗体无衬线英文，跟随节奏动态弹出。"
+ },
+ "sound_guess": "人声口播，伴随涂鸦弹出的轻巧UI音效（如“啵”声或粉笔书写声）。（推测）",
+ "techniques": [
+  {
+   "name": "俯拍留白构图",
+   "how": "将摄像机垂直向下拍摄，人物安排在画面中下部，上方保留纯净背景（如草地、桌面）用于承载信息。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "空间化手绘图解",
+   "how": "在后期软件中，将手绘风格的框线、箭头与文字结合，像贴纸一样放置在画面留白处，配合口播节奏逐个缩放入场。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2",
+   "CapCut / After Effects"
+  ],
+  "pipeline": "AI生成俯拍留白图像 -> 图生视频让人物产生微动或口型 -> 后期软件添加手绘图形与文字动效。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "提炼口播文案中的3-4个核心关键词或逻辑框架。",
+  "生成或拍摄一段俯拍视频，主体居下，上方留出干净的背景空间。",
+  "在后期软件中设计手绘风格的边框和连线素材。",
+  "根据语音节奏，将文字和图形在留白区域逐个添加缩放/擦除的入场动画。"
+ ],
+ "skill_draft": {
+  "name": "overhead-doodle-infographic",
+  "description": "使用俯拍视角和留白构图，结合动态手绘涂鸦，将口播的抽象概念具象化为空间图解。适用于需要列举要点的知识分享视频。",
+  "when_to_use": [
+   "需要列举多个并列要点时",
+   "想打破常规平视口播画面时",
+   "解释抽象框架或模型时"
+  ],
+  "inputs": [
+   "核心要点列表",
+   "背景环境设定（如草地、沙滩、纯色桌面）",
+   "人物外观"
+  ],
+  "workflow": [
+   "生成带有上方大面积留白的俯拍人物视频基底。",
+   "设计符合主题的手绘风逻辑框架图（如四象限、列表框）。",
+   "根据口播节点，将要点文字与涂鸦边框在留白区依次弹出呈现。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "俯拍底图生成",
+    "template": "Overhead shot, top-down angle, {subject} lying down on {background_surface}, looking at camera, leaving upper half of the frame empty, {lighting} lighting, photorealistic --ar 9:16"
+   }
+  ],
+  "qa_checklist": [
+   "主体是否位于画面下半部？",
+   "上方留白区域是否足够大且背景不杂乱？",
+   "涂鸦元素的出现节奏是否清晰有序？"
+  ],
+  "pitfalls": [
+   "背景纹理过于复杂导致文字难以辨认。",
+   "涂鸦元素过大或过多，挤占主体空间。",
+   "人物动作幅度过大移出安全区。"
+  ]
+ },
+ "uncertainties": [
+  "原始音频的具体内容与语速。",
+  "动效完全是后期添加，还是部分由AI视频模型原生生成（推测为后期）。"
+ ]
+}

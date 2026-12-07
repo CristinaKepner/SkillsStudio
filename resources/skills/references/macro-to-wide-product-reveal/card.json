@@ -1,0 +1,164 @@
+{
+ "title": "产品质感微距到全景揭示",
+ "one_line": "通过连续的微距特写展示材质细节，最后切入全景揭示产品全貌以彰显高级质感。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 8.85,
+  "shot_count": 4,
+  "pace": "舒缓，约27次剪切/分钟"
+ },
+ "hook": "极简的微距画面配合流动的柔和光影，瞬间抓住对材质细节的视觉注意力。",
+ "structure": [
+  "材质特写",
+  "底座特写",
+  "曲线特写",
+  "全景揭示"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 3.83,
+   "end_s": 7,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "光影在产品柔和的织物表面缓慢流转，展示纹理。",
+   "lighting": "柔和影棚光，动态光源",
+   "transition_in": "open",
+   "purpose": "确立高级质感基调并制造悬念。",
+   "reconstruction_prompt": "Macro close-up of {product} surface, soft textured {material}, dynamic soft studio lighting moving across the surface, minimalist background."
+  },
+  {
+   "idx": 2,
+   "start_s": 7,
+   "end_s": 8.71,
+   "shot_size": "CU",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "展示产品底座与干净地面的接触面，光影静止无明显变化。",
+   "lighting": "柔和顶光，带清晰阴影",
+   "transition_in": "cut",
+   "purpose": "补充产品的结构细节。",
+   "reconstruction_prompt": "Close-up of the bottom edge of a {product}, resting on a clean minimalist studio floor, soft lighting casting a clear shadow."
+  },
+  {
+   "idx": 3,
+   "start_s": 8.71,
+   "end_s": 10.46,
+   "shot_size": "CU",
+   "angle": "high",
+   "camera_move": "slow pan",
+   "subject_action": "镜头缓慢滑过产品的拼接缝隙与弧形曲线。",
+   "lighting": "柔和体积光",
+   "transition_in": "cut",
+   "purpose": "强调产品的线条美与做工。",
+   "reconstruction_prompt": "Close-up of the smooth curves and seams of a {product}, soft volumetric lighting highlighting the shape, elegant minimalist style."
+  },
+  {
+   "idx": 4,
+   "start_s": 10.46,
+   "end_s": 12.68,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "完整呈现弧形产品的全貌，置于极简纯白空间中。",
+   "lighting": "明亮且均匀的影棚光",
+   "transition_in": "cut",
+   "purpose": "释放悬念，形成豁然开朗的视觉体验。",
+   "reconstruction_prompt": "Wide shot of a complete {product}, curved minimalist design, placed in a bright white empty studio space, soft even lighting."
+  }
+ ],
+ "style": {
+  "palette": "莫兰迪色系（灰绿）与纯白",
+  "lighting": "高级影棚柔光与局部动态光斑",
+  "lens_and_texture": "干净锐利，无噪点，浅景深",
+  "graphics_and_text": "底部居中，极简白色无衬线小字"
+ },
+ "sound_guess": "推测为极简轻柔的纯音乐或环境音，无旁白，以契合高级视觉质感。",
+ "techniques": [
+  {
+   "name": "微距至全景的悬念递进",
+   "how": "前75%的时长使用局部微距特写（纹理、边缘、曲线），刻意不展示全貌，最后25%切入全景完成揭示。",
+   "evidence_shots": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "动态光影赋予静物生命力",
+   "how": "在静物特写的提示词中加入'dynamic light moving across'，或使用视频生成工具的光影笔刷功能，使静态物体表面产生光影流动。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "即梦 (Seedance)",
+   "CapCut"
+  ],
+  "pipeline": "提示词生成多张静止图像(特写与全景) -> 图生视频赋予动态光影 -> 剪辑软件拼接并添加排版文字。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "定义要展示的产品及其核心材质特征。",
+  "生成3-4张不同视角的微距图像，重点刻画肌理、结构和边缘。",
+  "生成1张包含完整产品和极简背景的全景图像。",
+  "使用图生视频工具，添加光影流动或微小运镜的提示词进行生成。",
+  "在剪辑软件中按'局部->局部->局部->全景'的顺序排列，配上极简字幕与舒缓音乐。"
+ ],
+ "skill_draft": {
+  "name": "macro-to-wide-product-reveal",
+  "description": "生成从局部微距特写逐步过渡到全景揭示的静物展示视频，利用视觉悬念强化产品的高级质感与细节。",
+  "when_to_use": [
+   "展示高端工业产品或家具",
+   "强调材料纹理与精细做工",
+   "制作带有呼吸感的极简宣传片"
+  ],
+  "inputs": [
+   "产品主体描述",
+   "核心材质",
+   "环境氛围"
+  ],
+  "workflow": [
+   "生成主体局部的极微距特写图像，突出其材质纹理。",
+   "生成主体边缘或结构的特写图像，强调线条与几何美感。",
+   "生成主体的超大全景图，确保置于干净的环境中。",
+   "将图像转换为视频，对特写镜头施加动态光影效果，保持相机微动或静止。",
+   "按特写先、全景后的顺序剪辑，单镜头时长控制在2-3秒。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "材质特写",
+    "template": "Extreme macro close-up of {product} surface, showing detailed {material} texture, dynamic soft studio lighting moving across, {environment} minimalist background."
+   },
+   {
+    "name": "结构特写",
+    "template": "Close up of {product} smooth curves and edges, sharp focus, elegant minimalist style, clean lighting."
+   },
+   {
+    "name": "全景揭示",
+    "template": "Wide shot of the entire {product}, placed in a {environment}, bright clean studio lighting, high-end commercial photography."
+   }
+  ],
+  "qa_checklist": [
+   "前几个镜头是否成功隐藏了产品的全貌？",
+   "特写镜头是否清晰展现了材质细节？",
+   "最后一个镜头是否形成了豁然开朗的全景揭示？",
+   "前后镜头的色彩与主体特征是否一致？"
+  ],
+  "pitfalls": [
+   "微距景深过浅导致画面毫无辨识度。",
+   "特写与全景生成时的产品外观特征不一致（AI幻觉）。",
+   "图生视频时产生剧烈的画面形变或过大动作，破坏宁静的高级感。"
+  ]
+ },
+ "uncertainties": [
+  "作者原贴提到的'续接暖光客厅生活场景(女主人)'未在此高光片段中体现，无法确认后续续写的具体表现手法。",
+  "是否使用了特定的ControlNet或垫图技术来维持特写与全景间的产品完全一致性。"
+ ]
+}

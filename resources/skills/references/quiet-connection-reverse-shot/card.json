@@ -1,0 +1,126 @@
+{
+ "title": "青春校园静谧正反打",
+ "one_line": "通过浅景深的慢推镜头与正反打剪辑，快速建立安静浪漫的校园氛围与人物关系。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 8,
+  "shot_count": 2,
+  "pace": "舒缓，约 15 剪辑/分钟"
+ },
+ "hook": "阳光洒在图书馆熟睡的女孩侧脸上，极具青春气息与宁静感。",
+ "structure": [
+  "主体情绪铺垫",
+  "反打揭示人物关系"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 5.03,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "女孩趴在图书馆桌子的书本上熟睡，画面随镜头推进聚焦其面部。",
+   "lighting": "温暖的侧逆光，柔和对比度。",
+   "transition_in": "open",
+   "purpose": "建立场景氛围，刻画主体的安静状态，吸引观众沉浸。",
+   "reconstruction_prompt": "A cinematic shot of a young girl sleeping on an open book at a library desk. Wearing a school uniform. Warm sunlight filtering through background windows, shallow depth of field. Camera slowly pushes in."
+  },
+  {
+   "idx": 2,
+   "start_s": 5.03,
+   "end_s": 8,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "对座的男孩正在写字，轻微抬头看向前方。",
+   "lighting": "顶部逆光，带有镜头光晕。",
+   "transition_in": "cut",
+   "purpose": "通过正反打交代空间关系，暗示两人之间的互动。",
+   "reconstruction_prompt": "A medium close-up reverse shot of a young boy in a white shirt sitting at a library desk, writing in a notebook. He gently looks up. Blurred bookshelves in background, top backlighting, lens flare, shallow depth of field."
+  }
+ ],
+ "style": {
+  "palette": "暖色调，原木色与纯白色为主。",
+  "lighting": "自然光感，强烈的侧逆光与环境漫反射。",
+  "lens_and_texture": "浅景深，大光圈效果，画面柔和，带有轻微的光晕。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "推测为轻柔的吉他或钢琴纯音乐，伴有翻书或写字的环境音。",
+ "techniques": [
+  {
+   "name": "情绪化慢推镜头",
+   "how": "使用特写或中特写配合浅景深，镜头以缓慢速度向安静的主体推进，强制观众聚焦于人物细节与情绪。",
+   "evidence_shots": [
+    1
+   ],
+   "transferable": true
+  },
+  {
+   "name": "无台词空间正反打",
+   "how": "双人场景中，先展示一方的持续状态，随后硬切至另一方视角的反打镜头，利用视线方向在无对话的情况下建立空间位置连结。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Seedance"
+  ],
+  "pipeline": "文本生视频，利用起止帧控制或摄像机运镜提示词，随后在剪辑软件中完成正反打拼接。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "构思场景与人物设定（如：咖啡厅或列车上的两人）。",
+  "生成镜头A：设定主体的静态动作，提示词中强调浅景深和慢推运镜（slow push in）。",
+  "生成镜头B：设定另一主体的动作，强调相同的光影环境，要求人物视线朝向镜头A主体所在的方向。",
+  "在剪辑软件中拼接两段视频，确保光照方向和空间逻辑一致。"
+ ],
+ "skill_draft": {
+  "name": "quiet-connection-reverse-shot",
+  "description": "生成一组强调静谧氛围的双人正反打镜头。先用慢推镜头展现主体A的安静状态，再切换至反打展现主体B的注视或陪伴。",
+  "when_to_use": [
+   "需要表现两人之间的默契或陪伴",
+   "建立安静浪漫的场景氛围",
+   "无台词的双人对坐场景"
+  ],
+  "inputs": [
+   "Subject A (被注视者)",
+   "Subject B (注视者)",
+   "Setting (场景)",
+   "Atmosphere (氛围)"
+  ],
+  "workflow": [
+   "生成镜头A：设定 {Subject A} 在 {Setting} 中的静态动作，使用慢推镜头和浅景深刻画细节。",
+   "生成镜头B：设定 {Subject B} 在同一场景的对应位置，视线指向A的方向，保持光照方向的物理逻辑。",
+   "检查两个镜头的景深、色调与光线（特别是逆光）是否匹配。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "Shot 1 (Subject A Setup)",
+    "template": "A cinematic close-up shot of {Subject A} quietly doing an activity in {Setting}. The camera slowly pushes in. {Atmosphere} lighting, warm tones, shallow depth of field."
+   },
+   {
+    "name": "Shot 2 (Subject B Reverse)",
+    "template": "A medium close-up reverse shot of {Subject B} in the same {Setting}, doing an activity and gently looking up towards the camera. {Atmosphere} lighting, matching backlight, shallow depth of field."
+   }
+  ],
+  "qa_checklist": [
+   "镜头A是否有平滑的缓慢推近效果？",
+   "镜头B的空间位置和视线是否与镜头A构成正反打逻辑？",
+   "两者的光影基调与景深效果是否统一？"
+  ],
+  "pitfalls": [
+   "两人视线方向不匹配导致空间感断裂。",
+   "背景光照方向相反破坏了同一场景的错觉。",
+   "镜头推进速度过快打破静谧氛围。"
+  ]
+ },
+ "uncertainties": [
+  "真实的音频设计无法确认。",
+  "是否使用图生视频来保持两人及场景一致性无法确知。"
+ ]
+}

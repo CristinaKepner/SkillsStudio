@@ -1,0 +1,178 @@
+{
+ "title": "商务演讲多机位快切混剪",
+ "one_line": "通过高频的多机位切换、UI界面穿插与画中画构图，打破传统口播的沉闷感，提升视频的专业度与视觉丰富度。",
+ "format": {
+  "aspect": "9:16",
+  "duration_s": 6.64,
+  "shot_count": 4,
+  "pace": "快节奏（约36切/分钟）"
+ },
+ "hook": "使用不同寻常的俯拍视角引入，人物敲击键盘后突然抬头直视镜头，瞬间抓住观众注意力。",
+ "structure": [
+  "非常规视角引入 (俯拍)",
+  "抽象概念具象化 (UI插图)",
+  "专业场景展示 (侧机位)",
+  "元视角趣味结尾 (监视器画中画)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 21.52,
+   "end_s": 23.88,
+   "shot_size": "MS",
+   "angle": "overhead",
+   "camera_move": "static",
+   "subject_action": "一名女子坐在木制办公桌前敲击笔记本电脑，随后抬头直视镜头。",
+   "lighting": "明亮的自然光，带有柔和的阴影。",
+   "transition_in": "open",
+   "purpose": "通过俯拍视角打破常规画面，展示工作状态并迅速建立与观众的视觉联系。",
+   "reconstruction_prompt": "High angle overhead shot of a young woman sitting at a wooden desk, typing on a laptop, she looks up directly at the camera. Natural lighting, cinematic, vertical video format."
+  },
+  {
+   "idx": 2,
+   "start_s": 23.88,
+   "end_s": 25.28,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "纯浅色背景上居中展示了一个社交媒体（Instagram）个人主页的UI界面。",
+   "lighting": "均匀平坦的平面设计光照，无明显方向性阴影。",
+   "transition_in": "cut",
+   "purpose": "以视觉化、扁平化的UI元素直观代表受众或社交媒体等抽象概念，丰富画面层次。",
+   "reconstruction_prompt": "Clean minimalist UI design of an Instagram social media profile card centered on a light gray background, modern graphic design, high resolution."
+  },
+  {
+   "idx": 3,
+   "start_s": 25.28,
+   "end_s": 26.72,
+   "shot_size": "MS",
+   "angle": "side angle",
+   "camera_move": "static",
+   "subject_action": "侧拍视角下，女子坐在桌前对着麦克风说话，面前的显示器显示着多人视频会议画面。",
+   "lighting": "室内柔和照明，背景可见方形柔光箱（Softbox）作为环境点缀。",
+   "transition_in": "cut",
+   "purpose": "展示专业的播客或线上工作场景，增强人物的专业权威感，提供不同于正面的视角缓冲。",
+   "reconstruction_prompt": "Side profile medium shot of a woman sitting at a desk talking into a podcast microphone, looking at a computer monitor showing a multi-person video call, a softbox light is visible in the background, professional office setup."
+  },
+  {
+   "idx": 4,
+   "start_s": 26.72,
+   "end_s": 28.16,
+   "shot_size": "CU",
+   "angle": "high angle",
+   "camera_move": "static",
+   "subject_action": "桌面上的小型监视器特写，屏幕中播放着女子对着镜子自拍的画面。",
+   "lighting": "屏幕自发光与室内环境光混合。",
+   "transition_in": "cut",
+   "purpose": "运用画中画的构图技巧，提供一种幕后或套娃式的趣味性画面结构。",
+   "reconstruction_prompt": "Close up of a small portable camera monitor on a wooden desk, the monitor screen displays a woman holding a smartphone taking a mirror selfie. Cinematic, realistic screen glow."
+  }
+ ],
+ "style": {
+  "palette": "商务暖色调，原木纹理，中性灰白底色。",
+  "lighting": "自然光与柔和室内补光结合，具有现代专业工作室质感。",
+  "lens_and_texture": "清晰锐利，现代数字摄影风格，没有明显的胶片噪点。",
+  "graphics_and_text": "居中显示的粗体白色无衬线字幕，跟随台词逐字跳出；扁平化设计的社交媒体UI界面穿插。"
+ },
+ "sound_guess": "节奏感强的背景音乐（推测为轻电音或Lo-fi），清晰自信的女声口播，可能带有微弱的键盘敲击声效。",
+ "techniques": [
+  {
+   "name": "多视角快速切镜 (Multi-cam Fast Cutting)",
+   "how": "规划同一主体的不同景别和视角（如俯拍、侧面、特写），配合配音句子的停顿或重音进行1.5秒左右的快速切换，保持画面新鲜感。",
+   "evidence_shots": [
+    1,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "物理屏幕画中画 (Practical Picture-in-Picture)",
+   "how": "在场景中放置一个显示设备（如监视器、手机、电脑），将其作为主要拍摄对象，屏幕内播放与主题相关的另一段影像，形成嵌套视觉。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "抽象概念UI化 (UI Graphic Insertion)",
+   "how": "当配音提到抽象的数字概念（如粉丝、受众、数据）时，切入一张干净的UI界面设计图，而非真实的实拍画面，为观众提供视觉缓冲。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney v6",
+   "Runway Gen-2",
+   "CapCut"
+  ],
+  "pipeline": "使用Midjourney生成各个机位和UI的高清静态图像 -> 导入图生视频模型（如Runway或Pika）生成微动态（如敲击键盘、人物微动） -> 在CapCut中按照配音节奏进行快切，并添加自动识别的逐字动态字幕。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "撰写脚本并录制节奏紧凑的配音。",
+  "根据剧本生成四类核心素材：1. 主体的俯拍/特写镜头；2. 侧面工作场景镜头；3. 契合主题的极简UI界面；4. 包含次级屏幕特写的画中画镜头。",
+  "将图像转为带有轻微动作的视频片段。",
+  "在剪辑软件中将画面与配音的重音对齐进行硬切，每个镜头保持在1.5到2.5秒之间。",
+  "添加居中对齐的粗体无衬线字幕，并设置逐字高亮显示的动画效果。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-talking-head-montage",
+  "description": "通过混合俯拍办公桌、抽象UI图形、侧面工作视角和监视器画中画效果，制作快节奏的商务演讲混剪，打破传统单人口播的单调感。",
+  "when_to_use": [
+   "制作商业、职场或教育类短视频时",
+   "希望让口播讲解更具专业度和视觉吸引力时",
+   "解释社交媒体、营销或数字化概念时"
+  ],
+  "inputs": [
+   "subject_description (主体描述，如：一名年轻职场女性)",
+   "core_concept (核心概念，如：社交媒体受众)",
+   "screen_content (画中画屏幕内容，如：正在自拍的画面)",
+   "action (主体动作，如：敲击键盘)"
+  ],
+  "workflow": [
+   "生成一张主体在办公桌前工作并抬头看镜头的俯拍画面。",
+   "生成一张代表核心概念的极简UI界面插图。",
+   "生成一张主体在专业工作环境中的侧面半身镜头。",
+   "生成一张放置在桌面上的监视器特写，屏幕中显示主体的相关画面，形成画中画效果。",
+   "配合配音节奏进行1-2秒的快切剪辑，并添加居中的逐字跳出动态字幕。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "overhead-shot",
+    "template": "High angle overhead shot of {subject_description} sitting at a desk, {action}, looking up directly at the camera, professional lighting, cinematic, vertical aspect ratio."
+   },
+   {
+    "name": "ui-graphic",
+    "template": "Clean modern UI mockup of {core_concept} on a minimalist light background, graphic design, highly detailed."
+   },
+   {
+    "name": "side-profile",
+    "template": "Side profile medium shot of {subject_description} sitting at a desk, professional workspace setup, cinematic lighting, 8k resolution."
+   },
+   {
+    "name": "monitor-pip",
+    "template": "Close up of a small video monitor on a wooden desk, the monitor screen clearly displays {screen_content}, cinematic photography, realistic screen glow."
+   }
+  ],
+  "qa_checklist": [
+   "视频是否包含了至少三种不同的机位或视觉元素（如俯拍、侧面、UI特写）？",
+   "UI插图是否干净简洁且契合视频主题？",
+   "画中画镜头是否清晰呈现了监视器内的次级内容？",
+   "剪辑节奏是否足够紧凑（单个镜头平均长度在2秒以内）？",
+   "字幕是否居中、醒目且具有逐字动态跳出的效果？"
+  ],
+  "pitfalls": [
+   "俯拍镜头的畸变过大导致人物比例严重失调。",
+   "插入的UI界面风格与整体画面的写实感脱节，显得突兀。",
+   "画中画的屏幕反光或亮度不真实，导致合成痕迹过重。"
+  ]
+ },
+ "uncertainties": [
+  "原始视频素材是否完全由AI生成，还是结合了部分真实拍摄片段。",
+  "背景音乐的具体曲目和是否添加了额外的环境音效（如键盘声）。",
+  "居中字幕是否使用了特定的CapCut或剪映预设模板。"
+ ]
+}

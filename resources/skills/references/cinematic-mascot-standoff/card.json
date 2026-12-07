@@ -1,0 +1,204 @@
+{
+ "title": "好莱坞警匪风格反差萌",
+ "one_line": "用严肃好莱坞级别的警匪对峙视听语言，去包装一个萌系IP，通过强烈的反差感制造喜剧效果。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 20.31,
+  "shot_count": 6,
+  "pace": "节奏紧凑，充满张力，约每分钟17剪。"
+ },
+ "hook": "夜间风雪交加的纽约街头，航拍视角的警车呼啸追击，瞬间建立大片危机感。",
+ "structure": [
+  "危机铺垫 (警车追击)",
+  "剑拔弩张 (地标围堵，对称构图)",
+  "反差揭秘 (萌系角色登场)",
+  "无厘头反转 (伪装卸下，危机解除)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 67.73,
+   "end_s": 73.23,
+   "shot_size": "EWS",
+   "angle": "overhead",
+   "camera_move": "tracking",
+   "subject_action": "一辆警车闪烁着警灯，在积雪的纽约街道上追逐一辆白色的厢式货车。",
+   "lighting": "夜景，冷色调，路灯的暖光与警车的红蓝爆闪灯形成对比。",
+   "transition_in": "open",
+   "purpose": "建立大片质感的追击场景，交代环境与紧张氛围。",
+   "reconstruction_prompt": "Cinematic aerial shot, looking down at a snowy New York City street at night, a police car with flashing red and blue lights chasing a white van, tire tracks in the snow, dramatic street lighting, Hollywood thriller style."
+  },
+  {
+   "idx": 2,
+   "start_s": 73.23,
+   "end_s": 76.27,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "满是积雪的货车停在画面中央，多辆警车将其包围，背景是巨大的洛克菲勒中心圣诞树。",
+   "lighting": "夜景，高对比度，警灯爆闪，圣诞树的彩灯提供背景光源。",
+   "transition_in": "cut",
+   "purpose": "利用强中心对称构图营造插翅难逃的围堵感，推向高潮。",
+   "reconstruction_prompt": "Cinematic wide shot, a snow-covered white van parked in the center, surrounded by NYPD police cars with flashing lights, Rockefeller Center Christmas tree in the background, symmetrical composition, night, snow on the ground, tense atmosphere."
+  },
+  {
+   "idx": 3,
+   "start_s": 76.27,
+   "end_s": 79.27,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "货车正面特写，两侧的警察打开车门，举枪对准货车。",
+   "lighting": "夜景，红蓝警灯交替闪烁，打在积雪的货车和警察身上。",
+   "transition_in": "cut",
+   "purpose": "进一步放大对峙的戏剧张力，强调警察的严阵以待。",
+   "reconstruction_prompt": "Medium shot, front view of a snow-covered van, NYPD officers stepping out of their police cars on both sides with guns drawn and aiming at the van, flashing red and blue police lights illuminating the scene, night, snowy."
+  },
+  {
+   "idx": 4,
+   "start_s": 88,
+   "end_s": 90.3,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "警察举枪的过肩镜头，枪口对准从车门里探出头来的巨大、可爱的雪王人偶。",
+   "lighting": "夜景，车厢内透出暖光，外部是冷色调和警灯。",
+   "transition_in": "cut",
+   "purpose": "揭晓“嫌疑人”真面目，严肃警匪与萌系IP同框，产生强烈的视觉与心理反差。",
+   "reconstruction_prompt": "Over-the-shoulder shot, a police officer's hands holding a handgun aiming at a giant, cute, smiling snowman mascot wearing a red cape standing in the doorway of a van, cinematic lighting, tense but comedic contrast."
+  },
+  {
+   "idx": 5,
+   "start_s": 90.3,
+   "end_s": 93.43,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "雪王人偶在前景，背景是两名神情紧张、举枪瞄准的警察。",
+   "lighting": "夜景，警灯闪烁，背景虚化。",
+   "transition_in": "cut",
+   "purpose": "强化反差感，警察的如临大敌与雪王的呆萌无辜形成喜剧冲突。",
+   "reconstruction_prompt": "Medium close up, a cute chubby snowman mascot in focus in the foreground, two tense NYPD officers aiming guns at it in the blurred background, flashing police lights, snowy night."
+  },
+  {
+   "idx": 6,
+   "start_s": 93.43,
+   "end_s": 96.77,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "货车外壳的积雪瞬间脱落，露出鲜艳的蜜雪冰城冰淇淋车涂装。警察一脸懵，放下了枪。",
+   "lighting": "夜景，冰淇淋车亮起欢快的灯箱，与之前的肃杀氛围截然不同。",
+   "transition_in": "cut",
+   "purpose": "完成最终的喜剧释放（Payoff），通过场景的物理变化（积雪掉落）彻底解构之前的紧张铺垫。",
+   "reconstruction_prompt": "Wide shot, a thick layer of snow falls off a white van to reveal a colorful ice cream food truck with cute logos, a giant snowman mascot stands in front of it, two police officers stand next to it looking confused with their guns lowered, snowy New York street, comedic resolution."
+  }
+ ],
+ "style": {
+  "palette": "冷峻的黑蓝色夜景、白雪，点缀极具警示感的红蓝爆闪灯，以及反转后标志性的明亮暖色（红色、亮白）。",
+  "lighting": "好莱坞商业大片式的硬光与高反差，红蓝警灯作为重要的环境光频闪，营造危机感。",
+  "lens_and_texture": "电影感宽银幕质感，有胶片颗粒和轻微的景深虚化，画面锐利。",
+  "graphics_and_text": "全片下部带有简洁的黄色中英文字幕，类似电影译制片的风格。"
+ },
+ "sound_guess": "推测有紧张好莱坞警匪片式的弦乐、急促的警笛声、对讲机电波声。在揭秘时刻，音乐可能会戛然而止，转为滑稽的音效或品牌欢快的BGM。",
+ "techniques": [
+  {
+   "name": "视听流派错位与反差 (Genre Subversion)",
+   "how": "1. 前期铺垫完全采用严肃电影的视听语言（如：黑帮片、警匪片、恐怖片），包括冷色调、航拍追击、红蓝警灯爆闪。2. 在高潮对峙时，引入一个画风完全不搭的可爱、无厘头或日常元素（如萌系IP、一杯奶茶）。3. 让严肃的NPC（如特警）对这个萌物表现出极度的戒备，放大喜剧效果。",
+   "evidence_shots": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "transferable": true
+  },
+  {
+   "name": "对称式对峙构图 (Symmetrical Standoff)",
+   "how": "在表现被包围或对峙时，将主体置于画面正中央。两侧对称分布警车、警察或光源，背景辅以高耸的建筑或地标（如圣诞树）增加压迫感，使画面产生插翅难逃的宿命感和张力。",
+   "evidence_shots": [
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "物理卸妆式反转 (The 'De-icing' Reveal)",
+   "how": "通过遮盖物的瞬间脱落（如积雪掉落、防水布被掀开）来实现场景性质的转换。从“危险可疑的载具”一秒变为“人畜无害的商业载具”，用视觉上的直接变化完成剧情的反转解答。",
+   "evidence_shots": [
+    6
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney v6",
+   "Kling",
+   "Runway Gen-2",
+   "CapCut"
+  ],
+  "pipeline": "Midjourney 生成高度一致的电影感关键帧（需使用垫图或LoRA来保持IP形象一致） -> 导入 Kling 或 Runway 进行图生视频，利用提示词控制警灯爆闪和镜头推拉 -> 最后一个镜头（雪掉落）可能结合了后期特效（AE粒子脱落）或极高强度的视频模型Prompt引导 -> CapCut 剪辑、配乐和添加字幕。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定一个想要反转的主体（如：一只戴着蝴蝶结的猫、一份外卖）。",
+  "选择一个极度紧张的电影类型框架（如：特种部队突击、外星人隔离区、末日废土打劫）。",
+  "使用AI绘画工具生成前序铺垫镜头：宏大的环境全景、紧张的追击/潜入、全副武装的人员严阵以待的对称构图。",
+  "生成揭秘镜头：使用过肩镜头（OTS）或正反打，展现全副武装的人员用武器指着那个极其可爱/日常的主体。",
+  "生成化解镜头：武装人员表现出困惑、放下武器，主体展现其无害的属性。",
+  "将图片转为视频，特别注重光影动态（如警灯闪烁、手电筒光束）的生成。",
+  "在剪辑中，前半段铺满紧张的音效和宏大配乐，在揭秘瞬间音乐骤停，切换为滑稽或日常的声音。"
+ ],
+ "skill_draft": {
+  "name": "cinematic-mascot-standoff",
+  "description": "通过构建严肃、高压的电影级类型片场景（如警匪对峙），来引出并反衬一个可爱或日常的主体，利用强烈的视听错位制造喜剧反转。适用于品牌IP宣传、搞笑短片或创意广告。",
+  "when_to_use": [
+   "我想做一个搞笑反转视频",
+   "帮我给这个可爱的吉祥物设计一个大片出场方式",
+   "如何用警匪片的风格拍一个搞笑广告"
+  ],
+  "inputs": [
+   "反差主体 (如：一只柯基、一杯奶茶、一个卡通人偶)",
+   "严肃场景类型 (如：赛博朋克特警突击、中世纪骑士围剿、FBI查水表)"
+  ],
+  "workflow": [
+   "第一步：建立危机。生成一个大远景或航拍镜头，展现 {严肃场景类型} 的紧张氛围，如追击或包围，使用冷色调和强烈的动态光影。",
+   "第二步：对称围堵。生成一个对称构图的广角镜头，将目标（被遮盖或未露真容）置于画面中央，四周被武装力量包围，营造压迫感。",
+   "第三步：正反打揭秘。生成过肩镜头或特写，展现武装人员如临大敌地用武器指着目标，而目标竟然是 {反差主体}，形成强烈视觉冲突。",
+   "第四步：危机解除。生成全景镜头，展现 {反差主体} 的无害行为或伪装卸下，武装人员表现出困惑并放下武器，完成喜剧释放。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "危机铺垫_航拍",
+    "template": "Cinematic aerial shot, {严肃场景类型} atmosphere, chasing a target through a dramatic environment, dynamic lighting, tense and dark mood, highly detailed, Hollywood movie style."
+   },
+   {
+    "name": "对称对峙",
+    "template": "Cinematic wide shot, a mysterious target in the center, heavily surrounded by armed forces related to {严肃场景类型}, symmetrical composition, flashing warning lights, dramatic tension, dark environment."
+   },
+   {
+    "name": "反差揭秘_过肩",
+    "template": "Over-the-shoulder shot, a heavily armed operative's hands holding a weapon aiming directly at a {反差主体}, cinematic lighting, extreme contrast between the serious threat and the innocent subject."
+   },
+   {
+    "name": "困惑解除",
+    "template": "Wide shot, the heavily armed operatives lowering their weapons looking completely confused, while the {反差主体} stands innocently in the center, comedic resolution, cinematic lighting."
+   }
+  ],
+  "qa_checklist": [
+   "前期的视听语言是否足够严肃、具有电影大片感？",
+   "武装人员与反差主体同框时，构图是否凸显了双方的冲突感？",
+   "反转瞬间是否具有足够的视觉冲击力？"
+  ],
+  "pitfalls": [
+   "前期铺垫不够严肃，导致后面的反转缺乏反差感，像普通的儿童片。",
+   "AI生成时难以保持反差主体（如特定IP形象）的稳定，需要使用垫图或多次抽卡。",
+   "对峙时的构图不够居中或不对称，导致压迫感不足。"
+  ]
+ },
+ "uncertainties": [
+  "镜头6中积雪瞬间脱落露出冰淇淋车涂装的效果，由于AI视频模型难以精准控制这种逻辑性强的物理变化，可能使用了后期遮罩合成或特定的VFX特效。",
+  "视频原声无法听到，但反转喜剧极度依赖音效和音乐的配合（如音乐骤停），这是推测的重头戏。"
+ ]
+}

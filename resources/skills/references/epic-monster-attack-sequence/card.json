@@ -1,0 +1,179 @@
+{
+ "title": "巨兽攻击压迫感呈现",
+ "one_line": "通过极端尺度对比、大动态跟拍与前景遮挡，展现巨兽袭击的压迫感与史诗感。",
+ "format": {
+  "aspect": "2.33:1",
+  "duration_s": 8.81,
+  "shot_count": 5,
+  "pace": "紧凑，每分钟约34切，动作导向"
+ },
+ "hook": "巨龙眼睛的极特写，瞬间建立致命威胁与悬念。",
+ "structure": [
+  "威胁建立",
+  "全景展示",
+  "人类反应",
+  "近身掠过",
+  "致命攻击"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 3.57,
+   "end_s": 5.32,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "巨龙的眼睛微微转动，展现鳞片细节。",
+   "lighting": "暗调，高对比度，聚焦眼球反光",
+   "transition_in": "open",
+   "purpose": "建立巨兽的细节真实感与压迫性的凝视。",
+   "reconstruction_prompt": "Extreme close up of a dragon's eye, highly detailed reptilian scales, cinematic lighting, macro lens."
+  },
+  {
+   "idx": 2,
+   "start_s": 5.32,
+   "end_s": 8.15,
+   "shot_size": "EWS",
+   "angle": "overhead",
+   "camera_move": "tracking",
+   "subject_action": "巨龙在荒野上空快速飞行，地面留下巨大阴影。",
+   "lighting": "自然光，阴天",
+   "transition_in": "cut",
+   "purpose": "交代环境，并用极远景反衬巨兽的体型与速度。",
+   "reconstruction_prompt": "Overhead tracking shot, a massive dragon flying over a barren brown field, casting a shadow, cinematic wide shot."
+  },
+  {
+   "idx": 3,
+   "start_s": 8.15,
+   "end_s": 9.48,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "slight push in",
+   "subject_action": "穿着铠甲的骑士表情严肃/愤怒地注视前方。",
+   "lighting": "自然光，面部受光均匀",
+   "transition_in": "cut",
+   "purpose": "提供人类视角的反应，建立对立关系。",
+   "reconstruction_prompt": "Close up of a medieval knight in leather armor, determined expression, barren landscape background, overcast sky."
+  },
+  {
+   "idx": 4,
+   "start_s": 9.48,
+   "end_s": 10.37,
+   "shot_size": "MS",
+   "angle": "dutch",
+   "camera_move": "pan",
+   "subject_action": "巨龙的翅膀从镜头极近的前景扫过，背景是移动的骑士。",
+   "lighting": "自然光",
+   "transition_in": "cut",
+   "purpose": "利用失衡构图与前景遮挡，制造极强的空间挤压感和速度感。",
+   "reconstruction_prompt": "Dutch angle, tracking shot, a huge dragon wing sweeps past the camera in the extreme foreground, a medieval knight in the background, dynamic action."
+  },
+  {
+   "idx": 5,
+   "start_s": 10.37,
+   "end_s": 12.38,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "巨龙头部进入画幅，喷吐出巨大的火焰。",
+   "lighting": "阴天背景与极亮的橙色火焰形成强烈对比",
+   "transition_in": "cut",
+   "purpose": "作为序列的高潮，释放累积的张力。",
+   "reconstruction_prompt": "Medium close up, side profile of a dragon's head breathing a massive stream of orange fire across the frame, cinematic lighting."
+  }
+ ],
+ "style": {
+  "palette": "大地色系，棕色、灰色为主，高潮处有明亮的橙色",
+  "lighting": "阴天的漫反射自然光，伴随火焰的高光",
+  "lens_and_texture": "宽银幕电影质感，浅景深强化前景",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "低频轰鸣（特写）、风声与翅膀扑击声（全景）、紧张的管弦乐、龙啸与震耳欲聋的火焰喷射声（全为推测）。",
+ "techniques": [
+  {
+   "name": "极端尺度对切",
+   "how": "将极特写（眼睛/局部）与极远景（全身/环境）直接拼接，利用视觉落差放大巨物的体型压迫感。",
+   "evidence_shots": [
+    1,
+    2
+   ],
+   "transferable": true
+  },
+  {
+   "name": "前景遮挡与荷兰角",
+   "how": "倾斜画面打破平衡，同时让巨物的一部分（如翅膀、爪子）贴近镜头快速扫过前景，背景放置参照物（人类）。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Runway Gen-2",
+   "Pika"
+  ],
+  "pipeline": "先生成各景别的高质量关键帧，再使用视频模型进行图生视频，通过Prompt控制运镜（如overhead tracking, dutch angle），最后在剪辑软件中组合。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "设计巨兽与对抗者，确定环境设定。",
+  "分别生成：巨兽局部极特写、俯拍全景、对抗者反应特写。",
+  "生成一张带有前景遮挡（巨兽肢体）和背景对抗者的动态画面。",
+  "生成巨兽发动标志性攻击的侧面镜头。",
+  "按照“细节->全貌->反应->逼近->爆发”的节奏剪辑。"
+ ],
+ "skill_draft": {
+  "name": "epic-monster-attack-sequence",
+  "description": "生成一组带有史诗感和压迫感的巨兽攻击视频序列，通过极特写、全景、人类反应和动态前景遮挡构建张力。",
+  "when_to_use": [
+   "需要展现巨大体型压迫感的战斗画面",
+   "生成怪兽袭击人类的史诗感镜头"
+  ],
+  "inputs": [
+   "monster_type",
+   "human_character",
+   "environment",
+   "attack_action"
+  ],
+  "workflow": [
+   "生成{monster_type}局部的极特写镜头。",
+   "生成{monster_type}在{environment}中的俯拍全景跟踪镜头。",
+   "生成{human_character}的反应特写镜头。",
+   "生成倾斜镜头，{monster_type}的肢体快速掠过前景，背景为{human_character}。",
+   "生成{monster_type}发动{attack_action}的侧面爆发镜头。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "Eye ECU",
+    "template": "Extreme close up of a {monster_type}'s eye, highly detailed textures, cinematic lighting, macro lens."
+   },
+   {
+    "name": "Flight EWS",
+    "template": "Overhead tracking shot, a massive {monster_type} moving over {environment}, cinematic wide shot."
+   },
+   {
+    "name": "Foreground Pass",
+    "template": "Dutch angle, tracking shot, a huge part of {monster_type} sweeps past the camera in the extreme foreground, {human_character} in the background."
+   },
+   {
+    "name": "Attack",
+    "template": "Medium close up, side profile of {monster_type} doing {attack_action} across the frame, highly dynamic."
+   }
+  ],
+  "qa_checklist": [
+   "景别是否有极大反差（特写与全景交替）",
+   "是否包含明显的前景遮挡以体现速度与体型",
+   "是否包含被攻击者的反应镜头"
+  ],
+  "pitfalls": [
+   "AI生成前景遮挡时容易导致背景人物形变",
+   "怪兽的外观特征在五个镜头中可能不一致（需控制Seed或使用LoRA）"
+  ]
+ },
+ "uncertainties": [
+  "具体使用的视频生成模型",
+  "带有极强透视和前景遮挡的Shot 4是单纯靠Prompt生成的，还是借助了图片控制技术（如Depth Map）"
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "title": "科幻飞行器升空长镜头",
+ "one_line": "通过局部特写铺垫配合极速拉远的仰视长镜头，展现科幻载具升空并融入宏大场景的视觉奇观。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 8.42,
+  "shot_count": 6,
+  "pace": "快节奏，充满动感，约43剪/分钟"
+ },
+ "hook": "连续的机械细节特写（排气管、车门、引擎）快速建立科幻硬核感与期待。",
+ "structure": [
+  "细节铺垫",
+  "引擎点火",
+  "垂直起飞",
+  "极速拉远揭示宏大环境"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 3.8,
+   "end_s": 4.75,
+   "shot_size": "CU",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "展示跑车尾部排气管的机械细节。",
+   "lighting": "暗调，霓虹灯环境光反射",
+   "transition_in": "open",
+   "purpose": "建立机械质感，铺垫启动状态。",
+   "reconstruction_prompt": "Close up of futuristic sports car exhausts, metallic texture, blurred cyberpunk city background, neon reflections, cinematic lighting."
+  },
+  {
+   "idx": 2,
+   "start_s": 4.75,
+   "end_s": 5.75,
+   "shot_size": "MCU",
+   "angle": "low",
+   "camera_move": "static",
+   "subject_action": "跑车鸥翼门向上开启。",
+   "lighting": "暗调，背景霓虹灯散景",
+   "transition_in": "cut",
+   "purpose": "展示载具变形，推进启动序列。",
+   "reconstruction_prompt": "Futuristic sports car with gull-wing doors opening, cyberpunk city street at night, neon lights bokeh."
+  },
+  {
+   "idx": 3,
+   "start_s": 5.75,
+   "end_s": 6.92,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "车身内部的推进器亮起蓝色光芒。",
+   "lighting": "暗调，强烈的蓝色局部光源",
+   "transition_in": "cut",
+   "purpose": "点火暗示，将情绪推向起飞高潮。",
+   "reconstruction_prompt": "Close up of a jet engine thruster inside a futuristic car glowing bright blue, mechanical details, sci-fi lighting."
+  },
+  {
+   "idx": 4,
+   "start_s": 6.92,
+   "end_s": 11.22,
+   "shot_size": "WS",
+   "angle": "low",
+   "camera_move": "pull out, tilt",
+   "subject_action": "跑车喷射烟雾垂直起飞，镜头极速后退并上仰，跑车飞向一轮巨大明月。",
+   "lighting": "夜景，强烈的底部喷射光与巨大的冷色月光",
+   "transition_in": "cut",
+   "purpose": "展现起飞全貌与城市尺度，形成强烈视觉冲击。",
+   "reconstruction_prompt": "Low angle wide shot, silver futuristic car taking off vertically on wet city street, smoke billowing. Camera rapidly pulls back and tilts up to reveal massive cyberpunk city skyline and giant full moon. Car flies towards moon."
+  },
+  {
+   "idx": 5,
+   "start_s": 11.22,
+   "end_s": 11.75,
+   "shot_size": "EWS",
+   "angle": "high",
+   "camera_move": "pull out",
+   "subject_action": "在楼宇峡谷中极速后退，跑车在巨大的月亮前变成一个小点。",
+   "lighting": "夜景，冷色调",
+   "transition_in": "cut",
+   "purpose": "进一步夸张拉远速度，强化空间深邃感。",
+   "reconstruction_prompt": "Extreme wide shot, flying backwards fast through futuristic city street canyon at night, a flying car ascending towards a giant glowing moon."
+  },
+  {
+   "idx": 6,
+   "start_s": 11.75,
+   "end_s": 12.22,
+   "shot_size": "EWS",
+   "angle": "high",
+   "camera_move": "pull out",
+   "subject_action": "更广阔的城市全景，镜头继续后退。",
+   "lighting": "夜景，冷色调",
+   "transition_in": "cut",
+   "purpose": "完成尺度揭示，视觉收尾。",
+   "reconstruction_prompt": "Extreme wide shot, massive cyberpunk city skyline at night, flying backwards rapidly, a small flying car heading towards a giant full moon."
+  }
+ ],
+ "style": {
+  "palette": "冷峻的赛博朋克色调：黑、银灰为主，辅以高饱和的霓虹蓝、红。",
+  "lighting": "高对比度夜景，局部强光源（引擎光、月光）。",
+  "lens_and_texture": "极强的运动模糊与大光圈散景，CG质感。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "沉重的机械运作声，引擎充能的低频蜂鸣，随后是巨大的喷气轰鸣声与极速气流声。可能配有史诗感的电子交响乐。",
+ "techniques": [
+  {
+   "name": "极速拉远仰视长镜头",
+   "how": "在AI视频生成工具中，使用强烈的'Zoom Out'与'Tilt Up'运镜参数。提示词需包含前景主体（升空）与宏大背景（巨月/巨构），通过拉远将视觉焦点从主体转移到场景尺度。",
+   "evidence_shots": [
+    4,
+    5,
+    6
+   ],
+   "transferable": true
+  },
+  {
+   "name": "启动细节蒙太奇",
+   "how": "在展现高潮大动作前，生成3-4个局部特写（如齿轮、指示灯、排气管）。保持机位固定，仅让局部发生动作或光影变化，然后快速剪辑在一起。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Seedance"
+  ],
+  "pipeline": "Midjourney生成不同景别与阶段的车辆静帧 -> 导入Seedance (或类似高动态视频模型如Runway/Kling) 添加强烈运镜与动作 -> 剪辑软件中进行快剪拼接。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "构思一个具有变形或升空能力的载具及一个巨型背景物体（如飞船与黑洞，机甲与母舰）。",
+  "生成3张静帧：载具外部特写、载具活动部件特写、能量源点亮特写。",
+  "生成1张起飞初始状态的广角静帧。",
+  "使用视频模型将特写静帧转为微动视频。",
+  "使用视频模型对广角静帧应用强烈的拉远（Zoom Out）和上仰（Tilt Up）运镜，生成长镜头。",
+  "在剪辑软件中，按0.5-1秒的时长快速拼接特写镜头，最后接上长镜头高潮。"
+ ],
+ "skill_draft": {
+  "name": "sci-fi-vertical-takeoff",
+  "description": "生成一段包含机械启动细节特写，并以极速拉远的仰视长镜头展现载具垂直升空融入宏大背景的视觉奇观序列。",
+  "when_to_use": [
+   "用户需要展现科幻载具起飞",
+   "需要体现从小尺度到巨大尺度的强烈空间对比",
+   "制作赛博朋克或太空歌剧风格的预告片"
+  ],
+  "inputs": [
+   "载具描述 (例如：银色悬浮跑车)",
+   "宏大背景描述 (例如：赛博朋克城市与巨大满月)"
+  ],
+  "workflow": [
+   "使用图像模型生成载具的三个局部特写静帧（排气、舱门、引擎发光）。",
+   "生成一张仰视视角的载具起飞广角静帧，背景包含{宏大背景描述}。",
+   "使用视频模型，将特写静帧生成无明显镜头运动的微动视频。",
+   "使用视频模型，对广角静帧施加强烈的'拉远(Zoom Out)'与'上仰(Tilt Up)'参数，生成载具升空的长镜头。",
+   "按顺序剪辑：连续快剪三个特写镜头，最后接入拉远长镜头。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "detail_shot",
+    "template": "Extreme close up of {载具描述}, mechanical details activating, glowing lights, cinematic sci-fi lighting, blurred background."
+   },
+   {
+    "name": "takeoff_long_shot",
+    "template": "Low angle wide shot, {载具描述} taking off vertically. Camera rapidly pulls back and tilts up to reveal {宏大背景描述}. Epic sense of scale, cinematic lighting."
+   }
+  ],
+  "qa_checklist": [
+   "是否包含至少两个局部细节的特写铺垫？",
+   "主镜头是否实现了明显的向后拉远和向上仰视的运动？",
+   "最终画面是否呈现了主体与巨大背景的强烈比例对比？"
+  ],
+  "pitfalls": [
+   "拉远速度太慢，导致缺乏视觉冲击力。",
+   "背景不够宏大，拉远后画面显得空洞。"
+  ]
+ },
+ "uncertainties": [
+  "原视频是否包含隐藏的多次生成拼接以延长拉远镜头（Shot 4, 5, 6可能是同一次生成的不同片段，也可能是多次Seedance生成接力）。",
+  "音频设计细节未知。"
+ ]
+}

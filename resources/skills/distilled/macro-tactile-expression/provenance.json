@@ -1,0 +1,52 @@
+{
+ "schema": "sslab.provenance/1",
+ "name": "macro-tactile-expression",
+ "version": 1,
+ "distilled_at": "2026-12-06T15:20:58.704Z",
+ "model": "gemini-3.1-pro-preview",
+ "sources": [
+  {
+   "title": "产品质感微距到全景揭示",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "微距生长的连续时序延长",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "拟人动物史诗冒险：疑虑→利落动作→力量悬殊的受击反馈",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "毛毡微距触感叙事：一条拉镜把科学名词变成身体感觉",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "怀旧物件形变蒙太奇",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "毛毡微缩平行世界：材质统一＋前景幕布的奇观短片",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "数码发布会式宠物微距",
+   "post_url": null,
+   "rating": null
+  },
+  {
+   "title": "虚实结合：微缩奇幻生物与现实交互",
+   "post_url": null,
+   "rating": null
+  }
+ ],
+ "files": [
+  "SKILL.md"
+ ]
+}

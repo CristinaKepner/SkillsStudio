@@ -1,0 +1,157 @@
+{
+ "title": "AI 赛车张力混剪技法",
+ "one_line": "通过高反差局部特写与多机位快速跳切，展现机械质感与速度张力。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 9.72,
+  "shot_count": 4,
+  "pace": "快速跳切，紧凑有力 (22.3 cuts/min)"
+ },
+ "hook": "赛车后轮局部特写配合暗调光影，瞬间拉满机械竞技的力量感。",
+ "structure": [
+  "局部特写铺垫",
+  "侧面结构展现",
+  "尾部细节强化",
+  "对称推镜收尾"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 3.73,
+   "end_s": 5.47,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "pull out",
+   "subject_action": "赛车右后轮及侧翼在暗光下展现金属反光。",
+   "lighting": "高反差棚拍光，暗调背景",
+   "transition_in": "open",
+   "purpose": "建立机械质感基调，引起好奇。",
+   "reconstruction_prompt": "Close-up of the rear right wheel and side pods of a futuristic racing car, dark studio background, high contrast lighting, cinematic reflections, pulling out slightly."
+  },
+  {
+   "idx": 2,
+   "start_s": 5.47,
+   "end_s": 8.53,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "pan right",
+   "subject_action": "镜头沿赛车侧面平移，展示车身线条与赞助商涂装。",
+   "lighting": "冷调侧逆光，强调车身轮廓",
+   "transition_in": "cut",
+   "purpose": "展示车身整体流线型设计与竞技属性。",
+   "reconstruction_prompt": "Medium shot, side profile of a sleek racing car, prominent sponsor logos, dramatic studio lighting emphasizing aerodynamic curves, panning right."
+  },
+  {
+   "idx": 3,
+   "start_s": 8.53,
+   "end_s": 10.28,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "赛车左后轮与尾翼特写，背景呈暗色调。",
+   "lighting": "强烈的顶光与侧光",
+   "transition_in": "cut",
+   "purpose": "再次回归局部，强化速度与力量的视觉符号。",
+   "reconstruction_prompt": "Close-up of the rear wing and left rear tire of a racing car, dark moody background, metallic textures, high resolution, dramatic lighting."
+  },
+  {
+   "idx": 4,
+   "start_s": 10.28,
+   "end_s": 13.45,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "正后方对称视角，镜头缓缓向排气管与尾翼推进。",
+   "lighting": "顶部聚光灯，勾勒对称轮廓",
+   "transition_in": "cut",
+   "purpose": "以极具压迫感和秩序感的对称构图强势收尾。",
+   "reconstruction_prompt": "Symmetrical close up from directly behind a racing car, focusing on the rear wing and exhaust, dark studio environment with dramatic overhead lighting, pushing in."
+  }
+ ],
+ "style": {
+  "palette": "黑、白、银灰为主，极简冷峻",
+  "lighting": "高反差棚拍光 (High Contrast Studio Lighting)，冷调侧逆光",
+  "lens_and_texture": "锐利清晰，极度强调金属与碳纤维的材质反光",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "无音频。推测适合搭配引擎轰鸣音效、轮胎摩擦声及快节奏电子/摇滚重低音BGM。",
+ "techniques": [
+  {
+   "name": "高反差局部跳切",
+   "how": "不展示主体全貌，而是生成多个不同部位的特写（如车轮、尾翼），通过硬切组合，营造神秘感和紧张感。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  },
+  {
+   "name": "对称式推镜收尾",
+   "how": "在视频结尾使用完全对称的构图（通常是正后方或正前方），配合缓慢推镜头，形成强烈的视觉压迫与收尾仪式感。",
+   "evidence_shots": [
+    4
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney",
+   "Seedance"
+  ],
+  "pipeline": "大概率用 Midjourney 生成高质量的局部特写静帧，然后导入 Seedance 等图生视频工具添加平移、推拉等轻度运镜，最后在剪辑软件中硬切拼接。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定具有硬核质感的主体（如机甲、跑车、高端数码产品）。",
+  "使用 AI 绘画工具生成 3-4 张局部特写图，提示词需包含 dark studio background, high contrast lighting。",
+  "生成一张完美的正面对称或正背面对称图用于收尾。",
+  "使用 AI 视频工具将这些图片转为带有 pan 或 push in 运镜的视频素材。",
+  "在剪辑软件中将素材拼接，每个镜头时长控制在 1.5 到 3 秒之间，使用硬切转场。"
+ ],
+ "skill_draft": {
+  "name": "dynamic-mechanical-showcase",
+  "description": "生成高反差光影的局部特写视频，通过多机位跳切展现机械张力。适用于汽车、数码产品等硬核题材的展示。",
+  "when_to_use": [
+   "展示产品材质细节",
+   "制作具有力量感的产品混剪",
+   "表现机械或科技质感"
+  ],
+  "inputs": [
+   "展示主体 (Subject)",
+   "主要颜色 (Main Colors)"
+  ],
+  "workflow": [
+   "构思主体的 3-4 个不同局部特写视角（如侧面、尾部、齿轮）。",
+   "使用高反差棚拍光的提示词生成这些局部的视频，带有平移或推拉运镜。",
+   "生成一个完美的正面对称或正后方对称的推镜视频作为收尾。",
+   "将素材按“局部特写 -> 侧面展现 -> 局部特写 -> 对称收尾”的逻辑剪辑，每镜 2-3 秒。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "detail_pan",
+    "template": "Close-up of the {detail_part} of a {subject}, {main_colors} color palette, dark studio background, high contrast lighting, cinematic reflections, photorealistic, slow pan."
+   },
+   {
+    "name": "symmetrical_push_in",
+    "template": "Symmetrical close-up from directly behind a {subject}, focusing on the {rear_detail}, {main_colors} color palette, dark studio environment with dramatic overhead lighting, pushing in."
+   }
+  ],
+  "qa_checklist": [
+   "视频是否有高反差的暗调光影？",
+   "是否包含至少 3 个不同的局部特写跳切？",
+   "最后一个镜头是否为绝对对称构图的推镜头？"
+  ],
+  "pitfalls": [
+   "环境光过亮导致丧失神秘感和力量感。",
+   "全程只用全景展示，缺乏局部特写带来的视觉冲击力。",
+   "镜头运动过快导致材质细节模糊不清。"
+  ]
+ },
+ "uncertainties": [
+  "源视频生成前是否使用了特定的垫图或参考图",
+  "具体的 Seedance 运镜控制参数",
+  "原本计划搭配的 BGM 风格"
+ ]
+}

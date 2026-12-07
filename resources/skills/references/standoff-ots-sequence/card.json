@@ -1,0 +1,145 @@
+{
+ "title": "正反打与过肩镜头对峙解析",
+ "one_line": "通过正反打镜头建立冲突，并用过肩视角连接双方完成动作闭环。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 10.08,
+  "shot_count": 3,
+  "pace": "平稳且克制，约12剪辑/分钟"
+ },
+ "hook": "全副武装的特警举枪直视镜头，立刻确立高压紧张感。",
+ "structure": [
+  "确立主角威胁 (Establish protagonist)",
+  "展示反派目标 (Show antagonist/threat)",
+  "过肩视角收尾 (OTS spatial resolution)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 3.21,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "特警持步枪瞄准前方，身体轻微晃动。",
+   "lighting": "明亮的自然日光，对比度高",
+   "transition_in": "open",
+   "purpose": "展示主角状态，建立对立情绪。",
+   "reconstruction_prompt": "Cinematic medium shot of {protagonist} aiming a weapon towards the camera, {setting}, harsh daylight, realistic, 35mm lens."
+  },
+  {
+   "idx": 2,
+   "start_s": 3.21,
+   "end_s": 6.38,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "push in",
+   "subject_action": "劫持者勒住人质大喊，人质表情痛苦。",
+   "lighting": "明亮的自然日光，硬阴影",
+   "transition_in": "cut",
+   "purpose": "展示反派与危机场面，构成正反打。",
+   "reconstruction_prompt": "Cinematic medium close-up of {antagonist} aggressively holding a hostage, looking intensely forward, {setting}, harsh daylight, realistic."
+  },
+  {
+   "idx": 3,
+   "start_s": 6.38,
+   "end_s": 10.08,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "左前景为特警开枪背影，远处的劫持者向后倒地，人质呆立。",
+   "lighting": "明亮的自然日光，全局一致",
+   "transition_in": "cut",
+   "purpose": "将双方置于同一空间，完成冲突解决与叙事闭环。",
+   "reconstruction_prompt": "Over the shoulder shot, back of {protagonist} with weapon in foreground out of focus, {antagonist} in the background, {setting}, daylight. Motion: the {antagonist} falls backwards to the ground."
+  }
+ ],
+ "style": {
+  "palette": "低饱和度，灰黄色的废土环境与黑色战术装备",
+  "lighting": "强烈的自然顶光，模拟正午阳光",
+  "lens_and_texture": "中长焦镜头压缩空间感，背景浅景深，清晰的电影质感",
+  "graphics_and_text": "右下角极淡的AI水印"
+ },
+ "sound_guess": "推测有低频紧张氛围音、风声、男人的喊叫声以及最后的消音枪声。",
+ "techniques": [
+  {
+   "name": "过肩镜头建立空间联系 (OTS Spatial Connection)",
+   "how": "用两个独立的主体镜头（正反打）铺垫情绪后，在第三个镜头使用过肩视角（主角在前景，目标在背景），让原本割裂的两个元素在一个画面中产生互动与结果。",
+   "evidence_shots": [
+    1,
+    2,
+    3
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney (生成高质量角色与构图底图)",
+   "Runway Gen-2 / Luma (图生视频及局部动作控制)"
+  ],
+  "pipeline": "先用 Midjourney 分别生成正打、反打和过肩三个关键帧图像，确保服装环境一致；导入视频模型让劫持者产生倒下动作；最后在剪辑软件中组接。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定对立的双方（如警察/歹徒、猎人/猎物）。",
+  "生成主角正视前方瞄准/准备攻击的中景图像并转视频。",
+  "生成反派在相同光影下挑衅或挣扎的特写图像并转视频。",
+  "生成过肩视角的远景图：前景为主角背影，背景为反派。",
+  "使用视频生成工具对过肩图添加动作（如反派倒地或爆炸）。",
+  "按 正打 -> 反打 -> 过肩(动作结果) 顺序剪辑。"
+ ],
+ "skill_draft": {
+  "name": "standoff-ots-sequence",
+  "description": "创建一个3镜头对峙序列。先用正反打确立对立双方，再用过肩镜头(OTS)在同一空间内连接两者并展现冲突结果。适用于战斗、对决或解救场景。",
+  "when_to_use": [
+   "我想做一个警察开枪击毙歹徒的视频",
+   "生成一个两人对峙然后其中一人倒下的场景",
+   "做一个经典的西部决斗正反打结合动作闭环"
+  ],
+  "inputs": [
+   "protagonist (主角描述)",
+   "antagonist (反派/目标描述)",
+   "setting (环境与光影)",
+   "resolution_action (结局动作，如倒下)"
+  ],
+  "workflow": [
+   "调用生图工具生成Shot 1: {protagonist} 面向镜头瞄准的中景。",
+   "调用生图工具生成Shot 2: {antagonist} 处于对立状态的中特写，环境为 {setting}。",
+   "调用生图工具生成Shot 3: 过肩镜头，前景为 {protagonist} 背影，背景为 {antagonist}。",
+   "将三张图分别转换为视频。Shot 3 附加文本提示词使其执行 {resolution_action}。",
+   "按照 Shot 1 -> Shot 2 -> Shot 3 顺序生成最终视频序列。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "Shot 1 (Protagonist)",
+    "template": "Cinematic medium shot of {protagonist} aiming firmly towards the camera, {setting}, harsh daylight, realistic, 35mm lens --ar 16:9"
+   },
+   {
+    "name": "Shot 2 (Antagonist)",
+    "template": "Cinematic medium close-up of {antagonist} looking aggressively forward, {setting}, harsh daylight, realistic --ar 16:9"
+   },
+   {
+    "name": "Shot 3 (Over The Shoulder)",
+    "template": "Over the shoulder cinematic shot, the back of {protagonist} is in the blurred foreground, focusing on {antagonist} standing in the background distance, {setting}, daylight --ar 16:9"
+   },
+   {
+    "name": "Shot 3 Video Prompt",
+    "template": "The person in the background {resolution_action}, realistic physics."
+   }
+  ],
+  "qa_checklist": [
+   "前两镜是否清晰建立了视线与敌对关系？",
+   "第三镜的空间关系和角色外观是否与前两镜一致？",
+   "结局动作是否在物理上合理且被清晰展示？"
+  ],
+  "pitfalls": [
+   "过肩镜头的前景太大遮挡了背景事件，或太小失去了视角压迫感。",
+   "三个镜头的灯光方向不一致导致空间感割裂。"
+  ]
+ },
+ "uncertainties": [
+  "完全没有音频，无法确定真实的音效工作流。",
+  "镜头3中人物倒地的动作有少数AI形变，无法确定是使用的笔刷控制还是纯Prompt引导。"
+ ]
+}

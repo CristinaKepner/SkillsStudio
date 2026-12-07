@@ -1,0 +1,182 @@
+{
+ "title": "多景别时尚穿搭大片",
+ "one_line": "通过全景、摇镜和局部特写的景别组合，全方位立体展示人物穿搭的时尚混剪。",
+ "format": {
+  "aspect": "3:4",
+  "duration_s": 10.08,
+  "shot_count": 6,
+  "pace": "中等节奏，约30剪辑/分钟"
+ },
+ "hook": "开场直接释出极具视觉冲击力的报纸印花裙全貌，定下高冷时尚基调。",
+ "structure": [
+  "全景引入",
+  "摇镜细节",
+  "半身展示",
+  "配饰特写",
+  "面部特写",
+  "全景收尾"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 0.92,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "slow push in",
+   "subject_action": "人物摆出时尚姿势，双手轻触头发。",
+   "lighting": "柔和影棚光",
+   "transition_in": "open",
+   "purpose": "展示整体穿搭与人物气质。",
+   "reconstruction_prompt": "Full body shot, beautiful woman with dark bangs, black sunglasses, strapless newspaper print mini dress, black fur coat on arm, grey background, studio lighting"
+  },
+  {
+   "idx": 2,
+   "start_s": 0.92,
+   "end_s": 5,
+   "shot_size": "CU",
+   "angle": "eye level",
+   "camera_move": "tilt up",
+   "subject_action": "镜头从黑色高跟鞋缓慢上摇至大腿和裙装躯干。",
+   "lighting": "柔和影棚光",
+   "transition_in": "cut",
+   "purpose": "动态展示服装下半身细节与腿部线条。",
+   "reconstruction_prompt": "Close up on legs wearing black high heels, tilting up to woman in newspaper print mini dress, grey background, studio lighting"
+  },
+  {
+   "idx": 3,
+   "start_s": 5,
+   "end_s": 7,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物轻微晃动，皮草略微下滑。",
+   "lighting": "柔和影棚光",
+   "transition_in": "cut",
+   "purpose": "展示服装的上身穿着效果及动态垂坠感。",
+   "reconstruction_prompt": "Medium shot, beautiful woman with dark bangs, black sunglasses, newspaper print mini dress, black fur coat on arm, grey background"
+  },
+  {
+   "idx": 4,
+   "start_s": 7,
+   "end_s": 7.96,
+   "shot_size": "CU",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "佩戴粗银链手环的手轻搭在黑色皮草上。",
+   "lighting": "柔和影棚光",
+   "transition_in": "cut",
+   "purpose": "切分视觉，突出首饰与材质纹理。",
+   "reconstruction_prompt": "Close up, woman's hand wearing a chunky silver chain bracelet, resting on luxurious black fur, grey background"
+  },
+  {
+   "idx": 5,
+   "start_s": 7.96,
+   "end_s": 8.88,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物直视镜头，面部微动。",
+   "lighting": "柔和影棚光",
+   "transition_in": "cut",
+   "purpose": "拉近观众距离，展现面部妆造与墨镜细节。",
+   "reconstruction_prompt": "Medium close up, portrait of beautiful woman with dark bangs, black sunglasses, newspaper print dress, grey background"
+  },
+  {
+   "idx": 6,
+   "start_s": 8.88,
+   "end_s": 10.08,
+   "shot_size": "WS",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "人物双臂自然下垂，定格新姿势。",
+   "lighting": "柔和影棚光",
+   "transition_in": "cut",
+   "purpose": "首尾呼应，完整收尾。",
+   "reconstruction_prompt": "Full body shot, beautiful woman with dark bangs, black sunglasses, newspaper print mini dress, black fur coat on arm, grey background, fashion pose"
+  }
+ ],
+ "style": {
+  "palette": "黑白灰为主，点缀自然肤色。",
+  "lighting": "均匀柔和的棚拍打光。",
+  "lens_and_texture": "高解析度，时尚摄影质感。",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "推测原视频配有节奏感强的秀场电子乐或Lofi节拍，无环境音。",
+ "techniques": [
+  {
+   "name": "多景别穿插剪辑",
+   "how": "围绕同一穿搭，分别生成全景、半身、面部特写和配饰特写，在剪辑中交替使用，避免视觉疲劳。",
+   "evidence_shots": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "transferable": true
+  },
+  {
+   "name": "纵向摇镜展示",
+   "how": "生成一张全身或长画幅图像，在视频模型中输入“camera tilts up”指令，从脚部缓慢上摇至上半身。",
+   "evidence_shots": [
+    2
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney v6",
+   "Kling / Runway Gen-3"
+  ],
+  "pipeline": "先用 Midjourney 生成风格统一的多景别关键帧图像，再导入图生视频大模型进行动态化，最后在剪辑软件中组合。",
+  "confidence": "high"
+ },
+ "reproduction_plan": [
+  "确定人物、服装及配饰的英文描述词组合。",
+  "使用 Midjourney 分别生成：全景、半身、脸部特写、手部/配饰特写的组图。",
+  "挑选一致性高的图像，导入视频生成工具，针对局部特写使用静止或微动提示词，针对全身图使用“tilt up”运镜。",
+  "按“全景-局部-半身-特写-全景”的逻辑在剪辑软件中拼接。"
+ ],
+ "skill_draft": {
+  "name": "fashion-editorial-showcase",
+  "description": "适用于服装展示、虚拟模特或时尚混剪。通过全景、摇镜、半身和细节特写的组合，全方位立体呈现穿搭质感。",
+  "when_to_use": [
+   "需要展示整套服装搭配",
+   "制作虚拟模特大片",
+   "电商服装视频化"
+  ],
+  "inputs": [
+   "人物外貌 (Character description)",
+   "服装款式 (Outfit details)",
+   "核心配饰 (Accessories)",
+   "背景风格 (Background)"
+  ],
+  "workflow": [
+   "组合提示词：融合人物、服装与配饰特征。",
+   "生成关键帧：分别生成全身、半身、面部、手部特写的高清图像。",
+   "视频化：对全身图应用摇镜运镜，特写图保持微动。",
+   "剪辑：按远-近-特-远的景别逻辑拼接。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "多景别图像生成",
+    "template": "{Shot_size}, beautiful woman, {Character_description}, wearing {Outfit_details}, {Accessories}, {Background}, fashion editorial photography, studio lighting, 8k"
+   }
+  ],
+  "qa_checklist": [
+   "各镜头间的人物特征与服装印花是否保持基本一致",
+   "是否包含了至少一个细节特写镜头",
+   "摇镜头是否平滑且聚焦于服装"
+  ],
+  "pitfalls": [
+   "AI生成不同景别时容易导致服装细节（如印花字母）发生改变",
+   "手部特写易出现结构崩坏"
+  ]
+ },
+ "uncertainties": [
+  "具体的图生视频模型（Kling/Gen-3等均可实现）",
+  "原始配乐风格",
+  "是否使用ControlNet辅助保持服装印花的一致性"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "camera_motions": [
+  "continuous one-take",
+  "smoothly pushes in",
+  "slowly pulls back out",
+  "continuous forward push",
+  "pan right continuously"
+ ],
+ "transition_triggers": [
+  "brushes past the shoulder briefly occluding the frame",
+  "seamlessly morphs into",
+  "bright lens flare covering the screen",
+  "turns head to reveal the background"
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "title": "鲁布·戈德堡式趣味咖啡制作蒙太奇",
+ "one_line": "通过皮克斯风格的3D动画和夸张的鲁布·戈德堡机械联动，结合快节奏特写蒙太奇，展现极具趣味性的咖啡制作过程。",
+ "format": {
+  "aspect": "16:9",
+  "duration_s": 8.65,
+  "shot_count": 7,
+  "pace": "快节奏，逐渐加速的特写蒙太奇，约48次剪辑/分钟"
+ },
+ "hook": "职场女性将公文包甩在吧台，引出咖啡师夸张的手势互动，迅速建立起喜剧动画的氛围。",
+ "structure": [
+  "开场设定 (Setup)",
+  "夸张互动 (Interaction)",
+  "趣味机械联动 (Rube Goldberg sequence)",
+  "高燃特写蒙太奇 (Process montage)",
+  "成品展示 (Payoff)"
+ ],
+ "shots": [
+  {
+   "idx": 1,
+   "start_s": 0,
+   "end_s": 1.23,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "slight push in",
+   "subject_action": "穿着职业装的女士走到吧台前，将黑色的公文包重重地放在木制桌面上。",
+   "lighting": "温暖的阳光从背景窗户透出，逆光勾勒人物边缘",
+   "transition_in": "open",
+   "purpose": "交代故事发生的场景、人物及其急切的情绪状态。",
+   "reconstruction_prompt": "3D animated movie style, a female character in a business suit puts her briefcase on a wooden counter in a warm, brick-walled coffee shop, sunlight streaming through the window."
+  },
+  {
+   "idx": 2,
+   "start_s": 1.23,
+   "end_s": 1.73,
+   "shot_size": "MCU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "戴着帽子、鼻子夸张的咖啡师单手叉腰，另一只手指着顾客并热情地说着什么，顾客则显得有些疲惫。",
+   "lighting": "柔和的室内暖光，突出3D人物的面部立体感",
+   "transition_in": "cut",
+   "purpose": "展示角色互动，定调轻松幽默的动画喜剧风格。",
+   "reconstruction_prompt": "3D animated movie style, a stylized male barista with a cap and prominent nose gestures and talks enthusiastically to a tired female customer in a coffee shop."
+  },
+  {
+   "idx": 3,
+   "start_s": 1.73,
+   "end_s": 3.95,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "slight pan",
+   "subject_action": "由线绳、勺子和咖啡杯组成的鲁布·戈德堡机关正在运转，杯子在空中晃动并相互碰撞。",
+   "lighting": "暖黄色室内光，砖墙背景有适度阴影",
+   "transition_in": "cut",
+   "purpose": "引入超现实的趣味元素，打破常规制作流程的枯燥感。",
+   "reconstruction_prompt": "3D animated movie style, a Rube Goldberg mechanism featuring ceramic coffee cups swinging and interacting with a string and a spoon against a brick wall background."
+  },
+  {
+   "idx": 4,
+   "start_s": 3.95,
+   "end_s": 6.03,
+   "shot_size": "MS",
+   "angle": "eye level",
+   "camera_move": "pan",
+   "subject_action": "一辆喷着热气的玩具小火车拉着一盒牛奶在吧台上行驶，背景中咖啡师正在熟练且夸张地操作咖啡机。",
+   "lighting": "明亮的重点照明打在前方的玩具火车上，背景呈现大景深虚化",
+   "transition_in": "cut",
+   "purpose": "进一步强化童话与趣味感，同时用玩具替代常规物料运输，增加视觉奇观。",
+   "reconstruction_prompt": "3D animated movie style, a vintage toy train carrying a milk carton chugs along a wooden coffee shop counter, a busy barista working dynamically in the blurred background."
+  },
+  {
+   "idx": 5,
+   "start_s": 6.03,
+   "end_s": 6.7,
+   "shot_size": "ECU",
+   "angle": "eye level",
+   "camera_move": "static",
+   "subject_action": "研磨好的咖啡粉如瀑布般精准地落入金属手柄的滤盖中。",
+   "lighting": "对比度较强的局部聚光，突出咖啡粉的细腻质感",
+   "transition_in": "cut",
+   "purpose": "进入快节奏的工序特写，展现专业度与工艺细节。",
+   "reconstruction_prompt": "3D animated movie style, extreme close-up, dark ground coffee pouring down into a metal espresso machine portafilter."
+  },
+  {
+   "idx": 6,
+   "start_s": 6.7,
+   "end_s": 7.23,
+   "shot_size": "ECU",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "浓郁的意式浓缩咖啡液从咖啡机双嘴中流出，注入下方的白色陶瓷杯中。",
+   "lighting": "反光强烈的硬光，强调咖啡油脂的亮泽感",
+   "transition_in": "cut",
+   "purpose": "接续上一镜头的动作，加速视觉节奏，带来感官刺激。",
+   "reconstruction_prompt": "3D animated movie style, extreme close-up, rich espresso liquid extracting from an espresso machine spout into a thick white ceramic cup."
+  },
+  {
+   "idx": 7,
+   "start_s": 7.23,
+   "end_s": 8.65,
+   "shot_size": "CU",
+   "angle": "high",
+   "camera_move": "static",
+   "subject_action": "咖啡师手持拉花缸，将绵密的奶泡注入咖啡中，绘制出精美的拉花图案。",
+   "lighting": "柔和且明亮的顶光，均匀照亮杯中拉花",
+   "transition_in": "cut",
+   "purpose": "作为整个复杂过程的完美收尾（Payoff），给予观众视觉满足感。",
+   "reconstruction_prompt": "3D animated movie style, close-up, a metal pitcher pouring steamed milk to create perfect intricate latte art in an espresso cup on a wooden counter."
+  }
+ ],
+ "style": {
+  "palette": "暖色调复古风格（木头棕、砖红、暖黄光、制服蓝与围裙绿作为点缀）",
+  "lighting": "温暖的侧逆光和柔和的室内环境光，强调3D材质的体积感和电影氛围感",
+  "lens_and_texture": "高质量3D渲染质感（类似皮克斯/迪士尼动画），较浅的景深以突出主体细节，画面清晰且带有微弱的体积光效果",
+  "graphics_and_text": "none"
+ },
+ "sound_guess": "推测使用了快节奏的复古爵士乐或轻喜剧管弦乐，配合丰富的拟音（Foley）：如公文包砸桌子的闷响、夸张的卡通角色弹跳音效、齿轮和绳索运转声、玩具火车的鸣笛声，以及咖啡机萃取和倒奶泡的ASMR音效。",
+ "techniques": [
+  {
+   "name": "鲁布·戈德堡式过程替代 (Rube Goldberg Replacement)",
+   "how": "将常规制作步骤中枯燥的部分（如拿取原料）替换为不合常理但充满趣味的机械联动或玩具（如小火车运牛奶、秋千传杯子），通过超现实设定吸引眼球。",
+   "evidence_shots": [
+    3,
+    4
+   ],
+   "transferable": true
+  },
+  {
+   "name": "由宏观到极微观的节奏压缩 (Macro to Micro Pacing)",
+   "how": "前半段使用中景和近景展现人物互动与环境机关，后半段突然切入一系列极特写（ECU）展示核心工艺，同时加快剪辑频率，形成张弛有度的视觉节奏。",
+   "evidence_shots": [
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "transferable": true
+  }
+ ],
+ "tool_guess": {
+  "models": [
+   "Midjourney v6",
+   "Kling",
+   "Runway Gen-2"
+  ],
+  "pipeline": "极大概率是先使用 Midjourney (Niji 6或v6) 生成风格高度一致的皮克斯风3D动画关键帧，然后导入 Kling 或 Runway 进行图生视频，最后在剪辑软件（如CapCut/Premiere）中根据音乐节奏紧凑拼接。",
+  "confidence": "medium"
+ },
+ "reproduction_plan": [
+  "确定题材：选择一个有具体工艺步骤的题材（如制作汉堡、调配魔法药水、包装礼物）。",
+  "设计趣味机关：构思1-2个能够替代常规动作的玩具或联动装置（如多米诺骨牌、弹弓、发条玩具）。",
+  "生成关键帧：使用 AI 图像工具以统一的 '3D animated movie style' 提示词生成人物起幅、机关运转中景以及2-3张极特写的工艺细节图。",
+  "图生视频：将图像导入 AI 视频生成工具，添加局部动态提示（如'粉末落下'、'液体倾倒'），确保动态自然且符合物理直觉。",
+  "剪辑与配乐：将片段按 '人物互动 -> 趣味机关 -> 快速特写连剪' 的结构排列，配上欢快的喜剧音乐并卡点剪辑。"
+ ],
+ "skill_draft": {
+  "name": "rube-goldberg-process-montage",
+  "description": "生成一段皮克斯3D动画风格的快节奏制作过程，结合鲁布·戈德堡式的趣味机械联动与极特写蒙太奇，适用于美食、手工艺或带有繁琐工序题材的趣味化展现。",
+  "when_to_use": [
+   "想展示制作过程但不想拍成枯燥流水账时",
+   "需要制作带有美式3D动画质感的高质量创意视频时",
+   "想用夸张幽默的手法表现工艺细节和品质时"
+  ],
+  "inputs": [
+   "setting (故事发生的场景，如魔法实验室、复古汉堡店)",
+   "characters (互动的角色描述)",
+   "product (最终要完成的成品)",
+   "whimsical_elements (用于替代常规步骤的趣味机械或玩具元素)"
+  ],
+  "workflow": [
+   "步骤1：生成角色互动的起幅镜头，交代 {setting} 和 {characters}，奠定轻松基调。",
+   "步骤2：生成中景镜头，展示 {whimsical_elements} 正在以一种夸张、复杂但有趣的方式传递制作 {product} 所需的原料。",
+   "步骤3：生成一系列 {product} 核心工艺的极特写（ECU）镜头，展现材质的物理变化（如粉末掉落、液体飞溅、高温烘烤）。",
+   "步骤4：生成一个特写镜头作为Payoff，展示完美无瑕的 {product} 最终成型瞬间。"
+  ],
+  "prompt_templates": [
+   {
+    "name": "Setup & Interaction",
+    "template": "3D animated movie style, {characters} interacting enthusiastically in a {setting}, warm cinematic lighting, highly detailed."
+   },
+   {
+    "name": "Whimsical Mechanism",
+    "template": "3D animated movie style, a Rube Goldberg mechanism featuring {whimsical_elements} in motion, assisting in the creation of {product}, {setting} in the background."
+   },
+   {
+    "name": "Process ECU",
+    "template": "3D animated movie style, extreme close-up of {process_detail_action} for making {product}, highly textured, dramatic lighting."
+   },
+   {
+    "name": "Payoff",
+    "template": "3D animated movie style, close up, perfectly crafted {product} being completed, satisfying visual, beautifully lit."
+   }
+  ],
+  "qa_checklist": [
+   "整体视觉风格是否统一为高质量的3D动画质感？",
+   "是否包含了至少一个不合常理但充满趣味的机械联动或玩具元素？",
+   "后半段是否成功切入了极特写镜头来展示工艺细节？",
+   "剪辑节奏是否呈现出由缓到急的加速感？"
+  ],
+  "pitfalls": [
+   "特写镜头缺乏材质细节，导致工艺过程看起来像廉价塑料。",
+   "趣味机关的设计过于杂乱，让人看不懂它在制作过程中的作用。",
+   "缺乏人类角色的初始互动，导致视频直接进入机械运转，缺乏情感铺垫。"
+  ]
+ },
+ "uncertainties": [
+  "原片无音轨，以上声音设计完全基于画面内容的推测。",
+  "确切使用的图生视频模型（Kling, Runway或其它）无法100%确认，但3D一致性表现极好。",
+  "不确定小火车和线绳杯子的动态是一次生成的，还是通过控制笔刷/图层蒙版分区域生成的。"
+ ]
+}
