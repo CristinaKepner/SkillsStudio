@@ -168,6 +168,7 @@ async function makeClips(ctx, list) {
       prompt: p.assets.clips[s.n].prompt, model: settings.get('videoModel'), duration: clipSeconds(s.seconds), resolution: settings.get('videoResolution'), ratio: p.ratio,
       assets: withFrame ? assets : undefined, generateAudio: true, file: store.abs(rel), signal: ctx.signal,
       onTask: (id) => { p.assets.clips[s.n].task = id; ctx.save(p); },
+      onStatus: (st) => ctx.emit({ stage: 'generate', item: `clip:${s.n}`, status: 'running', note: st }),
     });
     try {
       let r;

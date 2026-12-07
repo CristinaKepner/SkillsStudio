@@ -115,11 +115,14 @@ function present(p, f) {
 }
 
 /**
+ * onProgress({type: 'thinking'|'text', delta}) is called as the reply streams in, so a caller can
+ * show the model working instead of a silent wait.
+ *
  * Create a message, degrading gracefully. Returns the Message; if structured output had to be
  * stripped, `message.__structuredStripped` is true so the caller parses JSON from text.
  */
-export async function createMessage(client, params, { signal } = {}) {
-  if (client.__provider && client.__provider !== 'anthropic') return compatCreate(client, params, { signal });
+export async function createMessage(client, params, { signal, onProgress } = {}) {
+  if (client.__provider && client.__provider !== 'anthropic') return compatCreate(client, params, { signal, onProgress });
   const base = client.__sslabBase;
   if (!unsupported.has(base)) unsupported.set(base, new Set());
   const bad = unsupported.get(base);
@@ -141,6 +144,10 @@ export async function createMessage(client, params, { signal } = {}) {
       const useBeta = !!body.betas;
       const api = useBeta ? client.beta.messages : client.messages;
       const stream = api.stream(body, { signal });
+      if (onProgress) {
+        stream.on('thinking', (delta) => onProgress({ type: 'thinking', delta }));
+        stream.on('text', (delta) => onProgress({ type: 'text', delta }));
+      }
       const msg = await stream.finalMessage();
       if (stripped) msg.__structuredStripped = true;
       return msg;
@@ -255,6 +262,38 @@ export function refusalText(message) {
   return `Claude declined this request${d.category ? ` (${d.category})` : ''}.${d.explanation ? ' ' + d.explanation : ''}`;
 }
 
+// ---------- server-sent events ----------
+const isSse = (r) => /text\/event-stream/i.test(r.headers?.get?.('content-type') || '');
+/** Read an SSE body, calling onData with each parsed JSON event. Returns the events. */
+export async function readSse(r, onData) {
+  const out = [];
+  const reader = r.body.getReader();
+  const dec = new TextDecoder();
+  let buf = '';
+  const handle = (block) => {
+    const data = block.split(/\r?\n/).filter((l) => l.startsWith('data:')).map((l) => l.slice(5).trimStart()).join('\n');
+    if (!data || data === '[DONE]') return;
+    let d;
+    try { d = JSON.parse(data); } catch { return; }
+    if (d.error) throw Object.assign(new Error(`stream error: ${JSON.stringify(d.error).slice(0, 300)}`), { status: 500 });
+    out.push(d);
+    onData(d);
+  };
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.search(/\r?\n\r?\n/)) >= 0) {
+      const block = buf.slice(0, i);
+      buf = buf.slice(i).replace(/^\r?\n\r?\n/, '');
+      handle(block);
+    }
+  }
+  if (buf.trim()) handle(buf);
+  return out;
+}
+
 // ---------- non-Anthropic providers ----------
 // Anthropic-shaped params (system, messages with text/image blocks, output_config.format) are
 // translated to OpenAI chat/completions or Gemini generateContent. The reply comes back as an
@@ -265,7 +304,7 @@ function systemText(p) {
 }
 const blocks = (content) => (typeof content === 'string' ? [{ type: 'text', text: content }] : content || []);
 
-async function compatCreate(client, params, { signal } = {}) {
+async function compatCreate(client, params, { signal, onProgress } = {}) {
   const wantsJson = !!(params.output_config && params.output_config.format) || !!params.__jsonHint;
   const max = Math.min(params.max_tokens || 16000, 64000);
   const f = client.__fetch;
@@ -279,14 +318,19 @@ async function compatCreate(client, params, { signal } = {}) {
       role: m.role === 'assistant' ? 'model' : 'user',
       parts: blocks(m.content).map((b) => (b.type === 'image' ? { inline_data: { mime_type: b.source.media_type, data: b.source.data } } : { text: b.text || '' })).filter((x) => x.inline_data || x.text),
     }));
-    const body = { contents, systemInstruction: { parts: [{ text: systemText(params) }] }, generationConfig: { maxOutputTokens: max, ...(wantsJson ? { responseMimeType: 'application/json' } : {}) } };
-    const r = await f(`${client.__sslabBase}/v1beta/models/${encodeURIComponent(params.model)}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': client.__key }, body: JSON.stringify(body), signal: sig });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}: ${JSON.stringify(d).slice(0, 300)}`), { status: r.status });
-    const cand = d.candidates?.[0];
-    text = (cand?.content?.parts || []).filter((x) => !x.thought).map((x) => x.text || '').join('');
-    stop = cand?.finishReason === 'MAX_TOKENS' ? 'max_tokens' : 'end_turn';
-    usage = { input_tokens: d.usageMetadata?.promptTokenCount, output_tokens: d.usageMetadata?.candidatesTokenCount };
+    const body = { contents, systemInstruction: { parts: [{ text: systemText(params) }] }, generationConfig: { maxOutputTokens: max, ...(wantsJson ? { responseMimeType: 'application/json' } : {}), ...(onProgress ? { thinkingConfig: { includeThoughts: true } } : {}) } };
+    const verb = onProgress ? 'streamGenerateContent?alt=sse' : 'generateContent';
+    const r = await f(`${client.__sslabBase}/v1beta/models/${encodeURIComponent(params.model)}:${verb}`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': client.__key }, body: JSON.stringify(body), signal: sig });
+    if (!r.ok) { const d = await r.json().catch(() => ({})); throw Object.assign(new Error(`HTTP ${r.status}: ${JSON.stringify(d).slice(0, 300)}`), { status: r.status }); }
+    const chunks = isSse(r) ? await readSse(r, (d) => {
+      for (const part of d.candidates?.[0]?.content?.parts || []) if (part.text) onProgress({ type: part.thought ? 'thinking' : 'text', delta: part.text });
+    }) : [await r.json().catch(() => ({}))];
+    for (const d of chunks) {
+      const cand = d.candidates?.[0];
+      text += (cand?.content?.parts || []).filter((x) => !x.thought).map((x) => x.text || '').join('');
+      if (cand?.finishReason) stop = cand.finishReason === 'MAX_TOKENS' ? 'max_tokens' : 'end_turn';
+      if (d.usageMetadata) usage = { input_tokens: d.usageMetadata.promptTokenCount, output_tokens: d.usageMetadata.candidatesTokenCount };
+    }
   } else {
     const messages = [{ role: 'system', content: systemText(params) }];
     for (const m of params.messages) {
@@ -295,10 +339,27 @@ async function compatCreate(client, params, { signal } = {}) {
       if (m.role === 'assistant' || !hasImage) messages.push({ role: m.role, content: bs.filter((b) => b.type === 'text').map((b) => b.text).join('\n') });
       else messages.push({ role: 'user', content: bs.map((b) => (b.type === 'image' ? { type: 'image_url', image_url: { url: `data:${b.source.media_type};base64,${b.source.data}` } } : { type: 'text', text: b.text || '' })) });
     }
-    const body = { model: params.model, messages, max_tokens: max, ...(wantsJson ? { response_format: { type: 'json_object' } } : {}) };
+    const body = { model: params.model, messages, max_tokens: max, ...(wantsJson ? { response_format: { type: 'json_object' } } : {}), ...(onProgress ? { stream: true, stream_options: { include_usage: true } } : {}) };
     let last;
     for (let i = 0; i < 3; i++) {
       const r = await f(`${client.__sslabBase}/chat/completions`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${client.__key}` }, body: JSON.stringify(body), signal: sig });
+      if (r.ok && isSse(r)) {
+        // Streamed: content arrives in deltas; reasoning models put their thinking in
+        // reasoning_content (or reasoning), which we show but never treat as the answer.
+        text = '';
+        await readSse(r, (d) => {
+          const c = d.choices?.[0];
+          const delta = c?.delta || {};
+          const think = delta.reasoning_content || delta.reasoning || '';
+          if (think) onProgress({ type: 'thinking', delta: String(think) });
+          if (delta.content) { text += delta.content; onProgress({ type: 'text', delta: delta.content }); }
+          if (c?.finish_reason) stop = c.finish_reason === 'length' ? 'max_tokens' : 'end_turn';
+          if (d.usage) usage = { input_tokens: d.usage.prompt_tokens, output_tokens: d.usage.completion_tokens };
+          if (d.model) model = d.model;
+        });
+        last = null;
+        break;
+      }
       const d = await r.json().catch(() => ({}));
       if (r.ok) {
         const c = d.choices?.[0];
@@ -311,6 +372,7 @@ async function compatCreate(client, params, { signal } = {}) {
       }
       last = Object.assign(new Error(`HTTP ${r.status}: ${JSON.stringify(d).slice(0, 300)}`), { status: r.status });
       if (r.status === 400 && body.response_format) { delete body.response_format; continue; }
+      if (r.status === 400 && body.stream) { delete body.stream; delete body.stream_options; continue; }
       if (r.status < 500 && r.status !== 429) break;
       await new Promise((ok) => setTimeout(ok, 3000 * (i + 1)));
     }

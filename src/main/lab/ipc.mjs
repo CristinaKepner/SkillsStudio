@@ -10,6 +10,7 @@ import { createMoss } from '../media/moss.mjs';
 import { Persona } from './persona.mjs';
 import { insights, recommend, STAGE_ROLE } from './recommend.mjs';
 import { mineEntries } from './mine.mjs';
+import { watchCall } from './live.mjs';
 
 const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题材', '表演', '转场'];
 
@@ -64,6 +65,11 @@ export function registerLab(svc) {
     ev(id, { stage: 'trace', step, status, detail: row.detail, ms: row.ms || 0 });
   };
   const jobs = new Map();
+  // Model calls in flight per project (chat turns and re-plans), so the user can stop one.
+  const calls = new Map();
+  const startCall = (id) => { calls.get(id)?.abort(); const ac = new AbortController(); calls.set(id, ac); return ac; };
+  const endCall = (id, ac) => { if (calls.get(id) === ac) calls.delete(id); };
+  const stopped = (e, ac) => ac?.signal.aborted || e?.name === 'AbortError' || /aborted/i.test(String(e?.message));
   const ev = (id, e) => svc.emit({ type: 'lab', id, ...e });
   const prices = () => ({ priceImage: settings.get('priceImage'), priceVideoSecond: settings.get('priceVideoSecond') });
 
@@ -81,15 +87,26 @@ export function registerLab(svc) {
     };
   }
 
-  async function plan(id, stage, instruction, tr = []) {
+  async function plan(id, stage, instruction, tr = [], signal) {
     const s = store();
     const p = s.get(id);
     ev(id, { stage: stage || 'director', status: 'running' });
     const steps = !p.plan || !stage || stage === 'director' ? PLAN_STAGES : [stage];
     for (const st of steps) trace(id, tr, st, 'running');
+    // Turn the streaming plan into progress on the trace rows: the director's line first, then
+    // each shot as it is written.
+    const status = (st) => tr.find((r) => r.step === st)?.status;
+    const w = watchCall((e) => {
+      ev(id, e);
+      if (e.done || !e.detail) return;
+      if (steps.length > 1) {
+        if (e.at === 'director') trace(id, tr, 'director', 'running', e.detail);
+        else { if (status('director') === 'running') trace(id, tr, 'director', 'done'); trace(id, tr, 'shots', 'running', e.detail); }
+      } else trace(id, tr, steps[0], 'running', e.detail);
+    }, { kind: 'plan', step: steps[0] });
     try {
       const cat = catalog();
-      const args = { client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, resources: svc.resources, persona: persona().digest(cat) };
+      const args = { client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, resources: svc.resources, persona: persona().digest(cat), signal, onProgress: w.onProgress };
       const next = !p.plan || !stage || stage === 'director' ? await planAll(args) : await replanStage({ ...args, stage, instruction });
       const fresh = s.get(id);
       fresh.plan = next;
@@ -104,12 +121,14 @@ export function registerLab(svc) {
       if (['camera', 'lighting'].includes(stage)) { fresh.assets.keyframes = {}; fresh.assets.clips = {}; }
       if (stage === 'sound') { fresh.assets.clips = {}; fresh.assets.bgm = null; }
       s.save(fresh);
+      w.end();
       const det = planDetails(next);
       for (const st of steps) trace(id, tr, st, 'done', det[st]);
       ev(id, { stage: stage || 'director', status: 'done' });
       return fresh;
     } catch (e) {
-      for (const st of steps) trace(id, tr, st, 'failed', String(e.message).slice(0, 80));
+      w.end();
+      for (const st of steps) if (status(st) !== 'done') trace(id, tr, st, 'failed', signal?.aborted ? '已停止' : String(e.message).slice(0, 80));
       ev(id, { stage: stage || 'director', status: 'failed', error: e.message });
       throw e;
     }
@@ -184,7 +203,11 @@ export function registerLab(svc) {
     p.ingredients = p.ingredients.filter((x) => x.id !== ingId);
     return store().save(p);
   });
-  handle('lab:plan', (id, { stage, instruction } = {}) => plan(id, stage, instruction));
+  handle('lab:plan', async (id, { stage, instruction } = {}) => {
+    const ac = startCall(id);
+    try { return await plan(id, stage, instruction, [], ac.signal); } finally { endCall(id, ac); }
+  });
+  handle('lab:cancel', (id) => { calls.get(id)?.abort(); return true; });
   handle('lab:insights', (id) => insights(store().get(id)));
   handle('lab:recommend', (id, { stage, limit } = {}) => {
     const p = store().get(id);
@@ -206,6 +229,7 @@ export function registerLab(svc) {
     s.save(p);
     ev(id, { stage: 'agent', status: 'running' });
     const tr = [];
+    const ac = startCall(id);
     const root = p.root || p.id;
     learn('turn', { project: root });
     if (choice) {
@@ -221,7 +245,9 @@ export function registerLab(svc) {
       const mem = persona().digest(cat);
       if (mem) trace(id, tr, 'memory', 'done', `用上 ${(mem.match(/^- /gm) || []).length + (/常用技能：/.test(mem) ? 1 : 0)} 条我的偏好`);
       trace(id, tr, 'think', 'running');
-      const turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem });
+      const w = watchCall((e) => ev(id, e), { kind: 'agent', step: 'think' });
+      let turn;
+      try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, signal: ac.signal, onProgress: w.onProgress }); } finally { w.end(); }
       trace(id, tr, 'think', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : '', turn.ask ? '有一个问题' : ''].filter(Boolean).join(' · ') || '想好了');
       p = s.get(id);
       p.usage.llmCalls++;
@@ -236,7 +262,7 @@ export function registerLab(svc) {
       if (replans.some((r) => r.stage === 'director') || !p.plan) replans = [{ type: 'replan', stage: 'director', instruction: (replans.find((r) => r.stage === 'director') || {}).instruction || '' }];
       const hadPlan = !!p.plan;
       if (!p.plan && p.brief) {
-        p = await plan(id, 'director', replans[0].instruction, tr);
+        p = await plan(id, 'director', replans[0].instruction, tr, ac.signal);
         done.push('做好了完整规划');
         replans = [];
       }
@@ -251,7 +277,7 @@ export function registerLab(svc) {
       }
       s.save(p);
       for (const r of replans) {
-        p = await plan(id, PLAN_STAGES.includes(r.stage) ? r.stage : 'director', r.instruction, tr);
+        p = await plan(id, PLAN_STAGES.includes(r.stage) ? r.stage : 'director', r.instruction, tr, ac.signal);
         done.push(`重做了${{ director: '导演规划', shots: '镜头规划', camera: '运镜', lighting: '光效', sound: '声音' }[r.stage] || '规划'}`);
       }
       p = s.get(id);
@@ -262,10 +288,14 @@ export function registerLab(svc) {
       return p;
     } catch (e) {
       p = s.get(id);
-      p.chat.push({ role: 'agent', text: `出错了：${e.message}`, error: true, trace: tr.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })), at: new Date().toISOString() });
+      const halted = stopped(e, ac);
+      for (const r of tr) if (r.status === 'running') Object.assign(r, { status: 'failed', detail: halted ? '已停止' : r.detail });
+      p.chat.push({ role: 'agent', text: halted ? '已停止。改一下要求再发，或者直接再发一次。' : `出错了：${e.message}`, error: !halted, stopped: halted, trace: tr.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })), at: new Date().toISOString() });
       s.save(p);
-      ev(id, { stage: 'agent', status: 'failed', error: e.message });
+      ev(id, { stage: 'agent', status: halted ? 'stopped' : 'failed', error: halted ? '' : e.message });
       return p;
+    } finally {
+      endCall(id, ac);
     }
   });
 
@@ -277,6 +307,20 @@ export function registerLab(svc) {
     const p = s.get(id);
     p.stages.generate = 'running';
     s.save(p);
+    ev(id, { stage: 'job', status: 'running', what: what || 'all' });
+    const before = { kf: Object.keys(p.assets.keyframes).length, clips: Object.values(p.assets.clips).filter((c) => c.file).length, bgm: !!p.assets.bgm?.file, final: p.assets.final?.file || null };
+    // One line in the chat when a job ends, so the outcome stays visible after the live view.
+    const report = (err) => {
+      const x = s.get(id);
+      const kf = Object.keys(x.assets.keyframes).length - before.kf;
+      const clips = Object.values(x.assets.clips).filter((c) => c.file).length - before.clips;
+      const failed = Object.entries(x.assets.clips).filter(([, c]) => c.status === 'failed').map(([n]) => n);
+      const made = [kf > 0 ? `${kf} 张关键帧` : '', clips > 0 ? `${clips} 个镜头` : '', !before.bgm && x.assets.bgm?.file ? 'BGM' : '', x.assets.final?.file && x.assets.final.file !== before.final ? '成片' : ''].filter(Boolean).join('、');
+      const halted = err && /aborted/i.test(String(err.message));
+      const text = halted ? `生成已停止${made ? `，已完成：${made}` : ''}。` : err ? `生成没完成：${String(err.message).slice(0, 200)}${made ? `。已完成：${made}` : ''}${failed.length ? `。失败的镜头：${failed.join('、')}` : ''}` : `生成完成：${made || '没有需要新做的'}。`;
+      x.chat.push({ role: 'agent', kind: 'job', text, error: !!err && !halted, at: new Date().toISOString() });
+      s.save(x);
+    };
     (async () => {
       // The job owns assets, usage and the generate/edit stations; anything else (plan edits, chat)
       // may change while it runs, so each save merges into the latest copy on disk.
@@ -311,9 +355,11 @@ export function registerLab(svc) {
         }
         if (p.assets.final?.file && !p.assets.final.learned) { learn('film', { title: p.plan.director?.title, project: root }); p.assets.final.learned = true; }
         save(p);
+        report(null);
       } catch (e) {
         p.stages.generate = 'partial';
         save(p);
+        report(e);
         ev(id, { stage: 'job', status: 'failed', error: e.message });
       } finally {
         jobs.delete(id);

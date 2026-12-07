@@ -68,7 +68,7 @@
   const res = (p) => (p ? `sslab://res/${p}` : null);
   const ws = (p) => (p ? `sslab://ws/${p}?v=${Date.now() >> 14}` : null);
 
-  const L = { id: localStorage.getItem('sslab.lab') || null, project: null, busy: {}, running: false, stage: null, shot: null, chatOpen: false, lastEvent: 0, ins: {}, recs: {}, recFilter: {}, redoHint: {}, trace: [], tab: 'chat', draft: '' };
+  const L = { id: localStorage.getItem('sslab.lab') || null, project: null, busy: {}, running: false, stage: null, shot: null, chatOpen: false, lastEvent: 0, ins: {}, recs: {}, recFilter: {}, redoHint: {}, trace: [], tab: 'chat', draft: '', live: null, job: null };
 
   function est(e) {
     if (!e) return '';
@@ -428,6 +428,7 @@
     L.busy.agent = true;
     L.busySince = Date.now();
     L.trace = [];
+    L.live = null;
     if (L.project && L.project.id === id) { L.project.chat.push({ role: 'user', text: choice || text }); window.renderLab(S).catch(() => {}); }
     try { await S.api['lab:chat'](id, { text, choice }); } catch (e) { S.toast(e.message, 'err'); }
     L.busy.agent = false;
@@ -440,11 +441,9 @@
     const run = (what, shots) => () => guard(async () => { await api['lab:generate'](p.id, { what, shots }); L.running = true; window.renderLab(S); });
     const last = [...(p.chat || [])].reverse().find((m) => m.role === 'agent');
     const isLast = last && last === p.chat[p.chat.length - 1];
-    if (L.busy.agent) { const r = [...L.trace].reverse().find((x) => x.status === 'running') || L.trace[L.trace.length - 1]; return { say: r ? `${stepName(r.step)}${r.detail ? ' · ' + r.detail : '…'}` : tr('想一想…', 'Thinking…'), typing: true, mood: 'think', acts: [] }; }
-    if (L.running) {
-      const done = Object.values(p.assets.clips).filter((c) => c.file).length;
-      return { say: tr(`生成中 · ${done}/${p.plan?.shots.length || 0} 镜`, `Making · ${done}/${p.plan?.shots.length || 0}`), mood: 'think', acts: [] };
-    }
+    const stop = { label: tr('停止', 'Stop'), ic: 'stop', fn: () => S.api['lab:cancel'](p.id) };
+    if (L.busy.agent || Object.values(L.busy).some(Boolean)) return { say: liveLine(), typing: !L.live?.chars, mood: 'think', acts: [stop, { label: tr('看过程', 'Details'), ic: 'talk', fn: () => { L.chatOpen = true; L.tab = 'chat'; window.renderLab(S); } }] };
+    if (L.running) return { say: jobLine(p), mood: 'think', acts: [{ label: tr('停止', 'Stop'), ic: 'stop', fn: () => S.api['lab:stop'](p.id) }, { label: tr('看过程', 'Details'), ic: 'talk', fn: () => { L.chatOpen = true; L.tab = 'chat'; window.renderLab(S); } }] };
     if (isLast && last.ask) return { mood: 'talk', say: last.ask.question, acts: last.ask.options.map((o) => ({ label: o.label, title: o.why, ic: 'check', fn: () => sendChat(S, p.id, o.label, o.label) })) };
     if (isLast && last.proposals?.length) return { mood: 'talk', say: last.text, acts: last.proposals.slice(0, 2).map((pr, i) => ({ label: pr.label.length > 12 ? pr.label.slice(0, 12) + '…' : pr.label, title: `${pr.label} · ${est(pr.estimate)}`, ic: pr.what === 'keyframes' ? 'image' : pr.what === 'edit' ? 'edit' : 'play', dark: i === 0, fn: run(pr.what, pr.shots) })) };
     if (!p.ingredients?.length && !p.plan) return { say: tr('挑 1–3 个参考？', 'Pick 1–3 references?'), acts: [{ label: tr('去挑', 'Pick'), ic: 'plus', dark: true, fn: () => openPicker(S, p) }, { label: tr('直接排', 'Just plan'), ic: 'director', fn: () => sendChat(S, p.id, tr('开始规划', 'Start planning')) }] };
@@ -458,6 +457,62 @@
     if (weak.length && !p.assets.final?.file) return { say: tr(`第 ${weak.join('、')} 镜不太对`, `Shots ${weak.join(', ')} look off`), acts: [{ label: tr('怎么改', 'How to fix'), ic: 'talk', dark: true, fn: () => { L.chatOpen = true; sendChat(S, p.id, tr(`第 ${weak.join('、')} 镜质检分低，怎么改？`, `Shots ${weak.join(', ')} scored low; how to fix?`)); } }, { label: tr('先合成', 'Cut anyway'), ic: 'edit', fn: run('all') }] };
     if (!p.assets.final?.file) return { say: tr('镜头齐了，合成？', 'All shots ready. Cut?'), acts: [{ label: tr('合成', 'Cut'), ic: 'edit', dark: true, fn: run('all') }] };
     return { mood: 'done', say: tr('成片好了', 'Your film is ready'), acts: [{ label: tr('播放', 'Play'), ic: 'play', dark: true, fn: () => { const v = document.querySelector('.filmcard video'); if (v) { v.scrollIntoView({ behavior: 'smooth' }); v.play(); } } }, { label: tr('分支', 'Branch'), ic: 'branch', fn: () => guard(async () => { const c = await api['lab:fork'](p.id, ''); L.id = c.id; localStorage.setItem('sslab.lab', c.id); window.renderLab(S); }) }] };
+  }
+
+  /** One line for what the director is doing now (folded bubble, header). */
+  function liveLine() {
+    const r = L.trace.find((x) => x.status === 'running');
+    const lv = L.live;
+    const base = r ? `${stepName(r.step)}${r.detail ? '：' + r.detail : ''}` : tr('想一想', 'Thinking');
+    if (lv?.stalled) return tr(`${base} · ${secs(lv.waitMs)} 没有新内容，可能卡住了`, `${base} · nothing new for ${secs(lv.waitMs)}`);
+    if (lv?.text) return lv.text;
+    if (lv?.thinking) return tr(`思考：${lv.thinking}`, `Thinking: ${lv.thinking}`);
+    if (lv && !lv.chars) return tr(`${base} · 等模型开口 ${secs(lv.ms)}`, `${base} · waiting for the model ${secs(lv.ms)}`);
+    return base;
+  }
+  const ITEM = (k) => {
+    const [kind, n] = String(k).split(':');
+    return { ref: tr(`参考图 ${n}`, `Reference ${n}`), kf: tr(`关键帧 ${n}`, `Keyframe ${n}`), clip: tr(`第 ${n} 镜`, `Shot ${n}`), qa: tr(`质检 ${n}`, `QA ${n}`) }[kind] || (k === 'bgm' ? 'BGM' : k === 'edit' ? tr('剪辑合成', 'Cut') : k);
+  };
+  const NOTE = (n) => ({ queued: tr('排队中', 'queued'), pending: tr('排队中', 'queued'), submitted: tr('已提交', 'submitted'), running: tr('生成中', 'rendering'), processing: tr('生成中', 'rendering'), in_progress: tr('生成中', 'rendering'), succeeded: tr('下载中', 'downloading') }[n] || n || '');
+  function jobLine(p) {
+    const items = Object.entries(L.job?.items || {});
+    const run = items.filter(([, x]) => x.status === 'running');
+    const done = items.filter(([, x]) => x.status === 'done').length;
+    const bad = items.filter(([, x]) => x.status === 'failed').length;
+    const cur = run.slice(0, 2).map(([k, x]) => `${ITEM(k)}${x.note ? ' ' + NOTE(x.note) : ''}`).join('、');
+    const head = L.running ? tr('生成中', 'Making') : tr('这轮生成', 'Last run');
+    return tr(`${head} · 完成 ${done}${bad ? ` · 失败 ${bad}` : ''}${cur ? ` · ${cur}` : ''}`, `${head} · ${done} done${bad ? ` · ${bad} failed` : ''}${cur ? ` · ${cur}` : ''}`);
+  }
+
+  /** The live box under the trace: latest thinking, the reply as it is written, counters, stop. */
+  function liveBox(S) {
+    const { h, api } = S;
+    const lv = L.live;
+    const kids = [];
+    if (lv?.thinking) kids.push(h('div', { class: 'lthink' }, icon('fx', 12), h('span', {}, lv.thinking)));
+    if (lv?.kind === 'agent' && lv.text) kids.push(h('p', { class: 'atext typing-on' }, lv.text));
+    const meta = !lv ? tr('连接模型…', 'Connecting…')
+      : lv.stalled ? tr(`${secs(lv.waitMs)} 没有新内容，可能卡住了：可以停止后重试`, `Nothing new for ${secs(lv.waitMs)}; it may be stuck. Stop and retry?`)
+      : lv.chars ? tr(`已收到 ${lv.chars >= 1000 ? (lv.chars / 1000).toFixed(1) + 'k' : lv.chars} 字 · ${secs(lv.ms)}`, `${lv.chars} chars · ${secs(lv.ms)}`)
+      : tr(`等模型开口 · ${secs(lv.ms)}`, `Waiting for the model · ${secs(lv.ms)}`);
+    kids.push(h('div', { class: `lmeta ${lv?.stalled ? 'stall' : ''}` }, h('span', { class: 'grow' }, meta),
+      h('button', { class: 'chipbtn sm', onclick: () => api['lab:cancel'](L.id) }, icon('stop', 12), tr('停止', 'Stop'))));
+    return h('div', { class: 'livebox' }, kids);
+  }
+
+  /** Generation in progress: one row per item with its state, elapsed time and any error. */
+  function jobCard(S, p) {
+    const { h, api } = S;
+    const items = Object.entries(L.job?.items || {});
+    return h('div', { class: 'jobcard' },
+      h('div', { class: 'jhead' }, icon('generate', 14), h('b', { class: 'grow' }, jobLine(p)),
+        L.running ? h('button', { class: 'chipbtn sm', onclick: () => api['lab:stop'](p.id) }, icon('stop', 12), tr('停止', 'Stop')) : null),
+      items.length ? h('div', { class: 'trace' }, items.map(([k, x]) => h('div', { class: `tr ${x.status}` },
+        h('span', { class: 'tdot' }, x.status === 'done' ? icon('check', 11) : x.status === 'failed' ? icon('x', 11) : null),
+        h('b', {}, ITEM(k)),
+        h('span', { class: 'tdet', title: x.error || '' }, x.status === 'failed' ? (x.error || tr('失败', 'failed')) : x.status === 'running' ? NOTE(x.note) || tr('进行中', 'working') : tr('好了', 'done')),
+        h('small', { class: x.status === 'running' ? 'ttick' : '', 'data-t0': x.t0 }, x.status === 'running' ? secs(Date.now() - x.t0) : secs((x.t1 || x.t0) - x.t0))))) : h('p', { class: 'muted small' }, tr('准备中…', 'Starting…')));
   }
 
   const STEP = { read: ['读配方', 'Recipe'], memory: ['我的偏好', 'My taste'], think: ['理解', 'Thinking'], director: ['导演', 'Director'], shots: ['分镜', 'Shots'], camera: ['运镜', 'Camera'], lighting: ['光效', 'Light'], sound: ['声音', 'Sound'] };
@@ -525,7 +580,8 @@
     const body = chat.map((m, i) => (m.role === 'user'
       ? h('div', { class: 'umsg' }, m.text)
       : agentMsg(S, p, m, { latest: i === lastAgent, last: i === chat.length - 1, planned: i === lastPlanned })));
-    if (L.busy.agent || Object.values(L.busy).some(Boolean)) body.push(h('div', { class: 'amsg live' }, L.trace.length ? traceRows(S, L.trace, true) : h('div', { class: 'typing3' }, h('i'), h('i'), h('i'))));
+    if (L.busy.agent || Object.values(L.busy).some(Boolean)) body.push(h('div', { class: 'amsg live' }, L.trace.length ? traceRows(S, L.trace, true) : null, liveBox(S)));
+    if (L.running || (L.job && Date.now() - (L.job.t1 || Date.now()) < 8000)) body.push(jobCard(S, p));
     if (!body.length) body.push(h('div', { class: 'bpempty' }, h('span', { class: 'botmini', html: botSvg('idle', 40) }), h('p', {}, tr('说想拍的，我来排导演、分镜、运镜、光和声音', 'Say what to make; I plan direction, shots, camera, light and sound'))));
     return body;
   }
@@ -552,7 +608,7 @@
     const { h } = S;
     const g = guide(S, p);
     const busy = L.busy.agent || Object.values(L.busy).some(Boolean);
-    const runRow = [...L.trace].reverse().find((x) => x.status === 'running');
+    const runRow = L.trace.find((x) => x.status === 'running');
     const tab = L.tab || 'chat';
     const input = h('input', { placeholder: tr('例如：第 3 镜换推镜', 'e.g. make shot 3 a push-in'), 'aria-label': tr('给导演', 'To the director') });
     input.value = L.draft || '';
@@ -566,7 +622,7 @@
       h('header', { class: 'bphead' },
         h('span', { class: `botface sm ${g.mood || 'idle'}`, html: botSvg(busy ? 'think' : g.mood) }),
         h('div', { class: 'bpwho' }, h('b', {}, tr('导演', 'Director')),
-          h('small', { class: busy || L.running ? 'live' : '' }, busy ? h('span', {}, `${runRow ? stepName(runRow.step) : tr('想', 'Thinking')} · `, h('span', { class: 'ttick', 'data-t0': runRow?.t0 || L.busySince || '' }, '')) : g.say)),
+          h('small', { class: busy || L.running ? 'live' : '' }, busy ? h('span', {}, `${runRow ? stepName(runRow.step) : tr('想', 'Thinking')} · `, h('span', { class: 'ttick', 'data-t0': L.busySince || runRow?.t0 || '' }, '')) : L.running ? jobLine(p) : g.say)),
         h('div', { class: 'bptabs', role: 'tablist' }, tabs.map(([id, ic, label]) => h('button', { role: 'tab', 'aria-selected': String(tab === id), 'aria-label': label, title: label, class: tab === id ? 'on' : '', onclick: () => { L.tab = id; window.renderLab(S); } }, icon(ic, 17)))),
         h('button', { class: 'iconbtn ghostbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.chatOpen = false; window.renderLab(S); } }, icon('min', 16))),
       body,
@@ -634,16 +690,30 @@
   // Live updates from the main process.
   window.labOnEvent = function (S, e) {
     if (e.type !== 'lab' || e.id !== L.id || S.state.page !== 'lab') return;
-    if (e.stage === 'job') { L.running = false; if (e.status === 'failed') S.toast(e.error || 'failed', 'err'); }
+    if (e.stage === 'job') {
+      if (e.status === 'running') { L.running = true; L.job = { t0: Date.now(), items: {} }; }
+      else { L.running = false; if (L.job) L.job.t1 = Date.now(); if (e.status === 'failed') S.toast(e.error || 'failed', 'err'); }
+    }
+    if ((e.stage === 'generate' || e.stage === 'edit') && (e.item || e.stage === 'edit')) {
+      L.job ||= { t0: Date.now(), items: {} };
+      const k = e.item || 'edit';
+      const it = (L.job.items[k] ||= { t0: Date.now() });
+      Object.assign(it, { status: e.status, note: e.note || (e.status === 'running' ? it.note : ''), error: e.error || '' });
+      if (e.status !== 'running') it.t1 = Date.now();
+    }
+    if (e.stage === 'live') { L.live = e.done ? null : e; return refreshLive(S); }
+    if (e.stage === 'agent' && e.status === 'stopped') S.toast(tr('已停止', 'Stopped'));
     if (e.stage === 'trace') {
       const row = L.trace.find((r) => r.step === e.step);
       if (row) Object.assign(row, { status: e.status, detail: e.detail || row.detail, ms: e.ms });
       else L.trace.push({ step: e.step, status: e.status, detail: e.detail, ms: e.ms, t0: Date.now() });
     }
     const a = document.activeElement;
-    if (a && a.closest && a.closest('.lab2, .botpanel') && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) {
+    // Typing to the director: redraw anyway and put the cursor back (the draft is kept in L.draft).
+    if (a && a.closest && a.closest('.bpinput')) L.focusInput = true;
+    else if (a && a.closest && a.closest('.lab2') && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) {
       // Don't yank the field the user is typing in; refresh only the live parts.
-      if (e.stage === 'trace') return refreshLive(S);
+      if (e.stage === 'trace' || e.stage === 'generate') return refreshLive(S);
       if (!L.deferred) {
         L.deferred = true;
         a.addEventListener('blur', () => { L.deferred = false; setTimeout(() => window.renderLab(S).catch(() => {}), 50); }, { once: true });
@@ -651,14 +721,26 @@
       return;
     }
     const now = Date.now();
-    if (now - L.lastEvent < 800 && e.stage !== 'job' && e.stage !== 'trace') return;
+    if (e.stage === 'trace' || e.stage === 'generate') refreshLive(S);
+    // Throttle full redraws, but never drop the last one.
+    if (now - L.lastEvent < 800 && e.stage !== 'job') {
+      if (!L.trail) L.trail = setTimeout(() => { L.trail = null; L.lastEvent = Date.now(); window.renderLab(S).catch(() => {}); }, 800);
+      return;
+    }
     L.lastEvent = now;
     window.renderLab(S).catch(() => {});
   };
   // Swap just the live trace in the open drawer, keeping the input as it is.
   function refreshLive(S) {
     const live = document.querySelector('.botpanel .amsg.live');
-    if (live) S.put(live, traceRows(S, L.trace, true));
+    if (live) S.put(live, L.trace.length ? traceRows(S, L.trace, true) : null, liveBox(S));
+    const jc = document.querySelector('.botpanel .jobcard');
+    if (jc && L.project) jc.replaceWith(jobCard(S, L.project));
+    const say = document.querySelector('.botdock .bubble .say');
+    if (say && L.running && L.project) say.textContent = jobLine(L.project);
+    if (say && (L.busy.agent || Object.values(L.busy).some(Boolean))) { say.textContent = liveLine(); say.classList.toggle('typing', !L.live?.chars); }
+    const st = document.querySelector('.botpanel .bpwho small.live');
+    if (st && L.live?.stalled) st.classList.add('stall');
   }
   // Running timers tick without a re-render.
   setInterval(() => {

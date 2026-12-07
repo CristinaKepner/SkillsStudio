@@ -68,7 +68,7 @@
      ```sh
      xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
      ```
-   - **Windows 10/11（x64）**：`SkillsLab-Studio-<版本>-setup-x64.exe`，只装给当前用户，不需要管理员权限。目前没有签名，第一次打开 SmartScreen 会拦一下：点「更多信息 → 仍要运行」。`…-x64.zip` 是免安装版。ARM 版 Windows 通过模拟运行。
+   - **Windows 10/11（x64）**：`SkillsLab-Studio-<版本>-setup-x64.exe`，只装给当前用户，不需要管理员权限。目前没有签名，第一次打开 SmartScreen 会拦一下：点「更多信息 → 仍要运行」。`…-win-x64.zip` 是免安装版。ARM 版 Windows 通过模拟运行。
 2. 打开后选择对话模型提供方（MossHub 等模型网关、Anthropic、OpenAI 兼容或 Gemini）并填入 Key，它会存进系统钥匙串。选模型网关时，在「设置 → 生成」填一次网关的 /v1 地址，同一个 Key 也用于实验台的图像、视频和声音生成；其他提供方需要在那里另填一个网关 Key。X 侦察需要 Anthropic。也可以用 `ant auth login` 或 `ANTHROPIC_API_KEY`。要启用片段筛选，在「设置 → 视频筛选」里填一个兼容 OpenAI、能接收视频的接口；不填就整段分析。
 3. 可选：yt-dlp，用来下载 YouTube、B 站链接（macOS 用 `brew install yt-dlp`，Windows 用 `winget install yt-dlp`）。ffmpeg 已随 App 附带。
 

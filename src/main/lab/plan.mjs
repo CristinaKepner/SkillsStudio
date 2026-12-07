@@ -85,7 +85,7 @@ function planContext(p, catalog, resources, persona = '') {
   return `${persona ? `## 我的导演（这位用户的长期偏好与生成经验；本次需求优先）\n${persona}\n\n` : ''}## 需求\n${p.brief}\n目标时长：${p.duration} 秒 · 画幅：${p.ratio} · 语言：${p.language}\n\n## 需求账本（必须遵守「生效」项；「待定」项按最合理的假设处理）\n${ledger}\n\n## 配方\n${recipe}\n\n## 技能菜单\n${skillMenu(catalog, p.brief)}`;
 }
 
-async function ask(client, model, system, user, schema) {
+async function ask(client, model, system, user, schema, { signal, onProgress } = {}) {
   const params = {
     ...baseParams(model, { effort: 'high' }),
     max_tokens: 32000,
@@ -94,11 +94,11 @@ async function ask(client, model, system, user, schema) {
     output_config: { effort: 'high', format: { type: 'json_schema', schema } },
     __jsonHint: `Reply with one JSON object only, no prose and no code fence, matching this schema:\n${JSON.stringify(schema)}`,
   };
-  let msg = await createMessage(client, params);
+  let msg = await createMessage(client, params, { signal, onProgress });
   try {
     return parseJsonReply(msg);
   } catch {
-    msg = await createMessage(client, { ...params, messages: [...params.messages, { role: 'assistant', content: msg.content }, { role: 'user', content: 'Send the same content again as one valid JSON object matching the schema.' }] });
+    msg = await createMessage(client, { ...params, messages: [...params.messages, { role: 'assistant', content: msg.content }, { role: 'user', content: 'Send the same content again as one valid JSON object matching the schema.' }] }, { signal, onProgress });
     return parseJsonReply(msg);
   }
 }
@@ -107,22 +107,22 @@ function normalizeShots(shots) {
   return (shots || []).map((s, i) => ({ ...s, n: i + 1, seconds: Math.max(2, Math.min(15, Number(s.seconds) || 5)), characters: s.characters || [], skills: s.skills || [], transition: s.transition || 'cut' }));
 }
 
-export async function planAll({ client, model, project, catalog, resources, persona }) {
-  const out = await ask(client, model, SYSTEM, `${planContext(project, catalog, resources, persona)}\n\n请输出完整制作规划。`, PLAN_SCHEMA);
+export async function planAll({ client, model, project, catalog, resources, persona, signal, onProgress }) {
+  const out = await ask(client, model, SYSTEM, `${planContext(project, catalog, resources, persona)}\n\n请输出完整制作规划。`, PLAN_SCHEMA, { signal, onProgress });
   if (!out.director || !Array.isArray(out.shots) || !out.shots.length) throw new Error('The planner returned an incomplete plan.');
   return { director: out.director, shots: normalizeShots(out.shots) };
 }
 
 /** Re-plan one station. Director re-plans everything below it; other stations touch only their fields. */
-export async function replanStage({ client, model, project, catalog, resources, stage, instruction, persona }) {
+export async function replanStage({ client, model, project, catalog, resources, stage, instruction, persona, signal, onProgress }) {
   if (stage === 'director' || !project.plan) {
     const p = { ...project, brief: `${project.brief}\n\n修改要求：${instruction || '重新规划'}` };
-    return planAll({ client, model, project: p, catalog, resources, persona });
+    return planAll({ client, model, project: p, catalog, resources, persona, signal, onProgress });
   }
   if (!PLAN_STAGES.includes(stage)) throw new Error('unknown stage ' + stage);
   const fields = STAGE_FIELDS[stage];
   const user = `${planContext(project, catalog, resources, persona)}\n\n## 当前规划\n${JSON.stringify(project.plan)}\n\n只重做「${STAGE_ZH[stage]}」这一环节${instruction ? `，要求：${instruction}` : ''}。${stage === 'shots' ? '可以增删和调整镜头（运镜、光效、声音字段先沿用或按新镜头补齐）。' : `只改每一镜的 ${fields.join(' / ')} 字段，其他字段原样保留，镜头数量不变。`}输出完整规划（director 原样保留，除非要求涉及 director.music）。`;
-  const out = await ask(client, model, SYSTEM, user, PLAN_SCHEMA);
+  const out = await ask(client, model, SYSTEM, user, PLAN_SCHEMA, { signal, onProgress });
   if (!Array.isArray(out.shots) || !out.shots.length) throw new Error('The planner returned no shots.');
   if (stage === 'shots') return { director: { ...project.plan.director, ...(out.director || {}) }, shots: normalizeShots(out.shots) };
   const shots = project.plan.shots.map((s, i) => {

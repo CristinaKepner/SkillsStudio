@@ -42,7 +42,7 @@ function digest(p) {
 素材：参考图 ${Object.keys(p.assets.characters || {}).length + Object.keys(p.assets.settings || {}).length}，关键帧 ${Object.keys(p.assets.keyframes).length}，视频 ${Object.values(p.assets.clips).filter((c) => c.file).length}，BGM ${p.assets.bgm?.file ? '有' : '无'}，成片 ${p.assets.final?.file ? '有' : '无'}`;
 }
 
-export async function agentTurn({ client, model, project, catalog, message, persona = '' }) {
+export async function agentTurn({ client, model, project, catalog, message, persona = '', signal, onProgress }) {
   const history = (project.chat || []).slice(-12).map((m) => `${m.role === 'user' ? '用户' : 'Agent'}：${m.text}${m.choice ? `（选了：${m.choice}）` : ''}`).join('\n');
   const user = `## 项目现状\n${digest(project)}\n\n${persona ? `## 我的导演（跨实验记忆）\n${persona}\n\n` : ''}## 可引用的库技能\n${skillMenu(catalog, `${project.brief} ${message}`, 4)}\n\n## 最近对话\n${history || '（无）'}\n\n## 用户这一轮\n${message}`;
   const params = {
@@ -53,7 +53,7 @@ export async function agentTurn({ client, model, project, catalog, message, pers
     output_config: { effort: 'medium', format: { type: 'json_schema', schema: AGENT_SCHEMA } },
     __jsonHint: `Reply with one JSON object only, matching this schema:\n${JSON.stringify(AGENT_SCHEMA)}`,
   };
-  const msg = await createMessage(client, params);
+  const msg = await createMessage(client, params, { signal, onProgress });
   const out = parseJsonReply(msg);
   return {
     reply: String(out.reply || ''),
