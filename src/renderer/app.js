@@ -191,6 +191,9 @@
       main = [
         h('div', { class: 'greet' }, h('div', { class: 'botface idle', html: window.sslabBot ? window.sslabBot('idle', 46) : '' }), h('div', { class: 'greetbubble' }, tr('今天拍点什么？', 'What are we making today?'))),
         h('div', { class: 'composer' }, seg, box, attach, h('button', { class: 'send', 'aria-label': t('home.go'), title: t('home.go'), html: ICON_GO, onclick: go })),
+        h('div', { class: 'homealt' }, h('button', { class: 'linkish', onclick: () => window.labFootageStart && window.labFootageStart(S) },
+          h('span', { class: 'ico', html: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h20v12H2zM7 6v12M12 6v12M17 6v12"/></svg>' }),
+          tr('用我拍的素材做片：选一批视频，加些技能，剪成 vlog 或别的', 'From my footage: pick videos, add skills, cut a vlog or anything else'))),
         h('div', { id: 'homecards', class: 'homecards' }),
       ];
       setTimeout(() => {

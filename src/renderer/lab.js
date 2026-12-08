@@ -100,6 +100,7 @@
       topBar(S, p, all),
       briefRow(S, p),
       recipeRow(S, p),
+      footageRow(S, p),
       pipeline(S, p),
       L.stage ? stagePanel(S, p) : null,
       filmstrip(S, p),
@@ -140,6 +141,7 @@
         h('div', { class: 'row center' },
           pills([15, 30, 60, 120], duration, (v) => { duration = v; S.state.labDuration = v; }, 'clock', (v) => (v >= 60 ? `${v / 60}m` : `${v}s`)),
           pills(['16:9', '9:16', '1:1'], ratio, (v) => { ratio = v; S.state.labRatio = v; }, 'frame', (v) => v)),
+        h('div', { class: 'row center' }, h('button', { class: 'linkish footentry', onclick: () => openFootageStart(S) }, icon('film', 15), tr('用我拍的素材做片', 'Make a film from my footage'))),
         pending.length ? h('div', { class: 'tiles center' }, pending.map((x) => h('div', { class: 'tile sm' }, x.image ? h('img', { src: `sslab://pv/${thumbPath(x.image)}`, alt: '' }) : h('div', { class: 'ph' }), h('small', {}, x.title)))) : null),
       list.length ? h('div', { class: 'labgrid' }, list.map((x) => h('button', { class: 'labitem', onclick: () => { L.id = x.id; localStorage.setItem('sslab.lab', x.id); window.renderLab(S); } },
         x.poster ? h('img', { src: ws(x.poster), alt: '' }) : h('div', { class: 'ph' }, icon('film', 22)),
@@ -184,7 +186,8 @@
         h('button', { class: 'rm', 'aria-label': tr('移除', 'Remove'), onclick: () => guard(async () => { await api['lab:removeIngredient'](p.id, i.id); window.renderLab(S); }) }, icon('x', 12)),
         h('small', { title: i.title }, i.title))),
       h('button', { class: 'tile add', title: tr('从技能库加', 'From library'), 'aria-label': tr('从技能库加', 'From library'), onclick: () => openPicker(S, p) }, icon('plus', 24)),
-      h('button', { class: 'tile add', title: tr('我的视频', 'My video'), 'aria-label': tr('加我的视频', 'Add my video'), onclick: () => guard(async () => { await api['lab:addVideo'](p.id); window.renderLab(S); }) }, icon('video', 22)));
+      h('button', { class: 'tile add', title: tr('参考视频：学它的风格', 'Reference video: borrow its style'), 'aria-label': tr('加参考视频', 'Add a reference video'), onclick: () => guard(async () => { await api['lab:addVideo'](p.id); window.renderLab(S); }) }, icon('video', 22)),
+      (p.footage || []).length ? null : h('button', { class: 'tile add', title: tr('我拍的素材：剪进片子', 'My footage: cut into the film'), 'aria-label': tr('加我拍的素材', 'Add my footage'), onclick: () => guard(async () => { L.project = await api['lab:addFootage'](p.id, {}); window.renderLab(S); if ((L.project.footage || []).length) lookThenPlan(S, p.id, ''); }) }, icon('film', 22)));
   }
 
   async function openPicker(S, p) {
@@ -216,6 +219,160 @@
     draw();
     dlg.showModal();
     q.focus();
+  }
+
+  // ---------- my footage: videos the user shot, cut into the film ----------
+  const mmss = (t) => `${Math.floor((t || 0) / 60)}:${String(Math.floor((t || 0) % 60)).padStart(2, '0')}`;
+  const orient = (f) => (f.h > f.w * 1.1 ? tr('竖', 'tall') : f.w > f.h * 1.1 ? tr('横', 'wide') : tr('方', 'square'));
+  const FOOT_STATE = { new: ['待看', 'Queued'], looking: ['在看', 'Looking'], done: ['看过', 'Seen'], failed: ['没看成', 'Failed'] };
+
+  /** Skills worth offering for this footage and brief: editing skills first, then ones the words match. */
+  function footageSkills(cat, brief) {
+    const words = String(brief || '').toLowerCase().split(/[\s，。,.;；、]+/).filter((w) => w.length > 1);
+    const seen = new Set();
+    return cat.skills.filter((x) => x.installable !== false && !seen.has(x.id) && seen.add(x.id)).map((x) => {
+      // Title and one-line blurb only: long descriptions mention rhythm and transitions everywhere.
+      const text = `${x.title || ''} ${x.blurb || ''}`.toLowerCase();
+      // Editing skills lean in, but only ones that also fit cutting real footage or the brief make the list.
+      let n = (x.labels?.stage || []).includes('edit') ? 0.5 : 0;
+      if (/vlog|旅行|旅拍|卡点|节奏|转场|剪辑|日常|travel|纪录|随拍/.test(text)) n += 1;
+      for (const w of words) if (text.includes(w)) n += 1;
+      return [n + (x.preview ? 0.2 : 0), x];
+    }).filter(([n]) => n >= 1).sort((a, b) => b[0] - a[0]).slice(0, 8).map(([, x]) => x);
+  }
+
+  async function openFootageStart(S) {
+    const { h, api, guard } = S;
+    let items = [];
+    let duration = 0;
+    let ratio = 'auto';
+    const chosen = new Map((S.state.labPending || []).map((x) => [x.id, x]));
+    let cat = { skills: [] };
+    api['lib:catalog']().then((c) => { cat = c; drawSkills(); }).catch(() => {});
+    const need = h('textarea', { rows: 3, class: 'footneed', placeholder: tr('比如：巴黎旅行拍了很多，剪成一条 2 分钟的轻快 vlog，按时间走，结尾落在铁塔夜景', 'e.g. Lots of clips from Paris: a light 2-minute vlog, in order, ending on the tower at night'), 'aria-label': tr('想剪成什么', 'What to make') });
+    need.value = S.state.footDraft || '';
+    const list = h('div', { class: 'footlist' });
+    const sum = h('small', { class: 'muted' });
+    const skills = h('div', { class: 'footskills' });
+    const durBox = h('span', { class: 'pillgroup' });
+    const ratioBox = h('span', { class: 'pillgroup' });
+    const start = h('button', { class: 'primary', disabled: true }, icon('send', 15), tr('开始', 'Start'));
+    const pick = (folder) => guard(async () => {
+      sum.textContent = tr('正在读取…', 'Reading…');
+      const got = await api['lab:pickFootage']({ folder });
+      const have = new Set(items.map((x) => x.path));
+      items = [...items, ...got.filter((x) => !have.has(x.path))];
+      draw();
+    });
+    const total = () => items.reduce((a, x) => a + (x.duration || 0), 0);
+    const suggest = () => { const t = total(); return t <= 90 ? 30 : t <= 400 ? 60 : t <= 1200 ? 120 : 180; };
+    const pills = (box, vals, cur, set, fmt) => S.put(box, vals.map((v) => h('button', { class: v === cur ? 'on' : '', onclick: () => { set(v); draw(); } }, fmt(v))));
+    function drawSkills() {
+      const rec = footageSkills(cat, need.value);
+      const show = [...chosen.values(), ...rec.filter((x) => !chosen.has(x.id))].slice(0, 10);
+      S.put(skills, show.length ? show.map((x) => h('button', { class: `chip ${chosen.has(x.id) ? 'on' : ''}`, title: x.blurb || '', onclick: () => { if (chosen.has(x.id)) chosen.delete(x.id); else chosen.set(x.id, { id: x.id, title: x.title || x.name }); drawSkills(); } }, chosen.has(x.id) ? icon('check', 12) : icon('plus', 12), x.title || x.name)) : h('small', { class: 'muted' }, tr('写下想要什么，这里会推荐技能', 'Say what you want; skills show up here')));
+    }
+    function draw() {
+      const t = total();
+      const tall = items.filter((x) => x.h > x.w * 1.1).length;
+      sum.textContent = items.length ? tr(`${items.length} 段 · ${mmss(t)} · ${tall > items.length / 2 ? '多为竖拍' : '多为横拍'}`, `${items.length} clips · ${mmss(t)} · mostly ${tall > items.length / 2 ? 'tall' : 'wide'}`) : tr('还没选素材', 'No clips yet');
+      S.put(list, items.map((x, i) => h('div', { class: 'footli' }, icon('video', 14), h('span', { class: 'grow', title: x.path }, x.name), h('small', { class: 'muted' }, `${mmss(x.duration)} · ${orient(x)}`),
+        h('button', { class: 'iconbtn', 'aria-label': tr('移除', 'Remove'), onclick: () => { items.splice(i, 1); draw(); } }, icon('x', 12)))));
+      const d = duration || suggest();
+      pills(durBox, [30, 60, 120, 180, 300], d, (v) => { duration = v; }, (v) => (v >= 60 ? `${v / 60}m` : `${v}s`));
+      pills(ratioBox, ['auto', '16:9', '9:16', '1:1'], ratio, (v) => { ratio = v; }, (v) => (v === 'auto' ? tr('跟素材', 'Match') : v));
+      start.disabled = !items.length;
+    }
+    let tmr = null;
+    need.addEventListener('input', () => { S.state.footDraft = need.value; clearTimeout(tmr); tmr = setTimeout(drawSkills, 300); });
+    start.onclick = () => guard(async () => {
+      const brief = need.value.trim() || tr('把这些素材剪成一条好看的片子', 'Cut these clips into a good film');
+      start.disabled = true;
+      const p = await api['lab:create']({ brief, duration: duration || suggest(), ratio: ratio === 'auto' ? undefined : ratio, ingredients: [...chosen.keys()], footage: items.map((x) => x.path) });
+      Object.assign(S.state, { footDraft: '', labPending: [] });
+      dlg.close();
+      L.id = p.id;
+      L.chatOpen = true;
+      L.tab = 'chat';
+      localStorage.setItem('sslab.lab', p.id);
+      S.setPage('lab');
+      lookThenPlan(S, p.id, brief);
+    });
+    const dlg = h('dialog', { class: 'footstart' },
+      h('div', { class: 'row' }, icon('film', 18), h('b', { class: 'grow' }, tr('用我拍的素材做片', 'Make a film from my footage')), h('button', { class: 'iconbtn', 'aria-label': tr('关闭', 'Close'), onclick: () => dlg.close() }, icon('x', 16))),
+      h('p', { class: 'muted' }, tr('选一批你拍的视频，说想剪成什么。导演会先看一遍素材，再挑镜头、配乐、剪辑；素材留在原处，截取不花钱，只有缺的镜头才生成。也可以拿它来测试一个需求。', 'Pick the videos you shot and say what to make. The director looks through them first, then picks shots, scores and cuts. Files stay where they are; cutting is free, only missing shots are generated. Also a quick way to test a brief.')),
+      h('div', { class: 'row' }, h('button', { onclick: () => pick(false) }, icon('video', 15), tr('选视频', 'Choose videos')), h('button', { onclick: () => pick(true) }, icon('folder', 15), tr('选文件夹', 'Choose a folder')), h('span', { class: 'grow' }), sum),
+      list,
+      need,
+      h('div', { class: 'row' }, icon('clock', 15), durBox, icon('frame', 15), ratioBox),
+      h('div', { class: 'footsk' }, h('small', { class: 'muted' }, tr('加些技能（可选）', 'Add skills (optional)')), skills),
+      h('div', { class: 'row end' }, h('button', { onclick: () => dlg.close() }, tr('取消', 'Cancel')), start));
+    dlg.addEventListener('close', () => dlg.remove());
+    document.body.append(dlg);
+    draw();
+    drawSkills();
+    dlg.showModal();
+  }
+  window.labFootageStart = (S) => openFootageStart(S);
+
+  /** Look at the footage, then hand the brief to the director. */
+  async function lookThenPlan(S, id, brief) {
+    S.toast(tr('导演在看素材…', 'The director is looking through the footage…'));
+    try { await S.api['lab:analyzeFootage'](id); } catch (e) { S.toast(e.message, 'err'); }
+    if (L.id === id) await window.renderLab(S).catch(() => {});
+    if (brief) sendChat(S, id, brief);
+  }
+
+  function footageRow(S, p) {
+    const { h, api, guard } = S;
+    const ft = p.footage || [];
+    if (!ft.length) return null;
+    const used = new Map();
+    for (const sh of p.plan?.shots || []) if (sh.source?.footage) used.set(sh.source.footage, [...(used.get(sh.source.footage) || []), sh.n]);
+    const done = ft.filter((f) => f.status === 'done').length;
+    const pending = ft.filter((f) => f.status !== 'done').length;
+    const add = (folder) => guard(async () => { L.project = await api['lab:addFootage'](p.id, { folder }); window.renderLab(S); api['lab:analyzeFootage'](p.id).then(() => window.renderLab(S)).catch((e) => S.toast(e.message, 'err')); });
+    return h('section', { class: 'footrow', 'aria-label': tr('我的素材', 'My footage') },
+      h('div', { class: 'foothead' }, icon('film', 15), h('b', {}, tr('我的素材', 'My footage')),
+        h('small', { class: 'muted' }, tr(`${ft.length} 段 · ${mmss(ft.reduce((a, f) => a + (f.duration || 0), 0))} · 看过 ${done}`, `${ft.length} clips · ${mmss(ft.reduce((a, f) => a + (f.duration || 0), 0))} · ${done} seen`)),
+        h('span', { class: 'grow' }),
+        pending ? h('button', { class: 'linkish', onclick: () => guard(async () => { await api['lab:analyzeFootage'](p.id); window.renderLab(S); }) }, tr(ft.some((f) => f.status === 'failed') ? '重看没看成的' : '接着看', ft.some((f) => f.status === 'failed') ? 'Retry failed' : 'Look now')) : null,
+        h('button', { class: 'iconbtn', title: tr('加视频', 'Add videos'), 'aria-label': tr('加视频', 'Add videos'), onclick: () => add(false) }, icon('plus', 15)),
+        h('button', { class: 'iconbtn', title: tr('加文件夹', 'Add a folder'), 'aria-label': tr('加文件夹', 'Add a folder'), onclick: () => add(true) }, icon('folder', 15))),
+      h('div', { class: 'foottiles' }, ft.map((f) => {
+        const pic = f.frames?.[Math.min(1, f.frames.length - 1)]?.file;
+        const st = FOOT_STATE[f.status] || FOOT_STATE.new;
+        const uses = used.get(f.id) || [];
+        return h('div', { class: `foottile ${f.status}`, title: [f.name, f.desc?.summary, f.desc?.place, f.error].filter(Boolean).join('\n') },
+          pic ? h('img', { src: ws(pic), alt: '' }) : h('div', { class: 'ph' }, icon('video', 18)),
+          h('span', { class: 'tag' }, `${f.id} · ${mmss(f.duration)}`),
+          h('span', { class: `fstate ${f.status}` }, tr(...st)),
+          uses.length ? h('span', { class: 'fuse', title: tr(`用在第 ${uses.join('、')} 镜`, `Used in shot ${uses.join(', ')}`) }, `×${uses.length}`) : null,
+          h('button', { class: 'rm', 'aria-label': tr('移除', 'Remove'), onclick: () => guard(async () => { await api['lab:removeFootage'](p.id, f.id); window.renderLab(S); }) }, icon('x', 12)),
+          h('small', {}, f.desc?.place || f.desc?.summary || f.name));
+      })));
+  }
+
+  /** In the shot panel: which stretch of which clip this shot is cut from. */
+  function sourceRow(S, p, s) {
+    const { h, api, guard } = S;
+    const ft = p.footage || [];
+    if (!ft.length) return null;
+    const src = s.source || { footage: '', start: 0, end: 0 };
+    const sel = h('select', { 'aria-label': tr('画面来源', 'Picture from') }, h('option', { value: '', selected: !src.footage }, tr('生成', 'Generated')), ft.map((f) => h('option', { value: f.id, selected: f.id === src.footage }, `${f.id} · ${f.desc?.place || f.name}`)));
+    const num = (v) => h('input', { type: 'number', step: '0.1', min: '0', value: String(v ?? 0), class: 'secin' });
+    const a = num(src.start);
+    const b = num(src.end);
+    const save = () => guard(async () => {
+      const f = ft.find((x) => x.id === sel.value);
+      const start = Number(a.value) || 0;
+      const end = Number(b.value) || start + Number(s.seconds || 4);
+      L.project = await api['lab:update'](p.id, { shot: { n: s.n, fields: { source: f ? { footage: f.id, start, end } : { footage: '', start: 0, end: 0 } } } });
+      if (f) await api['lab:generate'](p.id, { what: 'footage' }).catch(() => {});
+      window.renderLab(S);
+    });
+    for (const el of [sel, a, b]) el.addEventListener('change', save);
+    return h('div', { class: 'row srcrow' }, icon('film', 14), h('small', { class: 'muted' }, tr('画面', 'Picture')), sel, src.footage ? [a, h('small', {}, '–'), b, h('small', { class: 'muted' }, 's')] : null);
   }
 
   // ---------- pipeline ----------
@@ -534,6 +691,7 @@
           kf ? h('img', { src: ws(kf), alt: '' }) : h('div', { class: 'ph' }, icon('image', 20)),
           clip?.file ? h('span', { class: 'playmark' }, icon('play', 12)) : null,
           h('span', { class: 'tag' }, `${String(s.n).padStart(2, '0')} · ${s.seconds}s`),
+          s.source?.footage ? h('span', { class: 'owntag', title: tr(`取自素材 ${s.source.footage} ${s.source.start}–${s.source.end}s`, `From footage ${s.source.footage} ${s.source.start}–${s.source.end}s`) }, icon('film', 11)) : null,
           dot ? h('span', { class: `sdot ${dot}`, title: qa?.issues?.join('；') || '' }) : null),
         h('div', { class: 'meta' },
           h('span', { title: s.camera }, icon('camera', 13), camWord(s.camera)),
@@ -560,6 +718,7 @@
         clip?.file ? h('video', { src: ws(clip.file), poster: kf ? ws(kf) : null, controls: true }) : kf ? h('img', { src: ws(kf), alt: '' }) : h('div', { class: 'ph' }, icon('image', 28)),
         clip?.qa && clip.qa.score != null ? h('div', { class: `qa ${clip.qa.score <= 3 ? 'low' : ''}` }, h('b', {}, `${clip.qa.score}/5`), (clip.qa.issues || []).slice(0, 2).map((x) => h('span', {}, x))) : null),
       h('div', { class: 'fields' },
+        sourceRow(S, p, s),
         field('what', 'image', 3), field('camera', 'camera'), field('lighting', 'lighting'),
         field('dialogue', 'talk', 1), field('sfx', 'fx', 1), field('music_cue', 'music', 1),
         h('div', { class: 'row' },

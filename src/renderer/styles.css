@@ -840,3 +840,45 @@ dialog.castdlg textarea { width: 100%; margin: 4px 0 10px; }
 .srclist { display: flex; flex-direction: column; gap: 2px; }
 .srclist a { font-size: 12px; color: var(--info); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .srclist a:hover { text-decoration: underline; }
+
+/* My footage: the start dialog, the footage row in the Lab, and shots cut from it */
+.homealt { display: flex; justify-content: center; margin-top: 10px; }
+.homealt .linkish { display: inline-flex; align-items: center; gap: 6px; }
+.footentry { display: inline-flex; align-items: center; gap: 6px; }
+dialog.footstart { width: min(680px, 92vw); max-height: 86vh; border: 0; border-radius: 18px; padding: 18px; box-shadow: var(--lift); display: flex; flex-direction: column; gap: 12px; }
+dialog.footstart:not([open]) { display: none; }
+dialog.footstart::backdrop { background: rgba(10,10,10,.25); }
+dialog.footstart p { margin: 0; font-size: 13px; line-height: 1.6; }
+dialog.footstart .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+dialog.footstart .row.end { justify-content: flex-end; }
+dialog.footstart .row > button:not(.iconbtn) { display: inline-flex; align-items: center; gap: 6px; }
+.footlist { max-height: 180px; overflow: auto; display: flex; flex-direction: column; gap: 2px; }
+.footlist:empty { display: none; }
+.footli { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 8px; font-size: 13px; }
+.footli:hover { background: var(--panel); }
+.footli .iconbtn { width: 24px; height: 24px; min-width: 24px; padding: 0; border: 0; background: none; box-shadow: none; display: grid; place-items: center; color: var(--faint); }
+.footli .iconbtn:hover { color: var(--text); }
+.footli .grow { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.footneed { width: 100%; resize: vertical; font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+.footsk { display: flex; flex-direction: column; gap: 6px; }
+.footskills { display: flex; flex-wrap: wrap; gap: 6px; }
+.footskills .chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); height: 28px; font-size: 12px; }
+.footrow { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 10px; }
+.foothead { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.foottiles { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.foottile { position: relative; flex: 0 0 132px; width: 132px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.foottile img, .foottile .ph { width: 132px; height: 80px; object-fit: cover; border-radius: 10px; background: var(--panel); display: grid; place-items: center; color: var(--faint); }
+.foottile.new img, .foottile.looking img { opacity: .6; }
+.foottile .tag { position: absolute; left: 6px; top: 58px; font: 10px var(--mono); color: #fff; background: rgba(0,0,0,.5); padding: 1px 5px; border-radius: 6px; }
+.foottile .fstate { position: absolute; left: 6px; top: 6px; font-size: 10px; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.85); color: var(--text2); }
+.foottile .fstate.looking { background: var(--accent); color: var(--accent-ink); }
+.foottile .fstate.failed { background: #c0392b; color: #fff; }
+.foottile .fstate.done { display: none; }
+.foottile .fuse { position: absolute; right: 6px; top: 58px; font: 10px var(--mono); color: var(--accent-ink); background: var(--accent); padding: 1px 5px; border-radius: 6px; }
+.foottile .rm { position: absolute; right: 4px; top: 4px; width: 20px; height: 20px; padding: 0; border-radius: 10px; display: none; place-items: center; }
+.foottile:hover .rm { display: grid; }
+.foottile small { display: block; max-width: 132px; font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.owntag { position: absolute; left: 6px; bottom: 6px; width: 18px; height: 18px; border-radius: 9px; display: grid; place-items: center; background: rgba(255,255,255,.9); color: var(--text2); }
+.srcrow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.srcrow select { max-width: 220px; }
+.srcrow .secin { width: 72px; }

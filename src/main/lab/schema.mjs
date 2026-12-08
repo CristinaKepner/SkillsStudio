@@ -23,6 +23,11 @@ const SHOT = obj({
   characters: arr({ type: 'string' }, 'ids of characters that appear'),
   setting: str('id of the setting'),
   skills: arr({ type: 'string' }, 'ids of recipe items or library skills this shot applies'),
+  source: obj({
+    footage: str('id of the user\'s own footage this shot is cut from, or "" for a generated shot'),
+    start: num('Seconds into that footage where the shot starts (0 when generated)'),
+    end: num('Seconds into that footage where it ends (0 when generated)'),
+  }, 'Where the picture comes from: a stretch of the user\'s footage, or generated'),
   story: str('What changes in the story in this shot, and how it follows from the previous shot (cause → effect). One sentence.'),
   state: arr(obj({
     id: str('character id'),

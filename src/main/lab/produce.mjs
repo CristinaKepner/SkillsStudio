@@ -7,6 +7,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { planCuts, exposureFix, levelFix } from './cutplan.mjs';
 import { beatsOf } from './beats.mjs';
+import { isFootageShot, cutShot, grabFrame } from './footage.mjs';
 
 const execFileP = promisify(execFile);
 // ffmpeg's own explanation is at the end of stderr; the default message is just the command line.
@@ -69,8 +70,12 @@ export function clipPrompt(plan, shot, language) {
     'No background music (music is added in the edit).',
   ].filter(Boolean).join(' ');
   const chars = castLines(plan, shot);
+  // The place, spelled out: when the video model refuses the first frame, this is all that keeps the
+  // room the same from shot to shot.
+  const place = (d.settings || []).find((x) => x.id === shot.setting);
   return [
     `${shot.what}`,
+    place?.look ? `Setting (the same place in every shot): ${place.name ? `${place.name} — ` : ''}${place.look}.` : '',
     chars.length ? `Characters (keep exactly as described, same people as in the first frame): ${chars.join(' | ')}.` : '',
     `Camera: ${shot.camera}. Shot size ${shot.shot_size}.`,
     `Lighting: ${shot.lighting}. Style: ${d.style_anchor}.`,
@@ -94,11 +99,12 @@ export function bgmPrompt(plan, seconds, part, parts) {
 export function estimate(project, what, shots, prices = {}) {
   const plan = project.plan;
   if (!plan) return { images: 0, videoSeconds: 0, cost: null };
-  const list = plan.shots.filter((s) => !shots?.length || shots.includes(s.n));
+  // Shots cut from the user's own footage cost nothing.
+  const list = plan.shots.filter((s) => (!shots?.length || shots.includes(s.n)) && !isFootageShot(project, s));
   let images = 0;
   let videoSeconds = 0;
   const want = (k) => what === k || what === 'all';
-  if (want('characters')) images += (plan.director.characters || []).filter((c) => !project.assets.characters[c.id]).length;
+  if (want('characters')) images += needRefs(project).filter((x) => x.kind === 'characters').length;
   if (want('keyframes')) images += list.filter((s) => !project.assets.keyframes[s.n]).length;
   if (want('clips')) videoSeconds += list.filter((s) => !project.assets.clips[s.n]?.file).reduce((a, s) => a + clipSeconds(s.seconds), 0);
   if (want('bgm') && !project.assets.bgm?.file) videoSeconds += bgmParts(totalSeconds(plan)).reduce((a, b) => a + b, 0);
@@ -130,11 +136,14 @@ export async function produce(ctx, what, shots) {
   const want = (k) => what === k || what === 'all';
   const errors = [];
   const step = async (fn) => { try { await fn(); } catch (e) { if (ctx.signal?.aborted) throw e; errors.push(e); } };
+  // Shots from the user's footage: cut and given a poster, locally, whatever was asked for.
+  if (want('footage') || want('keyframes') || want('clips') || want('edit')) await step(() => makeFootageShots(ctx, what === 'footage' || what === 'edit' ? p.plan.shots : list));
+  if (what === 'footage') { if (errors.length) throw new Error(`${errors.length} 个步骤出错：${errors[0].message}`.slice(0, 400)); return; }
   // Keyframes come with their references; a failed shot does not stop the rest of the film.
   if (want('characters') || want('keyframes')) await step(() => makeCharacters(ctx));
   if (want('keyframes')) await step(() => makeKeyframes(ctx, list));
   if (want('clips')) await step(() => makeClips(ctx, list));
-  if (what === 'review') await step(() => pool(list.filter((s) => p.assets.clips[s.n]?.file && !p.assets.clips[s.n].qa?.score), 3, async (s) => {
+  if (what === 'review') await step(() => pool(list.filter((s) => p.assets.clips[s.n]?.file && !p.assets.clips[s.n].qa?.score && !isFootageShot(p, s)), 3, async (s) => {
     p.assets.clips[s.n].qa = await reviewClip(ctx, s, ctx.store.abs(p.assets.clips[s.n].file));
     ctx.save(p);
     ctx.emit({ stage: 'generate', item: `qa:${s.n}`, status: 'done' });
@@ -169,10 +178,43 @@ async function refUri(ctx, rel) {
   }
 }
 
+/** Reference sheets still to draw: characters and settings that appear in a generated shot. */
+function needRefs(p) {
+  const gen = p.plan.shots.filter((s) => !isFootageShot(p, s));
+  const footage = (p.footage || []).length > 0;
+  const usedC = new Set(gen.flatMap((s) => s.characters || []));
+  const usedS = new Set(gen.map((s) => s.setting));
+  return [...(p.plan.director.characters || []).map((c) => ({ kind: 'characters', ...c })), ...(p.plan.director.settings || []).map((s) => ({ kind: 'settings', ...s }))]
+    .filter((x) => !(p.assets[x.kind] || {})[x.id])
+    .filter((x) => !footage || (x.kind === 'characters' ? usedC.has(x.id) : usedS.has(x.id)));
+}
+
+async function makeFootageShots(ctx, list) {
+  const { project: p, store } = ctx;
+  const todo = list.filter((s) => isFootageShot(p, s) && (!p.assets.clips[s.n]?.file || !p.assets.keyframes[s.n]));
+  await pool(todo, 2, async (s) => {
+    const f = p.footage.find((x) => x.id === s.source.footage);
+    if (!fs.existsSync(f.path)) throw new Error(`找不到素材文件：${f.path}`);
+    const nn = String(s.n).padStart(2, '0');
+    ctx.emit({ stage: 'generate', item: `clip:${s.n}`, status: 'running', note: 'cut from footage' });
+    if (!p.assets.keyframes[s.n]) {
+      const kf = store.rel(p.id, 'keyframes', `${nn}.jpg`);
+      await grabFrame(ctx.ffmpeg, f.path, s.source.start + 0.1, store.abs(kf));
+      p.assets.keyframes[s.n] = kf;
+    }
+    if (!p.assets.clips[s.n]?.file) {
+      const rel = store.rel(p.id, 'clips', `${nn}.mp4`);
+      const r = await cutShot(ctx.ffmpeg, f.path, s.source.start, s.source.end - s.source.start, store.abs(rel));
+      p.assets.clips[s.n] = { status: 'done', file: rel, from: { footage: f.id, start: r.start, end: r.start + r.dur } };
+    }
+    ctx.save(p);
+    ctx.emit({ stage: 'generate', item: `clip:${s.n}`, status: 'done', file: p.assets.clips[s.n].file });
+  });
+}
+
 async function makeCharacters(ctx) {
   const { project: p, store, settings } = ctx;
-  const todo = [...(p.plan.director.characters || []).map((c) => ({ kind: 'characters', ...c })), ...(p.plan.director.settings || []).map((s) => ({ kind: 'settings', ...s }))]
-    .filter((x) => !p.assets[x.kind][x.id]);
+  const todo = needRefs(p);
   await pool(todo, 4, async (x) => {
     const rel = store.rel(p.id, 'refs', `${x.kind === 'characters' ? 'char' : 'set'}-${x.id.replace(/[^a-z0-9_-]/gi, '')}.png`);
     ctx.emit({ stage: 'generate', item: `ref:${x.id}`, status: 'running' });
@@ -189,7 +231,7 @@ async function makeCharacters(ctx) {
 
 async function makeKeyframes(ctx, list) {
   const { project: p, store, settings } = ctx;
-  await pool(list.filter((s) => !p.assets.keyframes[s.n]), 4, async (s) => {
+  await pool(list.filter((s) => !p.assets.keyframes[s.n] && !isFootageShot(p, s)), 4, async (s) => {
     const rel = store.rel(p.id, 'keyframes', `${String(s.n).padStart(2, '0')}.png`);
     ctx.emit({ stage: 'generate', item: `kf:${s.n}`, status: 'running' });
     // The character sheets (and the setting) go in as reference images, so every shot draws the
@@ -217,7 +259,7 @@ async function makeKeyframes(ctx, list) {
 
 async function makeClips(ctx, list) {
   const { project: p, store, settings } = ctx;
-  await pool(list.filter((s) => !p.assets.clips[s.n]?.file), 4, async (s) => {
+  await pool(list.filter((s) => !p.assets.clips[s.n]?.file && !isFootageShot(p, s)), 4, async (s) => {
     const rel = store.rel(p.id, 'clips', `${String(s.n).padStart(2, '0')}.mp4`);
     const kf = p.assets.keyframes[s.n];
     const assets = kf ? [{ role: 'first_frame', url: `data:image/png;base64,${fs.readFileSync(store.abs(kf)).toString('base64')}` }] : undefined;
@@ -296,7 +338,11 @@ async function measureClip(ffmpeg, file) {
   const duration = dm ? Number(dm[1]) * 3600 + Number(dm[2]) * 60 + Number(dm[3]) : 0;
   const ys = [...err.matchAll(/lavfi\.signalstats\.YAVG=([\d.]+)/g)].map((m) => Number(m[1]));
   const mv = err.match(/mean_volume:\s*(-?[\d.]+) dB/);
-  return { duration, luma: ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : 0, meanDb: mv ? Number(mv[1]) : null, audio: /Stream #\d+:\d+.*Audio/.test(err) };
+  const vm = err.match(/Stream #\d+:\d+[^\n]*Video:[^\n]*?(\d{2,5})x(\d{2,5})/);
+  let [w, h] = vm ? [Number(vm[1]), Number(vm[2])] : [0, 0];
+  const rot = err.match(/rotation of (-?[\d.]+) degrees/);
+  if (rot && Math.abs(Math.round(Number(rot[1]))) % 180 === 90) [w, h] = [h, w];
+  return { w, h, duration, luma: ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : 0, meanDb: mv ? Number(mv[1]) : null, audio: /Stream #\d+:\d+.*Audio/.test(err) };
 }
 
 async function hasAudio(ffmpeg, file) {
@@ -349,18 +395,26 @@ async function editInner(ctx) {
     const dst = path.join(tmp, `seg${String(s.n).padStart(2, '0')}.mp4`);
     const dur = c.dur;
     const audio = info[s.n].audio;
-    const gain = prefs.levels && audio ? levelFix(info[s.n].meanDb, { talk: !!String(s.dialogue || '').trim(), music: !!bgm }) : 0;
+    const said = !!String(s.dialogue || '').trim() || !!(isFootageShot(p, s) && p.footage.find((f) => f.id === s.source.footage)?.desc?.speech);
+    const gain = prefs.levels && audio ? levelFix(info[s.n].meanDb, { talk: said, music: !!bgm }) : 0;
     const args = ['-v', 'error', '-y', '-ss', String(c.start), '-i', src];
     if (!audio) args.push('-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo');
-    const vf = [`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`, 'fps=30'];
+    // A clip much taller or wider than the frame (a phone clip in a 16:9 film) sits whole in the
+    // middle over a blurred, filled copy of itself instead of losing most of the picture to the crop.
+    const ar = info[s.n].w && info[s.n].h ? info[s.n].w / info[s.n].h : W / H;
+    const pad = Math.max(ar / (W / H), (W / H) / ar) > 1.5;
+    const vf = pad
+      ? [`split[bg0][fg0];[bg0]scale=${Math.round(W / 4)}:${Math.round(H / 4)}:force_original_aspect_ratio=increase,crop=${Math.round(W / 4)}:${Math.round(H / 4)},boxblur=12:2,scale=${W}:${H}[bg];[fg0]scale=${W}:${H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2`, 'fps=30']
+      : [`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`, 'fps=30'];
     if (expo[i]) vf.push(`exposure=exposure=${expo[i]}`);
-    vf.push('format=yuv420p');
+    // Square pixels everywhere: a rounding in the scale can leave 2559:2560, and concat refuses mixed ones.
+    vf.push('setsar=1', 'format=yuv420p');
     // A few milliseconds of fade at both ends of every shot's sound: no clicks at the cuts.
     const af = ['aresample=48000', ...(gain ? [`volume=${gain}dB`] : []), 'afade=t=in:d=0.012', `afade=t=out:st=${Math.max(0, dur - 0.012).toFixed(3)}:d=0.012`, 'apad'];
     args.push('-t', String(dur), '-vf', vf.join(','), '-map', '0:v:0', '-map', audio ? '0:a:0' : '1:a:0',
       '-af', af.join(','), '-ac', '2', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-c:a', 'aac', '-b:a', '192k', '-shortest', dst);
     await run(ff, args);
-    segs.push({ file: dst, dur, shot: s, start: c.start, exposure: expo[i], gain, clipLen: info[s.n].duration });
+    segs.push({ file: dst, dur, shot: s, start: c.start, exposure: expo[i], gain, clipLen: info[s.n].duration, fit: pad ? 'blur' : 'fill' });
   }
   // Join: cuts with concat, dissolves/fades with xfade + acrossfade (0.5 s). Every segment is put
   // on one time base first: concat outputs AV_TIME_BASE while an mp4 stream keeps its own, and
@@ -409,7 +463,7 @@ async function editInner(ctx) {
     bgm: bgm ? [{ start: 0, end: total }] : [],
     // What the edit decided, for the Cut station and for exporting the project.
     music: music ? { bpm: music.bpm, synced, confidence: music.confidence, pump: music.pump, onBeat: cut.onBeat, cuts: n, start: ms, beats: music.beats.filter((b) => b >= ms && b <= ms + total).map((b) => Math.round((b - ms) * 1000) / 1000) } : null,
-    segs: segs.map((x, i) => ({ n: x.shot.n, file: p.assets.clips[x.shot.n].file, start: x.start, dur: x.dur, at: spans[i].start, clipLen: x.clipLen, exposure: x.exposure, gain: x.gain, transition: x.shot.transition || 'cut' })),
+    segs: segs.map((x, i) => ({ n: x.shot.n, file: p.assets.clips[x.shot.n].file, start: x.start, dur: x.dur, at: spans[i].start, clipLen: x.clipLen, exposure: x.exposure, gain: x.gain, fit: x.fit, transition: x.shot.transition || 'cut' })),
     bgmFile: p.assets.bgm?.file || null,
     prefs,
   };

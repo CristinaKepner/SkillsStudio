@@ -16,6 +16,7 @@ import { rankArchetypes } from './recommend.mjs';
 import { toFcpxml } from './fcpxml.mjs';
 import { AssetStore, asCharacter } from './assets.mjs';
 import { webSearch, searchModels } from '../search.mjs';
+import { listVideos, probe, ratioFor, sample, describe, visionModels, clampSource, isFootageShot, VIDEO_EXT } from './footage.mjs';
 
 const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题材', '表演', '转场'];
 
@@ -154,6 +155,8 @@ export function registerLab(svc) {
       const det = planDetails(next);
       for (const st of steps) trace(id, tr, st, 'done', det[st]);
       ev(id, { stage: stage || 'director', status: 'done' });
+      // Shots from the user's own footage are cut right away: it is local and free.
+      if (next.shots.some((x) => isFootageShot(fresh, x) && !fresh.assets.clips[x.n]?.file) && !jobs.has(id)) { try { generate(id, { what: 'footage' }); } catch {} }
       return fresh;
     } catch (e) {
       w.end();
@@ -166,13 +169,14 @@ export function registerLab(svc) {
   function setShot(p, n, fields) {
     const sh = p.plan?.shots.find((x) => x.n === n);
     if (!sh) return false;
-    const allowed = ['act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'skills', 'story', 'state'];
+    const allowed = ['act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'skills', 'story', 'state', 'source'];
     // Names models tend to use for the picture field.
     const ALIAS = { description: 'what', picture: 'what', action: 'what', 画面: 'what', light: 'lighting', sound: 'sfx', duration: 'seconds' };
     fields = Object.fromEntries(Object.entries(fields || {}).map(([k, v]) => [ALIAS[k] || k, v]));
-    for (const [k, v] of Object.entries(fields || {})) if (allowed.includes(k)) sh[k] = k === 'seconds' ? Math.max(2, Math.min(15, Number(v) || sh.seconds)) : v;
+    for (const [k, v] of Object.entries(fields || {})) if (allowed.includes(k)) sh[k] = k === 'seconds' ? Math.max(1, Math.min(15, Number(v) || sh.seconds)) : v;
+    if (fields?.source) Object.assign(sh, clampSource(sh, p.footage));
     // Anything visual or audible changed: this shot's media must be remade.
-    if (Object.keys(fields || {}).some((k) => ['what', 'shot_size', 'camera', 'lighting', 'characters', 'setting', 'state'].includes(k))) delete p.assets.keyframes[n];
+    if (Object.keys(fields || {}).some((k) => ['what', 'shot_size', 'camera', 'lighting', 'characters', 'setting', 'state', 'source'].includes(k))) delete p.assets.keyframes[n];
     if (Object.keys(fields || {}).some((k) => k !== 'music_cue' && k !== 'transition')) delete p.assets.clips[n];
     return true;
   }
@@ -188,8 +192,10 @@ export function registerLab(svc) {
 
   handle('lab:list', () => store().list());
   handle('lab:get', (id) => store().get(id));
-  handle('lab:create', ({ brief, duration, ratio, ingredients } = {}) => {
-    const p = store().create({ brief: String(brief || ''), duration: Number(duration) || 60, ratio: ratio || '16:9' });
+  handle('lab:create', ({ brief, duration, ratio, ingredients, footage } = {}) => {
+    const items = (footage || []).map((f) => picked.get(f)).filter(Boolean);
+    const p = store().create({ brief: String(brief || ''), duration: Number(duration) || 60, ratio: ratio || (items.length ? ratioFor(items) : '16:9') });
+    if (items.length) p.footage = footageEntries([], items);
     for (const id of ingredients || []) { const s = addIngredient(p, { id }); if (s) learn('skill', { id: s.id, title: s.title || s.name, project: p.id }); }
     learn('experiment', { project: p.id });
     return store().save(p);
@@ -205,6 +211,92 @@ export function registerLab(svc) {
     if (patch.editPrefs) p.editPrefs = { ...(p.editPrefs || {}), ...Object.fromEntries(Object.entries(patch.editPrefs).filter(([k]) => ['beats', 'exposure', 'trimHead', 'levels'].includes(k)).map(([k, v]) => [k, !!v])) };
     return store().save(p);
   });
+  // ---------- the user's own footage ----------
+  // Paths come only from the open dialog (kept here with what probing found), never from the page.
+  const picked = new Map();
+  const ff = async () => {
+    if (!svc.tools().ffmpeg && svc.needFfmpeg) await svc.needFfmpeg();
+    const f = svc.tools().ffmpeg;
+    if (!f) throw new Error('需要 ffmpeg 才能读视频，正在下载，稍后再试。');
+    return f;
+  };
+  async function pickFootage({ folder } = {}) {
+    const r = await svc.dialog.showOpenDialog(svc.win(), folder
+      ? { properties: ['openDirectory'] }
+      : { properties: ['openFile', 'multiSelections'], filters: [{ name: 'Video', extensions: ['mp4', 'mov', 'm4v', 'webm', 'mkv', 'avi', 'mts', 'm2ts', '3gp'] }] });
+    if (r.canceled || !r.filePaths?.length) return [];
+    const files = (folder ? listVideos(r.filePaths[0]) : r.filePaths.filter((f) => VIDEO_EXT.test(f))).slice(0, 300);
+    const f = await ff();
+    const out = [];
+    for (const file of files) {
+      try {
+        const info = await probe(f, file);
+        const item = { path: file, name: path.basename(file), size: fs.statSync(file).size, ...info };
+        picked.set(file, item);
+        out.push(item);
+      } catch {}
+    }
+    return out;
+  }
+  function footageEntries(have, items) {
+    const out = [...have];
+    let n = Math.max(0, ...have.map((x) => Number(String(x.id).slice(1)) || 0));
+    for (const it of items) {
+      if (out.some((x) => x.path === it.path)) continue;
+      out.push({ id: `f${++n}`, path: it.path, name: it.name, size: it.size, duration: it.duration, w: it.w, h: it.h, fps: it.fps, audio: it.audio, shotAt: it.shotAt, status: 'new' });
+    }
+    // Shooting order first, so the list reads like the trip.
+    return out.sort((a, b) => String(a.shotAt || a.name).localeCompare(String(b.shotAt || b.name)));
+  }
+  handle('lab:pickFootage', (opts) => pickFootage(opts));
+  handle('lab:addFootage', async (id, opts = {}) => {
+    const items = await pickFootage(opts);
+    const p = store().get(id);
+    if (items.length) p.footage = footageEntries(p.footage || [], items);
+    return store().save(p);
+  });
+  handle('lab:removeFootage', (id, fid) => {
+    const p = store().get(id);
+    p.footage = (p.footage || []).filter((f) => f.id !== fid);
+    return store().save(p);
+  });
+  // Look at every clip not looked at yet: frames, a stretch of sound, and what a vision model saw.
+  const analyzing = new Map();
+  handle('lab:analyzeFootage', (id) => {
+    if (analyzing.has(id)) return analyzing.get(id);
+    const run = (async () => {
+      const s = store();
+      const todo = (s.get(id).footage || []).filter((f) => f.status !== 'done');
+      if (!todo.length) return s.get(id);
+      const f = await ff();
+      const m = moss();
+      const models = visionModels(settings, await m.availableModels().catch(() => []));
+      const put = (fid, patch) => { const x = s.get(id); const it = (x.footage || []).find((y) => y.id === fid); if (it) Object.assign(it, patch); s.save(x); };
+      let i = 0;
+      await Promise.all(Array.from({ length: Math.min(3, todo.length) }, async () => {
+        while (i < todo.length) {
+          const it = todo[i++];
+          ev(id, { stage: 'footage', item: it.id, status: 'running', name: it.name });
+          try {
+            const dir = s.rel(id, 'footage', it.id);
+            const smp = await sample(f, it.path, it, s.abs(dir));
+            const frames = smp.frames.map((x) => ({ t: x.t, file: path.join(dir, path.basename(x.file)) }));
+            put(it.id, { frames, meanDb: smp.meanDb, status: 'looking' });
+            const desc = await describe({ moss: m, models, name: it.name, info: it, frames: smp.frames, wav: smp.wav, meanDb: smp.meanDb });
+            put(it.id, { desc, status: 'done', error: '' });
+            ev(id, { stage: 'footage', item: it.id, status: 'done', detail: desc.summary });
+          } catch (e) {
+            put(it.id, { status: 'failed', error: String(e.message).slice(0, 200) });
+            ev(id, { stage: 'footage', item: it.id, status: 'failed', error: e.message });
+          }
+        }
+      }));
+      return s.get(id);
+    })().finally(() => analyzing.delete(id));
+    analyzing.set(id, run);
+    return run;
+  });
+
   handle('lab:addIngredient', (id, item) => {
     const p = store().get(id);
     const s = addIngredient(p, item);
@@ -552,7 +644,7 @@ export function registerLab(svc) {
     }
   });
 
-  handle('lab:generate', (id, { what, shots } = {}) => {
+  function generate(id, { what, shots } = {}) {
     if (jobs.has(id)) throw new Error('这个实验正在生成，等它结束或先停止。');
     const ac = new AbortController();
     jobs.set(id, ac);
@@ -620,7 +712,8 @@ export function registerLab(svc) {
       }
     })();
     return { started: true };
-  });
+  }
+  handle('lab:generate', generate);
   handle('lab:stop', (id) => { jobs.get(id)?.abort(); return true; });
   handle('lab:running', (id) => jobs.has(id));
   handle('lab:fork', (id, note) => store().fork(id, note || ''));

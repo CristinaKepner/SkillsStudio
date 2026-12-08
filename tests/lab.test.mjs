@@ -62,6 +62,11 @@ test('prompts carry continuity and sound, never request text', () => {
   assert.match(c, /早，老样子？/);
   assert.match(c, /wind chime/);
   assert.match(c, /No background music/);
+  // The room is written out, so a clip made without its first frame still stays in the same place.
+  const p3 = structuredClone(plan);
+  p3.director.settings = [{ id: 'cafe', name: 'Corner café', look: 'pale oak counter, brass lamps' }];
+  p3.shots[1].setting = 'cafe';
+  assert.match(clipPrompt(p3, p3.shots[1], '中文'), /Setting \(the same place in every shot\): Corner café — pale oak counter/);
 });
 
 test('ledger add, update, drop', () => {
@@ -208,7 +213,7 @@ test('the edit joins cuts and dissolves in any order, with or without sound, wit
   trans.forEach((_, i) => {
     const rel = `lab/${p.id}/clips/${i + 1}.mp4`;
     const audio = i === 3 ? [] : ['-f', 'lavfi', '-i', 'sine=f=440:d=3'];
-    execFileSync(ff, ['-v', 'error', '-y', '-f', 'lavfi', '-i', `testsrc=d=3:s=${i % 2 ? '640x360' : '320x240'}:r=24`, ...audio, '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', ...(audio.length ? ['-c:a', 'aac'] : []), path.join(ws, rel)]);
+    execFileSync(ff, ['-v', 'error', '-y', '-f', 'lavfi', '-i', `testsrc=d=3:s=${i === 4 ? '360x640' : i === 1 ? '1278x720' : i % 2 ? '640x360' : '320x240'}:r=24`, ...audio, '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', ...(audio.length ? ['-c:a', 'aac'] : []), path.join(ws, rel)]);
     p.assets.clips[i + 1] = { file: rel };
   });
   execFileSync(ff, ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=f=220:d=15', '-c:a', 'aac', path.join(ws, 'lab', p.id, 'bgm.m4a')]);
@@ -218,6 +223,8 @@ test('the edit joins cuts and dissolves in any order, with or without sound, wit
   await edit({ project: p, store: st, ffmpeg: ff, save: (x) => st.save(x), emit: (e) => events.push(e) });
   assert.ok(fs.statSync(path.join(ws, p.assets.final.file)).size > 1000);
   assert.equal(p.assets.final.timeline.total, 9);
+  // The tall clip sits whole over a blurred fill; 4:3 and 16:9 clips fill the frame.
+  assert.deepEqual(p.assets.final.timeline.segs.map((x) => x.fit), ['fill', 'fill', 'fill', 'fill', 'blur']);
   assert.equal(events.at(-1).status, 'done');
 });
 

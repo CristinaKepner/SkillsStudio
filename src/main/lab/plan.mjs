@@ -5,10 +5,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createMessage, baseParams, parseJsonReply } from '../llm.mjs';
 import { PLAN_SCHEMA, PLAN_STAGES } from './schema.mjs';
+import { footageText, FOOTAGE_RULES, clampSource } from './footage.mjs';
 
 const STAGE_FIELDS = {
   cast: ['characters', 'state'],
-  shots: ['act', 'seconds', 'what', 'shot_size', 'transition', 'characters', 'setting', 'skills', 'story', 'state'],
+  shots: ['act', 'seconds', 'what', 'shot_size', 'transition', 'characters', 'setting', 'skills', 'source', 'story', 'state'],
   camera: ['camera'],
   lighting: ['lighting'],
   sound: ['dialogue', 'sfx', 'music_cue'],
@@ -87,8 +88,9 @@ function planContext(p, catalog, resources, persona = '') {
   const recipe = (p.ingredients || []).map((i) => ingredientText(i, resources)).join('\n\n') || '（没有配方，按需求自由规划）';
   const ledger = (p.ledger || []).filter((l) => l.state !== '已作废').map((l) => `- [${l.state}] ${l.text}`).join('\n') || '（暂无）';
   const found = (p.research || []).slice(-3).map((r) => `- 搜「${r.query}」：${String(r.summary).slice(0, 500)}`).join('\n');
+  const shot = footageText(p.footage);
   const picks = (p.castPicks || []).map((c) => `- [${c.id}] ${c.name}${c.role ? `（${c.role}）` : ''}：外貌 ${c.identity}；默认服装 ${c.wardrobe}${c.voice ? `；声音 ${c.voice}` : ''}`).join('\n');
-  return `${persona ? `## 我的导演（这位用户的长期偏好与生成经验；本次需求优先）\n${persona}\n\n` : ''}${picks ? `## 指定演员（必须使用：id、名字、外貌原样写进 director.characters，可以再加别的角色）\n${picks}\n\n` : ''}${found ? `## 联网查到的资料（导演搜的；用得上就用，别照抄）\n${found}\n\n` : ''}## 需求\n${p.brief}\n目标时长：${p.duration} 秒 · 画幅：${p.ratio} · 语言：${p.language}\n\n## 需求账本（必须遵守「生效」项；「待定」项按最合理的假设处理）\n${ledger}\n\n## 配方\n${recipe}\n\n## 技能菜单\n${skillMenu(catalog, p.brief)}`;
+  return `${persona ? `## 我的导演（这位用户的长期偏好与生成经验；本次需求优先）\n${persona}\n\n` : ''}${picks ? `## 指定演员（必须使用：id、名字、外貌原样写进 director.characters，可以再加别的角色）\n${picks}\n\n` : ''}${found ? `## 联网查到的资料（导演搜的；用得上就用，别照抄）\n${found}\n\n` : ''}${shot ? `## 用户自己拍的素材\n${shot}\n\n${FOOTAGE_RULES}\n\n` : '## 素材\n没有用户素材：每一镜都是生成的，source.footage 留空。\n\n'}## 需求\n${p.brief}\n目标时长：${p.duration} 秒 · 画幅：${p.ratio} · 语言：${p.language}\n\n## 需求账本（必须遵守「生效」项；「待定」项按最合理的假设处理）\n${ledger}\n\n## 配方\n${recipe}\n\n## 技能菜单\n${skillMenu(catalog, p.brief)}`;
 }
 
 async function ask(client, model, system, user, schema, { signal, onProgress } = {}) {
@@ -109,14 +111,14 @@ async function ask(client, model, system, user, schema, { signal, onProgress } =
   }
 }
 
-function normalizeShots(shots) {
-  return (shots || []).map((s, i) => ({ ...s, n: i + 1, seconds: Math.max(2, Math.min(15, Number(s.seconds) || 5)), characters: s.characters || [], skills: s.skills || [], transition: s.transition || 'cut' }));
+function normalizeShots(shots, footage) {
+  return (shots || []).map((s, i) => clampSource({ ...s, n: i + 1, seconds: Math.max(2, Math.min(15, Number(s.seconds) || 5)), characters: s.characters || [], skills: s.skills || [], transition: s.transition || 'cut' }, footage));
 }
 
 export async function planAll({ client, model, project, catalog, resources, persona, signal, onProgress }) {
   const out = await ask(client, model, SYSTEM, `${planContext(project, catalog, resources, persona)}\n\n请输出完整制作规划。`, PLAN_SCHEMA, { signal, onProgress });
   if (!out.director || !Array.isArray(out.shots) || !out.shots.length) throw new Error('The planner returned an incomplete plan.');
-  return { director: out.director, shots: normalizeShots(out.shots) };
+  return { director: out.director, shots: normalizeShots(out.shots, project.footage) };
 }
 
 /** Re-plan one station. Director re-plans everything below it; other stations touch only their fields. */
@@ -130,7 +132,7 @@ export async function replanStage({ client, model, project, catalog, resources, 
   const user = `${planContext(project, catalog, resources, persona)}\n\n## 当前规划\n${JSON.stringify(project.plan)}\n\n只重做「${STAGE_ZH[stage]}」这一环节${instruction ? `，要求：${instruction}` : ''}。${stage === 'shots' ? '可以增删和调整镜头（运镜、光效、声音字段先沿用或按新镜头补齐）。' : `只改每一镜的 ${fields.join(' / ')} 字段，其他字段原样保留，镜头数量不变。`}输出完整规划（${stage === 'cast' ? 'director.characters / settings / premise / setups 按要求改，其余 director 字段原样保留' : 'director 原样保留，除非要求涉及 director.music'}）。`;
   const out = await ask(client, model, SYSTEM, user, PLAN_SCHEMA, { signal, onProgress });
   if (!Array.isArray(out.shots) || !out.shots.length) throw new Error('The planner returned no shots.');
-  if (stage === 'shots') return { director: { ...project.plan.director, ...(out.director || {}) }, shots: normalizeShots(out.shots) };
+  if (stage === 'shots') return { director: { ...project.plan.director, ...(out.director || {}) }, shots: normalizeShots(out.shots, project.footage) };
   const shots = project.plan.shots.map((s, i) => {
     const o = out.shots.find((x) => x.n === s.n) || out.shots[i] || {};
     const patch = {};
