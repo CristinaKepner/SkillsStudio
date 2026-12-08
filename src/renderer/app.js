@@ -1016,12 +1016,33 @@
     const ch = h('select', { disabled: !u.enabled }, [['', tr(`跟随当前版本（${chName(follow)}）`, `Follow this build (${chName(follow)})`)], ['beta', chName('beta')], ['stable', chName('stable')]].map(([v, l]) => h('option', { value: v }, l)));
     ch.value = s.updateChannel || '';
     ch.addEventListener('change', () => guard(async () => { state.settings = await api['settings:set']({ updateChannel: ch.value }); await api['update:check'](); }));
-    const canGet = u.status === 'available' && (u.asset || u.page);
+    // In-app download and install (P1): 'nsis' / 'bundle' install themselves, 'open' hands over the
+    // verified file, 'browser' opens the link.
+    const d = u.download && u.download.version === u.latest ? u.download : null;
+    const inApp = u.asset && u.mode && u.mode !== 'browser';
+    const selfInstall = u.mode === 'nsis' || u.mode === 'bundle';
+    const pct = d && d.total ? Math.min(100, Math.round((d.got / d.total) * 100)) : 0;
+    const dlLine = !d ? '' : d.status === 'downloading' ? tr(`正在下载 ${u.latest}… ${pct}%`, `Downloading ${u.latest}… ${pct}%`)
+      : d.status === 'ready' ? (selfInstall ? (u.installOnQuit ? tr(`${u.latest} 已下载，退出 App 时自动安装`, `${u.latest} is downloaded and installs when you quit`) : tr(`${u.latest} 已下载，重启即可安装`, `${u.latest} is downloaded; restart to install`)) : tr(`${u.latest} 已下载并校验`, `${u.latest} is downloaded and verified`))
+      : d.status === 'error' ? tr(`下载没成功：${d.error}`, `Download failed: ${d.error}`) : '';
+    const li = u.lastInstall;
+    const lastLine = li && li.outcome === 'installed' && li.version === u.current ? tr(`已从 ${li.from} 更新到 ${li.version}`, `Updated from ${li.from} to ${li.version}`) : '';
+    let action = null;
+    if (u.status === 'installing') action = null;
+    else if (d && d.status === 'downloading') action = h('button', { class: 'ghost', onclick: () => guard(() => api['update:cancel']()) }, tr('取消', 'Cancel'));
+    else if (d && d.status === 'ready') action = h('span', { class: 'row' },
+      h('button', { class: 'primary', onclick: () => guard(() => api['update:install']()) }, selfInstall ? tr('重启并安装', 'Restart and install') : tr('打开安装包', 'Open the installer')),
+      selfInstall && u.installOnQuit ? h('button', { class: 'ghost', onclick: () => guard(() => api['update:cancel']()) }, tr('退出时不安装', 'Don’t install on quit')) : null);
+    else if (u.status === 'available' && inApp) action = h('button', { class: 'primary', onclick: () => guard(() => api['update:download']()) }, selfInstall ? tr(`下载并安装 ${u.latest}`, `Download and install ${u.latest}`) : tr(`下载 ${u.latest}`, `Download ${u.latest}`));
+    else if (u.status === 'available' && (u.asset || u.page)) action = h('button', { class: 'primary', onclick: () => guard(() => api['update:open']()) }, u.asset ? tr(`下载 ${u.latest}`, `Download ${u.latest}`) : tr('打开发布页', 'Open release page'));
     put(card,
       h('h3', {}, tr('更新', 'Updates')),
       h('div', { class: 'row updrow' },
-        h('div', { class: 'grow' }, h('b', {}, `SkillsLab Studio ${u.current || ''}`), h('div', { class: `muted ${u.status === 'available' ? 'updnew' : ''}` }, status)),
-        canGet ? h('button', { class: 'primary', onclick: () => guard(() => api['update:open']()) }, u.asset ? tr(`下载 ${u.latest}`, `Download ${u.latest}`) : tr('打开发布页', 'Open release page')) : null,
+        h('div', { class: 'grow' }, h('b', {}, `SkillsLab Studio ${u.current || ''}`),
+          h('div', { class: `muted ${u.status === 'available' ? 'updnew' : ''}` }, u.status === 'installing' ? tr('正在重启并安装……', 'Restarting to install…') : dlLine || status),
+          d && d.status === 'downloading' ? h('div', { class: 'updbar' }, h('i', { style: `width:${pct}%` })) : null,
+          lastLine ? h('div', { class: 'muted' }, lastLine) : null),
+        action,
         h('button', { class: 'ghost', disabled: !u.enabled || u.status === 'checking', onclick: () => guard(() => api['update:check']()) }, tr('检查更新', 'Check now'))),
       u.status === 'available' && u.notes?.length ? h('ul', { class: 'updnotes' }, u.notes.map((n) => h('li', {}, n))) : null,
       h('div', { class: 'grid2' },

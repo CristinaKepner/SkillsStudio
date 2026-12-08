@@ -135,16 +135,17 @@ const httpsOnly = (u) => (/^https:\/\//.test(String(u || '')) ? String(u) : null
  *   { status: 'available' | 'none', latest, notes, asset, page, required, skipped, needsSystem }
  * `required` is true when this version is below the feed's minimumVersion; a required update is
  * offered even if the user skipped it. `needsSystem` is the OS version the update needs when this
- * machine's (`system`) is older; there is then no asset to download.
+ * machine's (`system`) is older; there is then no asset to download. `allowHttp` is for a local
+ * test feed only.
  */
-export function decide({ feed, current, key, skippedVersion = '', lang = 'zh', system = '' }) {
+export function decide({ feed, current, key, skippedVersion = '', lang = 'zh', system = '', allowHttp = false }) {
   const latest = feed.version;
   const newer = compareVersions(latest, current) > 0;
   const required = !!(feed.minimumVersion && compareVersions(current, feed.minimumVersion) < 0);
   const minOS = feed.minimumSystemVersion?.[String(key).split('-')[0]];
   const needsSystem = minOS && system && compareSystemVersions(system, minOS) < 0 ? String(minOS) : '';
   const a = needsSystem ? null : feed.assets[key] || null;
-  const asset = a && httpsOnly(a.url) ? { name: String(a.name || ''), url: a.url, size: Number(a.size) || 0, sha256: String(a.sha256 || '') } : null;
+  const asset = a && (httpsOnly(a.url) || (allowHttp && /^http:\/\//.test(String(a.url || '')))) ? { name: String(a.name || ''), url: a.url, size: Number(a.size) || 0, sha256: String(a.sha256 || '') } : null;
   const notesOf = (l) => (Array.isArray(feed.notes?.[l]) ? feed.notes[l] : []).map((s) => String(s).trim()).filter(Boolean).slice(0, 20);
   const notes = notesOf(lang).length ? notesOf(lang) : notesOf(lang === 'zh' ? 'en' : 'zh');
   const skipped = !required && !!skippedVersion && skippedVersion === latest;

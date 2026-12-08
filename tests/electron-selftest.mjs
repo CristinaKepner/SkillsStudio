@@ -431,10 +431,32 @@ async function phaseAddUrl(ctx) {
   }
 }
 
+// The in-app updater's macOS half on the real tools: mount the release dmg, copy the app out,
+// check bundle id, version (read from inside app.asar) and code signature. Nothing is swapped.
+async function phaseUpdate() {
+  const dmg = process.env.SELFTEST_DMG;
+  assert(dmg && fs.existsSync(dmg), 'SELFTEST_DMG missing');
+  const { execFile } = await import('node:child_process');
+  const { stageMac, bundleId, bundlePath, rmrf } = await import('../src/main/update/install.mjs');
+  const run = (cmd, args) => new Promise((ok, bad) => execFile(cmd, args, (e, stdout, stderr) => (e ? bad(new Error(`${cmd}: ${stderr || e.message}`)) : ok({ stdout, stderr }))));
+  const own = bundlePath(process.execPath);
+  assert(own, `not running from an app bundle: ${process.execPath}`);
+  const id = await bundleId({ app: own, run });
+  const dir = path.join(OUT, 'update-stage');
+  rmrf(dir);
+  const t0 = Date.now();
+  const staged = await stageMac({ dmg, version: app.getVersion(), id, dir, run });
+  const mounted = (await run('hdiutil', ['info'])).stdout.includes(dir);
+  assert(!mounted, 'the dmg was left mounted');
+  rmrf(dir); // a bundle with app.asar inside: the delete the updater does after an install
+  assert(!fs.existsSync(dir), 'staged bundle not deleted');
+  return { id, version: app.getVersion(), staged: path.relative(OUT, staged), ms: Date.now() - t0 };
+}
+
 export async function selftest(ctx) {
   fs.mkdirSync(OUT, { recursive: true });
   await sleep(1500);
-  const map = { addvideo: phaseAddVideo, readme: phaseReadme, home: phaseHome, addurl: phaseAddUrl, shots: phaseShots, driver: phaseDriver, ui: phaseUi, media: phaseMedia, llm: phaseLlm, scout: phaseScout, live: phaseLive };
+  const map = { addvideo: phaseAddVideo, readme: phaseReadme, home: phaseHome, addurl: phaseAddUrl, shots: phaseShots, driver: phaseDriver, ui: phaseUi, media: phaseMedia, llm: phaseLlm, scout: phaseScout, live: phaseLive, update: phaseUpdate };
   let ok = true;
   for (const p of PHASES) {
     const t0 = Date.now();

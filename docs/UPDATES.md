@@ -2,7 +2,7 @@
 
 Written for the maintainer who ships releases.
 
-Installed copies check a small signed file, the **feed**, for a newer version. If there is one, the app shows what changed and opens the download for that computer in the browser. Version 0.4 only notifies; the app does not install anything itself yet.
+Installed copies check a small signed file, the **feed**, for a newer version. If there is one, the app shows what changed and, if the user agrees, downloads it, checks it against the feed and installs it.
 
 ## How the app checks
 
@@ -10,7 +10,24 @@ Installed copies check a small signed file, the **feed**, for a newer version. I
 - **Not interrupting:** an automatic check that finds an update while a scout run, a pipeline job or a Lab generation is going shows only a dot on the settings icon. The dialog comes later, once the work is done, and only once per version per session. **Skip this version** stops automatic prompts for that version; checking by hand still shows it.
 - **Channels:** `beta` and `stable`. A build follows the channel that matches its own version (a `-beta.N` build follows beta), and users can change it under Settings → Updates.
 - **Where:** first `<SSLAB_UPDATE_URL>/<channel>.json`, if the build has an update address. Then `https://raw.githubusercontent.com/CristinaKepner/SkillsStudio/updates/<channel>.json`, which works only while the repository is public.
-- **Trust:** a feed is used only if one of the keys in `src/main/update/pubkey.mjs` signed it (Ed25519 over the feed text), whichever host served it. Download links must be https. Each file's sha256 is listed in the feed, ready for the in-app installer.
+- **Trust:** a feed is used only if one of the keys in `src/main/update/pubkey.mjs` signed it (Ed25519 over the feed text), whichever host served it. Download links must be https. A downloaded file is kept only if its size and sha256 match the feed.
+
+## How the app installs
+
+**Download and install** downloads the file in the background into `<userData>/updates/<version>/`. Progress shows under Settings → Updates, with a **Cancel** button. When the file has been checked, the app offers **Restart and install** or **Install on quit**. If a scout run, a pipeline job or a Lab generation is still going, it warns that restarting would stop it.
+
+| Copy | What happens |
+|---|---|
+| Windows, installed | The installer runs silently (`--updated /S`, plus `--force-run` to start the app again) into the folder it was installed in. No SmartScreen prompt, since the app downloaded the file itself. A per-user install needs no admin rights. |
+| macOS, app in a folder the user can write (normally `/Applications`) | While the app still runs, the new app is copied out of the dmg into `updates/<version>/staged/` and checked: the same bundle id, the version the feed names (read from inside `app.asar`), and a valid code signature. A small script (`updates/swap.sh`) then waits for the app to quit, moves the old bundle to `updates/previous/`, moves the new one into its place and opens it. If the new version does not report that it started within two minutes, the script puts the old one back and opens that. The old bundle is deleted once the new one has started. Copies installed this way are not quarantined, so the `xattr` step is not needed again. |
+| macOS, anything else (a folder the user cannot write, or run straight from Downloads) | The checked dmg is opened for the user to drag across. |
+| Windows portable, Linux | The download opens in the browser. |
+
+**Install on quit** does the same when the user next quits the app, without starting it again. The new version finishes the install on its next launch.
+
+**After a restart**, the new version records that it started (`updates/started-<version>`) and deletes downloads for versions it has passed. If an install did not finish or was rolled back, the version that is still running says so once, in a dialog. On Windows that dialog can also open the installer normally.
+
+Where to look when an install goes wrong: `updates/install.log` (the macOS script), `updates/result.json` (its last outcome) and `updates/pending.json` (an install waiting to be confirmed). `<userData>` is `~/Library/Application Support/SkillsLab Studio` on macOS and `%APPDATA%\SkillsLab Studio` on Windows. If a macOS update leaves no working app, the previous one is in `updates/previous/`: move it back to `/Applications`.
 
 ## The feed
 
@@ -62,7 +79,9 @@ node scripts/release-feed.mjs --dir <folder with the installers> --out /tmp/feed
 SKILLSLAB_UPDATE_FEED=/tmp/feed/beta.json npm start        # checks even an unpackaged run
 ```
 
-`SKILLSLAB_UPDATE_FEED` also takes an http(s) URL, and `{channel}` in it is replaced by the channel name. `SKILLSLAB_NO_UPDATE=1` turns checking off.
+`SKILLSLAB_UPDATE_FEED` also takes an http(s) URL, and `{channel}` in it is replaced by the channel name. With a local `http://` feed, plain-http download links are accepted too. An unpackaged run only downloads, verifies and opens the file, never replacing anything. `SKILLSLAB_NO_UPDATE=1` turns checking off. A just-installed version still confirms that it started even with checking off.
+
+Tests: `tests/update.test.mjs` covers the feed, `tests/update-install.test.mjs` covers downloading, staging and the real swap script under `/bin/sh` (swap, rollback, install on quit), and `tests/update-flow.test.mjs` runs the whole updater against a stand-in for Electron. The release workflow also stages the real dmg on macOS (self-test phase `update`) and runs the Windows installer silently, first as an install and then as an update.
 
 ## One-time setup
 
@@ -81,5 +100,5 @@ Keep a second copy in a password manager. Losing the key means existing installs
 
 ## Not yet
 
-- **Installing in place.** On Windows, run the downloaded installer silently. On macOS, replace the app bundle while it is closed and keep the old one until the new one starts. After that: download in the background and install on quit, and a staged rollout.
-- **macOS signing.** Builds are ad-hoc signed and not notarised, so macOS still asks for the `xattr` step after each manual install. A Developer ID would remove it.
+- Downloading in the background without asking, a staged rollout, and delta downloads.
+- **macOS signing.** Builds are ad-hoc signed and not notarised, so a first install still needs the `xattr` step. Updates installed by the app do not. A Developer ID would remove the step.

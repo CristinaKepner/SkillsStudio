@@ -459,6 +459,9 @@ function registerIpc() {
   handle('update:state', () => updater.state());
   handle('update:check', () => updater.check({ dialogs: 'offer' }));
   handle('update:open', () => updater.open());
+  handle('update:download', () => updater.download());
+  handle('update:install', () => updater.install());
+  handle('update:cancel', () => updater.cancel());
   handle('app:pickDir', async () => {
     const r = await dialog.showOpenDialog(win, { properties: ['openDirectory', 'createDirectory'] });
     return r.canceled ? null : r.filePaths[0];
