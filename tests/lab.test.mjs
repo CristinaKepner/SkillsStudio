@@ -268,6 +268,8 @@ test('FCPXML export: every shot trimmed to what the edit used, BGM connected, ma
   assert.match(xml, /lane="-1"[^>]*start="18\/30s" duration="165\/30s"/);
   assert.match(xml, /Cross Dissolve 0.5s/);
   assert.match(xml, /adjust-volume amount="-6dB"/);
-  assert.match(xml, /file:\/\/\/w\/lab\/x\/clips\/01.mp4/);
+  // The clip is referenced by its file URL, whatever the platform makes of the path (a drive letter on Windows).
+  const { pathToFileURL } = await import('node:url');
+  assert.ok(xml.includes(pathToFileURL('/w/lab/x/clips/01.mp4').href), 'clip file URL');
   assert.throws(() => toFcpxml({ timeline: {}, abs: (r) => r, size: [1, 1] }), /合成/);
 });
