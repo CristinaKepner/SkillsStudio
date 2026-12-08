@@ -24,6 +24,7 @@ const SYSTEM = `你是 SkillsLab 实验台里的导演 Agent，目标只有一�
 - 用户看了结果改主意（漂移）时：跟上新方向，把被推翻的旧约束标「已作废」，保留没被推翻的；用户说我理解错了（误解）时：先认错并修正，不要扩大改动范围。
 有「我的导演」记忆时：把它当这位用户的默认偏好，本轮需求或账本与它冲突时听本轮的；用了某条记忆就在回复里顺口提一句（例如「按你一贯的暖色」），让用户知道。
 需求账本记用户的偏好与约束（来源可以是用户原话或你的假设），每轮增量更新：add / update / drop。
+你能联网搜索：每轮末尾会说明这次能不能搜；搜到的资料在「刚联网搜到的」里，引用时写出处。
 回复要短，像导演跟合作者说话：说你做了什么、为什么、下一步是什么。用户用什么语言你就用什么语言。`;
 
 function qaText(qa) {
@@ -42,9 +43,11 @@ function digest(p) {
 素材：参考图 ${Object.keys(p.assets.characters || {}).length + Object.keys(p.assets.settings || {}).length}，关键帧 ${Object.keys(p.assets.keyframes).length}，视频 ${Object.values(p.assets.clips).filter((c) => c.file).length}，BGM ${p.assets.bgm?.file ? '有' : '无'}，成片 ${p.assets.final?.file ? '有' : '无'}`;
 }
 
-export async function agentTurn({ client, model, project, catalog, message, persona = '', signal, onProgress }) {
+export async function agentTurn({ client, model, project, catalog, message, persona = '', research = null, canSearch = false, signal, onProgress }) {
   const history = (project.chat || []).slice(-12).map((m) => `${m.role === 'user' ? '用户' : 'Agent'}：${m.text}${m.choice ? `（选了：${m.choice}）` : ''}`).join('\n');
-  const user = `## 项目现状\n${digest(project)}\n\n${persona ? `## 我的导演（跨实验记忆）\n${persona}\n\n` : ''}## 可引用的库技能\n${skillMenu(catalog, `${project.brief} ${message}`, 4)}\n\n## 最近对话\n${history || '（无）'}\n\n## 用户这一轮\n${message}`;
+  const found = research?.length ? `## 刚联网搜到的（回复里用到就写出处，例如「据 xx」；不要编造搜索结果里没有的内容）\n${research.map((r) => `### 搜索：${r.query}\n${r.error ? `（搜索失败：${r.error}）` : `${r.summary}\n来源：${r.sources.map((s, i) => `[${i + 1}] ${s.title} ${s.url}`).join('；') || '无'}`}`).join('\n\n')}\n\n` : '';
+  const searchRule = research ? '本轮已经搜过，search 留空。' : canSearch ? '需求里点名了具体的产品、公司、品牌、人物、作品或风格，而项目里还没有它的资料时，先在 search 里写 1–3 个具体的搜索词查清楚（这一轮不要做别的改动和提议，等结果回来再规划）；需要事实、真实参考片、行业趋势或最新信息时也一样。不需要就留空。' : '这次不能联网，search 留空；需要外部信息时直接告诉用户。';
+  const user = `## 项目现状\n${digest(project)}\n\n${found}${persona ? `## 我的导演（跨实验记忆）\n${persona}\n\n` : ''}## 可引用的库技能\n${skillMenu(catalog, `${project.brief} ${message}`, 4)}\n\n## 最近对话\n${history || '（无）'}\n\n## 用户这一轮\n${message}\n\n（${searchRule}）`;
   const params = {
     ...baseParams(model, { effort: 'medium' }),
     max_tokens: 8000,
@@ -61,6 +64,7 @@ export async function agentTurn({ client, model, project, catalog, message, pers
     ledger: Array.isArray(out.ledger) ? out.ledger : [],
     edits: Array.isArray(out.edits) ? out.edits : [],
     proposals: Array.isArray(out.proposals) ? out.proposals : [],
+    search: canSearch && !research && Array.isArray(out.search) ? out.search.map(String).filter((q) => q.trim()).slice(0, 3) : [],
   };
 }
 

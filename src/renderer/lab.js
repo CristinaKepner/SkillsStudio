@@ -38,6 +38,7 @@
     min: 'M6 12h12',
     mem: 'M6 3h12v18l-6-4-6 4z',
     upload: 'M12 15V3M7 8l5-5 5 5M4 21h16',
+    search: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M21 21l-5-5',
   };
   const icon = (name, size = 16, cls = '') => {
     const s = document.createElement('span');
@@ -690,7 +691,7 @@
         h('small', { class: x.status === 'running' ? 'ttick' : '', 'data-t0': x.t0 }, x.status === 'running' ? secs(Date.now() - x.t0) : secs((x.t1 || x.t0) - x.t0))))) : h('p', { class: 'muted small' }, tr('准备中…', 'Starting…')));
   }
 
-  const STEP = { read: ['读配方', 'Recipe'], memory: ['我的偏好', 'My taste'], think: ['理解', 'Thinking'], director: ['导演', 'Director'], cast: ['角色', 'Cast'], shots: ['分镜', 'Shots'], camera: ['运镜', 'Camera'], lighting: ['光效', 'Light'], sound: ['声音', 'Sound'] };
+  const STEP = { read: ['读配方', 'Recipe'], memory: ['我的偏好', 'My taste'], think: ['理解', 'Thinking'], director: ['导演', 'Director'], cast: ['角色', 'Cast'], search: ['联网搜索', 'Web search'], answer: ['回答', 'Answering'], shots: ['分镜', 'Shots'], camera: ['运镜', 'Camera'], lighting: ['光效', 'Light'], sound: ['声音', 'Sound'] };
   const stepName = (k) => tr(...(STEP[k] || [k, k]));
   const secs = (ms) => (ms >= 60000 ? `${Math.floor(ms / 60000)}m${Math.round((ms % 60000) / 1000)}s` : `${Math.max(0, Math.round(ms / 1000))}s`);
 
@@ -737,6 +738,8 @@
     return h('div', { class: `amsg ${m.error ? 'err' : ''}` },
       rows.length ? (latest ? traceRows(S, rows) : h('details', { class: 'tfold' }, h('summary', {}, icon('check', 11), tr(`${rows.length} 步 · ${secs(total)}`, `${rows.length} steps · ${secs(total)}`)), traceRows(S, rows))) : null,
       m.text ? h('p', { class: 'atext' }, m.text) : null,
+      m.sources?.length ? h('div', { class: 'srcs' }, h('small', { class: 'muted' }, icon('search', 11), tr(`搜了：${(m.searched || []).join('；')}`, `Searched: ${(m.searched || []).join('; ')}`)),
+        h('div', { class: 'srclist' }, m.sources.map((x, i) => h('a', { href: x.url, title: x.url }, `${i + 1}. ${x.title}`)))) : null,
       (m.done?.length || m.learned?.length) ? h('div', { class: 'chips' },
         (m.done || []).map((x) => h('span', { class: 'c ok' }, icon('check', 11), x)),
         (m.learned || []).map((l) => h('span', { class: `c ${l.state === '待定' ? 'maybe' : l.state === '已作废' ? 'gone' : 'keep'}`, title: tr('记进需求账本', 'Kept in the ledger') }, l.state === '待定' ? '?' : l.state === '已作废' ? '✕' : '+', ' ', l.text))) : null,

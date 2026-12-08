@@ -1107,6 +1107,8 @@
         field(tr('视频模型（含原生音频）', 'Video model (native audio)'), inp('videoModel')),
         field(tr('视频分辨率', 'Video resolution'), sel('videoResolution', [['1080p', '1080p'], ['720p', '720p'], ['480p', '480p']])),
         field(tr('听音检查模型', 'Listening model'), inp('listenModel')),
+        h('label', { class: 'check' }, inp('webSearch', 'checkbox'), tr('导演可以联网搜索（查参考片、事实、趋势）', 'The director may search the web (references, facts, trends)')),
+        field(tr('搜索用的模型（留空自动选）', 'Search model (empty: automatic)'), inp('searchModel', 'text', { placeholder: 'gpt-6.1-sol / claude-opus-5-5' })),
         field(tr('预览资源地址（大图和预览视频）', 'Preview address (full stills and clips)'), inp('previewBaseURL', 'text', { placeholder: s.previewSource === 'remote' ? tr('已内置', 'built in') : 'https://…' })),
         field(tr('实验预算', 'Lab budget'), inp('labBudget', 'number')),
         field(tr('单张图价格（可选，用于估算）', 'Price per image (optional)'), inp('priceImage', 'number', { step: '0.01' })),

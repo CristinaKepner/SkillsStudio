@@ -833,3 +833,10 @@ dialog.castdlg textarea { width: 100%; margin: 4px 0 10px; }
 .chips button.c { height: auto; cursor: pointer; border: 0; }
 .row.wrap { flex-wrap: wrap; display: flex; gap: 8px; }
 .assetvideo { width: 100%; border-radius: 12px; background: #000; }
+
+/* director's web search sources */
+.srcs { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 12px; background: var(--bg); }
+.srcs small { display: inline-flex; align-items: center; gap: 4px; }
+.srclist { display: flex; flex-direction: column; gap: 2px; }
+.srclist a { font-size: 12px; color: var(--info); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srclist a:hover { text-decoration: underline; }

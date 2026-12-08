@@ -44,6 +44,8 @@ const DEFAULTS = {
   priceImage: 0, // optional unit prices for the Lab's estimates; 0 = show counts only
   priceVideoSecond: 0,
   previewBaseURL: '', // where full previews (stills, clips) are fetched from; layout <base>/previews/<id>.jpg
+  webSearch: true, // the Lab's director may search the web through the model service
+  searchModel: '', // empty: the chat model; on a gateway, whichever GPT or Claude model a key can reach
   onboarded: false, // first-run key setup finished (or skipped)
   // Updates: '' follows the build (betas on beta, releases on stable).
   updateChannel: '',

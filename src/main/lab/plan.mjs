@@ -86,8 +86,9 @@ const SYSTEM = `你是一位 AI 视频导演兼制片，为生成式视频（See
 function planContext(p, catalog, resources, persona = '') {
   const recipe = (p.ingredients || []).map((i) => ingredientText(i, resources)).join('\n\n') || '（没有配方，按需求自由规划）';
   const ledger = (p.ledger || []).filter((l) => l.state !== '已作废').map((l) => `- [${l.state}] ${l.text}`).join('\n') || '（暂无）';
+  const found = (p.research || []).slice(-3).map((r) => `- 搜「${r.query}」：${String(r.summary).slice(0, 500)}`).join('\n');
   const picks = (p.castPicks || []).map((c) => `- [${c.id}] ${c.name}${c.role ? `（${c.role}）` : ''}：外貌 ${c.identity}；默认服装 ${c.wardrobe}${c.voice ? `；声音 ${c.voice}` : ''}`).join('\n');
-  return `${persona ? `## 我的导演（这位用户的长期偏好与生成经验；本次需求优先）\n${persona}\n\n` : ''}${picks ? `## 指定演员（必须使用：id、名字、外貌原样写进 director.characters，可以再加别的角色）\n${picks}\n\n` : ''}## 需求\n${p.brief}\n目标时长：${p.duration} 秒 · 画幅：${p.ratio} · 语言：${p.language}\n\n## 需求账本（必须遵守「生效」项；「待定」项按最合理的假设处理）\n${ledger}\n\n## 配方\n${recipe}\n\n## 技能菜单\n${skillMenu(catalog, p.brief)}`;
+  return `${persona ? `## 我的导演（这位用户的长期偏好与生成经验；本次需求优先）\n${persona}\n\n` : ''}${picks ? `## 指定演员（必须使用：id、名字、外貌原样写进 director.characters，可以再加别的角色）\n${picks}\n\n` : ''}${found ? `## 联网查到的资料（导演搜的；用得上就用，别照抄）\n${found}\n\n` : ''}## 需求\n${p.brief}\n目标时长：${p.duration} 秒 · 画幅：${p.ratio} · 语言：${p.language}\n\n## 需求账本（必须遵守「生效」项；「待定」项按最合理的假设处理）\n${ledger}\n\n## 配方\n${recipe}\n\n## 技能菜单\n${skillMenu(catalog, p.brief)}`;
 }
 
 async function ask(client, model, system, user, schema, { signal, onProgress } = {}) {

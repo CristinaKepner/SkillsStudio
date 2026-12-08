@@ -15,6 +15,7 @@ import { continuityIssues, fixContinuity } from './continuity.mjs';
 import { rankArchetypes } from './recommend.mjs';
 import { toFcpxml } from './fcpxml.mjs';
 import { AssetStore, asCharacter } from './assets.mjs';
+import { webSearch, searchModels } from '../search.mjs';
 
 const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题材', '表演', '转场'];
 
@@ -455,10 +456,51 @@ export function registerLab(svc) {
       const mem = persona().digest(cat);
       if (mem) trace(id, tr, 'memory', 'done', `用上 ${(mem.match(/^- /gm) || []).length + (/常用技能：/.test(mem) ? 1 : 0)} 条我的偏好`);
       trace(id, tr, 'think', 'running');
+      const canSearch = settings.get('webSearch') !== false;
       const w = watchCall((e) => ev(id, e), { kind: 'agent', step: 'think' });
       let turn;
-      try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, signal: ac.signal, onProgress: w.onProgress }); } finally { w.end(); }
-      trace(id, tr, 'think', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : '', turn.ask ? '有一个问题' : ''].filter(Boolean).join(' · ') || '想好了');
+      try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, canSearch, signal: ac.signal, onProgress: w.onProgress }); } finally { w.end(); }
+      // The director asked to look something up: search, then let it answer with what came back.
+      let research = null;
+      if (turn.search?.length) {
+        trace(id, tr, 'think', 'done', `要查：${turn.search.join('；')}`.slice(0, 80));
+        trace(id, tr, 'search', 'running', turn.search.join('；').slice(0, 60));
+        // On a gateway the main key may not reach a search model: try each search model with a key that has it,
+        // and move on to the next one when a model is refused or its key runs out of balance.
+        const base = String(settings.get('baseURL') || settings.get('mediaBaseURL') || '').replace(/\/+$/, '');
+        const routes = [];
+        if (settings.get('provider') === 'gateway') {
+          for (const m of searchModels(settings)) {
+            const k = await moss().keyFor(m).catch(() => null);
+            if (k) routes.push({ model: m, client: { __provider: 'gateway', __sslabBase: base, __key: k, __fetch: (u, i) => svc.net.fetch(u, i) } });
+          }
+        }
+        if (!routes.length) routes.push({ model: searchModels(settings)[0], client: svc.client() });
+        // One after another: each search holds a reservation on the gateway balance while it runs.
+        research = [];
+        for (const q of turn.search) {
+          trace(id, tr, 'search', 'running', `搜：${q}`.slice(0, 60));
+          let got = null;
+          while (!got) {
+            const r = routes[0];
+            got = await webSearch(r.client, { provider: settings.get('provider'), model: r.model, query: q, signal: ac.signal }).catch((e) => ({ query: q, error: String(e.message).slice(0, 160), status: e.status, summary: '', sources: [] }));
+            if (got.error && [400, 401, 402, 403].includes(got.status) && routes.length > 1 && !ac.signal.aborted) { routes.shift(); got = null; }
+          }
+          delete got.status;
+          research.push(got);
+        }
+        const got = research.filter((r) => !r.error);
+        trace(id, tr, 'search', got.length ? 'done' : 'failed', got.length ? `${got.length} 次搜索 · ${got.reduce((a, r) => a + r.sources.length, 0)} 个来源` : research[0].error);
+        const fresh = s.get(id);
+        fresh.research = [...(fresh.research || []), ...got.map((r) => ({ ...r, at: new Date().toISOString() }))].slice(-8);
+        s.save(fresh);
+        p = fresh;
+        trace(id, tr, 'answer', 'running');
+        const w2 = watchCall((e) => ev(id, e), { kind: 'agent', step: 'answer' });
+        try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, research, signal: ac.signal, onProgress: w2.onProgress }); } finally { w2.end(); }
+        trace(id, tr, 'answer', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : ''].filter(Boolean).join(' · ') || '回答了');
+      }
+      if (!research) trace(id, tr, 'think', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : '', turn.ask ? '有一个问题' : ''].filter(Boolean).join(' · ') || '想好了');
       p = s.get(id);
       p.usage.llmCalls++;
       const ledgerBefore = new Map((p.ledger || []).map((l) => [l.id, `${l.state}|${l.text}`]));
@@ -492,7 +534,8 @@ export function registerLab(svc) {
       }
       p = s.get(id);
       const planned = tr.some((r) => PLAN_STAGES.includes(r.step) && r.status === 'done');
-      p.chat.push({ role: 'agent', text: turn.reply, ask: turn.ask, proposals: describeProposals(p, turn.proposals, prices()), done, learned, planned, trace: tr.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })), at: new Date().toISOString() });
+      const sources = (research || []).flatMap((r) => r.sources).filter((x, i, a) => a.findIndex((y) => y.url === x.url) === i).slice(0, 8);
+      p.chat.push({ role: 'agent', text: turn.reply, ask: turn.ask, proposals: describeProposals(p, turn.proposals, prices()), done, learned, planned, searched: (research || []).map((r) => r.query), sources, trace: tr.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })), at: new Date().toISOString() });
       s.save(p);
       ev(id, { stage: 'agent', status: 'done' });
       return p;

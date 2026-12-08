@@ -200,3 +200,11 @@ test('cast recommendations are consistency and acting skills; looks rank by the 
   const looks = rankArchetypes([{ key: 'k1', archetype: '便利店夜班店员', identity: '二十多岁', wardrobe: '绿色制服' }, { key: 'k2', archetype: '太空机甲', identity: '金属', wardrobe: '装甲' }], '雨夜便利店 店员', 2);
   assert.equal(looks[0].key, 'k1');
 });
+
+test('continuity: the same object handled differently, and a put-down written into the state, are not issues', async () => {
+  const { continuityIssues } = await import('../src/main/lab/continuity.mjs');
+  const st = (n, holding, story = '') => ({ n, characters: ['a'], story, state: [{ id: 'a', holding }] });
+  const plan = (...shots) => ({ director: { characters: [{ id: 'a', name: 'A' }] }, shots });
+  assert.deepEqual(continuityIssues(plan(st(1, '右手指间转着一支削得很短的红铅笔'), st(2, '右手一支削短的红铅笔，笔尖抵在纸上'), st(3, '红铅笔搁在纸边，右手空出来按纸'), st(4, ''))), []);
+  assert.deepEqual(continuityIssues(plan(st(1, '右手一把黑伞'), st(2, '右手一只纸箱'))).map((x) => x.kind), ['holding']);
+});

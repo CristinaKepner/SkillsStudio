@@ -6,7 +6,7 @@
 import { createMessage, baseParams, parseJsonReply } from '../llm.mjs';
 
 const norm = (s) => String(s || '').toLowerCase().replace(/[\s，。,.;；、:："'“”()（）]+/g, '');
-const CHANGE = /换|脱|穿上|穿起|披上|摘|戴上|拿起|放下|递|交给|扔|丢|收起|喝完|吃完|打碎|弄湿|淋湿|change|take[s]? off|put[s]? on|remove|drop|hand[s]? |give|gives|throw|pick[s]? up|puts? down/i;
+const CHANGE = /换|脱|穿上|穿起|披上|摘|戴上|拿起|放下|放回|放在|搁|松开|空出|端起|抓起|递|交给|扔|丢|收起|喝完|吃完|打碎|弄湿|淋湿|change|take[s]? off|put[s]? on|remove|drop|hand[s]? |give|gives|throw|pick[s]? up|puts? down/i;
 const grams = (t) => { const g = new Set(); for (let i = 0; i < t.length - 1; i++) g.add(t.slice(i, i + 2)); return g; };
 // The same thing described again: one text contained in the other, or most of the shorter one's
 // two-character pieces found in the longer (a rewording or added detail, not a change).
@@ -23,10 +23,23 @@ const same = (a, b) => {
   for (const g of A) if (B.has(g)) n++;
   return n / A.size >= 0.5;
 };
+// The same object named in both ("转着一支红铅笔" → "红铅笔笔尖抵在纸上"): a shared run of three or more
+// characters once hands, verbs and counters are taken out.
+const FILLER = /左手|右手|双手|单手|手里|手中|手上|指间|拿着|握着|端着|捧着|抱着|攥着|提着|一支|一只|一个|一把|一杯|一张|一本|的|着|在|holding|holds|a |an |the /gi;
+const sameThing = (a, b) => {
+  const x = norm(a).replace(FILLER, '|');
+  const y = norm(b).replace(FILLER, '|');
+  for (const part of x.split('|')) {
+    for (let i = 0; i + 3 <= part.length; i++) { const t = part.slice(i, i + 3); if (/^[\u4e00-\u9fff]{3}$/.test(t) && y.includes(t)) return true; }
+  }
+  const words = new Set(String(b).toLowerCase().match(/[a-z]{5,}/g) || []);
+  if ((String(a).toLowerCase().match(/[a-z]{5,}/g) || []).some((w) => words.has(w))) return true;
+  return false;
+};
 // What someone holds is often written with extra narration ("双手已不承受纸箱重量"): it continues
 // if any one thing from before (a clause) is still there.
 const keeps = (before, after) => {
-  if (same(before, after)) return true;
+  if (same(before, after) || sameThing(before, after)) return true;
   const B = grams(norm(after));
   return String(before).split(/[；;，,。、]|以及|和|并且/).map(norm).filter((c) => c.length >= 4).some((c) => {
     const A = grams(c);
@@ -59,8 +72,9 @@ export function continuityIssues(plan) {
       const before = last.get(id);
       let used = false;
       if (before) {
-        const here = CHANGE.test(story);
-        const explained = here || (!before.used && CHANGE.test(before.story));
+        // The change can also be written into the state itself ("红铅笔搁在纸边").
+        const here = CHANGE.test(`${story} ${st.action || ''} ${st.holding || ''}`);
+        const explained = here || (!before.used && CHANGE.test(`${before.story} ${before.holding || ''}`));
         const changed = (st.wardrobe && before.wardrobe && !same(st.wardrobe, before.wardrobe)) || (before.holding && !keeps(before.holding, st.holding || ''));
         used = changed && here;
         if (st.wardrobe && before.wardrobe && !same(st.wardrobe, before.wardrobe) && !explained) {
