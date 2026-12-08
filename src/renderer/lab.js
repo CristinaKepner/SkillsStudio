@@ -179,7 +179,7 @@
     const u = p.usage || {};
     return h('div', { class: 'lab2top' },
       h('button', { class: 'iconbtn', 'aria-label': tr('全部实验', 'All experiments'), onclick: () => { L.id = null; localStorage.removeItem('sslab.lab'); renderStart(S); } }, icon('back', 18)),
-      h('button', { class: 'btn', 'data-testid': 'lab-directorx',
+      h('button', { class: 'btn lab-director-button', 'data-testid': 'lab-directorx',
         onclick: () => guard(() => openDirector(S, p.id)) },
       icon('camera', 16), tr('打开 3D 导演台','Open 3D director')),
       h('div', { class: 'grow' }),

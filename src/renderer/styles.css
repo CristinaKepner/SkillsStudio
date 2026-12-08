@@ -316,6 +316,9 @@ body.simple #view:has(.lab2) { padding: 18px 32px 140px; }
 .chipbtn.big { height: 44px; padding: 0 22px; font-size: 14px; border-radius: 22px; }
 .chipbtn:disabled { opacity: .45; }
 .lab2top { display: flex; align-items: center; gap: 8px; }
+.btn.lab-director-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.lab-director-button svg { display: block; flex: none; }
+
 .director-loading {
   position: fixed; inset: 0; z-index: 30;
   display: grid; place-content: center;
