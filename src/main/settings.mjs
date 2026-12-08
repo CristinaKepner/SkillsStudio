@@ -45,6 +45,11 @@ const DEFAULTS = {
   priceVideoSecond: 0,
   previewBaseURL: '', // where full previews (stills, clips) are fetched from; layout <base>/previews/<id>.jpg
   onboarded: false, // first-run key setup finished (or skipped)
+  // Updates: '' follows the build (betas on beta, releases on stable).
+  updateChannel: '',
+  autoCheckUpdates: true,
+  skippedVersion: '',
+  lastUpdateCheck: '',
 };
 
 export class Settings {
@@ -91,6 +96,10 @@ export class Settings {
     this.values.labBudget = clampInt(this.values.labBudget, 0, 100000, 80);
     this.values.priceImage = Math.max(0, Number(this.values.priceImage) || 0);
     this.values.priceVideoSecond = Math.max(0, Number(this.values.priceVideoSecond) || 0);
+    if (!['', 'beta', 'stable'].includes(this.values.updateChannel)) this.values.updateChannel = '';
+    this.values.autoCheckUpdates = this.values.autoCheckUpdates !== false;
+    this.values.skippedVersion = String(this.values.skippedVersion || '').slice(0, 40);
+    this.values.lastUpdateCheck = String(this.values.lastUpdateCheck || '').slice(0, 40);
     this.values.extraHosts = (this.values.extraHosts || []).map((h) => String(h).trim().toLowerCase()).filter((h) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h));
     fs.mkdirSync(this.dir, { recursive: true });
     fs.writeFileSync(this.file, JSON.stringify(this.values, null, 2));

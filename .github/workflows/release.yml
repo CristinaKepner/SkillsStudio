@@ -28,12 +28,14 @@ jobs:
         run: node -e "const fs=require('fs'),p=require('path');let n=0,b=0;(function w(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name);if(e.isDirectory())w(f);else if(f.endsWith('.json')){const t=fs.readFileSync(f,'utf8');try{const m=JSON.stringify(JSON.parse(t));b+=t.length-m.length;n++;fs.writeFileSync(f,m)}catch{}}}})('resources');console.log(n+' files, '+(b/1048576).toFixed(1)+' MB saved')"
       # The gateway address is a repository variable, written into the package at build time so
       # the source carries no private address. Without it, first run asks for the address.
+      # SSLAB_UPDATE_URL is where the update feeds and installers are served (see the release job).
       - name: Build-time defaults
         env:
           GW: ${{ vars.SSLAB_GATEWAY_URL }}
           PV: ${{ vars.SSLAB_PREVIEW_URL }}
+          UP: ${{ vars.SSLAB_UPDATE_URL }}
         run: |
-          node -e "const d={};if(process.env.GW)d.gatewayURL=process.env.GW;if(process.env.PV)d.previewURL=process.env.PV;require('fs').writeFileSync('resources/defaults.json',JSON.stringify(d));console.log('defaults:',Object.keys(d).join(', ')||'none')"
+          node -e "const d={};if(process.env.GW)d.gatewayURL=process.env.GW;if(process.env.PV)d.previewURL=process.env.PV;if(process.env.UP)d.updateURL=process.env.UP;require('fs').writeFileSync('resources/defaults.json',JSON.stringify(d));console.log('defaults:',Object.keys(d).join(', ')||'none')"
       # Unsigned by default: ad-hoc signed so Apple Silicon will run it, and users clear the
       # quarantine flag once, as the README explains. Add CSC_LINK / CSC_KEY_PASSWORD /
       # APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID as repository secrets to get a
@@ -87,6 +89,8 @@ jobs:
             [ "$got" = "$want" ] || { echo "::error::$bin is $got, expected $want"; exit 1; }
           done
           codesign -dv "$APP" 2>&1 | head -5 || true
+          # The update feed tells older systems this release needs a newer macOS.
+          /usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$APP/Contents/Info.plist" | tee dist/minos-darwin.txt
           ls -la dist/*.dmg
           # Installers stay under 100 MB: no ffmpeg (fetched on first use), thumbnails only.
           for f in dist/*.dmg; do s=$(stat -f%z "$f"); echo "$f $((s/1048576)) MB ($s bytes)"; [ "$s" -lt 104857600 ] || { echo "::error::$f is over 100 MB"; exit 1; }; done
@@ -114,7 +118,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: app-mac-${{ matrix.arch }}
-          path: dist/*.dmg
+          path: |
+            dist/*.dmg
+            dist/minos-darwin.txt
 
   # Windows x64: an NSIS installer (per user, no admin) and a portable exe. ffmpeg-static ships
   # a Windows x64 build; Windows on ARM runs it under emulation.
@@ -142,12 +148,14 @@ jobs:
         run: node -e "const fs=require('fs'),p=require('path');let n=0,b=0;(function w(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name);if(e.isDirectory())w(f);else if(f.endsWith('.json')){const t=fs.readFileSync(f,'utf8');try{const m=JSON.stringify(JSON.parse(t));b+=t.length-m.length;n++;fs.writeFileSync(f,m)}catch{}}}})('resources');console.log(n+' files, '+(b/1048576).toFixed(1)+' MB saved')"
       # The gateway address is a repository variable, written into the package at build time so
       # the source carries no private address. Without it, first run asks for the address.
+      # SSLAB_UPDATE_URL is where the update feeds and installers are served (see the release job).
       - name: Build-time defaults
         env:
           GW: ${{ vars.SSLAB_GATEWAY_URL }}
           PV: ${{ vars.SSLAB_PREVIEW_URL }}
+          UP: ${{ vars.SSLAB_UPDATE_URL }}
         run: |
-          node -e "const d={};if(process.env.GW)d.gatewayURL=process.env.GW;if(process.env.PV)d.previewURL=process.env.PV;require('fs').writeFileSync('resources/defaults.json',JSON.stringify(d));console.log('defaults:',Object.keys(d).join(', ')||'none')"
+          node -e "const d={};if(process.env.GW)d.gatewayURL=process.env.GW;if(process.env.PV)d.previewURL=process.env.PV;if(process.env.UP)d.updateURL=process.env.UP;require('fs').writeFileSync('resources/defaults.json',JSON.stringify(d));console.log('defaults:',Object.keys(d).join(', ')||'none')"
       # Unsigned: Windows SmartScreen asks once ("More info" → "Run anyway"). Add WIN_CSC_LINK /
       # WIN_CSC_KEY_PASSWORD as repository secrets to sign it.
       - name: Build
@@ -200,6 +208,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tag matches package.json
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          [ "v$VER" = "${{ github.ref_name }}" ] || { echo "::error::tag ${{ github.ref_name }} but package.json says $VER"; exit 1; }
+          echo "VER=$VER" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
         with:
           pattern: app-*
@@ -208,7 +224,46 @@ jobs:
       - run: ls -la out
       - uses: softprops/action-gh-release@v2
         with:
-          files: out/*
+          files: |
+            out/*.dmg
+            out/*.exe
           body_path: docs/RELEASE_NOTES_TEMPLATE.md
           # v0.4.0-beta.1 and the like are internal test builds.
           prerelease: ${{ contains(github.ref_name, '-') }}
+
+      # Update feeds: beta.json for every release, stable.json for releases without a pre-release
+      # tag, signed with UPDATE_SIGNING_KEY (scripts/update-keygen.mjs). They live on the `updates`
+      # branch (read through raw.githubusercontent.com once the repository is public) and, with
+      # SSLAB_UPDATE_URL + SSLAB_UPDATE_OSS_PREFIX + the OSS_CONFIG secret, on OSS beside the
+      # installers. What changed comes from docs/notes/<version>.md (## zh / ## en).
+      - name: Update feeds
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+          OSS_CONFIG: ${{ secrets.OSS_CONFIG }}
+          UP: ${{ vars.SSLAB_UPDATE_URL }}
+          OSS_PREFIX: ${{ vars.SSLAB_UPDATE_OSS_PREFIX }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -n "$UPDATE_SIGNING_KEY" ] || { echo "::warning::No UPDATE_SIGNING_KEY secret: no update feed for $VER."; exit 0; }
+          FEED="$RUNNER_TEMP/updates"
+          mkdir -p "$FEED" && cd "$FEED"
+          git init -q -b updates
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin updates && git reset -q --hard FETCH_HEAD || echo "first feed: new updates branch"
+          cd "$GITHUB_WORKSPACE"
+          set -- --dir out --out "$FEED" --version "$VER" --repo "$GITHUB_REPOSITORY"
+          if [ -n "$UP" ]; then set -- "$@" --base "$UP"; fi
+          if [ -n "$UP" ] && [ -n "$OSS_PREFIX" ] && [ -n "$OSS_CONFIG" ]; then
+            umask 077; printf '%s' "$OSS_CONFIG" > "$RUNNER_TEMP/oss.json"
+            set -- "$@" --oss-prefix "$OSS_PREFIX" --oss-config "$RUNNER_TEMP/oss.json"
+          elif [ -n "$UP" ]; then
+            echo "::warning::SSLAB_UPDATE_URL is set but SSLAB_UPDATE_OSS_PREFIX / OSS_CONFIG are not: upload the files to $UP/$VER/ yourself."
+          fi
+          node scripts/release-feed.mjs "$@"
+          rm -f "$RUNNER_TEMP/oss.json"
+          cd "$FEED"
+          [ -f README.md ] || printf '# Update feeds\n\nSigned by the release workflow; read by the app. Do not edit by hand.\n' > README.md
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Update feed: $VER" || { echo "feeds unchanged"; exit 0; }
+          git push -q origin HEAD:updates
+          gh release upload "${{ github.ref_name }}" "$FEED"/*.json --clobber --repo "$GITHUB_REPOSITORY"

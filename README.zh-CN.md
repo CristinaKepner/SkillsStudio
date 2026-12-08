@@ -70,7 +70,8 @@
      ```
    - **Windows 10/11（x64）**：`SkillsLab-Studio-<版本>-setup-x64.exe`，只装给当前用户，不需要管理员权限。目前没有签名，第一次打开 SmartScreen 会拦一下：点「更多信息 → 仍要运行」。`…-portable-x64.exe` 是免安装版，双击就能用。ARM 版 Windows 通过模拟运行。
 2. 打开后选择对话模型提供方（MossHub 等模型网关、Anthropic、OpenAI 兼容或 Gemini）并填入 Key，它会存进系统钥匙串。选模型网关时，在「设置 → 生成」填一次网关的 /v1 地址，同一个 Key 也用于实验台的图像、视频和声音生成；其他提供方需要在那里另填一个网关 Key。X 侦察需要 Anthropic。也可以用 `ant auth login` 或 `ANTHROPIC_API_KEY`。要启用片段筛选，在「设置 → 视频筛选」里填一个兼容 OpenAI、能接收视频的接口；不填就整段分析。
-3. 可选：yt-dlp，用来下载 YouTube、B 站链接（macOS 用 `brew install yt-dlp`，Windows 用 `winget install yt-dlp`）。ffmpeg 会在第一次需要时自动下载（约 30 MB），电脑上已装的会直接用。
+3. 更新：App 启动后不久会检查一次新版本，之后每隔几小时再查，有新版本时列出更新内容并给出下载（「设置 → 更新」里可以选通道、关闭自动检查、立即检查；macOS 的应用菜单里也有 **Check for Updates…**）。
+4. 可选：yt-dlp，用来下载 YouTube、B 站链接（macOS 用 `brew install yt-dlp`，Windows 用 `winget install yt-dlp`）。ffmpeg 会在第一次需要时自动下载（约 30 MB），电脑上已装的会直接用。
 
 从源码运行（任何平台）：`git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm start`。
 
@@ -122,22 +123,8 @@ node scripts/batch-distill.mjs --runs runs/ --manifest items.jsonl --out distill
 
 详见 [docs/SECURITY.md](docs/SECURITY.md)。
 
-## 相关项目
-
-SkillsLab 借鉴了下面这些项目的思路。星标数为 2026-12-06 的数据。
-
-| 项目 | 做什么 | 我们借鉴了什么 |
-|---|---|---|
-| [rea-video](https://github.com/JuneYaooo/rea-video) · 16.5k★ | 逐镜逆向任意视频；给人看的报告 + 给 AI 读的 VIDEO.md | 两份输出：给你的简短结论，给 Claude 的 SKILL.md；明确写出看不出来的地方 |
-| [video-prompt-reverse](https://github.com/LunarXuan/video-prompt-reverse) · 109★ | 视频 → 逐镜规格、证据帧、按目标模型编译的提示词 | 逐镜复刻提示词，用关键帧作证据 |
-| [Popost](https://github.com/PopostAI/popost) · [HyperFrames](https://github.com/heygen-com/hyperframes) 96.4k★ | 用自己的内容复刻爆款视频 | 保留结构和钩子，换掉内容 |
-| [screenshot-to-code](https://github.com/abi/screenshot-to-code) 81.6k★ · [ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) 40.7k★ · [open-lovable](https://github.com/firecrawl/open-lovable) 29.0k★ · [GitReverse](https://github.com/filiksyos/gitreverse) 2.1k★ | 输入一张截图、一个网址或一个仓库，输出一个复刻结果 | 首屏只有一个输入框 |
-| [Skill Seekers](https://github.com/yusufkaraaslan/Skill_Seekers) 15.4k★ · [anthropics/skills](https://github.com/anthropics/skills) 204.9k★ | 文档、仓库、PDF → 技能；SKILL.md 格式与 skill-creator | 用技能作为输出格式 |
-
-每个项目怎么做的、我们还没借鉴哪些：[docs/PRIOR_ART.md](docs/PRIOR_ART.md)。
-
 ## 更多
 
-[架构](docs/ARCHITECTURE.md) · [共享技能库](docs/SHARED_LIBRARY.md) · [参与贡献](CONTRIBUTING.md) · [声明与致谢](NOTICE.md)
+[架构](docs/ARCHITECTURE.md) · [更新](docs/UPDATES.md) · [共享技能库](docs/SHARED_LIBRARY.md) · [参与贡献](CONTRIBUTING.md) · [声明与致谢](NOTICE.md)
 
 MIT 许可。与 Anthropic、X 及任何模型厂商无从属关系。

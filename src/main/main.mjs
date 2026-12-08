@@ -20,6 +20,7 @@ import { fetchCatalog, fetchZip, installZipBuffer } from './registry.mjs';
 import { mineEntries, importSkills, classifySkill, guessLabels, readLabels, writeLabels, frontmatter } from './lab/mine.mjs';
 import { cleanLabels } from './lab/taxonomy.mjs';
 import { parseKeys, gatewayBase, probeKeys, planSetup } from './onboard.mjs';
+import { createUpdater } from './update/updater.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -41,6 +42,8 @@ let win = null;
 let settings;
 let store;
 let browser;
+let updater;
+let lab = null; // { busy() } from registerLab
 const jobs = new Map(); // candidate id -> AbortController
 let scoutRun = null; // {abort, waiting: resolver}
 
@@ -414,8 +417,10 @@ function registerIpc() {
   });
   handle('settings:set', (patch) => {
     const before = settings.get('workspace');
+    const channelBefore = settings.get('updateChannel');
     const r = settings.set(patch);
     if (r.workspace !== before) store = new Store(r.workspace);
+    if (r.updateChannel !== channelBefore) updater.reset();
     return r;
   });
   handle('settings:setKey', (key) => {
@@ -451,6 +456,9 @@ function registerIpc() {
     if (!/^https?:\/\//.test(url)) throw new Error('only http(s) links');
     return shell.openExternal(url);
   });
+  handle('update:state', () => updater.state());
+  handle('update:check', () => updater.check({ dialogs: 'offer' }));
+  handle('update:open', () => updater.open());
   handle('app:pickDir', async () => {
     const r = await dialog.showOpenDialog(win, { properties: ['openDirectory', 'createDirectory'] });
     return r.canceled ? null : r.filePaths[0];
@@ -840,7 +848,7 @@ function previewSource() {
 }
 
 // Build-time defaults (resources/defaults.json, written by the release workflow from repository
-// variables, so no private address lives in the source): {gatewayURL}.
+// variables, so no private address lives in the source): {gatewayURL, previewURL, updateURL}.
 let defaultsCache = null;
 function defaults() {
   if (!defaultsCache) { try { defaultsCache = JSON.parse(fs.readFileSync(path.join(RESOURCES, 'defaults.json'), 'utf8')); } catch { defaultsCache = {}; } }
@@ -889,7 +897,21 @@ function buildMenu() {
   if (process.platform !== 'darwin') return;
   Menu.setApplicationMenu(
     Menu.buildFromTemplate([
-      { role: 'appMenu' },
+      {
+        role: 'appMenu',
+        submenu: [
+          { role: 'about' },
+          { label: 'Check for Updates…', click: () => updater.check({ dialogs: 'all' }).catch(() => {}) },
+          { type: 'separator' },
+          { role: 'services' },
+          { type: 'separator' },
+          { role: 'hide' },
+          { role: 'hideOthers' },
+          { role: 'unhide' },
+          { type: 'separator' },
+          { role: 'quit' },
+        ],
+      },
       { role: 'editMenu' },
       { label: 'Scout', submenu: [{ label: 'Open scout browser', accelerator: 'CmdOrCtrl+Shift+B', click: () => browser.show() }] },
       { role: 'windowMenu' },
@@ -904,8 +926,9 @@ app.whenReady().then(() => {
   store = new Store(settings.get('workspace'));
   browser = new ScoutBrowser({ allowedHosts: () => settings.allowedHosts(), confirm, onEvent: (e) => emit({ ...e, scope: 'scout' }) });
   registerProtocol();
+  updater = createUpdater({ settings, defaults, emit, win: () => win, busy: () => jobs.size > 0 || !!scoutRun || !!lab?.busy() });
   registerIpc();
-  registerLab({
+  lab = registerLab({
     handle, settings, net, emit, client, tools, dialog, shell, resources: RESOURCES,
     win: () => win,
     candStore: () => store,
@@ -921,6 +944,7 @@ app.whenReady().then(() => {
   });
   buildMenu();
   createWindow();
+  updater.start();
   // Skills that arrived before auto-classification existed, or were only guessed offline.
   setTimeout(() => {
     try { classifyMine(mineEntries(store.skillsRoot()).filter((e) => e.classified === 'none' || e.classified === 'guess').map((e) => e.name)); } catch {}

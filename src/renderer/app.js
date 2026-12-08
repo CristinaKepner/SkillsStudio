@@ -933,6 +933,47 @@
   }
 
   // ---------- Settings ----------
+  // ---------- updates ----------
+  // The card on the settings page; filled again in place on each 'update' event, so it never
+  // re-renders the settings form around it.
+  function fillUpdateCard(card) {
+    const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);
+    const u = state.update || {};
+    const s = state.settings || {};
+    const follow = /-/.test(u.current || '') ? 'beta' : 'stable';
+    const chName = (c) => (c === 'beta' ? tr('测试版', 'Beta') : tr('正式版', 'Stable'));
+    const status = !u.enabled ? tr('这个版本不检查更新（开发运行）。', 'This build does not check for updates (development run).')
+      : u.status === 'checking' ? tr('正在检查……', 'Checking…')
+      : u.status === 'available' ? (u.required ? tr(`需要更新到 ${u.latest}`, `Update to ${u.latest} required`) : tr(`有新版本 ${u.latest}`, `${u.latest} is available`)) + (u.needsSystem ? tr(`，需要系统 ${u.needsSystem} 或更新`, `, needs system ${u.needsSystem} or later`) : '') + (u.skipped ? tr('（已跳过）', ' (skipped)') : '')
+      : u.status === 'none' ? tr('已经是最新版本', 'You’re up to date')
+      : u.status === 'error' ? tr(`没能检查：${u.error}`, `Couldn’t check: ${u.error}`) : '';
+    const auto = h('input', { type: 'checkbox', disabled: !u.enabled });
+    auto.checked = s.autoCheckUpdates !== false;
+    auto.addEventListener('change', () => guard(async () => { state.settings = await api['settings:set']({ autoCheckUpdates: auto.checked }); }));
+    const ch = h('select', { disabled: !u.enabled }, [['', tr(`跟随当前版本（${chName(follow)}）`, `Follow this build (${chName(follow)})`)], ['beta', chName('beta')], ['stable', chName('stable')]].map(([v, l]) => h('option', { value: v }, l)));
+    ch.value = s.updateChannel || '';
+    ch.addEventListener('change', () => guard(async () => { state.settings = await api['settings:set']({ updateChannel: ch.value }); await api['update:check'](); }));
+    const canGet = u.status === 'available' && (u.asset || u.page);
+    put(card,
+      h('h3', {}, tr('更新', 'Updates')),
+      h('div', { class: 'row updrow' },
+        h('div', { class: 'grow' }, h('b', {}, `SkillsLab Studio ${u.current || ''}`), h('div', { class: `muted ${u.status === 'available' ? 'updnew' : ''}` }, status)),
+        canGet ? h('button', { class: 'primary', onclick: () => guard(() => api['update:open']()) }, u.asset ? tr(`下载 ${u.latest}`, `Download ${u.latest}`) : tr('打开发布页', 'Open release page')) : null,
+        h('button', { class: 'ghost', disabled: !u.enabled || u.status === 'checking', onclick: () => guard(() => api['update:check']()) }, tr('检查更新', 'Check now'))),
+      u.status === 'available' && u.notes?.length ? h('ul', { class: 'updnotes' }, u.notes.map((n) => h('li', {}, n))) : null,
+      h('div', { class: 'grid2' },
+        field(tr('更新通道', 'Channel'), ch),
+        h('label', { class: 'check' }, auto, tr('自动检查更新', 'Check for updates automatically'))),
+      h('small', { class: 'muted' }, tr('上次检查：', 'Last checked: ') + (u.lastCheck ? new Date(u.lastCheck).toLocaleString() : tr('还没有', 'never'))));
+  }
+  function markUpdate() {
+    const u = state.update;
+    const b = document.querySelector('#rail .navset');
+    if (b) b.classList.toggle('dot', !!(u && u.status === 'available' && (!u.skipped || u.required)));
+    const card = document.getElementById('updcard');
+    if (card) fillUpdateCard(card);
+  }
+
   async function renderSettings() {
     const s = (state.settings = await guard(() => api['settings:get']()));
     const tools = await guard(() => api['tools:status']());
@@ -1040,11 +1081,13 @@
       h('div', { class: 'grow' }, h('b', {}, tr('我的导演', 'My director')), h('p', { class: 'muted' }, tr('从你的实验里学口味和经验，下次规划时直接用上。', 'Learns your taste and what worked from your experiments, and uses it next time.'))),
       h('button', { class: 'primary', onclick: () => window.openPersona(S) }, tr('打开', 'Open')));
     const devCard = h('div', { class: 'card' }, h('label', { class: 'check' }, dev, h('b', {}, t('set.dev'))), h('p', { class: 'muted devhint' }, t('set.devHint')));
+    const updCard = h('div', { class: 'card form', id: 'updcard' });
+    fillUpdateCard(updCard);
     put($view,
       h('header', { class: 'pagehead' }, h('h1', {}, t('set.title'))),
       h('div', { class: 'card personacard' }, h('span', { class: 'ico wkeyico', html: KEY_ICON }), h('div', { class: 'grow' }, h('b', {}, tr('MossHub Key', 'MossHub key')), h('p', { class: 'muted' }, s.provider === 'gateway' && s.hasApiKey ? tr(`已连接 · ${s.mediaKeyCount} 个 Key · 导演用 ${s.model}`, `Connected · ${s.mediaKeyCount} key(s) · director ${s.model}`) : tr('粘贴 Key，自动检查能用哪些模型并配好', 'Paste keys; the app checks what they reach and sets everything up'))),
         h('button', { class: 'primary', onclick: () => { state.welcome = null; setPage('welcome'); } }, s.provider === 'gateway' && s.hasApiKey ? tr('重新连接', 'Reconnect') : tr('连接', 'Connect'))),
-      personaCard, devCard, form, genCard);
+      personaCard, devCard, updCard, form, genCard);
     // Both cards are saved together; the generation card gets its own button.
     genCard.append(h('div', { class: 'row' }, h('div', { class: 'grow' }), h('button', { class: 'primary', onclick: () => form.querySelector('.row:last-child button.primary').click() }, t('set.save'))));
   }
@@ -1098,6 +1141,10 @@
       candRefresh = setTimeout(renderCands, 300);
     }
     if (e.type === 'error' && e.scope !== 'scout') toast(e.text, 'error');
+    if (e.type === 'update') {
+      state.update = e.state;
+      markUpdate();
+    }
     if (e.type === 'lab' && window.labOnEvent) window.labOnEvent(S, e);
     if (e.type === 'persona' && window.personaOnEvent) window.personaOnEvent(e);
     if (e.type === 'tools') {
@@ -1116,6 +1163,8 @@
     state.settings = await guard(() => api['settings:get']());
     const st = await guard(() => api['scout:status']());
     if (st) state.scout.running = st.running;
+    state.update = await guard(() => api['update:state']());
     render();
+    markUpdate();
   })();
 })();

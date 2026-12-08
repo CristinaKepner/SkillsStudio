@@ -43,6 +43,8 @@ scout/agent.mjs ── browser_toolset_20260801 ──▶ scout/driver.mjs ─�
 
 **`llm.mjs`** wraps the SDK. Requests go through `net.fetch`, so the system proxy applies. Optional features — server-side fallbacks, `thinking.display: updates`, top-level cache control, effort, structured outputs — are stripped one at a time when a gateway answers 400, and the removal is remembered per base URL for the session; structured output falls back to a schema in the system prompt plus JSON parsing. That is why the app works against the Anthropic API and against a company gateway that implements less of it.
 
+**`update/`** checks for new versions: `feed.mjs` (pure, tested) verifies the Ed25519-signed feed and decides what to offer, `updater.mjs` schedules checks, shows the dialog and serves `update:*` IPC. Releases write the feeds with `scripts/release-feed.mjs`; see [UPDATES.md](UPDATES.md).
+
 ## Adding things
 
 - **A browser member**: implement it in `ScoutBrowser.run()`; the toolset already advertises it. Return the exact block shape its row in the [member table](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool#member-tools) requires.

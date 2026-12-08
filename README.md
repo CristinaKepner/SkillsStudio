@@ -70,7 +70,8 @@ A personal agent that gets better the more you use the Lab, from your own work o
      ```
    - **Windows 10/11 (x64)**: `SkillsLab-Studio-<version>-setup-x64.exe` installs for your user only, no admin needed. It is not signed yet, so SmartScreen asks once: **More info → Run anyway**. The `…-portable-x64.exe` runs without installing. Windows on ARM runs it under emulation.
 2. Open it, pick a model provider (MossHub or another model gateway, Anthropic, OpenAI-compatible, or Gemini) and paste a key; it is stored in the system keychain. With a gateway, enter its /v1 address once under Settings → Generation and the same key also drives image, video and sound generation in the Lab; with another provider add a gateway key there. X scouting needs Anthropic. `ant auth login` or `ANTHROPIC_API_KEY` work too. For segment screening, add an OpenAI-compatible endpoint that accepts video (Settings → Segment screening); without one, videos are analysed whole.
-3. Optional: yt-dlp for YouTube and Bilibili links (`brew install yt-dlp` on macOS, `winget install yt-dlp` on Windows). ffmpeg is fetched automatically the first time it is needed (about 30 MB), unless one is already installed.
+3. Updates: the app checks for a new version a little after it starts and then every few hours, and offers the download with what changed (Settings → Updates: channel, automatic checks, check now; **Check for Updates…** in the app menu on macOS).
+4. Optional: yt-dlp for YouTube and Bilibili links (`brew install yt-dlp` on macOS, `winget install yt-dlp` on Windows). ffmpeg is fetched automatically the first time it is needed (about 30 MB), unless one is already installed.
 
 From source, on any platform: `git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm start`.
 
@@ -122,22 +123,8 @@ Each manifest line is `{"id", "file", "label", "note", "meta": {"dataset"}}`. Ru
 
 Details: [docs/SECURITY.md](docs/SECURITY.md).
 
-## Related projects
-
-SkillsLab stands on ideas from these. Stars as of 2026-12-06.
-
-| Project | What it does | What we took |
-|---|---|---|
-| [rea-video](https://github.com/JuneYaooo/rea-video) · 16.5k★ | Reverse-engineers any video shot by shot; a report for you and a VIDEO.md for your AI | Two outputs: a short summary for you, a SKILL.md for Claude; saying plainly what cannot be told |
-| [video-prompt-reverse](https://github.com/LunarXuan/video-prompt-reverse) · 109★ | Video → shot specs, evidence frames, prompts per target model | A reconstruction prompt per shot, with keyframes as evidence |
-| [Popost](https://github.com/PopostAI/popost) · [HyperFrames](https://github.com/heygen-com/hyperframes) 96.4k★ | Remake a viral video with your own content | Keep the structure and the hook, swap the content |
-| [screenshot-to-code](https://github.com/abi/screenshot-to-code) 81.6k★ · [ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template) 40.7k★ · [open-lovable](https://github.com/firecrawl/open-lovable) 29.0k★ · [GitReverse](https://github.com/filiksyos/gitreverse) 2.1k★ | One screenshot, URL or repo in; one rebuilt thing out | A single input box and nothing else on the first screen |
-| [Skill Seekers](https://github.com/yusufkaraaslan/Skill_Seekers) 15.4k★ · [anthropics/skills](https://github.com/anthropics/skills) 204.9k★ | Docs, repos, PDFs → skills; the SKILL.md format and skill-creator | Skills as the output format |
-
-Notes on how each one works, and what we have not borrowed yet: [docs/PRIOR_ART.md](docs/PRIOR_ART.md).
-
 ## More
 
-[Architecture](docs/ARCHITECTURE.md) · [Shared skill libraries](docs/SHARED_LIBRARY.md) · [Contributing](CONTRIBUTING.md) · [Notice and credits](NOTICE.md)
+[Architecture](docs/ARCHITECTURE.md) · [Updates](docs/UPDATES.md) · [Shared skill libraries](docs/SHARED_LIBRARY.md) · [Contributing](CONTRIBUTING.md) · [Notice and credits](NOTICE.md)
 
 MIT licensed. Not affiliated with Anthropic, X, or any model provider.

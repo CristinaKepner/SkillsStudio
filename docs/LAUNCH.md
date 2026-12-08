@@ -40,6 +40,10 @@ node scripts/oss-put.mjs SkillsLab-Studio-<v>-arm64.dmg skillslab/releases/<v>/S
 
 The image is an HFS+ volume with an Apple partition map, uncompressed. The app inside is not signed, so the tester runs `xattr -cr` and `codesign --force --deep --sign -` on it once (the DMG carries a note saying so). The GitHub workflow on macOS produces a properly ad-hoc-signed, compressed DMG instead.
 
+### Updates
+
+Installed copies learn about new releases from a signed feed the release job writes. Set it up once, as [UPDATES.md](UPDATES.md) describes: the `UPDATE_SIGNING_KEY` secret, and where the feeds are served (`SSLAB_UPDATE_URL`, or the `updates` branch once the repository is public). Put what changed in `docs/notes/<version>.md` before tagging.
+
 ## 3. Publish the shared skill library (optional)
 
 See [SHARED_LIBRARY.md](SHARED_LIBRARY.md). Short version:

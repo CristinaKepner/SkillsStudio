@@ -383,6 +383,7 @@ export function registerLab(svc) {
     return r.filePath;
   });
   handle('media:models', async () => moss().availableModels());
+  return { busy: () => jobs.size > 0 };
 }
 
 /** One line per planning station, for the bot's live trace. */

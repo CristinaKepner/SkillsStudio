@@ -494,6 +494,12 @@ dialog.picker input[type=search] { flex: 1; height: 42px; border-radius: 21px; }
 .nav { gap: 7px; }
 .nav svg { flex: none; }
 .nav.navset { width: 40px; padding: 0; justify-content: center; }
+/* a newer version is out */
+.nav.navset { position: relative; }
+.nav.navset.dot::after { content: ''; position: absolute; top: 8px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: #FF5A36; box-shadow: 0 0 0 2px var(--bg); }
+.updrow { align-items: center; gap: 10px; margin-bottom: 8px; }
+.updrow .updnew { color: var(--text); font-weight: 500; }
+.updnotes { margin: 4px 0 12px; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.6; }
 #subnav { display: flex; align-items: center; gap: 4px; padding: 10px 32px; border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 64px; z-index: 4; }
 #subnav[hidden] { display: none; }
 .subtab { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border: 0; border-radius: 17px; background: none; color: var(--muted); font-size: 13px; }
