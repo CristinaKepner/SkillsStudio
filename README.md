@@ -4,7 +4,7 @@
 
 <p align="center">
 <b>A skill library and a lab for AI video.</b><br>
-Learn techniques from great videos, then combine them into your own film: direction, shots, camera, light and sound, planned with you and generated on request.
+Learn techniques from great videos, then combine them into your own film, or cut the footage you shot: direction, shots, camera, light and sound, planned with you and generated on request.
 </p>
 
 <p align="center">
@@ -13,13 +13,14 @@ Learn techniques from great videos, then combine them into your own film: direct
 
 ![SkillsLab home: say what to make](docs/img/home-en.png)
 
-## Four places
+## Five places
 
 | | |
 |---|---|
-| **Home** | One box. Say what to make and it opens a Lab experiment; paste a link or drop a video to learn from it. |
+| **Home** | One box. Say what to make and it opens a Lab experiment; paste a link or drop a video to learn from it; or start from the videos you shot. |
 | **Skills** | 635 video-generation skills, each with a preview, plus the ones you import. |
-| **Lab** | Pick a few videos and skills as a recipe; a director agent plans and makes a longer film with dialogue, sound effects and BGM. |
+| **Lab** | Pick a few videos and skills as a recipe; a director agent plans and makes a longer film with dialogue, sound effects and BGM, from scratch or from your footage. |
+| **Assets** | Characters, settings and props you reuse across experiments; finished films are collected here. |
 | **Learn** | Find videos on X → reverse-engineer them shot by shot → distill a `SKILL.md`. |
 
 ## Skill library
@@ -37,10 +38,27 @@ Learn techniques from great videos, then combine them into your own film: direct
 ![The Lab: a station with suggestions, and the director's drawer](docs/img/lab-en.png)
 
 - **Recipe**: a few videos and skills, each lending one thing: structure, camera, lighting, sound, look, pacing, genre, acting or transitions.
-- **Pipeline**: direction → shots → camera → lighting → sound → generate → cut. The director agent plans all five planning stations from the brief and the recipe, then generates reference images, keyframes and clips with native dialogue and sound effects (Seedance 2.5), makes the BGM separately, and cuts the film: transitions, BGM ducked under speech, loudness normalised.
+- **Pipeline**: direction → cast → shots → camera → lighting → sound → generate → cut. The director agent plans every planning station from the brief and the recipe, then generates reference sheets, keyframes and clips with native dialogue and sound effects (Seedance 2.5), makes the BGM separately, and cuts the film.
+- **The same people, a story that holds**: every character has a fixed identity and outfit, and keyframes are drawn from their reference sheets, so faces do not drift; QA checks each clip against the sheets. Each shot records the story beat and every character's state (outfit, mood, what they hold, where they are); an outfit change with no reason or a prop that vanishes is flagged, and one click repairs the plan.
+- **Cast station**: lock a reference sheet, take one from a shot you like, redraw it, or pick a look from 427 characters found in the reference videos; save any character to Assets and cast it again later.
+- **Web search**: when a brief names a product, brand, person or style the project knows nothing about, or needs current facts, the director searches first, through the search your model service provides (GPT, Claude or Gemini). Its queries and sources are listed under the reply, and the findings go into the plan. Settings can turn it off.
+- **The cut**: when the BGM has a clear beat, cuts land on beats and the film ends on a bar; brightness is matched shot to shot, levels are evened out, and a clip of a different shape (a phone video in a 16:9 film) sits whole over a blurred fill. Export the edit to Final Cut Pro or DaVinci Resolve as FCPXML.
 - **The director's drawer** shows each step while it works (reading the recipe, your taste, direction, shots, camera, light, sound) with what it decided and how long it took. Below that: its full reply, what it changed, what it wrote into the requirement ledger, a plan card (title, acts, mood, cast, what each recipe item lends), questions with the cost of each answer, and paid steps as buttons with an estimate. Tabs show the whole plan and what it remembers.
 - **Every station** opens a panel: what this station decided for each shot, one tip about the plan (for example, three locked-off shots in a row, or no colour temperature in the lighting), and library skills ranked for this station with a reason: fills the gap, like your recipe, you use it often, matches your taste, or your own. **+** adds one to the recipe and pre-fills the redo.
 - Every cell of the shot list is editable, any version can branch into a new experiment, and nothing paid runs until you press a button.
+
+## Your own footage
+
+![Make a film from my footage](docs/img/footage-en.png)
+
+Shot a lot on a trip and want a vlog? Start from **Make a film from my footage** on Home (or the Lab).
+
+- **Pick the videos** you shot, or a whole folder. They stay where they are; nothing is copied.
+- **Say what to make** (*a light 1-minute vlog of my Paris trip, in order*) and add skills if you like; editing and vlog skills are suggested from your words.
+- **The director looks first**: every clip is sampled and described by a vision model (a model that can listen also hears it): the place, the people, whether someone speaks, and the best few seconds.
+- **Then it plans the film from your footage**: each shot names a clip and the seconds it takes. Those shots are cut on your computer right after planning, so they cost nothing; only what your footage lacks (an opening mood shot, a bridge between scenes) is generated. Then BGM and the cut as above.
+- In the Lab, **My footage** shows every clip and how often it is used, and a shot can be pointed at any stretch of any clip.
+- It is also a quick way to test a brief: same footage, different words, see what the director makes of it.
 
 ## My director
 
