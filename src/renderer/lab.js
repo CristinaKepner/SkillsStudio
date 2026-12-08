@@ -32,6 +32,9 @@
     send: 'M4 12l16-8-6 16-2-7z',
     x: 'M6 6l12 12M18 6L6 18',
     lib: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    cast: 'M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4 21c0-4 4-6 8-6s8 2 8 6',
+    people: 'M9 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5',
+    layers: 'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',
     min: 'M6 12h12',
     mem: 'M6 3h12v18l-6-4-6 4z',
     upload: 'M12 15V3M7 8l5-5 5 5M4 21h16',
@@ -56,7 +59,7 @@
   };
   window.sslabBot = botSvg;
 
-  const STAGES = [['director', '导演', 'Direct'], ['shots', '分镜', 'Shots'], ['camera', '运镜', 'Camera'], ['lighting', '光效', 'Light'], ['sound', '声音', 'Sound'], ['generate', '生成', 'Make'], ['edit', '剪辑', 'Cut']];
+  const STAGES = [['director', '导演', 'Direct'], ['cast', '角色', 'Cast'], ['shots', '分镜', 'Shots'], ['camera', '运镜', 'Camera'], ['lighting', '光效', 'Light'], ['sound', '声音', 'Sound'], ['generate', '生成', 'Make'], ['edit', '剪辑', 'Cut']];
   const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题材', '表演', '转场'];
   const ROLE_EN = { 结构: 'structure', 运镜: 'camera', 光效: 'light', 声音: 'sound', 风格: 'look', 节奏: 'pacing', 题材: 'genre', 表演: 'acting', 转场: 'transitions' };
   const roleName = (r) => tr(r, ROLE_EN[r] || r);
@@ -90,6 +93,7 @@
     L.project = p;
     L.running = await api['lab:running'](p.id).catch(() => false);
     L.ins = (await api['lab:insights'](p.id).catch(() => null)) || {};
+    L.cont = p.plan ? (await api['lab:continuity'](p.id).catch(() => [])) || [] : [];
     const all = (await api['lab:list']().catch(() => [])).filter((x) => x.root === (p.root || p.id)).sort((a, b) => a.version - b.version);
     put($view, h('div', { class: `lab2 r${String(p.ratio || '16:9').replace(':', 'x')}` },
       topBar(S, p, all),
@@ -277,7 +281,7 @@
     const { h, api, guard } = S;
     const st = L.stage;
     const [zh, en] = STAGE_NAME[st];
-    const planStage = ['director', 'shots', 'camera', 'lighting', 'sound'].includes(st);
+    const planStage = ['director', 'cast', 'shots', 'camera', 'lighting', 'sound'].includes(st);
     const inp = h('input', { placeholder: tr('怎么改？', 'What to change?'), 'aria-label': tr('修改要求', 'Instruction') });
     inp.value = L.redoHint[st] || '';
     const run = () => guard(async () => { L.busy[st] = true; L.busySince = Date.now(); L.trace = []; L.chatOpen = L.chatOpen || false; L.redoHint[st] = ''; window.renderLab(S); try { await api['lab:plan'](p.id, { stage: st, instruction: inp.value }); } finally { L.busy[st] = false; window.renderLab(S); } });
@@ -287,6 +291,7 @@
     const shots = p.plan?.shots || [];
     const sub = {
       director: p.plan ? `${(p.plan.director.acts || []).length} ${tr('幕', 'acts')}` : '',
+      cast: p.plan ? `${(p.plan.director.characters || []).length} ${tr('个角色', 'characters')}` : '',
       shots: shots.length ? `${shots.length} ${tr('镜', 'shots')} · ${Math.round(shots.reduce((a, s) => a + (+s.seconds || 0), 0))}s` : '',
       camera: shots.length ? `${new Set(shots.map((s) => camWord(s.camera))).size} ${tr('种', 'kinds')}` : '',
       lighting: '', sound: shots.length ? `${shots.filter((s) => s.dialogue).length} ${tr('句对白', 'lines')}` : '',
@@ -303,9 +308,175 @@
     return h('section', { class: 'stagepanel sp2', 'aria-label': tr(zh, en) },
       h('div', { class: 'sphead' }, icon(st, 20), h('b', {}, tr(zh, en)), sub ? h('small', { class: 'muted' }, sub) : null, h('div', { class: 'grow' }), actions,
         h('button', { class: 'iconbtn ghostbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.stage = null; window.renderLab(S); } }, icon('x', 15))),
-      stageStrip(S, p, st),
-      ins ? h('div', { class: 'spins' }, h('span', { class: 'botmini', html: botSvg('talk', 22) }), h('span', {}, tr(ins.text, ins.en || ins.text))) : null,
-      recBlock(S, p, st));
+      st === 'cast' ? castPanelBody(S, p) : st === 'edit' ? editPanelBody(S, p) : stageStrip(S, p, st),
+      ins && st !== 'cast' ? h('div', { class: 'spins' }, h('span', { class: 'botmini', html: botSvg('talk', 22) }), h('span', {}, tr(ins.text, ins.en || ins.text))) : null,
+      st === 'edit' ? null : recBlock(S, p, st));
+  }
+
+  // ---------- 角色 (cast) ----------
+  const WARD_COLORS = ['#FFE9B8', '#DCE6F2', '#EFE9E1', '#E3EFE5', '#F3E1EC', '#E8E3F6'];
+  function castPanelBody(S, p) {
+    const { h, api, guard } = S;
+    const d = p.plan?.director || {};
+    const chars = d.characters || [];
+    const shots = p.plan?.shots || [];
+    const gen = (what) => guard(async () => { await api['lab:generate'](p.id, { what }); L.running = true; window.renderLab(S); });
+    const edit = (c) => {
+      const f = (k, label, rows = 2) => { const t = h('textarea', { rows, 'aria-label': label }); t.value = c[k] || ''; return [h('small', { class: 'muted' }, label), t]; };
+      const [l1, idT] = f('identity', tr('外貌（不会变）', 'Fixed look'));
+      const [l2, wT] = f('wardrobe', tr('默认服装', 'Default outfit'));
+      const [l3, vT] = f('voice', tr('声音', 'Voice'), 1);
+      const dlg = h('dialog', { class: 'labeldlg castdlg', 'aria-label': c.name },
+        h('h3', {}, c.name), l1, idT, l2, wT, l3, vT,
+        h('div', { class: 'row' }, h('div', { class: 'grow' }), h('button', { class: 'ghost', onclick: () => dlg.close() }, tr('取消', 'Cancel')),
+          h('button', { class: 'primary', onclick: () => guard(async () => { L.project = await api['lab:castSet'](p.id, { character: c.id, patch: { identity: idT.value, wardrobe: wT.value, voice: vT.value } }); dlg.close(); window.renderLab(S); }) }, tr('保存', 'Save'))));
+      dlg.addEventListener('close', () => dlg.remove());
+      document.body.append(dlg);
+      dlg.showModal();
+    };
+    const card = (c) => {
+      const ref = p.assets.characters?.[c.id];
+      const locked = !!p.locks?.characters?.[c.id];
+      const kfs = shots.filter((s) => (s.characters || []).includes(c.id) && p.assets.keyframes[s.n]);
+      const pickFrom = h('select', { 'aria-label': tr('从这一镜取定妆照', 'Use this shot as the reference') }, h('option', { value: '' }, tr('从某一镜取…', 'From a shot…')), kfs.map((s) => h('option', { value: s.n }, tr(`第 ${s.n} 镜`, `Shot ${s.n}`))));
+      pickFrom.addEventListener('change', () => pickFrom.value && guard(async () => { L.project = await api['lab:castFromShot'](p.id, { character: c.id, n: Number(pickFrom.value) }); window.renderLab(S); }));
+      return h('article', { class: 'castcard' },
+        ref ? h('img', { src: ws(ref), alt: c.name }) : h('div', { class: 'ph castph' }, tr('还没有定妆照', 'No reference yet')),
+        h('div', { class: 'castinfo' },
+          h('div', { class: 'row' }, h('b', {}, c.name), h('small', { class: 'muted' }, c.role || ''), h('div', { class: 'grow' }),
+            h('button', { class: `lockbtn ${locked ? 'on' : ''}`, 'aria-pressed': String(locked), title: tr('锁定后不会被重画', 'Locked references are never redrawn'), onclick: () => guard(async () => { L.project = await api['lab:castLock'](p.id, { character: c.id, locked: !locked }); window.renderLab(S); }) }, locked ? tr('已锁定', 'Locked') : tr('锁定', 'Lock'))),
+          h('small', { class: 'castid', title: c.identity || c.look }, c.identity || c.look || tr('外貌还没写', 'No fixed look yet')),
+          h('div', { class: 'chips' }, c.wardrobe ? h('span', { class: 'c', style: `background:${WARD_COLORS[0]}` }, c.wardrobe) : null, c.voice ? h('span', { class: 'c' }, tr(`声音：${c.voice}`, `Voice: ${c.voice}`)) : null),
+          h('div', { class: 'row castacts' },
+            h('button', { class: 'chipbtn sm', onclick: () => edit(c) }, tr('改设定', 'Edit')),
+            kfs.length ? pickFrom : null,
+            h('button', { class: 'chipbtn sm', disabled: L.running, onclick: () => guard(async () => { L.project = await api['lab:castRedraw'](p.id, { character: c.id }); gen('characters'); }) }, ref ? tr('重画', 'Redraw') : tr('画定妆照', 'Draw')),
+            c.asset ? h('small', { class: 'okt' }, tr('已在资产库', 'In assets')) : h('button', { class: 'chipbtn sm', onclick: () => guard(async () => { await api['lab:castToAsset'](p.id, { character: c.id }); S.toast(tr('已存进资产库', 'Saved to assets')); window.renderLab(S); }) }, tr('存进资产库', 'Save to assets')))));
+    };
+    // The state grid: one row per character, one column per shot (outfit · emotion · in hand).
+    const issues = L.cont || [];
+    const bad = new Set(issues.map((i) => `${i.n}|${i.who}`));
+    const wardIdx = {};
+    const grid = shots.length && chars.length ? h('div', { class: 'stategrid', style: `grid-template-columns: 64px repeat(${shots.length}, minmax(64px, 1fr))` },
+      h('span'), shots.map((s) => h('span', { class: 'sgh' }, String(s.n).padStart(2, '0'))),
+      chars.flatMap((c) => [h('b', { class: 'sgn' }, c.name), shots.map((s) => {
+        if (!(s.characters || []).includes(c.id)) return h('span', { class: 'sgc off' }, '—');
+        const st = (s.state || []).find((x) => x.id === c.id) || {};
+        const w = st.wardrobe || c.wardrobe || '';
+        const key = `${c.id}|${w}`;
+        if (!(key in wardIdx)) wardIdx[key] = Object.keys(wardIdx).filter((k) => k.startsWith(`${c.id}|`)).length;
+        const txt = [w.split(/[，,、；;]/)[0].slice(0, 6), st.emotion?.slice(0, 4), st.holding ? tr(`拿${st.holding.slice(0, 4)}`, `+${st.holding.slice(0, 6)}`) : ''].filter(Boolean).join('·');
+        return h('span', { class: `sgc ${bad.has(`${s.n}|${c.id}`) ? 'bad' : ''}`, style: `background:${WARD_COLORS[wardIdx[key] % WARD_COLORS.length]}`, title: [w, st.emotion, st.holding && tr(`手里：${st.holding}`, `holding ${st.holding}`), st.action, s.story].filter(Boolean).join('\n') }, txt || '·');
+      })])) : null;
+    const fix = issues.length ? h('div', { class: 'spins' }, h('span', { class: 'botmini', html: botSvg('talk', 22) }),
+      h('span', { class: 'grow' }, issues.length > 1 ? tr(`${issues[0].text}（共 ${issues.length} 处）`, `${issues[0].en} (${issues.length} in all)`) : tr(issues[0].text, issues[0].en)),
+      h('button', { class: 'chipbtn sm dark', disabled: !!L.busy.cast, onclick: () => guard(async () => { L.busy.cast = true; L.busySince = Date.now(); L.trace = []; window.renderLab(S); try { L.project = await api['lab:fixContinuity'](p.id); } finally { L.busy.cast = false; window.renderLab(S); } }) }, L.busy.cast ? tr('修改中…', 'Fixing…') : tr('按设定修好', 'Fix it'))) : null;
+    return h('div', { class: 'castbody' },
+      h('div', { class: 'row' },
+        h('button', { class: 'chipbtn sm', onclick: () => openAssetPicker(S, p) }, icon('people', 13), tr('从资产库选', 'From assets')),
+        h('button', { class: 'chipbtn sm', onclick: () => openArchetypes(S, p, chars[0]?.id) }, icon('lib', 13), tr('从参考里选形象', 'Looks from references')),
+        h('div', { class: 'grow' }),
+        chars.some((c) => !p.assets.characters?.[c.id]) ? h('button', { class: 'chipbtn sm dark', disabled: L.running, onclick: () => gen('characters') }, icon('image', 13), tr(`画定妆照 · ${chars.filter((c) => !p.assets.characters?.[c.id]).length + (d.settings || []).filter((x) => !p.assets.settings?.[x.id]).length} 图`, 'Draw references')) : null),
+      chars.length ? h('div', { class: 'castgrid' }, chars.map(card)) : h('p', { class: 'muted small' }, (p.castPicks || []).length ? tr(`已选 ${(p.castPicks || []).map((x) => x.name).join('、')}，规划时会用上`, `Picked ${(p.castPicks || []).map((x) => x.name).join(', ')}; planning will use them`) : tr('规划后这里会列出角色；也可以先从资产库选演员', 'Characters appear after planning; or pick actors from your assets first')),
+      grid ? h('div', { class: 'stateblock' }, h('div', { class: 'row' }, h('b', {}, tr('每一镜的状态', 'State in each shot')), h('small', { class: 'muted' }, tr('服装 · 情绪 · 手里的东西', 'outfit · emotion · in hand'))), h('div', { class: 'stategridwrap' }, grid)) : null,
+      fix);
+  }
+
+  async function openAssetPicker(S, p, character) {
+    const { h, api, guard } = S;
+    const list = (await api['assets:list']({ kind: 'character' })) || [];
+    const grid = h('div', { class: 'pickgrid' });
+    const dlg = h('dialog', { class: 'picker' }, h('div', { class: 'row' }, h('b', { class: 'grow' }, tr('从资产库选角色', 'Cast from your assets')), h('button', { class: 'iconbtn', 'aria-label': tr('关闭', 'Close'), onclick: () => dlg.close() }, icon('x', 16))), grid);
+    S.put(grid, list.length ? list.map((a) => {
+      const ref = (a.refs || []).find((r) => r.main) || (a.refs || [])[0];
+      return h('button', { class: 'pick', title: a.identity || '', onclick: () => guard(async () => { L.project = await api['lab:castFromAsset'](p.id, { asset: a.id, character }); dlg.close(); S.toast(tr(`${a.name} 进组了`, `${a.name} is cast`)); }) },
+        ref ? h('img', { src: ws(ref.file), alt: '' }) : h('div', { class: 'ph' }, icon('people', 20)), h('b', {}, a.name || tr('未命名', 'Untitled')), h('small', { class: 'muted' }, a.role || ''));
+    }) : h('p', { class: 'muted small' }, tr('资产库里还没有角色：在实验里点「存进资产库」，或去「资产」页新建', 'No characters yet: save one from an experiment, or make one in Assets')));
+    dlg.addEventListener('close', () => { dlg.remove(); window.renderLab(S); });
+    document.body.append(dlg);
+    dlg.showModal();
+  }
+
+  async function openArchetypes(S, p, character) {
+    const { h, api, guard } = S;
+    const chars = p.plan?.director?.characters || [];
+    let target = character || chars[0]?.id;
+    const q = h('input', { type: 'search', placeholder: tr('搜形象，例如：店员、吉祥物', 'Search looks, e.g. clerk, mascot'), 'aria-label': tr('搜索', 'Search') });
+    const who = h('select', { 'aria-label': tr('给谁用', 'For whom') }, chars.map((c) => h('option', { value: c.id, selected: c.id === target }, tr(`给 ${c.name}`, `For ${c.name}`))));
+    who.addEventListener('change', () => { target = who.value; draw(); });
+    const grid = h('div', { class: 'archgrid' });
+    const dlg = h('dialog', { class: 'picker' }, h('div', { class: 'row' }, q, chars.length ? who : null, h('button', { class: 'iconbtn', 'aria-label': tr('关闭', 'Close'), onclick: () => dlg.close() }, icon('x', 16))), grid);
+    const draw = () => guard(async () => {
+      const items = await api['lab:archetypes'](p.id, { q: q.value, character: target, limit: 24 });
+      S.put(grid, items.length ? items.map((a) => h('div', { class: 'arch' },
+        a.thumb ? h('img', { src: `sslab://pv/${a.thumb}`, alt: '', loading: 'lazy' }) : h('div', { class: 'ph' }, icon('people', 18)),
+        h('div', { class: 'archtxt' }, h('b', {}, a.archetype), h('small', { class: 'muted' }, [a.medium, a.title].filter(Boolean).join(' · ')), h('small', {}, a.identity), h('small', { class: 'muted' }, a.wardrobe)),
+        chars.length ? h('button', { class: 'chipbtn sm dark', onclick: () => guard(async () => { L.project = await api['lab:applyArchetype'](p.id, { character: target, key: a.key }); dlg.close(); S.toast(tr('换上了这个形象', 'Look applied')); }) }, tr('用这个形象', 'Use this look')) : null)) : h('p', { class: 'muted small' }, tr('没有找到', 'Nothing found')));
+    });
+    q.addEventListener('input', () => { clearTimeout(q._t); q._t = setTimeout(draw, 250); });
+    dlg.addEventListener('close', () => { dlg.remove(); window.renderLab(S); });
+    document.body.append(dlg);
+    dlg.showModal();
+    draw();
+  }
+
+  // ---------- 剪辑 (cut) ----------
+  function editPanelBody(S, p) {
+    const { h, api, guard } = S;
+    const tl = p.assets.final?.timeline;
+    const prefs = { beats: true, exposure: true, trimHead: true, levels: true, ...(p.editPrefs || {}) };
+    const toggle = (k, zh, en, tip) => h('button', { class: `fchip ${prefs[k] ? 'on' : ''}`, 'aria-pressed': String(!!prefs[k]), title: tip, onclick: () => guard(async () => { L.project = await api['lab:update'](p.id, { editPrefs: { [k]: !prefs[k] } }); window.renderLab(S); }) }, tr(zh, en));
+    const m = tl?.music;
+    const segs = tl?.segs || [];
+    const tot = tl?.total || 1;
+    const lane = segs.length ? h('div', { class: 'cutlane' },
+      h('div', { class: 'cutsegs' }, segs.map((x) => h('span', { style: `flex:${Math.max(0.2, x.dur)}`, title: `${x.dur}s` }, String(x.n).padStart(2, '0')))),
+      m?.beats?.length ? h('div', { class: 'cutbeats' }, m.beats.map((b, i) => h('i', { class: i % 4 === 0 ? 'bar' : '', style: `left:${(b / tot) * 100}%` }))) : null) : null;
+    const note = !tl ? tr('还没有成片：镜头齐了就能合成', 'No film yet: cut once the clips are ready')
+      : !m ? tr('没有 BGM，按计划时长剪', 'No BGM: cut to the planned lengths')
+      : m.synced ? tr(`BGM ${m.bpm} BPM · ${m.onBeat}/${m.cuts} 个切点落在拍上，结尾停在小节线`, `BGM ${m.bpm} BPM · ${m.onBeat}/${m.cuts} cuts on the beat, ending on a bar`)
+      : tr(`BGM 没有明显节拍，没卡点（${m.bpm} BPM）`, `The BGM has no clear beat; not cut to it (${m.bpm} BPM)`);
+    return h('div', { class: 'editbody' },
+      h('div', { class: 'row' }, toggle('beats', '卡点', 'Cut to the beat', tr('切点落在拍上，结尾停在小节线；有对白的镜头不缩短', 'Cuts on beats, end on a bar; dialogue shots never shortened')),
+        toggle('exposure', '亮度统一', 'Match brightness', tr('每镜亮度向全片中位数靠拢，最多 ±0.35 档', 'Each shot toward the film median, up to ±0.35 stop')),
+        toggle('trimHead', '去掉起帧', 'Trim settling frames', tr('生成视频开头 0.2 秒常有停顿，有余量时剪掉', 'Generated clips often settle for 0.2 s; trimmed when there is room')),
+        toggle('levels', '原声分档', 'Level the sound', tr('有对白的镜头保持清楚，只有环境声的压到音乐下面', 'Speech stays forward; ambience sits under the music'))),
+      lane,
+      h('small', { class: 'muted' }, note),
+      segs.length ? h('div', { class: 'cutshots' }, segs.map((x) => h('div', { class: 'cutshot' },
+        h('b', {}, String(x.n).padStart(2, '0')), h('small', {}, `${x.dur}s`),
+        h('small', { class: x.exposure ? 'okt' : 'muted' }, tr(`亮度 ${x.exposure > 0 ? '+' : ''}${x.exposure || 0}`, `exp ${x.exposure || 0}`)),
+        h('small', { class: 'muted' }, tr(`原声 ${x.gain > 0 ? '+' : ''}${x.gain || 0} dB`, `sound ${x.gain || 0} dB`))))) : null,
+      tl?.segs ? h('div', { class: 'row' }, h('button', { class: 'chipbtn sm', onclick: () => guard(async () => { const f = await api['lab:exportProject'](p.id); if (f) S.toast(tr('已导出工程', 'Project exported')); }) }, icon('download', 13), tr('导出工程（Final Cut / DaVinci）', 'Export project (Final Cut / DaVinci)'))) : null);
+  }
+
+  // ---------- drawer: 资产 ----------
+  function assetsTab(S, p) {
+    const { h, api, guard } = S;
+    const d = p.plan?.director || {};
+    const shots = p.plan?.shots || [];
+    const row = (title, n, act, items) => h('div', { class: 'agroup' }, h('div', { class: 'row' }, h('b', {}, title), h('small', { class: 'muted' }, n), h('div', { class: 'grow' }), act), items);
+    const thumbs = (list) => h('div', { class: 'athumbs' }, list);
+    const chars = (d.characters || []).map((c) => {
+      const ref = p.assets.characters?.[c.id];
+      return h('div', { class: 'acard' }, ref ? h('img', { src: ws(ref), alt: c.name }) : h('div', { class: 'ph' }, icon('people', 18)),
+        h('div', { class: 'row' }, h('b', {}, c.name), p.locks?.characters?.[c.id] ? h('span', { class: 'tagdark' }, tr('锁定', 'Locked')) : null, h('div', { class: 'grow' }),
+          c.asset ? h('small', { class: 'okt' }, tr('已在资产库', 'In assets')) : h('button', { class: 'chipbtn sm dark', onclick: () => guard(async () => { await api['lab:castToAsset'](p.id, { character: c.id }); S.toast(tr('已存进资产库', 'Saved')); window.renderLab(S); }) }, tr('存进资产库', 'Save'))));
+    });
+    const sets = (d.settings || []).map((x) => h('div', { class: 'acard' }, p.assets.settings?.[x.id] ? h('img', { src: ws(p.assets.settings[x.id]), alt: x.name }) : h('div', { class: 'ph' }, icon('frame', 18)),
+      h('div', { class: 'row' }, h('b', {}, x.name), h('div', { class: 'grow' }), x.asset ? h('small', { class: 'okt' }, tr('已在资产库', 'In assets')) : h('button', { class: 'chipbtn sm', onclick: () => guard(async () => { await api['lab:settingToAsset'](p.id, { setting: x.id }); window.renderLab(S); }) }, tr('存进资产库', 'Save')))));
+    const kfs = shots.filter((s) => p.assets.keyframes[s.n]).map((s) => h('button', { class: 'athumb', title: tr(`第 ${s.n} 镜`, `Shot ${s.n}`), onclick: () => { L.shot = shots.indexOf(s); window.renderLab(S); } }, h('img', { src: ws(p.assets.keyframes[s.n]), alt: '' }), h('i', {}, String(s.n).padStart(2, '0'))));
+    const clips = shots.filter((s) => p.assets.clips[s.n]?.file).map((s) => h('button', { class: 'athumb', title: tr(`第 ${s.n} 镜`, `Shot ${s.n}`), onclick: () => { L.shot = shots.indexOf(s); window.renderLab(S); } }, p.assets.keyframes[s.n] ? h('img', { src: ws(p.assets.keyframes[s.n]), alt: '' }) : h('div', { class: 'ph' }), h('span', { class: 'pm' }, icon('play', 10)), h('i', {}, String(s.n).padStart(2, '0'))));
+    return h('div', { class: 'assetstab' },
+      row(tr('角色', 'Characters'), String((d.characters || []).length), h('button', { class: 'chipbtn sm', onclick: () => openAssetPicker(S, p) }, tr('从资产库选', 'From assets')), chars.length ? h('div', { class: 'agrid' }, chars) : h('p', { class: 'muted small' }, tr('还没有角色', 'No characters yet'))),
+      sets.length ? row(tr('场景', 'Settings'), String(sets.length), null, h('div', { class: 'agrid' }, sets)) : null,
+      row(tr('关键帧', 'Keyframes'), `${kfs.length}/${shots.length}`, null, kfs.length ? thumbs(kfs) : h('p', { class: 'muted small' }, '—')),
+      row(tr('镜头', 'Clips'), `${clips.length}/${shots.length}`, null, clips.length ? thumbs(clips) : h('p', { class: 'muted small' }, '—')),
+      row(tr('声音 · 成片', 'Sound · film'), [p.assets.bgm?.file ? 'BGM' : '', p.assets.final?.file ? tr('成片', 'film') : ''].filter(Boolean).join(' · ') || '—',
+        h('button', { class: 'chipbtn sm', onclick: () => api['lab:reveal'](p.id) }, icon('folder', 12), tr('文件夹', 'Folder')),
+        h('div', { class: 'row' },
+          p.assets.bgm?.file ? h('audio', { src: ws(p.assets.bgm.file), controls: true, preload: 'none' }) : null,
+          p.assets.final?.file ? h('button', { class: 'chipbtn sm dark', onclick: () => guard(async () => { if (await api['lab:export'](p.id)) S.toast(tr('已导出', 'Exported')); }) }, icon('download', 12), tr('导出成片', 'Export film')) : null)));
   }
 
   /** Library skills for this station; fetched once per recipe/plan state. */
@@ -519,7 +690,7 @@
         h('small', { class: x.status === 'running' ? 'ttick' : '', 'data-t0': x.t0 }, x.status === 'running' ? secs(Date.now() - x.t0) : secs((x.t1 || x.t0) - x.t0))))) : h('p', { class: 'muted small' }, tr('准备中…', 'Starting…')));
   }
 
-  const STEP = { read: ['读配方', 'Recipe'], memory: ['我的偏好', 'My taste'], think: ['理解', 'Thinking'], director: ['导演', 'Director'], shots: ['分镜', 'Shots'], camera: ['运镜', 'Camera'], lighting: ['光效', 'Light'], sound: ['声音', 'Sound'] };
+  const STEP = { read: ['读配方', 'Recipe'], memory: ['我的偏好', 'My taste'], think: ['理解', 'Thinking'], director: ['导演', 'Director'], cast: ['角色', 'Cast'], shots: ['分镜', 'Shots'], camera: ['运镜', 'Camera'], lighting: ['光效', 'Light'], sound: ['声音', 'Sound'] };
   const stepName = (k) => tr(...(STEP[k] || [k, k]));
   const secs = (ms) => (ms >= 60000 ? `${Math.floor(ms / 60000)}m${Math.round((ms % 60000) / 1000)}s` : `${Math.max(0, Math.round(ms / 1000))}s`);
 
@@ -619,9 +790,9 @@
     input.addEventListener('input', () => { L.draft = input.value; });
     const send = () => { const t = input.value.trim(); if (!t || L.busy.agent) return; input.value = ''; L.draft = ''; L.tab = 'chat'; sendChat(S, p.id, t); };
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } });
-    const tabs = [['chat', 'talk', tr('对话', 'Chat')], ['plan', 'film', tr('计划', 'Plan')], ['mem', 'mem', tr('记住的', 'Memory')]];
+    const tabs = [['chat', 'talk', tr('对话', 'Chat')], ['plan', 'film', tr('计划', 'Plan')], ['assets', 'layers', tr('资产', 'Assets')], ['mem', 'mem', tr('记住的', 'Memory')]];
     const body = h('div', { class: 'bpbody', role: 'tabpanel' },
-      tab === 'chat' ? chatTab(S, p) : tab === 'plan' ? (p.plan ? planCard(S, p, true) : h('p', { class: 'muted small' }, tr('还没有规划', 'No plan yet'))) : memTab(S, p));
+      tab === 'chat' ? chatTab(S, p) : tab === 'plan' ? (p.plan ? planCard(S, p, true) : h('p', { class: 'muted small' }, tr('还没有规划', 'No plan yet'))) : tab === 'assets' ? assetsTab(S, p) : memTab(S, p));
     const panel = h('aside', { class: 'botpanel', 'aria-label': tr('导演', 'Director') },
       h('header', { class: 'bphead' },
         h('span', { class: `botface sm ${g.mood || 'idle'}`, html: botSvg(busy ? 'think' : g.mood) }),

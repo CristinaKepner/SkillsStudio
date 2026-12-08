@@ -11,6 +11,10 @@ import { Persona } from './persona.mjs';
 import { insights, recommend, STAGE_ROLE } from './recommend.mjs';
 import { mineEntries } from './mine.mjs';
 import { watchCall } from './live.mjs';
+import { continuityIssues, fixContinuity } from './continuity.mjs';
+import { rankArchetypes } from './recommend.mjs';
+import { toFcpxml } from './fcpxml.mjs';
+import { AssetStore, asCharacter } from './assets.mjs';
 
 const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题材', '表演', '转场'];
 
@@ -41,6 +45,13 @@ export function registerLab(svc) {
     const c = baseCatalog();
     const mine = svc.mineRoot ? mineEntries(svc.mineRoot()) : [];
     return mine.length ? { ...c, skills: [...mine, ...c.skills] } : c;
+  };
+  let assetsObj = null;
+  let assetsWs = null;
+  const assets = () => {
+    const ws = settings.get('workspace');
+    if (!assetsObj || assetsWs !== ws) { assetsObj = new AssetStore(ws); assetsWs = ws; }
+    return assetsObj;
   };
   let personaObj = null;
   let personaWs = null;
@@ -109,6 +120,15 @@ export function registerLab(svc) {
       const args = { client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, resources: svc.resources, persona: persona().digest(cat), signal, onProgress: w.onProgress };
       const next = !p.plan || !stage || stage === 'director' ? await planAll(args) : await replanStage({ ...args, stage, instruction });
       const fresh = s.get(id);
+      // Characters cast from the asset library keep their identity, outfit, voice and reference.
+      for (const pick of fresh.castPicks || []) {
+        const cs = next.director.characters || (next.director.characters = []);
+        let c = cs.find((x) => x.id === pick.id) || cs.find((x) => x.name === pick.name);
+        if (!c) { c = { ...pick }; cs.push(c); }
+        Object.assign(c, { name: pick.name, identity: pick.identity, wardrobe: c.wardrobe && stage === 'cast' ? c.wardrobe : pick.wardrobe, voice: pick.voice || c.voice, look: [pick.identity, c.wardrobe || pick.wardrobe].filter(Boolean).join('；'), asset: pick.asset });
+        if (c.id !== pick.id) { for (const sh of next.shots) { sh.characters = (sh.characters || []).map((x) => (x === c.id ? pick.id : x)); for (const st of sh.state || []) if (st.id === c.id) st.id = pick.id; } c.id = pick.id; }
+        if (pick.ref) { fresh.assets.characters[pick.id] = pick.ref; fresh.locks = { ...(fresh.locks || {}), characters: { ...(fresh.locks?.characters || {}), [pick.id]: true } }; }
+      }
       fresh.plan = next;
       fresh.title = next.director.title || fresh.title;
       fresh.usage.llmCalls++;
@@ -116,6 +136,14 @@ export function registerLab(svc) {
       for (const st of touched) fresh.stages[st] = 'done';
       for (const st of staleAfter(touched[touched.length - 1])) if (fresh.stages[st] === 'done') fresh.stages[st] = 'stale';
       if (!stage || stage === 'director' || stage === 'shots') { fresh.assets.keyframes = {}; fresh.assets.clips = {}; fresh.assets.final = null; }
+      // A changed character: its reference sheet is redrawn (unless the user locked it) and the
+      // shots it appears in are made again.
+      const oldChars = new Map((p.plan?.director?.characters || []).map((c) => [c.id, `${c.identity}|${c.wardrobe}|${c.look}`]));
+      for (const c of next.director.characters || []) {
+        if (!oldChars.has(c.id) || oldChars.get(c.id) === `${c.identity}|${c.wardrobe}|${c.look}`) continue;
+        if (!fresh.locks?.characters?.[c.id]) delete fresh.assets.characters[c.id];
+        for (const sh of next.shots) if ((sh.characters || []).includes(c.id)) { delete fresh.assets.keyframes[sh.n]; delete fresh.assets.clips[sh.n]; }
+      }
       // A camera/lighting change makes keyframes and clips of the changed shots stale; we keep the
       // files but drop the links so the next generation remakes them.
       if (['camera', 'lighting'].includes(stage)) { fresh.assets.keyframes = {}; fresh.assets.clips = {}; }
@@ -137,13 +165,13 @@ export function registerLab(svc) {
   function setShot(p, n, fields) {
     const sh = p.plan?.shots.find((x) => x.n === n);
     if (!sh) return false;
-    const allowed = ['act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'skills'];
+    const allowed = ['act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'skills', 'story', 'state'];
     // Names models tend to use for the picture field.
     const ALIAS = { description: 'what', picture: 'what', action: 'what', 画面: 'what', light: 'lighting', sound: 'sfx', duration: 'seconds' };
     fields = Object.fromEntries(Object.entries(fields || {}).map(([k, v]) => [ALIAS[k] || k, v]));
     for (const [k, v] of Object.entries(fields || {})) if (allowed.includes(k)) sh[k] = k === 'seconds' ? Math.max(2, Math.min(15, Number(v) || sh.seconds)) : v;
     // Anything visual or audible changed: this shot's media must be remade.
-    if (Object.keys(fields || {}).some((k) => ['what', 'shot_size', 'camera', 'lighting', 'characters', 'setting'].includes(k))) delete p.assets.keyframes[n];
+    if (Object.keys(fields || {}).some((k) => ['what', 'shot_size', 'camera', 'lighting', 'characters', 'setting', 'state'].includes(k))) delete p.assets.keyframes[n];
     if (Object.keys(fields || {}).some((k) => k !== 'music_cue' && k !== 'transition')) delete p.assets.clips[n];
     return true;
   }
@@ -173,6 +201,7 @@ export function registerLab(svc) {
     if (patch.note !== undefined) p.note = String(patch.note);
     if (patch.shot) setShot(p, Number(patch.shot.n), patch.shot.fields);
     if (patch.director && p.plan) Object.assign(p.plan.director, patch.director);
+    if (patch.editPrefs) p.editPrefs = { ...(p.editPrefs || {}), ...Object.fromEntries(Object.entries(patch.editPrefs).filter(([k]) => ['beats', 'exposure', 'trimHead', 'levels'].includes(k)).map(([k, v]) => [k, !!v])) };
     return store().save(p);
   });
   handle('lab:addIngredient', (id, item) => {
@@ -209,6 +238,187 @@ export function registerLab(svc) {
   });
   handle('lab:cancel', (id) => { calls.get(id)?.abort(); return true; });
   handle('lab:insights', (id) => insights(store().get(id)));
+
+  // ---- cast and continuity ----
+  const charOf = (p, cid) => {
+    const c = p.plan?.director?.characters?.find((x) => x.id === cid);
+    if (!c) throw new Error('没有这个角色');
+    return c;
+  };
+  const dropShotsWith = (p, cid) => { for (const sh of p.plan.shots) if ((sh.characters || []).includes(cid)) { delete p.assets.keyframes[sh.n]; delete p.assets.clips[sh.n]; } };
+  handle('lab:continuity', (id) => continuityIssues(store().get(id).plan));
+  handle('lab:fixContinuity', async (id) => {
+    const p = store().get(id);
+    if (!p.plan) throw new Error('还没有规划');
+    const ac = startCall(id);
+    const w = watchCall((e) => ev(id, e), { kind: 'plan', step: 'cast' });
+    try {
+      const r = await fixContinuity({ client: svc.client(), model: settings.get('model'), plan: p.plan, issues: continuityIssues(p.plan), signal: ac.signal, onProgress: w.onProgress });
+      const fresh = store().get(id);
+      for (const e of r.edits) setShot(fresh, e.n, e.fields);
+      fresh.usage.llmCalls++;
+      fresh.chat.push({ role: 'agent', text: r.summary || `按设定改了 ${r.edits.length} 镜`, done: r.edits.map((e) => `改了第 ${e.n} 镜`), at: new Date().toISOString() });
+      return store().save(fresh);
+    } finally { w.end(); endCall(id, ac); }
+  });
+  handle('lab:castSet', (id, { character, patch = {} } = {}) => {
+    const p = store().get(id);
+    const c = charOf(p, character);
+    for (const k of ['name', 'role', 'identity', 'wardrobe', 'voice']) if (patch[k] !== undefined) c[k] = String(patch[k]);
+    if (patch.identity !== undefined || patch.wardrobe !== undefined) {
+      c.look = [c.identity, c.wardrobe].filter(Boolean).join('；');
+      if (!p.locks?.characters?.[c.id]) delete p.assets.characters[c.id];
+      dropShotsWith(p, c.id);
+    }
+    return store().save(p);
+  });
+  handle('lab:castLock', (id, { character, locked } = {}) => {
+    const p = store().get(id);
+    charOf(p, character);
+    p.locks = { ...(p.locks || {}), characters: { ...(p.locks?.characters || {}), [character]: !!locked } };
+    return store().save(p);
+  });
+  // A keyframe the user likes becomes the character's reference: every later shot is drawn from it.
+  handle('lab:castFromShot', (id, { character, n } = {}) => {
+    const p = store().get(id);
+    charOf(p, character);
+    const kf = p.assets.keyframes[n];
+    if (!kf) throw new Error(`第 ${n} 镜还没有关键帧`);
+    p.assets.characters[character] = kf;
+    p.locks = { ...(p.locks || {}), characters: { ...(p.locks?.characters || {}), [character]: true } };
+    for (const sh of p.plan.shots) if (sh.n !== Number(n) && (sh.characters || []).includes(character)) { delete p.assets.keyframes[sh.n]; delete p.assets.clips[sh.n]; }
+    return store().save(p);
+  });
+  // ---- asset library ----
+  const copyIntoLab = (p, rel, name) => {
+    const src = store().abs(rel);
+    const out = store().rel(p.id, 'refs', `${name}${path.extname(rel).toLowerCase() || '.png'}`);
+    fs.mkdirSync(path.dirname(store().abs(out)), { recursive: true });
+    fs.copyFileSync(src, store().abs(out));
+    return out;
+  };
+  handle('assets:list', ({ kind } = {}) => {
+    if (kind === 'film') return store().list().filter((x) => x.final).map((x) => ({ id: x.id, kind: 'film', name: x.title || x.brief?.slice(0, 20) || x.id, poster: x.poster, file: x.final, version: x.version, updated: x.updated }));
+    return assets().list(kind);
+  });
+  handle('assets:save', (item = {}) => assets().save(item));
+  handle('assets:remove', (aid) => assets().remove(String(aid)));
+  handle('assets:setMain', (aid, file) => assets().setMain(String(aid), String(file)));
+  handle('assets:removeRef', (aid, file) => assets().removeRef(String(aid), String(file)));
+  handle('assets:addRef', async (aid, { paths, labFile } = {}) => {
+    let src = (paths || []).map(String);
+    if (labFile) src = [store().abs(String(labFile))];
+    if (!src.length) {
+      const r = await svc.dialog.showOpenDialog(svc.win(), { properties: ['openFile', 'multiSelections'], filters: [{ name: 'Image', extensions: ['png', 'jpg', 'jpeg', 'webp'] }] });
+      if (r.canceled) return assets().get(aid);
+      src = r.filePaths;
+    }
+    let x;
+    for (const f of src) x = assets().addRef(String(aid), f, { from: labFile ? 'lab' : 'upload' });
+    return x;
+  });
+  // Read the main reference image and fill in what the card lacks: identity, outfit, voice.
+  handle('assets:describe', async (aid) => {
+    const a = assets().get(aid);
+    const ref = assets().mainRef(a);
+    if (!ref) throw new Error('先放一张参考图');
+    const img = fs.readFileSync(store().abs(ref)).toString('base64');
+    const { json } = await moss().chatJSON({
+      model: settings.get('listenModel') || 'gemini-3.8-flash',
+      maxTokens: 2000,
+      system: '你在给视频角色建档。只依据图片里看得见的，写可以重画同一个人的描述。用中文。',
+      user: `已有资料：${JSON.stringify({ name: a.name, role: a.role, identity: a.identity, outfits: a.outfits, voice: a.voice })}\n只补空的字段。回复 JSON：{"name":"没有名字时起一个","identity":"不会变的外貌：年龄感、体型、脸型、肤色、发色发型、眼镜、标志","outfit":"图里这身衣服：颜色、材质、配饰","voice":"按年龄和气质推测的声音"}`,
+      images: [img],
+    });
+    const patch = { id: a.id };
+    if (!a.name && json.name) patch.name = json.name;
+    if (!a.identity && json.identity) patch.identity = json.identity;
+    if (!a.voice && json.voice) patch.voice = json.voice;
+    if (!(a.outfits || []).length && json.outfit) patch.outfits = [{ name: '默认', look: json.outfit, default: true }];
+    return assets().save(patch);
+  });
+  // A character sheet drawn from the card (and its references): becomes the main reference.
+  handle('assets:sheet', async (aid) => {
+    const a = assets().get(aid);
+    const o = a.outfits?.find((x) => x.default) || a.outfits?.[0];
+    const refs = [];
+    for (const r of (a.refs || []).slice(0, 3)) { try { refs.push(`data:image/jpeg;base64,${fs.readFileSync(store().abs(r.file)).toString('base64')}`); } catch {} }
+    const out = path.join(assets().root, 'images', a.id, `sheet-${Date.now().toString(36)}.png`);
+    const prompt = a.kind === 'character'
+      ? `Character reference sheet: ${a.name}. ${[a.identity, o?.look].filter(Boolean).join('. ')}. ${refs.length ? 'The same person as in the reference images. ' : ''}Full body front view and a close-up portrait side by side, the same person in both, neutral expression, neutral light grey background, even soft light. No text.`
+      : `Reference of ${a.kind === 'setting' ? 'a location' : 'an object'}: ${a.name}. ${a.look}. ${a.kind === 'setting' ? 'Wide shot, no people.' : 'Isolated on a light grey background.'} No text.`;
+    await moss().generateImage({ prompt, model: settings.get('imageModel'), size: '1536x1024', file: out, images: refs });
+    return assets().addRef(a.id, out, { main: true, from: 'sheet' });
+  });
+  // Cast a library character in this experiment: before planning it is a pick the planner must use;
+  // with a plan, it replaces (or joins) the cast, its main reference locked as the character's sheet.
+  handle('lab:castFromAsset', (id, { asset, character } = {}) => {
+    const p = store().get(id);
+    const a = assets().get(asset);
+    if (a.kind !== 'character') throw new Error('只有角色能选来演');
+    const cid = character || a.name.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 12) || a.id.slice(-6);
+    const ref = assets().mainRef(a) ? copyIntoLab(p, assets().mainRef(a), `char-${cid}`) : null;
+    const pick = { ...asCharacter(a, cid), ref };
+    p.castPicks = [...(p.castPicks || []).filter((x) => x.asset !== a.id && x.id !== cid), pick];
+    if (p.plan) {
+      const cs = p.plan.director.characters || (p.plan.director.characters = []);
+      const c = cs.find((x) => x.id === cid);
+      if (c) Object.assign(c, { name: pick.name, identity: pick.identity, wardrobe: pick.wardrobe, voice: pick.voice, look: pick.look, asset: a.id });
+      else cs.push({ ...pick, ref: undefined });
+      if (ref) { p.assets.characters[cid] = ref; p.locks = { ...(p.locks || {}), characters: { ...(p.locks?.characters || {}), [cid]: true } }; }
+      dropShotsWith(p, cid);
+    }
+    assets().save({ id: a.id, usedIn: [...(a.usedIn || []), p.root || p.id] });
+    return store().save(p);
+  });
+  handle('lab:castToAsset', (id, { character } = {}) => {
+    const p = store().get(id);
+    const c = charOf(p, character);
+    const a = assets().save({ id: c.asset, kind: 'character', name: c.name, role: c.role, identity: c.identity || c.look, voice: c.voice, outfits: [{ name: '默认', look: c.wardrobe || '', default: true }], usedIn: [p.root || p.id] });
+    if (p.assets.characters[c.id]) assets().addRef(a.id, store().abs(p.assets.characters[c.id]), { main: true, from: 'lab' });
+    c.asset = a.id;
+    store().save(p);
+    return assets().get(a.id);
+  });
+  handle('lab:settingToAsset', (id, { setting } = {}) => {
+    const p = store().get(id);
+    const x = p.plan?.director?.settings?.find((s) => s.id === setting);
+    if (!x) throw new Error('没有这个场景');
+    const a = assets().save({ id: x.asset, kind: 'setting', name: x.name, look: x.look, usedIn: [p.root || p.id] });
+    if (p.assets.settings[x.id]) assets().addRef(a.id, store().abs(p.assets.settings[x.id]), { main: true, from: 'lab' });
+    x.asset = a.id;
+    store().save(p);
+    return assets().get(a.id);
+  });
+  handle('lab:castRedraw', (id, { character } = {}) => {
+    const p = store().get(id);
+    charOf(p, character);
+    delete p.assets.characters[character];
+    if (p.locks?.characters) p.locks.characters[character] = false;
+    dropShotsWith(p, character);
+    return store().save(p);
+  });
+  // Looks taken from the reverse-engineered reference videos (resources/cast.json).
+  let castCache = null;
+  const castLib = () => { if (!castCache) { try { castCache = JSON.parse(fs.readFileSync(path.join(svc.resources, 'cast.json'), 'utf8')); } catch { castCache = { items: [] }; } } return castCache; };
+  handle('lab:archetypes', (id, { q, character, limit } = {}) => {
+    const p = store().get(id);
+    const c = character && p.plan?.director?.characters?.find((x) => x.id === character);
+    const query = [q, c?.role, c?.identity, c?.wardrobe, p.brief, p.plan?.director?.style_anchor].filter(Boolean).join(' ');
+    return rankArchetypes(castLib().items || [], query, Math.min(40, Number(limit) || 16));
+  });
+  handle('lab:applyArchetype', (id, { character, key } = {}) => {
+    const p = store().get(id);
+    const c = charOf(p, character);
+    const a = (castLib().items || []).find((x) => x.key === key);
+    if (!a) throw new Error('没有这个形象');
+    Object.assign(c, { identity: a.identity, wardrobe: a.wardrobe, look: [a.identity, a.wardrobe].join('；') });
+    if (!p.locks?.characters?.[c.id]) delete p.assets.characters[c.id];
+    dropShotsWith(p, c.id);
+    // The video it came from joins the recipe, lending its acting.
+    try { addIngredient(p, { id: a.source, role: '表演', note: `${c.name} 的形象与表演参考` }); } catch {}
+    return store().save(p);
+  });
   handle('lab:recommend', (id, { stage, limit } = {}) => {
     const p = store().get(id);
     const insight = insights(p)[stage] || null;
@@ -373,6 +583,18 @@ export function registerLab(svc) {
   handle('lab:fork', (id, note) => store().fork(id, note || ''));
   handle('lab:remove', (id) => { store().remove(id); return true; });
   handle('lab:reveal', (id) => { svc.shell.showItemInFolder(path.join(store().dir(id), 'project.json')); return true; });
+  // The edit as an FCPXML project (Final Cut Pro, DaVinci Resolve), pointing at the clips on disk.
+  handle('lab:exportProject', async (id) => {
+    const p = store().get(id);
+    const tl = p.assets.final?.timeline;
+    if (!tl?.segs) throw new Error('先合成一次（新版本的合成才会记下每一镜的入点）');
+    const FR = { '16:9': [1920, 1080], '9:16': [1080, 1920], '1:1': [1080, 1080] };
+    const xml = toFcpxml({ title: p.plan?.director?.title || p.id, timeline: tl, abs: (rel) => store().abs(rel), size: FR[p.ratio] || FR['16:9'] });
+    const r = await svc.dialog.showSaveDialog(svc.win(), { defaultPath: `${(p.plan?.director?.title || p.id).replace(/[\\/:*?"<>|]/g, '_')}.fcpxml`, filters: [{ name: 'FCPXML', extensions: ['fcpxml'] }] });
+    if (r.canceled) return null;
+    fs.writeFileSync(r.filePath, xml);
+    return r.filePath;
+  });
   handle('lab:export', async (id) => {
     const p = store().get(id);
     if (!p.assets.final?.file) throw new Error('还没有成片。');
@@ -396,8 +618,10 @@ export function planDetails(plan) {
   for (const s of shots) { const w = WORDS.find((x) => String(s.camera || '').includes(x)) || '其他'; moves[w] = (moves[w] || 0) + 1; }
   const lines = shots.filter((s) => String(s.dialogue || '').trim()).length;
   const sfx = shots.filter((s) => String(s.sfx || '').trim()).length;
+  const issues = continuityIssues(plan).length;
   return {
     director: [(d.acts || []).length ? `${d.acts.length} 幕` : '', d.mood_curve || ''].filter(Boolean).join(' · ').slice(0, 60),
+    cast: [`${(d.characters || []).length} 个角色`, (d.settings || []).length ? `${d.settings.length} 个场景` : '', issues ? `${issues} 处连续性问题` : '连续性没问题'].filter(Boolean).join(' · '),
     shots: `${shots.length} 镜 · ${total}s`,
     camera: Object.entries(moves).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([w, n]) => `${w} ${n}`).join(' · '),
     lighting: String(shots[0]?.lighting || '').slice(0, 40),

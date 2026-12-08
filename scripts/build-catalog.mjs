@@ -380,6 +380,27 @@ function attachLabelsAndPreviews(entries) {
   return n;
 }
 
+// Character looks pulled from the reference cards (scripts/library/extract-cast.mjs), for the Lab's
+// Cast station: resources/cast.json, each tied to the reference video it came from. Thin
+// descriptions (no concrete look) are left out.
+function writeCast(entries) {
+  const src = path.join(LIBRARY, 'cast', 'archetypes.json');
+  let data = {};
+  try { data = JSON.parse(fs.readFileSync(src, 'utf8')); } catch { return 0; }
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const items = [];
+  for (const [id, chars] of Object.entries(data)) {
+    const e = byId.get(id);
+    if (!e) continue;
+    chars.forEach((c, i) => {
+      if (String(c.identity || '').length < 10 || /[甲乙丙丁]$/.test(c.archetype) && String(c.identity).length < 16) return;
+      items.push({ key: `${id}#${i}`, source: id, title: e.title || e.name, thumb: e.preview?.thumb || null, archetype: c.archetype, identity: c.identity, wardrobe: c.wardrobe, medium: c.medium, acting: c.acting, genres: c.genres || [] });
+    });
+  }
+  fs.writeFileSync(path.join(OUT, 'cast.json'), JSON.stringify({ schema: 'sslab.cast/1', items }));
+  return items.length;
+}
+
 function main() {
   fs.rmSync(path.join(OUT, 'skills'), { recursive: true, force: true });
   fs.mkdirSync(path.join(OUT, 'skills'), { recursive: true });
@@ -411,6 +432,8 @@ function main() {
   if (nd) packs.push({ id: 'director', title: { zh: `导演技能（${nd} 条，可单独安装）`, en: `Director skills (${nd}, install one at a time)` } });
   const np = attachLabelsAndPreviews(entries);
   const catalog = { schema: 'sslab.catalog/2', built: new Date().toISOString().slice(0, 10), packs, taxonomy: TAXONOMY, stageNames: STAGE_ZH, skills: entries };
+  const nc = writeCast(entries);
+  console.log(`cast: ${nc} character looks`);
   console.log(`previews: ${np.images} stills, ${np.videos} videos, ${np.thumbs} thumbs; labels: ${np.labelled}/${entries.length}`);
   fs.writeFileSync(path.join(OUT, 'catalog.json'), JSON.stringify(catalog, null, 2));
   console.log(`catalog: ${entries.length} skills in ${packs.length} packs; files ${stats.files}, dropped keys ${stats.droppedKeys}, dropped quote lines ${stats.droppedLines}, scrubbed strings ${stats.scrubbed}`);

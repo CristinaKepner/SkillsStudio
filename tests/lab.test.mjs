@@ -44,7 +44,17 @@ test('estimate counts only what is missing', () => {
 
 test('prompts carry continuity and sound, never request text', () => {
   const k = keyframePrompt(plan, plan.shots[1], '16:9');
-  assert.match(k, /Mei: short black hair/);
+  assert.match(k, /Mei — short black hair/); // an old plan's one-line look still works
+  // A plan with fixed identity and per-shot state: both reach the keyframe and the clip.
+  const p2 = structuredClone(plan);
+  Object.assign(p2.director.characters[0], { identity: 'mid-30s, short black bob, round glasses', wardrobe: 'mustard cardigan' });
+  p2.shots[1].state = [{ id: 'a', wardrobe: 'mustard cardigan, apron on top', emotion: 'smiling', holding: 'a cup', action: 'behind the counter' }];
+  const k2 = keyframePrompt(p2, p2.shots[1], '16:9', ['Mei', 'setting café']);
+  assert.match(k2, /round glasses/);
+  assert.match(k2, /apron on top/);
+  assert.match(k2, /holding a cup/);
+  assert.match(k2, /same person as in their reference image/);
+  assert.match(clipPrompt(p2, p2.shots[1], '中文'), /round glasses.*holding a cup/s);
   assert.match(k, /warm film grain/);
   assert.match(k, /no on-screen text/);
   const c = clipPrompt(plan, plan.shots[1], '中文');
@@ -209,4 +219,55 @@ test('the edit joins cuts and dissolves in any order, with or without sound, wit
   assert.ok(fs.statSync(path.join(ws, p.assets.final.file)).size > 1000);
   assert.equal(p.assets.final.timeline.total, 9);
   assert.equal(events.at(-1).status, 'done');
+});
+
+test('cut plan: cuts on beats, ends on a bar, keeps dialogue whole, trims the settling frames', async () => {
+  const { planCuts, exposureFix, levelFix } = await import('../src/main/lab/cutplan.mjs');
+  const beats = Array.from({ length: 80 }, (_, i) => 0.5 + i * 0.6); // 100 BPM, first bar at beat 0
+  const music = { beats, period: 0.6, barPhase: 0 };
+  const shots = [{ n: 1, seconds: 2.9, transition: 'cut' }, { n: 2, seconds: 3.1, dialogue: '你好', transition: 'cut' }, { n: 3, seconds: 2.2, transition: 'dissolve' }, { n: 4, seconds: 3.3, transition: 'cut' }];
+  const lens = { 1: 5, 2: 5, 3: 5, 4: 5 };
+  const r = planCuts({ shots, lens, music, prefs: { beats: true, trimHead: true } });
+  assert.equal(r.musicStart, 0.5);
+  let t = 0;
+  r.segs.forEach((s, i) => {
+    t += s.dur - (i > 0 && shots[i].transition === 'dissolve' ? 0.5 : 0);
+    if (i < r.segs.length - 1) assert.ok(Math.abs(((t + 1e-6) / 0.6) % 1) < 0.01 || Math.abs((t / 0.6) % 1 - 1) < 0.01, `cut ${i + 1} at ${t} is on a beat`);
+  });
+  assert.ok(Math.abs((r.end / 2.4) - Math.round(r.end / 2.4)) < 0.01, `ends on a bar (${r.end})`);
+  assert.ok(r.segs[1].dur >= 3.1, 'the shot with dialogue is not shortened');
+  assert.ok(r.segs.every((s) => s.start === 0.2), 'settling frames trimmed');
+  const plain = planCuts({ shots, lens: { 1: 2.9, 2: 3.1, 3: 2.2, 4: 3.3 }, music: null, prefs: {} });
+  assert.deepEqual(plain.segs.map((s) => s.dur), [2.9, 3.1, 2.2, 3.3]);
+  assert.ok(plain.segs.every((s) => s.start === 0), 'no room, nothing trimmed');
+  assert.deepEqual(exposureFix([100, 100, 60, 100]), [0, 0, 0.35, 0]);
+  assert.equal(levelFix(-30, { talk: true }), 10);
+  assert.equal(levelFix(-15, { talk: false, music: true }), -10);
+  assert.equal(levelFix(null, {}), 0);
+});
+
+test('beat finder: a clear beat is found, a drone is not trusted', async (t) => {
+  const { analyzeBeats } = await import('../src/main/lab/beats.mjs');
+  const rate = 22050;
+  const click = new Float32Array(rate * 12).map((_, i) => { const tt = i / rate; return 0.6 * Math.sin(2 * Math.PI * 1000 * tt) * Math.exp(-40 * (tt % 0.5)); });
+  const r = analyzeBeats(click, rate);
+  assert.ok(Math.abs(r.bpm - 120) < 2, `tempo ${r.bpm}`);
+  assert.ok(r.confidence >= 6 && r.pump >= 1.8);
+  const drone = new Float32Array(rate * 12).map((_, i) => 0.4 * Math.sin((2 * Math.PI * 220 * i) / rate));
+  const d = analyzeBeats(drone, rate);
+  assert.ok(!d || d.confidence < 6 || d.pump < 1.8, `drone confidence ${d && d.confidence} pump ${d && d.pump}`);
+});
+
+test('FCPXML export: every shot trimmed to what the edit used, BGM connected, markers for dissolves', async () => {
+  const { toFcpxml } = await import('../src/main/lab/fcpxml.mjs');
+  const timeline = { segs: [{ n: 1, file: 'lab/x/clips/01.mp4', start: 0.2, dur: 3, clipLen: 5, transition: 'cut', gain: -6 }, { n: 2, file: 'lab/x/clips/02.mp4', start: 0.2, dur: 2.5, clipLen: 5, transition: 'dissolve' }], bgmFile: 'lab/x/bgm/bgm.m4a', music: { start: 0.6 } };
+  const xml = toFcpxml({ title: 'A & B', timeline, abs: (r) => `/w/${r}`, size: [1920, 1080] });
+  assert.match(xml, /<fcpxml version="1.9">/);
+  assert.match(xml, /name="A &amp; B"/);
+  assert.match(xml, /offset="90\/30s" name="shot 02" start="6\/30s" duration="75\/30s"/);
+  assert.match(xml, /lane="-1"[^>]*start="18\/30s" duration="165\/30s"/);
+  assert.match(xml, /Cross Dissolve 0.5s/);
+  assert.match(xml, /adjust-volume amount="-6dB"/);
+  assert.match(xml, /file:\/\/\/w\/lab\/x\/clips\/01.mp4/);
+  assert.throws(() => toFcpxml({ timeline: {}, abs: (r) => r, size: [1, 1] }), /合成/);
 });

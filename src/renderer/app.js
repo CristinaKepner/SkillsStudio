@@ -98,7 +98,7 @@
 
   function render() {
     applyMode();
-    if (!['home', 'welcome', 'settings', 'library', 'lab', ...LEARN].includes(state.page)) state.page = 'home';
+    if (!['home', 'welcome', 'settings', 'library', 'lab', 'assets', ...LEARN].includes(state.page)) state.page = 'home';
     document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
     document.querySelectorAll('[data-tip]').forEach((el) => { el.title = t(el.dataset.tip); el.setAttribute('aria-label', t(el.dataset.tip)); });
     const navOf = LEARN.includes(state.page) ? 'learn' : state.page;
@@ -114,7 +114,7 @@
     document.documentElement.lang = window.i18n.lang;
     const noKey = state.settings && !state.settings.hasApiKey && state.settings.keySource === 'none';
     if (state.page === 'home' && noKey && !state.settings.onboarded && !state.skipWelcome) return renderWelcome();
-    const pages = { welcome: renderWelcome, home: renderHome, scout: renderScout, cands: renderCands, skills: renderSkills, library: state.libTab === 'remote' ? renderRemote : renderLibrary, settings: renderSettings, lab: () => window.renderLab(S) };
+    const pages = { assets: renderAssets, welcome: renderWelcome, home: renderHome, scout: renderScout, cands: renderCands, skills: renderSkills, library: state.libTab === 'remote' ? renderRemote : renderLibrary, settings: renderSettings, lab: () => window.renderLab(S) };
     (pages[state.page] || renderHome)();
   }
 
@@ -741,6 +741,69 @@
       h('h2', { class: 'section' }, t('skills.mine')),
       mineCards.length ? mineCards : h('p', { class: 'muted' }, t('skills.none')),
     );
+  }
+
+  // ---------- Assets: characters, settings and props kept across experiments; films collected ----------
+  async function renderAssets() {
+    const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);
+    const ico = (d, n = 16) => h('span', { class: 'ico', html: `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>` });
+    const kind = state.assetKind || 'character';
+    const KINDS = [['character', tr('角色', 'Characters')], ['setting', tr('场景', 'Settings')], ['prop', tr('道具', 'Props')], ['film', tr('成片', 'Films')]];
+    const [items, counts] = await Promise.all([api['assets:list']({ kind }).catch(() => []), Promise.all(KINDS.map(([k]) => api['assets:list']({ kind: k }).then((x) => x.length).catch(() => 0)))]);
+    const wsUrl = (rel) => (rel ? `sslab://ws/${rel.split('/').map(encodeURIComponent).join('/')}` : null);
+    const mainRef = (a) => ((a.refs || []).find((r) => r.main) || (a.refs || [])[0])?.file;
+    let sel = items.find((x) => x.id === state.assetSel) || items[0];
+    const grid = h('div', { class: 'assetgrid' });
+    const detail = h('aside', { class: 'assetdetail', 'aria-label': tr('详情', 'Details') });
+    const busy = (btn, label, fn) => guard(async () => { const old = btn.textContent; btn.disabled = true; btn.textContent = label; try { await fn(); } finally { btn.disabled = false; btn.textContent = old; } });
+    const showDetail = (a) => {
+      if (!a) return put(detail, h('p', { class: 'muted' }, kind === 'film' ? tr('还没有成片', 'No films yet') : tr('还没有资产：点「新建」，或在实验里把角色、场景存进来', 'Nothing yet: make one, or save characters and settings from an experiment')));
+      if (kind === 'film') {
+        return put(detail, h('video', { src: wsUrl(a.file), poster: wsUrl(a.poster), controls: true, class: 'assetvideo' }), h('b', {}, a.name), h('small', { class: 'muted' }, `v${a.version || 1}`),
+          h('button', { class: 'primary', onclick: () => { localStorage.setItem('sslab.lab', a.id); setPage('lab'); } }, tr('打开这个实验', 'Open the experiment')));
+      }
+      const field = (k, label, rows = 2) => { const t = h('textarea', { rows, 'aria-label': label }); t.value = a[k] || ''; t.addEventListener('change', () => guard(async () => { await api['assets:save']({ id: a.id, [k]: t.value }); })); return h('label', { class: 'afield' }, h('small', { class: 'muted' }, label), t); };
+      const refs = h('div', { class: 'arefs' }, (a.refs || []).map((r) => h('button', { class: `aref ${r.main ? 'main' : ''}`, title: r.main ? tr('主参考图', 'Main reference') : tr('设为主参考图', 'Make main'), onclick: () => guard(async () => { await api['assets:setMain'](a.id, r.file); renderAssets(); }) }, h('img', { src: wsUrl(r.file), alt: '' }))),
+        h('button', { class: 'aref add', 'aria-label': tr('加参考图', 'Add a reference'), onclick: () => guard(async () => { await api['assets:addRef'](a.id, {}); renderAssets(); }) }, '+'));
+      const outfits = kind === 'character' ? h('div', { class: 'afield' }, h('small', { class: 'muted' }, tr('服装', 'Outfits')),
+        h('div', { class: 'chips' }, (a.outfits || []).map((o, i) => h('button', { class: `c ${o.default ? 'keep' : ''}`, title: o.look, onclick: () => guard(async () => { await api['assets:save']({ id: a.id, outfits: a.outfits.map((x, j) => ({ ...x, default: j === i })) }); renderAssets(); }) }, `${o.name || tr('服装', 'Outfit')}${o.default ? tr('（默认）', ' (default)') : ''}`)),
+          h('button', { class: 'c addc', onclick: () => { const look = prompt(tr('这套服装（颜色、材质、配饰）', 'This outfit (colours, materials, accessories)')); if (look) guard(async () => { await api['assets:save']({ id: a.id, outfits: [...(a.outfits || []), { name: look.slice(0, 8), look, default: !(a.outfits || []).length }] }); renderAssets(); }); } }, tr('+ 服装', '+ Outfit')))) : null;
+      const sheetBtn = h('button', { class: 'ghost' }, kind === 'character' ? tr('画定妆照', 'Draw a reference sheet') : tr('画参考图', 'Draw a reference'));
+      sheetBtn.addEventListener('click', () => busy(sheetBtn, tr('画图中…', 'Drawing…'), async () => { await api['assets:sheet'](a.id); renderAssets(); }));
+      const fillBtn = h('button', { class: 'ghost', disabled: !(a.refs || []).length }, tr('看图补全', 'Fill in from the picture'));
+      fillBtn.addEventListener('click', () => busy(fillBtn, tr('看图中…', 'Looking…'), async () => { await api['assets:describe'](a.id); renderAssets(); }));
+      const lab = localStorage.getItem('sslab.lab');
+      put(detail,
+        mainRef(a) ? h('img', { class: 'amain', src: wsUrl(mainRef(a)), alt: a.name }) : h('div', { class: 'amain ph' }, ico(kind === 'character' ? 'M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4 21c0-4 4-6 8-6s8 2 8 6' : 'M3 4h18v16H3z', 28)),
+        refs,
+        (() => { const n = h('input', { value: a.name || '', placeholder: tr('名字', 'Name'), 'aria-label': tr('名字', 'Name'), class: 'aname' }); n.addEventListener('change', () => guard(async () => { await api['assets:save']({ id: a.id, name: n.value }); renderAssets(); })); return n; })(),
+        kind === 'character' ? [field('role', tr('身份', 'Role'), 1), field('identity', tr('外貌（不会变）', 'Fixed look')), outfits, field('voice', tr('声音', 'Voice'), 1)] : field('look', tr('样子', 'Look'), 3),
+        h('small', { class: 'muted' }, (a.usedIn || []).length ? tr(`用在 ${a.usedIn.length} 个实验`, `Used in ${a.usedIn.length} experiments`) : tr('还没用过', 'Not used yet')),
+        h('div', { class: 'row wrap' }, fillBtn, sheetBtn,
+          kind === 'character' && lab ? h('button', { class: 'primary', onclick: () => guard(async () => { await api['lab:castFromAsset'](lab, { asset: a.id }); toast(tr(`${a.name} 进了当前实验`, `${a.name} joined the current experiment`)); }) }, tr('用在当前实验', 'Use in current experiment')) : null,
+          h('button', { class: 'ghost danger-text', onclick: () => confirm(tr(`删掉「${a.name}」？`, `Delete "${a.name}"?`)) && guard(async () => { await api['assets:remove'](a.id); state.assetSel = null; renderAssets(); }) }, tr('删除', 'Delete'))));
+    };
+    put(grid, items.map((a) => {
+      const img = kind === 'film' ? a.poster : mainRef(a);
+      const el = h('button', { class: `assetcard ${sel && sel.id === a.id ? 'sel' : ''}`, onclick: () => { state.assetSel = a.id; sel = a; grid.querySelectorAll('.assetcard').forEach((c) => c.classList.toggle('sel', c === el)); showDetail(a); } },
+        img ? h('img', { src: wsUrl(img), alt: '', loading: 'lazy' }) : h('div', { class: 'ph' }),
+        h('b', {}, a.name || tr('未命名', 'Untitled')),
+        h('small', { class: 'muted' }, kind === 'film' ? `v${a.version || 1}` : a.role || (a.usedIn || []).length ? tr(`${a.role || ''}${a.role && a.usedIn?.length ? ' · ' : ''}${a.usedIn?.length ? `${a.usedIn.length} 个实验` : ''}`, `${a.role || ''} ${a.usedIn?.length || ''}`) : tr('草稿', 'Draft')));
+      return el;
+    }));
+    const create = (fromImage) => guard(async () => {
+      const a = await api['assets:save']({ kind, name: '' });
+      state.assetSel = a.id;
+      if (fromImage) { await api['assets:addRef'](a.id, {}); if (kind === 'character') await api['assets:describe'](a.id).catch(() => null); }
+      renderAssets();
+    });
+    put($view, h('div', { class: 'assetpage' },
+      h('div', { class: 'assethead' }, h('div', {}, h('h1', {}, tr('资产', 'Assets')), h('p', { class: 'muted' }, tr('角色、场景、道具跨实验复用；成片自动收在这里', 'Characters, settings and props reused across experiments; films collected here'))), h('div', { class: 'grow' }),
+        kind === 'film' ? null : h('button', { class: 'ghost', onclick: () => create(true) }, tr('从图片新建', 'From a picture')),
+        kind === 'film' ? null : h('button', { class: 'primary', onclick: () => create(false) }, tr('+ 新建', '+ New'))),
+      h('div', { class: 'assettabs', role: 'tablist' }, KINDS.map(([k, label], i) => h('button', { role: 'tab', 'aria-selected': String(k === kind), class: k === kind ? 'on' : '', onclick: () => { state.assetKind = k; state.assetSel = null; renderAssets(); } }, label, ' ', h('span', { class: 'muted' }, String(counts[i]))))),
+      h('div', { class: 'assetbody' }, h('div', { class: 'assetmain' }, grid), detail)));
+    showDetail(sel);
   }
 
   // ---------- Library ----------

@@ -2,8 +2,9 @@
 // ranked list of library skills for that station. Cheap and deterministic, so it can run on every
 // render: no model call. Each recommendation carries one short reason the UI shows as a tag.
 import { similar } from './persona.mjs';
+import { continuityIssues } from './continuity.mjs';
 
-export const STAGE_ROLE = { director: '结构', shots: '结构', camera: '运镜', lighting: '光效', sound: '声音', generate: '风格', edit: '转场' };
+export const STAGE_ROLE = { director: '结构', cast: '表演', shots: '结构', camera: '运镜', lighting: '光效', sound: '声音', generate: '风格', edit: '转场' };
 const STATIC = /固定|静止|static|locked|no move|不动/i;
 
 function ranges(nums) {
@@ -26,6 +27,11 @@ export function insights(p) {
   }
   const shots = plan.shots || [];
   const total = shots.reduce((a, s) => a + (Number(s.seconds) || 0), 0);
+  // cast: missing character settings first, then the first continuity issue
+  const thin = (plan.director?.characters || []).filter((c) => !c.identity || String(c.identity).length < 12);
+  const cont = continuityIssues(plan);
+  if (thin.length) out.cast = { text: `${thin.map((c) => c.name).join('、')}的外貌还没写死，后面几镜容易不像同一个人`, en: `${thin.map((c) => c.name).join(', ')} need a fixed look, or they will drift between shots`, want: ['一致', '角色', '定妆', 'consistency', 'character'] };
+  else if (cont.length) out.cast = { text: cont.length > 1 ? `${cont[0].text}（共 ${cont.length} 处）` : cont[0].text, en: cont[0].en, want: ['一致', '连贯', '服装', 'continuity'], issues: cont.length };
   if (p.duration && Math.abs(total - p.duration) > Math.max(3, p.duration * 0.1)) out.director = { text: `现在总长 ${Math.round(total)} 秒，目标 ${p.duration} 秒`, en: `Runs ${Math.round(total)} s; the target is ${p.duration} s`, want: ['节奏', '结构'] };
   else if (!(p.ingredients || []).length) out.director = { text: '没有参考，加一条风格参考会更有辨识度', en: 'No references; a style reference makes it more distinctive', want: ['风格', '结构'] };
 
@@ -56,8 +62,10 @@ export function insights(p) {
   else if (!plan.director?.music?.brief) out.sound = { text: '还没定 BGM', en: 'No BGM yet', want: ['BGM', '音乐', '配乐'] };
 
   const weak = shots.filter((s) => p.assets?.clips?.[s.n]?.qa?.score != null && p.assets.clips[s.n].qa.score <= 3).map((s) => s.n);
+  const unlike = shots.filter((s) => p.assets?.clips?.[s.n]?.qa?.identity_ok === false).map((s) => s.n);
   const refused = shots.filter((s) => p.assets?.clips?.[s.n]?.fallback === 'text_only').map((s) => s.n);
-  if (weak.length) out.generate = { text: `第 ${ranges(weak)} 镜质检分低，先改写这几镜再重做`, en: `Shot ${ranges(weak)} scored low; rewrite before remaking`, want: ['一致性', '参考', '关键帧'] };
+  if (unlike.length) out.generate = { text: `第 ${ranges(unlike)} 镜的人物和定妆照不像：在「角色」里锁定一张满意的定妆照，再重做这几镜`, en: `Shot ${ranges(unlike)}: the character does not match the reference; lock a reference in Cast and remake`, want: ['一致', '参考', '定妆'] };
+  else if (weak.length) out.generate = { text: `第 ${ranges(weak)} 镜质检分低，先改写这几镜再重做`, en: `Shot ${ranges(weak)} scored low; rewrite before remaking`, want: ['一致性', '参考', '关键帧'] };
   else if (refused.length) out.generate = { text: `第 ${ranges(refused)} 镜首帧被拒，改成了纯文生`, en: `Shot ${ranges(refused)}: first frame refused, made from text only`, want: ['参考', '一致性'] };
 
   const trans = new Set(shots.slice(1).map((s) => s.transition || 'cut'));
@@ -85,7 +93,9 @@ export function recommend({ catalog, project: p, stage, persona, insight, limit 
   const scored = [];
   for (const s of catalog.skills) {
     if (have.has(s.id) || s.installable === false) continue;
-    if (!(s.labels?.stage || []).includes(stage)) continue;
+    // The cast station has no label of its own: character skills are the consistency and acting ones.
+    const fits = stage === 'cast' ? (s.labels?.craft || []).some((c) => c === '一致性' || c === '表演') : (s.labels?.stage || []).includes(stage);
+    if (!fits) continue;
     const reasons = [];
     const add = (why, w) => reasons.push([why, w]);
     const t = text(s);
@@ -105,4 +115,10 @@ export function recommend({ catalog, project: p, stage, persona, insight, limit 
   }
   scored.sort((a, b) => b.score - a.score);
   return scored.slice(0, limit).map(({ score, why, tags, s }) => ({ id: s.id, title: s.title || s.name, blurb: s.blurb || '', preview: s.preview || null, pack: s.pack, why, tags, score: Math.round(score * 100) / 100, role: STAGE_ROLE[stage] }));
+}
+
+/** Character looks from the reference videos, ranked for a query (brief, role, look). */
+export function rankArchetypes(items, query, limit = 16) {
+  return items.map((a) => ({ a, score: similar(query, `${a.archetype} ${a.identity} ${a.wardrobe} ${a.medium} ${(a.genres || []).join(' ')} ${a.title || ''}`) + (a.thumb ? 0.05 : 0) }))
+    .sort((x, y) => y.score - x.score).slice(0, limit).map(({ a, score }) => ({ ...a, score: Math.round(score * 100) / 100 }));
 }

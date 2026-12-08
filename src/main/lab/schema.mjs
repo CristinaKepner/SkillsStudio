@@ -5,8 +5,8 @@ const num = (description) => ({ type: 'number', description });
 const arr = (items, description) => ({ type: 'array', items, ...(description ? { description } : {}) });
 const obj = (properties, description) => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties, ...(description ? { description } : {}) });
 
-export const STAGES = ['director', 'shots', 'camera', 'lighting', 'sound', 'generate', 'edit'];
-export const PLAN_STAGES = ['director', 'shots', 'camera', 'lighting', 'sound'];
+export const STAGES = ['director', 'cast', 'shots', 'camera', 'lighting', 'sound', 'generate', 'edit'];
+export const PLAN_STAGES = ['director', 'cast', 'shots', 'camera', 'lighting', 'sound'];
 
 const SHOT = obj({
   n: { type: 'integer' },
@@ -23,6 +23,14 @@ const SHOT = obj({
   characters: arr({ type: 'string' }, 'ids of characters that appear'),
   setting: str('id of the setting'),
   skills: arr({ type: 'string' }, 'ids of recipe items or library skills this shot applies'),
+  story: str('What changes in the story in this shot, and how it follows from the previous shot (cause → effect). One sentence.'),
+  state: arr(obj({
+    id: str('character id'),
+    wardrobe: str('What this character wears in this shot; identical to the previous appearance unless the story changes it'),
+    emotion: str('Emotion / expression in this shot'),
+    holding: str('What they hold or carry at the start of this shot, or ""'),
+    action: str('Where they are and what they are doing at the start of this shot'),
+  }), 'One entry per character in the shot: their continuity state at the start of the shot.'),
 });
 
 export const PLAN_SCHEMA = obj({
@@ -32,9 +40,19 @@ export const PLAN_SCHEMA = obj({
     mood_curve: str('How the feeling moves, e.g. "quiet → anticipation → warmth".'),
     acts: arr(obj({ name: str(''), seconds: num(''), purpose: str('') })),
     style_anchor: str('Look shared by every shot: medium, lens, grain, palette, era. Reused verbatim in every prompt.'),
-    characters: arr(obj({ id: str('short ascii id'), name: str(''), look: str('Face, age, hair, wardrobe, props — specific enough to stay consistent.') })),
+    premise: str('The story in one or two sentences: who wants what, what stands in the way, how it ends.'),
+    characters: arr(obj({
+      id: str('short ascii id'),
+      name: str(''),
+      role: str('Their part in the story'),
+      identity: str('What never changes: apparent age, build, face shape, skin, hair colour and cut, eye colour, glasses, marks. Concrete enough to redraw the same person.'),
+      wardrobe: str('Default outfit with colours and materials, and signature props'),
+      voice: str('Voice for dialogue: gender, age, timbre, pace'),
+      look: str('identity + wardrobe in one line (used in prompts)'),
+    })),
     settings: arr(obj({ id: str('short ascii id'), name: str(''), look: str('Place, time of day, materials, colours.') })),
     music: obj({ brief: str('Instrumentation, genre, mood; instrumental.'), bpm: { type: 'integer' }, arc: str('How it develops across acts.') }),
+    setups: arr(obj({ what: str('An object, line or fact the story sets up'), setup_shot: { type: 'integer' }, payoff_shot: { type: 'integer' } }), 'Setups and their payoffs, so nothing introduced is dropped'),
     notes: str('What each recipe item contributes and any assumption you made.'),
   }),
   shots: arr(SHOT),
@@ -51,7 +69,7 @@ export const AGENT_SCHEMA = obj({
   ledger: arr(obj({ op: { type: 'string', enum: ['add', 'update', 'drop'] }, id: str('existing id for update/drop, "" for add'), text: str(''), state: { type: 'string', enum: ['生效', '待定', '已作废'] } })),
   edits: arr(obj({
     type: { type: 'string', enum: ['replan', 'set_shot', 'set_brief', 'add_skill', 'remove_shot'] },
-    stage: str('for replan: director|shots|camera|lighting|sound; else ""'),
+    stage: str('for replan: director|cast|shots|camera|lighting|sound; else ""'),
     instruction: str('for replan: what to change; else ""'),
     n: { type: 'integer', description: 'shot number for set_shot/remove_shot, else 0' },
     fields: str('for set_shot: JSON object text with any of what, shot_size, camera, lighting, dialogue, sfx, music_cue, seconds, transition; for set_brief: JSON with brief/duration/ratio; for add_skill: JSON {"id":"<catalog id>","role":"…"}; else ""'),

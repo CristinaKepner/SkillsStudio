@@ -165,3 +165,38 @@ test('plan details give one line per station', () => {
   assert.match(d.camera, /固定 3/);
   assert.match(d.sound, /90 BPM/);
 });
+
+test('continuity: unexplained wardrobe change, vanished prop, unknown character, unpaid setup', async () => {
+  const { continuityIssues } = await import('../src/main/lab/continuity.mjs');
+  const plan = {
+    director: { characters: [{ id: 'lin', name: '林', identity: 'x', wardrobe: '芥末黄开衫' }, { id: 'zhou', name: '周', identity: 'y', wardrobe: '深灰雨衣' }], setups: [{ what: '门铃', setup_shot: 1, payoff_shot: 0 }] },
+    shots: [
+      { n: 1, characters: ['lin'], story: '林开店', state: [{ id: 'lin', wardrobe: '芥末黄开衫', holding: '一杯咖啡' }] },
+      { n: 2, characters: ['lin', 'zhou'], story: '周进门', state: [{ id: 'lin', wardrobe: '芥末黄开衫', holding: '' }, { id: 'zhou', wardrobe: '深灰雨衣' }] },
+      { n: 3, characters: ['zhou'], story: '周脱下雨衣坐下', state: [{ id: 'zhou', wardrobe: '米色毛衣' }] },
+      { n: 4, characters: ['zhou', 'ghost'], story: '两人聊天', state: [{ id: 'zhou', wardrobe: '深灰雨衣' }] },
+    ],
+  };
+  const kinds = continuityIssues(plan).map((i) => `${i.n}:${i.kind}`);
+  assert.ok(kinds.includes('2:holding'), 'the coffee vanished');
+  assert.ok(!kinds.includes('3:wardrobe'), 'taking the raincoat off is explained');
+  assert.ok(kinds.includes('4:wardrobe'), 'the raincoat came back with no reason');
+  assert.ok(kinds.includes('4:unknown'));
+  assert.ok(kinds.includes('1:setup'));
+  assert.deepEqual(continuityIssues({ shots: [] }), []);
+});
+
+test('cast recommendations are consistency and acting skills; looks rank by the brief', async () => {
+  const { recommend, rankArchetypes, insights } = await import('../src/main/lab/recommend.mjs');
+  const catalog = { skills: [
+    { id: 'lock', title: '定妆照锁脸', labels: { craft: ['一致性'], stage: ['generate'] } },
+    { id: 'act', title: '微表情递进', labels: { craft: ['表演'], stage: ['shots'] } },
+    { id: 'cam', title: '推镜', labels: { craft: ['运镜'], stage: ['camera'] } },
+  ] };
+  const p = { brief: '雨夜便利店', ingredients: [], plan: { director: { characters: [{ id: 'a', name: '林', identity: '' }] }, shots: [{ n: 1, characters: ['a'], seconds: 4 }] }, assets: { clips: {}, keyframes: {} } };
+  const ids = recommend({ catalog, project: p, stage: 'cast' }).map((r) => r.id);
+  assert.deepEqual(ids.sort(), ['act', 'lock']);
+  assert.match(insights(p).cast.text, /林/);
+  const looks = rankArchetypes([{ key: 'k1', archetype: '便利店夜班店员', identity: '二十多岁', wardrobe: '绿色制服' }, { key: 'k2', archetype: '太空机甲', identity: '金属', wardrobe: '装甲' }], '雨夜便利店 店员', 2);
+  assert.equal(looks[0].key, 'k1');
+});

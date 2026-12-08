@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { planCuts, exposureFix, levelFix } from './cutplan.mjs';
+import { beatsOf } from './beats.mjs';
 
 const execFileP = promisify(execFile);
 // ffmpeg's own explanation is at the end of stderr; the default message is just the command line.
@@ -23,14 +25,34 @@ const NO_TEXT = 'No subtitles, no captions, no on-screen text, no logos, no wate
 
 const byId = (list, id) => (list || []).find((x) => x.id === id);
 
-export function keyframePrompt(plan, shot, ratio) {
+/** A character's fixed description: identity (never changes) and default wardrobe. */
+export function characterLine(c) {
+  if (!c) return '';
+  const parts = [c.identity, c.wardrobe].filter(Boolean);
+  return `${c.name}: ${parts.length ? parts.join('; ') : c.look || ''}`;
+}
+
+/** Who is in the shot, as they must look in it: fixed identity plus this shot's state. */
+export function castLines(plan, shot) {
   const d = plan.director;
-  const chars = (shot.characters || []).map((id) => byId(d.characters, id)).filter(Boolean).map((c) => `${c.name}: ${c.look}`).join('; ');
+  return (shot.characters || []).map((id) => {
+    const c = byId(d.characters, id);
+    if (!c) return '';
+    const st = (shot.state || []).find((x) => x.id === id) || {};
+    const now = [st.wardrobe && st.wardrobe !== c.wardrobe ? `wearing ${st.wardrobe}` : '', st.holding ? `holding ${st.holding}` : '', st.emotion ? `${st.emotion}` : '', st.action || ''].filter(Boolean).join(', ');
+    return `${c.name} — ${[c.identity, st.wardrobe || c.wardrobe].filter(Boolean).join('; ') || c.look}${now ? ` (${now})` : ''}`;
+  }).filter(Boolean);
+}
+
+export function keyframePrompt(plan, shot, ratio, refNames = []) {
+  const d = plan.director;
+  const chars = castLines(plan, shot);
   const set = byId(d.settings, shot.setting);
   return [
     `Opening frame of a film shot, ${ratio}. Style: ${d.style_anchor}.`,
+    refNames.length ? `Reference images, in order: ${refNames.join('; ')}. Every character must be the same person as in their reference image: same face, age, hair, build and wardrobe (unless this shot changes the wardrobe below). Keep the setting's look from its reference.` : '',
     set ? `Setting: ${set.name} — ${set.look}.` : '',
-    chars ? `Characters: ${chars}.` : '',
+    chars.length ? `Characters in this shot: ${chars.join(' | ')}.` : '',
     `Shot: ${shot.shot_size}. ${shot.what}`,
     `Camera framing at the start of: ${shot.camera}.`,
     `Lighting: ${shot.lighting}.`,
@@ -46,14 +68,16 @@ export function clipPrompt(plan, shot, language) {
     shot.sfx ? `Sound effects and ambience: ${shot.sfx}.` : '',
     'No background music (music is added in the edit).',
   ].filter(Boolean).join(' ');
+  const chars = castLines(plan, shot);
   return [
     `${shot.what}`,
+    chars.length ? `Characters (keep exactly as described, same people as in the first frame): ${chars.join(' | ')}.` : '',
     `Camera: ${shot.camera}. Shot size ${shot.shot_size}.`,
     `Lighting: ${shot.lighting}. Style: ${d.style_anchor}.`,
     `Sound: ${sound}`,
     'Natural motion, consistent character appearance, physically plausible.',
     NO_TEXT,
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 }
 
 export function bgmPrompt(plan, seconds, part, parts) {
@@ -133,6 +157,18 @@ async function pool(items, conc, fn) {
   if (errors.length) throw errors[0];
 }
 
+/** A reference image as a small JPEG data URI (cached next to it), for image models that take references. */
+async function refUri(ctx, rel) {
+  const src = ctx.store.abs(rel);
+  const small = `${src}.ref.jpg`;
+  try {
+    if (!fs.existsSync(small) || fs.statSync(small).mtimeMs < fs.statSync(src).mtimeMs) await run(ctx.ffmpeg, ['-v', 'error', '-y', '-i', src, '-vf', "scale='min(1024,iw)':-2", '-q:v', '3', small]);
+    return `data:image/jpeg;base64,${fs.readFileSync(small).toString('base64')}`;
+  } catch {
+    return `data:image/png;base64,${fs.readFileSync(src).toString('base64')}`;
+  }
+}
+
 async function makeCharacters(ctx) {
   const { project: p, store, settings } = ctx;
   const todo = [...(p.plan.director.characters || []).map((c) => ({ kind: 'characters', ...c })), ...(p.plan.director.settings || []).map((s) => ({ kind: 'settings', ...s }))]
@@ -141,7 +177,7 @@ async function makeCharacters(ctx) {
     const rel = store.rel(p.id, 'refs', `${x.kind === 'characters' ? 'char' : 'set'}-${x.id.replace(/[^a-z0-9_-]/gi, '')}.png`);
     ctx.emit({ stage: 'generate', item: `ref:${x.id}`, status: 'running' });
     const prompt = x.kind === 'characters'
-      ? `Character reference sheet: ${x.name}. ${x.look}. Full body front view and a close-up portrait side by side, neutral light grey background, even soft light. Style: ${p.plan.director.style_anchor}. ${NO_TEXT}`
+      ? `Character reference sheet: ${x.name}. ${[x.identity, x.wardrobe].filter(Boolean).join('. ') || x.look}. Full body front view and a close-up portrait side by side, the same person in both, neutral expression, neutral light grey background, even soft light. Style: ${p.plan.director.style_anchor}. ${NO_TEXT}`
       : `Establishing reference of a location: ${x.name}. ${x.look}. Wide shot, no people. Style: ${p.plan.director.style_anchor}. ${NO_TEXT}`;
     await ctx.moss.generateImage({ prompt, model: settings.get('imageModel'), size: SIZE[p.ratio] || SIZE['16:9'], file: store.abs(rel), signal: ctx.signal });
     p.assets[x.kind][x.id] = rel;
@@ -156,7 +192,22 @@ async function makeKeyframes(ctx, list) {
   await pool(list.filter((s) => !p.assets.keyframes[s.n]), 4, async (s) => {
     const rel = store.rel(p.id, 'keyframes', `${String(s.n).padStart(2, '0')}.png`);
     ctx.emit({ stage: 'generate', item: `kf:${s.n}`, status: 'running' });
-    await ctx.moss.generateImage({ prompt: keyframePrompt(p.plan, s, p.ratio), model: settings.get('imageModel'), size: SIZE[p.ratio] || SIZE['16:9'], file: store.abs(rel), signal: ctx.signal });
+    // The character sheets (and the setting) go in as reference images, so every shot draws the
+    // same people. Without them each keyframe was drawn from text alone and faces drifted.
+    const d = p.plan.director;
+    const refs = [];
+    for (const id of (s.characters || []).slice(0, 3)) if (p.assets.characters?.[id]) refs.push([byId(d.characters, id)?.name || id, p.assets.characters[id]]);
+    if (s.setting && p.assets.settings?.[s.setting] && refs.length < 4) refs.push([`setting ${byId(d.settings, s.setting)?.name || s.setting}`, p.assets.settings[s.setting]]);
+    const images = [];
+    for (const [, r] of refs) { try { images.push(await refUri(ctx, r)); } catch {} }
+    const args = { model: settings.get('imageModel'), size: SIZE[p.ratio] || SIZE['16:9'], file: store.abs(rel), signal: ctx.signal };
+    try {
+      await ctx.moss.generateImage({ ...args, prompt: keyframePrompt(p.plan, s, p.ratio, images.length ? refs.map(([n]) => n) : []), images });
+    } catch (e) {
+      if (!images.length || ctx.signal?.aborted) throw e;
+      await ctx.moss.generateImage({ ...args, prompt: keyframePrompt(p.plan, s, p.ratio) }); // a model that refuses references
+    }
+    p.assets.keyframes_refs = { ...(p.assets.keyframes_refs || {}), [s.n]: refs.map(([, r]) => r) };
     p.assets.keyframes[s.n] = rel;
     p.usage.images++;
     ctx.save(p);
@@ -234,6 +285,20 @@ async function makeBgm(ctx) {
   ctx.emit({ stage: 'generate', item: 'bgm', status: 'done', file: out });
 }
 
+/** Length, mean luma (0..255), mean loudness (dB) and whether a clip has sound, from one ffmpeg pass. */
+async function measureClip(ffmpeg, file) {
+  let err = '';
+  try {
+    const r = await execFileP(ffmpeg, ['-hide_banner', '-i', file, '-vf', 'fps=2,scale=160:-2,signalstats,metadata=mode=print:key=lavfi.signalstats.YAVG', '-af', 'volumedetect', '-f', 'null', '-'], { maxBuffer: 1 << 24 });
+    err = r.stderr;
+  } catch (e) { err = String(e.stderr || ''); }
+  const dm = err.match(/Duration:\s*(\d+):(\d+):([\d.]+)/);
+  const duration = dm ? Number(dm[1]) * 3600 + Number(dm[2]) * 60 + Number(dm[3]) : 0;
+  const ys = [...err.matchAll(/lavfi\.signalstats\.YAVG=([\d.]+)/g)].map((m) => Number(m[1]));
+  const mv = err.match(/mean_volume:\s*(-?[\d.]+) dB/);
+  return { duration, luma: ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : 0, meanDb: mv ? Number(mv[1]) : null, audio: /Stream #\d+:\d+.*Audio/.test(err) };
+}
+
 async function hasAudio(ffmpeg, file) {
   try {
     await run(ffmpeg, ['-v', 'error', '-i', file, '-map', '0:a:0', '-t', '0.1', '-f', 'null', '-']);
@@ -264,18 +329,38 @@ async function editInner(ctx) {
   const [W, H] = FRAME[p.ratio] || FRAME['16:9'];
   const tmp = store.abs(store.rel(p.id, 'edit'));
   fs.mkdirSync(tmp, { recursive: true });
+  const prefs = { beats: true, exposure: true, trimHead: true, levels: true, ...(p.editPrefs || {}) };
+  const bgm = p.assets.bgm?.file && fs.existsSync(store.abs(p.assets.bgm.file)) ? store.abs(p.assets.bgm.file) : null;
+  // Measure first: each clip's length, brightness and loudness, and the music's beats.
+  const info = {};
+  for (const s of shots) info[s.n] = await measureClip(ff, store.abs(p.assets.clips[s.n].file));
+  const music = bgm && prefs.beats ? await beatsOf(ff, bgm) : null;
+  // Only a clear beat is worth cutting to (onset strength on the grid against the average:
+  // click tracks 15–30; a drone, a pad, noise or soft piano 2.5–4.5).
+  // Both must hold: onsets on the grid (tones ≈ 3, a codec's artefacts up to ≈ 6.5) and loudness that
+  // rises on the beat (tones 1.0, soft piano 1.5, a drum loop 3).
+  const synced = !!(music && music.confidence >= 6 && music.pump >= 1.8);
+  const cut = planCuts({ shots, lens: Object.fromEntries(shots.map((s) => [s.n, info[s.n].duration])), music: synced ? music : null, prefs });
+  const expo = prefs.exposure ? exposureFix(shots.map((s) => info[s.n].luma)) : shots.map(() => 0);
   const segs = [];
-  for (const s of shots) {
+  for (const [i, s] of shots.entries()) {
+    const c = cut.segs[i];
     const src = store.abs(p.assets.clips[s.n].file);
     const dst = path.join(tmp, `seg${String(s.n).padStart(2, '0')}.mp4`);
-    const dur = Number(s.seconds);
-    const audio = await hasAudio(ff, src);
-    const args = ['-v', 'error', '-y', '-i', src];
+    const dur = c.dur;
+    const audio = info[s.n].audio;
+    const gain = prefs.levels && audio ? levelFix(info[s.n].meanDb, { talk: !!String(s.dialogue || '').trim(), music: !!bgm }) : 0;
+    const args = ['-v', 'error', '-y', '-ss', String(c.start), '-i', src];
     if (!audio) args.push('-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo');
-    args.push('-t', String(dur), '-vf', `scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=30,format=yuv420p`, '-map', '0:v:0', '-map', audio ? '0:a:0' : '1:a:0',
-      '-af', 'aresample=48000,apad', '-ac', '2', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-c:a', 'aac', '-b:a', '192k', '-shortest', dst);
+    const vf = [`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`, 'fps=30'];
+    if (expo[i]) vf.push(`exposure=exposure=${expo[i]}`);
+    vf.push('format=yuv420p');
+    // A few milliseconds of fade at both ends of every shot's sound: no clicks at the cuts.
+    const af = ['aresample=48000', ...(gain ? [`volume=${gain}dB`] : []), 'afade=t=in:d=0.012', `afade=t=out:st=${Math.max(0, dur - 0.012).toFixed(3)}:d=0.012`, 'apad'];
+    args.push('-t', String(dur), '-vf', vf.join(','), '-map', '0:v:0', '-map', audio ? '0:a:0' : '1:a:0',
+      '-af', af.join(','), '-ac', '2', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-c:a', 'aac', '-b:a', '192k', '-shortest', dst);
     await run(ff, args);
-    segs.push({ file: dst, dur, shot: s });
+    segs.push({ file: dst, dur, shot: s, start: c.start, exposure: expo[i], gain, clipLen: info[s.n].duration });
   }
   // Join: cuts with concat, dissolves/fades with xfade + acrossfade (0.5 s). Every segment is put
   // on one time base first: concat outputs AV_TIME_BASE while an mp4 stream keeps its own, and
@@ -303,11 +388,11 @@ async function editInner(ctx) {
     a = `[a${i}]`;
   }
   const total = t;
-  const bgm = p.assets.bgm?.file && fs.existsSync(store.abs(p.assets.bgm.file)) ? store.abs(p.assets.bgm.file) : null;
   const n = segs.length;
+  const ms = cut.musicStart || 0;
   if (bgm) {
-    // BGM: trimmed to the cut, faded in/out, ducked under the clips' own sound (speech, SFX).
-    f += `[${n}:a]atrim=0:${total.toFixed(3)},asetpts=N/SR/TB,afade=t=in:d=1.5,afade=t=out:st=${Math.max(0, total - 2.5).toFixed(3)}:d=2.5,volume=0.55[bg];`;
+    // BGM: from its first bar line, trimmed to the cut, faded in/out, ducked under the clips' own sound.
+    f += `[${n}:a]atrim=${ms.toFixed(3)}:${(ms + total).toFixed(3)},asetpts=N/SR/TB,afade=t=in:d=1.5,afade=t=out:st=${Math.max(0, total - 2.5).toFixed(3)}:d=2.5,volume=0.55[bg];`;
     f += `${a}asplit=2[fx][key];[bg][key]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[duck];`;
     f += `[fx][duck]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[mix]`;
   } else {
@@ -322,6 +407,11 @@ async function editInner(ctx) {
     dialogue: spans.filter((s) => p.plan.shots.find((x) => x.n === s.n)?.dialogue).map((s) => ({ n: s.n, start: s.start, end: s.end })),
     sfx: spans.filter((s) => p.plan.shots.find((x) => x.n === s.n)?.sfx).map((s) => ({ n: s.n, start: s.start, end: s.end })),
     bgm: bgm ? [{ start: 0, end: total }] : [],
+    // What the edit decided, for the Cut station and for exporting the project.
+    music: music ? { bpm: music.bpm, synced, confidence: music.confidence, pump: music.pump, onBeat: cut.onBeat, cuts: n, start: ms, beats: music.beats.filter((b) => b >= ms && b <= ms + total).map((b) => Math.round((b - ms) * 1000) / 1000) } : null,
+    segs: segs.map((x, i) => ({ n: x.shot.n, file: p.assets.clips[x.shot.n].file, start: x.start, dur: x.dur, at: spans[i].start, clipLen: x.clipLen, exposure: x.exposure, gain: x.gain, transition: x.shot.transition || 'cut' })),
+    bgmFile: p.assets.bgm?.file || null,
+    prefs,
   };
   p.assets.final = { file: finalRel, timeline, at: new Date().toISOString(), missing: p.plan.shots.filter((s) => !p.assets.clips[s.n]?.file).map((s) => s.n) };
   ctx.save(p);
@@ -345,15 +435,20 @@ export async function reviewClip(ctx, shot, file) {
     await run(ctx.ffmpeg, ['-v', 'error', '-y', '-i', file, '-vn', '-ac', '1', '-ar', '16000', '-t', '15', `${base}.wav`]);
     audio = fs.readFileSync(`${base}.wav`).toString('base64');
   } catch {}
-  const plan = `画面：${shot.what}\n景别：${shot.shot_size}\n运镜：${shot.camera}\n光：${shot.lighting}\n对白：${shot.dialogue || '（无）'}\n音效：${shot.sfx || '（无）'}\n这一镜不应有背景音乐。`;
+  // Character sheets go in after the frame, so the checker can say whether they are the same people.
+  const sheets = (shot.characters || []).filter((id) => ctx.project?.assets?.characters?.[id]).slice(0, 2);
+  const sheetImgs = [];
+  for (const id of sheets) { try { sheetImgs.push((await refUri(ctx, ctx.project.assets.characters[id])).replace(/^data:[^,]+,/, '')); } catch {} }
+  const who = castLines(ctx.project.plan, shot);
+  const plan = `画面：${shot.what}\n景别：${shot.shot_size}\n运镜：${shot.camera}\n光：${shot.lighting}\n对白：${shot.dialogue || '（无）'}\n音效：${shot.sfx || '（无）'}\n这一镜不应有背景音乐。${who.length ? `\n出场角色（必须与定妆照是同一个人、同样的服装，除非这里写明换装）：${who.join('；')}` : ''}${sheetImgs.length ? `\n第 1 张图是这一镜的中间帧，后面 ${sheetImgs.length} 张依次是 ${sheets.join('、')} 的定妆照。` : ''}`;
   const { json } = await ctx.moss.chatJSON({
     model,
     maxTokens: 3000,
     system: '你是视频生成的质检员。对照这一镜的规划，看画面中间帧、听音频，判断生成结果是否符合。只依据你看到和听到的。用中文。',
-    user: `${plan}\n\n回复 JSON：{"score":1-5,"picture_ok":true/false,"dialogue_heard":"听到的台词原文，没有则空","dialogue_ok":true/false,"sfx_ok":true/false,"music_present":true/false,"issues":["最多三条具体问题"],"fix":"一句话改进建议，没有则空"}`,
-    images: [fs.readFileSync(`${base}.jpg`).toString('base64')],
+    user: `${plan}\n\n回复 JSON：{"score":1-5,"picture_ok":true/false,"identity_ok":true/false（人物与定妆照是否同一个人、服装是否对，没有定妆照填 true）,"dialogue_heard":"听到的台词原文，没有则空","dialogue_ok":true/false,"sfx_ok":true/false,"music_present":true/false,"issues":["最多三条具体问题"],"fix":"一句话改进建议，没有则空"}`,
+    images: [fs.readFileSync(`${base}.jpg`).toString('base64'), ...sheetImgs],
     audio,
     signal: ctx.signal,
   });
-  return { score: Number(json.score) || null, picture_ok: !!json.picture_ok, dialogue_heard: String(json.dialogue_heard || ''), dialogue_ok: json.dialogue_ok !== false, sfx_ok: json.sfx_ok !== false, music_present: !!json.music_present, issues: (json.issues || []).slice(0, 3).map(String), fix: String(json.fix || ''), model };
+  return { score: Number(json.score) || null, picture_ok: !!json.picture_ok, identity_ok: json.identity_ok !== false, dialogue_heard: String(json.dialogue_heard || ''), dialogue_ok: json.dialogue_ok !== false, sfx_ok: json.sfx_ok !== false, music_present: !!json.music_present, issues: (json.issues || []).slice(0, 3).map(String), fix: String(json.fix || ''), model };
 }
