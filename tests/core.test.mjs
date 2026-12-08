@@ -284,3 +284,27 @@ test('ffmpeg download: unpacks, test-runs, and refuses a truncated or broken bin
   await assert.rejects(downloadFfmpeg({ fetchImpl: serve(broken), dest: path.join(dir, 'c') }), /does not run/);
   assert.ok(!fs.existsSync(path.join(dir, 'c')) && !fs.existsSync(path.join(dir, 'c.part')));
 });
+
+test('packaging slims bundled JSON: minified, and reference cards drop what their SKILL.md already holds', async () => {
+  const os = await import('node:os');
+  const { slimResources, CARD_DROP } = await import('../scripts/slim-resources.mjs');
+  const d = fs.mkdtempSync(path.join(os.default.tmpdir(), 'slim-'));
+  const ref = path.join(d, 'skills', 'references', 'x');
+  const cand = path.join(d, 'cands', 'y');
+  fs.mkdirSync(ref, { recursive: true });
+  fs.mkdirSync(cand, { recursive: true });
+  const card = { title: 't', shots: [{ idx: 1, reconstruction_prompt: 'keep' }], techniques: [], skill_draft: { name: 'x' }, reproduction_plan: ['a'], tool_guess: { models: [] }, uncertainties: ['u'] };
+  fs.writeFileSync(path.join(ref, 'card.json'), JSON.stringify(card, null, 2));
+  fs.writeFileSync(path.join(ref, 'SKILL.md'), '# x');
+  fs.writeFileSync(path.join(cand, 'card.json'), JSON.stringify(card, null, 2)); // no SKILL.md beside it: kept whole
+  fs.writeFileSync(path.join(d, 'catalog.json'), JSON.stringify({ a: [1, 2] }, null, 2));
+  fs.writeFileSync(path.join(d, 'broken.json'), '{ not json');
+  const r = slimResources(d);
+  assert.equal(r.files, 3);
+  const slim = JSON.parse(fs.readFileSync(path.join(ref, 'card.json'), 'utf8'));
+  for (const k of CARD_DROP) assert.equal(slim[k], undefined);
+  assert.equal(slim.shots[0].reconstruction_prompt, 'keep');
+  assert.ok(JSON.parse(fs.readFileSync(path.join(cand, 'card.json'), 'utf8')).skill_draft);
+  assert.equal(fs.readFileSync(path.join(d, 'catalog.json'), 'utf8'), '{"a":[1,2]}');
+  assert.equal(fs.readFileSync(path.join(d, 'broken.json'), 'utf8'), '{ not json');
+});
