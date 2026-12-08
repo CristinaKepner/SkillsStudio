@@ -117,7 +117,7 @@ test('macOS staging: copied out of the dmg and checked', async () => {
   const staged = await stageMac({ dmg: '/x.dmg', version: '1.1.0', id: 'studio.skillslab.app', dir, run });
   assert.equal(staged, path.join(dir, 'staged', 'SkillsLab Studio.app'));
   assert.ok(fs.existsSync(path.join(staged, 'Contents', 'Info.plist')));
-  assert.deepEqual(calls.map((c) => c[0] + (c[1] && !c[1].startsWith('/') ? ' ' + c[1] : '')), ['hdiutil attach', 'ditto', 'hdiutil detach', 'PlistBuddy -c', 'PlistBuddy -c', 'codesign --verify', 'xattr -dr']);
+  assert.deepEqual(calls.map((c) => c[0] + (c[1] && !path.isAbsolute(c[1]) ? ' ' + c[1] : '')), ['hdiutil attach', 'ditto', 'hdiutil detach', 'PlistBuddy -c', 'PlistBuddy -c', 'codesign --verify', 'xattr -dr']);
   assert.ok(!fs.readdirSync(dir).some((n) => n.startsWith('mnt-')), 'mount point removed');
   // Wrong app, wrong version, broken signature: refused.
   await assert.rejects(stageMac({ dmg: '/x.dmg', version: '1.1.0', id: 'studio.skillslab.app', dir: tmp(), run: fakeMacTools({ id: 'com.evil' }).run }), /not studio\.skillslab\.app/);
