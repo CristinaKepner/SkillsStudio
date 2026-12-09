@@ -6,7 +6,17 @@ Start Docker Engine with Linux containers. From the repository root, build the l
 docker build -t skillsstudio-motion:1 runtime/remotion
 ```
 
-Launch SkillsStudio with `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or `ANTHROPIC_API_KEY` in its environment. The CLI runs under that account and incurs text-model usage. No video-model key is needed for code shots. Without a working local image, credentials, or Docker engine, generation reports an error instead of switching to a video model.
+For a Claude-compatible gateway, set these fields in the repository's Git-ignored `.env`, or point `SKILLSSTUDIO_MOTION_ENV_FILE` at a private file outside the checkout:
+
+```dotenv
+ANTHROPIC_BASE_URL=https://gateway.example.com
+ANTHROPIC_AUTH_TOKEN=replace-with-your-token
+ANTHROPIC_MODEL=your-gateway-model-id
+```
+
+A gateway that uses `x-api-key` can use `ANTHROPIC_API_KEY` instead of `ANTHROPIC_AUTH_TOKEN`. Optional `ANTHROPIC_DEFAULT_{HAIKU,SONNET,OPUS}_MODEL` aliases are supported. Each author invocation refreshes `skillsstudio-runtime.json` on the project's history volume with the URL and model settings. The token is provided separately in the author process environment. The host `.env` is never mounted or copied to either volume. Treat it as a secret and restrict local access. Rotate the token by editing `.env`; no image rebuild or session reset is needed.
+
+Without a gateway, official `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` credentials still work. The CLI uses text-model credits from the configured account. No video-model key is needed for code shots. Without a working local image, credentials, or Docker engine, generation reports an error instead of switching to a video model.
 
 Each project uses its own Docker source and history volumes (`ss-motion-…-src` and `…-history`) and stores the CLI session ID in its project directory. Keep those volumes to resume after a restart. Forked projects start separate sessions. No host directory or Docker socket is mounted. Only the author container receives the chosen credential. It uses Claude Code's noninteractive permission bypass with file tools; rendering runs separately without credentials or an external network. The CLI receives the storyboard, shot brief and director notes. Code shots are silent.
 
@@ -16,7 +26,7 @@ Verify without spending model credits:
 
 ```sh
 node runtime/remotion/smoke.mjs
-docker run --rm -i --network=none --user node --cap-drop=ALL --security-opt=no-new-privileges skillsstudio-motion:1 node < runtime/remotion/session-smoke.cjs
+node runtime/remotion/gateway-smoke.mjs
 ```
 
 The first check renders and decodes a TSX scene. The second starts two real Claude CLI processes against a local fixture server, verifies both files and checks that the second model request includes the first turn.
