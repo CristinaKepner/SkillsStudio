@@ -7,6 +7,34 @@ import { execFileSync } from 'node:child_process';
 import ffmpeg from 'ffmpeg-static';
 import { verifyMotionClip } from '../src/main/lab/remotion.mjs';
 
+import { LabStore } from '../src/main/lab/store.mjs';
+import { estimate, produce } from '../src/main/lab/produce.mjs';
+
+test('normal Make film exports code shots without a media provider or generated music', async t => {
+  const ws = await fs.mkdtemp(path.join(os.tmpdir(), 'motion-film-'));
+  t.after(() => fs.rm(ws, { recursive: true, force: true }));
+  const store = new LabStore(ws);
+  const project = store.create();
+  project.plan = { director: { forbidVideoModel: true, characters: [{ id: 'earth' }] }, shots: ['remotion', 'video'].map((executor, i) => ({ n: i + 1, executor, seconds: 2, transition: 'cut' })) };
+  assert.deepEqual(estimate(project, 'all'), { images: 0, videoSeconds: 0, cost: null, motionShots: 2 });
+  const order = [];
+  const ctx = { project, store, ffmpeg, save: p => store.save(p), emit() {}, get moss() { throw Error('unexpected media provider'); }, async renderMotion(_, shot) {
+    order.push(shot.n);
+    const file = store.rel(project.id, `fixture-${shot.n}.mp4`);
+    execFileSync(ffmpeg, ['-v', 'error', '-f', 'lavfi', '-i', 'color=blue:s=320x180:r=24:d=2', store.abs(file)]);
+    return { status: 'done', kind: 'remotion', file };
+  } };
+  await produce(ctx, 'all');
+  assert.deepEqual(order, [1, 2]);
+  assert.ok((await fs.stat(store.abs(project.assets.final.file))).size > 1000);
+  await produce(ctx, 'clips');
+  assert.deepEqual(order, [1, 2]);
+  const previous = project.assets.clips[2];
+  previous.stale = true;
+  await assert.rejects(produce({ project, store, ffmpeg, emit() {}, renderMotion: async () => { throw Error('render failed'); } }, 'clips', [2]), /render failed/);
+  assert.equal(project.assets.clips[2], previous);
+});
+
 test('accepts a decodable shot only at the contracted size, frame count and rate', async t => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'motion-contract-'));
   t.after(() => fs.rm(dir, { recursive: true, force: true }));

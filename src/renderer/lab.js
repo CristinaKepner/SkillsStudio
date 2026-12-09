@@ -108,6 +108,7 @@
   function est(e) {
     if (!e) return '';
     const a = [];
+    if (e.motionShots) a.push(`${e.motionShots} ${tr('个代码镜头（使用 Claude 额度）', 'Remotion shots (uses Claude credits)')}`);
     if (e.images) a.push(`${e.images} ${tr('图', 'img')}`);
     if (e.videoSeconds) a.push(`${e.videoSeconds}s`);
     if (e.cost != null) a.push(`≈${e.cost}`);
@@ -790,7 +791,7 @@
         field('what', 'image', 3), field('camera', 'camera'), field('lighting', 'lighting'),
         field('dialogue', 'talk', 1), field('sfx', 'fx', 1), field('music_cue', 'music', 1),
         h('div', { class: 'row' },
-          h('button', { class: 'chipbtn', disabled: L.running, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframe')),
+          s.executor === 'remotion' && !s.source?.footage ? h('small', { class: 'muted' }, 'Remotion') : h('button', { class: 'chipbtn', disabled: L.running, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframe')),
           h('button', { class: 'chipbtn dark', disabled: L.running, onclick: () => gen('clips') }, icon('play', 14), tr('生成', 'Make')),
           h('div', { class: 'grow' }),
           h('button', { class: 'iconbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.shot = null; renderLab(S, p.id); } }, icon('x', 16)))));
@@ -808,7 +809,7 @@
     const make = () => guard(async () => {
       const e = await api['lab:estimate'](p.id, { what: 'all' });
       if (!visible(S, p.id)) return;
-      if ((e.images || e.videoSeconds) && !confirm(`${tr('将生成', 'Will generate')} ${est(e)}`)) return;
+      if ((e.images || e.videoSeconds || e.motionShots) && !confirm(`${tr('将生成', 'Will generate')} ${est(e)}`)) return;
       await api['lab:generate'](p.id, { what: 'all' });
       projectToast(S, p.id, tr('开始出片', 'Making the film'));
       renderLab(S, p.id);

@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 // Planning stations of the Lab: director → shots → camera → lighting → sound.
 // One call drafts the whole plan from the brief and the recipe (videos + skills the user picked);
 // a stage can then be re-planned alone, keeping every other stage as it is.
@@ -73,6 +74,7 @@ function readJson(f) {
 }
 
 const SYSTEM = `你是一位 AI 视频导演兼制片，为生成式视频（Seedance 2.5 这类能同步生成对白、音效和环境声的模型）做完整的制作规划。
+科普示意图、动态图解、排版动画或需要精确连续变化的镜头优先用 executor=remotion。它用代码画无声画面，可写标签，不产生配音。写实或需要对白的镜头用 video。用户要求不用视频模型时 director.forbidVideoModel=true，所有非素材镜头用 remotion。
 规划要能直接拿去生成：每一镜只做一件事，画面写可观察的东西，不写抽象形容词；运镜一镜一种主运镜；光效与相邻镜头保持连续；对白短到能在这一镜说完；BGM 单独生成，镜头里的声音只写对白、音效和环境声。
 字段各管各的：风格锚点只写在 director.style_anchor（生成时会自动拼进每一镜），shots[].what 只写这一镜的主体、动作和场景，不要重复画幅、镜头型号、胶片颗粒这类风格描述；运镜只写在 camera，光只写在 lighting。
 镜头语言要有设计：景别和运镜随情绪曲线变化（建立 → 推进 → 高潮 → 收束），除非配方或需求明确要求，不要整片都用固定机位；转场按段落和节奏选（切、溶、匹配剪辑、甩镜）。
@@ -111,14 +113,14 @@ async function ask(client, model, system, user, schema, { signal, onProgress } =
   }
 }
 
-function normalizeShots(shots, footage) {
-  return (shots || []).map((s, i) => clampSource({ ...s, n: i + 1, seconds: Math.max(2, Math.min(15, Number(s.seconds) || 5)), characters: s.characters || [], skills: s.skills || [], transition: s.transition || 'cut' }, footage));
+function normalizeShots(shots, footage, forbidVideoModel) {
+  return (shots || []).map((s, i) => clampSource({ ...s, ...((forbidVideoModel || s.executor === 'remotion') ? { executor: 'remotion', motionId: randomUUID() } : { executor: 'video' }), n: i + 1, seconds: Math.max(2, Math.min(15, Number(s.seconds) || 5)), characters: s.characters || [], skills: s.skills || [], transition: s.transition || 'cut' }, footage));
 }
 
 export async function planAll({ client, model, project, catalog, resources, persona, signal, onProgress }) {
   const out = await ask(client, model, SYSTEM, `${planContext(project, catalog, resources, persona)}\n\n请输出完整制作规划。`, PLAN_SCHEMA, { signal, onProgress });
   if (!out.director || !Array.isArray(out.shots) || !out.shots.length) throw new Error('The planner returned an incomplete plan.');
-  return { director: out.director, shots: normalizeShots(out.shots, project.footage) };
+  return { director: out.director, shots: normalizeShots(out.shots, project.footage, out.director.forbidVideoModel) };
 }
 
 /** Re-plan one station. Director re-plans everything below it; other stations touch only their fields. */
@@ -132,7 +134,7 @@ export async function replanStage({ client, model, project, catalog, resources, 
   const user = `${planContext(project, catalog, resources, persona)}\n\n## 当前规划\n${JSON.stringify(project.plan)}\n\n只重做「${STAGE_ZH[stage]}」这一环节${instruction ? `，要求：${instruction}` : ''}。${stage === 'shots' ? '可以增删和调整镜头（运镜、光效、声音字段先沿用或按新镜头补齐）。' : `只改每一镜的 ${fields.join(' / ')} 字段，其他字段原样保留，镜头数量不变。`}输出完整规划（${stage === 'cast' ? 'director.characters / settings / premise / setups 按要求改，其余 director 字段原样保留' : 'director 原样保留，除非要求涉及 director.music'}）。`;
   const out = await ask(client, model, SYSTEM, user, PLAN_SCHEMA, { signal, onProgress });
   if (!Array.isArray(out.shots) || !out.shots.length) throw new Error('The planner returned no shots.');
-  if (stage === 'shots') return { director: { ...project.plan.director, ...(out.director || {}) }, shots: normalizeShots(out.shots, project.footage) };
+  if (stage === 'shots') return { director: { ...project.plan.director, ...(out.director || {}), forbidVideoModel: project.plan.director.forbidVideoModel || out.director?.forbidVideoModel || false }, shots: normalizeShots(out.shots, project.footage, project.plan.director.forbidVideoModel || out.director?.forbidVideoModel) };
   const shots = project.plan.shots.map((s, i) => {
     const o = out.shots.find((x) => x.n === s.n) || out.shots[i] || {};
     const patch = {};

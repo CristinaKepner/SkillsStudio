@@ -177,7 +177,10 @@ export function registerLab(svc) {
     if (fields?.source) Object.assign(sh, clampSource(sh, p.footage));
     // Anything visual or audible changed: this shot's media must be remade.
     if (Object.keys(fields || {}).some((k) => ['what', 'shot_size', 'camera', 'lighting', 'characters', 'setting', 'state', 'source'].includes(k))) delete p.assets.keyframes[n];
-    if (Object.keys(fields || {}).some((k) => k !== 'music_cue' && k !== 'transition')) delete p.assets.clips[n];
+    if (Object.keys(fields || {}).some((k) => k !== 'music_cue' && k !== 'transition')) {
+      if (p.assets.clips[n]?.kind === 'remotion' && !sh.source?.footage) p.assets.clips[n].stale = true;
+      else delete p.assets.clips[n];
+    }
     return true;
   }
 
@@ -683,7 +686,7 @@ export function registerLab(svc) {
         return s.save(fresh);
       };
       if (svc.needFfmpeg && !svc.tools().ffmpeg) { ev(id, { stage: 'generate', item: 'ffmpeg', status: 'running', note: 'downloading' }); await svc.needFfmpeg().then(() => ev(id, { stage: 'generate', item: 'ffmpeg', status: 'done' }), (e) => ev(id, { stage: 'generate', item: 'ffmpeg', status: 'failed', error: e.message })); }
-      const ctx = { moss: moss(), store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
+      const ctx = { get moss() { return moss(); }, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
       try {
         await produce(ctx, what || 'all', shots);
         const allClips = p.plan.shots.every((x) => p.assets.clips[x.n]?.file);
