@@ -5,6 +5,7 @@
 // skill is never unfiled), then the chat model refines it in the background. The result is kept
 // next to the skill as sslab-labels.json; the user can edit it, which pins it.
 import fs from 'node:fs';
+import { skillTarget } from './motion-skills.mjs';
 import path from 'node:path';
 import { TAXONOMY, cleanLabels } from './taxonomy.mjs';
 import { createMessage, baseParams, parseJsonReply } from '../llm.mjs';
@@ -108,13 +109,21 @@ export function mineEntries(root) {
     const fm = frontmatter(md);
     const l = readLabels(dir);
     out.push({
-      id: `mine-${name}`, pack: 'mine', name, target: fm['target-agent'], path: `mine:${name}`, description: String(fm.description || '').slice(0, 600),
+      id: `mine-${name}`, pack: 'mine', name, target: skillTarget({ target: l?.target || fm['target-agent'], name: fm.name, id: name, title: l?.title }), path: `mine:${name}`, description: String(fm.description || '').slice(0, 600),
       title: l?.title || titleFrom(fm, md, name), blurb: l?.blurb || String(fm.description || '').slice(0, 80),
       labels: l?.labels || guessLabels(`${name} ${md}`), level: l?.level || '入门', installable: true,
       classified: l?.by || 'none', preview: null,
     });
   }
   return out;
+}
+
+export function libraryCatalog(base, resources, mineRoot) {
+  const motion = mineEntries(path.join(resources, 'motion-skills')).map(s => ({ ...s, id: s.name, pack: 'motion-builtins', target: 'remotion', path: `motion-skills/${s.name}` }));
+  return { ...base,
+    packs: [{ id: 'mine', title: { zh: '我的', en: 'Mine' } }, ...(motion.length ? [{ id: 'motion-builtins', title: { zh: '内置动画', en: 'Bundled animation' } }] : []), ...base.packs],
+    skills: [...(mineRoot ? mineEntries(mineRoot) : []), ...motion, ...base.skills.map(s => ({ ...s, target: skillTarget(s) }))],
+  };
 }
 
 function uniqueName(root, want) {

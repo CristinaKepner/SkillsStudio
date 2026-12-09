@@ -234,7 +234,7 @@
     return h('div', { class: 'tiles' },
       (p.ingredients || []).map((i) => h('div', { class: 'tile' },
         i.preview?.image ? h('img', { src: thumb(i.preview), alt: '' }) : h('div', { class: 'ph' }, icon(i.kind === 'video' ? 'video' : 'lib', 22)),
-        i.target === 'remotion' ? h('span', { class: 'role', title: tr('交给动画 Agent', 'Used by the animation agent') }, 'Remotion') : h('button', { class: 'role', title: tr(`借${i.role}（点一下换）`, `borrows ${roleName(i.role)} (click to change)`), onclick: () => cycle(i) }, tr(ROLE_CH[i.role] || '·', (ROLE_EN[i.role] || '·').slice(0, 1).toUpperCase())),
+        i.target === 'remotion' ? h('span', { class: 'role motion-role', title: tr('交给动画 Agent', 'Used by the animation agent') }, 'Remotion') : h('button', { class: 'role', title: tr(`借${i.role}（点一下换）`, `borrows ${roleName(i.role)} (click to change)`), onclick: () => cycle(i) }, tr(ROLE_CH[i.role] || '·', (ROLE_EN[i.role] || '·').slice(0, 1).toUpperCase())),
         h('button', { class: 'rm', 'aria-label': tr('移除', 'Remove'), onclick: () => guard(async () => { await api['lab:removeIngredient'](p.id, i.id); renderLab(S, p.id); }) }, icon('x', 12)),
         h('small', { title: i.title }, i.title))),
       h('button', { class: 'tile add', title: tr('从技能库加', 'From library'), 'aria-label': tr('从技能库加', 'From library'), onclick: () => openPicker(S, p) }, icon('plus', 24)),
@@ -248,6 +248,7 @@
     let cat = await api['lib:catalog']();
     if (!visible(S, p.id)) return;
     const q = h('input', { type: 'search', placeholder: tr('搜', 'Search'), 'aria-label': tr('搜索', 'Search') });
+    const target = h('select', { 'aria-label': tr('技能大类', 'Skill category') }, h('option', { value: 'all' }, tr('全部技能', 'All skills')), h('option', { value: 'director' }, tr('导演技能', 'Director skills')), h('option', { value: 'remotion' }, tr('Remotion 动画技能', 'Remotion animation skills')));
     const grid = h('div', { class: 'pickgrid' });
     const imp = h('button', { class: 'iconbtn', 'aria-label': tr('导入我的技能', 'Import my skills'), title: tr('导入我的技能', 'Import my skills'), onclick: () => guard(async () => {
       const ids = await api['skill:import']({});
@@ -257,17 +258,18 @@
       projectToast(S, p.id, tr(`导入 ${ids.length} 个，正在分类`, `Imported ${ids.length}; filing them`));
       draw();
     }) }, icon('upload', 17));
-    const dlg = h('dialog', { class: 'picker' }, h('div', { class: 'row' }, q, imp, h('button', { class: 'iconbtn', 'aria-label': tr('完成', 'Done'), onclick: () => dlg.close() }, icon('check', 18))), grid);
+    const dlg = h('dialog', { class: 'picker' }, h('div', { class: 'row' }, target, q, imp, h('button', { class: 'iconbtn', 'aria-label': tr('完成', 'Done'), onclick: () => dlg.close() }, icon('check', 18))), grid);
     const draw = () => {
       const n = q.value.trim().toLowerCase();
       const have = new Set((L.project.ingredients || []).map((i) => i.id));
-      const list = cat.skills.filter((s) => s.installable !== false && (!n || `${s.title || ''} ${s.name} ${s.blurb || ''}`.toLowerCase().includes(n)))
+      const list = cat.skills.filter((s) => s.installable !== false && (target.value === 'all' || target.value === s.target) && (!n || `${s.title || ''} ${s.name} ${s.blurb || ''}`.toLowerCase().includes(n)))
         .sort((a, b) => (b.preview ? 1 : 0) - (a.preview ? 1 : 0)).slice(0, 60);
       S.put(grid, list.map((s) => h('button', { class: `pick ${have.has(s.id) ? 'on' : ''}`, title: s.blurb || '', onclick: () => guard(async () => { L.project = await api[have.has(s.id) ? 'lab:removeIngredient' : 'lab:addIngredient'](p.id, have.has(s.id) ? s.id : { id: s.id }); draw(); }) },
         s.preview?.image ? h('img', { src: thumb(s.preview), alt: '' }) : h('div', { class: 'ph' }, s.pack === 'mine' ? icon('mem', 20) : null),
         h('b', {}, s.title || s.name), s.pack === 'mine' ? h('small', { class: 'muted' }, tr('我的', 'Mine')) : null)));
     };
     q.addEventListener('input', draw);
+    target.addEventListener('change', draw);
     dlg.addEventListener('close', () => { dlg.remove(); renderLab(S, p.id); });
     document.body.append(dlg);
     draw();

@@ -17,7 +17,7 @@ import { screenVideo, shotsInSegments } from './media/screen.mjs';
 import { reverseCandidate, renderSkillDraft } from './reverse/reverse.mjs';
 import { distillSkill, writeSkillFolder, installSkill, zipDir, copyDir } from './distill/distill.mjs';
 import { fetchCatalog, fetchZip, installZipBuffer } from './registry.mjs';
-import { mineEntries, importSkills, classifySkill, guessLabels, readLabels, writeLabels, frontmatter } from './lab/mine.mjs';
+import { libraryCatalog, mineEntries, importSkills, classifySkill, guessLabels, readLabels, writeLabels, frontmatter } from './lab/mine.mjs';
 import { cleanLabels } from './lab/taxonomy.mjs';
 import { parseKeys, gatewayBase, probeKeys, planSetup } from './onboard.mjs';
 import { createUpdater } from './update/updater.mjs';
@@ -752,11 +752,11 @@ function registerIpc() {
     return names.map((n) => `mine-${n}`);
   });
   handle('skill:classify', (name) => { classifyMine([String(name)], { force: true }); return true; });
-  handle('skill:setLabels', ({ name, labels, title }) => {
+  handle('skill:setLabels', ({ name, labels, title, target }) => {
     const dir = within(store.skillsRoot(), path.join(store.skillsRoot(), String(name)));
     if (!dir || !fs.existsSync(path.join(dir, 'SKILL.md'))) throw new Error('No such skill.');
     const cur = readLabels(dir) || {};
-    writeLabels(dir, { ...cur, ...(title ? { title: String(title).slice(0, 24) } : {}), labels: cleanLabels(labels), by: 'user' });
+    writeLabels(dir, { ...cur, ...(['director', 'remotion'].includes(target) ? { target } : {}), ...(title ? { title: String(title).slice(0, 24) } : {}), labels: cleanLabels(labels), by: 'user' });
     return true;
   });
   handle('skill:delete', (name) => {
@@ -768,11 +768,7 @@ function registerIpc() {
   // library
   handle('lib:catalog', () => {
     const c = JSON.parse(fs.readFileSync(path.join(RESOURCES, 'catalog.json'), 'utf8'));
-    const mine = mineEntries(store.skillsRoot());
-    c.packs = [{ id: 'mine', title: { zh: '我的', en: 'Mine' } }, ...c.packs];
-    c.skills = [...mine, ...c.skills];
-    c.classifying = [...classifying];
-    return c;
+    return { ...libraryCatalog(c, RESOURCES, store.skillsRoot()), classifying: [...classifying] };
   });
   handle('lib:read', (rel) => {
     const p = libPath(rel);

@@ -825,6 +825,7 @@
     if (!ids || !ids.length) return;
     toast(tr(`导入 ${ids.length} 个技能，正在分类`, `Imported ${ids.length}; filing them`));
     state.libPack = 'mine';
+    state.libTarget = 'all';
     state.libSel = `mine:${ids[0].slice(5)}`;
     state.libFacet = {};
     renderLibrary();
@@ -839,10 +840,12 @@
         const b = h('button', { class: `chip small ${cur[k].has(v) ? 'on' : ''}`, 'aria-pressed': String(cur[k].has(v)), onclick: () => { if (cur[k].has(v)) cur[k].delete(v); else if (cur[k].size < 4) cur[k].add(v); b.classList.toggle('on', cur[k].has(v)); b.setAttribute('aria-pressed', String(cur[k].has(v))); } }, k === 'stage' && cat.stageNames ? cat.stageNames[v] || v : v);
         return b;
       }))));
+    const target = h('select', { 'aria-label': tr('技能大类', 'Skill category') }, h('option', { value: 'director' }, tr('导演技能', 'Director skills')), h('option', { value: 'remotion' }, tr('Remotion 动画技能', 'Remotion animation skills')));
+    target.value = x.target || 'director';
     const dlg = h('dialog', { class: 'labeldlg', 'aria-label': tr('改分类', 'Edit labels') },
-      h('h3', {}, x.title || x.name), body,
+      h('h3', {}, x.title || x.name), h('label', {}, tr('技能大类', 'Skill category'), target), body,
       h('div', { class: 'row' }, h('div', { class: 'grow' }), h('button', { class: 'ghost', onclick: () => dlg.close() }, tr('取消', 'Cancel')),
-        h('button', { class: 'primary', onclick: () => guard(async () => { await api['skill:setLabels']({ name: x.name, labels: Object.fromEntries(Object.entries(cur).map(([k, v]) => [k, [...v]])) }); dlg.close(); renderLibrary(); }) }, tr('保存', 'Save'))));
+        h('button', { class: 'primary', onclick: () => guard(async () => { await api['skill:setLabels']({ name: x.name, target: target.value, labels: Object.fromEntries(Object.entries(cur).map(([k, v]) => [k, [...v]])) }); dlg.close(); renderLibrary(); }) }, tr('保存', 'Save'))));
     dlg.addEventListener('close', () => dlg.remove());
     document.body.append(dlg);
     dlg.showModal();
@@ -858,6 +861,7 @@
     const res = (p) => `sslab://res/${p}`;
     state.libFacet = state.libFacet || {};
     const q = h('input', { type: 'search', placeholder: tr('搜技能、技法或效果，例如：子弹时间、口播钩子、BGM 卡点', t('lib.search')), value: state.libQuery || '', 'aria-label': t('lib.search') });
+    const targetRow = h('div', { class: 'packtabs', role: 'tablist', 'aria-label': tr('技能大类', 'Skill category') });
     const tabsRow = h('div', { class: 'packtabs', role: 'tablist' });
     const facetRow = h('div', { class: 'facets' });
     const grid = h('div', { class: 'skillgrid previewgrid' });
@@ -873,6 +877,7 @@
     const matches = (x, skip) => {
       const needle = q.value.trim().toLowerCase();
       const pack = state.libPack || 'all';
+      if (state.libTarget && state.libTarget !== 'all' && x.target !== state.libTarget) return false;
       if (pack !== 'all' && x.pack !== pack) return false;
       if (needle && !`${x.title || ''} ${x.blurb || ''} ${x.name} ${x.description}`.toLowerCase().includes(needle)) return false;
       for (const k of facetKeys) if (k !== skip && state.libFacet[k] && !(x.labels && (x.labels[k] || []).includes(state.libFacet[k]))) return false;
@@ -902,8 +907,12 @@
     const draw = () => {
       state.libQuery = q.value;
       const pack = state.libPack || 'all';
-      const counts = { all: cat.skills.length };
-      cat.skills.forEach((x) => { counts[x.pack] = (counts[x.pack] || 0) + 1; });
+      const target = state.libTarget || 'all';
+      put(targetRow, [['all', tr('全部技能', 'All skills')], ['director', tr('导演技能', 'Director skills')], ['remotion', tr('Remotion 动画技能', 'Remotion animation skills')]].map(([id, label]) =>
+        h('button', { role: 'tab', 'aria-selected': String(id === target), class: id === target ? 'on' : '', onclick: () => { state.libTarget = id; state.libPack = 'all'; state.libFacet = {}; state.libSel = null; put(detail); limit = 60; draw(); } }, `${label} · ${id === 'all' ? cat.skills.length : cat.skills.filter(s => s.target === id).length}`)));
+      const group = cat.skills.filter(s => target === 'all' || s.target === target);
+      const counts = { all: group.length };
+      group.forEach((x) => { counts[x.pack] = (counts[x.pack] || 0) + 1; });
       put(tabsRow, [['all', t('lib.all')], ...[...cat.packs].filter((p) => counts[p.id]).sort((a, b) => (b.id === 'mine') - (a.id === 'mine') || (counts[b.id] || 0) - (counts[a.id] || 0)).map((p) => [p.id, packName(p.id)])].map(([id, label]) =>
         h('button', { role: 'tab', 'aria-selected': String(pack === id), class: pack === id ? 'on' : '', onclick: () => { state.libPack = id; limit = 60; draw(); } }, label, ' ', h('span', {}, String(counts[id] || 0)))));
       const shown = state.libFacetOpen ? facetKeys : facetKeys.filter((k) => k === 'use' || state.libFacet[k]);
@@ -921,6 +930,7 @@
     };
     const showLib = async (x) => {
       const [mdText, files] = await Promise.all([guard(() => api['lib:read'](`${x.path}/SKILL.md`)), guard(() => api['lib:files'](x.path))]);
+      if (state.libSel !== x.path) return;
       const pv = x.preview;
       const labels = x.labels || {};
       put(detail,
@@ -952,7 +962,7 @@
       h('div', { class: 'libhead' }, h('div', {}, h('h1', {}, t('lib.title')),
         h('p', {}, tr(`${cat.skills.length} 个视频技能 · 悬停看预览 · 技能拖进来自动分类`, `${cat.skills.length} video skills · hover to preview · drop skills here to file them`))),
         h('label', { class: 'searchbox' }, q), importBtn),
-      tabs, tabsRow, facetRow,
+      tabs, targetRow, tabsRow, facetRow,
       h('div', { class: 'libbody' }, h('div', {}, grid, more), detail));
     // Drop SKILL.md files, skill folders or zips anywhere on the page.
     page.addEventListener('dragover', (e) => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); page.classList.add('dropping'); } });
@@ -964,7 +974,8 @@
       if (paths.length) importSkills(paths);
     });
     put($view, page);
-    const sel = (state.libSel && cat.skills.find((x) => x.path === state.libSel)) || cat.skills.find((x) => x.preview && x.preview.video) || cat.skills[0];
+    const available = cat.skills.filter(x => matches(x));
+    const sel = available.find(x => x.path === state.libSel) || available.find(x => x.preview?.video) || available[0];
     if (sel) { state.libSel = sel.path; draw(); showLib(sel); }
   }
 

@@ -32,7 +32,7 @@ export function motionSkillFiles(ingredients, catalog, resources, mineRoot) {
     };
     const body = read('SKILL.md').replace(/^﻿?---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, '');
     const desc = String(entry.description || entry.blurb || entry.title || name).replace(/\s+/g, ' ').slice(0, 600);
-    files[`${name}/SKILL.md`] = `---\nname: ${name}\ndescription: ${JSON.stringify(desc)}\n---\n${body}`;
+    files[`${name}/SKILL.md`] = `---\nname: ${name}\ndescription: ${JSON.stringify(desc)}\n---\n${body}${ing.note ? `\n\nProject note: ${ing.note}` : ''}`;
     const walk = rel => {
       for (const e of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) {
         if (e.name.startsWith('.') || e.name === 'node_modules' || e.isSymbolicLink()) continue;

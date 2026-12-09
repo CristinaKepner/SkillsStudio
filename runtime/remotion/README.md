@@ -20,6 +20,10 @@ Without a gateway, official `CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY` cre
 
 Each project uses its own Docker source and history volumes (`ss-motion-…-src` and `…-history`) and stores the CLI session ID in its project directory. Keep those volumes to resume after a restart. Forked projects start separate sessions. No host directory or Docker socket is mounted. Only the author container receives the chosen credential. It uses Claude Code's noninteractive permission bypass with file tools; rendering runs separately without credentials or an external network. The CLI receives the storyboard, shot brief and director notes. Code shots are silent.
 
+The skill library has separate Director and Remotion categories. Add an animation skill (for example, the bundled 科普示意动画) to the project recipe. Each Remotion author invocation receives those selected skills as a temporary Claude Code plugin. The director sees their names, not their implementation guides. Instruction markdown and example JS/TS(X) files are supported; hooks, binaries, installers and arbitrary executable tools are not mounted. Removing a skill stops offering it on subsequent jobs; it does not erase previous messages in the shared session or change an already-rendered clip.
+
+For imported skills, set `target-agent: remotion` in `SKILL.md` frontmatter, or select **Remotion animation skills** in **Mine → Edit labels**. Names such as `remotion-best-practices` are recognized automatically. A generic animation or storyboarding skill stays in Director unless explicitly assigned.
+
 Each accepted clip keeps `clip.mp4` and the exact input `source.tar` together. The app never extracts agent-provided archives on the host. Removing a project does not delete its Docker volumes; remove them separately when the animation workspace is no longer needed.
 
 Verify without spending model credits:

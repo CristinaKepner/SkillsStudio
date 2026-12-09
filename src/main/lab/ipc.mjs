@@ -10,7 +10,7 @@ import { PLAN_STAGES } from './schema.mjs';
 import { createMoss } from '../media/moss.mjs';
 import { Persona } from './persona.mjs';
 import { insights, recommend, STAGE_ROLE } from './recommend.mjs';
-import { mineEntries } from './mine.mjs';
+import { libraryCatalog } from './mine.mjs';
 import { watchCall } from './live.mjs';
 import { continuityIssues, fixContinuity } from './continuity.mjs';
 import { rankArchetypes } from './recommend.mjs';
@@ -44,11 +44,7 @@ export function registerLab(svc) {
   let catCache = null;
   const baseCatalog = () => (catCache ||= JSON.parse(fs.readFileSync(path.join(svc.resources, 'catalog.json'), 'utf8')));
   // The bundled library plus the user's own skills, so both can be picked and recommended.
-  const catalog = () => {
-    const c = baseCatalog();
-    const mine = svc.mineRoot ? mineEntries(svc.mineRoot()) : [];
-    return mine.length ? { ...c, skills: [...mine, ...c.skills] } : c;
-  };
+  const catalog = () => libraryCatalog(baseCatalog(), svc.resources, svc.mineRoot?.());
   let assetsObj = null;
   let assetsWs = null;
   const assets = () => {
