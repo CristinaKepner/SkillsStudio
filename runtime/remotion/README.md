@@ -12,4 +12,13 @@ Each project uses its own Docker source and history volumes (`ss-motion-…-src`
 
 Each accepted clip keeps `clip.mp4` and the exact input `source.tar` together. The app never extracts agent-provided archives on the host. Removing a project does not delete its Docker volumes; remove them separately when the animation workspace is no longer needed.
 
+Verify without spending model credits:
+
+```sh
+node runtime/remotion/smoke.mjs
+docker run --rm -i --network=none --user node --cap-drop=ALL --security-opt=no-new-privileges skillsstudio-motion:1 node < runtime/remotion/session-smoke.cjs
+```
+
+The first check renders and decodes a TSX scene. The second starts two real Claude CLI processes against a local fixture server, verifies both files and checks that the second model request includes the first turn.
+
 Remotion is subject to the [Remotion License](https://www.remotion.dev/license), not the application's MIT license. Check eligibility before commercial use.

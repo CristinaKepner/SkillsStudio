@@ -674,11 +674,16 @@ export function registerLab(svc) {
       // may change while it runs, so each save merges into the latest copy on disk.
       const save = (x) => {
         const fresh = s.get(id);
+        const acceptedClips = fresh.assets.clips;
         fresh.assets = { ...x.assets, keyframes: { ...x.assets.keyframes }, clips: { ...x.assets.clips } };
         // A shot the user edited during the job keeps its invalidation.
         for (const sh of fresh.plan?.shots || []) {
           const was = p.plan.shots.find((o) => o.n === sh.n);
-          if (was && JSON.stringify({ ...was, music_cue: 0, transition: 0 }) !== JSON.stringify({ ...sh, music_cue: 0, transition: 0 })) { delete fresh.assets.clips[sh.n]; delete fresh.assets.keyframes[sh.n]; }
+          if (was && JSON.stringify({ ...was, music_cue: 0, transition: 0 }) !== JSON.stringify({ ...sh, music_cue: 0, transition: 0 })) {
+            if (acceptedClips[sh.n]?.kind === 'remotion' && acceptedClips[sh.n].stale) fresh.assets.clips[sh.n] = acceptedClips[sh.n];
+            else delete fresh.assets.clips[sh.n];
+            delete fresh.assets.keyframes[sh.n];
+          }
         }
         fresh.usage = x.usage;
         fresh.stages.generate = x.stages.generate;
@@ -686,7 +691,11 @@ export function registerLab(svc) {
         return s.save(fresh);
       };
       if (svc.needFfmpeg && !svc.tools().ffmpeg) { ev(id, { stage: 'generate', item: 'ffmpeg', status: 'running', note: 'downloading' }); await svc.needFfmpeg().then(() => ev(id, { stage: 'generate', item: 'ffmpeg', status: 'done' }), (e) => ev(id, { stage: 'generate', item: 'ffmpeg', status: 'failed', error: e.message })); }
-      const ctx = { get moss() { return moss(); }, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
+      const motionIsCurrent = (shot) => {
+        const fresh = s.get(id);
+        return fresh.ratio === p.ratio && JSON.stringify(fresh.plan?.shots.find(x => x.n === shot.n)) === JSON.stringify(shot);
+      };
+      const ctx = { get moss() { return moss(); }, motionIsCurrent, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
       try {
         await produce(ctx, what || 'all', shots);
         const allClips = p.plan.shots.every((x) => p.assets.clips[x.n]?.file);

@@ -164,7 +164,10 @@ export async function produce(ctx, what, shots) {
         const event = { stage: 'generate', item: `clip:${shot.n}` };
         ctx.emit({ ...event, status: 'running', note: 'Remotion' });
         try {
-          p.assets.clips[shot.n] = await (ctx.renderMotion || renderRemotionShot)(ctx, shot);
+          const clip = await (ctx.renderMotion || renderRemotionShot)(ctx, shot);
+          ctx.signal?.throwIfAborted();
+          if (ctx.motionIsCurrent && !ctx.motionIsCurrent(shot)) throw Error('分镜已修改，本次渲染不再使用。');
+          p.assets.clips[shot.n] = clip;
           p.assets.final = null;
           ctx.save(p);
           ctx.emit({ ...event, status: 'done', file: p.assets.clips[shot.n].file });
@@ -182,7 +185,7 @@ export async function produce(ctx, what, shots) {
   }));
   if (what === 'bgm' && p.plan.director?.forbidVideoModel) throw Error('项目已禁用视频模型，不能生成 BGM。');
   if (generateMusic(p, what)) await step(() => makeBgm(ctx));
-  if (want('edit')) await step(() => edit(ctx));
+  if (want('edit') && !(errors.length && list.some(s => route(p, s) === 'remotion'))) await step(() => edit(ctx));
   if (errors.length) throw new Error(`${errors.length} 个步骤出错：${errors[0].message}`.slice(0, 400));
 }
 

@@ -33,6 +33,10 @@ test('normal Make film exports code shots without a media provider or generated 
   previous.stale = true;
   await assert.rejects(produce({ project, store, ffmpeg, emit() {}, renderMotion: async () => { throw Error('render failed'); } }, 'clips', [2]), /render failed/);
   assert.equal(project.assets.clips[2], previous);
+  const oldFinal = project.assets.final;
+  await assert.rejects(produce({ project, store, ffmpeg, emit() {}, motionIsCurrent: () => false, renderMotion: async () => ({ file: 'stale.mp4' }) }, 'all'), /分镜已修改/);
+  assert.equal(project.assets.clips[2], previous);
+  assert.equal(project.assets.final, oldFinal);
 });
 
 test('accepts a decodable shot only at the contracted size, frame count and rate', async t => {
