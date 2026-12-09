@@ -4,22 +4,26 @@ import { createHash, randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
+import { motionAuthorConfig } from './motion-gateway.mjs';
+
 const exec = promisify(execFile);
 const image = 'skillsstudio-motion:1';
 const sizes = { '16:9': [1280, 720], '9:16': [720, 1280], '1:1': [720, 720] };
 const uuid = /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
 
-async function container(name, flags, command, input, signal) {
+async function container(name, flags, command, input, signal, authorEnv) {
   signal?.throwIfAborted();
   const args = ['run', '--rm', '--pull=never', '--name', name, '--init', '-i', '--user', 'node', '--cap-drop=ALL', '--security-opt=no-new-privileges', '--pids-limit=256', '--memory=3g', '--cpus=2', ...flags, image, ...command];
-  const proc = exec('docker', args, { encoding: 'buffer', maxBuffer: 64 << 20, timeout: 300000, signal, windowsHide: true });
+  const proc = exec('docker', args, { env: authorEnv ? { ...process.env, ...authorEnv } : process.env, encoding: 'buffer', maxBuffer: 64 << 20, timeout: 300000, signal, windowsHide: true });
   proc.child.stdin.on('error', () => {});
   proc.child.stdin.end(input);
   try { return (await proc).stdout; }
   catch (err) {
     if (signal?.aborted || err.killed || err.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER') await exec('docker', ['rm', '-f', name], { timeout: 10000 }).catch(() => {});
     signal?.throwIfAborted();
-    throw Error(`Remotion runtime: ${String(err.stderr || err.code).trim().slice(-1000) || 'container failed'} (see runtime/remotion/README.md)`);
+    let detail = String(err.stderr || err.code).trim();
+    for (const [k, v] of Object.entries(authorEnv || {})) if (/TOKEN|API_KEY/.test(k) && v) detail = detail.replaceAll(v, '[redacted]');
+    throw Error(`Remotion runtime: ${detail.slice(-1000) || 'container failed'} (see runtime/remotion/README.md)`);
   }
 }
 
@@ -35,8 +39,7 @@ export async function renderRemotionShot(ctx, shot) {
   const [width, height] = sizes[project.ratio] || sizes['16:9'];
   const frames = Math.round(24 * shot.seconds);
   if (!Number.isInteger(frames) || frames < 1 || frames > 360) throw Error('动画分镜时长须在 15 秒以内。');
-  const key = ['CLAUDE_CODE_OAUTH_TOKEN', 'ANTHROPIC_API_KEY'].find(k => process.env[k]);
-  if (!key) throw Error('动画执行器需要 CLAUDE_CODE_OAUTH_TOKEN 或 ANTHROPIC_API_KEY，不需要视频模型 Key。');
+  const author = await motionAuthorConfig();
   const dir = store.dir(project.id);
   const prefix = 'ss-motion-' + createHash('sha256').update(path.resolve(dir)).digest('hex').slice(0, 24);
   const work = `${prefix}-src:/work`;
@@ -50,8 +53,8 @@ export async function renderRemotionShot(ctx, shot) {
   let repair;
   for (let attempt = 0; attempt < 2; attempt++) {
     const ticket = randomUUID();
-    const invoke = (flags, cmd, data) => container(`${prefix}-${ticket}`, flags, cmd, data, signal);
-    const response = await invoke(['-v', work, '-v', `${prefix}-history:/home/node/.claude`, '-e', key], ['claude', '-p', '--dangerously-skip-permissions', '--strict-mcp-config', '--disable-slash-commands', '--setting-sources', '', '--tools', 'Read,Write,Edit,Glob,Grep', '--output-format', 'json', session || attempt ? '--resume' : '--session-id', id], attempt ? repair : prompt);
+    const invoke = (flags, cmd, data, env) => container(`${prefix}-${ticket}`, flags, cmd, data, signal, env);
+    const response = await invoke(['-v', work, '-v', `${prefix}-history:/home/node/.claude`, ...author.flags], [...author.command, '-p', '--dangerously-skip-permissions', '--strict-mcp-config', '--disable-slash-commands', '--setting-sources', '', '--tools', 'Read,Write,Edit,Glob,Grep', '--output-format', 'json', session || attempt ? '--resume' : '--session-id', id], attempt ? repair : prompt, author.env);
     const result = JSON.parse(response);
     if (result.is_error || result.session_id !== id) throw Error('Claude 没有完成当前动画会话。');
     if (!session && !attempt) await fs.writeFile(sessionFile, JSON.stringify({ id }), { flag: 'wx' });
