@@ -65,6 +65,30 @@ async function scenario() {
   check($('.bpinput input').value === 'draft B', 'lost draft B');
   chats.get('B')(); await settle();
   check(!$('.bpfoot button').disabled, 'B stayed busy after completion');
+
+  const plans = new Map();
+  S.api['lab:plan'] = id => new Promise(resolve => plans.set(id, resolve));
+  S.api['lab:recommend'] = async id => ({ items: [{ id, tags: [], title: `skill ${id}` }] });
+  S.api['lab:insights'] = async id => ({ director: { text: `tip ${id}` } });
+  projects.forEach(p => { p.assets = {}; });
+  for (const [n, id] of [[1, 'A'], [2, 'B']]) {
+    await version(n);
+    check(!$('.stagepanel'), `${id} inherited another project's open station`);
+    await click($('.pipe .node'));
+    check($('.stagepanel').textContent.includes(`skill ${id}`), `wrong recommendations in ${id}`);
+    check($('.stagepanel').textContent.includes(`tip ${id}`), `wrong insights in ${id}`);
+    await click($('[aria-label="Redo this station"]'));
+    check(plans.has(id), `plan ${id} did not start`);
+  }
+  plans.get('A')(); await settle(); await window.renderLab(S);
+  check($('[aria-label="Redo this station"]').disabled, 'A plan completion cleared B station');
+  plans.get('B')(); await settle();
+
+  let finishFork;
+  S.api['lab:fork'] = () => new Promise(resolve => { finishFork = resolve; });
+  await click($('[aria-label="Branch"]')); await version(1);
+  finishFork({ id: 'late branch' }); await settle();
+  check($('.bigbrief').value === 'A', 'a late fork navigated away from A');
 }
 
 if (process.versions.electron) {
