@@ -4,6 +4,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
+import { motionSkillInvocation } from './motion-skills.mjs';
 import { motionAuthorConfig } from './motion-gateway.mjs';
 
 const exec = promisify(execFile);
@@ -54,7 +55,8 @@ export async function renderRemotionShot(ctx, shot) {
   for (let attempt = 0; attempt < 2; attempt++) {
     const ticket = randomUUID();
     const invoke = (flags, cmd, data, env) => container(`${prefix}-${ticket}`, flags, cmd, data, signal, env);
-    const response = await invoke(['-v', work, '-v', `${prefix}-history:/home/node/.claude`, ...author.flags], [...author.command, '-p', '--dangerously-skip-permissions', '--strict-mcp-config', '--disable-slash-commands', '--setting-sources', '', '--tools', 'Read,Write,Edit,Glob,Grep', '--output-format', 'json', session || attempt ? '--resume' : '--session-id', id], attempt ? repair : prompt, author.env);
+    const job = motionSkillInvocation(ctx.motionSkills?.(), [...author.command, '-p', '--dangerously-skip-permissions', '--strict-mcp-config', '--setting-sources', '', '--output-format', 'json', session || attempt ? '--resume' : '--session-id', id], attempt ? repair : prompt);
+    const response = await invoke(['-v', work, '-v', `${prefix}-history:/home/node/.claude`, ...author.flags], job.command, job.input, author.env);
     const result = JSON.parse(response);
     if (result.is_error || result.session_id !== id) throw Error('Claude 没有完成当前动画会话。');
     if (!session && !attempt) await fs.writeFile(sessionFile, JSON.stringify({ id }), { flag: 'wx' });

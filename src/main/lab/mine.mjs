@@ -108,7 +108,7 @@ export function mineEntries(root) {
     const fm = frontmatter(md);
     const l = readLabels(dir);
     out.push({
-      id: `mine-${name}`, pack: 'mine', name, path: `mine:${name}`, description: String(fm.description || '').slice(0, 600),
+      id: `mine-${name}`, pack: 'mine', name, target: fm['target-agent'], path: `mine:${name}`, description: String(fm.description || '').slice(0, 600),
       title: l?.title || titleFrom(fm, md, name), blurb: l?.blurb || String(fm.description || '').slice(0, 80),
       labels: l?.labels || guessLabels(`${name} ${md}`), level: l?.level || '入门', installable: true,
       classified: l?.by || 'none', preview: null,

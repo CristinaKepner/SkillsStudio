@@ -1,3 +1,4 @@
+import { skillTarget } from './motion-skills.mjs';
 import { randomUUID } from 'node:crypto';
 // Planning stations of the Lab: director → shots → camera → lighting → sound.
 // One call drafts the whole plan from the brief and the recipe (videos + skills the user picked);
@@ -31,6 +32,7 @@ const ROLE_HINT = {
 
 /** Text describing one recipe item for the planner: skill text or a reverse card digest. */
 export function ingredientText(ing, resources) {
+  if (skillTarget(ing) === 'remotion') return `动画 agent 可用技能：${ing.title || ing.id}（需要此能力时规划 Remotion 分镜，由动画 agent 执行）。`;
   const base = ing.abs || (ing.path ? path.join(resources, ing.path) : null);
   let out = `### [${ing.id}] ${ing.title}（借：${ing.role} — ${ROLE_HINT[ing.role] || 'use what fits'}）\n`;
   if (ing.note) out += `用户说明：${ing.note}\n`;
@@ -63,7 +65,7 @@ export function skillMenu(catalog, brief, limit = 5) {
   };
   const lines = [];
   for (const st of PLAN_STAGES) {
-    const pick = catalog.skills.filter((s) => s.labels?.stage?.includes(st)).map((s) => [score(s), s]).sort((a, b) => b[0] - a[0]).slice(0, limit).map(([, s]) => s);
+    const pick = catalog.skills.filter((s) => skillTarget(s) === 'director' && s.labels?.stage?.includes(st)).map((s) => [score(s), s]).sort((a, b) => b[0] - a[0]).slice(0, limit).map(([, s]) => s);
     if (pick.length) lines.push(`${STAGE_ZH[st]}：${pick.map((s) => `[${s.id}] ${s.title || s.name}——${s.blurb || String(s.description).slice(0, 60)}`).join('；')}`);
   }
   return lines.join('\n');

@@ -1,6 +1,7 @@
 // IPC surface of the Lab. Registered from main.mjs with the app's shared services.
 import fs from 'node:fs';
 import path from 'node:path';
+import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
 import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter } from './plan.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
@@ -88,9 +89,11 @@ export function registerLab(svc) {
 
   // Recipe items that are the user's own videos carry their reverse card from the candidate folder.
   function materialize(p) {
+    const entries = catalog().skills;
     return {
       ...p,
       ingredients: (p.ingredients || []).map((i) => {
+        i = { ...i, target: skillTarget(entries.find(s => s.id === i.id) || i) };
         if (String(i.path || '').startsWith('mine:') && svc.mineRoot) return { ...i, abs: path.join(svc.mineRoot(), i.path.slice(5)) };
         if (i.candId) {
           try { return { ...i, _card: JSON.parse(fs.readFileSync(path.join(svc.candStore().candDir(i.candId), 'card.json'), 'utf8')) }; } catch { return { ...i, analysis: '（这条视频还在逆向中）' }; }
@@ -189,7 +192,7 @@ export function registerLab(svc) {
     if (!s) throw new Error('库里没有这个技能：' + id);
     if ((p.ingredients || []).some((x) => x.id === s.id)) return null;
     const guess = s.pack === 'references' ? '结构' : s.labels?.craft?.includes('运镜') ? '运镜' : s.labels?.craft?.includes('光效') ? '光效' : s.labels?.craft?.includes('声音') ? '声音' : s.labels?.craft?.includes('转场') ? '转场' : '风格';
-    p.ingredients.push({ id: s.id, kind: s.pack === 'references' ? 'video' : 'skill', path: s.path, title: s.title || s.name, role: ROLES.includes(role) ? role : guess, note: note || '', preview: s.preview || null });
+    p.ingredients.push({ id: s.id, target: skillTarget(s), kind: s.pack === 'references' ? 'video' : 'skill', path: s.path, title: s.title || s.name, role: ROLES.includes(role) ? role : guess, note: note || '', preview: s.preview || null });
     return s;
   }
 
@@ -695,7 +698,8 @@ export function registerLab(svc) {
         const fresh = s.get(id);
         return fresh.ratio === p.ratio && JSON.stringify(fresh.plan?.shots.find(x => x.n === shot.n)) === JSON.stringify(shot);
       };
-      const ctx = { get moss() { return moss(); }, motionIsCurrent, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
+      const motionSkills = () => motionSkillFiles(s.get(id).ingredients, catalog(), svc.resources, svc.mineRoot?.());
+      const ctx = { get moss() { return moss(); }, motionSkills, motionIsCurrent, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
       try {
         await produce(ctx, what || 'all', shots);
         const allClips = p.plan.shots.every((x) => p.assets.clips[x.n]?.file);
