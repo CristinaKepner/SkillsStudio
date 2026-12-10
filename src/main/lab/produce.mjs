@@ -193,6 +193,10 @@ export async function produce(ctx, what, shots) {
           ctx.save(p);
           ctx.emit({ ...event, status: 'done', file: clip.file });
         } catch (err) {
+          if (p.assets.clips[shot.n]?.file && !ctx.signal?.aborted && (!ctx.motionIsCurrent || ctx.motionIsCurrent(shot))) {
+            p.assets.clips[shot.n].overlayError = { spec: structuredClone(shot.overlay), message: err.message };
+            ctx.save(p);
+          }
           ctx.emit({ ...event, status: 'failed', error: err.message });
           throw err;
         }

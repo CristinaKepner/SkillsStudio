@@ -377,6 +377,23 @@ body.simple #view:has(.lab2) { padding: 18px 32px 140px; }
 .shotpanel .f { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); }
 .shotpanel .f .ico { margin-top: 9px; }
 .shotpanel textarea { flex: 1; font-size: 13px; border-radius: 10px; padding: 6px 10px; resize: vertical; }
+.shotpanel .base-details > summary { display: flex; align-items: center; gap: 7px; padding: 7px 2px; font-size: 13px; cursor: pointer; }
+.shotpanel .base-details[open] { display: flex; flex-direction: column; gap: 6px; }
+.overlay-editor { margin: 8px 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
+.overlay-editor fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.overlay-editor legend { display: flex; align-items: center; gap: 7px; padding: 0 0 8px; font-size: 13px; font-weight: 600; }
+.overlay-editor p { margin: 0; font-size: 12px; line-height: 1.5; }
+.overlay-editor label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text2); min-width: 0; }
+.overlay-editor textarea, .overlay-editor input, .overlay-editor select { width: 100%; min-width: 0; box-sizing: border-box; font-size: 13px; border-radius: 8px; }
+.overlay-editor .overlay-grid { display: grid; grid-template-columns: minmax(100px, 1.4fr) repeat(2, minmax(70px, 1fr)); gap: 8px; }
+.overlay-editor .row { flex-wrap: wrap; }
+.overlay-status { font-size: 11px; font-weight: 500; border-radius: 9px; padding: 2px 7px; background: var(--panel); }
+.overlay-status.done, .overlay-badge.done { color: var(--ok); }
+.overlay-status.running, .overlay-badge.running { color: var(--info); }
+.overlay-status.failed, .overlay-error, .overlay-badge.failed { color: var(--err); }
+.overlay-status.pending, .overlay-status.draft, .overlay-badge.pending, .overlay-badge.draft { color: var(--text2); }
+.overlay-add { align-self: flex-start; margin: 8px 0; }
+.overlay-compare { justify-content: center; }
 .filmcard { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
 .filmcard .player { flex: 2 1 520px; aspect-ratio: 16 / 9; max-height: 400px; border-radius: 18px; overflow: hidden; background: #161616; }
 .filmcard .player video { width: 100%; height: 100%; background: #000; }

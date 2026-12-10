@@ -37,7 +37,7 @@ export async function verifyMotionClip(ffmpeg, file, width, height, frames, sign
 }
 
 export async function compositeMotionOverlay(ctx, shot, clip) {
-  const base = clip.base || clip;
+  const { overlayError, ...base } = clip.base || clip;
   const { store, project, signal, ffmpeg } = ctx;
   const input = store.abs(base.file);
   const info = await probe(ffmpeg, input);

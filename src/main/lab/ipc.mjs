@@ -185,7 +185,10 @@ export function registerLab(svc) {
     }
     if (!('overlay' in fields) && sh.overlay && seconds !== sh.seconds) parseOverlay(sh.overlay, seconds);
     for (const [k, v] of Object.entries(fields || {})) if (allowed.includes(k)) sh[k] = k === 'seconds' ? Math.max(1, Math.min(15, Number(v) || sh.seconds)) : v;
-    if (fields?.source) Object.assign(sh, clampSource(sh, p.footage));
+    if (fields?.source) {
+      Object.assign(sh, clampSource(sh, p.footage));
+      if (sh.overlay) parseOverlay(sh.overlay, sh.seconds);
+    }
     // Anything visual or audible changed: this shot's media must be remade.
     if (Object.keys(fields || {}).some((k) => ['what', 'shot_size', 'camera', 'lighting', 'characters', 'setting', 'state', 'source'].includes(k))) delete p.assets.keyframes[n];
     if (Object.keys(fields || {}).some((k) => allowed.includes(k) && !['music_cue', 'transition', 'overlay'].includes(k))) {
