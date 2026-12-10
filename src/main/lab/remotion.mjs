@@ -6,6 +6,9 @@ import { promisify } from 'node:util';
 
 import { motionSkillInvocation } from './motion-skills.mjs';
 import { motionAuthorConfig } from './motion-gateway.mjs';
+import { probe } from './footage.mjs';
+
+export const overlayPending = (shot, clip) => !!shot.overlay && (clip?.overlay?.brief !== shot.overlay || clip.stale);
 
 const exec = promisify(execFile);
 const image = 'skillsstudio-motion:1';
@@ -34,10 +37,34 @@ export async function verifyMotionClip(ffmpeg, file, width, height, frames, sign
   if (!stdout.includes(`#dimensions 0: ${width}x${height}\n`) || !stdout.includes('#tb 0: 1/24\n') || stdout.split('\n').filter(l => /^0,/.test(l)).length !== frames) throw Error('动画成品的尺寸、帧率或帧数不符。');
 }
 
-export async function renderRemotionShot(ctx, shot) {
+export async function compositeMotionOverlay(ctx, shot, clip) {
+  const base = clip.base || clip;
+  const { store, project, signal, ffmpeg } = ctx;
+  const input = store.abs(base.file);
+  const info = await probe(ffmpeg, input);
+  const layer = await (ctx.renderMotion || renderRemotionShot)(ctx, shot, { width: info.w, height: info.h });
+  const rel = store.rel(project.id, 'clips', `overlay-${randomUUID()}.mp4`);
+  const output = store.abs(rel);
+  await fs.mkdir(path.dirname(output), { recursive: true });
+  try {
+    await exec(ffmpeg, ['-v', 'error', '-n', '-i', input, '-i', store.abs(layer.file),
+      '-filter_complex', '[0:v]setpts=PTS-STARTPTS[base];[1:v]setpts=PTS-STARTPTS[layer];[base][layer]overlay=0:0:eof_action=pass:repeatlast=0:format=auto,format=yuv420p[v]',
+      '-map', '[v]', '-map', '0:a?', '-t', String(shot.seconds), '-r', '24',
+      '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-c:a', 'copy', '-movflags', '+faststart', output],
+    { signal, timeout: 120000, maxBuffer: 4 << 20, windowsHide: true });
+    await verifyMotionClip(ffmpeg, output, info.w, info.h, Math.round(24 * shot.seconds), signal);
+    return { ...base, file: rel, base, overlay: { brief: shot.overlay, ...layer }, stale: false };
+  } catch (err) {
+    await fs.rm(output, { force: true });
+    throw err;
+  }
+}
+
+export async function renderRemotionShot(ctx, shot, layer = null) {
   const { store, project, signal } = ctx;
-  if (!uuid.test(shot.motionId)) throw Error('分镜缺少有效的动画 ID，请重新规划分镜。');
-  const [width, height] = sizes[project.ratio] || sizes['16:9'];
+  const motionId = layer ? shot.overlayId : shot.motionId;
+  if (!uuid.test(motionId)) throw Error('分镜缺少有效的动画 ID，请重新规划分镜。');
+  const [width, height] = layer ? [layer.width, layer.height] : sizes[project.ratio] || sizes['16:9'];
   const frames = Math.round(24 * shot.seconds);
   if (!Number.isInteger(frames) || frames < 1 || frames > 360) throw Error('动画分镜时长须在 15 秒以内。');
   const author = await motionAuthorConfig();
@@ -48,9 +75,10 @@ export async function renderRemotionShot(ctx, shot) {
   const session = await fs.readFile(sessionFile, 'utf8').then(JSON.parse).catch(e => { if (e.code !== 'ENOENT') throw e; return null; });
   if (session && !uuid.test(session.id)) throw Error('动画 session ID 无效。');
   const id = session?.id || randomUUID();
-  const entry = `shots/${shot.motionId}/Scene.tsx`;
+  const entry = `shots/${motionId}/Scene.tsx`;
   const spec = { entry, width, height, fps: 24, frames, brief: project.brief, director: project.plan.director, storyboard: project.plan.shots.map(s => ({ n: s.n, what: s.what })), currentShot: shot };
-  const prompt = `Create or revise this silent Remotion shot in /work. Write a default-export React component to ${entry}. Use installed React and Remotion; share reusable components in /work/shared. Use frame-driven animation. The host registers and renders the composition. Do not edit other shots. Job:\n${JSON.stringify(spec)}`;
+  const task = layer ? `Create or revise a silent transparent foreground overlay. Animate only this overlay brief: ${shot.overlay}. Keep the canvas transparent outside the requested graphics. Do not draw a full-frame background or recreate the base shot. The host composites your alpha layer over the existing video with FFmpeg and preserves its audio. Times are relative to this shot.` : 'Create or revise this silent Remotion base shot. Do not include currentShot.overlay graphics; the host renders that foreground separately';
+  const prompt = `${task} in /work. Write a default-export React component to ${entry}. Use installed React and Remotion; share reusable components in /work/shared. Use frame-driven animation. The host registers and renders the composition. Do not edit other shots. Job:\n${JSON.stringify(spec)}`;
   let repair;
   for (let attempt = 0; attempt < 2; attempt++) {
     const ticket = randomUUID();
@@ -64,13 +92,18 @@ export async function renderRemotionShot(ctx, shot) {
     const dst = store.abs(rel);
     await fs.mkdir(dst, { recursive: true });
     try {
-      const sources = await invoke(['--network=none', '-v', work + ':ro'], ['tar', '-cf', '-', `shots/${shot.motionId}`, 'shared']);
+      const sources = await invoke(['--network=none', '-v', work + ':ro'], ['tar', '-cf', '-', `shots/${motionId}`, 'shared']);
       await fs.writeFile(path.join(dst, 'source.tar'), sources);
-      const video = await invoke(['--network=none', '--shm-size=512m'], ['node', '/opt/motion/render.cjs', shot.motionId, String(width), String(height), String(frames)], sources);
-      const file = path.join(dst, 'clip.mp4');
+      const video = await invoke(['--network=none', '--shm-size=512m'], ['node', '/opt/motion/render.cjs', motionId, String(width), String(height), String(frames), ...(layer ? ['overlay'] : [])], sources);
+      const name = layer ? 'overlay.mov' : 'clip.mp4';
+      const file = path.join(dst, name);
       await fs.writeFile(file, video);
       await verifyMotionClip(ctx.ffmpeg, file, width, height, frames, signal);
-      return { status: 'done', kind: 'remotion', file: rel + '/clip.mp4', source: rel + '/source.tar' };
+      if (layer) {
+        try { await exec(ctx.ffmpeg, ['-v', 'error', '-i', file, '-vf', 'alphaextract', '-frames:v', '1', '-f', 'null', '-'], { signal, timeout: 10000 }); }
+        catch { throw Error('叠加动画缺少透明通道，请重建 Remotion runtime 镜像并检查动画背景。'); }
+      }
+      return { status: 'done', kind: layer ? 'remotion-overlay' : 'remotion', file: rel + '/' + name, source: rel + '/source.tar' };
     } catch (e) {
       await fs.rm(dst, { recursive: true, force: true });
       if (attempt || signal?.aborted) throw e;

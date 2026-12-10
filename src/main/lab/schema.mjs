@@ -10,6 +10,7 @@ export const PLAN_STAGES = ['director', 'cast', 'shots', 'camera', 'lighting', '
 
 const SHOT = obj({
   executor: { type: 'string', enum: ['video', 'remotion'], description: 'For generated pictures: video model or silent programmatic animation. Ignored for existing footage.' },
+  overlay: str('Remotion animation to overlay on this shot while preserving its base picture and audio. Describe text, graphics, placement and timing within the shot; "" for none. Independent of executor.'),
   n: { type: 'integer' },
   act: str('Which act of the director plan this shot belongs to.'),
   seconds: num('Planned length on the timeline, 2–15.'),
@@ -79,7 +80,7 @@ export const AGENT_SCHEMA = obj({
     stage: str('for replan: director|cast|shots|camera|lighting|sound; else ""'),
     instruction: str('for replan: what to change; else ""'),
     n: { type: 'integer', description: 'shot number for set_shot/remove_shot, else 0' },
-    fields: str('for set_shot: JSON object text with any of what, shot_size, camera, lighting, dialogue, sfx, music_cue, seconds, transition; for set_brief: JSON with brief/duration/ratio; for add_skill: JSON {"id":"<catalog id>","role":"…"}; else ""'),
+    fields: str('for set_shot: JSON object text with any of what, shot_size, camera, lighting, dialogue, sfx, music_cue, seconds, transition, overlay (animation brief, empty string removes it); for set_brief: JSON with brief/duration/ratio; for add_skill: JSON {"id":"<catalog id>","role":"…"}; else ""'),
   })),
   search: arr({ type: 'string' }, '0–3 web search queries when the answer needs facts, real references, trends or anything current you are not sure of; empty otherwise'),
   proposals: arr(obj({ what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'all'] }, shots: arr({ type: 'integer' }), label: str('button text, e.g. "先出 12 张关键帧"') })),

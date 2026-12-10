@@ -1,6 +1,7 @@
 // IPC surface of the Lab. Registered from main.mjs with the app's shared services.
 import fs from 'node:fs';
 import path from 'node:path';
+import { randomUUID } from 'node:crypto';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
 import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter } from './plan.mjs';
@@ -168,15 +169,24 @@ export function registerLab(svc) {
   function setShot(p, n, fields) {
     const sh = p.plan?.shots.find((x) => x.n === n);
     if (!sh) return false;
-    const allowed = ['act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'skills', 'story', 'state', 'source'];
+    const allowed = ['act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'skills', 'story', 'state', 'source', 'overlay'];
     // Names models tend to use for the picture field.
     const ALIAS = { description: 'what', picture: 'what', action: 'what', 画面: 'what', light: 'lighting', sound: 'sfx', duration: 'seconds' };
     fields = Object.fromEntries(Object.entries(fields || {}).map(([k, v]) => [ALIAS[k] || k, v]));
+    if ('overlay' in fields) {
+      if (typeof fields.overlay !== 'string' || fields.overlay.length > 4000) throw Error('叠加动画需求须为 4000 字以内的文字。');
+      fields.overlay = fields.overlay.trim();
+      if (fields.overlay !== (sh.overlay || '')) {
+        if (p.assets.clips[n]?.base) p.assets.clips[n] = p.assets.clips[n].base;
+        if (!sh.overlayId) sh.overlayId = randomUUID();
+        p.assets.final = null;
+      }
+    }
     for (const [k, v] of Object.entries(fields || {})) if (allowed.includes(k)) sh[k] = k === 'seconds' ? Math.max(1, Math.min(15, Number(v) || sh.seconds)) : v;
     if (fields?.source) Object.assign(sh, clampSource(sh, p.footage));
     // Anything visual or audible changed: this shot's media must be remade.
     if (Object.keys(fields || {}).some((k) => ['what', 'shot_size', 'camera', 'lighting', 'characters', 'setting', 'state', 'source'].includes(k))) delete p.assets.keyframes[n];
-    if (Object.keys(fields || {}).some((k) => k !== 'music_cue' && k !== 'transition')) {
+    if (Object.keys(fields || {}).some((k) => allowed.includes(k) && !['music_cue', 'transition', 'overlay'].includes(k))) {
       if (p.assets.clips[n]?.kind === 'remotion' && !sh.source?.footage) p.assets.clips[n].stale = true;
       else delete p.assets.clips[n];
     }
@@ -679,9 +689,12 @@ export function registerLab(svc) {
         for (const sh of fresh.plan?.shots || []) {
           const was = p.plan.shots.find((o) => o.n === sh.n);
           if (was && JSON.stringify({ ...was, music_cue: 0, transition: 0 }) !== JSON.stringify({ ...sh, music_cue: 0, transition: 0 })) {
-            if (acceptedClips[sh.n]?.kind === 'remotion' && acceptedClips[sh.n].stale) fresh.assets.clips[sh.n] = acceptedClips[sh.n];
+            const baseFields = x => JSON.stringify({ ...x, music_cue: 0, transition: 0, overlay: '', overlayId: '' });
+            const overlayOnly = baseFields(was) === baseFields(sh);
+            if (acceptedClips[sh.n] && (overlayOnly || (acceptedClips[sh.n].kind === 'remotion' && acceptedClips[sh.n].stale))) fresh.assets.clips[sh.n] = acceptedClips[sh.n];
             else delete fresh.assets.clips[sh.n];
-            delete fresh.assets.keyframes[sh.n];
+            if (!overlayOnly) delete fresh.assets.keyframes[sh.n];
+            fresh.assets.final = null;
           }
         }
         fresh.usage = x.usage;

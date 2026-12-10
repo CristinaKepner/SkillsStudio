@@ -4,7 +4,8 @@ const { bundle } = require('@remotion/bundler');
 const { renderMedia, selectComposition } = require('@remotion/renderer');
 
 async function main() {
-  const [shot, w, h, frames] = process.argv.slice(2);
+  const [shot, w, h, frames, mode] = process.argv.slice(2);
+  const overlay = mode === 'overlay';
   if (!/^[\da-f-]{36}$/.test(shot)) throw Error('Invalid shot id');
   const dir = await fs.mkdtemp('/tmp/scene-');
   const unpack = spawnSync('tar', ['-xf', '-', '-C', dir], { stdio: ['inherit', 'ignore', 'inherit'] });
@@ -13,8 +14,10 @@ async function main() {
   const serveUrl = await bundle({ entryPoint: `${dir}/index.jsx`, rootDir: dir });
   const options = { serveUrl, browserExecutable: '/usr/bin/chromium', logLevel: 'error' };
   const composition = await selectComposition({ ...options, id: 'Shot' });
-  await renderMedia({ ...options, composition, codec: 'h264', outputLocation: `${dir}/clip.mp4`, concurrency: 2 });
-  process.stdout.write(await fs.readFile(`${dir}/clip.mp4`));
+  const outputLocation = `${dir}/clip.${overlay ? 'mov' : 'mp4'}`;
+  await renderMedia({ ...options, composition, outputLocation, concurrency: 2,
+    ...(overlay ? { codec: 'prores', proResProfile: '4444', pixelFormat: 'yuva444p10le', imageFormat: 'png' } : { codec: 'h264' }) });
+  process.stdout.write(await fs.readFile(outputLocation));
 }
 // Stdout is a binary transport, not a log stream.
 console.log = console.error;

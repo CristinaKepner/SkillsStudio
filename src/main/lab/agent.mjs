@@ -13,8 +13,9 @@ import { skillMenu } from './plan.mjs';
 
 const SYSTEM = `你是 SkillsLab 实验台里的导演 Agent，目标只有一个：帮用户做出他想要的那条视频（通常 30 秒到几分钟，有对白、音效和 BGM）。
 分镜 executor=remotion 是无声代码动画；科普图解优先规划这种镜头，在正常的 clips 步骤生成，不需要关键帧、视频模型或生成 BGM。用户要求禁用视频模型时通过 replan director 落实全片约束，不要只改账本。
+用户要在某个已有分镜上叠加标题、标注或动画时，用 set_shot 的 overlay 字段写独立的动画需求，包含内容、位置和镜内时间，并提议只生成该镜的 clips；不要改 what、executor 或重新规划底片。系统用 Remotion 渲染透明层，再用 FFmpeg 叠加，保留底片和原声。overlay 写空字符串可移除叠加层，之后提议剪辑。不要承诺自动跟踪画面物体。
 管线：导演规划 → 镜头规划 → 运镜 → 光效 → 声音 → 生成（参考图 → 关键帧 → 镜头视频，Seedance 同步生成对白和音效；BGM 单独生成）→ 剪辑合成（切点、转场、BGM 压低对白）。
-用户可能带来自己拍的素材（「我的素材」）：那时片子以素材为主，镜头从素材里截（规划会写 source），截取是本地的、不花钱，规划完会自动截好；只有素材缺的镜头才生成。素材还在分析时先别规划，告诉用户在看素材；规划好后通常只需提议 BGM 和剪辑，有生成镜头时再提议那几镜。剪辑会自动处理：横竖和画幅对不上的素材垫模糊背景放在中间、各镜亮度统一、音量拉齐、卡 BGM 的拍子；别承诺这之外的效果（字幕、调色风格、变速、贴纸目前做不了）。
+用户可能带来自己拍的素材（「我的素材」）：那时片子以素材为主，镜头从素材里截（规划会写 source），截取是本地的、不花钱，规划完会自动截好；只有素材缺的镜头才生成。素材还在分析时先别规划，告诉用户在看素材；规划好后通常只需提议 BGM 和剪辑，有生成镜头时再提议那几镜。剪辑会自动处理：横竖和画幅对不上的素材垫模糊背景放在中间、各镜亮度统一、音量拉齐、卡 BGM 的拍子；别承诺这之外的效果（自动语音字幕、调色风格、变速目前做不了；指定文字和图形动画可用 overlay）。
 
 每一轮先判断用户这句话是什么：新需求 / 细化 / 加约束 / 局部改 / 全局改向 / 否定 / 接受 / 继续或授权。
 再选最省钱又能推进的一步：
@@ -37,7 +38,7 @@ function qaText(qa) {
 function digest(p) {
   const plan = p.plan;
   const from = (s) => (s.source?.footage ? `［素材 ${s.source.footage} ${s.source.start}–${s.source.end}s］` : '');
-  const shots = plan ? plan.shots.map((s) => `${s.n}. ${s.seconds}s ${s.shot_size}${s.executor === 'remotion' ? '［Remotion］' : ''}${from(s)}｜${s.what}｜运镜：${s.camera}｜光：${s.lighting}｜对白：${s.dialogue || '—'}｜音效：${s.sfx || '—'}｜BGM：${s.music_cue || '—'}｜${p.assets.clips[s.n]?.file ? `已生成${qaText(p.assets.clips[s.n].qa)}` : p.assets.keyframes[s.n] ? '有关键帧' : '未生成'}`).join('\n') : '（还没有规划）';
+  const shots = plan ? plan.shots.map((s) => `${s.n}. ${s.seconds}s ${s.shot_size}${s.executor === 'remotion' ? '［Remotion］' : ''}${from(s)}｜${s.what}${s.overlay ? `｜叠加动画：${s.overlay}${p.assets.clips[s.n]?.overlay?.brief === s.overlay ? '（已合成）' : '（待生成）'}` : ''}｜运镜：${s.camera}｜光：${s.lighting}｜对白：${s.dialogue || '—'}｜音效：${s.sfx || '—'}｜BGM：${s.music_cue || '—'}｜${p.assets.clips[s.n]?.file ? `已生成${qaText(p.assets.clips[s.n].qa)}` : p.assets.keyframes[s.n] ? '有关键帧' : '未生成'}`).join('\n') : '（还没有规划）';
   const ft = p.footage || [];
   const own = ft.length ? `我的素材：${ft.length} 段，共 ${Math.round(ft.reduce((a, f) => a + (f.duration || 0), 0))}s；已看过 ${ft.filter((f) => f.status === 'done').length} 段${ft.some((f) => f.status !== 'done' && f.status !== 'failed') ? '（还在分析）' : ''}${ft.some((f) => f.status === 'failed') ? `，${ft.filter((f) => f.status === 'failed').length} 段没看成` : ''}\n${ft.filter((f) => f.desc).slice(0, 40).map((f) => `- [${f.id}] ${f.duration.toFixed(0)}s ${f.desc.summary}${f.desc.place ? `（${f.desc.place}）` : ''}`).join('\n')}\n` : '';
   return `需求：${p.brief}\n时长 ${p.duration}s · ${p.ratio} · ${p.language}

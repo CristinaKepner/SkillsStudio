@@ -2,7 +2,7 @@
 // BGM bed → edit. Every file is written under the project folder and recorded by its
 // workspace-relative path, so a fork reuses what it did not change.
 import fs from 'node:fs';
-import { renderRemotionShot } from './remotion.mjs';
+import { renderRemotionShot, compositeMotionOverlay, overlayPending } from './remotion.mjs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -122,7 +122,7 @@ export function estimate(project, what, shots, prices = {}) {
   if (want('clips')) videoSeconds += list.filter((s) => !project.assets.clips[s.n]?.file).reduce((a, s) => a + clipSeconds(s.seconds), 0);
   if (generateMusic(project, what) && !project.assets.bgm?.file) videoSeconds += bgmParts(totalSeconds(plan)).reduce((a, b) => a + b, 0);
   const cost = prices.priceImage || prices.priceVideoSecond ? Math.round((images * (prices.priceImage || 0) + videoSeconds * (prices.priceVideoSecond || 0)) * 100) / 100 : null;
-  const motionShots = want('clips') ? plan.shots.filter(s => (!shots?.length || shots.includes(s.n)) && route(project, s) === 'remotion' && (!project.assets.clips[s.n]?.file || project.assets.clips[s.n].stale)).length : 0;
+  const motionShots = want('clips') ? plan.shots.filter(s => (!shots?.length || shots.includes(s.n)) && ((route(project, s) === 'remotion' && (!project.assets.clips[s.n]?.file || project.assets.clips[s.n].stale)) || overlayPending(s, project.assets.clips[s.n]))).length : 0;
   return { images, videoSeconds, cost, ...(motionShots ? { motionShots } : {}) };
 }
 
@@ -171,6 +171,26 @@ export async function produce(ctx, what, shots) {
           p.assets.final = null;
           ctx.save(p);
           ctx.emit({ ...event, status: 'done', file: p.assets.clips[shot.n].file });
+        } catch (err) {
+          ctx.emit({ ...event, status: 'failed', error: err.message });
+          throw err;
+        }
+      });
+    }
+    for (const shot of list.filter(s => overlayPending(s, p.assets.clips[s.n]))) {
+      await step(async () => {
+        const event = { stage: 'generate', item: `clip:${shot.n}` };
+        ctx.emit({ ...event, status: 'running', note: 'Remotion overlay + FFmpeg' });
+        try {
+          const base = p.assets.clips[shot.n];
+          if (!base?.file || base.stale) throw Error(`第 ${shot.n} 镜需要先生成有效底片。`);
+          const clip = await compositeMotionOverlay(ctx, shot, base);
+          ctx.signal?.throwIfAborted();
+          if (ctx.motionIsCurrent && !ctx.motionIsCurrent(shot)) throw Error('分镜已修改，本次叠加不再使用。');
+          p.assets.clips[shot.n] = clip;
+          p.assets.final = null;
+          ctx.save(p);
+          ctx.emit({ ...event, status: 'done', file: clip.file });
         } catch (err) {
           ctx.emit({ ...event, status: 'failed', error: err.message });
           throw err;
@@ -405,6 +425,8 @@ export async function edit(ctx) {
 async function editInner(ctx) {
   const { project: p, store } = ctx;
   const ff = ctx.ffmpeg;
+  const pending = p.plan.shots.filter(s => overlayPending(s, p.assets.clips[s.n]));
+  if (pending.length) throw Error(`第 ${pending.map(s => s.n).join('、')} 镜的叠加动画尚未完成，请先生成这些镜头。`);
   const shots = p.plan.shots.filter((s) => p.assets.clips[s.n]?.file);
   if (!shots.length) throw new Error('还没有生成好的镜头。');
   ctx.emit({ stage: 'edit', status: 'running' });

@@ -77,6 +77,7 @@ function readJson(f) {
 
 const SYSTEM = `你是一位 AI 视频导演兼制片，为生成式视频（Seedance 2.5 这类能同步生成对白、音效和环境声的模型）做完整的制作规划。
 科普示意图、动态图解、排版动画或需要精确连续变化的镜头优先用 executor=remotion。它用代码画无声画面，可写标签，不产生配音。写实或需要对白的镜头用 video。用户要求不用视频模型时 director.forbidVideoModel=true，所有非素材镜头用 remotion。
+在原视频、素材或整镜动画上加标题、标注、图形动画时，单独写 shots[].overlay，说明内容、位置和镜内时间；不需要叠加时写空字符串。overlay 只生成透明前景并本地合成，executor 仍决定底片来源，不要把叠加要求写进 what 或改成整镜 remotion。
 规划要能直接拿去生成：每一镜只做一件事，画面写可观察的东西，不写抽象形容词；运镜一镜一种主运镜；光效与相邻镜头保持连续；对白短到能在这一镜说完；BGM 单独生成，镜头里的声音只写对白、音效和环境声。
 字段各管各的：风格锚点只写在 director.style_anchor（生成时会自动拼进每一镜），shots[].what 只写这一镜的主体、动作和场景，不要重复画幅、镜头型号、胶片颗粒这类风格描述；运镜只写在 camera，光只写在 lighting。
 镜头语言要有设计：景别和运镜随情绪曲线变化（建立 → 推进 → 高潮 → 收束），除非配方或需求明确要求，不要整片都用固定机位；转场按段落和节奏选（切、溶、匹配剪辑、甩镜）。
@@ -116,7 +117,10 @@ async function ask(client, model, system, user, schema, { signal, onProgress } =
 }
 
 function normalizeShots(shots, footage, forbidVideoModel) {
-  return (shots || []).map((s, i) => clampSource({ ...s, ...((forbidVideoModel || s.executor === 'remotion') ? { executor: 'remotion', motionId: randomUUID() } : { executor: 'video' }), n: i + 1, seconds: Math.max(2, Math.min(15, Number(s.seconds) || 5)), characters: s.characters || [], skills: s.skills || [], transition: s.transition || 'cut' }, footage));
+  return (shots || []).map((s, i) => {
+    const overlay = typeof s.overlay === 'string' ? s.overlay.trim() : '';
+    return clampSource({ ...s, overlay, ...(overlay ? { overlayId: randomUUID() } : {}), ...((forbidVideoModel || s.executor === 'remotion') ? { executor: 'remotion', motionId: randomUUID() } : { executor: 'video' }), n: i + 1, seconds: Math.max(2, Math.min(15, Number(s.seconds) || 5)), characters: s.characters || [], skills: s.skills || [], transition: s.transition || 'cut' }, footage);
+  });
 }
 
 export async function planAll({ client, model, project, catalog, resources, persona, signal, onProgress }) {
