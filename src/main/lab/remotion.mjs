@@ -8,7 +8,6 @@ import { motionSkillInvocation } from './motion-skills.mjs';
 import { motionAuthorConfig } from './motion-gateway.mjs';
 import { probe } from './footage.mjs';
 
-export const overlayPending = (shot, clip) => !!shot.overlay && (clip?.overlay?.brief !== shot.overlay || clip.stale);
 
 const exec = promisify(execFile);
 const image = 'skillsstudio-motion:1';
@@ -53,7 +52,7 @@ export async function compositeMotionOverlay(ctx, shot, clip) {
       '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-c:a', 'copy', '-movflags', '+faststart', output],
     { signal, timeout: 120000, maxBuffer: 4 << 20, windowsHide: true });
     await verifyMotionClip(ffmpeg, output, info.w, info.h, Math.round(24 * shot.seconds), signal);
-    return { ...base, file: rel, base, overlay: { brief: shot.overlay, ...layer }, stale: false };
+    return { ...base, file: rel, base, overlay: { spec: structuredClone(shot.overlay), ...layer }, stale: false };
   } catch (err) {
     await fs.rm(output, { force: true });
     throw err;
@@ -77,7 +76,7 @@ export async function renderRemotionShot(ctx, shot, layer = null) {
   const id = session?.id || randomUUID();
   const entry = `shots/${motionId}/Scene.tsx`;
   const spec = { entry, width, height, fps: 24, frames, brief: project.brief, director: project.plan.director, storyboard: project.plan.shots.map(s => ({ n: s.n, what: s.what })), currentShot: shot };
-  const task = layer ? `Create or revise a silent transparent foreground overlay. Animate only this overlay brief: ${shot.overlay}. Keep the canvas transparent outside the requested graphics. Do not draw a full-frame background or recreate the base shot. The host composites your alpha layer over the existing video with FFmpeg and preserves its audio. Times are relative to this shot.` : 'Create or revise this silent Remotion base shot. Do not include currentShot.overlay graphics; the host renders that foreground separately';
+  const task = layer ? `Create or revise a silent transparent foreground overlay. Implement currentShot.overlay, including its exact text, placement, style and animation. Your component's useCurrentFrame() starts at zero at overlay.start. You have ${Math.round(24 * shot.overlay.end) - Math.round(24 * shot.overlay.start)} frames for entrance, motion and exit. The host places your component in that time window; do not offset it again. Keep the canvas transparent outside the requested graphics. Do not draw a full-frame background or recreate the base shot. The host composites your alpha layer over the existing video with FFmpeg and preserves its audio. Times are relative to this shot.` : 'Create or revise this silent Remotion base shot. Do not include currentShot.overlay graphics; the host renders that foreground separately';
   const prompt = `${task} in /work. Write a default-export React component to ${entry}. Use installed React and Remotion; share reusable components in /work/shared. Use frame-driven animation. The host registers and renders the composition. Do not edit other shots. Job:\n${JSON.stringify(spec)}`;
   let repair;
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -94,7 +93,7 @@ export async function renderRemotionShot(ctx, shot, layer = null) {
     try {
       const sources = await invoke(['--network=none', '-v', work + ':ro'], ['tar', '-cf', '-', `shots/${motionId}`, 'shared']);
       await fs.writeFile(path.join(dst, 'source.tar'), sources);
-      const video = await invoke(['--network=none', '--shm-size=512m'], ['node', '/opt/motion/render.cjs', motionId, String(width), String(height), String(frames), ...(layer ? ['overlay'] : [])], sources);
+      const video = await invoke(['--network=none', '--shm-size=512m'], ['node', '/opt/motion/render.cjs', motionId, String(width), String(height), String(frames), ...(layer ? ['overlay', String(Math.round(24 * shot.overlay.start)), String(Math.round(24 * shot.overlay.end))] : [])], sources);
       const name = layer ? 'overlay.mov' : 'clip.mp4';
       const file = path.join(dst, name);
       await fs.writeFile(file, video);

@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { parseOverlay, overlayKey } from './overlay.mjs';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
 import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter } from './plan.mjs';
@@ -173,15 +174,16 @@ export function registerLab(svc) {
     // Names models tend to use for the picture field.
     const ALIAS = { description: 'what', picture: 'what', action: 'what', 画面: 'what', light: 'lighting', sound: 'sfx', duration: 'seconds' };
     fields = Object.fromEntries(Object.entries(fields || {}).map(([k, v]) => [ALIAS[k] || k, v]));
+    const seconds = 'seconds' in fields ? Math.max(1, Math.min(15, Number(fields.seconds) || sh.seconds)) : sh.seconds;
     if ('overlay' in fields) {
-      if (typeof fields.overlay !== 'string' || fields.overlay.length > 4000) throw Error('叠加动画需求须为 4000 字以内的文字。');
-      fields.overlay = fields.overlay.trim();
-      if (fields.overlay !== (sh.overlay || '')) {
+      fields.overlay = parseOverlay(fields.overlay, seconds);
+      if (overlayKey(fields.overlay) !== overlayKey(sh.overlay)) {
         if (p.assets.clips[n]?.base) p.assets.clips[n] = p.assets.clips[n].base;
         if (!sh.overlayId) sh.overlayId = randomUUID();
         p.assets.final = null;
       }
     }
+    if (!('overlay' in fields) && sh.overlay && seconds !== sh.seconds) parseOverlay(sh.overlay, seconds);
     for (const [k, v] of Object.entries(fields || {})) if (allowed.includes(k)) sh[k] = k === 'seconds' ? Math.max(1, Math.min(15, Number(v) || sh.seconds)) : v;
     if (fields?.source) Object.assign(sh, clampSource(sh, p.footage));
     // Anything visual or audible changed: this shot's media must be remade.

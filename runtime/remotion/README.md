@@ -10,7 +10,7 @@ Rebuild the image after updating `runtime/remotion/render.cjs`. Transparent over
 
 To add animation over an existing shot, ask the Lab director, for example, "给第 3 镜叠加一个左下角标题，从第 1 秒淡入，第 4 秒淡出，保留原画面和声音。" Confirm the proposed generation for that shot. To remove the animation, ask the director to remove that shot's overlay, then export again.
 
-The director stores the request in `shots[].overlay`, separately from the base shot description. Remotion renders a silent ProRes 4444 layer with alpha. FFmpeg composites the layer over the base and retains the base audio. Revising the overlay reuses the original base rather than compositing onto an earlier overlay. Automatic object tracking and speech transcription are not supported.
+The director stores the request in `shots[].overlay`, separately from the base shot description. The object contains `brief`, exact on-screen `text`, `placement`, shot-relative `start` and `end` seconds, `style`, and `animation`. A null value means no overlay. The renderer enforces the time window at 24 fps. Base animation and overlay authoring use the same project agent session and animation skills, with separate source IDs. Remotion renders a silent ProRes 4444 layer with alpha. FFmpeg composites the layer over the base and retains the base audio. Revising the overlay reuses the original base rather than compositing onto an earlier overlay. Automatic object tracking and speech transcription are not supported.
 
 For a Claude-compatible gateway, set these fields in the repository's Git-ignored `.env`, or point `SKILLSSTUDIO_MOTION_ENV_FILE` at a private file outside the checkout:
 

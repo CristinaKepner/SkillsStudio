@@ -9,6 +9,9 @@ import { LabStore } from '../src/main/lab/store.mjs';
 import { registerLab } from '../src/main/lab/ipc.mjs';
 import { produce, estimate } from '../src/main/lab/produce.mjs';
 import { compositeMotionOverlay } from '../src/main/lab/remotion.mjs';
+import { parseOverlay, overlayPending, OVERLAY_PLACEMENTS } from '../src/main/lab/overlay.mjs';
+
+const spec = (brief = 'red square in the upper left') => ({ brief, text: '', placement: 'top-left', start: 0, end: 1, style: '', animation: '' });
 
 const ff = args => execFileSync(ffmpeg, ['-v', 'error', ...args], { stdio: ['pipe', 'pipe', 'pipe'] });
 const pixel = (file, x, y) => [...ff(['-i', file, '-vf', `format=rgb24,crop=1:1:${x}:${y}`, '-frames:v', '1', '-f', 'rawvideo', '-'])];
@@ -20,7 +23,7 @@ async function fixture(t) {
   t.after(() => fs.rm(ws, { recursive: true, force: true }));
   const store = new LabStore(ws);
   const project = store.create();
-  project.plan = { director: { characters: [] }, shots: [{ n: 1, executor: 'video', seconds: 1, overlay: 'red square in the upper left', overlayId: 'c019859a-7166-4bad-a228-5375cb543049' }, { n: 2, executor: 'video', seconds: 1 }] };
+  project.plan = { director: { characters: [] }, shots: [{ n: 1, executor: 'video', seconds: 1, overlay: spec(), overlayId: 'c019859a-7166-4bad-a228-5375cb543049' }, { n: 2, executor: 'video', seconds: 1 }] };
   const baseFile = store.rel(project.id, 'base.mp4');
   ff(['-f', 'lavfi', '-i', 'color=blue:s=160x96:r=24:d=1', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1', '-c:v', 'libx264', '-c:a', 'aac', '-shortest', store.abs(baseFile)]);
   const layerFile = store.rel(project.id, 'layer.mov');
@@ -65,7 +68,7 @@ test('overlay revisions reuse the clean base and removal restores it through Lab
   await produce(ctx, 'clips', [1]);
   project.assets.final = { file: 'old-final.mp4' };
   store.save(project);
-  const changed = update('new title at the bottom');
+  const changed = update({ ...spec('new title at the bottom'), placement: 'bottom-left', text: 'New title' });
   assert.equal(changed.assets.clips[1].file, baseFile);
   assert.equal(changed.assets.clips[1].base, undefined);
   assert.equal(changed.assets.keyframes[1], 'poster.jpg');
@@ -74,11 +77,12 @@ test('overlay revisions reuse the clean base and removal restores it through Lab
   await produce(ctx, 'clips', [1]);
   assert.equal(changed.assets.clips[1].base.file, baseFile);
   assert.equal(changed.assets.clips[1].base.base, undefined);
-  const removed = update('');
+  const removed = update(null);
   assert.equal(removed.assets.clips[1].file, baseFile);
   assert.equal(removed.assets.clips[1].overlay, undefined);
   assert.equal(removed.assets.keyframes[1], 'poster.jpg');
-  assert.throws(() => update({ text: 'wrong type' }), /4000/);
+  assert.throws(() => update('unstructured request'), /结构化/);
+  assert.throws(() => update({ ...spec(), end: 2 }), /分镜时长/);
 });
 
 test('failed and obsolete overlays leave the base intact and cannot silently export', async t => {
@@ -122,6 +126,28 @@ test('footage remains the base route when a shot requests an overlay', async t =
   await produce(ctx, 'clips', [1]);
   assert.deepEqual(requests, [{ n: 1, layer: { width: 160, height: 96 } }]);
   assert.equal(project.assets.clips[1].base.file, baseFile);
+});
+
+test('overlay contracts validate director fields and detect every material revision', () => {
+  const expected = spec();
+  assert.deepEqual(parseOverlay(expected, 1), expected);
+  assert.equal(parseOverlay(null, 1), null);
+  for (const value of [{ ...expected, end: 0 }, { ...expected, start: -1 }, { ...expected, start: 0.001, end: 0.002 }, { ...expected, placement: 'somewhere' }, { ...expected, brief: '', text: '' }, { ...expected, surprise: true }]) assert.throws(() => parseOverlay(value, 1));
+  for (const placement of OVERLAY_PLACEMENTS) assert.equal(parseOverlay({ ...expected, placement }, 1).placement, placement);
+  const clip = { file: 'composite.mp4', overlay: { spec: expected } };
+  assert.equal(overlayPending({ overlay: { animation: '', ...expected } }, clip), false);
+  for (const patch of [{ text: 'New text' }, { start: 0.25 }, { end: 0.75 }, { placement: 'bottom-right' }, { style: 'gold' }, { animation: 'slide' }]) assert.equal(overlayPending({ overlay: { ...expected, ...patch } }, clip), true);
+});
+
+test('legacy saved requests upgrade at the project boundary without losing accepted media', async t => {
+  const { project, store } = await fixture(t);
+  project.plan.shots[0].overlay = 'old request';
+  project.assets.clips[1].overlay = { brief: 'old request', file: 'accepted-alpha.mov' };
+  store.save(project);
+  const read = store.get(project.id);
+  assert.deepEqual(read.plan.shots[0].overlay, { ...spec('old request'), placement: 'auto' });
+  assert.equal(read.assets.clips[1].overlay.file, 'accepted-alpha.mov');
+  assert.equal(overlayPending(read.plan.shots[0], read.assets.clips[1]), false);
 });
 
 test('silent bases stay silent after composition', async t => {

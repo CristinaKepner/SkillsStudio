@@ -2,7 +2,8 @@
 // BGM bed → edit. Every file is written under the project folder and recorded by its
 // workspace-relative path, so a fork reuses what it did not change.
 import fs from 'node:fs';
-import { renderRemotionShot, compositeMotionOverlay, overlayPending } from './remotion.mjs';
+import { renderRemotionShot, compositeMotionOverlay } from './remotion.mjs';
+import { overlayPending } from './overlay.mjs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
