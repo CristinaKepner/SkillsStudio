@@ -20,9 +20,7 @@ npm run build:catalog              # only when the research workspace changed
 git tag v0.1.0 && git push --tags  # triggers .github/workflows/release-mac.yml on macos-15
 ```
 
-The workflow builds `.dmg` and `.zip` for arm64 and x64 and attaches them to the release. The build is unsigned unless you add the secrets below, so the release notes tell users to run `xattr -dr com.apple.quarantine`.
-
-**To sign and notarise instead**, add repository secrets: `CSC_LINK` (base64 of a Developer ID Application .p12), `CSC_KEY_PASSWORD`, `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID`. Nothing else changes.
+The workflow builds `.dmg` and `.zip` for arm64 and x64 and attaches them to the release. The mac build is signed and notarised with these repository secrets (without them it is only ad-hoc signed, and users have to run `xattr -dr com.apple.quarantine` once): `CSC_LINK` (base64 of a Developer ID Application .p12), `CSC_KEY_PASSWORD`, `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID`. Nothing else changes.
 
 **Local build on a Mac:** `npm run dist:mac` (or `dist:mac:universal`). On Linux, `npx electron-builder --linux dir` is a quick packaging smoke test — the packed app passes the driver, UI and media self-test phases.
 

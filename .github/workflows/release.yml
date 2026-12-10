@@ -9,7 +9,32 @@ permissions:
   contents: write
 
 jobs:
+  # On a tag: check it and open a draft release. The build jobs attach the installers to the draft
+  # directly (release files do not count against the Actions artifact quota), and the release job
+  # publishes it. Run by hand, there is no release: the installers are short-lived artifacts.
+  prepare:
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches package.json
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          [ "v$VER" = "${{ github.ref_name }}" ] || { echo "::error::tag ${{ github.ref_name }} but package.json says $VER"; exit 1; }
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "$TAG" --notes-file docs/RELEASE_NOTES_TEMPLATE.md
+
   build:
+    needs: prepare
+    # prepare is skipped when run by hand; build anyway.
+    if: ${{ !failure() && !cancelled() }}
+    outputs:
+      minos: ${{ steps.inspect.outputs.minos }}
     strategy:
       fail-fast: false
       matrix:
@@ -28,18 +53,19 @@ jobs:
         run: node scripts/slim-resources.mjs resources
       # The gateway address is a repository variable, written into the package at build time so
       # the source carries no private address. Without it, first run asks for the address.
-      # SSLAB_UPDATE_URL is where the update feeds and installers are served (see the release job).
+      # SSLAB_UPDATE_URL is where the update feeds and installers are served (see the release job);
+      # without it, SSLAB_UPDATE_OSS_PREFIX + OSS_CONFIG give presigned links to a private bucket.
       - name: Build-time defaults
         env:
           GW: ${{ vars.SSLAB_GATEWAY_URL }}
           PV: ${{ vars.SSLAB_PREVIEW_URL }}
           UP: ${{ vars.SSLAB_UPDATE_URL }}
-        run: |
-          node -e "const d={};if(process.env.GW)d.gatewayURL=process.env.GW;if(process.env.PV)d.previewURL=process.env.PV;if(process.env.UP)d.updateURL=process.env.UP;require('fs').writeFileSync('resources/defaults.json',JSON.stringify(d));console.log('defaults:',Object.keys(d).join(', ')||'none')"
-      # Unsigned by default: ad-hoc signed so Apple Silicon will run it, and users clear the
-      # quarantine flag once, as the README explains. Add CSC_LINK / CSC_KEY_PASSWORD /
-      # APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID as repository secrets to get a
-      # Developer ID signed and notarised build instead.
+          OSS_CONFIG: ${{ secrets.OSS_CONFIG }}
+          OSS_PREFIX: ${{ vars.SSLAB_UPDATE_OSS_PREFIX }}
+        run: node scripts/build-defaults.mjs
+      # Signed with the Developer ID and notarised, from the secrets CSC_LINK / CSC_KEY_PASSWORD /
+      # APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID. Without CSC_LINK (a fork): ad-hoc
+      # signed, so Apple Silicon will run it once the user clears the quarantine flag.
       - name: Build
         env:
           CSC_LINK: ${{ secrets.CSC_LINK }}
@@ -86,6 +112,7 @@ jobs:
           du -sh "$APP/Contents/Frameworks/Electron Framework.framework/Versions/A/"*/* 2>/dev/null | sort -h | tail -8
           ls "$APP/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources" | grep -c lproj
       - name: Inspect the bundle
+        id: inspect
         run: |
           APP=$(ls -d dist/mac*/"SkillsLab Studio.app" | head -1)
           echo "APP=$APP" >> "$GITHUB_ENV"
@@ -94,9 +121,16 @@ jobs:
             got=$(lipo -archs "$bin"); echo "$bin: $got"
             [ "$got" = "$want" ] || { echo "::error::$bin is $got, expected $want"; exit 1; }
           done
-          codesign -dv "$APP" 2>&1 | head -5 || true
+          codesign -dv --verbose=2 "$APP" > /tmp/codesign.txt 2>&1 || true
+          grep -E "Identifier|Authority|Signature" /tmp/codesign.txt || true
+          # A Developer ID build has to be one Gatekeeper opens without asking.
+          if grep -q "Authority=Developer ID Application" /tmp/codesign.txt; then
+            spctl -a -vv -t exec "$APP"
+            xcrun stapler validate "$APP"
+          fi
           # The update feed tells older systems this release needs a newer macOS.
           /usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$APP/Contents/Info.plist" | tee dist/minos-darwin.txt
+          echo "minos=$(cat dist/minos-darwin.txt)" >> "$GITHUB_OUTPUT"
           ls -la dist/*.dmg
           # Installers are kept small (no ffmpeg, fetched on first use; thumbnails only). Over 100 MB
           # is reported, not fatal: size is not a release blocker.
@@ -119,20 +153,30 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true
         with:
           name: selftest-${{ matrix.arch }}
           path: /tmp/selftest
           if-no-files-found: ignore
+          retention-days: 3
+      - name: Attach to the draft release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.ref_name }}" dist/*.dmg --clobber --repo "$GITHUB_REPOSITORY"
       - uses: actions/upload-artifact@v4
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        continue-on-error: true
         with:
           name: app-mac-${{ matrix.arch }}
-          path: |
-            dist/*.dmg
-            dist/minos-darwin.txt
+          path: dist/*.dmg
+          retention-days: 1
 
   # Windows x64: an NSIS installer (per user, no admin) and a portable exe. ffmpeg-static ships
   # a Windows x64 build; Windows on ARM runs it under emulation.
   build-win:
+    needs: prepare
+    if: ${{ !failure() && !cancelled() }}
     runs-on: windows-latest
     defaults:
       run:
@@ -156,14 +200,16 @@ jobs:
         run: node scripts/slim-resources.mjs resources
       # The gateway address is a repository variable, written into the package at build time so
       # the source carries no private address. Without it, first run asks for the address.
-      # SSLAB_UPDATE_URL is where the update feeds and installers are served (see the release job).
+      # SSLAB_UPDATE_URL is where the update feeds and installers are served (see the release job);
+      # without it, SSLAB_UPDATE_OSS_PREFIX + OSS_CONFIG give presigned links to a private bucket.
       - name: Build-time defaults
         env:
           GW: ${{ vars.SSLAB_GATEWAY_URL }}
           PV: ${{ vars.SSLAB_PREVIEW_URL }}
           UP: ${{ vars.SSLAB_UPDATE_URL }}
-        run: |
-          node -e "const d={};if(process.env.GW)d.gatewayURL=process.env.GW;if(process.env.PV)d.previewURL=process.env.PV;if(process.env.UP)d.updateURL=process.env.UP;require('fs').writeFileSync('resources/defaults.json',JSON.stringify(d));console.log('defaults:',Object.keys(d).join(', ')||'none')"
+          OSS_CONFIG: ${{ secrets.OSS_CONFIG }}
+          OSS_PREFIX: ${{ vars.SSLAB_UPDATE_OSS_PREFIX }}
+        run: node scripts/build-defaults.mjs
       # Unsigned: Windows SmartScreen asks once ("More info" → "Run anyway"). Add WIN_CSC_LINK /
       # WIN_CSC_KEY_PASSWORD as repository secrets to sign it.
       - name: Build
@@ -219,16 +265,26 @@ jobs:
           Get-Process 'SkillsLab Studio' -ErrorAction SilentlyContinue | Stop-Process -Force
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true
         with:
           name: selftest-win-x64
           path: ${{ runner.temp }}/selftest
           if-no-files-found: ignore
+          retention-days: 3
+      - name: Attach to the draft release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.ref_name }}" dist/*setup*.exe dist/*portable*.exe --clobber --repo "$GITHUB_REPOSITORY"
       - uses: actions/upload-artifact@v4
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        continue-on-error: true
         with:
           name: app-win-x64
           path: |
             dist/*setup*.exe
             dist/*portable*.exe
+          retention-days: 1
 
   release:
     needs: [build, build-win]
@@ -239,31 +295,29 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Tag matches package.json
+      - name: Files from the draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          VER=$(node -p "require('./package.json').version")
-          [ "v$VER" = "${{ github.ref_name }}" ] || { echo "::error::tag ${{ github.ref_name }} but package.json says $VER"; exit 1; }
-          echo "VER=$VER" >> "$GITHUB_ENV"
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: app-*
-          path: out
-          merge-multiple: true
-      - run: ls -la out
-      - uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            out/*.dmg
-            out/*.exe
-          body_path: docs/RELEASE_NOTES_TEMPLATE.md
-          # v0.4.0-beta.1 and the like are internal test builds.
-          prerelease: ${{ contains(github.ref_name, '-') }}
+          echo "VER=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+          gh release download "${{ github.ref_name }}" --dir out --pattern '*.dmg' --pattern '*.exe' --repo "$GITHUB_REPOSITORY"
+          ls -la out
+          [ "$(ls out/*.dmg | wc -l)" -eq 2 ] && [ "$(ls out/*.exe | wc -l)" -eq 2 ] || { echo "::error::expected 2 dmg and 2 exe"; exit 1; }
+          # Read by release-feed.mjs: the oldest macOS this build opens on.
+          echo "${{ needs.build.outputs.minos }}" > out/minos-darwin.txt
+      # v0.4.0-beta.1 and the like are internal test builds.
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release edit "${{ github.ref_name }}" --repo "$GITHUB_REPOSITORY" --draft=false --verify-tag \
+            --prerelease=${{ contains(github.ref_name, '-') }} --title "${{ github.ref_name }}" --notes-file docs/RELEASE_NOTES_TEMPLATE.md
 
       # Update feeds: beta.json for every release, stable.json for releases without a pre-release
       # tag, signed with UPDATE_SIGNING_KEY (scripts/update-keygen.mjs). They live on the `updates`
       # branch (read through raw.githubusercontent.com once the repository is public) and, with
-      # SSLAB_UPDATE_URL + SSLAB_UPDATE_OSS_PREFIX + the OSS_CONFIG secret, on OSS beside the
-      # installers. What changed comes from docs/notes/<version>.md (## zh / ## en).
+      # SSLAB_UPDATE_OSS_PREFIX + the OSS_CONFIG secret, on OSS beside the installers (public
+      # behind SSLAB_UPDATE_URL, or private with presigned links). What changed comes from docs/notes/<version>.md (## zh / ## en).
       - name: Update feeds
         env:
           UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
@@ -281,7 +335,8 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           set -- --dir out --out "$FEED" --version "$VER" --repo "$GITHUB_REPOSITORY"
           if [ -n "$UP" ]; then set -- "$@" --base "$UP"; fi
-          if [ -n "$UP" ] && [ -n "$OSS_PREFIX" ] && [ -n "$OSS_CONFIG" ]; then
+          # With OSS but no SSLAB_UPDATE_URL the bucket is private: the feeds link presigned addresses.
+          if [ -n "$OSS_PREFIX" ] && [ -n "$OSS_CONFIG" ]; then
             umask 077; printf '%s' "$OSS_CONFIG" > "$RUNNER_TEMP/oss.json"
             set -- "$@" --oss-prefix "$OSS_PREFIX" --oss-config "$RUNNER_TEMP/oss.json"
           elif [ -n "$UP" ]; then

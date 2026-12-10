@@ -34,7 +34,7 @@ const MAX_FEED_BYTES = 1 << 20;
 const run = (cmd, args) => new Promise((ok, bad) => execFile(cmd, args, { maxBuffer: 16 << 20 }, (e, stdout, stderr) => (e ? bad(new Error(`${path.basename(cmd)}: ${String(stderr || e.message).trim().slice(0, 300)}`)) : ok({ stdout, stderr }))));
 
 /**
- * settings: the Settings store. defaults(): build-time defaults ({updateURL}). emit(ev): to the
+ * settings: the Settings store. defaults(): build-time defaults ({updateURL, updateFeeds}). emit(ev): to the
  * renderer. win(): the main window. busy(): true while work is running that a restart would cut off.
  */
 export function createUpdater({ settings, defaults, emit, win, busy = () => false, testing = {} }) {
@@ -70,8 +70,15 @@ export function createUpdater({ settings, defaults, emit, win, busy = () => fals
 
   function feedUrls(ch) {
     if (env.SKILLSLAB_UPDATE_FEED) return [env.SKILLSLAB_UPDATE_FEED.replaceAll('{channel}', ch)];
-    const base = String(defaults().updateURL || '').trim();
-    return [/^https:\/\//.test(base) ? `${base.replace(/\/+$/, '')}/${ch}.json` : null, REPO_FEED(ch)].filter(Boolean);
+    const d = defaults();
+    // A link of its own per channel (presigned on a private bucket), else <updateURL>/<channel>.json.
+    const own = String(d.updateFeeds?.[ch] || '').trim();
+    const base = String(d.updateURL || '').trim();
+    return [
+      /^https:\/\//.test(own) ? own : null,
+      /^https:\/\//.test(base) ? `${base.replace(/\/+$/, '')}/${ch}.json` : null,
+      REPO_FEED(ch),
+    ].filter(Boolean);
   }
 
   async function fetchText(url) {

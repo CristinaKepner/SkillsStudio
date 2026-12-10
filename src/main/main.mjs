@@ -851,7 +851,8 @@ function previewSource() {
 }
 
 // Build-time defaults (resources/defaults.json, written by the release workflow from repository
-// variables, so no private address lives in the source): {gatewayURL, previewURL, updateURL}.
+// variables, so no private address lives in the source): {gatewayURL, previewURL, updateURL,
+// updateFeeds}.
 let defaultsCache = null;
 function defaults() {
   if (!defaultsCache) { try { defaultsCache = JSON.parse(fs.readFileSync(path.join(RESOURCES, 'defaults.json'), 'utf8')); } catch { defaultsCache = {}; } }

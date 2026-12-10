@@ -4,7 +4,7 @@
 //   UPDATE_SIGNING_KEY="$(cat key.pem)" node scripts/release-feed.mjs --dir out --version 0.4.0-beta.11 \
 //     --repo owner/name --out feed [--base https://cdn.example.com/skillslab/releases] \
 //     [--oss-prefix skillslab/releases/ --oss-config oss.json] [--notes docs/notes/0.4.0-beta.11.md] \
-//     [--minimum-version 0.4.0-beta.5] [--force]
+//     [--minimum-version 0.4.0-beta.5] [--force] [--link-days 3650]
 //
 // --dir      folder holding the release files (dmg, setup/portable exe, AppImage) and, from the mac
 //            build, minos-darwin.txt (the app's LSMinimumSystemVersion).
@@ -13,7 +13,9 @@
 // --base     public address the files are served from as <base>/<version>/<file>, and the feeds as
 //            <base>/<channel>.json. Without it the files are linked on the GitHub release.
 // --oss-prefix / --oss-config  upload the files and feeds to OSS under that prefix (the prefix must
-//            be what --base serves).
+//            be what --base serves). Without --base the bucket is taken to be private: the feed
+//            links each file with a presigned address good for --link-days (default 3650), and the
+//            app finds the feeds through the presigned links scripts/build-defaults.mjs wrote.
 // --notes    what changed, a line each, under "## zh" and "## en" headings (bullets optional).
 //            Defaults to docs/notes/<version>.md when it exists.
 // The private key comes from UPDATE_SIGNING_KEY (PEM) or --key <file>. With neither, nothing is
@@ -43,7 +45,8 @@ const tag = `v${version}`;
 if (!dir || !out || !version) fail('usage: release-feed.mjs --dir <files> --out <feed dir> --version <x.y.z> [--repo owner/name] [--base https://…]');
 if (!parseVersion(version)) fail(`not a version: ${version}`);
 if (base && !/^https:\/\//.test(base)) fail('--base must be an https address');
-if (!base && !repo) fail('give --base or --repo');
+const prefix = opt('oss-prefix');
+if (!base && !repo && !prefix) fail('give --base, --repo or --oss-prefix');
 
 const keyPem = process.env.UPDATE_SIGNING_KEY || (opt('key') ? fs.readFileSync(opt('key'), 'utf8') : '');
 if (!keyPem.trim()) {
@@ -55,7 +58,18 @@ const key = crypto.createPrivateKey(keyPem);
 // ---------- the files ----------
 const files = fs.readdirSync(dir).filter((f) => assetKeyForFile(f) && f.includes(version));
 if (!files.length) fail(`no release files for ${version} in ${dir}`);
-const fileUrl = (f) => (base ? `${base}/${version}/${encodeURIComponent(f)}` : `https://github.com/${repo}/releases/download/${tag}/${encodeURIComponent(f)}`);
+// OSS: the credentials, and the prefix as "a/b/" (no leading slash, one trailing).
+let oss = null;
+if (prefix) {
+  const lib = await import('./oss-lib.mjs');
+  lib.setOptions({ config: opt('oss-config') || undefined, dry: flag('dry-run') });
+  oss = { ...lib, c: lib.conf(), p: prefix.replace(/^\/+/, '').replace(/\/?$/, '/') };
+}
+const linkDays = Number(opt('link-days', 3650));
+const fileUrl = (f) =>
+  base ? `${base}/${version}/${encodeURIComponent(f)}`
+  : oss ? oss.presign(oss.c, `${oss.p}${version}/${f}`, linkDays)
+  : `https://github.com/${repo}/releases/download/${tag}/${encodeURIComponent(f)}`;
 const assets = {};
 for (const f of files.sort()) {
   const buf = fs.readFileSync(path.join(dir, f));
@@ -116,12 +130,8 @@ for (const channel of channels) {
 }
 
 // ---------- upload ----------
-const prefix = opt('oss-prefix');
-if (prefix) {
-  const { setOptions, conf, put } = await import('./oss-lib.mjs');
-  setOptions({ config: opt('oss-config') || undefined, dry: flag('dry-run') });
-  const c = conf();
-  const p = prefix.replace(/^\/+/, '').replace(/\/?$/, '/');
+if (oss) {
+  const { c, p, put } = oss;
   const type = (f) => (f.endsWith('.dmg') ? 'application/x-apple-diskimage' : f.endsWith('.json') ? 'application/json' : 'application/octet-stream');
   for (const f of files) await put(c, `${p}${version}/${f}`, fs.readFileSync(path.join(dir, f)), type(f));
   // Feeds last, so nobody is pointed at a file that is not there yet.

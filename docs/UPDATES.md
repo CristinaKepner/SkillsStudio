@@ -9,7 +9,7 @@ Installed copies check a small signed file, the **feed**, for a newer version. I
 - **When:** about 30 seconds after launch if the last check was more than 6 hours ago, and then once an hour on the same rule. Users can switch this off under Settings → Updates, or check by hand there (or with **Check for Updates…** in the macOS app menu). Development runs (`npm start`) and self-tests never check.
 - **Not interrupting:** an automatic check that finds an update while a scout run, a pipeline job or a Lab generation is going shows only a dot on the settings icon. The dialog comes later, once the work is done, and only once per version per session. **Skip this version** stops automatic prompts for that version; checking by hand still shows it.
 - **Channels:** `beta` and `stable`. A build follows the channel that matches its own version (a `-beta.N` build follows beta), and users can change it under Settings → Updates.
-- **Where:** first `<SSLAB_UPDATE_URL>/<channel>.json`, if the build has an update address. Then `https://raw.githubusercontent.com/CristinaKepner/SkillsStudio/updates/<channel>.json`, which works only while the repository is public.
+- **Where:** first the build's own link for the channel (a presigned OSS address, when the feeds sit on a private bucket), then `<SSLAB_UPDATE_URL>/<channel>.json` if the build has a public update address. Then `https://raw.githubusercontent.com/CristinaKepner/SkillsStudio/updates/<channel>.json`, which works only while the repository is public.
 - **Trust:** a feed is used only if one of the keys in `src/main/update/pubkey.mjs` signed it (Ed25519 over the feed text), whichever host served it. Download links must be https. A downloaded file is kept only if its size and sha256 match the feed.
 
 ## How the app installs
@@ -62,12 +62,12 @@ The payload:
 
 3. Tag and push: `git tag v<version> && git push --tags`.
 
-The release job checks that the tag matches `package.json`, attaches the installers to the GitHub release, and then runs `scripts/release-feed.mjs`, which:
+On a tag, the workflow checks that it matches `package.json` and opens a draft release. The build jobs attach the installers to the draft (release files do not count against the Actions artifact quota); the mac build is signed with the Developer ID, notarised and checked with Gatekeeper. The release job then publishes the draft and runs `scripts/release-feed.mjs`, which:
 
 - writes `beta.json` for every release, and also `stable.json` when the version has no pre-release tag;
 - refuses to replace a feed that already offers a newer version (pass `--force` to override);
 - commits the feeds to the `updates` branch and attaches them to the release;
-- if OSS is configured, uploads the installers to `<prefix><version>/` first and the feeds to `<prefix><channel>.json` last, so no feed points at a file that is not there yet.
+- if OSS is configured, uploads the installers to `<prefix><version>/` first and the feeds to `<prefix><channel>.json` last, so no feed points at a file that is not there yet. On a private bucket the feed links each installer with a presigned address (10 years by default, `--link-days`).
 
 Without the `UPDATE_SIGNING_KEY` secret the release still goes out, with a warning that no feed was written.
 
@@ -95,10 +95,10 @@ Keep a second copy in a password manager. Losing the key means existing installs
 
 **Where the feeds are served.** Pick one or both:
 
-- **OSS (or any https host):** repository variable `SSLAB_UPDATE_URL` (the public https address of the prefix, e.g. `https://cdn.example.com/skillslab/releases`), plus `SSLAB_UPDATE_OSS_PREFIX` (e.g. `skillslab/releases/`) and the secret `OSS_CONFIG` (the same JSON as `~/.config/skillslab/oss.json`) for the release job to upload. The prefix has to be publicly readable, either public-read or behind a CDN: presigned links expire, and builds keep the address for good. `SSLAB_UPDATE_URL` is also written into the build's defaults, so set it before building the releases that should read it.
+- **OSS, private bucket (what we use):** repository variable `SSLAB_UPDATE_OSS_PREFIX` (`skillslab/updates-v1/`) and the secret `OSS_CONFIG` (the same JSON as `~/.config/skillslab/oss.json`). At build time `scripts/build-defaults.mjs` writes a presigned link per channel (`<prefix>beta.json`, `<prefix>stable.json`, 10 years) into the build's defaults; a link names the object, not its contents, so it keeps working as each release replaces the feed. The release job uploads the installers and feeds there. Only the AccessKeyId and signatures end up in the package. Two consequences: the links stop working if that AccessKey is disabled or rotated (installed copies then fall back to the next address and need one manual install of a newer build), and the variable and secret must be set before building the releases that should read them.
+- **Public OSS prefix, CDN or any https host:** additionally set `SSLAB_UPDATE_URL` to the public address of the prefix (e.g. `https://cdn.example.com/skillslab/releases`). Then builds read `<SSLAB_UPDATE_URL>/<channel>.json` and the feeds link plain addresses, with nothing that expires.
 - **GitHub:** nothing to configure. The `updates` branch is written either way, and builds read it as soon as the repository is public.
 
 ## Not yet
 
 - Downloading in the background without asking, a staged rollout, and delta downloads.
-- **macOS signing.** Builds are ad-hoc signed and not notarised, so a first install still needs the `xattr` step. Updates installed by the app do not. A Developer ID would remove the step.

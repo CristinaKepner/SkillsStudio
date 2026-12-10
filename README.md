@@ -81,11 +81,7 @@ A personal agent that gets better the more you use the Lab, from your own work o
 ## Install
 
 1. Download from [Releases](../../releases/latest).
-   - **macOS**: the `.dmg` for your chip; drag the app to Applications. The build is not notarised yet, so run this once:
-
-     ```sh
-     xattr -dr com.apple.quarantine "/Applications/SkillsLab Studio.app"
-     ```
+   - **macOS**: the `.dmg` for your chip; drag the app to Applications. It is signed and notarised.
    - **Windows 10/11 (x64)**: `SkillsLab-Studio-<version>-setup-x64.exe` installs for your user only, no admin needed. It is not signed yet, so SmartScreen asks once: **More info → Run anyway**. The `…-portable-x64.exe` runs without installing. Windows on ARM runs it under emulation.
 2. Open it, pick a model provider (MossHub or another model gateway, Anthropic, OpenAI-compatible, or Gemini) and paste a key; it is stored in the system keychain. With a gateway, enter its /v1 address once under Settings → Generation and the same key also drives image, video and sound generation in the Lab; with another provider add a gateway key there. X scouting needs Anthropic. `ant auth login` or `ANTHROPIC_API_KEY` work too. For segment screening, add an OpenAI-compatible endpoint that accepts video (Settings → Segment screening); without one, videos are analysed whole.
 3. Updates: the app checks for a new version a little after it starts and then every few hours, shows what changed, and downloads and installs it when you agree (restart now or when you quit; on macOS it puts the old version back if the new one does not start) (Settings → Updates: channel, automatic checks, check now; **Check for Updates…** in the app menu on macOS).
