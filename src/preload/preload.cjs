@@ -10,7 +10,7 @@ const CALLS = [
   'lib:catalog', 'lib:read', 'lib:files', 'lib:install', 'lib:fork', 'lib:installedNames', 'lib:remote', 'lib:remoteInstall',
   'settings:setMediaKey', 'media:models',
   'lab:list', 'lab:get', 'lab:create', 'lab:update', 'lab:addIngredient', 'lab:addVideo', 'lab:pickFootage', 'lab:addFootage', 'lab:removeFootage', 'lab:analyzeFootage', 'lab:setIngredient', 'lab:removeIngredient',
-  'lab:plan', 'lab:cancel', 'lab:continuity', 'lab:fixContinuity', 'lab:castSet', 'lab:castLock', 'lab:castFromShot', 'lab:castRedraw', 'lab:archetypes', 'lab:applyArchetype', 'lab:exportProject', 'lab:castFromAsset', 'lab:castToAsset', 'lab:settingToAsset', 'assets:list', 'assets:save', 'assets:remove', 'assets:setMain', 'assets:removeRef', 'assets:addRef', 'assets:describe', 'assets:sheet', 'lab:insights', 'lab:recommend', 'persona:get', 'persona:set', 'persona:forget', 'persona:reflect', 'lab:estimate', 'lab:chat', 'lab:generate', 'lab:stop', 'lab:running', 'lab:fork', 'lab:remove', 'lab:reveal', 'lab:export',
+  'lab:plan', 'lab:cancel', 'lab:continuity', 'lab:fixContinuity', 'lab:castSet', 'lab:castLock', 'lab:castFromShot', 'lab:castRedraw', 'lab:archetypes', 'lab:applyArchetype', 'lab:exportProject', 'lab:castFromAsset', 'lab:castToAsset', 'lab:settingToAsset', 'assets:list', 'assets:save', 'assets:remove', 'assets:setMain', 'assets:removeRef', 'assets:addRef', 'assets:describe', 'assets:sheet', 'lab:insights', 'lab:recommend', 'persona:get', 'persona:set', 'persona:forget', 'persona:reflect', 'lab:estimate', 'lab:chat', 'lab:generate', 'lab:removeClip', 'lab:stop', 'lab:running', 'lab:fork', 'lab:remove', 'lab:reveal', 'lab:export',
 ];
 
 const api = {};

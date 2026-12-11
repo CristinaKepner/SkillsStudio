@@ -670,12 +670,12 @@ export function registerLab(svc) {
     p.stages.generate = 'running';
     s.save(p);
     ev(id, { stage: 'job', status: 'running', what: what || 'all' });
-    const before = { kf: Object.keys(p.assets.keyframes).length, clips: Object.values(p.assets.clips).filter((c) => c.file).length, bgm: !!p.assets.bgm?.file, final: p.assets.final?.file || null };
+    const before = { kf: Object.keys(p.assets.keyframes).length, clips: Object.fromEntries(Object.entries(p.assets.clips).map(([n, c]) => [n, c.file])), bgm: !!p.assets.bgm?.file, final: p.assets.final?.file || null };
     // One line in the chat when a job ends, so the outcome stays visible after the live view.
     const report = (err) => {
       const x = s.get(id);
       const kf = Object.keys(x.assets.keyframes).length - before.kf;
-      const clips = Object.values(x.assets.clips).filter((c) => c.file).length - before.clips;
+      const clips = Object.entries(x.assets.clips).filter(([n, c]) => c.file && c.file !== before.clips[n]).length;
       const failed = Object.entries(x.assets.clips).filter(([, c]) => c.status === 'failed').map(([n]) => n);
       const made = [kf > 0 ? `${kf} 张关键帧` : '', clips > 0 ? `${clips} 个镜头` : '', !before.bgm && x.assets.bgm?.file ? 'BGM' : '', x.assets.final?.file && x.assets.final.file !== before.final ? '成片' : ''].filter(Boolean).join('、');
       const halted = err && /aborted/i.test(String(err.message));
@@ -743,6 +743,21 @@ export function registerLab(svc) {
     })();
     return { started: true };
   }
+  handle('lab:removeClip', (id, n, scope = 'video') => {
+    if (jobs.has(id) || calls.has(id)) throw Error('请等当前任务结束后再移除分镜视频。');
+    const s = store(), p = s.get(id);
+    if (!Number.isInteger(n) || !p.plan?.shots.some(sh => sh.n === n)) throw Error('无效的分镜编号。');
+    if (!['video', 'frame-and-video'].includes(scope)) throw Error('无效的移除范围。');
+    if (scope === 'frame-and-video') {
+      delete p.assets.keyframes[n];
+      if (p.assets.keyframes_refs) delete p.assets.keyframes_refs[n];
+    }
+    delete p.assets.clips[n];
+    p.assets.final = null;
+    p.stages.generate = 'partial';
+    p.stages.edit = 'stale';
+    return s.save(p);
+  });
   handle('lab:generate', generate);
   handle('lab:stop', (id) => { jobs.get(id)?.abort(); return true; });
   handle('lab:running', (id) => jobs.has(id));

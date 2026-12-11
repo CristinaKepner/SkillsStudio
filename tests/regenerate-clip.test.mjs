@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { produce, estimate } from '../src/main/lab/produce.mjs';
+import { LabStore } from '../src/main/lab/store.mjs';
+
+test('an explicit redo replaces only the selected video after success; failure keeps the previous take', async t => {
+  const ws = await fs.mkdtemp(path.join(os.tmpdir(), 'clip-redo-'));
+  t.after(() => fs.rm(ws, { recursive: true, force: true }));
+  const store = new LabStore(ws), p = store.create();
+  p.plan = { director: {}, shots: [1, 2].map(n => ({ n, seconds: 5, executor: 'video', what: `shot ${n}` })) };
+  const original = store.rel(p.id, 'old.mp4'), frame = store.rel(p.id, 'poster.png');
+  await fs.writeFile(store.abs(original), 'original');
+  await fs.writeFile(store.abs(frame), 'poster');
+  p.assets.clips = { 1: { file: original }, 2: { file: original } };
+  p.assets.keyframes[1] = frame;
+  p.assets.final = { file: 'prior-export.mp4' };
+  store.save(p);
+  const fork = store.fork(p.id);
+  let calls = 0;
+  const ctx = { project: p, store, settings: { get() {} }, emit() {}, save: v => store.save(v), moss: { async generateVideo(req) {
+    calls++;
+    assert.equal(store.get(p.id).assets.clips[1].file, original);
+    assert.equal(req.assets[0].role, 'first_frame');
+    if (calls === 1) throw Error('provider failed');
+    await fs.mkdir(path.dirname(req.file), { recursive: true });
+    await fs.writeFile(req.file, 'replacement');
+    return { taskId: 'offline' };
+  } } };
+  assert.equal(estimate(p, 'regenerateClip', [1]).videoSeconds, 5);
+  await produce(ctx, 'clips', [1]);
+  assert.equal(calls, 0);
+  await assert.rejects(produce(ctx, 'regenerateClip', [1]), /provider failed/);
+  assert.equal(store.get(p.id).assets.clips[1].file, original);
+  assert.equal(store.get(p.id).assets.final.file, 'prior-export.mp4');
+  await produce(ctx, 'regenerateClip', [1]);
+  const saved = store.get(p.id);
+  assert.equal(await fs.readFile(store.abs(saved.assets.clips[1].file), 'utf8'), 'replacement');
+  assert.equal(saved.assets.clips[2].file, original);
+  assert.equal(saved.assets.keyframes[1], frame);
+  assert.equal(saved.assets.final, null);
+  assert.equal(await fs.readFile(store.abs(store.get(fork.id).assets.clips[1].file), 'utf8'), 'original');
+});

@@ -873,7 +873,21 @@
       ta.addEventListener('change', () => guard(async () => { L.project = await api['lab:update'](p.id, { shot: { n: s.n, fields: { [k]: ta.value } } }); }));
       return h('label', { class: 'f' }, icon(ic, 15), ta);
     };
-    const gen = (what) => guard(async () => { await api['lab:generate'](p.id, { what, shots: [s.n] }); renderLab(S, p.id); });
+    const gen = (what) => guard(async () => {
+      const request = { what, shots: [s.n] };
+      if (what === 'regenerateClip') {
+        const cost = await api['lab:estimate'](p.id, request);
+        if (!visible(S, p.id) || !confirm(`${tr('重新生成这一镜？成功后才替换原视频。', 'Regenerate this shot? The original stays until the new video is ready.')} ${est(cost)}`)) return;
+      }
+      await api['lab:generate'](p.id, request);
+      renderLab(S, p.id);
+    });
+    const removeClip = scope => guard(async () => {
+      if (!confirm(scope === 'frame-and-video' ? tr('移除这一镜的关键帧和视频？保留角色、场景参考图和图层需求，当前成片需重新剪辑。不删除磁盘文件。', 'Remove this shot’s keyframe and video? Cast and setting references, the layer brief and files stay. The film will need a new edit.') : tr('从本镜移除视频？保留关键帧和图层需求，当前成片需重新剪辑。不删除磁盘文件。', 'Remove this video from the shot? The keyframe, layer brief and files stay. The film will need a new edit.'))) return;
+      await api['lab:removeClip'](p.id, s.n, scope);
+      delete L.overlayCompare[s.n];
+      await renderLab(S, p.id);
+    });
     const basePreview = L.overlayCompare[s.n] === 'base' && clip?.base?.file;
     const preview = basePreview ? clip.base.file : clip?.file;
     const compare = clip?.base?.file ? h('div', { class: 'row overlay-compare', role: 'group', 'aria-label': tr('预览对比', 'Preview comparison') },
@@ -892,7 +906,9 @@
         overlayEditor(S, p, s, clip),
         h('div', { class: 'row' },
           s.executor === 'remotion' && !s.source?.footage ? h('small', { class: 'muted' }, 'Remotion') : h('button', { class: 'chipbtn', disabled: L.running, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframe')),
-          h('button', { class: 'chipbtn dark', disabled: L.running, onclick: () => gen('clips') }, icon('play', 14), tr('生成', 'Make')),
+          h('button', { class: 'chipbtn dark', disabled: L.running, onclick: () => gen(clip?.file ? 'regenerateClip' : 'clips') }, icon(clip?.file ? 'redo' : 'play', 14), clip?.file ? tr('重新生成视频', 'Regenerate video') : tr('生成视频', 'Generate video')),
+          clip?.file ? h('button', { class: 'chipbtn', disabled: L.running, onclick: () => removeClip('video') }, tr('仅移除视频', 'Remove video only')) : null,
+          kf ? h('button', { class: 'chipbtn', disabled: L.running, onclick: () => removeClip('frame-and-video') }, tr('移除关键帧及视频', 'Remove keyframe and video')) : null,
           h('div', { class: 'grow' }),
           h('button', { class: 'iconbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.shot = null; renderLab(S, p.id); } }, icon('x', 16)))));
   }

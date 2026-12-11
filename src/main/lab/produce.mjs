@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { renderRemotionShot, compositeMotionOverlay } from './remotion.mjs';
 import { overlayPending } from './overlay.mjs';
 import path from 'node:path';
+import { randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { planCuts, exposureFix, levelFix } from './cutplan.mjs';
@@ -117,7 +118,16 @@ function generateMusic(project, what) {
   return !routes.includes('remotion') || routes.includes('video');
 }
 
+function replacementProject(project, shots) {
+  const n = shots?.[0];
+  if (shots?.length !== 1 || !Number.isInteger(n) || !project.plan?.shots.some(s => s.n === n) || !project.assets.clips[n]?.file) throw Error('请选择一个已有视频的分镜。');
+  const assets = structuredClone(project.assets);
+  delete assets.clips[n];
+  return { ...project, assets };
+}
+
 export function estimate(project, what, shots, prices = {}) {
+  if (what === 'regenerateClip') return estimate(replacementProject(project, shots), 'clips', shots, prices);
   const plan = project.plan;
   if (!plan) return { images: 0, videoSeconds: 0, cost: null };
   // Shots cut from the user's own footage cost nothing.
@@ -154,6 +164,23 @@ export function bgmParts(total) {
 export async function produce(ctx, what, shots) {
   const { project: p } = ctx;
   if (!p.plan) throw new Error('先完成规划。');
+  if (what === 'regenerateClip') {
+    const next = replacementProject(p, shots);
+    const shot = p.plan.shots.find(s => s.n === shots[0]);
+    // Keep the accepted clip visible until both its base and any requested overlay succeed.
+    const pending = Object.create(ctx);
+    pending.project = next;
+    pending.save = () => ctx.save(p);
+    await produce(pending, 'clips', shots);
+    ctx.signal?.throwIfAborted();
+    if (ctx.motionIsCurrent && !ctx.motionIsCurrent(shot)) throw Error('分镜已修改，本次视频不再使用。');
+    p.assets.clips[shot.n] = next.assets.clips[shot.n];
+    if (next.assets.keyframes[shot.n]) p.assets.keyframes[shot.n] = next.assets.keyframes[shot.n];
+    p.assets.final = null;
+    p.stages.edit = 'stale';
+    ctx.save(p);
+    return;
+  }
   const list = p.plan.shots.filter((s) => !shots?.length || shots.includes(s.n));
   const want = (k) => what === k || what === 'all';
   const errors = [];
@@ -271,7 +298,7 @@ async function makeFootageShots(ctx, list) {
       p.assets.keyframes[s.n] = kf;
     }
     if (!p.assets.clips[s.n]?.file) {
-      const rel = store.rel(p.id, 'clips', `${nn}.mp4`);
+      const rel = store.rel(p.id, 'clips', `${nn}-${randomUUID()}.mp4`);
       const r = await cutShot(ctx.ffmpeg, f.path, s.source.start, s.source.end - s.source.start, store.abs(rel));
       p.assets.clips[s.n] = { status: 'done', file: rel, from: { footage: f.id, start: r.start, end: r.start + r.dur } };
     }
@@ -329,7 +356,7 @@ async function makeKeyframes(ctx, list) {
 async function makeClips(ctx, list) {
   const { project: p, store, settings } = ctx;
   await pool(list.filter((s) => !p.assets.clips[s.n]?.file && !isFootageShot(p, s)), 4, async (s) => {
-    const rel = store.rel(p.id, 'clips', `${String(s.n).padStart(2, '0')}.mp4`);
+    const rel = store.rel(p.id, 'clips', `${String(s.n).padStart(2, '0')}-${randomUUID()}.mp4`);
     const kf = baseInput(p.assets.keyframes[s.n]);
     const assets = kf ? [{ role: 'first_frame', url: `data:image/png;base64,${fs.readFileSync(store.abs(kf)).toString('base64')}` }] : undefined;
     p.assets.clips[s.n] = { status: 'running', prompt: clipPrompt(p.plan, s, p.language) };
