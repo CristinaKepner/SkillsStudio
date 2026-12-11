@@ -23,7 +23,7 @@ async function run(cmd, args, opts) {
   }
 }
 
-const SIZE = { '16:9': '1536x1024', '9:16': '1024x1536', '1:1': '1024x1024' };
+const SIZE = { '16:9': '1536x864', '9:16': '864x1536', '1:1': '1024x1024' };
 const FRAME = { '16:9': [1920, 1080], '9:16': [1080, 1920], '1:1': [1080, 1080] };
 const NO_TEXT = 'No subtitles, no captions, no on-screen text, no logos, no watermark.';
 
@@ -404,7 +404,7 @@ async function makeBgm(ctx) {
   await pool(parts.map((sec, i) => ({ sec, i })), 3, async ({ sec, i }) => {
     const rel = store.rel(p.id, 'bgm', `part${i + 1}.mp4`);
     if (!fs.existsSync(store.abs(rel))) {
-      await ctx.moss.generateVideo({ prompt: bgmPrompt(p.plan, sec, i + 1, parts.length), model: settings.get('videoModel'), duration: sec, resolution: '480p', ratio: '16:9', generateAudio: true, file: store.abs(rel), signal: ctx.signal });
+      await ctx.moss.generateVideo({ prompt: bgmPrompt(p.plan, sec, i + 1, parts.length), model: settings.get('videoModel'), duration: sec, resolution: '480p', ratio: p.ratio, generateAudio: true, file: store.abs(rel), signal: ctx.signal });
       p.usage.videoSeconds += sec;
     }
     files[i] = store.abs(rel);

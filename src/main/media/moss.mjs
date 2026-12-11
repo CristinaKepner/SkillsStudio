@@ -157,9 +157,9 @@ export function createMoss(cfg) {
   }
 
   /** assets: [{role: first_frame|last_frame|reference_image|reference_video|reference_audio, url}] */
-  async function submitVideo({ prompt, model = 'doubao-seedance-2-5-260628', duration = 5, resolution = '1080p', ratio = '16:9', assets, generateAudio = true, watermark = false, signal }) {
+  async function submitVideo({ prompt, model = 'doubao-seedance-2-5-260628', duration = 5, resolution = '1080p', ratio, assets, generateAudio = true, watermark = false, signal }) {
     const frames = assets?.some((a) => /frame/.test(a.role));
-    const body = { model, prompt, duration, resolution, ratio: frames ? 'adaptive' : ratio, watermark, ...(assets?.length ? { assets } : {}), ...(/seedance/.test(model) ? { generate_audio: !!generateAudio } : {}) };
+    const body = { model, prompt, duration, resolution, ratio: ratio ?? (frames ? 'adaptive' : '16:9'), watermark, ...(assets?.length ? { assets } : {}), ...(/seedance/.test(model) ? { generate_audio: !!generateAudio } : {}) };
     const tried = new Set();
     let key = await keyFor(model);
     let d;
