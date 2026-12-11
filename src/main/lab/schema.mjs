@@ -49,7 +49,8 @@ export const PLAN_SCHEMA = obj({
     logline: str('One sentence.'),
     mood_curve: str('How the feeling moves, e.g. "quiet → anticipation → warmth".'),
     acts: arr(obj({ name: str(''), seconds: num(''), purpose: str('') })),
-    style_anchor: str('Look shared by every shot: medium, lens, grain, palette, era. Reused verbatim in every prompt.'),
+    base_style: str('Look of the underlying camera image only: medium, lens, grain, palette, era. No motion graphics, overlay layout or caption direction.'),
+    motion_style: str('Visual direction for Remotion only: graphics, diagrams, typography, labels and animation. Empty when unused.'),
     premise: str('The story in one or two sentences: who wants what, what stands in the way, how it ends.'),
     characters: arr(obj({
       id: str('short ascii id'),

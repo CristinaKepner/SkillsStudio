@@ -45,7 +45,7 @@ function digest(p) {
   return `需求：${p.brief}\n时长 ${p.duration}s · ${p.ratio} · ${p.language}
 ${own}配方：${(p.ingredients || []).map((i) => `[${i.id}] ${i.title}（${i.target === 'remotion' ? '仅供动画 agent 执行' : '借' + i.role}）`).join('；') || '无'}
 需求账本：\n${(p.ledger || []).map((l) => `- ${l.id} [${l.state}] ${l.text}`).join('\n') || '（空）'}
-导演规划：${plan ? `${plan.director.title}｜${plan.director.logline}｜情绪：${plan.director.mood_curve}｜风格：${plan.director.style_anchor}｜BGM：${plan.director.music?.brief} ${plan.director.music?.bpm}BPM｜当前总长 ${totalSeconds(plan).toFixed(1)}s` : '无'}
+导演规划：${plan ? `${plan.director.title}｜${plan.director.logline}｜情绪：${plan.director.mood_curve}｜风格：${plan.director.base_style ?? plan.director.style_anchor ?? ''}｜动画风格：${plan.director.motion_style || '未指定'}｜BGM：${plan.director.music?.brief} ${plan.director.music?.bpm}BPM｜当前总长 ${totalSeconds(plan).toFixed(1)}s` : '无'}
 镜头：\n${shots}
 素材：参考图 ${Object.keys(p.assets.characters || {}).length + Object.keys(p.assets.settings || {}).length}，关键帧 ${Object.keys(p.assets.keyframes).length}，视频 ${Object.values(p.assets.clips).filter((c) => c.file).length}，BGM ${p.assets.bgm?.file ? '有' : '无'}，成片 ${p.assets.final?.file ? '有' : '无'}`;
 }

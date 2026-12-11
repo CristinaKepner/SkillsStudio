@@ -514,7 +514,7 @@ export function registerLab(svc) {
   handle('lab:archetypes', (id, { q, character, limit } = {}) => {
     const p = store().get(id);
     const c = character && p.plan?.director?.characters?.find((x) => x.id === character);
-    const query = [q, c?.role, c?.identity, c?.wardrobe, p.brief, p.plan?.director?.style_anchor].filter(Boolean).join(' ');
+    const query = [q, c?.role, c?.identity, c?.wardrobe, p.brief, p.plan?.director?.base_style ?? p.plan?.director?.style_anchor].filter(Boolean).join(' ');
     return rankArchetypes(castLib().items || [], query, Math.min(40, Number(limit) || 16));
   });
   handle('lab:applyArchetype', (id, { character, key } = {}) => {
