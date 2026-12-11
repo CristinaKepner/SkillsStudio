@@ -139,6 +139,7 @@
     const all = list.filter((x) => x.root === (p.root || p.id)).sort((a, b) => a.version - b.version);
     put($view, h('div', { class: `lab2 r${String(p.ratio || '16:9').replace(':', 'x')}` },
       topBar(S, p, all),
+      p.importedScript ? h('small', { class: 'muted' }, tr('已导入剧本 · 禁止导演改写 · ', 'Imported script · Director edits locked · '), p.importedScript.filename) : null,
       briefRow(S, p),
       recipeRow(S, p),
       footageRow(S, p),
@@ -183,6 +184,13 @@
         h('div', { class: 'row center' },
           pills([15, 30, 60, 120], duration, (v) => { duration = v; S.state.labDuration = v; }, 'clock', (v) => (v >= 60 ? `${v / 60}m` : `${v}s`)),
           pills(['16:9', '9:16', '1:1'], ratio, (v) => { ratio = v; S.state.labRatio = v; }, 'frame', (v) => v)),
+        h('div', { class: 'row center' }, h('button', { class: 'chipbtn', onclick: () => guard(async () => {
+          const active = navigationIntent(S);
+          const p = await api['lab:importScript'](ratio);
+          if (!p || !active()) return;
+          selectProject(S, p.id); await renderLab(S, p.id);
+        }) }, icon('upload', 15), tr('导入分镜 CSV', 'Import storyboard CSV')), h('button', { class: 'linkish', onclick: () => guard(() => api['lab:scriptTemplate']()) }, tr('下载模板', 'Save CSV template'))),
+        h('small', { class: 'muted' }, tr('CSV 导入会锁定导演改写。可附首帧或素材，导入不触发生成。', 'CSV locks out director rewrites. Attach first frames or footage; importing does not generate media.')),
         h('div', { class: 'row center' }, h('button', { class: 'linkish footentry', onclick: () => openFootageStart(S) }, icon('film', 15), tr('用我拍的素材做片', 'Make a film from my footage'))),
         pending.length ? h('div', { class: 'tiles center' }, pending.map((x) => h('div', { class: 'tile sm' }, x.image ? h('img', { src: `sslab://pv/${thumbPath(x.image)}`, alt: '' }) : h('div', { class: 'ph' }), h('small', {}, x.title)))) : null),
       list.length ? h('div', { class: 'labgrid' }, list.map((x) => h('button', { class: 'labitem', onclick: () => { selectProject(S, x.id); renderLab(S); } },
@@ -518,7 +526,7 @@
       generate: shots.length ? `${Object.values(p.assets.clips).filter((c) => c.file).length}/${shots.length}` : '',
       edit: p.assets.final?.file ? '✓' : '',
     }[st];
-    const actions = planStage
+    const actions = planStage && p.importedScript ? [] : planStage
       ? [h('label', { class: 'spinput' }, inp), h('button', { class: 'iconbtn dark', 'aria-label': tr('按这个重做', 'Redo this station'), title: tr('重做这一环', 'Redo this station'), disabled: !!L.busy[st], onclick: run }, icon('redo', 17))]
       : st === 'generate'
         ? [h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframes')), h('button', { class: 'chipbtn dark', disabled: L.running || !p.plan, onclick: () => gen('clips') }, icon('play', 14), tr('生成镜头', 'Make clips')), h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('bgm') }, icon('music', 14), 'BGM')]
@@ -591,7 +599,7 @@
       })])) : null;
     const fix = issues.length ? h('div', { class: 'spins' }, h('span', { class: 'botmini', html: botSvg('talk', 22) }),
       h('span', { class: 'grow' }, issues.length > 1 ? tr(`${issues[0].text}（共 ${issues.length} 处）`, `${issues[0].en} (${issues.length} in all)`) : tr(issues[0].text, issues[0].en)),
-      h('button', { class: 'chipbtn sm dark', disabled: !!L.busy.cast, onclick: () => guard(async () => { L.busy.cast = true; L.busySince = Date.now(); L.trace = []; renderLab(S, p.id); try { L.project = await api['lab:fixContinuity'](p.id); } finally { L.busy.cast = false; renderLab(S, p.id); } }) }, L.busy.cast ? tr('修改中…', 'Fixing…') : tr('按设定修好', 'Fix it'))) : null;
+      h('button', { class: 'chipbtn sm dark', disabled: !!L.busy.cast || !!p.importedScript, onclick: () => guard(async () => { L.busy.cast = true; L.busySince = Date.now(); L.trace = []; renderLab(S, p.id); try { L.project = await api['lab:fixContinuity'](p.id); } finally { L.busy.cast = false; renderLab(S, p.id); } }) }, L.busy.cast ? tr('修改中…', 'Fixing…') : tr('按设定修好', 'Fix it'))) : null;
     return h('div', { class: 'castbody' },
       h('div', { class: 'row' },
         h('button', { class: 'chipbtn sm', onclick: () => openAssetPicker(S, p) }, icon('people', 13), tr('从资产库选', 'From assets')),
@@ -901,6 +909,8 @@
         h('details', { class: 'base-details', open: !s.overlay && !L.overlayDrafts[s.n] },
           h('summary', {}, icon('film', 14), tr('底片需求', 'Base shot details')),
           sourceRow(S, p, s),
+          p.importedScript && s.first_frame ? h('small', {}, tr('首帧画面：', 'Opening frame: '), s.first_frame) : null,
+          p.importedScript && s.sound_direction ? h('small', {}, tr('对白与声音：', 'Dialogue and sound: '), s.sound_direction) : null,
           field('what', 'image', 3), field('camera', 'camera'), field('lighting', 'lighting'),
           field('dialogue', 'talk', 1), field('sfx', 'fx', 1), field('music_cue', 'music', 1)),
         overlayEditor(S, p, s, clip),

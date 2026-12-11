@@ -59,7 +59,7 @@ export function keyframePrompt(plan, shot, ratio, refNames = []) {
     refNames.length ? `Reference images, in order: ${refNames.join('; ')}. Every character must be the same person as in their reference image: same face, age, hair, build and wardrobe (unless this shot changes the wardrobe below). Keep the setting's look from its reference.` : '',
     set ? `Setting: ${set.name} — ${set.look}.` : '',
     chars.length ? `Characters in this shot: ${chars.join(' | ')}.` : '',
-    `Shot: ${shot.shot_size}. ${shot.what}`,
+    `Shot: ${shot.shot_size}. ${shot.first_frame || shot.what}`,
     `Camera framing at the start of: ${shot.camera}.`,
     `Lighting: ${shot.lighting}.`,
     'Photographic, coherent anatomy, cinematic composition.',
@@ -70,7 +70,8 @@ export function keyframePrompt(plan, shot, ratio, refNames = []) {
 export function clipPrompt(plan, shot, language) {
   const d = plan.director;
   const sound = [
-    shot.dialogue ? `Dialogue (${language === '中文' ? 'Mandarin Chinese' : language}, lip-synced, clearly audible): ${shot.dialogue}` : 'No dialogue.',
+    shot.dialogue ? `Dialogue (${language === '中文' ? 'Mandarin Chinese' : language}, lip-synced, clearly audible): ${shot.dialogue}` : shot.sound_direction ? '' : 'No dialogue.',
+    shot.sound_direction || '',
     shot.sfx ? `Sound effects and ambience: ${shot.sfx}.` : '',
     'No background music (music is added in the edit).',
   ].filter(Boolean).join(' ');
@@ -80,7 +81,7 @@ export function clipPrompt(plan, shot, language) {
   const place = (d.settings || []).find((x) => x.id === shot.setting);
   return [
     `${shot.what}`,
-    place?.look ? `Setting (the same place in every shot): ${place.name ? `${place.name} — ` : ''}${place.look}.` : '',
+    place ? `Setting (the same place in every shot): ${[place.name, place.look].filter(Boolean).join(' — ')}.` : '',
     chars.length ? `Characters (keep exactly as described, same people as in the first frame): ${chars.join(' | ')}.` : '',
     `Camera: ${shot.camera}. Shot size ${shot.shot_size}.`,
     `Lighting: ${shot.lighting}. Style: ${baseStyle(d)}.`,

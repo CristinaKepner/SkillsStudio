@@ -1,6 +1,7 @@
 // IPC surface of the Lab. Registered from main.mjs with the app's shared services.
 import fs from 'node:fs';
 import path from 'node:path';
+import { importScript, scriptTemplate } from './script-import.mjs';
 import { randomUUID } from 'node:crypto';
 import { parseOverlay, overlayKey } from './overlay.mjs';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
@@ -104,6 +105,7 @@ export function registerLab(svc) {
   async function plan(id, stage, instruction, tr = [], signal) {
     const s = store();
     const p = s.get(id);
+    if (p.importedScript) throw Error('CSV 剧本已锁定，不能由导演重规划。');
     ev(id, { stage: stage || 'director', status: 'running' });
     const steps = !p.plan || !stage || stage === 'director' ? PLAN_STAGES : [stage];
     for (const st of steps) trace(id, tr, st, 'running');
@@ -207,6 +209,11 @@ export function registerLab(svc) {
     return s;
   }
 
+  handle('lab:importScript', ratio => importScript({ store: store(), dialog: svc.dialog, win: svc.win(), ffmpeg: ff, ratio }));
+  handle('lab:scriptTemplate', async () => {
+    const r = await svc.dialog.showSaveDialog(svc.win(), { defaultPath: '分镜模板.csv', filters: [{ name: 'CSV', extensions: ['csv'] }] });
+    if (!r.canceled && r.filePath) await fs.promises.writeFile(r.filePath, scriptTemplate, 'utf8');
+  });
   handle('lab:list', () => store().list());
   handle('lab:get', (id) => store().get(id));
   handle('lab:create', ({ brief, duration, ratio, ingredients, footage } = {}) => {
@@ -359,6 +366,7 @@ export function registerLab(svc) {
   handle('lab:continuity', (id) => continuityIssues(store().get(id).plan));
   handle('lab:fixContinuity', async (id) => {
     const p = store().get(id);
+    if (p.importedScript) throw Error('CSV 剧本已锁定，不能自动修改连续性。');
     if (!p.plan) throw new Error('还没有规划');
     const ac = startCall(id);
     const w = watchCall((e) => ev(id, e), { kind: 'plan', step: 'cast' });
@@ -619,6 +627,11 @@ export function registerLab(svc) {
       const done = [];
       // No plan yet: plan first, so the agent's shot edits have shots to land on. A director
       // re-plan redoes every station, so other re-plans in the same turn are dropped.
+      if (p.importedScript) {
+        const allowed = turn.edits.filter(e => e.type === 'add_skill' || e.type === 'set_asset');
+        if (allowed.length !== turn.edits.length) turn.reply = 'CSV 剧本已锁定，未执行改写。可以继续准备资产或确认生成。';
+        turn.edits = allowed;
+      }
       let replans = turn.edits.filter((e) => e.type === 'replan');
       if (replans.some((r) => r.stage === 'director') || !p.plan) replans = [{ type: 'replan', stage: 'director', instruction: (replans.find((r) => r.stage === 'director') || {}).instruction || '' }];
       const hadPlan = !!p.plan;
@@ -631,7 +644,12 @@ export function registerLab(svc) {
         if (!hadPlan && (e.type === 'set_shot' || e.type === 'remove_shot')) continue; // it never saw these shots
         let fields = {};
         try { fields = e.fields ? JSON.parse(e.fields) : {}; } catch {}
-        if (e.type === 'set_shot') { if (setShot(p, e.n, fields)) done.push(`改了第 ${e.n} 镜`); }
+        if (p.importedScript && e.type === 'set_asset') {
+          const asset = ['characters','settings'].includes(fields?.kind) && p.plan.director[fields.kind].find(x => x.id === fields.id);
+          if (asset && !asset.look && typeof fields.look === 'string' && fields.look.trim()) {
+            asset.look = fields.look.trim(); done.push(`补充资产参考：${asset.name}`);
+          }
+        } else if (e.type === 'set_shot') { if (setShot(p, e.n, fields)) done.push(`改了第 ${e.n} 镜`); }
         else if (e.type === 'remove_shot' && p.plan) { p.plan.shots = p.plan.shots.filter((x) => x.n !== e.n).map((x, i) => ({ ...x, n: i + 1 })); p.assets.keyframes = {}; p.assets.clips = {}; done.push(`删了第 ${e.n} 镜`); }
         else if (e.type === 'set_brief') { if (fields.brief) p.brief = fields.brief; if (fields.duration) p.duration = Number(fields.duration); if (fields.ratio) p.ratio = fields.ratio; done.push('更新了需求'); }
         else if (e.type === 'add_skill') { try { addIngredient(p, fields); done.push(`加入技能 ${fields.id}`); } catch {} }

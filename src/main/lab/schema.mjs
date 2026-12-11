@@ -88,3 +88,8 @@ export const AGENT_SCHEMA = obj({
   search: arr({ type: 'string' }, '0–3 web search queries when the answer needs facts, real references, trends or anything current you are not sure of; empty otherwise'),
   proposals: arr(obj({ what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'all'] }, shots: arr({ type: 'integer' }), label: str('button text, e.g. "先出 12 张关键帧"') })),
 });
+
+export const IMPORTED_AGENT_SCHEMA = obj({ ...AGENT_SCHEMA.properties, edits: arr(obj({
+  type: { type: 'string', enum: ['set_asset', 'add_skill'] },
+  fields: str('JSON object text. set_asset: {kind:"characters" or "settings",id,look} with a visual reference description for an existing asset without a look. add_skill: {id,role}. Never change the script.'),
+})) });

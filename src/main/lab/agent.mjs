@@ -7,7 +7,7 @@
 // said) and goal drift (the user changed their mind after seeing something) are different, and
 // generation is expensive, so align before spending.
 import { createMessage, baseParams, parseJsonReply } from '../llm.mjs';
-import { AGENT_SCHEMA } from './schema.mjs';
+import { AGENT_SCHEMA, IMPORTED_AGENT_SCHEMA } from './schema.mjs';
 import { estimate, totalSeconds } from './produce.mjs';
 import { skillMenu } from './plan.mjs';
 import { overlayPending, OVERLAY_SCHEMA } from './overlay.mjs';
@@ -55,13 +55,17 @@ export async function agentTurn({ client, model, project, catalog, message, pers
   const found = research?.length ? `## 刚联网搜到的（回复里用到就写出处，例如「据 xx」；不要编造搜索结果里没有的内容）\n${research.map((r) => `### 搜索：${r.query}\n${r.error ? `（搜索失败：${r.error}）` : `${r.summary}\n来源：${r.sources.map((s, i) => `[${i + 1}] ${s.title} ${s.url}`).join('；') || '无'}`}`).join('\n\n')}\n\n` : '';
   const searchRule = research ? '本轮已经搜过，search 留空。' : canSearch ? '需求里点名了具体的产品、公司、品牌、人物、作品或风格，而项目里还没有它的资料时，先在 search 里写 1–3 个具体的搜索词查清楚（这一轮不要做别的改动和提议，等结果回来再规划）；需要事实、真实参考片、行业趋势或最新信息时也一样。不需要就留空。' : '这次不能联网，search 留空；需要外部信息时直接告诉用户。';
   const user = `## 项目现状\n${digest(project)}\n\n${found}${persona ? `## 我的导演（跨实验记忆）\n${persona}\n\n` : ''}## 可引用的库技能\n${skillMenu(catalog, `${project.brief} ${message}`, 4)}\n\n## 最近对话\n${history || '（无）'}\n\n## 用户这一轮\n${message}\n\n## set_shot.overlay 数据格式\n${JSON.stringify(OVERLAY_SCHEMA)}\n\n（${searchRule}）`;
+  const schema = project.importedScript ? IMPORTED_AGENT_SCHEMA : AGENT_SCHEMA;
+  const mode = project.importedScript ? `
+本项目采用 CSV 锁定剧本。不可重规划、改写、删减分镜，不要声称修改了剧本。可以给未填写外观的角色/场景写视觉参考说明（set_asset），加入技能，或提议用户确认生成资产和视频。生成资产以原剧本为准。` : '';
   const params = {
     ...baseParams(model, { effort: 'medium' }),
     max_tokens: 8000,
-    system: SYSTEM,
-    messages: [{ role: 'user', content: user }],
-    output_config: { effort: 'medium', format: { type: 'json_schema', schema: AGENT_SCHEMA } },
-    __jsonHint: `Reply with one JSON object only, matching this schema:\n${JSON.stringify(AGENT_SCHEMA)}`,
+    system: SYSTEM + mode,
+    messages: [{ role: 'user', content: project.importedScript ? `${user}
+导入的分镜与资产：${JSON.stringify(project.plan)}` : user }],
+    output_config: { effort: 'medium', format: { type: 'json_schema', schema } },
+    __jsonHint: `Reply with one JSON object only, matching this schema:\n${JSON.stringify(schema)}`,
   };
   const msg = await createMessage(client, params, { signal, onProgress });
   const out = parseJsonReply(msg);
