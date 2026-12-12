@@ -73,7 +73,35 @@
   const thumb = (pv) => (pv ? `sslab://pv/${pv.thumb || thumbPath(pv.image)}` : null);
   const ws = (p) => (p ? `sslab://ws/${p}?v=${Date.now() >> 14}` : null);
 
-  const L = { id: localStorage.getItem('sslab.lab') || null, project: null, busy: {}, running: false, stage: null, shot: null, chatOpen: false, lastEvent: 0, ins: {}, recs: {}, pick: {}, moreOpen: {}, recQ: {}, redoHint: {}, trace: [], tab: 'chat', draft: '', live: null, job: null };
+  let selectedId = localStorage.getItem('sslab.lab') || null;
+  let renderVersion = 0;
+  let selectionVersion = 0;
+  const projects = new Map();
+  function projectState(id) {
+    if (!projects.has(id)) projects.set(id, {
+      id, project: null, busy: {}, running: false, trace: [], live: null, job: null, lastEvent: 0,
+      stage: null, shot: null, ins: {}, recs: {}, pick: {}, moreOpen: {}, recQ: {}, redoHint: {}, chatOpen: false, tab: 'chat', draft: '',
+    });
+    return projects.get(id);
+  }
+  // Creating or forking can finish after a more recent navigation.
+  function navigationIntent(S) {
+    const version = ++selectionVersion;
+    const page = S.state.page;
+    return () => selectionVersion === version && S.state.page === page;
+  }
+  function selectProject(S, id) {
+    selectedId = id;
+    selectionVersion++;
+    if (id) localStorage.setItem('sslab.lab', id);
+    else localStorage.removeItem('sslab.lab');
+    if (S.state.page === 'lab') {
+      S.put(S.$view);
+      document.body.classList.remove('botopen');
+    }
+  }
+  const visible = (S, id) => selectedId === id && S.state.page === 'lab';
+  const projectToast = (S, id, ...args) => { if (visible(S, id)) S.toast(...args); };
 
   function est(e) {
     if (!e) return '';
@@ -84,16 +112,28 @@
     return a.join(' · ');
   }
 
-  window.renderLab = async function renderLab(S) {
+  window.renderLab = renderLab;
+  async function renderLab(S, id = selectedId) {
+    if (!visible(S, id)) return;
+    const version = ++renderVersion;
+    const current = () => version === renderVersion && visible(S, id);
     const { h, put, api, $view } = S;
-    if (!L.id) return renderStart(S);
+    if (!id) return renderStart(S, current);
+    const L = projectState(id);
     let p;
-    try { p = await api['lab:get'](L.id); } catch { L.id = null; localStorage.removeItem('sslab.lab'); return renderStart(S); }
-    L.project = p;
-    L.running = await api['lab:running'](p.id).catch(() => false);
-    L.ins = (await api['lab:insights'](p.id).catch(() => null)) || {};
-    L.cont = p.plan ? (await api['lab:continuity'](p.id).catch(() => [])) || [] : [];
-    const all = (await api['lab:list']().catch(() => [])).filter((x) => x.root === (p.root || p.id)).sort((a, b) => a.version - b.version);
+    try { p = await api['lab:get'](id); } catch {
+      if (!current()) return;
+      selectProject(S, null);
+      return renderLab(S);
+    }
+    if (!current()) return;
+    const [running, ins, cont, list] = await Promise.all([
+      api['lab:running'](id).catch(() => false), api['lab:insights'](id).catch(() => null),
+      p.plan ? api['lab:continuity'](id).catch(() => []) : [], api['lab:list']().catch(() => []),
+    ]);
+    if (!current()) return;
+    Object.assign(L, { project: p, running, ins: ins || {}, cont: cont || [] });
+    const all = list.filter((x) => x.root === (p.root || p.id)).sort((a, b) => a.version - b.version);
     put($view, h('div', { class: `lab2 r${String(p.ratio || '16:9').replace(':', 'x')}` },
       topBar(S, p, all),
       briefRow(S, p),
@@ -107,12 +147,13 @@
       bot(S, p)));
     const log = document.querySelector('.botpanel .bpbody');
     if (log && (L.tab || 'chat') === 'chat') log.scrollTop = log.scrollHeight;
-  };
+  }
 
   // ---------- start ----------
-  async function renderStart(S) {
+  async function renderStart(S, current) {
     const { h, put, api, guard, $view } = S;
     const list = (await api['lab:list']().catch(() => [])) || [];
+    if (!current()) return;
     const box = h('input', { class: 'bigbrief', placeholder: tr('想拍什么？', 'What will you make?'), 'aria-label': tr('想拍什么', 'Brief') });
     box.value = S.state.labDraft || '';
     let duration = S.state.labDuration || 60;
@@ -122,13 +163,13 @@
     const go = () => guard(async () => {
       const brief = box.value.trim();
       if (!brief) return box.focus();
+      const currentNavigation = navigationIntent(S);
       const p = await api['lab:create']({ brief, duration, ratio, ingredients: pending.map((x) => x.id) });
+      if (!currentNavigation()) return;
       Object.assign(S.state, { labDraft: '', labPending: [] });
-      L.id = p.id;
-      L.chatOpen = true;
-      L.tab = 'chat';
-      localStorage.setItem('sslab.lab', p.id);
-      await window.renderLab(S);
+      selectProject(S, p.id);
+      projectState(p.id).chatOpen = true;
+      await renderLab(S);
       sendChat(S, p.id, brief);
     });
     box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) go(); });
@@ -141,7 +182,7 @@
           pills(['16:9', '9:16', '1:1'], ratio, (v) => { ratio = v; S.state.labRatio = v; }, 'frame', (v) => v)),
         h('div', { class: 'row center' }, h('button', { class: 'linkish footentry', onclick: () => openFootageStart(S) }, icon('film', 15), tr('用我拍的素材做片', 'Make a film from my footage'))),
         pending.length ? h('div', { class: 'tiles center' }, pending.map((x) => h('div', { class: 'tile sm' }, x.image ? h('img', { src: `sslab://pv/${thumbPath(x.image)}`, alt: '' }) : h('div', { class: 'ph' }), h('small', {}, x.title)))) : null),
-      list.length ? h('div', { class: 'labgrid' }, list.map((x) => h('button', { class: 'labitem', onclick: () => { L.id = x.id; localStorage.setItem('sslab.lab', x.id); window.renderLab(S); } },
+      list.length ? h('div', { class: 'labgrid' }, list.map((x) => h('button', { class: 'labitem', onclick: () => { selectProject(S, x.id); renderLab(S); } },
         x.poster ? h('img', { src: ws(x.poster), alt: '' }) : h('div', { class: 'ph' }, icon('film', 22)),
         h('b', {}, x.title || x.brief.slice(0, 18) || x.id),
         h('small', { class: 'muted' }, `v${x.version || 1}`, x.final ? icon('play', 12) : null)))) : null));
@@ -150,17 +191,26 @@
 
   // ---------- top ----------
   function topBar(S, p, all) {
-    const { h, api, guard } = S;
+    const { h, guard } = S;
     const u = p.usage || {};
     return h('div', { class: 'lab2top' },
-      h('button', { class: 'iconbtn', 'aria-label': tr('全部实验', 'All experiments'), onclick: () => { L.id = null; localStorage.removeItem('sslab.lab'); renderStart(S); } }, icon('back', 18)),
+      h('button', { class: 'iconbtn', 'aria-label': tr('全部实验', 'All experiments'), onclick: () => { selectProject(S, null); renderLab(S); } }, icon('back', 18)),
       h('div', { class: 'grow' }),
       h('span', { class: 'usage', title: tr('已生成', 'Generated') }, icon('image', 14), String(u.images || 0), icon('video', 14), `${u.videoSeconds || 0}s`),
-      all.map((x) => h('button', { class: `ver ${x.id === p.id ? 'on' : ''}`, title: x.id === p.id ? p.note || x.title : x.title, onclick: () => { L.id = x.id; localStorage.setItem('sslab.lab', x.id); L.shot = null; window.renderLab(S); } }, `v${x.version || 1}`)),
-      h('button', { class: 'iconbtn dashed', 'aria-label': tr('分支一个实验', 'Branch'), title: tr('分支一个实验', 'Branch'), onclick: () => guard(async () => { const c = await api['lab:fork'](p.id, ''); L.id = c.id; localStorage.setItem('sslab.lab', c.id); window.renderLab(S); }) }, icon('branch', 15)));
+      all.map((x) => h('button', { class: `ver ${x.id === p.id ? 'on' : ''}`, title: x.id === p.id ? p.note || x.title : x.title, onclick: () => { selectProject(S, x.id); renderLab(S); } }, `v${x.version || 1}`)),
+      h('button', { class: 'iconbtn dashed', 'aria-label': tr('分支一个实验', 'Branch'), title: tr('分支一个实验', 'Branch'), onclick: () => guard(() => forkProject(S, p.id)) }, icon('branch', 15)));
+  }
+
+  async function forkProject(S, id) {
+    const current = navigationIntent(S);
+    const c = await S.api['lab:fork'](id, '');
+    if (!current()) return;
+    selectProject(S, c.id);
+    return renderLab(S);
   }
 
   function briefRow(S, p) {
+    const L = projectState(p.id);
     const { h, api, guard } = S;
     const brief = h('input', { class: 'bigbrief', value: p.brief, placeholder: tr('想拍什么？', 'What will you make?'), 'aria-label': tr('想拍什么', 'Brief') });
     brief.addEventListener('change', () => guard(async () => { L.project = await api['lab:update'](p.id, { brief: brief.value }); }));
@@ -175,22 +225,25 @@
   }
 
   function recipeRow(S, p) {
+    const L = projectState(p.id);
     const { h, api, guard } = S;
-    const cycle = (i) => guard(async () => { const next = ROLES[(ROLES.indexOf(i.role) + 1) % ROLES.length]; L.project = await api['lab:setIngredient'](p.id, i.id, { role: next }); window.renderLab(S); });
+    const cycle = (i) => guard(async () => { const next = ROLES[(ROLES.indexOf(i.role) + 1) % ROLES.length]; L.project = await api['lab:setIngredient'](p.id, i.id, { role: next }); renderLab(S, p.id); });
     return h('div', { class: 'tiles' },
       (p.ingredients || []).map((i) => h('div', { class: 'tile' },
         i.preview?.image ? h('img', { src: thumb(i.preview), alt: '' }) : h('div', { class: 'ph' }, icon(i.kind === 'video' ? 'video' : 'lib', 22)),
         h('button', { class: 'role', title: tr(`借${i.role}（点一下换）`, `borrows ${roleName(i.role)} (click to change)`), onclick: () => cycle(i) }, tr(ROLE_CH[i.role] || '·', (ROLE_EN[i.role] || '·').slice(0, 1).toUpperCase())),
-        h('button', { class: 'rm', 'aria-label': tr('移除', 'Remove'), onclick: () => guard(async () => { await api['lab:removeIngredient'](p.id, i.id); window.renderLab(S); }) }, icon('x', 12)),
+        h('button', { class: 'rm', 'aria-label': tr('移除', 'Remove'), onclick: () => guard(async () => { await api['lab:removeIngredient'](p.id, i.id); renderLab(S, p.id); }) }, icon('x', 12)),
         h('small', { title: i.title }, i.title))),
       h('button', { class: 'tile add', title: tr('从技能库加', 'From library'), 'aria-label': tr('从技能库加', 'From library'), onclick: () => openPicker(S, p) }, icon('plus', 24)),
-      h('button', { class: 'tile add', title: tr('参考视频：学它的风格', 'Reference video: borrow its style'), 'aria-label': tr('加参考视频', 'Add a reference video'), onclick: () => guard(async () => { await api['lab:addVideo'](p.id); window.renderLab(S); }) }, icon('video', 22)),
-      (p.footage || []).length ? null : h('button', { class: 'tile add', title: tr('我拍的素材：剪进片子', 'My footage: cut into the film'), 'aria-label': tr('加我拍的素材', 'Add my footage'), onclick: () => guard(async () => { L.project = await api['lab:addFootage'](p.id, {}); window.renderLab(S); if ((L.project.footage || []).length) lookThenPlan(S, p.id, ''); }) }, icon('film', 22)));
+      h('button', { class: 'tile add', title: tr('参考视频：学它的风格', 'Reference video: borrow its style'), 'aria-label': tr('加参考视频', 'Add a reference video'), onclick: () => guard(async () => { await api['lab:addVideo'](p.id); renderLab(S, p.id); }) }, icon('video', 22)),
+      (p.footage || []).length ? null : h('button', { class: 'tile add', title: tr('我拍的素材：剪进片子', 'My footage: cut into the film'), 'aria-label': tr('加我拍的素材', 'Add my footage'), onclick: () => guard(async () => { L.project = await api['lab:addFootage'](p.id, {}); renderLab(S, p.id); if ((L.project.footage || []).length) lookThenPlan(S, p.id, ''); }) }, icon('film', 22)));
   }
 
   async function openPicker(S, p) {
+    const L = projectState(p.id);
     const { h, api, guard } = S;
     let cat = await api['lib:catalog']();
+    if (!visible(S, p.id)) return;
     const q = h('input', { type: 'search', placeholder: tr('搜', 'Search'), 'aria-label': tr('搜索', 'Search') });
     const grid = h('div', { class: 'pickgrid' });
     const imp = h('button', { class: 'iconbtn', 'aria-label': tr('导入我的技能', 'Import my skills'), title: tr('导入我的技能', 'Import my skills'), onclick: () => guard(async () => {
@@ -198,7 +251,7 @@
       if (!ids?.length) return;
       cat = await api['lib:catalog']();
       for (const id of ids) L.project = await api['lab:addIngredient'](p.id, { id });
-      S.toast(tr(`导入 ${ids.length} 个，正在分类`, `Imported ${ids.length}; filing them`));
+      projectToast(S, p.id, tr(`导入 ${ids.length} 个，正在分类`, `Imported ${ids.length}; filing them`));
       draw();
     }) }, icon('upload', 17));
     const dlg = h('dialog', { class: 'picker' }, h('div', { class: 'row' }, q, imp, h('button', { class: 'iconbtn', 'aria-label': tr('完成', 'Done'), onclick: () => dlg.close() }, icon('check', 18))), grid);
@@ -212,7 +265,7 @@
         h('b', {}, s.title || s.name), s.pack === 'mine' ? h('small', { class: 'muted' }, tr('我的', 'Mine')) : null)));
     };
     q.addEventListener('input', draw);
-    dlg.addEventListener('close', () => { dlg.remove(); window.renderLab(S); });
+    dlg.addEventListener('close', () => { dlg.remove(); renderLab(S, p.id); });
     document.body.append(dlg);
     draw();
     dlg.showModal();
@@ -286,13 +339,13 @@
     start.onclick = () => guard(async () => {
       const brief = need.value.trim() || tr('把这些素材剪成一条好看的片子', 'Cut these clips into a good film');
       start.disabled = true;
+      const currentNavigation = navigationIntent(S);
       const p = await api['lab:create']({ brief, duration: duration || suggest(), ratio: ratio === 'auto' ? undefined : ratio, ingredients: [...chosen.keys()], footage: items.map((x) => x.path) });
+      if (!currentNavigation()) return;
       Object.assign(S.state, { footDraft: '', labPending: [] });
       dlg.close();
-      L.id = p.id;
-      L.chatOpen = true;
-      L.tab = 'chat';
-      localStorage.setItem('sslab.lab', p.id);
+      selectProject(S, p.id);
+      projectState(p.id).chatOpen = true;
       S.setPage('lab');
       lookThenPlan(S, p.id, brief);
     });
@@ -315,13 +368,14 @@
 
   /** Look at the footage, then hand the brief to the director. */
   async function lookThenPlan(S, id, brief) {
-    S.toast(tr('导演在看素材…', 'The director is looking through the footage…'));
-    try { await S.api['lab:analyzeFootage'](id); } catch (e) { S.toast(e.message, 'err'); }
-    if (L.id === id) await window.renderLab(S).catch(() => {});
+    projectToast(S, id, tr('导演在看素材…', 'The director is looking through the footage…'));
+    try { await S.api['lab:analyzeFootage'](id); } catch (e) { projectToast(S, id, e.message, 'err'); }
+    await renderLab(S, id).catch(() => {});
     if (brief) sendChat(S, id, brief);
   }
 
   function footageRow(S, p) {
+    const L = projectState(p.id);
     const { h, api, guard } = S;
     const ft = p.footage || [];
     if (!ft.length) return null;
@@ -329,12 +383,12 @@
     for (const sh of p.plan?.shots || []) if (sh.source?.footage) used.set(sh.source.footage, [...(used.get(sh.source.footage) || []), sh.n]);
     const done = ft.filter((f) => f.status === 'done').length;
     const pending = ft.filter((f) => f.status !== 'done').length;
-    const add = (folder) => guard(async () => { L.project = await api['lab:addFootage'](p.id, { folder }); window.renderLab(S); api['lab:analyzeFootage'](p.id).then(() => window.renderLab(S)).catch((e) => S.toast(e.message, 'err')); });
+    const add = (folder) => guard(async () => { L.project = await api['lab:addFootage'](p.id, { folder }); renderLab(S, p.id); api['lab:analyzeFootage'](p.id).then(() => renderLab(S, p.id)).catch((e) => projectToast(S, p.id, e.message, 'err')); });
     return h('section', { class: 'footrow', 'aria-label': tr('我的素材', 'My footage') },
       h('div', { class: 'foothead' }, icon('film', 15), h('b', {}, tr('我的素材', 'My footage')),
         h('small', { class: 'muted' }, tr(`${ft.length} 段 · ${mmss(ft.reduce((a, f) => a + (f.duration || 0), 0))} · 看过 ${done}`, `${ft.length} clips · ${mmss(ft.reduce((a, f) => a + (f.duration || 0), 0))} · ${done} seen`)),
         h('span', { class: 'grow' }),
-        pending ? h('button', { class: 'linkish', onclick: () => guard(async () => { await api['lab:analyzeFootage'](p.id); window.renderLab(S); }) }, tr(ft.some((f) => f.status === 'failed') ? '重看没看成的' : '接着看', ft.some((f) => f.status === 'failed') ? 'Retry failed' : 'Look now')) : null,
+        pending ? h('button', { class: 'linkish', onclick: () => guard(async () => { await api['lab:analyzeFootage'](p.id); renderLab(S, p.id); }) }, tr(ft.some((f) => f.status === 'failed') ? '重看没看成的' : '接着看', ft.some((f) => f.status === 'failed') ? 'Retry failed' : 'Look now')) : null,
         h('button', { class: 'iconbtn', title: tr('加视频', 'Add videos'), 'aria-label': tr('加视频', 'Add videos'), onclick: () => add(false) }, icon('plus', 15)),
         h('button', { class: 'iconbtn', title: tr('加文件夹', 'Add a folder'), 'aria-label': tr('加文件夹', 'Add a folder'), onclick: () => add(true) }, icon('folder', 15))),
       h('div', { class: 'foottiles' }, ft.map((f) => {
@@ -346,13 +400,14 @@
           h('span', { class: 'tag' }, `${f.id} · ${mmss(f.duration)}`),
           h('span', { class: `fstate ${f.status}` }, tr(...st)),
           uses.length ? h('span', { class: 'fuse', title: tr(`用在第 ${uses.join('、')} 镜`, `Used in shot ${uses.join(', ')}`) }, `×${uses.length}`) : null,
-          h('button', { class: 'rm', 'aria-label': tr('移除', 'Remove'), onclick: () => guard(async () => { await api['lab:removeFootage'](p.id, f.id); window.renderLab(S); }) }, icon('x', 12)),
+          h('button', { class: 'rm', 'aria-label': tr('移除', 'Remove'), onclick: () => guard(async () => { await api['lab:removeFootage'](p.id, f.id); renderLab(S, p.id); }) }, icon('x', 12)),
           h('small', {}, f.desc?.place || f.desc?.summary || f.name));
       })));
   }
 
   /** In the shot panel: which stretch of which clip this shot is cut from. */
   function sourceRow(S, p, s) {
+    const L = projectState(p.id);
     const { h, api, guard } = S;
     const ft = p.footage || [];
     if (!ft.length) return null;
@@ -367,7 +422,7 @@
       const end = Number(b.value) || start + Number(s.seconds || 4);
       L.project = await api['lab:update'](p.id, { shot: { n: s.n, fields: { source: f ? { footage: f.id, start, end } : { footage: '', start: 0, end: 0 } } } });
       if (f) await api['lab:generate'](p.id, { what: 'footage' }).catch(() => {});
-      window.renderLab(S);
+      renderLab(S, p.id);
     });
     for (const el of [sel, a, b]) el.addEventListener('change', save);
     return h('div', { class: 'row srcrow' }, icon('film', 14), h('small', { class: 'muted' }, tr('画面', 'Picture')), sel, src.footage ? [a, h('small', {}, '–'), b, h('small', { class: 'muted' }, 's')] : null);
@@ -375,18 +430,20 @@
 
   // ---------- pipeline ----------
   function stageState(p, id) {
+    const L = projectState(p.id);
     if (L.busy[id] || (L.busy.agent && !p.plan && id === 'director')) return 'run';
     if (id === 'generate' && L.running) return 'run';
     const s = (p.stages || {})[id];
     return s === 'done' ? 'done' : s === 'stale' || s === 'partial' ? 'warn' : 'todo';
   }
   function pipeline(S, p) {
+    const L = projectState(p.id);
     const { h } = S;
     const states = STAGES.map(([id]) => stageState(p, id));
     const lastDone = states.lastIndexOf('done');
     return h('nav', { class: 'pipe', 'aria-label': tr('管线', 'Pipeline') },
       h('div', { class: 'rail' }), h('div', { class: 'rail fill', style: `width:calc((100% - 80px) * ${Math.max(0, lastDone) / (STAGES.length - 1)})` }),
-      STAGES.map(([id, zh, en], i) => h('button', { class: `node ${states[i]} ${L.stage === id ? 'sel' : ''}`, 'aria-pressed': String(L.stage === id), title: L.ins[id] ? tr(L.ins[id].text, L.ins[id].en || L.ins[id].text) : '', onclick: () => { L.stage = L.stage === id ? null : id; window.renderLab(S); } },
+      STAGES.map(([id, zh, en], i) => h('button', { class: `node ${states[i]} ${L.stage === id ? 'sel' : ''}`, 'aria-pressed': String(L.stage === id), title: L.ins[id] ? tr(L.ins[id].text, L.ins[id].en || L.ins[id].text) : '', onclick: () => { L.stage = L.stage === id ? null : id; renderLab(S, p.id); } },
         h('span', { class: 'dot' }, icon(id, 20)), L.ins[id] ? h('span', { class: 'ndot', 'aria-label': tr('有建议', 'Has a tip') }) : null, h('small', {}, tr(zh, en)))));
   }
 
@@ -398,6 +455,7 @@
    * (the filmstrip below already shows the pictures). Shots the station's tip is about are marked.
    */
   function stageNow(S, p, st) {
+    const L = projectState(p.id);
     const { h } = S;
     const shots = p.plan?.shots || [];
     if (!shots.length) return h('p', { class: 'muted small spempty' }, tr('还没有规划：在下面的对话里说想拍什么', 'Nothing planned yet: say what to make in the chat below'));
@@ -431,14 +489,14 @@
     }[st] || ((s) => [s.what || '']);
     return h('div', { class: 'spnow' }, shots.map((s) => {
       const [text, tone = ''] = line(s);
-      return h('button', { class: `nrow ${hit.has(s.n) ? 'hit' : ''} ${tone}`, title: text, onclick: () => { L.shot = shots.indexOf(s); window.renderLab(S); setTimeout(() => document.querySelector('.shotpanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50); } },
+      return h('button', { class: `nrow ${hit.has(s.n) ? 'hit' : ''} ${tone}`, title: text, onclick: () => { L.shot = shots.indexOf(s); renderLab(S, p.id); setTimeout(() => visible(S, p.id) && document.querySelector('.shotpanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50); } },
         h('b', {}, String(s.n).padStart(2, '0')), h('span', { class: 'v' }, text), h('small', {}, `${s.seconds}s`));
     }));
   }
 
   const PLAN_ST = ['director', 'cast', 'shots', 'camera', 'lighting', 'sound'];
   const WHY_GROUP = { 补这一环: ['对症', 'Answers the tip'], 配方同款: ['跟配方同类', 'Like your recipe'], 我常用: ['你常用', 'You use these'], 合你口味: ['合你口味', 'Your taste'], 我的: ['你的技能', 'Yours'], 同题材: ['题材相近', 'Close to this film'], 这一环: ['适合这一环', 'For this station'] };
-  const picks = (st) => (L.pick[st] ||= new Map());
+  const picks = (L, st) => (L.pick[st] ||= new Map());
 
   /** A skill's small picture; plays its clip on hover when one can be loaded. */
   function skillPic(S, x, st, cls) {
@@ -457,6 +515,7 @@
    * change it (picked skills and a sentence, one redo) → more skills, folded away.
    */
   function stagePanel(S, p) {
+    const L = projectState(p.id);
     const { h, api, guard } = S;
     const st = L.stage;
     const [zh, en] = STAGE_NAME[st];
@@ -481,9 +540,9 @@
     const added = () => new Set((L.project?.ingredients || p.ingredients || []).map((i) => i.id));
     const useBtn = (x, data) => {
       if (added().has(x.id)) return h('span', { class: 'usebtn in' }, icon('check', 13), tr('在配方里', 'In recipe'));
-      if (!planStage) return h('button', { class: 'usebtn', onclick: () => guard(async () => { L.project = await api['lab:addIngredient'](p.id, { id: x.id, role: data.role }); window.renderLab(S); }) }, icon('plus', 13), tr('加入配方', 'Add'));
-      const on = picks(st).has(x.id);
-      return h('button', { class: `usebtn ${on ? 'on' : ''}`, 'aria-pressed': String(on), onclick: () => { if (on) picks(st).delete(x.id); else picks(st).set(x.id, { id: x.id, title: x.title, role: data.role }); drawSkills(L.recs[st]?.data); drawComposer(); } }, icon(on ? 'check' : 'plus', 13), on ? tr('已选', 'Picked') : tr('用上', 'Use'));
+      if (!planStage) return h('button', { class: 'usebtn', onclick: () => guard(async () => { L.project = await api['lab:addIngredient'](p.id, { id: x.id, role: data.role }); renderLab(S, p.id); }) }, icon('plus', 13), tr('加入配方', 'Add'));
+      const on = picks(L, st).has(x.id);
+      return h('button', { class: `usebtn ${on ? 'on' : ''}`, 'aria-pressed': String(on), onclick: () => { if (on) picks(L, st).delete(x.id); else picks(L, st).set(x.id, { id: x.id, title: x.title, role: data.role }); drawSkills(L.recs[st]?.data); drawComposer(); } }, icon(on ? 'check' : 'plus', 13), on ? tr('已选', 'Picked') : tr('用上', 'Use'));
     };
     const reason = (x) => (x.reason ? tr(x.reason.zh, x.reason.en) : WHY_GROUP[x.why] ? tr(...WHY_GROUP[x.why]) : '');
     const drawSkills = (data) => {
@@ -494,7 +553,7 @@
       const rest = items.filter((x) => !top.includes(x));
       S.put(sugBox,
         top.length ? h('div', { class: 'sughead' }, h('small', { class: 'muted' }, ins && top.some((x) => x.fix) ? tr('可以这样改', 'Skills that answer it') : tr('可以试试', 'Worth a try'))) : null,
-        top.length ? h('div', { class: 'sugcards' }, top.map((x) => h('div', { class: `sugcard ${picks(st).has(x.id) ? 'on' : ''}`, title: x.blurb },
+        top.length ? h('div', { class: 'sugcards' }, top.map((x) => h('div', { class: `sugcard ${picks(L, st).has(x.id) ? 'on' : ''}`, title: x.blurb },
           skillPic(S, x, st, 'sugpic'),
           h('div', { class: 'sugtxt' }, h('b', {}, x.title), h('small', {}, ins && x.fix ? x.blurb || reason(x) : reason(x))),
           useBtn(x, data)))) : null);
@@ -513,7 +572,7 @@
             h('button', { class: 'linkish', onclick: () => openPicker(S, p) }, tr('去整个技能库挑', 'Browse the whole library'))),
           groups.length ? groups.map((g) => h('div', { class: 'skgroup' },
             h('small', { class: 'skgh' }, tr(...(WHY_GROUP[g.why] || [g.why, g.why]))),
-            g.items.map((x) => h('div', { class: `skrow ${picks(st).has(x.id) ? 'on' : ''}` },
+            g.items.map((x) => h('div', { class: `skrow ${picks(L, st).has(x.id) ? 'on' : ''}` },
               skillPic(S, x, st, 'skpic'),
               h('div', { class: 'sktxt' }, h('b', {}, x.title), h('small', {}, x.blurb)),
               g.why === '补这一环' && ins ? null : h('small', { class: 'skwhy' }, reason(x)),
@@ -521,28 +580,28 @@
     };
 
     // Change it: plan stations redo with the picked skills and a sentence; the others make or cut.
-    const gen = (what) => guard(async () => { await api['lab:generate'](p.id, { what }); L.running = true; window.renderLab(S); });
+    const gen = (what) => guard(async () => { await api['lab:generate'](p.id, { what }); renderLab(S, p.id); });
     const drawComposer = () => {
       if (planStage) {
-        const chosen = [...picks(st).values()];
+        const chosen = [...picks(L, st).values()];
         const inp = h('input', { placeholder: ins ? tr('说说想怎么改（可以不填）', 'What to change (optional)') : tr('想改什么？', 'What to change?'), 'aria-label': tr('修改要求', 'Instruction') });
         inp.value = L.redoHint[st] || '';
         const run = () => guard(async () => {
-          const list = [...picks(st).values()];
-          L.busy[st] = true; L.busySince = Date.now(); L.trace = []; L.redoHint[st] = ''; picks(st).clear();
-          window.renderLab(S);
+          const list = [...picks(L, st).values()];
+          L.busy[st] = true; L.busySince = Date.now(); L.trace = []; L.redoHint[st] = ''; picks(L, st).clear();
+          renderLab(S, p.id);
           try {
             for (const x of list) L.project = await api['lab:addIngredient'](p.id, { id: x.id, role: x.role });
             const said = [inp.value.trim(), ...list.map((x) => tr(`用上「${x.title}」`, `use "${x.title}"`))].filter(Boolean).join(tr('；', '; '));
             await api['lab:plan'](p.id, { stage: st, instruction: said });
-          } finally { L.busy[st] = false; window.renderLab(S); }
+          } finally { L.busy[st] = false; renderLab(S, p.id); }
         });
         inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) run(); });
         inp.addEventListener('input', () => { L.redoHint[st] = inp.value; });
         const label = chosen.length ? tr(`用 ${chosen.length} 个技能重做${zh}`, `Redo with ${chosen.length} skill${chosen.length > 1 ? 's' : ''}`) : tr(`重做${zh}`, `Redo ${en.toLowerCase()}`);
         S.put(composer,
           h('div', { class: 'cbox' },
-            chosen.map((x) => h('span', { class: 'cchip' }, x.title, h('button', { 'aria-label': tr(`不用「${x.title}」`, `Drop "${x.title}"`), onclick: () => { picks(st).delete(x.id); drawSkills(L.recs[st]?.data); drawComposer(); } }, icon('x', 11)))),
+            chosen.map((x) => h('span', { class: 'cchip' }, x.title, h('button', { 'aria-label': tr(`不用「${x.title}」`, `Drop "${x.title}"`), onclick: () => { picks(L, st).delete(x.id); drawSkills(L.recs[st]?.data); drawComposer(); } }, icon('x', 11)))),
             inp),
           h('button', { class: 'chipbtn dark', disabled: !!L.busy[st] || !p.plan && st !== 'director', onclick: run }, icon('redo', 14), label));
       } else if (st === 'generate') {
@@ -569,7 +628,7 @@
 
     return h('section', { class: 'stagepanel sp3', 'aria-label': tr(zh, en) },
       h('div', { class: 'sphead' }, h('span', { class: 'spico' }, icon(st, 18)), h('b', {}, tr(zh, en)), sub ? h('small', { class: 'muted' }, sub) : null, h('div', { class: 'grow' }),
-        h('button', { class: 'iconbtn ghostbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.stage = null; window.renderLab(S); } }, icon('x', 15))),
+        h('button', { class: 'iconbtn ghostbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.stage = null; renderLab(S, p.id); } }, icon('x', 15))),
       h('div', { class: 'spsec' }, h('small', { class: 'sptitle' }, tr('现在', 'Now')), st === 'cast' ? castPanelBody(S, p) : st === 'edit' ? editPanelBody(S, p) : stageNow(S, p, st)),
       st === 'edit' ? null : h('div', { class: 'spsec' },
         ins && st !== 'cast' ? h('div', { class: 'spins' }, h('span', { class: 'botmini', html: botSvg('talk', 22) }), h('span', {}, tr(ins.text, ins.en || ins.text))) : null,
@@ -581,11 +640,12 @@
   // ---------- 角色 (cast) ----------
   const WARD_COLORS = ['#FFE9B8', '#DCE6F2', '#EFE9E1', '#E3EFE5', '#F3E1EC', '#E8E3F6'];
   function castPanelBody(S, p) {
+    const L = projectState(p.id);
     const { h, api, guard } = S;
     const d = p.plan?.director || {};
     const chars = d.characters || [];
     const shots = p.plan?.shots || [];
-    const gen = (what) => guard(async () => { await api['lab:generate'](p.id, { what }); L.running = true; window.renderLab(S); });
+    const gen = (what) => guard(async () => { await api['lab:generate'](p.id, { what }); renderLab(S, p.id); });
     const edit = (c) => {
       const f = (k, label, rows = 2) => { const t = h('textarea', { rows, 'aria-label': label }); t.value = c[k] || ''; return [h('small', { class: 'muted' }, label), t]; };
       const [l1, idT] = f('identity', tr('外貌（不会变）', 'Fixed look'));
@@ -594,7 +654,7 @@
       const dlg = h('dialog', { class: 'labeldlg castdlg', 'aria-label': c.name },
         h('h3', {}, c.name), l1, idT, l2, wT, l3, vT,
         h('div', { class: 'row' }, h('div', { class: 'grow' }), h('button', { class: 'ghost', onclick: () => dlg.close() }, tr('取消', 'Cancel')),
-          h('button', { class: 'primary', onclick: () => guard(async () => { L.project = await api['lab:castSet'](p.id, { character: c.id, patch: { identity: idT.value, wardrobe: wT.value, voice: vT.value } }); dlg.close(); window.renderLab(S); }) }, tr('保存', 'Save'))));
+          h('button', { class: 'primary', onclick: () => guard(async () => { L.project = await api['lab:castSet'](p.id, { character: c.id, patch: { identity: idT.value, wardrobe: wT.value, voice: vT.value } }); dlg.close(); renderLab(S, p.id); }) }, tr('保存', 'Save'))));
       dlg.addEventListener('close', () => dlg.remove());
       document.body.append(dlg);
       dlg.showModal();
@@ -604,19 +664,19 @@
       const locked = !!p.locks?.characters?.[c.id];
       const kfs = shots.filter((s) => (s.characters || []).includes(c.id) && p.assets.keyframes[s.n]);
       const pickFrom = h('select', { 'aria-label': tr('从这一镜取定妆照', 'Use this shot as the reference') }, h('option', { value: '' }, tr('从某一镜取…', 'From a shot…')), kfs.map((s) => h('option', { value: s.n }, tr(`第 ${s.n} 镜`, `Shot ${s.n}`))));
-      pickFrom.addEventListener('change', () => pickFrom.value && guard(async () => { L.project = await api['lab:castFromShot'](p.id, { character: c.id, n: Number(pickFrom.value) }); window.renderLab(S); }));
+      pickFrom.addEventListener('change', () => pickFrom.value && guard(async () => { L.project = await api['lab:castFromShot'](p.id, { character: c.id, n: Number(pickFrom.value) }); renderLab(S, p.id); }));
       return h('article', { class: 'castcard' },
         ref ? h('img', { src: ws(ref), alt: c.name }) : h('div', { class: 'ph castph' }, tr('还没有定妆照', 'No reference yet')),
         h('div', { class: 'castinfo' },
           h('div', { class: 'row' }, h('b', {}, c.name), h('small', { class: 'muted' }, c.role || ''), h('div', { class: 'grow' }),
-            h('button', { class: `lockbtn ${locked ? 'on' : ''}`, 'aria-pressed': String(locked), title: tr('锁定后不会被重画', 'Locked references are never redrawn'), onclick: () => guard(async () => { L.project = await api['lab:castLock'](p.id, { character: c.id, locked: !locked }); window.renderLab(S); }) }, locked ? tr('已锁定', 'Locked') : tr('锁定', 'Lock'))),
+            h('button', { class: `lockbtn ${locked ? 'on' : ''}`, 'aria-pressed': String(locked), title: tr('锁定后不会被重画', 'Locked references are never redrawn'), onclick: () => guard(async () => { L.project = await api['lab:castLock'](p.id, { character: c.id, locked: !locked }); renderLab(S, p.id); }) }, locked ? tr('已锁定', 'Locked') : tr('锁定', 'Lock'))),
           h('small', { class: 'castid', title: c.identity || c.look }, c.identity || c.look || tr('外貌还没写', 'No fixed look yet')),
           h('div', { class: 'chips' }, c.wardrobe ? h('span', { class: 'c', style: `background:${WARD_COLORS[0]}` }, c.wardrobe) : null, c.voice ? h('span', { class: 'c' }, tr(`声音：${c.voice}`, `Voice: ${c.voice}`)) : null),
           h('div', { class: 'row castacts' },
             h('button', { class: 'chipbtn sm', onclick: () => edit(c) }, tr('改设定', 'Edit')),
             kfs.length ? pickFrom : null,
             h('button', { class: 'chipbtn sm', disabled: L.running, onclick: () => guard(async () => { L.project = await api['lab:castRedraw'](p.id, { character: c.id }); gen('characters'); }) }, ref ? tr('重画', 'Redraw') : tr('画定妆照', 'Draw')),
-            c.asset ? h('small', { class: 'okt' }, tr('已在资产库', 'In assets')) : h('button', { class: 'chipbtn sm', onclick: () => guard(async () => { await api['lab:castToAsset'](p.id, { character: c.id }); S.toast(tr('已存进资产库', 'Saved to assets')); window.renderLab(S); }) }, tr('存进资产库', 'Save to assets')))));
+            c.asset ? h('small', { class: 'okt' }, tr('已在资产库', 'In assets')) : h('button', { class: 'chipbtn sm', onclick: () => guard(async () => { await api['lab:castToAsset'](p.id, { character: c.id }); projectToast(S, p.id, tr('已存进资产库', 'Saved to assets')); renderLab(S, p.id); }) }, tr('存进资产库', 'Save to assets')))));
     };
     // The state grid: one row per character, one column per shot (outfit · emotion · in hand).
     const issues = L.cont || [];
@@ -635,7 +695,7 @@
       })])) : null;
     const fix = issues.length ? h('div', { class: 'spins' }, h('span', { class: 'botmini', html: botSvg('talk', 22) }),
       h('span', { class: 'grow' }, issues.length > 1 ? tr(`${issues[0].text}（共 ${issues.length} 处）`, `${issues[0].en} (${issues.length} in all)`) : tr(issues[0].text, issues[0].en)),
-      h('button', { class: 'chipbtn sm dark', disabled: !!L.busy.cast, onclick: () => guard(async () => { L.busy.cast = true; L.busySince = Date.now(); L.trace = []; window.renderLab(S); try { L.project = await api['lab:fixContinuity'](p.id); } finally { L.busy.cast = false; window.renderLab(S); } }) }, L.busy.cast ? tr('修改中…', 'Fixing…') : tr('按设定修好', 'Fix it'))) : null;
+      h('button', { class: 'chipbtn sm dark', disabled: !!L.busy.cast, onclick: () => guard(async () => { L.busy.cast = true; L.busySince = Date.now(); L.trace = []; renderLab(S, p.id); try { L.project = await api['lab:fixContinuity'](p.id); } finally { L.busy.cast = false; renderLab(S, p.id); } }) }, L.busy.cast ? tr('修改中…', 'Fixing…') : tr('按设定修好', 'Fix it'))) : null;
     return h('div', { class: 'castbody' },
       h('div', { class: 'row' },
         h('button', { class: 'chipbtn sm', onclick: () => openAssetPicker(S, p) }, icon('people', 13), tr('从资产库选', 'From assets')),
@@ -648,21 +708,24 @@
   }
 
   async function openAssetPicker(S, p, character) {
+    const L = projectState(p.id);
     const { h, api, guard } = S;
     const list = (await api['assets:list']({ kind: 'character' })) || [];
+    if (!visible(S, p.id)) return;
     const grid = h('div', { class: 'pickgrid' });
     const dlg = h('dialog', { class: 'picker' }, h('div', { class: 'row' }, h('b', { class: 'grow' }, tr('从资产库选角色', 'Cast from your assets')), h('button', { class: 'iconbtn', 'aria-label': tr('关闭', 'Close'), onclick: () => dlg.close() }, icon('x', 16))), grid);
     S.put(grid, list.length ? list.map((a) => {
       const ref = (a.refs || []).find((r) => r.main) || (a.refs || [])[0];
-      return h('button', { class: 'pick', title: a.identity || '', onclick: () => guard(async () => { L.project = await api['lab:castFromAsset'](p.id, { asset: a.id, character }); dlg.close(); S.toast(tr(`${a.name} 进组了`, `${a.name} is cast`)); }) },
+      return h('button', { class: 'pick', title: a.identity || '', onclick: () => guard(async () => { L.project = await api['lab:castFromAsset'](p.id, { asset: a.id, character }); dlg.close(); projectToast(S, p.id, tr(`${a.name} 进组了`, `${a.name} is cast`)); }) },
         ref ? h('img', { src: ws(ref.file), alt: '' }) : h('div', { class: 'ph' }, icon('people', 20)), h('b', {}, a.name || tr('未命名', 'Untitled')), h('small', { class: 'muted' }, a.role || ''));
     }) : h('p', { class: 'muted small' }, tr('资产库里还没有角色：在实验里点「存进资产库」，或去「资产」页新建', 'No characters yet: save one from an experiment, or make one in Assets')));
-    dlg.addEventListener('close', () => { dlg.remove(); window.renderLab(S); });
+    dlg.addEventListener('close', () => { dlg.remove(); renderLab(S, p.id); });
     document.body.append(dlg);
     dlg.showModal();
   }
 
   async function openArchetypes(S, p, character) {
+    const L = projectState(p.id);
     const { h, api, guard } = S;
     const chars = p.plan?.director?.characters || [];
     let target = character || chars[0]?.id;
@@ -676,10 +739,10 @@
       S.put(grid, items.length ? items.map((a) => h('div', { class: 'arch' },
         a.thumb ? h('img', { src: `sslab://pv/${a.thumb}`, alt: '', loading: 'lazy' }) : h('div', { class: 'ph' }, icon('people', 18)),
         h('div', { class: 'archtxt' }, h('b', {}, a.archetype), h('small', { class: 'muted' }, [a.medium, a.title].filter(Boolean).join(' · ')), h('small', {}, a.identity), h('small', { class: 'muted' }, a.wardrobe)),
-        chars.length ? h('button', { class: 'chipbtn sm dark', onclick: () => guard(async () => { L.project = await api['lab:applyArchetype'](p.id, { character: target, key: a.key }); dlg.close(); S.toast(tr('换上了这个形象', 'Look applied')); }) }, tr('用这个形象', 'Use this look')) : null)) : h('p', { class: 'muted small' }, tr('没有找到', 'Nothing found')));
+        chars.length ? h('button', { class: 'chipbtn sm dark', onclick: () => guard(async () => { L.project = await api['lab:applyArchetype'](p.id, { character: target, key: a.key }); dlg.close(); projectToast(S, p.id, tr('换上了这个形象', 'Look applied')); }) }, tr('用这个形象', 'Use this look')) : null)) : h('p', { class: 'muted small' }, tr('没有找到', 'Nothing found')));
     });
     q.addEventListener('input', () => { clearTimeout(q._t); q._t = setTimeout(draw, 250); });
-    dlg.addEventListener('close', () => { dlg.remove(); window.renderLab(S); });
+    dlg.addEventListener('close', () => { dlg.remove(); renderLab(S, p.id); });
     document.body.append(dlg);
     dlg.showModal();
     draw();
@@ -687,10 +750,11 @@
 
   // ---------- 剪辑 (cut) ----------
   function editPanelBody(S, p) {
+    const L = projectState(p.id);
     const { h, api, guard } = S;
     const tl = p.assets.final?.timeline;
     const prefs = { beats: true, exposure: true, trimHead: true, levels: true, ...(p.editPrefs || {}) };
-    const toggle = (k, zh, en, tip) => h('button', { class: `fchip ${prefs[k] ? 'on' : ''}`, 'aria-pressed': String(!!prefs[k]), title: tip, onclick: () => guard(async () => { L.project = await api['lab:update'](p.id, { editPrefs: { [k]: !prefs[k] } }); window.renderLab(S); }) }, tr(zh, en));
+    const toggle = (k, zh, en, tip) => h('button', { class: `fchip ${prefs[k] ? 'on' : ''}`, 'aria-pressed': String(!!prefs[k]), title: tip, onclick: () => guard(async () => { L.project = await api['lab:update'](p.id, { editPrefs: { [k]: !prefs[k] } }); renderLab(S, p.id); }) }, tr(zh, en));
     const m = tl?.music;
     const segs = tl?.segs || [];
     const tot = tl?.total || 1;
@@ -712,11 +776,12 @@
         h('b', {}, String(x.n).padStart(2, '0')), h('small', {}, `${x.dur}s`),
         h('small', { class: x.exposure ? 'okt' : 'muted' }, tr(`亮度 ${x.exposure > 0 ? '+' : ''}${x.exposure || 0}`, `exp ${x.exposure || 0}`)),
         h('small', { class: 'muted' }, tr(`原声 ${x.gain > 0 ? '+' : ''}${x.gain || 0} dB`, `sound ${x.gain || 0} dB`))))) : null,
-      tl?.segs ? h('div', { class: 'row' }, h('button', { class: 'chipbtn sm', onclick: () => guard(async () => { const f = await api['lab:exportProject'](p.id); if (f) S.toast(tr('已导出工程', 'Project exported')); }) }, icon('download', 13), tr('导出工程（Final Cut / DaVinci）', 'Export project (Final Cut / DaVinci)'))) : null);
+      tl?.segs ? h('div', { class: 'row' }, h('button', { class: 'chipbtn sm', onclick: () => guard(async () => { const f = await api['lab:exportProject'](p.id); if (f) projectToast(S, p.id, tr('已导出工程', 'Project exported')); }) }, icon('download', 13), tr('导出工程（Final Cut / DaVinci）', 'Export project (Final Cut / DaVinci)'))) : null);
   }
 
   // ---------- drawer: 资产 ----------
   function assetsTab(S, p) {
+    const L = projectState(p.id);
     const { h, api, guard } = S;
     const d = p.plan?.director || {};
     const shots = p.plan?.shots || [];
@@ -726,12 +791,12 @@
       const ref = p.assets.characters?.[c.id];
       return h('div', { class: 'acard' }, ref ? h('img', { src: ws(ref), alt: c.name }) : h('div', { class: 'ph' }, icon('people', 18)),
         h('div', { class: 'row' }, h('b', {}, c.name), p.locks?.characters?.[c.id] ? h('span', { class: 'tagdark' }, tr('锁定', 'Locked')) : null, h('div', { class: 'grow' }),
-          c.asset ? h('small', { class: 'okt' }, tr('已在资产库', 'In assets')) : h('button', { class: 'chipbtn sm dark', onclick: () => guard(async () => { await api['lab:castToAsset'](p.id, { character: c.id }); S.toast(tr('已存进资产库', 'Saved')); window.renderLab(S); }) }, tr('存进资产库', 'Save'))));
+          c.asset ? h('small', { class: 'okt' }, tr('已在资产库', 'In assets')) : h('button', { class: 'chipbtn sm dark', onclick: () => guard(async () => { await api['lab:castToAsset'](p.id, { character: c.id }); projectToast(S, p.id, tr('已存进资产库', 'Saved')); renderLab(S, p.id); }) }, tr('存进资产库', 'Save'))));
     });
     const sets = (d.settings || []).map((x) => h('div', { class: 'acard' }, p.assets.settings?.[x.id] ? h('img', { src: ws(p.assets.settings[x.id]), alt: x.name }) : h('div', { class: 'ph' }, icon('frame', 18)),
-      h('div', { class: 'row' }, h('b', {}, x.name), h('div', { class: 'grow' }), x.asset ? h('small', { class: 'okt' }, tr('已在资产库', 'In assets')) : h('button', { class: 'chipbtn sm', onclick: () => guard(async () => { await api['lab:settingToAsset'](p.id, { setting: x.id }); window.renderLab(S); }) }, tr('存进资产库', 'Save')))));
-    const kfs = shots.filter((s) => p.assets.keyframes[s.n]).map((s) => h('button', { class: 'athumb', title: tr(`第 ${s.n} 镜`, `Shot ${s.n}`), onclick: () => { L.shot = shots.indexOf(s); window.renderLab(S); } }, h('img', { src: ws(p.assets.keyframes[s.n]), alt: '' }), h('i', {}, String(s.n).padStart(2, '0'))));
-    const clips = shots.filter((s) => p.assets.clips[s.n]?.file).map((s) => h('button', { class: 'athumb', title: tr(`第 ${s.n} 镜`, `Shot ${s.n}`), onclick: () => { L.shot = shots.indexOf(s); window.renderLab(S); } }, p.assets.keyframes[s.n] ? h('img', { src: ws(p.assets.keyframes[s.n]), alt: '' }) : h('div', { class: 'ph' }), h('span', { class: 'pm' }, icon('play', 10)), h('i', {}, String(s.n).padStart(2, '0'))));
+      h('div', { class: 'row' }, h('b', {}, x.name), h('div', { class: 'grow' }), x.asset ? h('small', { class: 'okt' }, tr('已在资产库', 'In assets')) : h('button', { class: 'chipbtn sm', onclick: () => guard(async () => { await api['lab:settingToAsset'](p.id, { setting: x.id }); renderLab(S, p.id); }) }, tr('存进资产库', 'Save')))));
+    const kfs = shots.filter((s) => p.assets.keyframes[s.n]).map((s) => h('button', { class: 'athumb', title: tr(`第 ${s.n} 镜`, `Shot ${s.n}`), onclick: () => { L.shot = shots.indexOf(s); renderLab(S, p.id); } }, h('img', { src: ws(p.assets.keyframes[s.n]), alt: '' }), h('i', {}, String(s.n).padStart(2, '0'))));
+    const clips = shots.filter((s) => p.assets.clips[s.n]?.file).map((s) => h('button', { class: 'athumb', title: tr(`第 ${s.n} 镜`, `Shot ${s.n}`), onclick: () => { L.shot = shots.indexOf(s); renderLab(S, p.id); } }, p.assets.keyframes[s.n] ? h('img', { src: ws(p.assets.keyframes[s.n]), alt: '' }) : h('div', { class: 'ph' }), h('span', { class: 'pm' }, icon('play', 10)), h('i', {}, String(s.n).padStart(2, '0'))));
     return h('div', { class: 'assetstab' },
       row(tr('角色', 'Characters'), String((d.characters || []).length), h('button', { class: 'chipbtn sm', onclick: () => openAssetPicker(S, p) }, tr('从资产库选', 'From assets')), chars.length ? h('div', { class: 'agrid' }, chars) : h('p', { class: 'muted small' }, tr('还没有角色', 'No characters yet'))),
       sets.length ? row(tr('场景', 'Settings'), String(sets.length), null, h('div', { class: 'agrid' }, sets)) : null,
@@ -741,11 +806,12 @@
         h('button', { class: 'chipbtn sm', onclick: () => api['lab:reveal'](p.id) }, icon('folder', 12), tr('文件夹', 'Folder')),
         h('div', { class: 'row' },
           p.assets.bgm?.file ? h('audio', { src: ws(p.assets.bgm.file), controls: true, preload: 'none' }) : null,
-          p.assets.final?.file ? h('button', { class: 'chipbtn sm dark', onclick: () => guard(async () => { if (await api['lab:export'](p.id)) S.toast(tr('已导出', 'Exported')); }) }, icon('download', 12), tr('导出成片', 'Export film')) : null)));
+          p.assets.final?.file ? h('button', { class: 'chipbtn sm dark', onclick: () => guard(async () => { if (await api['lab:export'](p.id)) projectToast(S, p.id, tr('已导出', 'Exported')); }) }, icon('download', 12), tr('导出成片', 'Export film')) : null)));
   }
 
   // ---------- filmstrip ----------
   function filmstrip(S, p) {
+    const L = projectState(p.id);
     const { h } = S;
     if (!p.plan) {
       return h('div', { class: 'strip empty' }, Array.from({ length: 6 }, (_, i) => h('div', { class: `ghost ${L.busy.agent ? 'shimmer' : ''}` }, h('span', {}, String(i + 1).padStart(2, '0')))));
@@ -755,7 +821,7 @@
       const kf = p.assets.keyframes[s.n];
       const qa = clip?.qa;
       const dot = clip?.status === 'running' ? 'run' : clip?.status === 'failed' ? 'bad' : clip?.file ? (qa && qa.score != null && qa.score <= 3 ? 'warn' : 'ok') : kf ? 'kf' : '';
-      return h('button', { class: `shot ${L.shot === idx ? 'sel' : ''}`, onclick: () => { L.shot = L.shot === idx ? null : idx; window.renderLab(S); } },
+      return h('button', { class: `shot ${L.shot === idx ? 'sel' : ''}`, onclick: () => { L.shot = L.shot === idx ? null : idx; renderLab(S, p.id); } },
         h('div', { class: 'thumb' },
           kf ? h('img', { src: ws(kf), alt: '' }) : h('div', { class: 'ph' }, icon('image', 20)),
           clip?.file ? h('span', { class: 'playmark' }, icon('play', 12)) : null,
@@ -770,6 +836,7 @@
   }
 
   function shotPanel(S, p) {
+    const L = projectState(p.id);
     const { h, api, guard } = S;
     const s = p.plan?.shots[L.shot];
     if (!s) return null;
@@ -781,7 +848,7 @@
       ta.addEventListener('change', () => guard(async () => { L.project = await api['lab:update'](p.id, { shot: { n: s.n, fields: { [k]: ta.value } } }); }));
       return h('label', { class: 'f' }, icon(ic, 15), ta);
     };
-    const gen = (what) => guard(async () => { await api['lab:generate'](p.id, { what, shots: [s.n] }); L.running = true; window.renderLab(S); });
+    const gen = (what) => guard(async () => { await api['lab:generate'](p.id, { what, shots: [s.n] }); renderLab(S, p.id); });
     return h('div', { class: 'shotpanel' },
       h('div', { class: 'media' },
         clip?.file ? h('video', { src: ws(clip.file), poster: kf ? ws(kf) : null, controls: true }) : kf ? h('img', { src: ws(kf), alt: '' }) : h('div', { class: 'ph' }, icon('image', 28)),
@@ -794,12 +861,13 @@
           h('button', { class: 'chipbtn', disabled: L.running, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframe')),
           h('button', { class: 'chipbtn dark', disabled: L.running, onclick: () => gen('clips') }, icon('play', 14), tr('生成', 'Make')),
           h('div', { class: 'grow' }),
-          h('button', { class: 'iconbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.shot = null; window.renderLab(S); } }, icon('x', 16)))));
+          h('button', { class: 'iconbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.shot = null; renderLab(S, p.id); } }, icon('x', 16)))));
   }
 
   // ---------- film ----------
   function filmCard(S, p) {
-    const { h, api, guard, toast } = S;
+    const L = projectState(p.id);
+    const { h, api, guard } = S;
     if (!p.plan) return null;
     const fin = p.assets.final;
     const tl = fin?.timeline;
@@ -807,11 +875,11 @@
       h('div', { class: 'bar' }, tl ? (spans || []).map((x) => h('span', { class: cls, style: `left:${(x.start / tl.total) * 100}%;width:${((x.end - x.start) / tl.total) * 100}%` })) : null));
     const make = () => guard(async () => {
       const e = await api['lab:estimate'](p.id, { what: 'all' });
+      if (!visible(S, p.id)) return;
       if ((e.images || e.videoSeconds) && !confirm(`${tr('将生成', 'Will generate')} ${est(e)}`)) return;
       await api['lab:generate'](p.id, { what: 'all' });
-      L.running = true;
-      toast(tr('开始出片', 'Making the film'));
-      window.renderLab(S);
+      projectToast(S, p.id, tr('开始出片', 'Making the film'));
+      renderLab(S, p.id);
     });
     const firstKf = p.assets.keyframes[p.plan.shots[0]?.n];
     return h('div', { class: `filmcard ${fin?.file ? '' : 'nofilm'}` },
@@ -821,33 +889,37 @@
         tl ? [lane('film', tl.shots, 'v'), lane('talk', tl.dialogue, 'd'), lane('fx', tl.sfx, 'f'), lane('music', tl.bgm, 'b')] : null,
         h('div', { class: 'row' },
           L.running
-            ? h('button', { class: 'chipbtn', onclick: () => guard(async () => { await api['lab:stop'](p.id); L.running = false; window.renderLab(S); }) }, icon('stop', 14), tr('停', 'Stop'))
+            ? h('button', { class: 'chipbtn', onclick: () => guard(async () => { await api['lab:stop'](p.id); renderLab(S, p.id); }) }, icon('stop', 14), tr('停', 'Stop'))
             : h('button', { class: 'chipbtn dark big', onclick: make }, icon('generate', 16), tr('出片', 'Make film')),
-          fin?.file ? h('button', { class: 'iconbtn', 'aria-label': tr('导出', 'Export'), title: tr('导出', 'Export'), onclick: () => guard(async () => { if (await api['lab:export'](p.id)) toast(tr('已导出', 'Exported')); }) }, icon('download', 17)) : null,
+          fin?.file ? h('button', { class: 'iconbtn', 'aria-label': tr('导出', 'Export'), title: tr('导出', 'Export'), onclick: () => guard(async () => { if (await api['lab:export'](p.id)) projectToast(S, p.id, tr('已导出', 'Exported')); }) }, icon('download', 17)) : null,
           h('button', { class: 'iconbtn', 'aria-label': tr('打开文件夹', 'Show folder'), title: tr('打开文件夹', 'Show folder'), onclick: () => api['lab:reveal'](p.id) }, icon('folder', 17)))));
   }
 
   // ---------- guide bot ----------
   async function sendChat(S, id, text, choice) {
-    L.busy.agent = true;
+    const L = projectState(id);
+    const request = Symbol();
+    L.busy.agent = request;
     L.busySince = Date.now();
     L.trace = [];
     L.live = null;
-    if (L.project && L.project.id === id) { L.project.chat.push({ role: 'user', text: choice || text }); window.renderLab(S).catch(() => {}); }
-    try { await S.api['lab:chat'](id, { text, choice }); } catch (e) { S.toast(e.message, 'err'); }
+    if (L.project) { L.project.chat.push({ role: 'user', text: choice || text }); renderLab(S, id).catch(() => {}); }
+    try { await S.api['lab:chat'](id, { text, choice }); } catch (e) { projectToast(S, id, e.message, 'err'); }
+    if (L.busy.agent !== request) return;
     L.busy.agent = false;
-    if (L.id === id) window.renderLab(S);
+    renderLab(S, id);
   }
 
   /** The next step, judged from the project's state: what the folded bot says, with up to three actions. */
   function guide(S, p) {
+    const L = projectState(p.id);
     const { api, guard } = S;
-    const run = (what, shots) => () => guard(async () => { await api['lab:generate'](p.id, { what, shots }); L.running = true; window.renderLab(S); });
+    const run = (what, shots) => () => guard(async () => { await api['lab:generate'](p.id, { what, shots }); renderLab(S, p.id); });
     const last = [...(p.chat || [])].reverse().find((m) => m.role === 'agent');
     const isLast = last && last === p.chat[p.chat.length - 1];
     const stop = { label: tr('停止', 'Stop'), ic: 'stop', fn: () => S.api['lab:cancel'](p.id) };
-    if (L.busy.agent || Object.values(L.busy).some(Boolean)) return { say: liveLine(), typing: !L.live?.chars, mood: 'think', acts: [stop, { label: tr('看过程', 'Details'), ic: 'talk', fn: () => { L.chatOpen = true; L.tab = 'chat'; window.renderLab(S); } }] };
-    if (L.running) return { say: jobLine(p), mood: 'think', acts: [{ label: tr('停止', 'Stop'), ic: 'stop', fn: () => S.api['lab:stop'](p.id) }, { label: tr('看过程', 'Details'), ic: 'talk', fn: () => { L.chatOpen = true; L.tab = 'chat'; window.renderLab(S); } }] };
+    if (L.busy.agent || Object.values(L.busy).some(Boolean)) return { say: liveLine(L), typing: !L.live?.chars, mood: 'think', acts: [stop, { label: tr('看过程', 'Details'), ic: 'talk', fn: () => { L.chatOpen = true; L.tab = 'chat'; renderLab(S, p.id); } }] };
+    if (L.running) return { say: jobLine(L), mood: 'think', acts: [{ label: tr('停止', 'Stop'), ic: 'stop', fn: () => S.api['lab:stop'](p.id) }, { label: tr('看过程', 'Details'), ic: 'talk', fn: () => { L.chatOpen = true; L.tab = 'chat'; renderLab(S, p.id); } }] };
     if (isLast && last.ask) return { mood: 'talk', say: last.ask.question, acts: last.ask.options.map((o) => ({ label: o.label, title: o.why, ic: 'check', fn: () => sendChat(S, p.id, o.label, o.label) })) };
     if (isLast && last.proposals?.length) return { mood: 'talk', say: last.text, acts: last.proposals.slice(0, 2).map((pr, i) => ({ label: pr.label.length > 12 ? pr.label.slice(0, 12) + '…' : pr.label, title: `${pr.label} · ${est(pr.estimate)}`, ic: pr.what === 'keyframes' ? 'image' : pr.what === 'edit' ? 'edit' : 'play', dark: i === 0, fn: run(pr.what, pr.shots) })) };
     if (!p.ingredients?.length && !p.plan) return { say: tr('挑 1–3 个参考？', 'Pick 1–3 references?'), acts: [{ label: tr('去挑', 'Pick'), ic: 'plus', dark: true, fn: () => openPicker(S, p) }, { label: tr('直接排', 'Just plan'), ic: 'director', fn: () => sendChat(S, p.id, tr('开始规划', 'Start planning')) }] };
@@ -860,11 +932,11 @@
     if (noClip.length) return { say: tr(`还差 ${noClip.length} 镜`, `${noClip.length} shots to go`), acts: [{ label: tr('生成镜头', 'Make clips'), ic: 'play', dark: true, fn: run('clips') }, { label: tr('出片', 'Make film'), ic: 'generate', fn: run('all') }] };
     if (weak.length && !p.assets.final?.file) return { say: tr(`第 ${weak.join('、')} 镜不太对`, `Shots ${weak.join(', ')} look off`), acts: [{ label: tr('怎么改', 'How to fix'), ic: 'talk', dark: true, fn: () => { L.chatOpen = true; sendChat(S, p.id, tr(`第 ${weak.join('、')} 镜质检分低，怎么改？`, `Shots ${weak.join(', ')} scored low; how to fix?`)); } }, { label: tr('先合成', 'Cut anyway'), ic: 'edit', fn: run('all') }] };
     if (!p.assets.final?.file) return { say: tr('镜头齐了，合成？', 'All shots ready. Cut?'), acts: [{ label: tr('合成', 'Cut'), ic: 'edit', dark: true, fn: run('all') }] };
-    return { mood: 'done', say: tr('成片好了', 'Your film is ready'), acts: [{ label: tr('播放', 'Play'), ic: 'play', dark: true, fn: () => { const v = document.querySelector('.filmcard video'); if (v) { v.scrollIntoView({ behavior: 'smooth' }); v.play(); } } }, { label: tr('分支', 'Branch'), ic: 'branch', fn: () => guard(async () => { const c = await api['lab:fork'](p.id, ''); L.id = c.id; localStorage.setItem('sslab.lab', c.id); window.renderLab(S); }) }] };
+    return { mood: 'done', say: tr('成片好了', 'Your film is ready'), acts: [{ label: tr('播放', 'Play'), ic: 'play', dark: true, fn: () => { const v = document.querySelector('.filmcard video'); if (v) { v.scrollIntoView({ behavior: 'smooth' }); v.play(); } } }, { label: tr('分支', 'Branch'), ic: 'branch', fn: () => guard(() => forkProject(S, p.id)) }] };
   }
 
   /** One line for what the director is doing now (folded bubble, header). */
-  function liveLine() {
+  function liveLine(L) {
     const r = L.trace.find((x) => x.status === 'running');
     const lv = L.live;
     const base = r ? `${stepName(r.step)}${r.detail ? '：' + r.detail : ''}` : tr('想一想', 'Thinking');
@@ -879,7 +951,7 @@
     return { ref: tr(`参考图 ${n}`, `Reference ${n}`), kf: tr(`关键帧 ${n}`, `Keyframe ${n}`), clip: tr(`第 ${n} 镜`, `Shot ${n}`), qa: tr(`质检 ${n}`, `QA ${n}`) }[kind] || (k === 'bgm' ? 'BGM' : k === 'edit' ? tr('剪辑合成', 'Cut') : k === 'ffmpeg' ? tr('下载 ffmpeg', 'Get ffmpeg') : k);
   };
   const NOTE = (n) => ({ queued: tr('排队中', 'queued'), pending: tr('排队中', 'queued'), submitted: tr('已提交', 'submitted'), running: tr('生成中', 'rendering'), processing: tr('生成中', 'rendering'), in_progress: tr('生成中', 'rendering'), succeeded: tr('下载中', 'downloading'), downloading: tr('第一次用，下载中', 'first use, downloading') }[n] || n || '');
-  function jobLine(p) {
+  function jobLine(L) {
     const items = Object.entries(L.job?.items || {});
     const run = items.filter(([, x]) => x.status === 'running');
     const done = items.filter(([, x]) => x.status === 'done').length;
@@ -890,7 +962,7 @@
   }
 
   /** The live box under the trace: latest thinking, the reply as it is written, counters, stop. */
-  function liveBox(S) {
+  function liveBox(S, L) {
     const { h, api } = S;
     const lv = L.live;
     const kids = [];
@@ -907,10 +979,11 @@
 
   /** Generation in progress: one row per item with its state, elapsed time and any error. */
   function jobCard(S, p) {
+    const L = projectState(p.id);
     const { h, api } = S;
     const items = Object.entries(L.job?.items || {});
     return h('div', { class: 'jobcard' },
-      h('div', { class: 'jhead' }, icon('generate', 14), h('b', { class: 'grow' }, jobLine(p)),
+      h('div', { class: 'jhead' }, icon('generate', 14), h('b', { class: 'grow' }, jobLine(L)),
         L.running ? h('button', { class: 'chipbtn sm', onclick: () => api['lab:stop'](p.id) }, icon('stop', 12), tr('停止', 'Stop')) : null),
       items.length ? h('div', { class: 'trace' }, items.map(([k, x]) => h('div', { class: `tr ${x.status}` },
         h('span', { class: 'tdot' }, x.status === 'done' ? icon('check', 11) : x.status === 'failed' ? icon('x', 11) : null),
@@ -934,6 +1007,7 @@
   }
 
   function planCard(S, p, full) {
+    const L = projectState(p.id);
     const { h } = S;
     const d = p.plan.director;
     const shots = p.plan.shots;
@@ -953,14 +1027,15 @@
       (p.ingredients || []).length ? h('div', { class: 'contrib' }, (p.ingredients || []).slice(0, 4).map((i) => h('span', { title: i.title },
         i.preview?.image ? h('img', { src: thumb(i.preview), alt: '' }) : h('span', { class: 'phs' }), tr(`借${i.role}`, `borrows ${roleName(i.role)}`)))) : null,
       d.notes ? h('details', { class: 'notes', open: !!full }, h('summary', {}, tr('配方怎么用的', 'How the recipe is used')), h('p', {}, d.notes)) : null,
-      full ? h('div', { class: 'shotlist' }, shots.map((s, i) => h('button', { class: 'srow', onclick: () => { L.shot = i; window.renderLab(S); } },
+      full ? h('div', { class: 'shotlist' }, shots.map((s, i) => h('button', { class: 'srow', onclick: () => { L.shot = i; renderLab(S, p.id); } },
         h('i', {}, String(s.n).padStart(2, '0')), h('span', { class: 'mono' }, `${s.seconds}s`), h('span', {}, s.shot_size || ''), h('span', { class: 'grow', title: s.what }, s.what),
         h('span', { class: 'cw' }, camWord(s.camera)), s.dialogue ? icon('talk', 12) : null, s.sfx ? icon('fx', 12) : null))) : null);
   }
 
   function agentMsg(S, p, m, { latest, last, planned }) {
+    const L = projectState(p.id);
     const { h, api, guard } = S;
-    const run = (what, shots) => () => guard(async () => { await api['lab:generate'](p.id, { what, shots }); L.running = true; window.renderLab(S); });
+    const run = (what, shots) => () => guard(async () => { await api['lab:generate'](p.id, { what, shots }); renderLab(S, p.id); });
     const rows = m.trace || [];
     const total = rows.reduce((a, r) => a + (r.ms || 0), 0);
     return h('div', { class: `amsg ${m.error ? 'err' : ''}` },
@@ -978,6 +1053,7 @@
   }
 
   function chatTab(S, p) {
+    const L = projectState(p.id);
     const { h } = S;
     const chat = (p.chat || []).slice(-24);
     const agentIdx = chat.map((m, i) => (m.role === 'agent' ? i : -1)).filter((i) => i >= 0);
@@ -986,7 +1062,7 @@
     const body = chat.map((m, i) => (m.role === 'user'
       ? h('div', { class: 'umsg' }, m.text)
       : agentMsg(S, p, m, { latest: i === lastAgent, last: i === chat.length - 1, planned: i === lastPlanned })));
-    if (L.busy.agent || Object.values(L.busy).some(Boolean)) body.push(h('div', { class: 'amsg live' }, L.trace.length ? traceRows(S, L.trace, true) : null, liveBox(S)));
+    if (L.busy.agent || Object.values(L.busy).some(Boolean)) body.push(h('div', { class: 'amsg live' }, L.trace.length ? traceRows(S, L.trace, true) : null, liveBox(S, L)));
     if (L.running || (L.job && Date.now() - (L.job.t1 || Date.now()) < 8000)) body.push(jobCard(S, p));
     if (!body.length) body.push(h('div', { class: 'bpempty' }, h('span', { class: 'botmini', html: botSvg('idle', 40) }), h('p', {}, tr('说想拍的，我来排导演、分镜、运镜、光和声音', 'Say what to make; I plan direction, shots, camera, light and sound'))));
     return body;
@@ -1011,6 +1087,7 @@
   }
 
   function botPanel(S, p) {
+    const L = projectState(p.id);
     const { h } = S;
     const g = guide(S, p);
     const busy = L.busy.agent || Object.values(L.busy).some(Boolean);
@@ -1028,16 +1105,17 @@
       h('header', { class: 'bphead' },
         h('span', { class: `botface sm ${g.mood || 'idle'}`, html: botSvg(busy ? 'think' : g.mood) }),
         h('div', { class: 'bpwho' }, h('b', {}, tr('导演', 'Director')),
-          h('small', { class: busy || L.running ? 'live' : '' }, busy ? h('span', {}, `${runRow ? stepName(runRow.step) : tr('想', 'Thinking')} · `, h('span', { class: 'ttick', 'data-t0': L.busySince || runRow?.t0 || '' }, '')) : L.running ? jobLine(p) : g.say)),
-        h('div', { class: 'bptabs', role: 'tablist' }, tabs.map(([id, ic, label]) => h('button', { role: 'tab', 'aria-selected': String(tab === id), 'aria-label': label, title: label, class: tab === id ? 'on' : '', onclick: () => { L.tab = id; window.renderLab(S); } }, icon(ic, 17)))),
-        h('button', { class: 'iconbtn ghostbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.chatOpen = false; window.renderLab(S); } }, icon('min', 16))),
+          h('small', { class: busy || L.running ? 'live' : '' }, busy ? h('span', {}, `${runRow ? stepName(runRow.step) : tr('想', 'Thinking')} · `, h('span', { class: 'ttick', 'data-t0': L.busySince || runRow?.t0 || '' }, '')) : L.running ? jobLine(L) : g.say)),
+        h('div', { class: 'bptabs', role: 'tablist' }, tabs.map(([id, ic, label]) => h('button', { role: 'tab', 'aria-selected': String(tab === id), 'aria-label': label, title: label, class: tab === id ? 'on' : '', onclick: () => { L.tab = id; renderLab(S, p.id); } }, icon(ic, 17)))),
+        h('button', { class: 'iconbtn ghostbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.chatOpen = false; renderLab(S, p.id); } }, icon('min', 16))),
       body,
-      h('footer', { class: 'bpfoot' }, h('label', { class: 'bpinput' }, input), h('button', { class: 'iconbtn dark', 'aria-label': tr('发送', 'Send'), disabled: L.busy.agent, onclick: send }, icon('send', 16))));
+      h('footer', { class: 'bpfoot' }, h('label', { class: 'bpinput' }, input), h('button', { class: 'iconbtn dark', 'aria-label': tr('发送', 'Send'), disabled: !!L.busy.agent, onclick: send }, icon('send', 16))));
     if (L.focusInput) { L.focusInput = false; setTimeout(() => input.focus(), 0); }
     return panel;
   }
 
   function bot(S, p) {
+    const L = projectState(p.id);
     const { h } = S;
     document.body.classList.toggle('botopen', !!L.chatOpen);
     if (L.chatOpen) return botPanel(S, p);
@@ -1047,7 +1125,7 @@
       g.acts.length ? h('div', { class: 'acts' }, g.acts.map((a) => h('button', { class: `chipbtn ${a.dark ? 'dark' : ''}`, title: a.title || '', onclick: a.fn }, icon(a.ic, 14), a.label))) : null);
     return h('div', { class: 'botdock' },
       bubble,
-      h('button', { class: `botface ${g.mood || 'idle'}`, 'aria-label': tr('打开导演对话', 'Open the director'), title: tr('点我说话', 'Talk to me'), html: botSvg(g.mood), onclick: () => { L.chatOpen = true; L.focusInput = true; window.renderLab(S); } }));
+      h('button', { class: `botface ${g.mood || 'idle'}`, 'aria-label': tr('打开导演对话', 'Open the director'), title: tr('点我说话', 'Talk to me'), html: botSvg(g.mood), onclick: () => { L.chatOpen = true; L.focusInput = true; renderLab(S, p.id); } }));
   }
 
   // ---------- 我的导演 (personal agent) ----------
@@ -1095,7 +1173,9 @@
 
   // Live updates from the main process.
   window.labOnEvent = function (S, e) {
-    if (e.type !== 'lab' || e.id !== L.id || S.state.page !== 'lab') return;
+    if (e.type !== 'lab' || !e.id) return;
+    const L = projectState(e.id);
+    const active = visible(S, e.id);
     if (e.stage === 'job') {
       if (e.status === 'running') { L.running = true; L.job = { t0: Date.now(), items: {} }; }
       else {
@@ -1105,7 +1185,7 @@
           // Nothing is still running once the job has ended.
           for (const it of Object.values(L.job.items)) if (it.status === 'running') Object.assign(it, { status: e.status === 'failed' ? 'failed' : 'done', t1: Date.now(), error: e.status === 'failed' ? it.error || tr('没完成', 'did not finish') : '' });
         }
-        if (e.status === 'failed') S.toast(e.error || 'failed', 'err');
+        if (active && e.status === 'failed') S.toast(e.error || 'failed', 'err');
       }
     }
     if ((e.stage === 'generate' || e.stage === 'edit') && (e.item || e.stage === 'edit')) {
@@ -1115,44 +1195,45 @@
       Object.assign(it, { status: e.status, note: e.note || (e.status === 'running' ? it.note : ''), error: e.error || '' });
       if (e.status !== 'running') it.t1 = Date.now();
     }
-    if (e.stage === 'live') { L.live = e.done ? null : e; return refreshLive(S); }
-    if (e.stage === 'agent' && e.status === 'stopped') S.toast(tr('已停止', 'Stopped'));
+    if (e.stage === 'live') { L.live = e.done ? null : e; if (active) refreshLive(S, L); return; }
+    if (active && e.stage === 'agent' && e.status === 'stopped') S.toast(tr('已停止', 'Stopped'));
     if (e.stage === 'trace') {
       const row = L.trace.find((r) => r.step === e.step);
       if (row) Object.assign(row, { status: e.status, detail: e.detail || row.detail, ms: e.ms });
       else L.trace.push({ step: e.step, status: e.status, detail: e.detail, ms: e.ms, t0: Date.now() });
     }
+    if (!active) return;
     const a = document.activeElement;
     // Typing to the director: redraw anyway and put the cursor back (the draft is kept in L.draft).
     if (a && a.closest && a.closest('.bpinput')) L.focusInput = true;
     else if (a && a.closest && a.closest('.lab2') && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)) {
       // Don't yank the field the user is typing in; refresh only the live parts.
-      if (e.stage === 'trace' || e.stage === 'generate') return refreshLive(S);
-      if (!L.deferred) {
-        L.deferred = true;
-        a.addEventListener('blur', () => { L.deferred = false; setTimeout(() => window.renderLab(S).catch(() => {}), 50); }, { once: true });
+      if (e.stage === 'trace' || e.stage === 'generate') return refreshLive(S, L);
+      if (!a.dataset.labDeferred) {
+        a.dataset.labDeferred = '1';
+        a.addEventListener('blur', () => { delete a.dataset.labDeferred; setTimeout(() => renderLab(S, e.id).catch(() => {}), 50); }, { once: true });
       }
       return;
     }
     const now = Date.now();
-    if (e.stage === 'trace' || e.stage === 'generate') refreshLive(S);
+    if (e.stage === 'trace' || e.stage === 'generate') refreshLive(S, L);
     // Throttle full redraws, but never drop the last one.
     if (now - L.lastEvent < 800 && e.stage !== 'job') {
-      if (!L.trail) L.trail = setTimeout(() => { L.trail = null; L.lastEvent = Date.now(); window.renderLab(S).catch(() => {}); }, 800);
+      if (!L.trail) L.trail = setTimeout(() => { L.trail = null; L.lastEvent = Date.now(); renderLab(S, e.id).catch(() => {}); }, 800);
       return;
     }
     L.lastEvent = now;
-    window.renderLab(S).catch(() => {});
+    renderLab(S, e.id).catch(() => {});
   };
   // Swap just the live trace in the open drawer, keeping the input as it is.
-  function refreshLive(S) {
+  function refreshLive(S, L) {
     const live = document.querySelector('.botpanel .amsg.live');
-    if (live) S.put(live, L.trace.length ? traceRows(S, L.trace, true) : null, liveBox(S));
+    if (live) S.put(live, L.trace.length ? traceRows(S, L.trace, true) : null, liveBox(S, L));
     const jc = document.querySelector('.botpanel .jobcard');
     if (jc && L.project) jc.replaceWith(jobCard(S, L.project));
     const say = document.querySelector('.botdock .bubble .say');
-    if (say && L.running && L.project) say.textContent = jobLine(L.project);
-    if (say && (L.busy.agent || Object.values(L.busy).some(Boolean))) { say.textContent = liveLine(); say.classList.toggle('typing', !L.live?.chars); }
+    if (say && L.running && L.project) say.textContent = jobLine(L);
+    if (say && (L.busy.agent || Object.values(L.busy).some(Boolean))) { say.textContent = liveLine(L); say.classList.toggle('typing', !L.live?.chars); }
     const st = document.querySelector('.botpanel .bpwho small.live');
     if (st && L.live?.stalled) st.classList.add('stall');
   }
@@ -1164,20 +1245,20 @@
 
   // From the home page: a new experiment with this brief, straight into the Lab.
   window.labStart = async function (S, brief) {
+    const currentNavigation = navigationIntent(S);
     const p = await S.api['lab:create']({ brief, duration: S.state.labDuration || 60, ratio: S.state.labRatio || '16:9', ingredients: (S.state.labPending || []).map((x) => x.id) });
+    if (!currentNavigation()) return;
     S.state.labPending = [];
-    L.id = p.id;
-    L.chatOpen = true;
-    L.tab = 'chat';
-    localStorage.setItem('sslab.lab', p.id);
+    selectProject(S, p.id);
+    projectState(p.id).chatOpen = true;
     S.setPage('lab');
     sendChat(S, p.id, brief);
   };
 
   // From the library: put a skill into the current experiment, or into the next one.
   window.labAdd = async function (S, skill) {
-    if (L.id) {
-      await S.api['lab:addIngredient'](L.id, { id: skill.id });
+    if (selectedId) {
+      await S.api['lab:addIngredient'](selectedId, { id: skill.id });
       return tr('已放进实验台', 'Added to the Lab');
     }
     S.state.labPending = [...(S.state.labPending || []).filter((x) => x.id !== skill.id), { id: skill.id, title: skill.title || skill.name, image: skill.preview?.thumb || skill.preview?.image }];
