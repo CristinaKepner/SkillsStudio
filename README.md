@@ -35,7 +35,7 @@ Learn techniques from great videos, then combine them into your own film, or cut
 
 ## Lab
 
-![The Lab: a station with suggestions, and the director's drawer](docs/img/lab-en.png)
+![The Lab: the camera station open, and the director's drawer](docs/img/lab-en.png)
 
 - **Recipe**: a few videos and skills, each lending one thing: structure, camera, lighting, sound, look, pacing, genre, acting or transitions.
 - **Pipeline**: direction → cast → shots → camera → lighting → sound → generate → cut. The director agent plans every planning station from the brief and the recipe, then generates reference sheets, keyframes and clips with native dialogue and sound effects (Seedance 2.5), makes the BGM separately, and cuts the film.
@@ -44,7 +44,11 @@ Learn techniques from great videos, then combine them into your own film, or cut
 - **Web search**: when a brief names a product, brand, person or style the project knows nothing about, or needs current facts, the director searches first, through the search your model service provides (GPT, Claude or Gemini). Its queries and sources are listed under the reply, and the findings go into the plan. Settings can turn it off.
 - **The cut**: when the BGM has a clear beat, cuts land on beats and the film ends on a bar; brightness is matched shot to shot, levels are evened out, and a clip of a different shape (a phone video in a 16:9 film) sits whole over a blurred fill. Export the edit to Final Cut Pro or DaVinci Resolve as FCPXML.
 - **The director's drawer** shows each step while it works (reading the recipe, your taste, direction, shots, camera, light, sound) with what it decided and how long it took. Below that: its full reply, what it changed, what it wrote into the requirement ledger, a plan card (title, acts, mood, cast, what each recipe item lends), questions with the cost of each answer, and paid steps as buttons with an estimate. Tabs show the whole plan and what it remembers.
-- **Every station** opens a panel: what this station decided for each shot, one tip about the plan (for example, three locked-off shots in a row, or no colour temperature in the lighting), and library skills ranked for this station with a reason: fills the gap, like your recipe, you use it often, matches your taste, or your own. **+** adds one to the recipe and pre-fills the redo.
+- **Every station** opens the same four parts, top to bottom:
+  - **Now**: what the station decided, one line per shot; the shots the tip is about are marked. Click a line to open the shot.
+  - **The tip and its fixes**: one observation about the plan (three locked-off shots in a row, no colour temperature in the lighting…) with the three library skills that answer it.
+  - **Change it**: **Use** puts a skill into the box as a chip; add a sentence if you like and **Redo** once. The Make station has the paid buttons here, the Cut station the free re-cut.
+  - **More skills**, folded away: grouped by why (answers the tip, like your recipe, you use it, your taste, yours, close to this film), each with its reason in words, e.g. *like "Center framing" in your recipe* or *you used it 3 times*.
 - Every cell of the shot list is editable, any version can branch into a new experiment, and nothing paid runs until you press a button.
 
 ## Your own footage

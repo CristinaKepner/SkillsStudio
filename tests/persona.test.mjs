@@ -136,6 +136,9 @@ test('insights spot flat camera, missing light, quiet sound and hard cuts', () =
   const ins = insights(project());
   assert.match(ins.camera.text, /2–4/);
   assert.match(ins.lighting.text, /5/);
+  // Each observation names its shots, so the station panel can mark them.
+  assert.deepEqual(ins.camera.shots, [2, 3, 4]);
+  assert.deepEqual(ins.lighting.shots, [5]);
   assert.ok(ins.sound);
   assert.ok(ins.edit);
   assert.equal(insights({ ...project(), plan: null }).director.text.includes('参考'), true);
@@ -157,6 +160,15 @@ test('recommendations stay on the station, skip the recipe and say why', () => {
   assert.ok(recs.find((r) => r.id === 'orbit').tags.includes('我常用'));
   assert.ok(recs.find((r) => r.id === 'mine-x').tags.includes('我的'));
   assert.ok(recs.find((r) => r.id === 'push').tags.includes('配方同款'));
+  // A reason in words for the top tag, and whether it answers the station's problem.
+  const push = recs.find((r) => r.id === 'push');
+  assert.equal(push.reason.zh, '对上：第 2–4 镜都是固定机位');
+  assert.equal(push.fix, true);
+  assert.equal(recs.find((r) => r.id === 'mine-x').reason.zh, '你导入的技能');
+  const orbit = recs.find((r) => r.id === 'orbit');
+  assert.equal(orbit.reason.zh, orbit.why === '我常用' ? '你用过 3 次' : orbit.reason.zh);
+  const like = recommend({ catalog, project: p, stage: 'camera', persona: null, insight: null }).find((r) => r.id === 'push');
+  assert.equal(like.reason.zh, '和配方里的「参考」同类');
 });
 
 test('plan details give one line per station', () => {

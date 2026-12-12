@@ -64,8 +64,6 @@
   const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题材', '表演', '转场'];
   const ROLE_EN = { 结构: 'structure', 运镜: 'camera', 光效: 'light', 声音: 'sound', 风格: 'look', 节奏: 'pacing', 题材: 'genre', 表演: 'acting', 转场: 'transitions' };
   const roleName = (r) => tr(r, ROLE_EN[r] || r);
-  const WHY_EN = { 补这一环: 'fills the gap', 配方同款: 'like recipe', 我常用: 'I use it', 同题材: 'same subject', 我的: 'mine', 合你口味: 'my taste', 这一环: 'this station' };
-  const whyName = (w) => tr(w, WHY_EN[w] || w);
   const ROLE_CH = { 结构: '构', 运镜: '镜', 光效: '光', 声音: '声', 风格: '风', 节奏: '节', 题材: '题', 表演: '演', 转场: '转' };
   const CAM_WORDS = ['一镜到底', '环绕', '推', '拉', '摇', '移', '跟', '升', '降', '航拍', '手持', '甩', '变焦', '俯', '仰', '固定'];
   const camWord = (c) => CAM_WORDS.find((w) => String(c || '').includes(w)) || tr('运镜', 'move');
@@ -75,7 +73,7 @@
   const thumb = (pv) => (pv ? `sslab://pv/${pv.thumb || thumbPath(pv.image)}` : null);
   const ws = (p) => (p ? `sslab://ws/${p}?v=${Date.now() >> 14}` : null);
 
-  const L = { id: localStorage.getItem('sslab.lab') || null, project: null, busy: {}, running: false, stage: null, shot: null, chatOpen: false, lastEvent: 0, ins: {}, recs: {}, recFilter: {}, redoHint: {}, trace: [], tab: 'chat', draft: '', live: null, job: null };
+  const L = { id: localStorage.getItem('sslab.lab') || null, project: null, busy: {}, running: false, stage: null, shot: null, chatOpen: false, lastEvent: 0, ins: {}, recs: {}, pick: {}, moreOpen: {}, recQ: {}, redoHint: {}, trace: [], tab: 'chat', draft: '', live: null, job: null };
 
   function est(e) {
     if (!e) return '';
@@ -393,18 +391,16 @@
   }
 
   const STAGE_NAME = Object.fromEntries(STAGES.map(([id, zh, en]) => [id, [zh, en]]));
-  const shotThumb = (S, p, s, label, cls = '') => {
-    const kf = p.assets.keyframes[s.n];
-    return S.h('button', { class: `spshot ${cls}`, title: label, onclick: () => { L.shot = p.plan.shots.indexOf(s); window.renderLab(S); setTimeout(() => document.querySelector('.shotpanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50); } },
-      S.h('span', { class: 'spthumb' }, kf ? S.h('img', { src: ws(kf), alt: '' }) : null, S.h('i', {}, String(s.n).padStart(2, '0'))),
-      S.h('small', {}, label || '—'));
-  };
 
-  /** What this station decided, one chip per shot (or the director's acts). */
-  function stageStrip(S, p, st) {
+
+  /**
+   * "Now": what this station decided. The director's acts; otherwise one line of text per shot
+   * (the filmstrip below already shows the pictures). Shots the station's tip is about are marked.
+   */
+  function stageNow(S, p, st) {
     const { h } = S;
     const shots = p.plan?.shots || [];
-    if (!shots.length) return null;
+    if (!shots.length) return h('p', { class: 'muted small spempty' }, tr('还没有规划：在下面的对话里说想拍什么', 'Nothing planned yet: say what to make in the chat below'));
     if (st === 'director') {
       const d = p.plan.director;
       const acts = d.acts || [];
@@ -412,63 +408,174 @@
       return h('div', { class: 'spdir' },
         h('div', { class: 'acts' }, acts.map((a, i) => h('span', { class: `act a${i % 4}`, style: `flex:${Math.max(1, a.seconds || 1)}`, title: a.purpose || '' }, `${a.name} ${Math.round(a.seconds || 0)}s`))),
         h('div', { class: 'spfacts' },
+          d.logline ? h('span', { class: 'wide' }, d.logline) : null,
           d.mood_curve ? h('span', {}, icon('fx', 13), d.mood_curve) : null,
           d.music?.bpm ? h('span', {}, icon('music', 13), `${d.music.bpm} BPM`) : null,
           (d.characters || []).length ? h('span', {}, icon('talk', 13), (d.characters || []).map((c) => c.name).join('、')) : null,
           h('span', { class: 'muted' }, `${tot}s`)));
     }
-    const label = {
-      shots: (s) => `${s.seconds}s ${s.shot_size || ''}`,
-      camera: (s) => camWord(s.camera),
-      lighting: (s) => String(s.lighting || '').split(/[，,。;；]/)[0].slice(0, 10),
-      sound: (s) => [s.dialogue ? tr('对白', 'line') : '', s.sfx ? String(s.sfx).split(/[，,、;；]/)[0].slice(0, 6) : ''].filter(Boolean).join(' ') || '—',
-      generate: (s) => { const c = p.assets.clips[s.n]; return c?.file ? (c.qa?.score != null ? `${c.qa.score}/5` : '✓') : p.assets.keyframes[s.n] ? tr('关键帧', 'key') : '—'; },
-      edit: (s) => (s.transition || 'cut'),
-    }[st];
-    const full = { shots: (s) => s.what, camera: (s) => s.camera, lighting: (s) => s.lighting, sound: (s) => [s.dialogue, s.sfx, s.music_cue].filter(Boolean).join(' / '), generate: (s) => p.assets.clips[s.n]?.qa?.issues?.join('；') || '', edit: (s) => s.transition }[st];
-    const flag = (s) => {
-      if (st === 'camera' && /固定|static|locked/i.test(s.camera || '')) return 'flat';
-      if (st === 'generate') { const c = p.assets.clips[s.n]; if (c?.qa?.score != null && c.qa.score <= 3) return 'flat'; if (c?.file) return 'okc'; }
-      if (st === 'lighting' && !String(s.lighting || '').trim()) return 'flat';
-      return '';
+    const hit = new Set(L.ins[st]?.shots || []);
+    const clipLine = (s) => {
+      const c = p.assets.clips[s.n];
+      if (c?.status === 'running') return [tr('生成中', 'Making'), 'run'];
+      if (c?.status === 'failed') return [tr('失败', 'Failed'), 'bad'];
+      if (c?.file) return [c.qa?.score != null ? tr(`已生成 · 质检 ${c.qa.score}/5${c.qa.issues?.length ? ` · ${c.qa.issues[0]}` : ''}`, `Made · QA ${c.qa.score}/5${c.qa.issues?.length ? ` · ${c.qa.issues[0]}` : ''}`) : tr('已生成', 'Made'), c.qa?.score != null && c.qa.score <= 3 ? 'bad' : 'ok'];
+      return p.assets.keyframes[s.n] ? [tr('有关键帧，还没出镜头', 'Keyframe only'), ''] : [tr('还没生成', 'Not made'), 'muted'];
     };
-    return h('div', { class: 'spstrip' }, shots.map((s) => { const b = shotThumb(S, p, s, label(s), flag(s)); b.title = full(s) || ''; return b; }));
+    const line = {
+      shots: (s) => [`${s.shot_size || ''} · ${s.what || ''}`],
+      camera: (s) => [s.camera || tr('（没写）', '(empty)')],
+      lighting: (s) => [s.lighting || tr('（没写）', '(empty)')],
+      sound: (s) => [[s.dialogue ? `「${s.dialogue}」` : '', s.sfx || ''].filter(Boolean).join('  ') || tr('（没有声音）', '(silent)')],
+      generate: clipLine,
+    }[st] || ((s) => [s.what || '']);
+    return h('div', { class: 'spnow' }, shots.map((s) => {
+      const [text, tone = ''] = line(s);
+      return h('button', { class: `nrow ${hit.has(s.n) ? 'hit' : ''} ${tone}`, title: text, onclick: () => { L.shot = shots.indexOf(s); window.renderLab(S); setTimeout(() => document.querySelector('.shotpanel')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50); } },
+        h('b', {}, String(s.n).padStart(2, '0')), h('span', { class: 'v' }, text), h('small', {}, `${s.seconds}s`));
+    }));
   }
 
+  const PLAN_ST = ['director', 'cast', 'shots', 'camera', 'lighting', 'sound'];
+  const WHY_GROUP = { 补这一环: ['对症', 'Answers the tip'], 配方同款: ['跟配方同类', 'Like your recipe'], 我常用: ['你常用', 'You use these'], 合你口味: ['合你口味', 'Your taste'], 我的: ['你的技能', 'Yours'], 同题材: ['题材相近', 'Close to this film'], 这一环: ['适合这一环', 'For this station'] };
+  const picks = (st) => (L.pick[st] ||= new Map());
+
+  /** A skill's small picture; plays its clip on hover when one can be loaded. */
+  function skillPic(S, x, st, cls) {
+    const { h } = S;
+    const box = h('span', { class: cls }, x.preview?.image ? h('img', { src: thumb(x.preview), alt: '', loading: 'lazy' }) : h('span', { class: 'ph' }, icon(st, 16)));
+    if (x.preview?.video && window.sslabPreview?.canFull()) {
+      let v = null;
+      box.addEventListener('mouseenter', () => { if (!v) { v = h('video', { src: window.sslabPreview.fullOf(x.preview.video), muted: true, loop: true, autoplay: true, playsinline: true }); box.append(v); } });
+      box.addEventListener('mouseleave', () => { v?.remove(); v = null; });
+    }
+    return box;
+  }
+
+  /**
+   * The station panel: what it decided → the one thing to look at, with the skills that answer it →
+   * change it (picked skills and a sentence, one redo) → more skills, folded away.
+   */
   function stagePanel(S, p) {
     const { h, api, guard } = S;
     const st = L.stage;
     const [zh, en] = STAGE_NAME[st];
-    const planStage = ['director', 'cast', 'shots', 'camera', 'lighting', 'sound'].includes(st);
-    const inp = h('input', { placeholder: tr('怎么改？', 'What to change?'), 'aria-label': tr('修改要求', 'Instruction') });
-    inp.value = L.redoHint[st] || '';
-    const run = () => guard(async () => { L.busy[st] = true; L.busySince = Date.now(); L.trace = []; L.chatOpen = L.chatOpen || false; L.redoHint[st] = ''; window.renderLab(S); try { await api['lab:plan'](p.id, { stage: st, instruction: inp.value }); } finally { L.busy[st] = false; window.renderLab(S); } });
-    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) run(); });
-    inp.addEventListener('input', () => { L.redoHint[st] = inp.value; });
-    const gen = (what) => guard(async () => { await api['lab:generate'](p.id, { what }); L.running = true; window.renderLab(S); });
+    const planStage = PLAN_ST.includes(st);
     const shots = p.plan?.shots || [];
+    const ins = L.ins[st];
     const sub = {
-      director: p.plan ? `${(p.plan.director.acts || []).length} ${tr('幕', 'acts')}` : '',
+      director: p.plan ? `${(p.plan.director.acts || []).length} ${tr('幕', 'acts')} · ${Math.round(shots.reduce((a, s) => a + (+s.seconds || 0), 0))}s` : '',
       cast: p.plan ? `${(p.plan.director.characters || []).length} ${tr('个角色', 'characters')}` : '',
       shots: shots.length ? `${shots.length} ${tr('镜', 'shots')} · ${Math.round(shots.reduce((a, s) => a + (+s.seconds || 0), 0))}s` : '',
-      camera: shots.length ? `${new Set(shots.map((s) => camWord(s.camera))).size} ${tr('种', 'kinds')}` : '',
-      lighting: '', sound: shots.length ? `${shots.filter((s) => s.dialogue).length} ${tr('句对白', 'lines')}` : '',
-      generate: shots.length ? `${Object.values(p.assets.clips).filter((c) => c.file).length}/${shots.length}` : '',
-      edit: p.assets.final?.file ? '✓' : '',
+      camera: shots.length ? (() => { const n = new Set(shots.map((s) => camWord(s.camera))).size; return `${n} ${tr('种运镜', n === 1 ? 'kind of move' : 'kinds of move')}`; })() : '',
+      lighting: shots.length ? `${shots.filter((s) => String(s.lighting || '').trim()).length}/${shots.length} ${tr('镜写了光', 'lit')}` : '',
+      sound: shots.length ? `${shots.filter((s) => s.dialogue).length} ${tr('句对白', 'lines')} · ${shots.filter((s) => s.sfx).length} ${tr('镜有音效', 'with SFX')}` : '',
+      generate: shots.length ? `${Object.values(p.assets.clips).filter((c) => c.file).length}/${shots.length} ${tr('镜已生成', 'made')}` : '',
+      edit: p.assets.final?.file ? tr('已合成', 'Cut') : tr('还没合成', 'Not cut yet'),
     }[st];
-    const actions = planStage
-      ? [h('label', { class: 'spinput' }, inp), h('button', { class: 'iconbtn dark', 'aria-label': tr('按这个重做', 'Redo this station'), title: tr('重做这一环', 'Redo this station'), disabled: !!L.busy[st], onclick: run }, icon('redo', 17))]
-      : st === 'generate'
-        ? [h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframes')), h('button', { class: 'chipbtn dark', disabled: L.running || !p.plan, onclick: () => gen('clips') }, icon('play', 14), tr('生成镜头', 'Make clips')), h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('bgm') }, icon('music', 14), 'BGM')]
+
+    // Skills: the three that answer the tip sit with it; the rest fold into "more".
+    const sugBox = h('div', { class: 'spsug' });
+    const moreBox = h('div', { class: 'spmore' });
+    const composer = h('div', { class: 'spcompose' });
+    const added = () => new Set((L.project?.ingredients || p.ingredients || []).map((i) => i.id));
+    const useBtn = (x, data) => {
+      if (added().has(x.id)) return h('span', { class: 'usebtn in' }, icon('check', 13), tr('在配方里', 'In recipe'));
+      if (!planStage) return h('button', { class: 'usebtn', onclick: () => guard(async () => { L.project = await api['lab:addIngredient'](p.id, { id: x.id, role: data.role }); window.renderLab(S); }) }, icon('plus', 13), tr('加入配方', 'Add'));
+      const on = picks(st).has(x.id);
+      return h('button', { class: `usebtn ${on ? 'on' : ''}`, 'aria-pressed': String(on), onclick: () => { if (on) picks(st).delete(x.id); else picks(st).set(x.id, { id: x.id, title: x.title, role: data.role }); drawSkills(L.recs[st]?.data); drawComposer(); } }, icon(on ? 'check' : 'plus', 13), on ? tr('已选', 'Picked') : tr('用上', 'Use'));
+    };
+    const reason = (x) => (x.reason ? tr(x.reason.zh, x.reason.en) : WHY_GROUP[x.why] ? tr(...WHY_GROUP[x.why]) : '');
+    const drawSkills = (data) => {
+      if (st === 'edit') return;
+      if (!data) { S.put(sugBox, h('div', { class: 'sugcards' }, Array.from({ length: 3 }, () => h('div', { class: 'sugcard ghost shimmer' })))); S.put(moreBox, null); return; }
+      const items = data.items || [];
+      const top = [...items.filter((x) => ins && x.fix), ...items.filter((x) => !(ins && x.fix))].slice(0, 3);
+      const rest = items.filter((x) => !top.includes(x));
+      S.put(sugBox,
+        top.length ? h('div', { class: 'sughead' }, h('small', { class: 'muted' }, ins && top.some((x) => x.fix) ? tr('可以这样改', 'Skills that answer it') : tr('可以试试', 'Worth a try'))) : null,
+        top.length ? h('div', { class: 'sugcards' }, top.map((x) => h('div', { class: `sugcard ${picks(st).has(x.id) ? 'on' : ''}`, title: x.blurb },
+          skillPic(S, x, st, 'sugpic'),
+          h('div', { class: 'sugtxt' }, h('b', {}, x.title), h('small', {}, ins && x.fix ? x.blurb || reason(x) : reason(x))),
+          useBtn(x, data)))) : null);
+      const open = !!L.moreOpen[st];
+      const q = (L.recQ[st] || '').trim().toLowerCase();
+      const shown = rest.filter((x) => !q || `${x.title} ${x.blurb}`.toLowerCase().includes(q));
+      const groups = [];
+      for (const x of shown) { const g = groups.find((y) => y.why === x.why); if (g) g.items.push(x); else groups.push({ why: x.why, items: [x] }); }
+      const search = h('input', { type: 'search', placeholder: tr('在这些里找', 'Filter these'), 'aria-label': tr('筛选技能', 'Filter skills'), value: L.recQ[st] || '' });
+      search.addEventListener('input', () => { L.recQ[st] = search.value; clearTimeout(search._t); search._t = setTimeout(() => { drawSkills(data); moreBox.querySelector('input')?.focus(); }, 200); });
+      S.put(moreBox,
+        rest.length ? h('button', { class: 'moretoggle', 'aria-expanded': String(open), onclick: () => { L.moreOpen[st] = !open; drawSkills(data); } },
+          icon(open ? 'min' : 'plus', 13), tr(`更多技能 · ${rest.length}`, `More skills · ${rest.length}`)) : null,
+        open ? h('div', { class: 'morebody' },
+          h('div', { class: 'row' }, h('label', { class: 'sksearch' }, icon('search', 14), search), h('div', { class: 'grow' }),
+            h('button', { class: 'linkish', onclick: () => openPicker(S, p) }, tr('去整个技能库挑', 'Browse the whole library'))),
+          groups.length ? groups.map((g) => h('div', { class: 'skgroup' },
+            h('small', { class: 'skgh' }, tr(...(WHY_GROUP[g.why] || [g.why, g.why]))),
+            g.items.map((x) => h('div', { class: `skrow ${picks(st).has(x.id) ? 'on' : ''}` },
+              skillPic(S, x, st, 'skpic'),
+              h('div', { class: 'sktxt' }, h('b', {}, x.title), h('small', {}, x.blurb)),
+              g.why === '补这一环' && ins ? null : h('small', { class: 'skwhy' }, reason(x)),
+              useBtn(x, data))))) : h('p', { class: 'muted small' }, tr('没有对得上的', 'Nothing matches'))) : null);
+    };
+
+    // Change it: plan stations redo with the picked skills and a sentence; the others make or cut.
+    const gen = (what) => guard(async () => { await api['lab:generate'](p.id, { what }); L.running = true; window.renderLab(S); });
+    const drawComposer = () => {
+      if (planStage) {
+        const chosen = [...picks(st).values()];
+        const inp = h('input', { placeholder: ins ? tr('说说想怎么改（可以不填）', 'What to change (optional)') : tr('想改什么？', 'What to change?'), 'aria-label': tr('修改要求', 'Instruction') });
+        inp.value = L.redoHint[st] || '';
+        const run = () => guard(async () => {
+          const list = [...picks(st).values()];
+          L.busy[st] = true; L.busySince = Date.now(); L.trace = []; L.redoHint[st] = ''; picks(st).clear();
+          window.renderLab(S);
+          try {
+            for (const x of list) L.project = await api['lab:addIngredient'](p.id, { id: x.id, role: x.role });
+            const said = [inp.value.trim(), ...list.map((x) => tr(`用上「${x.title}」`, `use "${x.title}"`))].filter(Boolean).join(tr('；', '; '));
+            await api['lab:plan'](p.id, { stage: st, instruction: said });
+          } finally { L.busy[st] = false; window.renderLab(S); }
+        });
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) run(); });
+        inp.addEventListener('input', () => { L.redoHint[st] = inp.value; });
+        const label = chosen.length ? tr(`用 ${chosen.length} 个技能重做${zh}`, `Redo with ${chosen.length} skill${chosen.length > 1 ? 's' : ''}`) : tr(`重做${zh}`, `Redo ${en.toLowerCase()}`);
+        S.put(composer,
+          h('div', { class: 'cbox' },
+            chosen.map((x) => h('span', { class: 'cchip' }, x.title, h('button', { 'aria-label': tr(`不用「${x.title}」`, `Drop "${x.title}"`), onclick: () => { picks(st).delete(x.id); drawSkills(L.recs[st]?.data); drawComposer(); } }, icon('x', 11)))),
+            inp),
+          h('button', { class: 'chipbtn dark', disabled: !!L.busy[st] || !p.plan && st !== 'director', onclick: run }, icon('redo', 14), label));
+      } else if (st === 'generate') {
+        S.put(composer, h('div', { class: 'grow muted small' }, tr('花钱的步骤，点了才会做', 'Paid steps run only when you press them')),
+          h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframes')),
+          h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('bgm') }, icon('music', 14), 'BGM'),
+          h('button', { class: 'chipbtn dark', disabled: L.running || !p.plan, onclick: () => gen('clips') }, icon('play', 14), tr('生成镜头', 'Make clips')));
+      } else {
         // Re-cut only: uses the clips and BGM already made, never generates (or pays for) anything.
-        : [h('button', { class: 'chipbtn dark', title: tr('只用已生成的镜头和 BGM 重新合成，不花钱', 'Re-cut from the clips and BGM already made; costs nothing'), disabled: L.running || !p.plan || !Object.values(p.assets.clips).some((c) => c.file), onclick: () => gen('edit') }, icon('edit', 14), tr('重新合成', 'Re-cut'))];
-    const ins = L.ins[st];
-    return h('section', { class: 'stagepanel sp2', 'aria-label': tr(zh, en) },
-      h('div', { class: 'sphead' }, icon(st, 20), h('b', {}, tr(zh, en)), sub ? h('small', { class: 'muted' }, sub) : null, h('div', { class: 'grow' }), actions,
+        S.put(composer, h('div', { class: 'grow muted small' }, tr('只用已生成的镜头和 BGM，不花钱', 'From the clips and BGM already made; costs nothing')),
+          h('button', { class: 'chipbtn dark', disabled: L.running || !p.plan || !Object.values(p.assets.clips).some((c) => c.file), onclick: () => gen('edit') }, icon('edit', 14), tr('重新合成', 'Re-cut')));
+      }
+    };
+    drawComposer();
+    if (st !== 'edit') {
+      const sig = `${p.id}|${st}|${(p.ingredients || []).map((i) => i.id).join(',')}|${p.updated}`;
+      const cached = L.recs[st];
+      if (cached && cached.sig === sig) drawSkills(cached.data);
+      else {
+        drawSkills(cached?.data || null);
+        api['lab:recommend'](p.id, { stage: st, limit: 20 }).then((data) => { L.recs[st] = { sig, data }; if (sugBox.isConnected) drawSkills(data); }).catch(() => { S.put(sugBox, null); S.put(moreBox, null); });
+      }
+    }
+
+    return h('section', { class: 'stagepanel sp3', 'aria-label': tr(zh, en) },
+      h('div', { class: 'sphead' }, h('span', { class: 'spico' }, icon(st, 18)), h('b', {}, tr(zh, en)), sub ? h('small', { class: 'muted' }, sub) : null, h('div', { class: 'grow' }),
         h('button', { class: 'iconbtn ghostbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.stage = null; window.renderLab(S); } }, icon('x', 15))),
-      st === 'cast' ? castPanelBody(S, p) : st === 'edit' ? editPanelBody(S, p) : stageStrip(S, p, st),
-      ins && st !== 'cast' ? h('div', { class: 'spins' }, h('span', { class: 'botmini', html: botSvg('talk', 22) }), h('span', {}, tr(ins.text, ins.en || ins.text))) : null,
-      st === 'edit' ? null : recBlock(S, p, st));
+      h('div', { class: 'spsec' }, h('small', { class: 'sptitle' }, tr('现在', 'Now')), st === 'cast' ? castPanelBody(S, p) : st === 'edit' ? editPanelBody(S, p) : stageNow(S, p, st)),
+      st === 'edit' ? null : h('div', { class: 'spsec' },
+        ins && st !== 'cast' ? h('div', { class: 'spins' }, h('span', { class: 'botmini', html: botSvg('talk', 22) }), h('span', {}, tr(ins.text, ins.en || ins.text))) : null,
+        sugBox),
+      h('div', { class: 'spsec compose' }, h('small', { class: 'sptitle' }, planStage ? tr('改这一环', 'Change it') : st === 'generate' ? tr('生成', 'Make') : tr('合成', 'Cut')), composer),
+      st === 'edit' ? null : moreBox);
   }
 
   // ---------- 角色 (cast) ----------
@@ -635,44 +742,6 @@
         h('div', { class: 'row' },
           p.assets.bgm?.file ? h('audio', { src: ws(p.assets.bgm.file), controls: true, preload: 'none' }) : null,
           p.assets.final?.file ? h('button', { class: 'chipbtn sm dark', onclick: () => guard(async () => { if (await api['lab:export'](p.id)) S.toast(tr('已导出', 'Exported')); }) }, icon('download', 12), tr('导出成片', 'Export film')) : null)));
-  }
-
-  /** Library skills for this station; fetched once per recipe/plan state. */
-  function recBlock(S, p, st) {
-    const { h, api, guard } = S;
-    const sig = `${p.id}|${st}|${(p.ingredients || []).map((i) => i.id).join(',')}|${p.updated}`;
-    const box = h('div', { class: 'sprecs' });
-    const filters = [['all', tr('全部', 'All')], ['配方同款', tr('配方同款', 'Like recipe')], ['我常用', tr('我常用', 'I use')], ['我的', tr('我的', 'Mine')], ['合你口味', tr('合口味', 'My taste')]];
-    const draw = (data) => {
-      if (!data) {
-        S.put(box, h('div', { class: 'sprechead' }, h('b', {}, tr('推荐', 'Suggested'))), h('div', { class: 'recgrid' }, Array.from({ length: 5 }, () => h('div', { class: 'rec ghost shimmer' }))));
-        return;
-      }
-      const f = L.recFilter[st] || 'all';
-      const avail = filters.filter(([k]) => k === 'all' || data.items.some((x) => x.tags.includes(k)));
-      const items = data.items.filter((x) => f === 'all' || x.tags.includes(f)).slice(0, 10);
-      const added = new Set((L.project?.ingredients || []).map((i) => i.id));
-      S.put(box,
-        h('div', { class: 'sprechead' }, h('b', {}, tr('推荐给这一环', 'For this station')), h('div', { class: 'grow' }),
-          avail.length > 1 ? avail.map(([k, label]) => h('button', { class: `fchip ${f === k ? 'on' : ''}`, 'aria-pressed': String(f === k), onclick: () => { L.recFilter[st] = k; draw(data); } }, label)) : null),
-        items.length ? h('div', { class: 'recgrid' }, items.map((x) => h('div', { class: `rec ${added.has(x.id) ? 'in' : ''}`, title: x.blurb },
-          h('div', { class: 'recpic' }, x.preview?.image ? h('img', { src: thumb(x.preview), alt: '', loading: 'lazy' }) : h('div', { class: 'ph' }, icon(st, 22)),
-            h('span', { class: 'why' }, whyName(x.why)), x.preview?.video && window.sslabPreview?.canFull() ? h('span', { class: 'pm' }, icon('play', 10)) : null),
-          h('div', { class: 'recrow' }, h('b', {}, x.title),
-            added.has(x.id) ? h('span', { class: 'iconbtn sm okbtn', 'aria-label': tr('已加入', 'Added') }, icon('check', 14))
-              : h('button', { class: 'iconbtn sm dark', 'aria-label': tr(`用在这一环：${x.title}`, `Use here: ${x.title}`), title: tr('用在这一环', 'Use here'), onclick: () => guard(async () => {
-                L.project = await api['lab:addIngredient'](p.id, { id: x.id, role: data.role });
-                if (['director', 'shots', 'camera', 'lighting', 'sound'].includes(st)) L.redoHint[st] = [L.redoHint[st], tr(`用上「${x.title}」`, `use "${x.title}"`)].filter(Boolean).join(tr('，', ', '));
-                window.renderLab(S);
-              }) }, icon('plus', 15)))))) : h('p', { class: 'muted small' }, tr('这一环暂时没有合适的', 'Nothing fits yet')));
-    };
-    const cached = L.recs[st];
-    if (cached && cached.sig === sig) draw(cached.data);
-    else {
-      draw(cached?.data || null);
-      api['lab:recommend'](p.id, { stage: st, limit: 20 }).then((data) => { L.recs[st] = { sig, data }; if (box.isConnected) draw(data); }).catch(() => S.put(box, null));
-    }
-    return box;
   }
 
   // ---------- filmstrip ----------
