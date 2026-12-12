@@ -79,6 +79,76 @@ export async function put(c, key, body, contentType) {
   console.log(`put ${key} (${body.length} B)`);
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function retry(what, fn, tries = 5) {
+  for (let t = 1; ; t++) {
+    try {
+      return await fn();
+    } catch (e) {
+      if (t >= tries) throw e;
+      console.log(`  ${what}: ${e.cause?.code || e.message.split('\n')[0]}; retry ${t}`);
+      await sleep(3000 * t);
+    }
+  }
+}
+
+// V1 header signature: what the multipart requests use, since their sub-resources (uploads,
+// partNumber, uploadId) go into the signed resource.
+function signV1(c, { method, key, query = '', contentType = '' }) {
+  const date = new Date().toUTCString();
+  const xh = c.securityToken ? `x-oss-security-token:${c.securityToken}\n` : '';
+  const sts = [method, '', contentType, date, `${xh}/${c.bucket}/${key}${query ? `?${query}` : ''}`].join('\n');
+  const headers = { Date: date, Authorization: `OSS ${c.accessKeyId}:${crypto.createHmac('sha1', c.accessKeySecret).update(sts).digest('base64')}` };
+  if (contentType) headers['Content-Type'] = contentType;
+  if (c.securityToken) headers['x-oss-security-token'] = c.securityToken;
+  return headers;
+}
+async function ossFetch(c, { method, key, query = '', contentType = '', body, timeout }) {
+  const url = `${c.endpoint}/${key.split('/').map(encodeURIComponent).join('/')}${query ? `?${query}` : ''}`;
+  const res = await fetch(url, { method, headers: signV1(c, { method, key, query, contentType }), body, signal: AbortSignal.timeout(timeout) });
+  const text = method === 'PUT' ? '' : await res.text();
+  if (!res.ok) throw new Error(`${method} ${key}${query ? `?${query.split('&')[0]}` : ''} -> ${res.status} ${(text || (await res.text())).slice(0, 300)}`);
+  return { res, text };
+}
+
+/**
+ * Upload a file of any size. Large files go up in parts, several at a time, each part retried on
+ * its own: one request for a whole installer over a slow, far link (a CI runner abroad to a
+ * bucket in China) is what times out.
+ */
+export async function putFile(c, key, file, contentType, { partSize = 8 << 20, concurrency = 6 } = {}) {
+  const size = fs.statSync(file).size;
+  if (DRY) return console.log(`DRY put ${key} (${size} B, ${contentType}${size > partSize ? ', multipart' : ''})`);
+  if (size <= partSize) return retry(key, () => put(c, key, fs.readFileSync(file), contentType));
+  const t0 = Date.now();
+  const { text } = await retry(`${key} start`, () => ossFetch(c, { method: 'POST', key, query: 'uploads', contentType, timeout: 60000 }));
+  const uploadId = (text.match(/<UploadId>([^<]+)<\/UploadId>/) || [])[1];
+  if (!uploadId) throw new Error(`no UploadId for ${key}: ${text.slice(0, 200)}`);
+  const count = Math.ceil(size / partSize);
+  const etags = new Array(count);
+  const fh = await fs.promises.open(file, 'r');
+  try {
+    let next = 0;
+    const worker = async () => {
+      while (next < count) {
+        const i = next++;
+        const len = Math.min(partSize, size - i * partSize);
+        const buf = Buffer.alloc(len);
+        await fh.read(buf, 0, len, i * partSize);
+        const query = `partNumber=${i + 1}&uploadId=${uploadId}`;
+        const { res } = await retry(`${key} part ${i + 1}/${count}`, () => ossFetch(c, { method: 'PUT', key, query, body: buf, timeout: 10 * 60000 }));
+        etags[i] = res.headers.get('etag');
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(concurrency, count) }, worker));
+  } finally {
+    await fh.close();
+  }
+  const xml = `<CompleteMultipartUpload>${etags.map((e, i) => `<Part><PartNumber>${i + 1}</PartNumber><ETag>${e}</ETag></Part>`).join('')}</CompleteMultipartUpload>`;
+  await retry(`${key} finish`, () => ossFetch(c, { method: 'POST', key, query: `uploadId=${uploadId}`, contentType: 'application/xml', body: xml, timeout: 120000 }));
+  console.log(`put ${key} (${size} B, ${count} parts, ${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+}
+
 /**
  * A presigned GET URL (signature version 1: unlike V4 it has no 7-day ceiling, so a catalog
  * stays valid for as long as you choose). The AccessKeyId appears in the URL; the secret does

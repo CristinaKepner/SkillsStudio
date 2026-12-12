@@ -299,12 +299,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "VER=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
           gh release download "${{ github.ref_name }}" --dir out --pattern '*.dmg' --pattern '*.exe' --repo "$GITHUB_REPOSITORY"
           ls -la out
           [ "$(ls out/*.dmg | wc -l)" -eq 2 ] && [ "$(ls out/*.exe | wc -l)" -eq 2 ] || { echo "::error::expected 2 dmg and 2 exe"; exit 1; }
-          # Read by release-feed.mjs: the oldest macOS this build opens on.
-          echo "${{ needs.build.outputs.minos }}" > out/minos-darwin.txt
       # v0.4.0-beta.1 and the like are internal test builds.
       - name: Publish the release
         env:
@@ -313,40 +310,12 @@ jobs:
           gh release edit "${{ github.ref_name }}" --repo "$GITHUB_REPOSITORY" --draft=false --verify-tag \
             --prerelease=${{ contains(github.ref_name, '-') }} --title "${{ github.ref_name }}" --notes-file docs/RELEASE_NOTES_TEMPLATE.md
 
-      # Update feeds: beta.json for every release, stable.json for releases without a pre-release
-      # tag, signed with UPDATE_SIGNING_KEY (scripts/update-keygen.mjs). They live on the `updates`
-      # branch (read through raw.githubusercontent.com once the repository is public) and, with
-      # SSLAB_UPDATE_OSS_PREFIX + the OSS_CONFIG secret, on OSS beside the installers (public
-      # behind SSLAB_UPDATE_URL, or private with presigned links). What changed comes from docs/notes/<version>.md (## zh / ## en).
-      - name: Update feeds
-        env:
-          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
-          OSS_CONFIG: ${{ secrets.OSS_CONFIG }}
-          UP: ${{ vars.SSLAB_UPDATE_URL }}
-          OSS_PREFIX: ${{ vars.SSLAB_UPDATE_OSS_PREFIX }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          [ -n "$UPDATE_SIGNING_KEY" ] || { echo "::warning::No UPDATE_SIGNING_KEY secret: no update feed for $VER."; exit 0; }
-          FEED="$RUNNER_TEMP/updates"
-          mkdir -p "$FEED" && cd "$FEED"
-          git init -q -b updates
-          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git fetch -q --depth 1 origin updates && git reset -q --hard FETCH_HEAD || echo "first feed: new updates branch"
-          cd "$GITHUB_WORKSPACE"
-          set -- --dir out --out "$FEED" --version "$VER" --repo "$GITHUB_REPOSITORY"
-          if [ -n "$UP" ]; then set -- "$@" --base "$UP"; fi
-          # With OSS but no SSLAB_UPDATE_URL the bucket is private: the feeds link presigned addresses.
-          if [ -n "$OSS_PREFIX" ] && [ -n "$OSS_CONFIG" ]; then
-            umask 077; printf '%s' "$OSS_CONFIG" > "$RUNNER_TEMP/oss.json"
-            set -- "$@" --oss-prefix "$OSS_PREFIX" --oss-config "$RUNNER_TEMP/oss.json"
-          elif [ -n "$UP" ]; then
-            echo "::warning::SSLAB_UPDATE_URL is set but SSLAB_UPDATE_OSS_PREFIX / OSS_CONFIG are not: upload the files to $UP/$VER/ yourself."
-          fi
-          node scripts/release-feed.mjs "$@"
-          rm -f "$RUNNER_TEMP/oss.json"
-          cd "$FEED"
-          [ -f README.md ] || printf '# Update feeds\n\nSigned by the release workflow; read by the app. Do not edit by hand.\n' > README.md
-          git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Update feed: $VER" || { echo "feeds unchanged"; exit 0; }
-          git push -q origin HEAD:updates
-          gh release upload "${{ github.ref_name }}" "$FEED"/*.json --clobber --repo "$GITHUB_REPOSITORY"
+  # Signed update feeds for installed copies (.github/workflows/feeds.yml, which can also be run
+  # by hand to redo a release's feeds).
+  feeds:
+    needs: [build, release]
+    uses: ./.github/workflows/feeds.yml
+    with:
+      tag: ${{ github.ref_name }}
+      minos: ${{ needs.build.outputs.minos }}
+    secrets: inherit

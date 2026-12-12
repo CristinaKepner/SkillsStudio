@@ -1,0 +1,95 @@
+name: Update feeds
+
+# Sign the update feeds for a published release and put them where installed copies look: the
+# `updates` branch (read through raw.githubusercontent.com once the repository is public) and,
+# with SSLAB_UPDATE_OSS_PREFIX + the OSS_CONFIG secret, OSS beside the installers (public behind
+# SSLAB_UPDATE_URL, or private with presigned links). beta.json for every release, stable.json for
+# releases without a pre-release tag, signed with UPDATE_SIGNING_KEY (scripts/update-keygen.mjs).
+# What changed comes from docs/notes/<version>.md (## zh / ## en).
+#
+# Build apps calls this after publishing a release. Run it by hand to redo one, e.g. after an
+# upload failed: Actions → Update feeds → Run workflow, tag v0.4.0-beta.16.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      minos:
+        type: string
+        required: false
+        default: ''
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, e.g. v0.4.0-beta.16
+        required: true
+      minos:
+        description: Oldest macOS the build opens on (LSMinimumSystemVersion). Empty keeps the current feed's.
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-feeds
+  cancel-in-progress: false
+
+jobs:
+  feeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Release files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          case "$TAG" in v[0-9]*) ;; *) echo "::error::not a release tag: $TAG"; exit 1 ;; esac
+          echo "VER=${TAG#v}" >> "$GITHUB_ENV"
+          gh release download "$TAG" --dir out --pattern '*.dmg' --pattern '*.exe' --repo "$GITHUB_REPOSITORY"
+          ls -la out
+      - name: Sign, upload and publish the feeds
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+          OSS_CONFIG: ${{ secrets.OSS_CONFIG }}
+          UP: ${{ vars.SSLAB_UPDATE_URL }}
+          OSS_PREFIX: ${{ vars.SSLAB_UPDATE_OSS_PREFIX }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          MINOS: ${{ inputs.minos }}
+        run: |
+          [ -n "$UPDATE_SIGNING_KEY" ] || { echo "::warning::No UPDATE_SIGNING_KEY secret: no update feed for $VER."; exit 0; }
+          FEED="$RUNNER_TEMP/updates"
+          mkdir -p "$FEED" && cd "$FEED"
+          git init -q -b updates
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin updates && git reset -q --hard FETCH_HEAD || echo "first feed: new updates branch"
+          cd "$GITHUB_WORKSPACE"
+          # The oldest macOS this build opens on: from the mac build, else what the feed says now.
+          if [ -z "$MINOS" ] && [ -f "$FEED/beta.json" ]; then
+            MINOS=$(node -e "const e=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));console.log(JSON.parse(e.payload).minimumSystemVersion?.darwin||'')" "$FEED/beta.json")
+          fi
+          if [ -n "$MINOS" ]; then echo "$MINOS" > out/minos-darwin.txt; echo "minimum macOS: $MINOS"; fi
+          set -- --dir out --out "$FEED" --version "$VER" --repo "$GITHUB_REPOSITORY"
+          if [ -n "$UP" ]; then set -- "$@" --base "$UP"; fi
+          # With OSS but no SSLAB_UPDATE_URL the bucket is private: the feeds link presigned addresses.
+          if [ -n "$OSS_PREFIX" ] && [ -n "$OSS_CONFIG" ]; then
+            umask 077; printf '%s' "$OSS_CONFIG" > "$RUNNER_TEMP/oss.json"
+            set -- "$@" --oss-prefix "$OSS_PREFIX" --oss-config "$RUNNER_TEMP/oss.json"
+          elif [ -n "$UP" ]; then
+            echo "::warning::SSLAB_UPDATE_URL is set but SSLAB_UPDATE_OSS_PREFIX / OSS_CONFIG are not: upload the files to $UP/$VER/ yourself."
+          fi
+          node scripts/release-feed.mjs "$@" || { rm -f "$RUNNER_TEMP/oss.json"; exit 1; }
+          rm -f "$RUNNER_TEMP/oss.json"
+          cd "$FEED"
+          [ -f README.md ] || printf '# Update feeds\n\nSigned by the release workflow; read by the app. Do not edit by hand.\n' > README.md
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Update feed: $VER" || { echo "feeds unchanged"; exit 0; }
+          git push -q origin HEAD:updates
+          gh release upload "$TAG" "$FEED"/*.json --clobber --repo "$GITHUB_REPOSITORY"

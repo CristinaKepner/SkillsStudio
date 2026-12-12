@@ -62,14 +62,16 @@ The payload:
 
 3. Tag and push: `git tag v<version> && git push --tags`.
 
-On a tag, the workflow checks that it matches `package.json` and opens a draft release. The build jobs attach the installers to the draft (release files do not count against the Actions artifact quota); the mac build is signed with the Developer ID, notarised and checked with Gatekeeper. The release job then publishes the draft and runs `scripts/release-feed.mjs`, which:
+On a tag, the workflow checks that it matches `package.json` and opens a draft release. The build jobs attach the installers to the draft (release files do not count against the Actions artifact quota); the mac build is signed with the Developer ID, notarised and checked with Gatekeeper. The release job then publishes the draft, and the **Update feeds** workflow (`.github/workflows/feeds.yml`) runs `scripts/release-feed.mjs`, which:
 
 - writes `beta.json` for every release, and also `stable.json` when the version has no pre-release tag;
 - refuses to replace a feed that already offers a newer version (pass `--force` to override);
 - commits the feeds to the `updates` branch and attaches them to the release;
-- if OSS is configured, uploads the installers to `<prefix><version>/` first and the feeds to `<prefix><channel>.json` last, so no feed points at a file that is not there yet. On a private bucket the feed links each installer with a presigned address (10 years by default, `--link-days`).
+- if OSS is configured, uploads the installers to `<prefix><version>/` first and the feeds to `<prefix><channel>.json` last, so no feed points at a file that is not there yet. Large files go up in 8 MB parts, six at a time, each part retried on its own (one request for a whole installer, from a runner abroad to a bucket in China, times out). On a private bucket the feed links each installer with a presigned address (10 years by default, `--link-days`).
 
 Without the `UPDATE_SIGNING_KEY` secret the release still goes out, with a warning that no feed was written.
+
+If the feeds step fails after the release is out, run it again by hand: Actions → **Update feeds** → Run workflow, with the tag (e.g. `v0.4.0-beta.16`). It downloads the installers from the release and redoes the uploads and feeds.
 
 To try a feed locally before tagging:
 
