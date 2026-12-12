@@ -1043,6 +1043,7 @@
     const total = rows.reduce((a, r) => a + (r.ms || 0), 0);
     return h('div', { class: `amsg ${m.error ? 'err' : ''}` },
       rows.length ? (latest ? traceRows(S, rows) : h('details', { class: 'tfold' }, h('summary', {}, icon('check', 11), tr(`${rows.length} 步 · ${secs(total)}`, `${rows.length} steps · ${secs(total)}`)), traceRows(S, rows))) : null,
+      m.via && m.via !== 'agent' ? h('small', { class: 'viatag' }, icon('talk', 11), tr(`来自你的 ${m.via}`, `From your ${m.via}`)) : null,
       m.text ? h('p', { class: 'atext' }, m.text) : null,
       m.sources?.length ? h('div', { class: 'srcs' }, h('small', { class: 'muted' }, icon('search', 11), tr(`搜了：${(m.searched || []).join('；')}`, `Searched: ${(m.searched || []).join('; ')}`)),
         h('div', { class: 'srclist' }, m.sources.map((x, i) => h('a', { href: x.url, title: x.url }, `${i + 1}. ${x.title}`)))) : null,

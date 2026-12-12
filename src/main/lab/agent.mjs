@@ -34,7 +34,7 @@ function qaText(qa) {
   return `（质检 ${qa.score}/5${qa.issues?.length ? '：' + qa.issues.join('；') : ''}${qa.fix ? '；建议：' + qa.fix : ''}）`;
 }
 
-function digest(p) {
+export function digest(p) {
   const plan = p.plan;
   const from = (s) => (s.source?.footage ? `［素材 ${s.source.footage} ${s.source.start}–${s.source.end}s］` : '');
   const shots = plan ? plan.shots.map((s) => `${s.n}. ${s.seconds}s ${s.shot_size}${s.executor === 'remotion' ? '［Remotion］' : ''}${from(s)}｜${s.what}｜运镜：${s.camera}｜光：${s.lighting}｜对白：${s.dialogue || '—'}｜音效：${s.sfx || '—'}｜BGM：${s.music_cue || '—'}｜${p.assets.clips[s.n]?.file ? `已生成${qaText(p.assets.clips[s.n].qa)}` : p.assets.keyframes[s.n] ? '有关键帧' : '未生成'}`).join('\n') : '（还没有规划）';

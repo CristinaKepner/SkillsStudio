@@ -3,6 +3,7 @@
 // dropped automatically after a 400 that names them, and remembered for the session.
 
 import Anthropic from '@anthropic-ai/sdk';
+import { traceRecord, tracing, slim } from './trace.mjs';
 
 const unsupported = new Map(); // baseURL -> Set(feature)
 
@@ -121,7 +122,28 @@ function present(p, f) {
  * Create a message, degrading gracefully. Returns the Message; if structured output had to be
  * stripped, `message.__structuredStripped` is true so the caller parses JSON from text.
  */
-export async function createMessage(client, params, { signal, onProgress } = {}) {
+export async function createMessage(client, params, opts = {}) {
+  if (!tracing()) return createMessageInner(client, params, opts);
+  // Traces on: keep the whole exchange, with the thinking as it streamed in case the reply drops it.
+  const t0 = Date.now();
+  let thinking = '';
+  // Only wrap a callback the caller already passed: whether there is one decides how some providers
+  // are called (streaming, thoughts included), and a trace must not change the request.
+  const onProgress = opts.onProgress ? (e) => { if (e?.type === 'thinking') thinking += e.delta || ''; opts.onProgress(e); } : undefined;
+  const request = slim({ provider: client.__provider || 'anthropic', model: params.model, system: params.system, messages: params.messages, tools: params.tools, max_tokens: params.max_tokens, thinking: params.thinking, output_config: params.output_config, jsonHint: params.__jsonHint });
+  try {
+    const msg = await createMessageInner(client, params, { ...opts, onProgress });
+    const content = slim(msg.content);
+    if (thinking && !(msg.content || []).some((b) => b.type === 'thinking')) content.unshift({ type: 'thinking', thinking, streamed: true });
+    traceRecord({ type: 'call', api: 'messages', model: msg.model || params.model, request, response: { content, stop_reason: msg.stop_reason, usage: msg.usage }, ms: Date.now() - t0 });
+    return msg;
+  } catch (e) {
+    traceRecord({ type: 'call', api: 'messages', model: params.model, request, error: String(e?.message || e).slice(0, 2000), ...(thinking ? { thinking } : {}), ms: Date.now() - t0 });
+    throw e;
+  }
+}
+
+async function createMessageInner(client, params, { signal, onProgress } = {}) {
   if (client.__provider && client.__provider !== 'anthropic') return compatCreate(client, params, { signal, onProgress });
   const base = client.__sslabBase;
   if (!unsupported.has(base)) unsupported.set(base, new Set());

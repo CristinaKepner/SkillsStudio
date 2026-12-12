@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
 import { LabStore } from './store.mjs';
-import { planAll, replanStage, staleAfter } from './plan.mjs';
+import { planAll, replanStage, staleAfter, normalizeShots } from './plan.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
 import { produce, estimate } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
@@ -17,6 +17,8 @@ import { rankArchetypes } from './recommend.mjs';
 import { toFcpxml } from './fcpxml.mjs';
 import { AssetStore, asCharacter } from './assets.mjs';
 import { webSearch, searchModels } from '../search.mjs';
+import { traceRecord } from '../trace.mjs';
+import { TraceLog } from './traces.mjs';
 import { listVideos, probe, ratioFor, sample, describe, visionModels, clampSource, isFootageShot, VIDEO_EXT } from './footage.mjs';
 
 const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题材', '表演', '转场'];
@@ -65,6 +67,9 @@ export function registerLab(svc) {
       svc.emit({ type: 'persona', status: 'noted', kind });
     } catch {}
   };
+  // Full conversation traces, when the user turns them on (Settings → Data): see traces.mjs.
+  const traces = new TraceLog({ workspace: () => settings.get('workspace'), enabled: () => !!settings.get('saveTraces'), version: svc.version || '' });
+  const traced = (kind, meta, fn) => (id, ...args) => traces.run(id, { kind, ...meta(...args) }, () => fn(id, ...args));
   // Live "what the director is doing" lines for the bot dialog; also kept on the agent's message.
   const trace = (id, list, step, status, detail = '') => {
     const t = Date.now();
@@ -280,7 +285,7 @@ export function registerLab(svc) {
   const analyzing = new Map();
   handle('lab:analyzeFootage', (id) => {
     if (analyzing.has(id)) return analyzing.get(id);
-    const run = (async () => {
+    const run = traces.run(id, { kind: 'footage' }, async () => {
       const s = store();
       const todo = (s.get(id).footage || []).filter((f) => f.status !== 'done');
       if (!todo.length) return s.get(id);
@@ -308,7 +313,7 @@ export function registerLab(svc) {
         }
       }));
       return s.get(id);
-    })().finally(() => analyzing.delete(id));
+    }).finally(() => analyzing.delete(id));
     analyzing.set(id, run);
     return run;
   });
@@ -341,10 +346,10 @@ export function registerLab(svc) {
     p.ingredients = p.ingredients.filter((x) => x.id !== ingId);
     return store().save(p);
   });
-  handle('lab:plan', async (id, { stage, instruction } = {}) => {
+  handle('lab:plan', traced('plan', (a = {}) => ({ stage: a.stage || 'all', instruction: a.instruction || '' }), async (id, { stage, instruction } = {}) => {
     const ac = startCall(id);
     try { return await plan(id, stage, instruction, [], ac.signal); } finally { endCall(id, ac); }
-  });
+  }));
   handle('lab:cancel', (id) => { calls.get(id)?.abort(); return true; });
   handle('lab:insights', (id) => insights(store().get(id)));
 
@@ -356,7 +361,7 @@ export function registerLab(svc) {
   };
   const dropShotsWith = (p, cid) => { for (const sh of p.plan.shots) if ((sh.characters || []).includes(cid)) { delete p.assets.keyframes[sh.n]; delete p.assets.clips[sh.n]; } };
   handle('lab:continuity', (id) => continuityIssues(store().get(id).plan));
-  handle('lab:fixContinuity', async (id) => {
+  handle('lab:fixContinuity', traced('fix-continuity', () => ({}), async (id) => {
     const p = store().get(id);
     if (!p.plan) throw new Error('还没有规划');
     const ac = startCall(id);
@@ -369,7 +374,7 @@ export function registerLab(svc) {
       fresh.chat.push({ role: 'agent', text: r.summary || `按设定改了 ${r.edits.length} 镜`, done: r.edits.map((e) => `改了第 ${e.n} 镜`), at: new Date().toISOString() });
       return store().save(fresh);
     } finally { w.end(); endCall(id, ac); }
-  });
+  }));
   handle('lab:castSet', (id, { character, patch = {} } = {}) => {
     const p = store().get(id);
     const c = charOf(p, character);
@@ -539,7 +544,7 @@ export function registerLab(svc) {
   handle('persona:reflect', async () => { await persona().reflect({ client: svc.client(), model: settings.get('model') }); return persona().view(); });
   handle('lab:estimate', (id, { what, shots } = {}) => estimate(store().get(id), what, shots, prices()));
 
-  handle('lab:chat', async (id, { text, choice } = {}) => {
+  handle('lab:chat', traced('chat', (a = {}) => ({ message: String(a.choice || a.text || '').slice(0, 8000), choice: !!a.choice }), async (id, { text, choice } = {}) => {
     const s = store();
     let p = s.get(id);
     const said = choice ? `${choice}` : String(text || '').trim();
@@ -609,6 +614,8 @@ export function registerLab(svc) {
         trace(id, tr, 'answer', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : ''].filter(Boolean).join(' · ') || '回答了');
       }
       if (!research) trace(id, tr, 'think', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : '', turn.ask ? '有一个问题' : ''].filter(Boolean).join(' · ') || '想好了');
+      // What the director decided this turn, as it came out of the model (the trace's answer).
+      traceRecord({ type: 'decision', reply: turn.reply, ask: turn.ask, edits: turn.edits, proposals: turn.proposals, ledger: turn.ledger, search: turn.search, researched: (research || []).map((r) => r.query) });
       p = s.get(id);
       p.usage.llmCalls++;
       const ledgerBefore = new Map((p.ledger || []).map((l) => [l.id, `${l.state}|${l.text}`]));
@@ -658,7 +665,7 @@ export function registerLab(svc) {
     } finally {
       endCall(id, ac);
     }
-  });
+  }));
 
   function generate(id, { what, shots } = {}) {
     if (jobs.has(id)) throw new Error('这个实验正在生成，等它结束或先停止。');
@@ -711,7 +718,7 @@ export function registerLab(svc) {
       const motionSkills = () => motionSkillFiles(s.get(id).ingredients, catalog(), svc.resources, svc.mineRoot?.());
       const ctx = { get moss() { return moss(); }, motionSkills, motionIsCurrent, motionReady, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
       try {
-        await produce(ctx, what || 'all', shots);
+        await traces.run(id, { kind: 'generate', what: what || 'all', shots: shots || [] }, () => produce(ctx, what || 'all', shots));
         const allClips = p.plan.shots.every((x) => p.assets.clips[x.n]?.file);
         p.stages.generate = allClips ? 'done' : 'partial';
         if (p.assets.final?.file) p.stages.edit = p.assets.final.missing?.length ? 'partial' : 'done';
@@ -744,6 +751,38 @@ export function registerLab(svc) {
   handle('lab:running', (id) => jobs.has(id));
   handle('lab:fork', (id, note) => store().fork(id, note || ''));
   handle('lab:remove', (id) => { store().remove(id); return true; });
+  // An outside agent (the user's own Claude or ChatGPT, through the local agent connection) writes
+  // the whole plan itself instead of calling the app's planner.
+  handle('lab:applyPlan', (id, plan) => {
+    const s = store();
+    const p = s.get(id);
+    const d = plan?.director;
+    if (!d || typeof d !== 'object' || !Array.isArray(plan.shots) || !plan.shots.length) throw new Error('A plan needs a director object and at least one shot.');
+    if (plan.shots.some((x) => !String(x?.what || '').trim())) throw new Error('Every shot needs "what".');
+    const director = { acts: [], characters: [], settings: [], setups: [], ...d };
+    const next = { director, shots: normalizeShots(plan.shots, p.footage, director.forbidVideoModel, false) };
+    p.plan = next;
+    p.title = director.title || p.title;
+    for (const st of PLAN_STAGES) p.stages[st] = 'done';
+    for (const st of staleAfter('sound')) if (p.stages[st] === 'done') p.stages[st] = 'stale';
+    p.assets.keyframes = {};
+    p.assets.clips = {};
+    p.assets.final = null;
+    s.save(p);
+    ev(id, { stage: 'director', status: 'done' });
+    if (next.shots.some((x) => isFootageShot(p, x)) && !jobs.has(id)) { try { generate(id, { what: 'footage' }); } catch {} }
+    return s.get(id);
+  });
+  handle('lab:say', (id, { text, via } = {}) => {
+    const s = store();
+    const p = s.get(id);
+    const t = String(text || '').trim().slice(0, 4000);
+    if (!t) return p;
+    p.chat.push({ role: 'agent', text: t, via: String(via || '').slice(0, 40) || 'agent', at: new Date().toISOString() });
+    s.save(p);
+    ev(id, { stage: 'chat', status: 'done' });
+    return p;
+  });
   handle('lab:reveal', (id) => { svc.shell.showItemInFolder(path.join(store().dir(id), 'project.json')); return true; });
   // The edit as an FCPXML project (Final Cut Pro, DaVinci Resolve), pointing at the clips on disk.
   handle('lab:exportProject', async (id) => {
@@ -767,7 +806,7 @@ export function registerLab(svc) {
     return r.filePath;
   });
   handle('media:models', async () => moss().availableModels());
-  return { busy: () => jobs.size > 0 };
+  return { busy: () => jobs.size > 0, traces };
 }
 
 /** One line per planning station, for the bot's live trace. */

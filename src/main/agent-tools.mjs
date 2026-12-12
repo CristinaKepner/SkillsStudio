@@ -1,0 +1,215 @@
+// What the user's own agent can do in SkillsLab over the local agent connection. Each tool calls
+// the same Lab handlers the window uses, so the agent and the user change the same projects and
+// see each other's changes. Paid generation is never silent: the app asks the user first.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { PLAN_SCHEMA } from './lab/schema.mjs';
+
+const execFileP = promisify(execFile);
+const str = (description) => ({ type: 'string', description });
+const int = (description) => ({ type: 'integer', description });
+const obj = (properties, required = [], description) => ({ type: 'object', properties, required, ...(description ? { description } : {}) });
+
+/** The strict plan schema, loosened for a hand-written plan: the app fills in what is left out. */
+export function relaxed(schema) {
+  const copy = JSON.parse(JSON.stringify(schema));
+  const walk = (s) => {
+    if (!s || typeof s !== 'object') return;
+    delete s.additionalProperties;
+    if (s.type === 'object') delete s.required;
+    for (const v of Object.values(s.properties || {})) walk(v);
+    if (s.items) walk(s.items);
+    for (const k of ['anyOf', 'oneOf']) (s[k] || []).forEach(walk);
+  };
+  walk(copy);
+  copy.required = ['director', 'shots'];
+  copy.properties.shots.items.required = ['what', 'seconds'];
+  return copy;
+}
+
+export const INSTRUCTIONS = `SkillsLab is a desktop app for planning and making short AI films. You are the director: you plan, the user approves anything that costs money.
+Typical work: lab_list or lab_create → skills_search / skill_read for techniques → lab_write_plan (the whole plan: director, characters, shots) → lab_check (continuity, gaps, cost) → lab_generate (the app asks the user to approve) → lab_status → lab_look to see the result. Use lab_say to leave a short note the user sees in the app.
+Write the plan in the user's language. Shots: one main action each, 2–15 s, concrete and visible; keep characters' looks, outfits and props consistent from shot to shot.`;
+
+const SHOT_FIELDS = ['act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'story', 'state', 'source'];
+
+/**
+ * deps: { call(name, ...args), catalog(), readSkill(path) → text, confirm({ message, detail }) → bool,
+ *   abs(rel) → path, ffmpeg() → path|null, digest(project) → text, client() → name, version }
+ */
+export function agentTools(deps) {
+  const call = deps.call;
+  const text = (v) => ({ content: [{ type: 'text', text: typeof v === 'string' ? v : JSON.stringify(v, null, 1) }] });
+  const project = (id) => call('lab:get', String(id || ''));
+  const brief = (p) => ({ id: p.id, title: p.title || p.plan?.director?.title || '', brief: p.brief, duration: p.duration, ratio: p.ratio, version: p.version, shots: p.plan?.shots?.length || 0, film: p.assets?.final?.file ? 'made' : 'none' });
+  // An entry of lab:list (a summary without the plan).
+  const entry = (x) => ({ id: x.id, title: x.title || '', brief: x.brief, version: x.version, updated: x.updated, film: x.final ? 'made' : 'none' });
+
+  /** A picture the agent can look at: a keyframe or a frame of the film, at most 768 px wide. */
+  async function picture(file, t) {
+    const ff = deps.ffmpeg();
+    if (ff) {
+      const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sslab-look-')), 'frame.jpg');
+      try {
+        await execFileP(ff, ['-v', 'error', '-y', ...(t != null ? ['-ss', String(t)] : []), '-i', file, '-frames:v', '1', '-vf', "scale='min(768,iw)':-2", '-q:v', '4', out]);
+        return { type: 'image', data: fs.readFileSync(out).toString('base64'), mimeType: 'image/jpeg' };
+      } finally { fs.rmSync(path.dirname(out), { recursive: true, force: true }); }
+    }
+    if (/\.(png|jpe?g)$/i.test(file) && fs.statSync(file).size < 4 << 20) return { type: 'image', data: fs.readFileSync(file).toString('base64'), mimeType: /\.png$/i.test(file) ? 'image/png' : 'image/jpeg' };
+    throw new Error('No ffmpeg to read this file; open it in the app instead.');
+  }
+
+  return [
+    {
+      name: 'skillslab_overview', title: 'What SkillsLab can do here',
+      description: 'Start here. The app version, the workspace, the experiments, and whether images and video can be generated on this machine (a generation key is set).',
+      inputSchema: obj({}),
+      run: async () => {
+        const list = (await call('lab:list')) || [];
+        return text({ app: `SkillsLab ${deps.version}`, generation: deps.canGenerate() ? 'available (paid; the user approves each run)' : 'not set up: planning, editing plans and cutting the user\'s own footage still work', experiments: list.length, recent: list.slice(0, 5).map(entry), how: INSTRUCTIONS });
+      },
+    },
+    {
+      name: 'lab_list', title: 'List experiments',
+      description: 'All experiments in the Lab, most recently changed first: id, title, brief, version, last change, whether a film is made. lab_open gives the plan.',
+      inputSchema: obj({}),
+      run: async () => text(((await call('lab:list')) || []).map(entry)),
+    },
+    {
+      name: 'lab_open', title: 'Read an experiment',
+      description: 'Everything about one experiment: brief, recipe, the plan (director, characters, every shot with its fields), what has been generated, the user\'s own footage, continuity issues and station tips. Also shows it in the app window.',
+      inputSchema: obj({ id: str('Experiment id from lab_list') }, ['id']),
+      run: async ({ id }) => {
+        const p = await project(id);
+        const [cont, ins] = await Promise.all([call('lab:continuity', p.id).catch(() => []), call('lab:insights', p.id).catch(() => ({}))]);
+        deps.show?.(p.id);
+        return text({ summary: deps.digest(p), plan: p.plan, footage: (p.footage || []).map((f) => ({ id: f.id, name: f.name, seconds: f.duration, seen: f.desc?.summary || null, moments: f.desc?.moments || [] })), generated: { keyframes: Object.keys(p.assets.keyframes || {}).map(Number), clips: Object.fromEntries(Object.entries(p.assets.clips || {}).map(([n, c]) => [n, c.status || (c.file ? 'done' : '')])), bgm: !!p.assets.bgm?.file, film: p.assets.final?.file || null }, continuity: cont, tips: ins });
+      },
+    },
+    {
+      name: 'lab_create', title: 'New experiment',
+      description: 'Create an experiment from a brief. Returns its id. Plan it next with lab_write_plan.',
+      inputSchema: obj({ brief: str('What the film is, in the user\'s words'), duration: int('Target length in seconds (default 30)'), ratio: { type: 'string', enum: ['16:9', '9:16', '1:1'] } }, ['brief']),
+      run: async ({ brief: b, duration, ratio }) => {
+        const p = await call('lab:create', { brief: String(b || ''), duration: Number(duration) || 30, ratio: ratio || '16:9' });
+        await call('lab:say', p.id, { text: `${deps.client()} 新建了这个实验。`, via: deps.client() });
+        deps.show?.(p.id);
+        return text(brief(p));
+      },
+    },
+    {
+      name: 'lab_write_plan', title: 'Write the whole plan',
+      description: 'Replace the experiment\'s plan with yours: director (title, logline, acts, style_anchor, characters with fixed identity and wardrobe, settings, music) and shots. Shot numbers, lengths and the user\'s footage ranges are normalised. Generated pictures from the old plan are dropped.',
+      inputSchema: obj({ id: str('Experiment id'), plan: relaxed(PLAN_SCHEMA) }, ['id', 'plan']),
+      run: async ({ id, plan }) => {
+        const p = await call('lab:applyPlan', String(id), plan);
+        await call('lab:say', p.id, { text: `${deps.client()} 写好了规划：《${p.plan.director.title || p.title || ''}》，${p.plan.shots.length} 镜。`, via: deps.client() });
+        const cont = await call('lab:continuity', p.id).catch(() => []);
+        return text({ saved: brief(p), continuity: cont.length ? cont : 'no issues' });
+      },
+    },
+    {
+      name: 'lab_update_shot', title: 'Change one shot',
+      description: `Change fields of one shot: ${SHOT_FIELDS.join(', ')}. Its keyframe and clip are made again next time.`,
+      inputSchema: obj({ id: str('Experiment id'), n: int('Shot number'), fields: { type: 'object', description: 'Fields to set', additionalProperties: true } }, ['id', 'n', 'fields']),
+      run: async ({ id, n, fields }) => {
+        const clean = Object.fromEntries(Object.entries(fields || {}).filter(([k]) => SHOT_FIELDS.includes(k)));
+        if (!Object.keys(clean).length) throw new Error(`No known fields. Use: ${SHOT_FIELDS.join(', ')}`);
+        const p = await call('lab:update', String(id), { shot: { n: Number(n), fields: clean } });
+        return text(p.plan.shots.find((s) => s.n === Number(n)));
+      },
+    },
+    {
+      name: 'lab_check', title: 'Check before making',
+      description: 'Continuity issues (outfits, props, characters), one tip per station, and what generating everything would cost (images, video seconds).',
+      inputSchema: obj({ id: str('Experiment id') }, ['id']),
+      run: async ({ id }) => {
+        const p = await project(id);
+        const [cont, ins, est] = await Promise.all([call('lab:continuity', p.id), call('lab:insights', p.id), call('lab:estimate', p.id, { what: 'all' })]);
+        return text({ continuity: cont, tips: Object.fromEntries(Object.entries(ins || {}).map(([k, v]) => [k, v.text])), cost: est });
+      },
+    },
+    {
+      name: 'skills_search', title: 'Search the skill library',
+      description: 'Search 600+ video-making skills (camera moves, lighting, transitions, genres, reference films reverse-engineered shot by shot). Optional station: director, cast, shots, camera, lighting, sound, generate, edit.',
+      inputSchema: obj({ query: str('Words to look for'), station: str('Optional Lab station'), limit: int('At most this many (default 12)') }, ['query']),
+      run: async ({ query, station, limit }) => {
+        const words = String(query || '').toLowerCase().split(/[\s，。,;；、]+/).filter(Boolean);
+        const hits = deps.catalog().skills.filter((s) => s.installable !== false && (!station || (s.labels?.stage || []).includes(station)))
+          .map((s) => { const t = `${s.title || ''} ${s.name || ''} ${s.blurb || ''} ${String(s.description || '').slice(0, 300)}`.toLowerCase(); return [words.reduce((a, w) => a + (t.includes(w) ? 1 : 0), 0), s]; })
+          .filter(([n]) => n > 0).sort((a, b) => b[0] - a[0]).slice(0, Math.min(40, Number(limit) || 12))
+          .map(([, s]) => ({ id: s.id, title: s.title || s.name, blurb: s.blurb || '', stations: s.labels?.stage || [], pack: s.pack }));
+        return text(hits.length ? hits : 'Nothing found; try other words.');
+      },
+    },
+    {
+      name: 'skill_read', title: 'Read a skill',
+      description: 'The full text of one skill (SKILL.md): when to use it, the workflow, prompts, pitfalls.',
+      inputSchema: obj({ id: str('Skill id from skills_search') }, ['id']),
+      run: async ({ id }) => {
+        const s = deps.catalog().skills.find((x) => x.id === id);
+        if (!s) throw new Error(`No skill ${id}`);
+        return text(String(deps.readSkill(`${s.path}/SKILL.md`)).slice(0, 30000));
+      },
+    },
+    {
+      name: 'lab_add_skill', title: 'Add a skill to the recipe',
+      description: 'Put a library skill into the experiment\'s recipe, with what it lends: 结构 运镜 光效 声音 风格 节奏 题材 表演 转场.',
+      inputSchema: obj({ id: str('Experiment id'), skill: str('Skill id'), role: str('What it lends (optional)') }, ['id', 'skill']),
+      run: async ({ id, skill, role }) => text((await call('lab:addIngredient', String(id), { id: skill, role })).ingredients.map((i) => ({ id: i.id, title: i.title, role: i.role }))),
+    },
+    {
+      name: 'lab_generate', title: 'Make pictures, clips, music or the cut',
+      description: 'Start generation: characters (reference sheets), keyframes, clips, bgm, edit (the cut only, free) or all. Costs money except edit: the app shows the user the estimate and asks first. Returns at once; follow with lab_status.',
+      inputSchema: obj({ id: str('Experiment id'), what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'all'] }, shots: { type: 'array', items: { type: 'integer' }, description: 'Only these shots (optional)' } }, ['id', 'what']),
+      run: async ({ id, what, shots }) => {
+        const p = await project(id);
+        const est = await call('lab:estimate', p.id, { what, shots });
+        const paid = (est.images || 0) + (est.videoSeconds || 0) > 0;
+        if (paid || what !== 'edit') {
+          const parts = [est.images ? `${est.images} 张图` : '', est.videoSeconds ? `${est.videoSeconds} 秒视频` : '', est.cost != null ? `约 ${est.cost}` : ''].filter(Boolean).join(' · ') || '不需要新生成';
+          const ok = await deps.confirm({ message: `${deps.client()} 想在「${p.title || p.brief.slice(0, 20)}」里生成：${what}${shots?.length ? `（第 ${shots.join('、')} 镜）` : ''}`, detail: `预计：${parts}。允许吗？` });
+          if (!ok) return text('The user declined. Ask what they would like changed.');
+        }
+        await call('lab:generate', p.id, { what, shots });
+        return text({ started: what, estimate: est, next: 'Call lab_status in a minute or two.' });
+      },
+    },
+    {
+      name: 'lab_status', title: 'Progress and results',
+      description: 'Whether a generation job is running, what each shot has (keyframe, clip, QA score), and the film file when made.',
+      inputSchema: obj({ id: str('Experiment id') }, ['id']),
+      run: async ({ id }) => {
+        const p = await project(id);
+        const running = await call('lab:running', p.id);
+        const shots = (p.plan?.shots || []).map((s) => { const c = p.assets.clips[s.n]; return { n: s.n, keyframe: !!p.assets.keyframes[s.n], clip: c?.status || (c?.file ? 'done' : 'none'), qa: c?.qa?.score ?? null, issues: c?.qa?.issues || [] }; });
+        const notes = (p.chat || []).filter((m) => m.kind === 'job').slice(-3).map((m) => m.text);
+        return text({ running, shots, bgm: !!p.assets.bgm?.file, film: p.assets.final?.file ? deps.abs(p.assets.final.file) : null, last: notes });
+      },
+    },
+    {
+      name: 'lab_look', title: 'Look at a shot or the film',
+      description: 'See a picture: a shot\'s keyframe (n), or a frame of the finished film at a time in seconds (film_at).',
+      inputSchema: obj({ id: str('Experiment id'), n: int('Shot number'), film_at: { type: 'number', description: 'Seconds into the film' } }, ['id']),
+      run: async ({ id, n, film_at: at }) => {
+        const p = await project(id);
+        if (at != null) {
+          if (!p.assets.final?.file) throw new Error('No film yet.');
+          return { content: [await picture(deps.abs(p.assets.final.file), Number(at)), { type: 'text', text: `Film at ${at}s` }] };
+        }
+        const rel = p.assets.keyframes[Number(n)];
+        if (!rel) throw new Error(`Shot ${n} has no keyframe yet.`);
+        return { content: [await picture(deps.abs(rel)), { type: 'text', text: `Shot ${n}: ${p.plan.shots.find((s) => s.n === Number(n))?.what || ''}` }] };
+      },
+    },
+    {
+      name: 'lab_say', title: 'Leave a note for the user',
+      description: 'A short message that appears in the experiment\'s director chat in the app, marked as coming from you.',
+      inputSchema: obj({ id: str('Experiment id'), text: str('The message') }, ['id', 'text']),
+      run: async ({ id, text: t }) => { await call('lab:say', String(id), { text: t, via: deps.client() }); return text('shown in the app'); },
+    },
+  ];
+}

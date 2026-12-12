@@ -6,6 +6,8 @@
 // Each returns {query, summary, sources: [{title, url}]}. The summary is the model's short answer
 // written from what it found; sources are the pages it cited.
 
+import { traceRecord } from './trace.mjs';
+
 const MAX_SOURCES = 6;
 const clip = (s, n) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, n);
 const dedupe = (list) => {
@@ -81,6 +83,7 @@ export async function webSearch(client, { provider, model, query, signal }) {
     : p === 'gemini' ? await viaGemini(client, args)
     : p === 'gateway' && /^claude/i.test(model) ? await viaGatewayClaude(client, args)
     : await viaResponses(client, args);
+  traceRecord({ type: 'call', api: 'web_search', provider: p, model, request: { query }, response: { summary: out.summary, sources: out.sources } });
   return { query: clip(query, 200), summary: clip(out.summary, 1500), sources: dedupe(out.sources) };
 }
 

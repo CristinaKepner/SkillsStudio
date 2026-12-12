@@ -1,6 +1,7 @@
 // App settings. Non-secret values live in settings.json; the API key is encrypted with the
 // OS keychain through Electron safeStorage and never sent to the renderer.
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -47,6 +48,11 @@ const DEFAULTS = {
   webSearch: true, // the Lab's director may search the web through the model service
   searchModel: '', // empty: the chat model; on a gateway, whichever GPT or Claude model a key can reach
   onboarded: false, // first-run key setup finished (or skipped)
+  // How the director thinks: gateway (MossHub) | apikey | agent (the user's own agent over the local connection).
+  accountMode: '',
+  agentBridge: false, // the local agent connection (MCP on 127.0.0.1) is on
+  agentPort: 47821,
+  saveTraces: false, // keep full conversation traces (model requests, raw replies, thinking) on this machine
   // Updates: '' follows the build (betas on beta, releases on stable).
   updateChannel: '',
   autoCheckUpdates: true,
@@ -61,6 +67,7 @@ export class Settings {
     this.secretFile = path.join(this.dir, 'api-key.bin');
     this.screenSecretFile = path.join(this.dir, 'screen-key.bin');
     this.mediaSecretFile = path.join(this.dir, 'media-key.bin');
+    this.agentSecretFile = path.join(this.dir, 'agent-token.bin');
     this.values = { ...DEFAULTS };
     try {
       Object.assign(this.values, JSON.parse(fs.readFileSync(this.file, 'utf8')));
@@ -145,6 +152,18 @@ export class Settings {
     if (!key) return fs.rmSync(file, { force: true });
     const data = safeStorage.isEncryptionAvailable() ? safeStorage.encryptString(key) : Buffer.from('plain:' + key);
     fs.writeFileSync(file, data, { mode: 0o600 });
+  }
+
+  /** The local agent connection's token: made once, kept in the keychain, replaced on request. */
+  agentToken() {
+    let t = this.readSecret(this.agentSecretFile);
+    if (!t) { t = crypto.randomBytes(24).toString('base64url'); this.writeSecret(this.agentSecretFile, t); }
+    return t;
+  }
+
+  rotateAgentToken() {
+    this.writeSecret(this.agentSecretFile, '');
+    return this.agentToken();
   }
 
   readSecret(file) {

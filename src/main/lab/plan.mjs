@@ -117,7 +117,7 @@ async function ask(client, model, system, user, schema, { signal, onProgress } =
   }
 }
 
-function normalizeShots(shots, footage, forbidVideoModel, motion = false) {
+export function normalizeShots(shots, footage, forbidVideoModel, motion = false) {
   return (shots || []).map((s, i) => clampSource({ ...s, ...(motion && (forbidVideoModel || s.executor === 'remotion') ? { executor: 'remotion', motionId: randomUUID() } : { executor: 'video' }), n: i + 1, seconds: Math.max(2, Math.min(15, Number(s.seconds) || 5)), characters: s.characters || [], skills: s.skills || [], transition: s.transition || 'cut' }, footage));
 }
 

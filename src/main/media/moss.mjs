@@ -6,6 +6,7 @@
 // Several keys may be given; each call goes to a key whose /models lists the model.
 import fs from 'node:fs';
 import path from 'node:path';
+import { traceRecord, tracing, slim } from '../trace.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -134,6 +135,7 @@ export function createMoss(cfg) {
       }
       const text = d.choices?.[0]?.message?.content || '';
       const obj = firstJson(text);
+      if (tracing()) traceRecord({ type: 'call', api: 'chat.completions', model: d.model || model, request: slim({ messages, max_tokens: maxTokens }), response: { text, reasoning: d.choices?.[0]?.message?.reasoning_content || undefined, usage: d.usage }, attempt });
       if (obj) return { json: obj, usage: d.usage, model: d.model };
       messages.push({ role: 'assistant', content: text.slice(0, 4000) }, { role: 'user', content: 'Reply again with exactly one valid JSON object, no prose, no code fence.' });
     }

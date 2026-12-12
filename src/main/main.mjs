@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { app, BrowserWindow, ipcMain, dialog, shell, protocol, net, Menu } from 'electron';
+import { app, BrowserWindow, ipcMain, dialog, shell, protocol, net, Menu, clipboard } from 'electron';
 import { Settings } from './settings.mjs';
 import { Store } from './store.mjs';
 import { ScoutBrowser, scoutSession } from './scout/driver.mjs';
@@ -21,6 +21,9 @@ import { libraryCatalog, mineEntries, importSkills, classifySkill, guessLabels, 
 import { cleanLabels } from './lab/taxonomy.mjs';
 import { parseKeys, gatewayBase, probeKeys, planSetup } from './onboard.mjs';
 import { createUpdater } from './update/updater.mjs';
+import { startAgentBridge, clientSetup, maskToken, mergeDesktopConfig, DEFAULT_PORT } from './agent-bridge.mjs';
+import { agentTools, INSTRUCTIONS } from './agent-tools.mjs';
+import { digest } from './lab/agent.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -60,6 +63,69 @@ function client() {
     authMode: settings.get('authMode'),
     fetchImpl: (url, init) => net.fetch(url, init),
   });
+}
+
+// ---------- the local agent connection (see agent-bridge.mjs) ----------
+const labApi = {};
+let bridge = null;
+let bridgeError = '';
+// Unpacked from app.asar when packaged (build.asarUnpack): other programs start it by path.
+const relayScript = () => path.join(app.getAppPath().replace(/app\.asar$/, 'app.asar.unpacked'), 'src', 'main', 'agent-bridge-stdio.cjs');
+function claudeDesktopConfig() {
+  if (process.platform === 'darwin') return path.join(app.getPath('home'), 'Library', 'Application Support', 'Claude', 'claude_desktop_config.json');
+  if (process.platform === 'win32') return path.join(app.getPath('appData'), 'Claude', 'claude_desktop_config.json');
+  return null;
+}
+function agentSetupText(client) {
+  return clientSetup({ client: String(client), port: bridge?.port || settings.get('agentPort') || DEFAULT_PORT, token: settings.agentToken(), exe: process.execPath, script: relayScript() });
+}
+function agentStatus() {
+  return { on: !!settings.get('agentBridge'), port: settings.get('agentPort') || DEFAULT_PORT, error: bridgeError, desktop: !!claudeDesktopConfig(), generation: settings.mediaKeys().length > 0, ...(bridge ? bridge.status() : { listening: false, clients: [], lastCall: null, calls: 0 }) };
+}
+async function confirmAgent({ message, detail }) {
+  if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); }
+  const r = await dialog.showMessageBox(win, { type: 'question', buttons: ['不允许', '允许'], defaultId: 0, cancelId: 0, message, detail });
+  return r.response === 1;
+}
+/** Start or stop the connection to match the settings; `restart` picks up a new port or token. */
+async function syncBridge(restart = false) {
+  const want = !!settings.get('agentBridge');
+  if (bridge && (!want || restart)) { await bridge.close().catch(() => {}); bridge = null; }
+  if (!want || bridge) { if (!want) bridgeError = ''; emit({ type: 'agent', status: 'changed' }); return; }
+  const latest = () => { const c = bridge?.status().clients || []; return c.length ? c[c.length - 1].name : 'Agent'; };
+  const toolList = agentTools({
+    call: async (name, ...args) => { if (!labApi[name]) throw new Error(`no ${name}`); return labApi[name](...args); },
+    catalog: () => libraryCatalog(JSON.parse(fs.readFileSync(path.join(RESOURCES, 'catalog.json'), 'utf8')), RESOURCES, store.skillsRoot()),
+    readSkill: (rel) => { const p = libPath(rel); if (!p) throw new Error('bad path'); return fs.readFileSync(p, 'utf8'); },
+    confirm: confirmAgent,
+    abs: (rel) => path.resolve(settings.get('workspace'), rel),
+    ffmpeg: () => tools().ffmpeg,
+    digest,
+    client: latest,
+    canGenerate: () => settings.mediaKeys().length > 0,
+    show: (id) => emit({ type: 'lab', id, stage: 'chat', status: 'done' }),
+    version: app.getVersion(),
+  });
+  // With traces on, every tool call from the user's agent is kept too (in the experiment it names).
+  const recorded = toolList.map((t) => ({ ...t, run: async (args) => {
+    const t0 = Date.now();
+    try {
+      const out = await t.run(args);
+      lab.traces.record(args?.id, { type: 'tool', client: latest(), tool: t.name, args, result: (out?.content || []).map((c) => (c.type === 'text' ? { type: 'text', text: c.text.slice(0, 20000) } : { type: c.type, mimeType: c.mimeType })), ms: Date.now() - t0 });
+      return out;
+    } catch (e) {
+      lab.traces.record(args?.id, { type: 'tool', client: latest(), tool: t.name, args, error: String(e?.message || e), ms: Date.now() - t0 });
+      throw e;
+    }
+  } }));
+  try {
+    bridge = await startAgentBridge({ port: settings.get('agentPort') || DEFAULT_PORT, token: settings.agentToken(), tools: recorded, info: { name: 'skillslab', title: 'SkillsLab', version: app.getVersion() }, instructions: INSTRUCTIONS });
+    bridgeError = '';
+  } catch (e) {
+    bridge = null;
+    bridgeError = e.code === 'EADDRINUSE' ? `端口 ${settings.get('agentPort')} 被占用，换一个端口` : String(e.message || e);
+  }
+  emit({ type: 'agent', status: 'changed' });
 }
 
 function tools() {
@@ -416,6 +482,7 @@ function registerIpc() {
     return settings.public();
   });
   handle('settings:set', (patch) => {
+    if (patch && ('agentBridge' in patch || 'agentPort' in patch)) setTimeout(() => syncBridge(true), 0);
     const before = settings.get('workspace');
     const channelBefore = settings.get('updateChannel');
     const r = settings.set(patch);
@@ -456,6 +523,52 @@ function registerIpc() {
     if (!/^https?:\/\//.test(url)) throw new Error('only http(s) links');
     return shell.openExternal(url);
   });
+  // ---------- my agent account: the local agent connection ----------
+  handle('agent:status', () => agentStatus());
+  handle('agent:set', async ({ on, port } = {}) => {
+    const patch = {};
+    if (on !== undefined) patch.agentBridge = !!on;
+    if (port !== undefined) patch.agentPort = Math.max(1024, Math.min(65535, Number(port) || DEFAULT_PORT));
+    if (Object.keys(patch).length) settings.set(patch);
+    await syncBridge(true);
+    return agentStatus();
+  });
+  // The setup text with the real token goes to the clipboard; the window only sees it masked.
+  handle('agent:preview', (client) => maskToken(agentSetupText(client), settings.agentToken()));
+  handle('agent:copy', (client) => { clipboard.writeText(agentSetupText(client)); return maskToken(agentSetupText(client), settings.agentToken()); });
+  handle('agent:installDesktop', async () => {
+    const file = claudeDesktopConfig();
+    if (!file) throw new Error('这台电脑上没有 Claude Desktop 的配置位置');
+    const r = await dialog.showMessageBox(win, { type: 'question', buttons: ['取消', '写入'], defaultId: 1, cancelId: 0, message: '把 SkillsLab 加进 Claude Desktop？', detail: `会在 ${file} 里加一项 "skillslab"（原文件先备份），别的设置不动。写好后重启 Claude Desktop。` });
+    if (r.response !== 1) return null;
+    let cur = {};
+    if (fs.existsSync(file)) { cur = JSON.parse(fs.readFileSync(file, 'utf8') || '{}'); fs.copyFileSync(file, `${file}.bak`); }
+    const entry = JSON.parse(agentSetupText('claude-desktop')).mcpServers.skillslab;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(mergeDesktopConfig(cur, entry), null, 2));
+    return file;
+  });
+  // ---------- data: full conversation traces (lab/traces.mjs) ----------
+  handle('traces:stats', () => lab.traces.stats());
+  handle('traces:clear', async () => {
+    const r = await dialog.showMessageBox(win, { type: 'warning', buttons: ['取消', '删除'], defaultId: 0, cancelId: 0, message: '删除所有保存的对话轨迹？', detail: '只删轨迹文件；实验、对话记录、生成的文件都不动。删了不能恢复。' });
+    return r.response === 1 ? lab.traces.clear() : lab.traces.stats();
+  });
+  handle('traces:export', async () => {
+    const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+    const r = await dialog.showSaveDialog(win, { defaultPath: `skillslab-traces-${stamp}.zip`, filters: [{ name: 'Zip', extensions: ['zip'] }] });
+    if (r.canceled || !r.filePath) return null;
+    const tmp = fs.mkdtempSync(path.join(app.getPath('temp'), 'sslab-traces-'));
+    const dest = path.join(tmp, `skillslab-traces-${stamp}`);
+    fs.mkdirSync(dest);
+    try {
+      const ws = settings.get('workspace');
+      const manifest = lab.traces.collect(dest, { sessionsDir: path.join(store.root, 'sessions'), personaFile: path.join(ws, 'agent', 'persona.json'), list: () => labApi['lab:list']?.() || [] });
+      zipDir(dest, r.filePath);
+      return { file: r.filePath, ...manifest };
+    } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  });
+  handle('agent:rotate', async () => { settings.rotateAgentToken(); await syncBridge(true); return agentStatus(); });
   handle('update:state', () => updater.state());
   handle('update:check', () => updater.check({ dialogs: 'offer' }));
   handle('update:open', () => updater.open());
@@ -929,7 +1042,7 @@ app.whenReady().then(() => {
   updater = createUpdater({ settings, defaults, emit, win: () => win, busy: () => jobs.size > 0 || !!scoutRun || !!lab?.busy() });
   registerIpc();
   lab = registerLab({
-    handle, settings, net, emit, client, tools, dialog, shell, resources: RESOURCES,
+    handle: (name, fn) => { labApi[name] = fn; handle(name, fn); }, settings, net, emit, client, tools, dialog, shell, resources: RESOURCES, version: app.getVersion(),
     win: () => win,
     candStore: () => store,
     mineRoot: () => store.skillsRoot(),
@@ -945,6 +1058,7 @@ app.whenReady().then(() => {
   buildMenu();
   createWindow();
   updater.start();
+  syncBridge();
   // Skills that arrived before auto-classification existed, or were only guessed offline.
   setTimeout(() => {
     try { classifyMine(mineEntries(store.skillsRoot()).filter((e) => e.classified === 'none' || e.classified === 'guess').map((e) => e.name)); } catch {}
@@ -957,6 +1071,8 @@ app.whenReady().then(() => {
     if (!BrowserWindow.getAllWindows().length) createWindow();
   });
 });
+
+app.on('will-quit', () => { bridge?.close().catch(() => {}); });
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
