@@ -77,11 +77,11 @@ async function scenario() {
     await click($('.pipe .node'));
     check($('.stagepanel').textContent.includes(`skill ${id}`), `wrong recommendations in ${id}`);
     check($('.stagepanel').textContent.includes(`tip ${id}`), `wrong insights in ${id}`);
-    await click($('[aria-label="Redo this station"]'));
+    await click($('[data-act="redo"]'));
     check(plans.has(id), `plan ${id} did not start`);
   }
   plans.get('A')(); await settle(); await window.renderLab(S);
-  check($('[aria-label="Redo this station"]').disabled, 'A plan completion cleared B station');
+  check($('[data-act="redo"]').disabled, 'A plan completion cleared B station');
   plans.get('B')(); await settle();
 
   let finishFork;

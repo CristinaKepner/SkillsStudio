@@ -606,7 +606,7 @@
           h('div', { class: 'cbox' },
             chosen.map((x) => h('span', { class: 'cchip' }, x.title, h('button', { 'aria-label': tr(`不用「${x.title}」`, `Drop "${x.title}"`), onclick: () => { picks(L, st).delete(x.id); drawSkills(L.recs[st]?.data); drawComposer(); } }, icon('x', 11)))),
             inp),
-          h('button', { class: 'chipbtn dark', disabled: !!L.busy[st] || !p.plan && st !== 'director', onclick: run }, icon('redo', 14), label));
+          h('button', { class: 'chipbtn dark', 'data-act': 'redo', disabled: !!L.busy[st] || !p.plan && st !== 'director', onclick: run }, icon('redo', 14), label));
       } else if (st === 'generate') {
         S.put(composer, h('div', { class: 'grow muted small' }, tr('花钱的步骤，点了才会做', 'Paid steps run only when you press them')),
           h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframes')),
