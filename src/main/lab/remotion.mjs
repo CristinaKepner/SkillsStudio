@@ -29,7 +29,9 @@ async function container(name, flags, command, input, signal, authorEnv) {
 }
 
 export async function verifyMotionClip(ffmpeg, file, width, height, frames, signal) {
-  const { stdout: raw } = await exec(ffmpeg, ['-v', 'error', '-xerror', '-i', file, '-map', '0:v:0', '-fps_mode', 'passthrough', '-f', 'framemd5', '-'], { signal, timeout: 60000 });
+  // -fps_mode is ffmpeg 5.1+; an older system ffmpeg (which the app uses when one is installed) knows -vsync.
+  const run = (mode) => exec(ffmpeg, ['-v', 'error', '-xerror', '-i', file, '-map', '0:v:0', mode, 'passthrough', '-f', 'framemd5', '-'], { signal, timeout: 60000 });
+  const { stdout: raw } = await run('-fps_mode').catch((e) => (/Unrecognized option 'fps_mode'/.test(String(e.stderr)) ? run('-vsync') : Promise.reject(e)));
   const stdout = raw.replaceAll(String.fromCharCode(13), '');
   if (!stdout.includes(`#dimensions 0: ${width}x${height}\n`) || !stdout.includes('#tb 0: 1/24\n') || stdout.split('\n').filter(l => /^0,/.test(l)).length !== frames) throw Error('动画成品的尺寸、帧率或帧数不符。');
 }

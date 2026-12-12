@@ -4,13 +4,17 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import ffmpeg from 'ffmpeg-static';
+import { findTools } from '../src/main/media/tools.mjs';
 import { verifyMotionClip } from '../src/main/lab/remotion.mjs';
 
 import { LabStore } from '../src/main/lab/store.mjs';
 import { estimate, produce } from '../src/main/lab/produce.mjs';
 
+// The app's own lookup (a system ffmpeg, or the one it downloaded); CI installs no ffmpeg binary.
+const ffmpeg = findTools({ refresh: true }).ffmpeg;
+
 test('normal Make film exports code shots without a media provider or generated music', async t => {
+  if (!ffmpeg) return t.skip('no ffmpeg on this machine');
   const ws = await fs.mkdtemp(path.join(os.tmpdir(), 'motion-film-'));
   t.after(() => fs.rm(ws, { recursive: true, force: true }));
   const store = new LabStore(ws);
@@ -40,6 +44,7 @@ test('normal Make film exports code shots without a media provider or generated 
 });
 
 test('accepts a decodable shot only at the contracted size, frame count and rate', async t => {
+  if (!ffmpeg) return t.skip('no ffmpeg on this machine');
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'motion-contract-'));
   t.after(() => fs.rm(dir, { recursive: true, force: true }));
   const file = path.join(dir, 'clip.mp4');
