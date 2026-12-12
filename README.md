@@ -77,6 +77,28 @@ A personal agent that gets better the more you use the Lab, from your own work o
 - Every few turns and after each film the model tidies the memory: it merges, generalises and drops one-offs. Weight halves after 30 days without a new sighting.
 - You see all of it, can switch learning off, forget one item or everything; what you forget is not learned again. It is stored as plain JSON in your workspace.
 
+## Your own agent account
+
+![Settings: direct with your own agent account](docs/img/agent-en.png)
+
+The director can be your own Claude or ChatGPT instead of a key you paste in. Under **Settings → Models & accounts** pick one of three: **MossHub** (one key for chat, images, video and sound), **your own API key** (Anthropic, OpenAI, Gemini or any compatible endpoint), or **my agent account**.
+
+- **How it connects**: turn on *Let agents on this computer connect*. SkillsLab opens a local connection (MCP) on 127.0.0.1, and your agent connects to it: **Claude Desktop** in one click (its config is written for you, the old file backed up), **Claude Code** with one command, **Codex** with a few lines for `~/.codex/config.toml`. ChatGPT on the web and desktop cannot reach your computer yet; use Codex.
+- **What it can do**: create and read experiments, write the whole plan (director, characters, every shot), change a shot, check continuity and cost, search and read the skill library, look at keyframes and the finished film, and leave notes in the experiment's chat, marked with who wrote them.
+- **Money stays your call**: before anything is generated, SkillsLab shows the estimate in a dialog and waits for your yes.
+- **Your account stays yours**: SkillsLab never signs in to or stores your Claude or ChatGPT account; your agent connects to SkillsLab, and its usage counts against your own plan. The connection only accepts this computer, needs a token (kept in the system keychain, shown masked) and refuses requests from web pages. **New token** cuts off every earlier setup.
+- Pictures, video and music still need a generation key (MossHub or another gateway); cutting your own footage does not.
+
+## Conversation traces
+
+Off by default. Turn on **Settings → Data → Keep full conversation traces** and every step you take in the Lab (a director turn, a redo, a continuity fix, looking at footage, a generation job) is kept as a *turn* in `lab/<experiment>/traces/<day>.jsonl`:
+
+- every model call inside it: the complete request, the model's raw reply (with its thinking when the service returns it), token usage and time;
+- web searches, the director's decision (edits, proposals, what to search), and every tool call from your own agent;
+- images and sound only by size; keys and tokens are never written.
+
+Tracing never changes what is sent. Everything stays on your computer. **Export** packs it in one zip with each experiment's chat and plan, the scouting logs, the My director memory and a manifest describing the format; **Clear** deletes the traces and nothing else.
+
 ## Learn: from a video to a skill
 
 1. **Input.** A link (X, YouTube, Bilibili, any `.mp4`), a video file, or one sentence such as *"one-take transitions made with Seedance"*. A sentence sends Claude to search X for you, in a browser window you can watch.
@@ -88,7 +110,7 @@ A personal agent that gets better the more you use the Lab, from your own work o
 1. Download from [Releases](../../releases/latest).
    - **macOS**: the `.dmg` for your chip; drag the app to Applications. It is signed and notarised.
    - **Windows 10/11 (x64)**: `SkillsLab-Studio-<version>-setup-x64.exe` installs for your user only, no admin needed. It is not signed yet, so SmartScreen asks once: **More info → Run anyway**. The `…-portable-x64.exe` runs without installing. Windows on ARM runs it under emulation.
-2. Open it, pick a model provider (MossHub or another model gateway, Anthropic, OpenAI-compatible, or Gemini) and paste a key; it is stored in the system keychain. With a gateway, enter its /v1 address once under Settings → Generation and the same key also drives image, video and sound generation in the Lab; with another provider add a gateway key there. X scouting needs Anthropic. `ant auth login` or `ANTHROPIC_API_KEY` work too. For segment screening, add an OpenAI-compatible endpoint that accepts video (Settings → Segment screening); without one, videos are analysed whole.
+2. Open it and choose who directs: paste a MossHub key (one key for everything), your own API key (Anthropic, OpenAI-compatible or Gemini), or connect your own agent account ([above](#your-own-agent-account)). Keys are stored in the system keychain. With a gateway, enter its /v1 address once under Settings → Pictures & sound and the same key also drives image, video and sound generation in the Lab; with another provider add a gateway key there. X scouting needs Anthropic. `ant auth login` or `ANTHROPIC_API_KEY` work too. For segment screening, add an OpenAI-compatible endpoint that accepts video (Settings → Learn → Segment screening); without one, videos are analysed whole.
 3. Updates: the app checks for a new version a little after it starts and then every few hours, shows what changed, and downloads and installs it when you agree (restart now or when you quit; on macOS it puts the old version back if the new one does not start) (Settings → Updates: channel, automatic checks, check now; **Check for Updates…** in the app menu on macOS).
 4. Optional: yt-dlp for YouTube and Bilibili links (`brew install yt-dlp` on macOS, `winget install yt-dlp` on Windows). ffmpeg is fetched automatically the first time it is needed (about 30 MB), unless one is already installed.
 
@@ -139,6 +161,8 @@ Each manifest line is `{"id", "file", "label", "note", "meta": {"dataset"}}`. Ru
 - The scout is read-only. A click that would like, repost, reply, follow or post is intercepted and needs your yes; the default is no.
 - It opens x.com, twitter.com, t.co and twimg.com, and nothing else unless you add a site.
 - Videos stay on your computer. A skill carries technique descriptions, your own generalised prompts and a credits file, never the creator's media or their prompt text copied word for word.
+- The agent connection is off until you turn it on, listens only on this computer, needs a token and refuses web pages; paid generation always asks you first.
+- Conversation traces are off by default and never leave your computer unless you export them. The app sends no analytics of its own.
 
 Details: [docs/SECURITY.md](docs/SECURITY.md).
 
