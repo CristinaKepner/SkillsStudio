@@ -9,6 +9,7 @@ export const STAGES = ['director', 'cast', 'shots', 'camera', 'lighting', 'sound
 export const PLAN_STAGES = ['director', 'cast', 'shots', 'camera', 'lighting', 'sound'];
 
 const SHOT = obj({
+  executor: { type: 'string', enum: ['video', 'remotion'], description: 'For generated pictures: video model or silent programmatic animation. Ignored for existing footage.' },
   n: { type: 'integer' },
   act: str('Which act of the director plan this shot belongs to.'),
   seconds: num('Planned length on the timeline, 2–15.'),
@@ -40,6 +41,7 @@ const SHOT = obj({
 
 export const PLAN_SCHEMA = obj({
   director: obj({
+    forbidVideoModel: { type: 'boolean', description: 'True if the user forbids video models, including for generated music.' },
     title: str('Working title.'),
     logline: str('One sentence.'),
     mood_curve: str('How the feeling moves, e.g. "quiet → anticipation → warmth".'),

@@ -12,7 +12,8 @@ const SKIP = new Set(['node_modules', '.git', 'dist', '.selftest', 'workspace', 
 
 const RULES = [
   { id: 'credential', level: 'block', re: /\b(sk-ant-[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{24,}|AKIA[0-9A-Z]{12,}|LTAI[0-9A-Za-z]{8,}|ghp_[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/ },
-  { id: 'local path', level: 'block', re: /\/inspire\/[A-Za-z0-9_./-]+|\/Users\/[a-z0-9._-]+\/|\/home\/[a-z0-9._-]+\// },
+  // /home/node/ is the fixed user of the official Node image the Remotion runtime runs in, not anyone's machine.
+  { id: 'local path', level: 'block', re: /\/inspire\/[A-Za-z0-9_./-]+|\/Users\/[a-z0-9._-]+\/|\/home\/(?!node\/)[a-z0-9._-]+\// },
   { id: 'internal host', level: 'block', re: /\b(10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(:\d+)?\b|\bmosshub\b|\bfeishu\.cn\/(wiki|docx)\b/ },
   { id: 'creator attribution left in a bundled skill', level: 'warn', re: /"(author|author_handle|username|avatar_url|source_url|case_name)"\s*:/, only: /^resources\// },
   { id: 'internal product name', level: 'review', re: /\b(MOSS|mosscreate|DirectorX|Director 导出|LibTV|liblib)\b/i },

@@ -2,6 +2,7 @@
 // BGM bed → edit. Every file is written under the project folder and recorded by its
 // workspace-relative path, so a fork reuses what it did not change.
 import fs from 'node:fs';
+import { renderRemotionShot } from './remotion.mjs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -96,20 +97,33 @@ export function bgmPrompt(plan, seconds, part, parts) {
 }
 
 /** What a generation request would make, for the confirmation line. */
+function route(project, shot) {
+  if (isFootageShot(project, shot)) return 'footage';
+  return project.plan.director?.forbidVideoModel || shot.executor === 'remotion' ? 'remotion' : 'video';
+}
+
+function generateMusic(project, what) {
+  if (project.plan.director?.forbidVideoModel) return false;
+  if (what !== 'all') return what === 'bgm';
+  const routes = project.plan.shots.map(s => route(project, s));
+  return !routes.includes('remotion') || routes.includes('video');
+}
+
 export function estimate(project, what, shots, prices = {}) {
   const plan = project.plan;
   if (!plan) return { images: 0, videoSeconds: 0, cost: null };
   // Shots cut from the user's own footage cost nothing.
-  const list = plan.shots.filter((s) => (!shots?.length || shots.includes(s.n)) && !isFootageShot(project, s));
+  const list = plan.shots.filter((s) => (!shots?.length || shots.includes(s.n)) && route(project, s) === 'video');
   let images = 0;
   let videoSeconds = 0;
   const want = (k) => what === k || what === 'all';
   if (want('characters')) images += needRefs(project).filter((x) => x.kind === 'characters').length;
   if (want('keyframes')) images += list.filter((s) => !project.assets.keyframes[s.n]).length;
   if (want('clips')) videoSeconds += list.filter((s) => !project.assets.clips[s.n]?.file).reduce((a, s) => a + clipSeconds(s.seconds), 0);
-  if (want('bgm') && !project.assets.bgm?.file) videoSeconds += bgmParts(totalSeconds(plan)).reduce((a, b) => a + b, 0);
+  if (generateMusic(project, what) && !project.assets.bgm?.file) videoSeconds += bgmParts(totalSeconds(plan)).reduce((a, b) => a + b, 0);
   const cost = prices.priceImage || prices.priceVideoSecond ? Math.round((images * (prices.priceImage || 0) + videoSeconds * (prices.priceVideoSecond || 0)) * 100) / 100 : null;
-  return { images, videoSeconds, cost };
+  const motionShots = want('clips') ? plan.shots.filter(s => (!shots?.length || shots.includes(s.n)) && route(project, s) === 'remotion' && (!project.assets.clips[s.n]?.file || project.assets.clips[s.n].stale)).length : 0;
+  return { images, videoSeconds, cost, ...(motionShots ? { motionShots } : {}) };
 }
 
 export const clipSeconds = (s) => Math.max(4, Math.min(15, Math.ceil(Number(s) || 5)));
@@ -141,15 +155,38 @@ export async function produce(ctx, what, shots) {
   if (what === 'footage') { if (errors.length) throw new Error(`${errors.length} 个步骤出错：${errors[0].message}`.slice(0, 400)); return; }
   // Keyframes come with their references; a failed shot does not stop the rest of the film.
   if (want('characters') || want('keyframes')) await step(() => makeCharacters(ctx));
-  if (want('keyframes')) await step(() => makeKeyframes(ctx, list));
-  if (want('clips')) await step(() => makeClips(ctx, list));
-  if (what === 'review') await step(() => pool(list.filter((s) => p.assets.clips[s.n]?.file && !p.assets.clips[s.n].qa?.score && !isFootageShot(p, s)), 3, async (s) => {
+  const modelShots = list.filter(s => route(p, s) === 'video');
+  if (want('keyframes')) await step(() => makeKeyframes(ctx, modelShots));
+  if (want('clips')) {
+    await step(() => makeClips(ctx, modelShots));
+    for (const shot of list.filter(s => route(p, s) === 'remotion' && (!p.assets.clips[s.n]?.file || p.assets.clips[s.n].stale))) {
+      await step(async () => {
+        const event = { stage: 'generate', item: `clip:${shot.n}` };
+        ctx.emit({ ...event, status: 'running', note: 'Remotion' });
+        try {
+          if (ctx.motionReady && !(await ctx.motionReady())) throw Error('这台电脑没有本地动画环境（Docker 里的 Remotion 运行环境），代码动画镜头生成不了；改成普通镜头可以在分镜里重做。');
+          const clip = await (ctx.renderMotion || renderRemotionShot)(ctx, shot);
+          ctx.signal?.throwIfAborted();
+          if (ctx.motionIsCurrent && !ctx.motionIsCurrent(shot)) throw Error('分镜已修改，本次渲染不再使用。');
+          p.assets.clips[shot.n] = clip;
+          p.assets.final = null;
+          ctx.save(p);
+          ctx.emit({ ...event, status: 'done', file: p.assets.clips[shot.n].file });
+        } catch (err) {
+          ctx.emit({ ...event, status: 'failed', error: err.message });
+          throw err;
+        }
+      });
+    }
+  }
+  if (what === 'review') await step(() => pool(list.filter((s) => p.assets.clips[s.n]?.file && !p.assets.clips[s.n].qa?.score && route(p, s) === 'video'), 3, async (s) => {
     p.assets.clips[s.n].qa = await reviewClip(ctx, s, ctx.store.abs(p.assets.clips[s.n].file));
     ctx.save(p);
     ctx.emit({ stage: 'generate', item: `qa:${s.n}`, status: 'done' });
   }));
-  if (want('bgm')) await step(() => makeBgm(ctx));
-  if (want('edit')) await step(() => edit(ctx));
+  if (what === 'bgm' && p.plan.director?.forbidVideoModel) throw Error('项目已禁用视频模型，不能生成 BGM。');
+  if (generateMusic(p, what)) await step(() => makeBgm(ctx));
+  if (want('edit') && !(errors.length && list.some(s => route(p, s) === 'remotion'))) await step(() => edit(ctx));
   if (errors.length) throw new Error(`${errors.length} 个步骤出错：${errors[0].message}`.slice(0, 400));
 }
 
@@ -180,13 +217,13 @@ async function refUri(ctx, rel) {
 
 /** Reference sheets still to draw: characters and settings that appear in a generated shot. */
 function needRefs(p) {
-  const gen = p.plan.shots.filter((s) => !isFootageShot(p, s));
-  const footage = (p.footage || []).length > 0;
+  const gen = p.plan.shots.filter(s => route(p, s) === 'video');
+  const selective = (p.footage || []).length > 0 || gen.length < p.plan.shots.length;
   const usedC = new Set(gen.flatMap((s) => s.characters || []));
   const usedS = new Set(gen.map((s) => s.setting));
   return [...(p.plan.director.characters || []).map((c) => ({ kind: 'characters', ...c })), ...(p.plan.director.settings || []).map((s) => ({ kind: 'settings', ...s }))]
     .filter((x) => !(p.assets[x.kind] || {})[x.id])
-    .filter((x) => !footage || (x.kind === 'characters' ? usedC.has(x.id) : usedS.has(x.id)));
+    .filter((x) => !selective || (x.kind === 'characters' ? usedC.has(x.id) : usedS.has(x.id)));
 }
 
 async function makeFootageShots(ctx, list) {

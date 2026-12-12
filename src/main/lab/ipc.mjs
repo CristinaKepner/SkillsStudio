@@ -1,6 +1,7 @@
 // IPC surface of the Lab. Registered from main.mjs with the app's shared services.
 import fs from 'node:fs';
 import path from 'node:path';
+import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
 import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter } from './plan.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
@@ -9,7 +10,7 @@ import { PLAN_STAGES } from './schema.mjs';
 import { createMoss } from '../media/moss.mjs';
 import { Persona } from './persona.mjs';
 import { insights, recommend, STAGE_ROLE } from './recommend.mjs';
-import { mineEntries } from './mine.mjs';
+import { libraryCatalog } from './mine.mjs';
 import { watchCall } from './live.mjs';
 import { continuityIssues, fixContinuity } from './continuity.mjs';
 import { rankArchetypes } from './recommend.mjs';
@@ -43,11 +44,7 @@ export function registerLab(svc) {
   let catCache = null;
   const baseCatalog = () => (catCache ||= JSON.parse(fs.readFileSync(path.join(svc.resources, 'catalog.json'), 'utf8')));
   // The bundled library plus the user's own skills, so both can be picked and recommended.
-  const catalog = () => {
-    const c = baseCatalog();
-    const mine = svc.mineRoot ? mineEntries(svc.mineRoot()) : [];
-    return mine.length ? { ...c, skills: [...mine, ...c.skills] } : c;
-  };
+  const catalog = () => libraryCatalog(baseCatalog(), svc.resources, svc.mineRoot?.());
   let assetsObj = null;
   let assetsWs = null;
   const assets = () => {
@@ -88,9 +85,11 @@ export function registerLab(svc) {
 
   // Recipe items that are the user's own videos carry their reverse card from the candidate folder.
   function materialize(p) {
+    const entries = catalog().skills;
     return {
       ...p,
       ingredients: (p.ingredients || []).map((i) => {
+        i = { ...i, target: skillTarget(entries.find(s => s.id === i.id) || i) };
         if (String(i.path || '').startsWith('mine:') && svc.mineRoot) return { ...i, abs: path.join(svc.mineRoot(), i.path.slice(5)) };
         if (i.candId) {
           try { return { ...i, _card: JSON.parse(fs.readFileSync(path.join(svc.candStore().candDir(i.candId), 'card.json'), 'utf8')) }; } catch { return { ...i, analysis: '（这条视频还在逆向中）' }; }
@@ -119,7 +118,7 @@ export function registerLab(svc) {
     }, { kind: 'plan', step: steps[0] });
     try {
       const cat = catalog();
-      const args = { client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, resources: svc.resources, persona: persona().digest(cat), signal, onProgress: w.onProgress };
+      const args = { client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, resources: svc.resources, persona: persona().digest(cat), motion: await motionReady(), signal, onProgress: w.onProgress };
       const next = !p.plan || !stage || stage === 'director' ? await planAll(args) : await replanStage({ ...args, stage, instruction });
       const fresh = s.get(id);
       // Characters cast from the asset library keep their identity, outfit, voice and reference.
@@ -166,6 +165,20 @@ export function registerLab(svc) {
     }
   }
 
+  // Remotion shots need a local animation runtime: Docker with the image built from runtime/remotion
+  // (a developer machine; installers do not carry it), or SKILLSSTUDIO_MOTION=1. Without it the
+  // planner never routes a shot to Remotion. Checked at most once a minute.
+  let motionSeen = { at: 0, ok: false };
+  async function motionReady() {
+    if (process.env.SKILLSSTUDIO_MOTION === '1') return true;
+    if (process.env.SKILLSSTUDIO_MOTION === '0') return false;
+    if (Date.now() - motionSeen.at < 60000) return motionSeen.ok;
+    const { execFile } = await import('node:child_process');
+    const ok = await new Promise((done) => execFile('docker', ['image', 'inspect', 'skillsstudio-motion:1'], { timeout: 8000, windowsHide: true }, (e) => done(!e)));
+    motionSeen = { at: Date.now(), ok };
+    return ok;
+  }
+
   function setShot(p, n, fields) {
     const sh = p.plan?.shots.find((x) => x.n === n);
     if (!sh) return false;
@@ -177,7 +190,10 @@ export function registerLab(svc) {
     if (fields?.source) Object.assign(sh, clampSource(sh, p.footage));
     // Anything visual or audible changed: this shot's media must be remade.
     if (Object.keys(fields || {}).some((k) => ['what', 'shot_size', 'camera', 'lighting', 'characters', 'setting', 'state', 'source'].includes(k))) delete p.assets.keyframes[n];
-    if (Object.keys(fields || {}).some((k) => k !== 'music_cue' && k !== 'transition')) delete p.assets.clips[n];
+    if (Object.keys(fields || {}).some((k) => k !== 'music_cue' && k !== 'transition')) {
+      if (p.assets.clips[n]?.kind === 'remotion' && !sh.source?.footage) p.assets.clips[n].stale = true;
+      else delete p.assets.clips[n];
+    }
     return true;
   }
 
@@ -186,7 +202,7 @@ export function registerLab(svc) {
     if (!s) throw new Error('库里没有这个技能：' + id);
     if ((p.ingredients || []).some((x) => x.id === s.id)) return null;
     const guess = s.pack === 'references' ? '结构' : s.labels?.craft?.includes('运镜') ? '运镜' : s.labels?.craft?.includes('光效') ? '光效' : s.labels?.craft?.includes('声音') ? '声音' : s.labels?.craft?.includes('转场') ? '转场' : '风格';
-    p.ingredients.push({ id: s.id, kind: s.pack === 'references' ? 'video' : 'skill', path: s.path, title: s.title || s.name, role: ROLES.includes(role) ? role : guess, note: note || '', preview: s.preview || null });
+    p.ingredients.push({ id: s.id, target: skillTarget(s), kind: s.pack === 'references' ? 'video' : 'skill', path: s.path, title: s.title || s.name, role: ROLES.includes(role) ? role : guess, note: note || '', preview: s.preview || null });
     return s;
   }
 
@@ -671,11 +687,16 @@ export function registerLab(svc) {
       // may change while it runs, so each save merges into the latest copy on disk.
       const save = (x) => {
         const fresh = s.get(id);
+        const acceptedClips = fresh.assets.clips;
         fresh.assets = { ...x.assets, keyframes: { ...x.assets.keyframes }, clips: { ...x.assets.clips } };
         // A shot the user edited during the job keeps its invalidation.
         for (const sh of fresh.plan?.shots || []) {
           const was = p.plan.shots.find((o) => o.n === sh.n);
-          if (was && JSON.stringify({ ...was, music_cue: 0, transition: 0 }) !== JSON.stringify({ ...sh, music_cue: 0, transition: 0 })) { delete fresh.assets.clips[sh.n]; delete fresh.assets.keyframes[sh.n]; }
+          if (was && JSON.stringify({ ...was, music_cue: 0, transition: 0 }) !== JSON.stringify({ ...sh, music_cue: 0, transition: 0 })) {
+            if (acceptedClips[sh.n]?.kind === 'remotion' && acceptedClips[sh.n].stale) fresh.assets.clips[sh.n] = acceptedClips[sh.n];
+            else delete fresh.assets.clips[sh.n];
+            delete fresh.assets.keyframes[sh.n];
+          }
         }
         fresh.usage = x.usage;
         fresh.stages.generate = x.stages.generate;
@@ -683,7 +704,12 @@ export function registerLab(svc) {
         return s.save(fresh);
       };
       if (svc.needFfmpeg && !svc.tools().ffmpeg) { ev(id, { stage: 'generate', item: 'ffmpeg', status: 'running', note: 'downloading' }); await svc.needFfmpeg().then(() => ev(id, { stage: 'generate', item: 'ffmpeg', status: 'done' }), (e) => ev(id, { stage: 'generate', item: 'ffmpeg', status: 'failed', error: e.message })); }
-      const ctx = { moss: moss(), store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
+      const motionIsCurrent = (shot) => {
+        const fresh = s.get(id);
+        return fresh.ratio === p.ratio && JSON.stringify(fresh.plan?.shots.find(x => x.n === shot.n)) === JSON.stringify(shot);
+      };
+      const motionSkills = () => motionSkillFiles(s.get(id).ingredients, catalog(), svc.resources, svc.mineRoot?.());
+      const ctx = { get moss() { return moss(); }, motionSkills, motionIsCurrent, motionReady, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
       try {
         await produce(ctx, what || 'all', shots);
         const allClips = p.plan.shots.every((x) => p.assets.clips[x.n]?.file);

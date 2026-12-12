@@ -118,7 +118,7 @@
 
 本机 MCP 的安全：只监听本机，每次启动生成一次性令牌；写操作在 App 里显示、能撤销；素材原文件只读。
 
-> 注：`feat/remotion-footage` 现在支持用 `CLAUDE_CODE_OAUTH_TOKEN`（Claude 订阅令牌）驱动容器里的 Claude Code。按上面的规定，对外发布的版本里要去掉这一项，只保留网关和 API Key。
+> 注：`feat/remotion-footage` 原本支持用 `CLAUDE_CODE_OAUTH_TOKEN`（Claude 订阅令牌）驱动容器里的 Claude Code。按上面的规定，合进 main 时已去掉这一项，只保留网关和 API Key。
 
 ### 2.6 分阶段
 

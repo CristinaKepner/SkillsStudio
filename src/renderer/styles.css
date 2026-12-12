@@ -331,6 +331,7 @@ body.simple #view:has(.lab2) { padding: 18px 32px 140px; }
 .tile > img, .tile > .ph { width: 96px; height: 96px; border-radius: 18px; object-fit: cover; }
 .tile small { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile .role { position: absolute; right: -6px; top: -6px; width: 28px; height: 28px; padding: 0; border-radius: 14px; border: 0; background: var(--accent); color: var(--accent-ink); font-size: 12px; box-shadow: 0 0 0 3px var(--bg); }
+.tile .motion-role { width: auto; height: auto; padding: 3px 7px; }
 .tile .rm { position: absolute; left: -6px; top: -6px; width: 22px; height: 22px; padding: 0; border-radius: 11px; border: 0; background: var(--panel); box-shadow: var(--ring); color: var(--muted); display: none; }
 .tile:hover .rm { display: inline-flex; align-items: center; justify-content: center; }
 .tile.add { height: 96px; border-radius: 18px; border: 1.5px dashed var(--line2); background: none; color: var(--faint); align-items: center; justify-content: center; }
