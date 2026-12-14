@@ -220,14 +220,14 @@
         "shotCount": 71,
         "fps": 24,
         "tracks": {
-          "compare": "longform/wb-flova-05/full_compare.mp4",
-          "whitebox": "longform/wb-flova-05/full_L2.mp4",
-          "original": "longform/wb-flova-05/full_original.mp4",
-          "sheet": "longform/wb-flova-05/full_contact_sheet.jpg"
+          "compare": "longform/wb-flova-08/full_compare.mp4",
+          "whitebox": "longform/wb-flova-08/full_L2.mp4",
+          "original": "longform/wb-flova-08/full_original.mp4",
+          "sheet": "longform/wb-flova-08/full_contact_sheet.jpg"
         },
-        "manifest": "longform/wb-flova-05/longform.json",
-        "fullDialogue": "longform/wb-flova-05/dialogue.md",
-        "fullPrompts": "longform/wb-flova-05/prompts.jsonl",
+        "manifest": "longform/wb-flova-08/longform.json",
+        "fullDialogue": "longform/wb-flova-08/dialogue.md",
+        "fullPrompts": "longform/wb-flova-08/prompts.jsonl",
         "stats": {
           "turns": 46,
           "prompts": 26,
@@ -293,14 +293,14 @@
         "shotCount": 83,
         "fps": 24,
         "tracks": {
-          "compare": "longform/wb-flova-05/full_compare.mp4",
-          "whitebox": "longform/wb-flova-05/full_L2.mp4",
-          "original": "longform/wb-flova-05/full_original.mp4",
-          "sheet": "longform/wb-flova-05/full_contact_sheet.jpg"
+          "compare": "longform/wb-flova-07/full_compare.mp4",
+          "whitebox": "longform/wb-flova-07/full_L2.mp4",
+          "original": "longform/wb-flova-07/full_original.mp4",
+          "sheet": "longform/wb-flova-07/full_contact_sheet.jpg"
         },
-        "manifest": "longform/wb-flova-05/longform.json",
-        "fullDialogue": "longform/wb-flova-05/dialogue.md",
-        "fullPrompts": "longform/wb-flova-05/prompts.jsonl",
+        "manifest": "longform/wb-flova-07/longform.json",
+        "fullDialogue": "longform/wb-flova-07/dialogue.md",
+        "fullPrompts": "longform/wb-flova-07/prompts.jsonl",
         "stats": {
           "turns": 22,
           "prompts": 11,
@@ -366,14 +366,14 @@
         "shotCount": 84,
         "fps": 24,
         "tracks": {
-          "compare": "longform/wb-flova-05/full_compare.mp4",
-          "whitebox": "longform/wb-flova-05/full_L2.mp4",
-          "original": "longform/wb-flova-05/full_original.mp4",
-          "sheet": "longform/wb-flova-05/full_contact_sheet.jpg"
+          "compare": "longform/wb-flova-06/full_compare.mp4",
+          "whitebox": "longform/wb-flova-06/full_L2.mp4",
+          "original": "longform/wb-flova-06/full_original.mp4",
+          "sheet": "longform/wb-flova-06/full_contact_sheet.jpg"
         },
-        "manifest": "longform/wb-flova-05/longform.json",
-        "fullDialogue": "longform/wb-flova-05/dialogue.md",
-        "fullPrompts": "longform/wb-flova-05/prompts.jsonl",
+        "manifest": "longform/wb-flova-06/longform.json",
+        "fullDialogue": "longform/wb-flova-06/dialogue.md",
+        "fullPrompts": "longform/wb-flova-06/prompts.jsonl",
         "stats": {
           "turns": 38,
           "prompts": 42,
