@@ -261,6 +261,39 @@ test('MCP asks before rendering only the selected animation with its recipe skil
   assert.equal((await call('lab_status', { id })).shots[0].clip, 'none');
 });
 
+test('MCP previews a Remotion clip without a keyframe and cuts it into the film', async (t) => {
+  const { findTools } = await import('../src/main/media/tools.mjs');
+  const { execFileSync } = await import('node:child_process');
+  const ffmpeg = findTools({ refresh: true }).ffmpeg;
+  if (!ffmpeg) return t.skip('no ffmpeg on this machine');
+  const call = await motionClient(t, {
+    ffmpeg, confirm: async () => true,
+    renderMotion: async ({ store, project }) => {
+      const file = store.rel(project.id, 'fixture.mp4');
+      execFileSync(ffmpeg, ['-v', 'error', '-f', 'lavfi', '-i', 'color=blue:s=320x180:r=24:d=2', store.abs(file)]);
+      return { kind: 'remotion', status: 'done', file };
+    },
+  });
+  const { id } = await call('lab_create', { brief: 'Blue' });
+  await call('lab_write_plan', { id, plan: { director: {}, shots: [{ what: 'Blue', executor: 'remotion', seconds: 2 }] } });
+  await call('lab_generate', { id, what: 'clips' });
+  const preview = await call('lab_look', { id, n: 1 });
+  assert.equal(preview.mimeType, 'image/jpeg');
+  assert.equal(Buffer.from(preview.data, 'base64').readUInt16BE(0), 0xffd8);
+  assert.equal((await call('lab_look', { id, n: 1, clip_at: 0.5 })).mimeType, 'image/jpeg');
+  await call('lab_generate', { id, what: 'edit' });
+  const deadline = Date.now() + 30000;
+  let status = await call('lab_status', { id });
+  while (status.running && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 100));
+    status = await call('lab_status', { id });
+  }
+  assert.match(status.film || '', /\.mp4$/, status.last.join('\n'));
+  assert.equal((await call('lab_look', { id, film_at: 0.5 })).mimeType, 'image/jpeg');
+  await call('lab_update_shot', { id, n: 1, fields: { what: 'Green' } });
+  await assert.rejects(call('lab_look', { id, n: 1 }), /stale/);
+});
+
 test('lab:applyPlan normalises a hand-written plan and lab:say leaves a note', async () => {
   const { registerLab } = await import('../src/main/lab/ipc.mjs');
   const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'bridge-lab-'));

@@ -204,17 +204,27 @@ export function agentTools(deps) {
     },
     {
       name: 'lab_look', title: 'Look at a shot or the film',
-      description: 'See a picture: a shot\'s keyframe (n), or a frame of the finished film at a time in seconds (film_at).',
-      inputSchema: obj({ id: str('Experiment id'), n: int('Shot number'), film_at: { type: 'number', description: 'Seconds into the film' } }, ['id']),
-      run: async ({ id, n, film_at: at }) => {
+      description: 'Pass n for a keyframe or the middle frame of a rendered Remotion shot. Add clip_at to inspect a specific time in that clip. Use film_at instead for the finished film.',
+      inputSchema: obj({ id: str('Experiment id'), n: int('Shot number'), clip_at: { type: 'number', minimum: 0, description: 'Seconds into shot n' }, film_at: { type: 'number', description: 'Seconds into the film' } }, ['id']),
+      run: async ({ id, n, clip_at: clipAt, film_at: at }) => {
         const p = await project(id);
         if (at != null) {
           if (!p.assets.final?.file) throw new Error('No film yet.');
           return { content: [await picture(deps.abs(p.assets.final.file), Number(at)), { type: 'text', text: `Film at ${at}s` }] };
         }
-        const rel = p.assets.keyframes[Number(n)];
+        const shot = p.plan?.shots.find(s => s.n === Number(n));
+        if (!shot) throw new Error('Pass a valid shot number n or film_at.');
+        if (clipAt != null || route(p, shot) === 'remotion') {
+          const clip = p.assets.clips[shot.n];
+          if (clip?.stale) throw new Error(`Shot ${n} is stale. Render it again with lab_generate.`);
+          if (!clip?.file) throw new Error(`Shot ${n} has no clip yet. Use lab_generate with what="clips".`);
+          const time = clipAt ?? shot.seconds / 2;
+          if (!Number.isFinite(time) || time < 0 || time >= shot.seconds) throw new Error(`clip_at must be in [0, ${shot.seconds}) seconds.`);
+          return { content: [await picture(deps.abs(clip.file), time), { type: 'text', text: `Shot ${n} at ${time}s: ${shot.what}` }] };
+        }
+        const rel = p.assets.keyframes[shot.n];
         if (!rel) throw new Error(`Shot ${n} has no keyframe yet.`);
-        return { content: [await picture(deps.abs(rel)), { type: 'text', text: `Shot ${n}: ${p.plan.shots.find((s) => s.n === Number(n))?.what || ''}` }] };
+        return { content: [await picture(deps.abs(rel)), { type: 'text', text: `Shot ${n}: ${shot.what}` }] };
       },
     },
     {
