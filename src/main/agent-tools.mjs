@@ -7,6 +7,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { PLAN_SCHEMA } from './lab/schema.mjs';
+import { skillTarget } from './lab/motion-skills.mjs';
 
 const execFileP = promisify(execFile);
 const str = (description) => ({ type: 'string', description });
@@ -32,6 +33,7 @@ export function relaxed(schema) {
 
 export const INSTRUCTIONS = `SkillsLab is a desktop app for planning and making short AI films. You are the director: you plan, the user approves anything that costs money.
 Typical work: lab_list or lab_create → skills_search / skill_read for techniques → lab_write_plan (the whole plan: director, characters, shots) → lab_check (continuity, gaps, cost) → lab_generate (the app asks the user to approve) → lab_status → lab_look to see the result. Use lab_say to leave a short note the user sees in the app.
+For silent code animation, check skillslab_overview.remotion. Planning needs runtime (local Docker image). Rendering also needs authorConfigured (separate animation API credentials). Use skills_search with target="remotion" and lab_add_skill for optional animation skills. Set shots[].executor="remotion" or director.forbidVideoModel=true for all non-footage shots. Use lab_generate with what="clips" and shots=[n] to render selected shots. Never substitute video without permission.
 Write the plan in the user's language. Shots: one main action each, 2–15 s, concrete and visible; keep characters' looks, outfits and props consistent from shot to shot.`;
 
 const SHOT_FIELDS = ['executor', 'act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'story', 'state', 'source'];
@@ -65,11 +67,12 @@ export function agentTools(deps) {
   return [
     {
       name: 'skillslab_overview', title: 'What SkillsLab can do here',
-      description: 'Start here. The app version, the workspace, the experiments, and whether images and video can be generated on this machine (a generation key is set).',
+      description: 'Start here. App version, experiments, media generation key status and Remotion runtime and author configuration.',
       inputSchema: obj({}),
       run: async () => {
         const list = (await call('lab:list')) || [];
-        return text({ app: `SkillsLab ${deps.version}`, generation: deps.canGenerate() ? 'available (paid; the user approves each run)' : 'not set up: planning, editing plans and cutting the user\'s own footage still work', experiments: list.length, recent: list.slice(0, 5).map(entry), how: INSTRUCTIONS });
+        const remotion = await call('lab:motionStatus');
+        return text({ app: `SkillsLab ${deps.version}`, remotion, generation: deps.canGenerate() ? 'available (paid; the user approves each run)' : 'not set up: planning, editing plans and cutting the user\'s own footage still work', experiments: list.length, recent: list.slice(0, 5).map(entry), how: INSTRUCTIONS });
       },
     },
     {
@@ -135,13 +138,13 @@ export function agentTools(deps) {
     {
       name: 'skills_search', title: 'Search the skill library',
       description: 'Search 600+ video-making skills (camera moves, lighting, transitions, genres, reference films reverse-engineered shot by shot). Optional station: director, cast, shots, camera, lighting, sound, generate, edit.',
-      inputSchema: obj({ query: str('Words to look for'), station: str('Optional Lab station'), limit: int('At most this many (default 12)') }, ['query']),
-      run: async ({ query, station, limit }) => {
+      inputSchema: obj({ query: str('Words to look for. Omit to list skills.'), target: { type: 'string', enum: ['director', 'remotion'], description: 'Which agent uses the skill' }, station: str('Optional Lab station'), limit: int('At most this many (default 12)') }),
+      run: async ({ query, target, station, limit }) => {
         const words = String(query || '').toLowerCase().split(/[\s，。,;；、]+/).filter(Boolean);
-        const hits = deps.catalog().skills.filter((s) => s.installable !== false && (!station || (s.labels?.stage || []).includes(station)))
+        const hits = deps.catalog().skills.filter((s) => s.installable !== false && (!target || skillTarget(s) === target) && (!station || (s.labels?.stage || []).includes(station)))
           .map((s) => { const t = `${s.title || ''} ${s.name || ''} ${s.blurb || ''} ${String(s.description || '').slice(0, 300)}`.toLowerCase(); return [words.reduce((a, w) => a + (t.includes(w) ? 1 : 0), 0), s]; })
-          .filter(([n]) => n > 0).sort((a, b) => b[0] - a[0]).slice(0, Math.min(40, Number(limit) || 12))
-          .map(([, s]) => ({ id: s.id, title: s.title || s.name, blurb: s.blurb || '', stations: s.labels?.stage || [], pack: s.pack }));
+          .filter(([n]) => !words.length || n > 0).sort((a, b) => b[0] - a[0]).slice(0, Math.min(40, Number(limit) || 12))
+          .map(([, s]) => ({ id: s.id, title: s.title || s.name, target: skillTarget(s), blurb: s.blurb || '', stations: s.labels?.stage || [], pack: s.pack }));
         return text(hits.length ? hits : 'Nothing found; try other words.');
       },
     },
@@ -157,9 +160,9 @@ export function agentTools(deps) {
     },
     {
       name: 'lab_add_skill', title: 'Add a skill to the recipe',
-      description: 'Put a library skill into the experiment\'s recipe, with what it lends: 结构 运镜 光效 声音 风格 节奏 题材 表演 转场.',
+      description: 'Add a skill to the recipe. Remotion skills go to the animation agent for every Remotion shot. Optional role: 结构 运镜 光效 声音 风格 节奏 题材 表演 转场.',
       inputSchema: obj({ id: str('Experiment id'), skill: str('Skill id'), role: str('What it lends (optional)') }, ['id', 'skill']),
-      run: async ({ id, skill, role }) => text((await call('lab:addIngredient', String(id), { id: skill, role })).ingredients.map((i) => ({ id: i.id, title: i.title, role: i.role }))),
+      run: async ({ id, skill, role }) => text((await call('lab:addIngredient', String(id), { id: skill, role })).ingredients.map((i) => ({ id: i.id, title: i.title, role: i.role, target: skillTarget(i) }))),
     },
     {
       name: 'lab_generate', title: 'Make pictures, clips, music or the cut',

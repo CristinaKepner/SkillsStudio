@@ -145,19 +145,26 @@ test('agent tools: write a plan, check it, and never generate without the user s
 async function motionClient(t) {
   const { registerLab } = await import('../src/main/lab/ipc.mjs');
   const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'bridge-motion-'));
-  const oldMotion = process.env.SKILLSSTUDIO_MOTION;
+  const { libraryCatalog } = await import('../src/main/lab/mine.mjs');
+  const resources = path.join(HERE, '..', 'resources');
+  const catalog = libraryCatalog(JSON.parse(fs.readFileSync(path.join(resources, 'catalog.json'), 'utf8')), resources);
+  const before = { SKILLSSTUDIO_MOTION: process.env.SKILLSSTUDIO_MOTION, SKILLSSTUDIO_MOTION_ENV_FILE: process.env.SKILLSSTUDIO_MOTION_ENV_FILE };
   t.after(() => {
-    if (oldMotion === undefined) delete process.env.SKILLSSTUDIO_MOTION;
-    else process.env.SKILLSSTUDIO_MOTION = oldMotion;
+    for (const [key, value] of Object.entries(before)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
     fs.rmSync(ws, { recursive: true, force: true });
   });
   process.env.SKILLSSTUDIO_MOTION = '1';
+  process.env.SKILLSSTUDIO_MOTION_ENV_FILE = path.join(ws, '.env');
+  fs.writeFileSync(process.env.SKILLSSTUDIO_MOTION_ENV_FILE, 'ANTHROPIC_API_KEY=test-only-secret\n');
   const H = {};
   registerLab({
-    handle: (name, fn) => { H[name] = fn; }, resources: ws, emit() {}, client: () => null,
+    handle: (name, fn) => { H[name] = fn; }, resources, emit() {}, client: () => null,
     settings: { get: k => k === 'workspace' ? ws : undefined, mediaKeys: () => [] }, tools: () => ({ ffmpeg: null }),
   });
-  const tools = agentTools({ call: async (name, ...args) => H[name](...args), client: () => 'Test', digest: () => '' });
+  const tools = agentTools({ call: async (name, ...args) => H[name](...args), client: () => 'Test', digest: () => '', catalog: () => catalog, canGenerate: () => false });
   const bridge = await startAgentBridge({ port: 0, token: TOKEN, tools, info: { name: 'skillslab', version: 'test' } });
   t.after(() => bridge.close());
   async function call(name, args = {}) {
@@ -169,6 +176,23 @@ async function motionClient(t) {
   }
   return call;
 }
+
+test('MCP exposes animation readiness and the bundled Remotion skill without credentials', async (t) => {
+  const call = await motionClient(t);
+  const overview = await call('skillslab_overview');
+  assert.deepEqual(overview.remotion, { runtime: true, authorConfigured: true });
+  assert.doesNotMatch(JSON.stringify(overview), /test-only-secret/);
+  const hits = await call('skills_search', { target: 'remotion' });
+  const skill = hits.find(s => s.id === 'remotion-explainer');
+  assert.equal(skill.target, 'remotion');
+  assert.ok(hits.every(s => s.target === 'remotion'));
+  const { id } = await call('lab_create', { brief: 'Orbit' });
+  const recipe = await call('lab_add_skill', { id, skill: skill.id });
+  assert.equal(recipe[0].target, 'remotion');
+  process.env.SKILLSSTUDIO_MOTION = '0';
+  fs.writeFileSync(process.env.SKILLSSTUDIO_MOTION_ENV_FILE, 'ANTHROPIC_API_KEY=\n');
+  assert.deepEqual((await call('skillslab_overview')).remotion, { runtime: false, authorConfigured: false });
+});
 
 test('MCP director selects Remotion for a shot or a whole plan without silent fallback', async (t) => {
   const call = await motionClient(t);

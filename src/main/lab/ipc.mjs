@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
+import { motionAuthorConfig } from './motion-gateway.mjs';
 import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter, normalizeShots, setExecutor } from './plan.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
@@ -183,6 +184,11 @@ export function registerLab(svc) {
     motionSeen = { at: Date.now(), ok };
     return ok;
   }
+
+  handle('lab:motionStatus', async () => ({
+    runtime: await motionReady(),
+    authorConfigured: await motionAuthorConfig().then(() => true, () => false),
+  }));
 
   function checkExecutor(p, shot, motion) {
     if (shot.executor !== undefined && !['video', 'remotion'].includes(shot.executor)) throw Error('Use executor "video" or "remotion".');
