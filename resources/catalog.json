@@ -459,6 +459,152 @@
       }
     },
     {
+      "id": "wb-flova-04",
+      "pack": "3d-long-video",
+      "name": "wb-flova-04",
+      "path": "skills/3d-long-video/wb-flova-04",
+      "description": "Flova · 一面镜子，五世爱情 全片连续白模轨迹与创作文本（全片 230.25s / 5,526 帧 / 23 段无缝拼接 / 104 镜，完整对话 10 轮，提示词 60 条）：全片 100% 转化为 Blender 5.2.2 L2 白模轨迹，支持并排对比、纯白模、完整原片与 23 段代码/分镜逐段跳转。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 一面镜子，五世爱情（全片白模）",
+      "blurb": "全片 230.25s 连续 L2 白模 · 23 段 5,526 帧 · 104 镜 · 10 轮对话 · 60 提示词：全片 230.25 秒（5,526 帧，23 段无缝拼接，共 104 镜）L2 连续白模轨迹重建：《一面镜子，五世爱情》。",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-04.jpg",
+        "thumb": "thumbs/wb-flova-04.webp",
+        "video": "previews/wb-flova-04.mp4",
+        "ratio": "16:9",
+        "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 230.25,
+        "whiteboxDuration": 230.25,
+        "coverage": "full",
+        "segmentCount": 23,
+        "shotCount": 104,
+        "fps": 24,
+        "tracks": {
+          "compare": "longform/wb-flova-04/full_compare.mp4",
+          "whitebox": "longform/wb-flova-04/full_L2.mp4",
+          "original": "longform/wb-flova-04/full_original.mp4",
+          "sheet": "longform/wb-flova-04/full_contact_sheet.jpg"
+        },
+        "manifest": "longform/wb-flova-04/longform.json",
+        "fullDialogue": "longform/wb-flova-04/dialogue.md",
+        "fullPrompts": "longform/wb-flova-04/prompts.jsonl",
+        "stats": {
+          "turns": 10,
+          "prompts": 60,
+          "conversationComplete": true,
+          "frames": 5526,
+          "resolution": "1920x1080"
+        },
+        "dialogueTurns": 10,
+        "promptCount": 60
+      }
+    },
+    {
+      "id": "wb-flova-03",
+      "pack": "3d-long-video",
+      "name": "wb-flova-03",
+      "path": "skills/3d-long-video/wb-flova-03",
+      "description": "Flova · 醒狮少年：传承的鼓点 全片连续白模轨迹与创作文本（全片 251.58s / 6,038 帧 / 25 段无缝拼接 / 116 镜，完整对话 44 轮，提示词 764 条）：全片 100% 转化为 Blender 5.2.2 L2 白模轨迹，支持并排对比、纯白模、完整原片与 25 段代码/分镜逐段跳转。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 醒狮少年：传承的鼓点（全片白模）",
+      "blurb": "全片 251.58s 连续 L2 白模 · 25 段 6,038 帧 · 116 镜 · 44 轮对话 · 764 提示词：全片 251.58 秒（6,038 帧，25 段无缝拼接，共 116 镜）L2 连续白模轨迹重建：《醒狮少年：传承的鼓点》。",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-03.jpg",
+        "thumb": "thumbs/wb-flova-03.webp",
+        "video": "previews/wb-flova-03.mp4",
+        "ratio": "16:9",
+        "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 251.58,
+        "whiteboxDuration": 251.58,
+        "coverage": "full",
+        "segmentCount": 25,
+        "shotCount": 116,
+        "fps": 24,
+        "tracks": {
+          "compare": "longform/wb-flova-03/full_compare.mp4",
+          "whitebox": "longform/wb-flova-03/full_L2.mp4",
+          "original": "longform/wb-flova-03/full_original.mp4",
+          "sheet": "longform/wb-flova-03/full_contact_sheet.jpg"
+        },
+        "manifest": "longform/wb-flova-03/longform.json",
+        "fullDialogue": "longform/wb-flova-03/dialogue.md",
+        "fullPrompts": "longform/wb-flova-03/prompts.jsonl",
+        "stats": {
+          "turns": 44,
+          "prompts": 764,
+          "conversationComplete": true,
+          "frames": 6038,
+          "resolution": "5052x2160"
+        },
+        "dialogueTurns": 44,
+        "promptCount": 764
+      }
+    },
+    {
       "id": "wb-flova-01",
       "pack": "3d-long-video",
       "name": "wb-flova-01",
@@ -602,152 +748,6 @@
         },
         "dialogueTurns": 26,
         "promptCount": 216
-      }
-    },
-    {
-      "id": "wb-flova-03",
-      "pack": "3d-long-video",
-      "name": "wb-flova-03",
-      "path": "skills/3d-long-video/wb-flova-03",
-      "description": "Flova · 醒狮少年：传承的鼓点 白模轨迹与创作文本（原片 251.612s，对话 44 轮，提示词 764 条）：写实的岭南小镇生活片段，金黄的斜阳照着老铺门口的一老一少和一只彩绘醒狮头。褐色的木器、斑驳的粉墙和深色瓦顶带着岁月痕迹，街巷尽头的山峦笼在暖橙色薄雾里。",
-      "files": 5,
-      "installable": true,
-      "dataset": "flova-whitebox-l2",
-      "title": "Flova · 醒狮少年：传承的鼓点 白模轨迹与创作文本",
-      "blurb": "Flova 251.612s 长片 · 44 轮对话 · 764 提示词 · 2 镜 L2 白模：写实的岭南小镇生活片段，金黄的斜阳照着老铺门口的一老一少和一只彩绘醒狮头。褐色的木器、斑驳的粉墙和深色瓦顶带着岁月痕迹，街巷尽头的山峦笼在暖橙色薄雾里。",
-      "labels": {
-        "use": [
-          "叙事短片",
-          "短剧"
-        ],
-        "craft": [
-          "导演规划",
-          "镜头规划",
-          "运镜",
-          "一致性"
-        ],
-        "look": [
-          "3D",
-          "写实电影"
-        ],
-        "pipe": [
-          "视频参考",
-          "多参考"
-        ],
-        "stage": [
-          "director",
-          "shots",
-          "camera",
-          "generate"
-        ]
-      },
-      "level": "进阶",
-      "preview": {
-        "image": "previews/wb-flova-03.jpg",
-        "thumb": "thumbs/wb-flova-03.webp",
-        "video": "previews/wb-flova-03.mp4",
-        "ratio": "16:9",
-        "generated": true
-      },
-      "longform": {
-        "sourceType": "flova",
-        "fullDuration": 251.61,
-        "whiteboxDuration": 10.0,
-        "coverage": "excerpt",
-        "segmentCount": 1,
-        "shotCount": 2,
-        "fps": 24,
-        "tracks": {
-          "compare": "previews/wb-flova-03.mp4",
-          "whitebox": "longform/wb-flova-03/excerpt_L2.mp4",
-          "original": "longform/wb-flova-03/full_original.mp4",
-          "sheet": "previews/wb-flova-03.jpg"
-        },
-        "manifest": "longform/wb-flova-03/longform.json",
-        "fullDialogue": "longform/wb-flova-03/dialogue.md",
-        "fullPrompts": "longform/wb-flova-03/prompts.jsonl",
-        "stats": {
-          "turns": 44,
-          "prompts": 764,
-          "conversationComplete": true,
-          "frames": 240,
-          "resolution": "5052x2160"
-        },
-        "dialogueTurns": 44,
-        "promptCount": 764
-      }
-    },
-    {
-      "id": "wb-flova-04",
-      "pack": "3d-long-video",
-      "name": "wb-flova-04",
-      "path": "skills/3d-long-video/wb-flova-04",
-      "description": "Flova · 一面镜子，五世爱情 白模轨迹与创作文本（原片 230.273s，对话 10 轮，提示词 60 条）：古装写实短片，暖褐色的木作间里有一对中年男女。花瓣形金属圆镜映出两人的面容。窗边透进柔和的浅金色日光，暗处泛青，皮肤上的汗光、衣料的细纹和镜框的金银光泽都清晰可见。",
-      "files": 5,
-      "installable": true,
-      "dataset": "flova-whitebox-l2",
-      "title": "Flova · 一面镜子，五世爱情 白模轨迹与创作文本",
-      "blurb": "Flova 230.273s 长片 · 10 轮对话 · 60 提示词 · 3 镜 L2 白模：古装写实短片，暖褐色的木作间里有一对中年男女。花瓣形金属圆镜映出两人的面容。窗边透进柔和的浅金色日光，暗处泛青，皮肤上的汗光、衣料的细纹和镜框的金银光泽都清晰可见。",
-      "labels": {
-        "use": [
-          "叙事短片",
-          "短剧"
-        ],
-        "craft": [
-          "导演规划",
-          "镜头规划",
-          "运镜",
-          "一致性"
-        ],
-        "look": [
-          "3D",
-          "写实电影"
-        ],
-        "pipe": [
-          "视频参考",
-          "多参考"
-        ],
-        "stage": [
-          "director",
-          "shots",
-          "camera",
-          "generate"
-        ]
-      },
-      "level": "进阶",
-      "preview": {
-        "image": "previews/wb-flova-04.jpg",
-        "thumb": "thumbs/wb-flova-04.webp",
-        "video": "previews/wb-flova-04.mp4",
-        "ratio": "16:9",
-        "generated": true
-      },
-      "longform": {
-        "sourceType": "flova",
-        "fullDuration": 230.27,
-        "whiteboxDuration": 10.0,
-        "coverage": "excerpt",
-        "segmentCount": 1,
-        "shotCount": 3,
-        "fps": 24,
-        "tracks": {
-          "compare": "previews/wb-flova-04.mp4",
-          "whitebox": "longform/wb-flova-04/excerpt_L2.mp4",
-          "original": "longform/wb-flova-04/full_original.mp4",
-          "sheet": "previews/wb-flova-04.jpg"
-        },
-        "manifest": "longform/wb-flova-04/longform.json",
-        "fullDialogue": "longform/wb-flova-04/dialogue.md",
-        "fullPrompts": "longform/wb-flova-04/prompts.jsonl",
-        "stats": {
-          "turns": 10,
-          "prompts": 60,
-          "conversationComplete": true,
-          "frames": 240,
-          "resolution": "1920x1080"
-        },
-        "dialogueTurns": 10,
-        "promptCount": 60
       }
     },
     {
