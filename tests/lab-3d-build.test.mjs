@@ -96,3 +96,20 @@ test('who stands where comes from one frame per shot; names carry across shots a
   assert.deepEqual(plan.shots.map((s) => s.actors.map((a) => a.name)), [['光头老人'], ['光头老人', '左侧女子'], []]);
   assert.equal(await castFromFrames(async () => ({ nope: 1 }), ['f1']), null);
 });
+
+test('a stage selection goes with the message: a short chip for the person, exact ids for the Director', async () => {
+  const { stagePointer, pointerLabel } = await import('../src/main/lab/stage-steps.mjs');
+  const sel = { sceneId: 's-1', sceneName: 'Gift · 第 1 段', timeUs: 5_420_000,
+    shot: { id: 'shot-2', name: '镜头 02', index: 2 }, object: { id: 'obj-9', name: '光头老人', kind: 'character' } };
+  assert.equal(pointerLabel(sel), '光头老人 · 镜头 02');
+  assert.equal(pointerLabel({ sceneId: 's-1', sceneName: '客厅', timeUs: 0 }), '客厅');
+  assert.equal(pointerLabel({ sceneId: 's-1', sceneName: '客厅', camera: { id: 'c', name: 'A' } }), '机位 A');
+  const note = stagePointer(sel);
+  assert.match(note, /场次「Gift · 第 1 段」\(sceneId s-1\)，时间 5\.4s/);
+  assert.match(note, /镜头「镜头 02」\(第 2 镜，shotId shot-2\)/);
+  assert.match(note, /人物「光头老人」\(objectId obj-9\)/);
+  // Nothing selected, or ids that are not ids, add nothing to the request.
+  assert.equal(stagePointer(null), '');
+  assert.equal(stagePointer({ sceneId: 'bad id\n' }), '');
+  assert.doesNotMatch(stagePointer({ ...sel, object: { id: 'x y', name: 'n' } }), /objectId/);
+});

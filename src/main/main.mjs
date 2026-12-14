@@ -1098,7 +1098,7 @@ app.whenReady().then(() => {
   registerProtocol();
   updater = createUpdater({ settings, defaults, emit, win: () => win, busy: () => jobs.size > 0 || !!scoutRun || !!lab?.busy() });
   registerIpc();
-  ensureDirectorX = createDirectorXRuntime(settings, { window: () => win, onReturn: projectId => emit({type:'directorx:returned', projectId}), onShow: projectId => emit({type:'directorx:show', projectId}) });
+  ensureDirectorX = createDirectorXRuntime(settings, { window: () => win, onReturn: projectId => emit({type:'directorx:returned', projectId}), onShow: projectId => emit({type:'directorx:show', projectId}), onSelection: (projectId, selection) => emit({type:'directorx:selection', projectId, selection}) });
   handle('lab:openDirectorX', async id => { await ensureDirectorX(id, {focus:true}); return {open:true}; });
   lab = registerLab({
     ensureDirectorX, previewFile, readLongform,

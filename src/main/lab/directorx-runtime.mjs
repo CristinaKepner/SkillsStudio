@@ -48,7 +48,7 @@ function resize({owner, view}) {
   view.setBounds(stageBounds(width, height));
 }
 
-export function createDirectorXRuntime(settings, { window, onReturn, onShow = () => {} }) {
+export function createDirectorXRuntime(settings, { window, onReturn, onShow = () => {}, onSelection = () => {} }) {
   const sessions = new Map();
   const owners = new WeakSet();
   let active = null, focusRequest = 0;
@@ -128,6 +128,7 @@ export function createDirectorXRuntime(settings, { window, onReturn, onShow = ()
         return active === record;
       },
       preparedReference:() => preparedReference(settings, id),
+      onSelection:selection => { if (active === record) onSelection(record.id, selection); },
       returnToLab:() => { if (active === record) { ++focusRequest; detach(record); } },
       onCoreExit:() => { void close(record); },
     });

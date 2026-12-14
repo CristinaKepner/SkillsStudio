@@ -15,6 +15,7 @@ const api = {
   studio: {
     focus: (selection: unknown) => ipcRenderer.invoke("studio:focus", selection),
     returnToLab: () => ipcRenderer.invoke("studio:return-to-lab"),
+    selection: (selection: unknown) => ipcRenderer.send("studio:selection", selection),
     onHidden: on("studio:hidden"),
     onShown: on("studio:shown"),
     onGrantConsumed: on("studio:grant-consumed"),

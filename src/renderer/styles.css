@@ -1435,3 +1435,28 @@ body.simple #view > .ovtiles { max-width: 1100px; margin-left: auto; margin-righ
 .updico.new { background: var(--accent); color: var(--accent-ink); }
 @media (max-width: 1000px) { .ovtiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .ovtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .setrow { flex-wrap: wrap; } .slbl { flex: 1 1 auto; } .sctl { flex-basis: 100%; justify-content: flex-start; } .keyrow, .hostchips { justify-content: flex-start; } }
+
+/* The stage selection that goes with the next message to the Director. */
+.bpsel { display: flex; align-items: center; gap: 6px; margin: 0 14px -2px; padding: 5px 6px 5px 10px; width: fit-content; max-width: calc(100% - 28px);
+  border-radius: 999px; background: color-mix(in srgb, var(--l3d-green, #0E3723) 10%, transparent); color: var(--l3d-green, #0E3723); font-size: 12px; }
+.bpsel[hidden] { display: none; }
+.bpsel > span:not(.ico) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 550; }
+.bpsel .bpselx { border: 0; background: transparent; color: inherit; opacity: .6; cursor: pointer; display: grid; place-items: center; padding: 2px; border-radius: 50%; }
+.bpsel .bpselx:hover { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
+.umsg .upoint { display: flex; align-items: center; gap: 4px; opacity: .72; font-size: 11px; margin-bottom: 3px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bpsel { color: #9fd3b5; background: rgba(159, 211, 181, .12); } }
+:root[data-theme="dark"] .bpsel { color: #9fd3b5; background: rgba(159, 211, 181, .12); }
+
+/* A whole film's segments, pinned at the top of the director chat. */
+.segstrip { position: sticky; top: -16px; z-index: 2; flex: none; display: flex; flex-direction: column; gap: 8px; padding: 10px 16px 12px; margin: -16px -16px 0;
+  background: var(--panel); border-bottom: 1px solid var(--line); }
+.segstrip .seghead { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.segstrip .seghead small { opacity: .6; flex: 1; }
+.segstrip .segrow { display: flex; flex-wrap: wrap; gap: 5px; }
+.segchip { width: 26px; height: 26px; border-radius: 8px; border: 1px dashed var(--line2); background: transparent; color: inherit;
+  font-size: 11px; font-variant-numeric: tabular-nums; display: grid; place-items: center; cursor: pointer; }
+.segchip:hover:not([disabled]) { border-style: solid; }
+.segchip.done { border: 0; background: #0E3723; color: #fff; }
+.segchip.now { border: 1.5px solid #0E3723; animation: segpulse 1.2s ease-in-out infinite; }
+.segchip[disabled] { opacity: .45; cursor: default; }
+@keyframes segpulse { 50% { background: rgba(14, 55, 35, .14); } }

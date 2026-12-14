@@ -407,6 +407,21 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
     selectedCamera = scene?.cameras.find((c) => c.id === cameraId),
     selectedLight = scene?.lights.find((light) => light.id === lightId),
     selectedRegion = scene?.regions.find((r) => r.id === regionId);
+  // In the Lab, the director chat beside the stage knows what the person is pointing at.
+  const shotIndex = scene ? scene.shots.findIndex(s => timeUs >= s.inUs && timeUs < s.outUs) : -1;
+  const currentShot = shotIndex >= 0 ? scene!.shots[shotIndex] : undefined;
+  const selectionKey = hosted && scene ? [scene.sceneId, scene.name, currentShot?.id, currentShot?.name, selectedObject?.id, selectedObject?.name,
+    selectedCamera?.id, selectedCamera?.name, Math.round(timeUs / 1e5)].join("|") : "";
+  useEffect(() => {
+    if (!selectionKey || !scene) return;
+    const timer = setTimeout(() => dx().studio.selection({
+      sceneId: scene.sceneId, sceneName: scene.name, timeUs,
+      ...(currentShot ? { shot: { id: currentShot.id, name: currentShot.name, index: shotIndex + 1 } } : {}),
+      ...(selectedObject ? { object: { id: selectedObject.id, name: selectedObject.name, kind: selectedObject.kind } } : {}),
+      ...(selectedCamera ? { camera: { id: selectedCamera.id, name: selectedCamera.name } } : {}),
+    }), 150);
+    return () => clearTimeout(timer);
+  }, [selectionKey]);
   const cameraLensContext = (id: string | undefined, atUs: number) =>
     `${view.projectId}:${view.branchId}:${focus.nodeId}:${scene?.sceneId}:${scene?.revision}:${id}:${atUs}`;
   const activeLensContext = cameraLensContext(selectedCamera?.id, timeUs);

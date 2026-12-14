@@ -9,7 +9,7 @@ import { run } from '../media/tools.mjs';
 import { threeSpec, threeKickoff, threeKickoffShown, THREE_PACK, swaps, segmentSeconds } from './three.mjs';
 import { checkStage, openBlocks, previewFrame, worldOverview, toolData } from './check3d.mjs';
 import { buildFirstSegment, castFromFrames } from './build3d.mjs';
-import { stageStepLabel, isBuildTool } from './stage-steps.mjs';
+import { stageStepLabel, isBuildTool, stagePointer, pointerLabel } from './stage-steps.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
 import { produce, estimate } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
@@ -393,7 +393,7 @@ export function registerLab(svc) {
   // to it. The Director takes over from there. Progress goes out as {stage:'build3d', step}.
   const building = new Map();
   const BUILD_STEP = { import: 'import3d', analyze: 'analyze3d', cast: 'cast3d', build: 'build3d', show: 'show3d' };
-  handle('lab:build3d', async (id, { shown, segment: want = 1 } = {}) => {
+  handle('lab:build3d', async (id, { shown, segment: want = 1, batch = false } = {}) => {
     if (!svc.ensureDirectorX) throw new Error('3D 导演台不可用。');
     if (building.has(id)) throw new Error('正在搭，稍等。');
     let p = store().get(id);
@@ -489,9 +489,13 @@ export function registerLab(svc) {
       const done = { segment, sceneId: built.sceneId, name: built.name, shots: built.shots, seconds: built.seconds, at: new Date().toISOString() };
       p.three.segments = [...(p.three.segments || []).filter((x) => x.segment !== segment), done].sort((a, b) => a.segment - b.segment);
       p.three.built = done;
-      const next = t.full && segment < t.full.segments ? segment + 1 : null;
+      const have = new Set(p.three.segments.map((x) => x.segment));
+      const next = t.full ? (Array.from({ length: t.full.segments }, (_, i) => i + 1).find((n) => n > segment && !have.has(n)) ?? Array.from({ length: t.full.segments }, (_, i) => i + 1).find((n) => !have.has(n)) ?? null) : null;
       const swapped = (t.roles || []).some((r) => r.to) || t.scene?.to;
-      p.chat.push({
+      // In a run of segments only the last one asks what next.
+      if (batch) p.chat.push({ role: 'agent', at: new Date().toISOString(), trace: finish('done'),
+        text: `第 ${segment} 段搭好了：${built.shots} 镜、${built.seconds} 秒${built.actors ? `、${built.actors} 个人物` : ''}。` });
+      else p.chat.push({
         role: 'agent', at: new Date().toISOString(), trace: finish('done'),
         text: `${t.full ? `第 ${segment} 段` : '白模'}搭好了：${built.shots} 镜、${built.seconds} 秒${built.actors ? `、${built.actors} 个人物` : ''}，导演台已经切到新场次「${built.name}」。${built.actors ? '人物位置、运镜和切点照原片摆的。' : '这段没认出人物，先摆了每镜的机位和切点，人物可以让导演补上。'}`,
         ask: { question: '接下来？', options: [
@@ -859,14 +863,16 @@ export function registerLab(svc) {
   handle('persona:reflect', async () => { await persona().reflect({ client: svc.client(), model: settings.get('model') }); return persona().view(); });
   handle('lab:estimate', (id, { what, shots } = {}) => estimate(store().get(id), what, shots, prices()));
 
-  handle('lab:chat', traced('chat', (a = {}) => ({ message: String(a.choice || a.text || '').slice(0, 8000), choice: !!a.choice }), async (id, { text, choice, shown } = {}) => {
+  handle('lab:chat', traced('chat', (a = {}) => ({ message: String(a.choice || a.text || '').slice(0, 8000), choice: !!a.choice }), async (id, { text, choice, shown, stage: pointed } = {}) => {
     const s = store();
     let p = s.get(id);
-    const said = choice ? `${choice}` : String(text || '').trim();
-    if (!said) return p;
+    const typed = choice ? `${choice}` : String(text || '').trim();
+    if (!typed) return p;
+    // What the person had selected on the 3D stage: the Director gets the exact ids with the request.
+    const said = typed + stagePointer(pointed);
     // shown: a short line for the chat when the app writes the request (e.g. the 3D kickoff); the
     // director still gets the whole request this turn.
-    p.chat.push({ role: 'user', text: shown ? String(shown).trim().slice(0, 200) || said : said, at: new Date().toISOString() });
+    p.chat.push({ role: 'user', text: shown ? String(shown).trim().slice(0, 200) || typed : typed, ...(pointed?.sceneId ? { pointed: pointerLabel(pointed) } : {}), at: new Date().toISOString() });
     s.save(p);
     ev(id, { stage: 'agent', status: 'running' });
     const tr = [];
@@ -879,7 +885,7 @@ export function registerLab(svc) {
     }
     try {
       // First message of an empty project: it is the brief.
-      if (!p.brief) { p.brief = said; s.save(p); }
+      if (!p.brief) { p.brief = typed; s.save(p); }
       const ings = p.ingredients || [];
       trace(id, tr, 'read', 'done', ings.length ? `${ings.length} 条参考 · 借${[...new Set(ings.map((i) => i.role))].join('、')}` : '没有参考');
       const cat = catalog();

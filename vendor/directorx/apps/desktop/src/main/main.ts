@@ -69,7 +69,24 @@ export interface EmbeddedStageHost {
   /** Clips the Lab prepared for a replicated case, the next to share first; each is imported once without a picker. */
   preparedReference?(): string[];
   returnToLab(): void;
+  /** The person's current selection on this stage (scene, shot, object or camera), or null. */
+  onSelection?(selection: unknown): void;
   onCoreExit(): void;
+}
+
+/** Only short strings and ids of the stage selection reach the host. */
+function cleanSelection(value: unknown) {
+  if (!value || typeof value !== "object") return null;
+  const v = value as Record<string, any>;
+  const str = (x: unknown, n = 120) => (typeof x === "string" ? x.slice(0, n) : "");
+  const part = (x: any, extra: (x: any) => object = () => ({})) => (x && typeof x === "object" && typeof x.id === "string" ? { id: str(x.id, 64), name: str(x.name), ...extra(x) } : undefined);
+  if (typeof v.sceneId !== "string") return null;
+  return {
+    sceneId: str(v.sceneId, 128), sceneName: str(v.sceneName), timeUs: Number.isFinite(v.timeUs) ? Math.max(0, Math.round(v.timeUs)) : 0,
+    shot: part(v.shot, x => ({ index: Number.isInteger(x.index) ? x.index : 0 })),
+    object: part(v.object, x => ({ kind: str(x.kind, 24) })),
+    camera: part(v.camera),
+  };
 }
 
 /** Each experiment owns its window bridge, core, history, permissions and asset resolver. */
@@ -565,6 +582,9 @@ export function createEditorRuntime(embedded?: EmbeddedStageHost) {
         });
       },
     };
+    ipcMain.on("studio:selection", (_event, selection: unknown) => {
+      if (embedded?.onSelection && visible()) embedded.onSelection(cleanSelection(selection));
+    });
     ipcMain.handle("studio:return-to-lab", () => {
       if (embedded && visible()) embedded.returnToLab();
       else if (!embedded && studioProject) win?.close();

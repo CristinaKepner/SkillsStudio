@@ -9,11 +9,20 @@ import type { WordAlignmentRequest, WordAlignmentResult, WordAlignmentProgress }
 
 import type { ReplanDraft, ReplanQuery, ReplanStart } from "../shared/motion-replan";
 
+export type StudioSelection = {
+  sceneId: string; sceneName: string; timeUs: number;
+  shot?: { id: string; name: string; index: number };
+  object?: { id: string; name: string; kind: string };
+  camera?: { id: string; name: string };
+};
+
 /** The preload's API (src/preload/preload.ts), as the renderer sees it. */
 export interface DxBridge {
   studio: {
     focus(selection: { branchId: string; nodeId: string; sceneId: string; allowPropModeling?: boolean } | null): Promise<void>;
     returnToLab(): Promise<void>;
+    /** What the person has selected on the stage, for the host's director chat. */
+    selection(selection: StudioSelection | null): void;
     onHidden(fn: () => void): () => void;
     onShown(fn: () => void): () => void;
     onGrantConsumed(fn: () => void): () => void;

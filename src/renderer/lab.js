@@ -41,6 +41,7 @@
     search: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M21 21l-5-5',
     up: 'M12 19V5M5 12l7-7 7 7',
     down: 'M12 5v14M5 12l7 7 7-7',
+    target: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 1v4M12 19v4M1 12h4M19 12h4',
   };
   const icon = (name, size = 16, cls = '') => {
     const s = document.createElement('span');
@@ -112,6 +113,23 @@
   }
 
   const openedStages = new Set();
+  /** "光头老人 · 镜头 02" for a stage selection (see stage-steps.mjs pointerLabel). */
+  function pointerText(sel) {
+    if (!sel?.sceneId) return '';
+    const what = sel.object?.name || (sel.camera?.name ? `${tr('机位', 'Camera')} ${sel.camera.name}` : '');
+    const shot = sel.shot?.name || '';
+    return [what, shot || (!what ? sel.sceneName : '')].filter(Boolean).join(' · ');
+  }
+  /** The selection that goes with the next message: only while the stage is open and the chip is not dismissed. */
+  const pointing = (L) => (document.body.classList.contains('stage-open') && L.stageSel?.sceneId && !L.selOff ? L.stageSel : undefined);
+  function selChip(S, id) {
+    const L = projectState(id);
+    const sel = pointing(L);
+    if (!sel) return S.h('div', { class: 'bpsel', hidden: true, 'data-sel-for': id });
+    return S.h('div', { class: 'bpsel', 'data-sel-for': id, title: tr('发消息时会带上导演台里选中的这个，「它」「这里」都指它', 'Sent with your next message: "it" and "here" mean this') },
+      icon('target', 13), S.h('span', {}, `@${pointerText(sel)}`),
+      S.h('button', { class: 'bpselx', 'aria-label': tr('不带上', 'Leave out'), onclick: () => { L.selOff = true; const c = document.querySelector(`.botpanel [data-sel-for="${CSS.escape(id)}"]`); if (c) c.replaceWith(selChip(S, id)); } }, icon('x', 11)));
+  }
   async function openDirector(S, projectId) {
     if (openingDirector) return;
     const app = document.getElementById('app');
@@ -1071,15 +1089,15 @@
   }
 
   // ---------- guide bot ----------
-  async function sendChat(S, id, text, choice, shown) {
+  async function sendChat(S, id, text, choice, shown, { stage } = {}) {
     const L = projectState(id);
     const request = Symbol();
     L.busy.agent = request;
     L.busySince = Date.now();
     L.trace = [];
     L.live = null;
-    if (L.project) { L.project.chat.push({ role: 'user', text: choice || shown || text }); renderLab(S, id).catch(() => {}); }
-    try { await S.api['lab:chat'](id, { text, choice, ...(shown ? { shown } : {}) }); } catch (e) { projectToast(S, id, e.message, 'err'); }
+    if (L.project) { L.project.chat.push({ role: 'user', text: choice || shown || text, ...(stage ? { pointed: pointerText(stage) } : {}) }); renderLab(S, id).catch(() => {}); }
+    try { await S.api['lab:chat'](id, { text, choice, ...(shown ? { shown } : {}), ...(stage ? { stage } : {}) }); } catch (e) { projectToast(S, id, e.message, 'err'); }
     if (L.busy.agent !== request) return;
     L.busy.agent = false;
     renderLab(S, id);
@@ -1087,20 +1105,62 @@
 
   /** A replicated case's segment built on the stage without a model call (lab:build3d), shown as a
    *  turn: the person's line, then live steps 导入参考片 → 分析镜头 → 搭白模 → 切过去看. */
-  async function build3d(S, id, shown, { segment = 1 } = {}) {
+  async function build3d(S, id, shown, { segment = 1, batch = false } = {}) {
     const L = projectState(id);
     const request = Symbol();
     L.busy.agent = request;
+    L.buildingSeg = segment;
     L.busySince = Date.now();
     L.trace = [];
     L.live = null;
     L.chatOpen = true;
     if (L.project && shown) { L.project.chat.push({ role: 'user', text: shown }); renderLab(S, id).catch(() => {}); }
     let ok = true;
-    try { await S.api['lab:build3d'](id, { shown, segment }); } catch { ok = false; }
+    try { await S.api['lab:build3d'](id, { shown, segment, batch }); } catch { ok = false; }
     if (L.busy.agent === request) L.busy.agent = false;
+    L.buildingSeg = null;
     renderLab(S, id).catch(() => {});
     return ok;
+  }
+  /** Build every segment not built yet, one after another; 停止 ends the run after the current one is cancelled. */
+  async function buildAll(S, id) {
+    const L = projectState(id);
+    const t = L.project?.three;
+    if (!t?.full || L.batch) return;
+    const done = new Set((t.segments || []).map((x) => x.segment));
+    const todo = Array.from({ length: t.full.segments }, (_, i) => i + 1).filter((n) => !done.has(n));
+    if (!todo.length) return;
+    L.batch = { stop: false, total: todo.length };
+    try {
+      for (const [i, n] of todo.entries()) {
+        if (L.batch.stop) break;
+        const ok = await build3d(S, id, i === 0 ? tr(`搭完剩下的 ${todo.length} 段`, `Build the other ${todo.length} segments`) : null, { segment: n, batch: i < todo.length - 1 });
+        if (!ok) break;
+      }
+    } finally { L.batch = null; renderLab(S, id).catch(() => {}); }
+  }
+  /** A whole film's segments: built (open it), being built, or still to build (build it); plus 全部搭完. */
+  function segStrip(S, p) {
+    const L = projectState(p.id);
+    const t = p.three;
+    if (t?.mode !== 'replicate' || !t.full || t.full.segments < 2) return null;
+    const { h, guard } = S;
+    const built = new Map((t.segments || []).map((x) => [x.segment, x]));
+    const busy = !!L.busy.agent;
+    const open = (x) => guard(async () => { await openDirector(S, p.id); await S.api['lab:openScene'](p.id, x.sceneId); });
+    const chips = Array.from({ length: t.full.segments }, (_, i) => {
+      const n = i + 1, x = built.get(n), now = L.buildingSeg === n && busy;
+      const label = x ? tr(`第 ${n} 段：${x.shots} 镜、${x.seconds} 秒，点开看`, `Segment ${n}: ${x.shots} shots, ${x.seconds}s. Open`) : now ? tr(`第 ${n} 段搭建中`, `Building segment ${n}`) : tr(`搭第 ${n} 段`, `Build segment ${n}`);
+      return h('button', { class: `segchip ${x ? 'done' : now ? 'now' : ''}`, title: label, 'aria-label': label, disabled: !x && busy ? true : null,
+        onclick: () => (x ? open(x) : build3d(S, p.id, tr(`搭第 ${n} 段`, `Build segment ${n}`), { segment: n })) }, x ? icon('check', 10) : String(n));
+    });
+    const left = t.full.segments - built.size;
+    return h('div', { class: 'segstrip', 'data-testid': 'lab-3d-segments' },
+      h('div', { class: 'seghead' }, h('b', {}, tr(`整片 ${t.full.segments} 段`, `${t.full.segments} segments`)),
+        h('small', {}, tr(`已搭 ${built.size} 段`, `${built.size} built`)),
+        L.batch ? h('button', { class: 'chipbtn', onclick: () => { L.batch.stop = true; S.api['lab:cancel'](p.id); } }, icon('stop', 12), tr('停', 'Stop'))
+          : left ? h('button', { class: 'chipbtn dark', disabled: busy ? true : null, title: tr('一段接一段搭，随时可以停', 'One after another; stop any time'), onclick: () => buildAll(S, p.id) }, tr(`全部搭完 · ${left} 段`, `Build all · ${left}`)) : null),
+      h('div', { class: 'segrow' }, chips));
   }
   const answer = (S, id, o) => (o.run === 'build3d' ? build3d(S, id, o.label, { segment: o.segment })
     : o.run === 'play3d' ? S.guard(async () => { await openDirector(S, id); await S.api['lab:playScene'](id, o.sceneId); })
@@ -1113,7 +1173,7 @@
     const run = (what, shots) => () => guard(async () => { await api['lab:generate'](p.id, { what, shots }); renderLab(S, p.id); });
     const last = [...(p.chat || [])].reverse().find((m) => m.role === 'agent');
     const isLast = last && last === p.chat[p.chat.length - 1];
-    const stop = { label: tr('停止', 'Stop'), ic: 'stop', fn: () => S.api['lab:cancel'](p.id) };
+    const stop = { label: tr('停止', 'Stop'), ic: 'stop', fn: () => { if (L.batch) L.batch.stop = true; S.api['lab:cancel'](p.id); } };
     if (L.busy.agent || Object.values(L.busy).some(Boolean)) return { say: liveLine(L), typing: !L.live?.chars, mood: 'think', acts: [stop, { label: tr('看过程', 'Details'), ic: 'talk', fn: () => { L.chatOpen = true; L.tab = 'chat'; renderLab(S, p.id); } }] };
     if (L.running) return { say: jobLine(L), mood: 'think', acts: [{ label: tr('停止', 'Stop'), ic: 'stop', fn: () => S.api['lab:stop'](p.id) }, { label: tr('看过程', 'Details'), ic: 'talk', fn: () => { L.chatOpen = true; L.tab = 'chat'; renderLab(S, p.id); } }] };
     if (isLast && last.ask) return { mood: 'talk', say: last.ask.question, acts: last.ask.options.map((o) => ({ label: o.label, title: o.why, ic: 'check', fn: () => answer(S, p.id, o) })) };
@@ -1258,10 +1318,12 @@
     const lastAgent = agentIdx[agentIdx.length - 1];
     const lastPlanned = [...agentIdx].reverse().find((i) => chat[i].planned);
     const body = chat.map((m, i) => (m.role === 'user'
-      ? h('div', { class: 'umsg' }, m.text)
+      ? h('div', { class: 'umsg' }, m.pointed ? h('small', { class: 'upoint' }, icon('target', 11), m.pointed) : null, m.text)
       : agentMsg(S, p, m, { latest: i === lastAgent, last: i === chat.length - 1, planned: i === lastPlanned })));
     if (L.busy.agent || Object.values(L.busy).some(Boolean)) body.push(h('div', { class: 'amsg live' }, L.trace.length ? traceRows(S, L.trace, true) : null, liveBox(S, L)));
     if (L.running || (L.job && Date.now() - (L.job.t1 || Date.now()) < 8000)) body.push(jobCard(S, p));
+    const strip = segStrip(S, p);
+    if (strip) body.unshift(strip);
     if (!body.length) body.push(h('div', { class: 'bpempty' }, h('span', { class: 'botmini', html: botSvg('idle', 40) }), h('p', {}, tr('说想拍的，我来排导演、分镜、运镜、光和声音', 'Say what to make; I plan direction, shots, camera, light and sound'))));
     return body;
   }
@@ -1294,7 +1356,7 @@
     const input = h('input', { placeholder: tr('例如：第 3 镜换推镜', 'e.g. make shot 3 a push-in'), 'aria-label': tr('给导演', 'To the director') });
     input.value = L.draft || '';
     input.addEventListener('input', () => { L.draft = input.value; });
-    const send = () => { const t = input.value.trim(); if (!t || L.busy.agent) return; input.value = ''; L.draft = ''; L.tab = 'chat'; sendChat(S, p.id, t); };
+    const send = () => { const t = input.value.trim(); if (!t || L.busy.agent) return; input.value = ''; L.draft = ''; L.tab = 'chat'; sendChat(S, p.id, t, undefined, undefined, { stage: pointing(L) }); };
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } });
     const tabs = [['chat', 'talk', tr('对话', 'Chat')], ['plan', 'film', tr('计划', 'Plan')], ['assets', 'layers', tr('资产', 'Assets')], ['mem', 'mem', tr('记住的', 'Memory')]];
     const body = h('div', { class: 'bpbody', role: 'tabpanel' },
@@ -1307,6 +1369,7 @@
         h('div', { class: 'bptabs', role: 'tablist' }, tabs.map(([id, ic, label]) => h('button', { role: 'tab', 'aria-selected': String(tab === id), 'aria-label': label, title: label, class: tab === id ? 'on' : '', onclick: () => { L.tab = id; renderLab(S, p.id); } }, icon(ic, 17)))),
         h('button', { class: 'iconbtn ghostbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.chatOpen = false; renderLab(S, p.id); } }, icon('min', 16))),
       body,
+      selChip(S, p.id),
       h('footer', { class: 'bpfoot' }, h('label', { class: 'bpinput' }, input), h('button', { class: 'iconbtn dark', 'aria-label': tr('发送', 'Send'), disabled: !!L.busy.agent, onclick: send }, icon('send', 16))));
     if (L.focusInput) { L.focusInput = false; setTimeout(() => input.focus(), 0); }
     return panel;
@@ -1371,6 +1434,16 @@
 
   // Live updates from the main process.
   window.labOnEvent = function (S, e) {
+    // The person's selection on the stage: shown as a chip above the chat input, sent with the next message.
+    if (e.type === 'directorx:selection') {
+      const L = projectState(e.projectId);
+      const before = pointerText(L.stageSel);
+      L.stageSel = e.selection || null;
+      if (pointerText(L.stageSel) !== before) L.selOff = false;
+      const chip = document.querySelector(`.botpanel [data-sel-for="${CSS.escape(e.projectId)}"]`);
+      if (chip) chip.replaceWith(selChip(S, e.projectId));
+      return;
+    }
     // The Director needs the person to see the stage (a file to choose, playback, a confirmation).
     if (e.type === 'directorx:show') {
       if (!openingDirector) S.guard(() => openDirector(S, e.projectId));

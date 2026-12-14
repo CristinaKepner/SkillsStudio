@@ -38,3 +38,25 @@ export function stageStepLabel(name) {
 }
 
 export const isBuildTool = (name) => BUILDS.has(String(name || ''));
+
+const clip = (v, n = 80) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+const okId = (v) => typeof v === 'string' && /^[A-Za-z0-9._:-]{1,128}$/.test(v);
+
+/** The chip the person sees for a stage selection: "光头老人 · 镜头 02". */
+export function pointerLabel(sel) {
+  if (!sel || !okId(sel.sceneId)) return '';
+  const what = sel.object?.name ? clip(sel.object.name, 30) : sel.camera?.name ? `机位 ${clip(sel.camera.name, 24)}` : '';
+  const shot = sel.shot?.name ? clip(sel.shot.name, 24) : '';
+  return [what, shot || (!what ? clip(sel.sceneName, 30) : '')].filter(Boolean).join(' · ');
+}
+
+/** What the Director is told about a stage selection that came with the request ('' when none). */
+export function stagePointer(sel) {
+  if (!sel || !okId(sel.sceneId)) return '';
+  const at = Number.isFinite(sel.timeUs) ? `，时间 ${Math.round(sel.timeUs / 1e5) / 10}s` : '';
+  const parts = [`场次「${clip(sel.sceneName, 60)}」(sceneId ${sel.sceneId})${at}`];
+  if (sel.shot && okId(sel.shot.id)) parts.push(`镜头「${clip(sel.shot.name, 40)}」(第 ${Number(sel.shot.index) || '?'} 镜，shotId ${sel.shot.id})`);
+  if (sel.object && okId(sel.object.id)) parts.push(`${sel.object.kind === 'character' ? '人物' : '物件'}「${clip(sel.object.name, 40)}」(objectId ${sel.object.id})`);
+  if (sel.camera && okId(sel.camera.id)) parts.push(`机位「${clip(sel.camera.name, 40)}」(cameraId ${sel.camera.id})`);
+  return `\n\n（我在 3D 导演台里选中的：${parts.join('；')}。「这个」「它」「这里」指的就是它；改动只针对它，先读回现场再改。）`;
+}
