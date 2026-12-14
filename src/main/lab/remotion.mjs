@@ -1,5 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import os from 'node:os';
+import { localRenderer, runtimeRoot } from './motion-runtime.mjs';
 import { randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -7,23 +9,35 @@ import { authorTurn, motionWorkspace } from './motion-codex.mjs';
 import { motionProvider } from './motion-provider.mjs';
 
 const exec = promisify(execFile);
-const image = 'skillsstudio-motion:1';
 const sizes = { '16:9': [1280, 720], '9:16': [720, 1280], '1:1': [720, 720] };
 const uuid = /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
 
-async function renderContainer(id, width, height, frames, input, signal) {
+export async function renderLocalShot(cwd, id, width, height, frames, dst, signal) {
   signal?.throwIfAborted();
-  const name = `ss-motion-${randomUUID()}`;
-  const args = ['run', '--rm', '--pull=never', '--name', name, '--init', '-i', '--user', 'node', '--cap-drop=ALL', '--security-opt=no-new-privileges', '--pids-limit=256', '--memory=3g', '--cpus=2', '--network=none', '--shm-size=512m', image, 'node', '/opt/motion/render.cjs', id, String(width), String(height), String(frames)];
-  const proc = exec('docker', args, { encoding: 'buffer', maxBuffer: 64 << 20, timeout: 300000, signal, windowsHide: true });
-  proc.child.stdin.on('error', () => {});
-  proc.child.stdin.end(input);
-  try { return (await proc).stdout; }
-  catch (err) {
-    if (signal?.aborted || err.killed || err.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER') await exec('docker', ['rm', '-f', name], { timeout: 10000 }).catch(() => {});
-    signal?.throwIfAborted();
-    const detail = String(err.stderr || err.code).trim();
-    throw Error(`Remotion runtime: ${detail.slice(-1000) || 'container failed'} (see runtime/remotion/README.md)`);
+  const { script, browser } = localRenderer();
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'skillslab-render-'));
+  try {
+    const source = await motionSnapshot(cwd, id, root, signal);
+    await fs.writeFile(path.join(dst, 'source.tar'), source);
+    const env = { ELECTRON_RUN_AS_NODE: '1', HOME: root, USERPROFILE: root, TEMP: root, TMP: root, TMPDIR: root };
+    for (const key of ['PATH', 'SystemRoot', 'SystemDrive', 'WINDIR', 'ComSpec', 'PATHEXT', 'LANG', 'LC_ALL', 'DISPLAY']) {
+      if (process.env[key]) env[key] = process.env[key];
+    }
+    if (process.platform === 'win32') {
+      // Chrome needs an existing Local AppData directory to recognize its temporary profile.
+      env.LOCALAPPDATA = path.join(root, 'AppData/Local');
+      env.APPDATA = path.join(root, 'AppData/Roaming');
+      await fs.mkdir(env.LOCALAPPDATA, { recursive: true });
+      await fs.mkdir(env.APPDATA, { recursive: true });
+    }
+    const args = [script, root, browser, id, String(width), String(height), String(frames)];
+    await exec(process.execPath, args, { cwd: runtimeRoot, env, timeout: 300000, signal, windowsHide: true, maxBuffer: 2 << 20 }).catch(err => {
+      signal?.throwIfAborted();
+      throw Error(`Remotion runtime: ${String(err.stderr || err.code).trim().slice(-1400)}`);
+    });
+    await fs.copyFile(path.join(root, 'clip.mp4'), path.join(dst, 'clip.mp4'));
+  } finally {
+    await fs.rm(root, { recursive: true, force: true, maxRetries: 5 });
   }
 }
 
@@ -35,23 +49,33 @@ export async function verifyMotionClip(ffmpeg, file, width, height, frames, sign
   if (!stdout.includes(`#dimensions 0: ${width}x${height}\n`) || !stdout.includes('#tb 0: 1/24\n') || stdout.split('\n').filter(l => /^0,/.test(l)).length !== frames) throw Error('动画成品的尺寸、帧率或帧数不符。');
 }
 
-export async function motionSnapshot(cwd, id, signal) {
+export async function motionSnapshot(cwd, id, root, signal) {
   if (!uuid.test(id) || !(await fs.lstat(path.join(cwd, 'shots'))).isDirectory()) throw Error('无效的动画源码目录。');
   const shot = `shots/${id}`;
   let count = 0;
   let bytes = 0;
-  async function check(file) {
-    const stat = await fs.lstat(file);
+  async function stage(rel) {
+    signal?.throwIfAborted();
+    const src = path.join(cwd, rel);
+    const dst = path.join(root, rel);
+    const stat = await fs.lstat(src);
     if (++count > 512 || (bytes += stat.size) > 16 << 20) throw Error('动画源码快照超过限制。');
     if (stat.isDirectory()) {
-      for (const name of await fs.readdir(file)) await check(path.join(file, name));
-    } else if (!stat.isFile() || stat.nlink !== 1) throw Error('动画源码仅支持普通文件。');
+      await fs.mkdir(dst, { recursive: true });
+      for (const name of await fs.readdir(src)) {
+        if (name.startsWith('.') || /^(node_modules|package.json|[jt]sconfig.json)$/i.test(name)) throw Error(`不支持的动画文件：${name}`);
+        await stage(path.join(rel, name));
+      }
+    } else {
+      if (!stat.isFile() || stat.nlink !== 1) throw Error('动画源码仅支持普通文件。');
+      await fs.copyFile(src, dst, fs.constants.COPYFILE_EXCL);
+    }
   }
-  await check(path.join(cwd, shot));
-  await check(path.join(cwd, 'shared'));
-  if (!(await fs.stat(path.join(cwd, shot, 'Scene.tsx'))).isFile()) throw Error('缺少 Scene.tsx。');
+  await stage(shot);
+  await stage('shared');
+  if (!(await fs.stat(path.join(root, shot, 'Scene.tsx'))).isFile()) throw Error('缺少 Scene.tsx。');
   const tar = process.platform === 'win32' ? path.join(process.env.SystemRoot, 'System32', 'tar.exe') : 'tar';
-  const { stdout } = await exec(tar, ['-cf', '-', '-C', cwd, shot, 'shared'], { encoding: 'buffer', timeout: 30000, maxBuffer: 20 << 20, signal, windowsHide: true });
+  const { stdout } = await exec(tar, ['-cf', '-', '-C', root, shot, 'shared'], { encoding: 'buffer', timeout: 30000, maxBuffer: 20 << 20, signal, windowsHide: true });
   return stdout;
 }
 
@@ -61,11 +85,12 @@ export async function renderRemotionShot(ctx, shot) {
   const [width, height] = sizes[project.ratio] || sizes['16:9'];
   const frames = Math.round(24 * shot.seconds);
   if (!Number.isInteger(frames) || frames < 1 || frames > 360) throw Error('动画分镜时长须在 15 秒以内。');
+  localRenderer();
   const provider = await motionProvider(ctx.settings);
   const workspace = await motionWorkspace(store.dir(project.id), shot.motionId);
   const entry = `shots/${shot.motionId}/Scene.tsx`;
   const spec = { entry, width, height, fps: 24, frames, brief: project.brief, director: project.plan.director, storyboard: project.plan.shots.map(s => ({ n: s.n, what: s.what })), currentShot: shot };
-  const prompt = `Create or revise this silent Remotion shot. Write a default-export React component to ${entry}. Use frame-driven animation. Share reusable components in shared/. Edit only the current shot and shared/. React and Remotion are installed in the offline renderer. Do not install packages, run generated code or register the composition. Job:\n${JSON.stringify(spec)}`;
+  const prompt = `Create or revise this silent Remotion shot. Write a default-export React component to ${entry}. Use frame-driven animation. Share reusable components in shared/. Edit only the current shot and shared/. The local renderer provides React and Remotion. Use only these libraries and relative imports from the shot or shared/ directories. Do not install packages, use network resources, run generated code or register the composition. Job:\n${JSON.stringify(spec)}`;
   let repair;
   for (let attempt = 0; attempt < 2; attempt++) {
     await authorTurn(workspace, provider, ctx.motionSkills?.(), repair || prompt, signal);
@@ -73,12 +98,8 @@ export async function renderRemotionShot(ctx, shot) {
     const dst = store.abs(rel);
     await fs.mkdir(dst, { recursive: true });
     try {
-      const sources = await motionSnapshot(workspace.cwd, shot.motionId, signal);
-      await fs.writeFile(path.join(dst, 'source.tar'), sources);
-      const video = await renderContainer(shot.motionId, width, height, frames, sources, signal);
-      const file = path.join(dst, 'clip.mp4');
-      await fs.writeFile(file, video);
-      await verifyMotionClip(ctx.ffmpeg, file, width, height, frames, signal);
+      await renderLocalShot(workspace.cwd, shot.motionId, width, height, frames, dst, signal);
+      await verifyMotionClip(ctx.ffmpeg, path.join(dst, 'clip.mp4'), width, height, frames, signal);
       return { status: 'done', kind: 'remotion', file: rel + '/clip.mp4', source: rel + '/source.tar' };
     } catch (e) {
       await fs.rm(dst, { recursive: true, force: true });
