@@ -874,6 +874,11 @@
     const grid = h('div', { class: 'skillgrid previewgrid' });
     const detail = h('aside', { class: 'skilldetail', 'aria-label': t('lib.files') });
     const more = h('div', { class: 'moregrid' });
+    const libbody = h('div', { class: 'libbody' }, h('div', {}, grid, more), detail);
+    // 3D 长视频 gets its own workspace (longform3d.js) in place of the facets, grid and detail.
+    const lfHost = h('div', { class: 'lfhost', hidden: true });
+    let lfView = null;
+    const isLongform = () => (state.libPack || 'all') === '3d-long-video' && typeof window.renderLongform3D === 'function';
     let limit = 60;
     const packName = (id) => {
       const p = cat.packs.find((x) => x.id === id);
@@ -922,6 +927,22 @@
       group.forEach((x) => { counts[x.pack] = (counts[x.pack] || 0) + 1; });
       put(tabsRow, [['all', t('lib.all')], ...[...cat.packs].filter((p) => counts[p.id]).sort((a, b) => (b.id === 'mine') - (a.id === 'mine') || (b.id === '3d-long-video') - (a.id === '3d-long-video') || (counts[b.id] || 0) - (counts[a.id] || 0)).map((p) => [p.id, packName(p.id)])].map(([id, label]) =>
         h('button', { role: 'tab', 'aria-selected': String(pack === id), class: pack === id ? 'on' : '', onclick: () => { state.libPack = id; limit = 60; draw(); } }, label, ' ', h('span', {}, String(counts[id] || 0)))));
+      const lf = isLongform();
+      facetRow.hidden = lf;
+      libbody.hidden = lf;
+      lfHost.hidden = !lf;
+      if (lf) {
+        const items = cat.skills.filter((x) => x.pack === '3d-long-video' && (target === 'all' || x.target === target));
+        if (lfView) lfView.update({ items, query: q.value });
+        else {
+          put(detail);
+          lfView = window.renderLongform3D({ S, cat, items, inst, query: q.value, tr, skillTitle, skillBlurb, thumbOf, fullOf, canFull });
+          put(lfHost, lfView.el);
+        }
+        return;
+      }
+      const leaving = !!lfView;
+      if (lfView) { lfView.destroy(); lfView = null; put(lfHost); }
       const shown = state.libFacetOpen ? facetKeys : facetKeys.filter((k) => k === 'use' || state.libFacet[k]);
       put(facetRow, shown.map((k) => {
         const n = {};
@@ -934,6 +955,8 @@
       const list = cat.skills.filter((x) => matches(x)).sort((a, b) => (b.preview && b.preview.video ? 2 : b.preview ? 1 : 0) - (a.preview && a.preview.video ? 2 : a.preview ? 1 : 0));
       put(grid, list.slice(0, limit).map(card), list.length ? null : h('p', { class: 'muted' }, '—'));
       put(more, list.length > limit ? h('button', { class: 'ghost', onclick: () => { limit += 60; draw(); } }, tr(`再看 ${Math.min(60, list.length - limit)} 个（共 ${list.length}）`, `Show more (${list.length})`)) : null);
+      // Back from the long-form workspace: refill the detail panel with this tab's first skill.
+      if (leaving) { const s = list.find((x) => x.path === state.libSel) || list[0]; if (s) { state.libSel = s.path; grid.querySelectorAll('.pcard').forEach((c, i) => c.classList.toggle('sel', list[i] === s)); showLib(s); } }
     };
     const showLib = async (x) => {
       const [mdText, files] = await Promise.all([guard(() => api['lib:read'](`${x.path}/SKILL.md`)), guard(() => api['lib:files'](x.path))]);
@@ -969,8 +992,7 @@
       h('div', { class: 'libhead' }, h('div', {}, h('h1', {}, t('lib.title')),
         h('p', {}, tr(`${cat.skills.length} 个视频技能 · 悬停看预览 · 技能拖进来自动分类`, `${cat.skills.length} video skills · hover to preview · drop skills here to file them`))),
         h('label', { class: 'searchbox' }, q), importBtn),
-      tabs, targetRow, tabsRow, facetRow,
-      h('div', { class: 'libbody' }, h('div', {}, grid, more), detail));
+      tabs, targetRow, tabsRow, facetRow, libbody, lfHost);
     // Drop SKILL.md files, skill folders or zips anywhere on the page.
     page.addEventListener('dragover', (e) => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); page.classList.add('dropping'); } });
     page.addEventListener('dragleave', (e) => { if (e.target === page) page.classList.remove('dropping'); });
@@ -983,7 +1005,7 @@
     put($view, page);
     const available = cat.skills.filter(x => matches(x));
     const sel = available.find(x => x.path === state.libSel) || available.find(x => x.preview?.video) || available[0];
-    if (sel) { state.libSel = sel.path; draw(); showLib(sel); }
+    if (sel && !isLongform()) { state.libSel = sel.path; draw(); showLib(sel); }
   }
 
   // Shared libraries published by you or your team (an OSS bucket, a CDN, a raw GitHub path).

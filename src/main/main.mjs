@@ -24,6 +24,7 @@ import { createUpdater } from './update/updater.mjs';
 import { startAgentBridge, clientSetup, maskToken, mergeDesktopConfig, DEFAULT_PORT } from './agent-bridge.mjs';
 import { agentTools, INSTRUCTIONS } from './agent-tools.mjs';
 import { digest } from './lab/agent.mjs';
+import { isServablePreview, isLongformStream, isLongformText, remoteUrlFor, streamRemote, serveFileRange, MAX_LONGFORM_TEXT } from './longform-media.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -187,30 +188,44 @@ async function previewManifest(url) {
   return pvManifest.files;
 }
 
+// sslab://pv/longform/<case>/<file>: 3D long-form tracks and their text data. Clips (.mp4) are
+// streamed by byte range straight from the preview address and never cached whole; text files and
+// stills are cached like previews.
 async function servePreview(rel, req) {
-  if (!/^(previews|thumbs)\/[A-Za-z0-9._-]+\.(jpg|png|webp|mp4)$/.test(rel)) return new Response('bad path', { status: 400 });
+  if (!isServablePreview(rel)) return new Response('bad path', { status: 400 });
   const bundled = path.join(RESOURCES, rel);
   const cached = path.join(app.getPath('userData'), 'preview-cache', rel);
-  const serve = (f) => net.fetch(pathToFileURL(f).toString(), { headers: req.headers });
+  // Long clips get real byte ranges locally too, so they can be scrubbed end to end.
+  const serve = (f) => (isLongformStream(rel) ? serveFileRange(f, req.headers, rel) : net.fetch(pathToFileURL(f).toString(), { headers: req.headers }));
   if (fs.existsSync(bundled)) return serve(bundled);
   if (fs.existsSync(cached)) return serve(cached);
-  const base = String(settings.get('previewBaseURL') || defaults().previewURL || '').replace(/\/+$/, '');
+  const base = previewBase();
   if (!/^https:\/\//.test(base)) return new Response('no preview source', { status: 404 });
+  if (isLongformStream(rel)) {
+    try {
+      const url = await remoteUrlFor(base, rel, previewManifest);
+      if (!url) return new Response('not published', { status: 404 });
+      return await streamRemote({ url, reqHeaders: req.headers, rel, fetchImpl: (u, i) => net.fetch(u, i), signal: req.signal || null });
+    } catch { return new Response('not found', { status: 404 }); }
+  }
   try { await fetchRemote(rel, cached); } catch { return new Response('not found', { status: 404 }); }
   return serve(cached);
 }
+const previewBase = () => String(settings.get('previewBaseURL') || defaults().previewURL || '').replace(/\/+$/, '');
 
 /** Download one file from the preview address (plain prefix or presigned manifest) into dest. */
-function fetchRemote(key, dest) {
+function fetchRemote(key, dest, { maxBytes = 0 } = {}) {
   if (!pvInflight.has(key)) {
     pvInflight.set(key, (async () => {
-      const base = String(settings.get('previewBaseURL') || defaults().previewURL || '').replace(/\/+$/, '');
+      const base = previewBase();
       if (!/^https:\/\//.test(base)) throw new Error('No preview address is set (Settings › Generation).');
-      const url = /\/manifest\.json(\?|$)/.test(base) ? (await previewManifest(base))[key] : `${base}/${key}`;
-      if (!url) throw new Error(`${key} is not published`);
+      const url = await remoteUrlFor(base, key, previewManifest);
+      if (!url) throw Object.assign(new Error(`${key} is not published`), { code: 'ENOENT' });
       const r = await net.fetch(url);
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { code: r.status === 404 || r.status === 403 ? 'ENOENT' : 'EHTTP' });
+      if (maxBytes && Number(r.headers.get('content-length')) > maxBytes) throw new Error(`${key} is larger than ${Math.round(maxBytes / 1048576)} MB`);
       const buf = Buffer.from(await r.arrayBuffer());
+      if (maxBytes && buf.length > maxBytes) throw new Error(`${key} is larger than ${Math.round(maxBytes / 1048576)} MB`);
       fs.mkdirSync(path.dirname(dest), { recursive: true });
       fs.writeFileSync(`${dest}.part`, buf);
       fs.renameSync(`${dest}.part`, dest);
@@ -887,6 +902,25 @@ function registerIpc() {
     const p = libPath(rel);
     if (!p) throw new Error('bad path');
     return fs.readFileSync(p, 'utf8');
+  });
+  // 3D long-form text data (full dialogue, full prompt corpus, segment manifests, per-segment
+  // solution.py). Bundled copy, else the preview cache, else fetched once from the preview address.
+  // null when the file is not published, so the view can fall back to the bundled excerpts.
+  handle('lib:readLongform', async (rel) => {
+    rel = String(rel || '');
+    if (!isLongformText(rel)) throw new Error('bad path');
+    const bundled = within(RESOURCES, path.join(RESOURCES, rel));
+    const cacheRoot = path.join(app.getPath('userData'), 'preview-cache');
+    const cached = within(cacheRoot, path.join(cacheRoot, rel));
+    if (!bundled || !cached) throw new Error('bad path');
+    let file = fs.existsSync(bundled) ? bundled : fs.existsSync(cached) ? cached : null;
+    if (!file) {
+      if (!/^https:\/\//.test(previewBase())) return null;
+      try { await fetchRemote(rel, cached, { maxBytes: MAX_LONGFORM_TEXT }); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
+      file = cached;
+    }
+    if (fs.statSync(file).size > MAX_LONGFORM_TEXT) throw new Error(`${rel} is larger than 12 MB`);
+    return fs.readFileSync(file, 'utf8');
   });
   handle('lib:files', (rel) => {
     const base = libPath(rel);
