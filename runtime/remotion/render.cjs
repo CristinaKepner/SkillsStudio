@@ -1,21 +1,49 @@
 const fs = require('node:fs/promises');
-const { spawnSync } = require('node:child_process');
+const path = require('node:path');
 const { bundle } = require('@remotion/bundler');
 const { renderMedia, selectComposition } = require('@remotion/renderer');
 
-async function main() {
-  const [shot, w, h, frames] = process.argv.slice(2);
-  if (!/^[\da-f-]{36}$/.test(shot)) throw Error('Invalid shot id');
-  const dir = await fs.mkdtemp('/tmp/scene-');
-  const unpack = spawnSync('tar', ['-xf', '-', '-C', dir], { stdio: ['inherit', 'ignore', 'inherit'] });
-  if (unpack.status !== 0) throw Error('Cannot unpack source snapshot');
-  await fs.writeFile(`${dir}/index.jsx`, `import React from 'react'; import {Composition,registerRoot} from 'remotion'; import Scene from './shots/${shot}/Scene'; registerRoot(()=> <Composition id="Shot" component={Scene} fps={24} width={${Number(w)}} height={${Number(h)}} durationInFrames={${Number(frames)}}/>);`);
-  const serveUrl = await bundle({ entryPoint: `${dir}/index.jsx`, rootDir: dir });
-  const options = { serveUrl, browserExecutable: '/usr/bin/chromium', logLevel: 'error' };
-  const composition = await selectComposition({ ...options, id: 'Shot' });
-  await renderMedia({ ...options, composition, codec: 'h264', outputLocation: `${dir}/clip.mp4`, concurrency: 2 });
-  process.stdout.write(await fs.readFile(`${dir}/clip.mp4`));
+// Generated modules may import the animation libraries and their own snapshot, not
+// host paths or arbitrary webpack loaders. The renderer never requires Scene.tsx.
+function restrictImports(root) {
+  const inside = file => file === root || file.startsWith(root + path.sep);
+  return config => {
+    config.resolve.modules = [path.join(__dirname, 'node_modules')];
+    config.plugins.push({ apply(compiler) {
+      compiler.hooks.normalModuleFactory.tap('ShotImports', factory => {
+        factory.hooks.beforeResolve.tap('ShotImports', data => {
+          if (!inside(data.context)) return;
+          const spec = data.request;
+          if (/^(react|react-dom|remotion)(\/jsx(-dev)?-runtime)?$/.test(spec)) return;
+          if (!/^\.{1,2}\//.test(spec) || /[!?#:\\]/.test(spec) || !inside(path.resolve(data.context, spec))) {
+            throw Error(`Unsupported shot import: ${spec}`);
+          }
+        });
+      });
+      compiler.hooks.contextModuleFactory.tap('ShotImports', factory => {
+        factory.hooks.beforeResolve.tap('ShotImports', data => {
+          if (inside(data.context)) throw Error('Use explicit imports in the animation.');
+        });
+      });
+    } });
+    return config;
+  };
 }
-// Stdout is a binary transport, not a log stream.
-console.log = console.error;
+
+async function main() {
+  const [root, browserExecutable, shot, w, h, frames] = process.argv.slice(2);
+  if (!/^[\da-f-]{36}$/.test(shot)) throw Error('Invalid shot id');
+  const entryPoint = path.join(root, 'index.jsx');
+  await fs.writeFile(entryPoint, `import React from 'react'; import {Composition,registerRoot} from 'remotion'; import Scene from './shots/${shot}/Scene.tsx'; registerRoot(()=> <Composition id="Shot" component={Scene} fps={24} width={${Number(w)}} height={${Number(h)}} durationInFrames={${Number(frames)}}/>);`, { flag: 'wx' });
+  const serveUrl = await bundle({ entryPoint, rootDir: __dirname, outDir: path.join(root, 'bundle'), enableCaching: false, webpackOverride: restrictImports(root) });
+  const index = path.join(serveUrl, 'index.html');
+  const policy = "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
+  const html = await fs.readFile(index, 'utf8');
+  if (!html.includes('<head>')) throw Error('Unexpected renderer HTML');
+  await fs.writeFile(index, html.replace('<head>', `<head><meta http-equiv="Content-Security-Policy" content="${policy}">`));
+  const options = { serveUrl, browserExecutable, chromeMode: 'chrome-for-testing', logLevel: 'error' };
+  const composition = await selectComposition({ ...options, id: 'Shot' });
+  await renderMedia({ ...options, composition, codec: 'h264', outputLocation: path.join(root, 'clip.mp4'), concurrency: 2 });
+}
+
 main().catch(e => { console.error(e.message); process.exitCode = 1; });

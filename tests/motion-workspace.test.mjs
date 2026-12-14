@@ -20,16 +20,16 @@ test('the renderer gets the selected shot and shared source only, never CLI stat
   const other = randomUUID();
   const { cwd, home } = await motionWorkspace(root, id);
   await motionWorkspace(root, other);
-  await fs.writeFile(path.join(home, 'private'), 'not-for-docker');
+  await fs.writeFile(path.join(home, 'private'), 'not-for-renderer');
   await fs.writeFile(path.join(cwd, 'shared', 'Palette.ts'), 'export const blue = 1;');
   await fs.writeFile(path.join(cwd, 'shots', id, 'Scene.tsx'), 'export default function Scene() {return null}');
   await fs.writeFile(path.join(cwd, 'shots', other, 'Scene.tsx'), 'other scene');
-  const archive = await motionSnapshot(cwd, id);
+  const archive = await motionSnapshot(cwd, id, await project(t));
   const list = execFileSync('tar', ['-tf', '-'], { input: archive, encoding: 'utf8' });
   assert.deepEqual(list.trim().split(/\r?\n/).filter(file => !file.endsWith('/')).sort(), ['shared/Palette.ts', `shots/${id}/Scene.tsx`]);
-  assert.doesNotMatch(archive.toString(), /not-for-docker|other scene/);
+  assert.doesNotMatch(archive.toString(), /not-for-renderer|other scene/);
   await fs.link(path.join(home, 'private'), path.join(cwd, 'shared', 'secret'));
-  await assert.rejects(motionSnapshot(cwd, id), /普通文件/);
+  await assert.rejects(motionSnapshot(cwd, id, await project(t)), /普通文件/);
 });
 
 test('Codex workspace cannot redirect shot writes through a directory link', async t => {
@@ -38,5 +38,5 @@ test('Codex workspace cannot redirect shot writes through a directory link', asy
   const { cwd, home } = await motionWorkspace(root);
   await fs.symlink(home, path.join(cwd, 'shots', id), process.platform === 'win32' ? 'junction' : 'dir');
   await assert.rejects(motionWorkspace(root, id), /普通目录/);
-  await assert.rejects(motionSnapshot(cwd, id), /普通文件/);
+  await assert.rejects(motionSnapshot(cwd, id, await project(t)), /普通文件/);
 });
