@@ -131,9 +131,15 @@ for (const channel of channels) {
 
 // ---------- upload ----------
 if (oss && written.length) {
-  const { c, p, putFile } = oss;
+  const { c, p, putFile, sizeOf } = oss;
   const type = (f) => (f.endsWith('.dmg') ? 'application/x-apple-diskimage' : f.endsWith('.json') ? 'application/json' : 'application/octet-stream');
-  for (const f of files) await putFile(c, `${p}${version}/${f}`, path.join(dir, f), type(f));
+  // A rerun after a slow upload timed out sends only what is not there yet (same name, same size).
+  for (const f of files) {
+    const key = `${p}${version}/${f}`;
+    const size = fs.statSync(path.join(dir, f)).size;
+    if ((await sizeOf(c, key)) === size) { console.log(`already there: ${key} (${size} B)`); continue; }
+    await putFile(c, key, path.join(dir, f), type(f));
+  }
   // Feeds last, so nobody is pointed at a file that is not there yet.
   for (const t of written) await putFile(c, `${p}${path.basename(t)}`, t, type(t));
 }

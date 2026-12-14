@@ -2,6 +2,12 @@ name: Build apps
 
 on:
   workflow_dispatch:
+    inputs:
+      platforms:
+        description: 'What to build (a hand run is a test build; macOS minutes cost 10x, Windows 2x)'
+        type: choice
+        default: mac-arm64
+        options: [mac-arm64, windows, all]
   push:
     tags: ['v*']
 
@@ -12,11 +18,19 @@ jobs:
   # On a tag: check it and open a draft release. The build jobs attach the installers to the draft
   # directly (release files do not count against the Actions artifact quota), and the release job
   # publishes it. Run by hand, there is no release: the installers are short-lived artifacts.
+  # The tests run here, on Linux (1x), so a broken tag stops before any macOS or Windows minute.
   prepare:
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
       - name: Tag matches package.json
         run: |
           VER=$(node -p "require('./package.json').version")
@@ -31,22 +45,26 @@ jobs:
 
   build:
     needs: prepare
-    # prepare is skipped when run by hand; build anyway.
-    if: ${{ !failure() && !cancelled() }}
+    # prepare is skipped when run by hand; build anyway (only what was asked for).
+    if: ${{ !failure() && !cancelled() && (github.event_name != 'workflow_dispatch' || inputs.platforms != 'windows') }}
     outputs:
       minos: ${{ steps.inspect.outputs.minos }}
     strategy:
       fail-fast: false
       matrix:
-        arch: [arm64, x64]
+        arch: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.platforms != 'all' && '["arm64"]' || '["arm64","x64"]') }}
     runs-on: macos-15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - run: npm ci
+      # The suite ran in prepare on Linux; once more on one Mac for what Linux skips (the Electron renderer test).
       - run: npm test
+        if: matrix.arch == 'arm64'
 
       # Pretty-printed JSON, and reference-card fields already rendered into SKILL.md, cost space and nothing else.
       - name: Minify bundled JSON
@@ -84,7 +102,9 @@ jobs:
           fi
 
       # The dmg is made here rather than by electron-builder, whose formats stop at bzip2: LZMA
-      # (ULMO, macOS 10.15+) is about a fifth smaller, which keeps it under 100 MB.
+      # (ULMO, macOS 10.15+) is about a fifth smaller, which keeps it under 100 MB. Made once: LZMA
+      # level 9 and an APFS layout were tried for a while and came within 1% (beta.23/24), at
+      # three times the minutes.
       - name: Make the dmg (LZMA)
         run: |
           APP=$(ls -d dist/mac*/"SkillsLab Studio.app" | head -1)
@@ -94,7 +114,7 @@ jobs:
           OUT="dist/SkillsLab-Studio-$VER-${{ matrix.arch }}.dmg"
           # hdiutil on the hosted runners sometimes answers "Resource busy"; try again.
           for i in 1 2 3 4; do hdiutil create -volname "SkillsLab Studio" -srcfolder "$DIR" -ov -format ULMO "$OUT" && break; [ $i = 4 ] && exit 1; echo "hdiutil busy, retry $i"; sleep $((i * 15)); done
-          echo "ULMO default: $(stat -f%z "$OUT") bytes"
+          echo "ULMO: $(stat -f%z "$OUT") bytes"
           rm "$DIR/Applications"
           du -sh "$APP/Contents/Frameworks/"* "$APP/Contents/Resources/"* | sort -h | tail -8
           du -sh "$APP/Contents/Frameworks/Electron Framework.framework/Versions/A/"*/* 2>/dev/null | sort -h | tail -8
@@ -164,8 +184,9 @@ jobs:
   # a Windows x64 build; Windows on ARM runs it under emulation.
   build-win:
     needs: prepare
-    if: ${{ !failure() && !cancelled() }}
+    if: ${{ !failure() && !cancelled() && (github.event_name != 'workflow_dispatch' || inputs.platforms != 'mac-arm64') }}
     runs-on: windows-latest
+    timeout-minutes: 25
     defaults:
       run:
         shell: bash
@@ -174,8 +195,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      # The suite already ran in prepare (Linux) and on the arm64 Mac.
       - run: npm ci
-      - run: npm test
       - name: ffmpeg for the self test (not packaged)
         run: |
           FF=node_modules/ffmpeg-static/ffmpeg.exe

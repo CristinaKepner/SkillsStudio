@@ -180,6 +180,19 @@ export async function putFile(c, key, file, contentType, { partSize = 512 * 1024
   console.log(`put ${key} (${size} B, ${count} parts, ${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 }
 
+/** Size of an object already in the bucket, or null when it is not there (or cannot be asked). */
+export async function sizeOf(c, key) {
+  if (DRY) return null;
+  try {
+    const url = `${c.endpoint}/${key.split('/').map(encodeURIComponent).join('/')}`;
+    const res = await fetch(url, { method: 'HEAD', headers: signV1(c, { method: 'HEAD', key }), signal: AbortSignal.timeout(15000) });
+    const n = Number(res.headers.get('content-length'));
+    return res.ok && Number.isFinite(n) ? n : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * A presigned GET URL (signature version 1: unlike V4 it has no 7-day ceiling, so a catalog
  * stays valid for as long as you choose). The AccessKeyId appears in the URL; the secret does

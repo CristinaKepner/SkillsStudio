@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { putFile } from '../scripts/oss-lib.mjs';
+import { putFile, sizeOf } from '../scripts/oss-lib.mjs';
 
 const config = { endpoint: 'https://example.invalid', bucket: 'test', accessKeyId: 'test', accessKeySecret: 'test' };
 const start = () => new Response('<UploadId>example</UploadId>');
@@ -52,4 +52,18 @@ test('OSS permission failures abort the multipart upload without completing it',
   });
   await assert.rejects(putFile(config, 'test.dmg', file, 'application/octet-stream', { concurrency: 1 }), /403 AccessDenied/);
   assert.deepEqual(methods, ['POST', 'PUT', 'DELETE']);
+});
+
+test('a rerun can tell an installer is already in the bucket', async (t) => {
+  const seen = [];
+  t.mock.method(globalThis, 'fetch', async (url, { method }) => {
+    seen.push(method);
+    if (String(url).endsWith('/there.dmg')) return new Response(null, { status: 200, headers: { 'content-length': '1234' } });
+    if (String(url).endsWith('/broken.dmg')) throw new Error('network down');
+    return new Response(null, { status: 404 });
+  });
+  assert.equal(await sizeOf(config, 'v/there.dmg'), 1234);
+  assert.equal(await sizeOf(config, 'v/missing.dmg'), null);
+  assert.equal(await sizeOf(config, 'v/broken.dmg'), null);
+  assert.deepEqual(seen, ['HEAD', 'HEAD', 'HEAD']);
 });
