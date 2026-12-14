@@ -171,12 +171,12 @@
       "pack": "3d-long-video",
       "name": "wb-flova-08",
       "path": "skills/3d-long-video/wb-flova-08",
-      "description": "Flova · 重生后我不撩太傅了，他却疯了 全片连续白模轨迹与创作文本（全片 120.67s / 2,896 帧 / 12 段无缝拼接 / 71 镜，完整对话 46 轮，提示词 26 条）：写实感竖屏古装短剧，从榻前金链对峙、雪地回忆、辞别廊下到腕痕尾声全片 100% 转化为 Blender 5.2.2 L2 白模轨迹，支持并排对比、纯白模、完整原片与 12 段代码/分镜逐段跳转。",
+      "description": "Flova · 重生后我不撩太傅了，他却疯了 全片连续白模轨迹与创作文本（全片 120.67s / 2,896 帧 / 12 段无缝拼接 / 71 镜，完整对话 46 轮，提示词 26 条）：全片 100% 转化为 Blender 5.2.2 L2 白模轨迹，支持并排对比、纯白模、完整原片与 12 段代码/分镜逐段跳转。",
       "files": 5,
       "installable": true,
       "dataset": "flova-whitebox-l2",
       "title": "Flova · 重生后我不撩太傅了，他却疯了（全片白模）",
-      "blurb": "全片 120.67s 连续 L2 白模 · 12 段 2,896 帧 · 71 镜 · 46 轮对话 · 26 提示词：古装竖屏短剧全片逐帧白模轨迹重建，含红衣女主、白袍太傅、侍女三角色一致性色标与完整创作对话、节点提示词。",
+      "blurb": "全片 120.67s 连续 L2 白模 · 12 段 2,896 帧 · 71 镜 · 46 轮对话 · 26 提示词：全片 120.67 秒（2,896 帧，12 段无缝拼接，共 71 镜）L2 连续白模轨迹重建：《重生后我不撩太傅了，他却疯了》。",
       "labels": {
         "use": [
           "叙事短片",
@@ -220,23 +220,242 @@
         "shotCount": 71,
         "fps": 24,
         "tracks": {
-          "compare": "longform/wb-flova-08/full_compare.mp4",
-          "whitebox": "longform/wb-flova-08/full_L2.mp4",
-          "original": "longform/wb-flova-08/full_original.mp4",
-          "sheet": "longform/wb-flova-08/full_contact_sheet.jpg"
+          "compare": "longform/wb-flova-05/full_compare.mp4",
+          "whitebox": "longform/wb-flova-05/full_L2.mp4",
+          "original": "longform/wb-flova-05/full_original.mp4",
+          "sheet": "longform/wb-flova-05/full_contact_sheet.jpg"
         },
-        "manifest": "longform/wb-flova-08/longform.json",
-        "fullDialogue": "longform/wb-flova-08/dialogue.md",
-        "fullPrompts": "longform/wb-flova-08/prompts.jsonl",
+        "manifest": "longform/wb-flova-05/longform.json",
+        "fullDialogue": "longform/wb-flova-05/dialogue.md",
+        "fullPrompts": "longform/wb-flova-05/prompts.jsonl",
         "stats": {
           "turns": 46,
           "prompts": 26,
           "conversationComplete": true,
           "frames": 2896,
-          "resolution": "720x1280"
+          "resolution": "1440x2560"
         },
         "dialogueTurns": 46,
         "promptCount": 26
+      }
+    },
+    {
+      "id": "wb-flova-07",
+      "pack": "3d-long-video",
+      "name": "wb-flova-07",
+      "path": "skills/3d-long-video/wb-flova-07",
+      "description": "Flova · Gift of the Embers 全片连续白模轨迹与创作文本（全片 137.83s / 3,308 帧 / 14 段无缝拼接 / 83 镜，完整对话 22 轮，提示词 11 条）：全片 100% 转化为 Blender 5.2.2 L2 白模轨迹，支持并排对比、纯白模、完整原片与 14 段代码/分镜逐段跳转。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · Gift of the Embers（全片白模）",
+      "blurb": "全片 137.83s 连续 L2 白模 · 14 段 3,308 帧 · 83 镜 · 22 轮对话 · 11 提示词：全片 137.83 秒（3,308 帧，14 段无缝拼接，共 83 镜）L2 连续白模轨迹重建：《Gift of the Embers》。",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-07.jpg",
+        "thumb": "thumbs/wb-flova-07.webp",
+        "video": "previews/wb-flova-07.mp4",
+        "ratio": "16:9",
+        "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 137.83,
+        "whiteboxDuration": 137.83,
+        "coverage": "full",
+        "segmentCount": 14,
+        "shotCount": 83,
+        "fps": 24,
+        "tracks": {
+          "compare": "longform/wb-flova-05/full_compare.mp4",
+          "whitebox": "longform/wb-flova-05/full_L2.mp4",
+          "original": "longform/wb-flova-05/full_original.mp4",
+          "sheet": "longform/wb-flova-05/full_contact_sheet.jpg"
+        },
+        "manifest": "longform/wb-flova-05/longform.json",
+        "fullDialogue": "longform/wb-flova-05/dialogue.md",
+        "fullPrompts": "longform/wb-flova-05/prompts.jsonl",
+        "stats": {
+          "turns": 22,
+          "prompts": 11,
+          "conversationComplete": true,
+          "frames": 3308,
+          "resolution": "2560x1440"
+        },
+        "dialogueTurns": 22,
+        "promptCount": 11
+      }
+    },
+    {
+      "id": "wb-flova-06",
+      "pack": "3d-long-video",
+      "name": "wb-flova-06",
+      "path": "skills/3d-long-video/wb-flova-06",
+      "description": "Flova · 汶川记忆 全片连续白模轨迹与创作文本（全片 178.00s / 4,272 帧 / 18 段无缝拼接 / 84 镜，完整对话 38 轮，提示词 42 条）：全片 100% 转化为 Blender 5.2.2 L2 白模轨迹，支持并排对比、纯白模、完整原片与 18 段代码/分镜逐段跳转。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 汶川记忆（全片白模）",
+      "blurb": "全片 178.00s 连续 L2 白模 · 18 段 4,272 帧 · 84 镜 · 38 轮对话 · 42 提示词：全片 178.00 秒（4,272 帧，18 段无缝拼接，共 84 镜）L2 连续白模轨迹重建：《汶川记忆》。",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-06.jpg",
+        "thumb": "thumbs/wb-flova-06.webp",
+        "video": "previews/wb-flova-06.mp4",
+        "ratio": "16:9",
+        "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 178.0,
+        "whiteboxDuration": 178.0,
+        "coverage": "full",
+        "segmentCount": 18,
+        "shotCount": 84,
+        "fps": 24,
+        "tracks": {
+          "compare": "longform/wb-flova-05/full_compare.mp4",
+          "whitebox": "longform/wb-flova-05/full_L2.mp4",
+          "original": "longform/wb-flova-05/full_original.mp4",
+          "sheet": "longform/wb-flova-05/full_contact_sheet.jpg"
+        },
+        "manifest": "longform/wb-flova-05/longform.json",
+        "fullDialogue": "longform/wb-flova-05/dialogue.md",
+        "fullPrompts": "longform/wb-flova-05/prompts.jsonl",
+        "stats": {
+          "turns": 38,
+          "prompts": 42,
+          "conversationComplete": true,
+          "frames": 4272,
+          "resolution": "2560x1440"
+        },
+        "dialogueTurns": 38,
+        "promptCount": 42
+      }
+    },
+    {
+      "id": "wb-flova-05",
+      "pack": "3d-long-video",
+      "name": "wb-flova-05",
+      "path": "skills/3d-long-video/wb-flova-05",
+      "description": "Flova · 这里有只妖大王 全片连续白模轨迹与创作文本（全片 187.83s / 4,508 帧 / 19 段无缝拼接 / 100 镜，完整对话 20 轮，提示词 12 条）：全片 100% 转化为 Blender 5.2.2 L2 白模轨迹，支持并排对比、纯白模、完整原片与 19 段代码/分镜逐段跳转。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 这里有只妖大王（全片白模）",
+      "blurb": "全片 187.83s 连续 L2 白模 · 19 段 4,508 帧 · 100 镜 · 20 轮对话 · 12 提示词：全片 187.83 秒（4,508 帧，19 段无缝拼接，共 100 镜）L2 连续白模轨迹重建：《这里有只妖大王》。",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-05.jpg",
+        "thumb": "thumbs/wb-flova-05.webp",
+        "video": "previews/wb-flova-05.mp4",
+        "ratio": "16:9",
+        "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 187.83,
+        "whiteboxDuration": 187.83,
+        "coverage": "full",
+        "segmentCount": 19,
+        "shotCount": 100,
+        "fps": 24,
+        "tracks": {
+          "compare": "longform/wb-flova-05/full_compare.mp4",
+          "whitebox": "longform/wb-flova-05/full_L2.mp4",
+          "original": "longform/wb-flova-05/full_original.mp4",
+          "sheet": "longform/wb-flova-05/full_contact_sheet.jpg"
+        },
+        "manifest": "longform/wb-flova-05/longform.json",
+        "fullDialogue": "longform/wb-flova-05/dialogue.md",
+        "fullPrompts": "longform/wb-flova-05/prompts.jsonl",
+        "stats": {
+          "turns": 20,
+          "prompts": 12,
+          "conversationComplete": true,
+          "frames": 4508,
+          "resolution": "1280x720"
+        },
+        "dialogueTurns": 20,
+        "promptCount": 12
       }
     },
     {
@@ -529,225 +748,6 @@
         },
         "dialogueTurns": 10,
         "promptCount": 60
-      }
-    },
-    {
-      "id": "wb-flova-05",
-      "pack": "3d-long-video",
-      "name": "wb-flova-05",
-      "path": "skills/3d-long-video/wb-flova-05",
-      "description": "Flova · 这里有只妖大王 白模轨迹与创作文本（原片 187.848s，对话 20 轮，提示词 12 条）：中式志怪题材的写实奇幻动画。石殿里冷蓝的天光和橘红的火光交错，湿石板泛着亮斑，兽毛边缘透出一圈细光。通身金橙色的小猴身形浑圆，与身旁两头敦实高大的兽妖、殿上威严的野猪妖和一名青衣长耳男子形成鲜明对照。",
-      "files": 5,
-      "installable": true,
-      "dataset": "flova-whitebox-l2",
-      "title": "Flova · 这里有只妖大王 白模轨迹与创作文本",
-      "blurb": "Flova 187.848s 长片 · 20 轮对话 · 12 提示词 · 6 镜 L2 白模：中式志怪题材的写实奇幻动画。石殿里冷蓝的天光和橘红的火光交错，湿石板泛着亮斑，兽毛边缘透出一圈细光。通身金橙色的小猴身形浑圆，与身旁两头敦实高大的兽妖、殿上威严的野猪妖和一…",
-      "labels": {
-        "use": [
-          "叙事短片",
-          "短剧"
-        ],
-        "craft": [
-          "导演规划",
-          "镜头规划",
-          "运镜",
-          "一致性"
-        ],
-        "look": [
-          "3D",
-          "写实电影"
-        ],
-        "pipe": [
-          "视频参考",
-          "多参考"
-        ],
-        "stage": [
-          "director",
-          "shots",
-          "camera",
-          "generate"
-        ]
-      },
-      "level": "进阶",
-      "preview": {
-        "image": "previews/wb-flova-05.jpg",
-        "thumb": "thumbs/wb-flova-05.webp",
-        "video": "previews/wb-flova-05.mp4",
-        "ratio": "16:9",
-        "generated": true
-      },
-      "longform": {
-        "sourceType": "flova",
-        "fullDuration": 187.85,
-        "whiteboxDuration": 10.0,
-        "coverage": "excerpt",
-        "segmentCount": 1,
-        "shotCount": 6,
-        "fps": 24,
-        "tracks": {
-          "compare": "previews/wb-flova-05.mp4",
-          "whitebox": "longform/wb-flova-05/excerpt_L2.mp4",
-          "original": "longform/wb-flova-05/full_original.mp4",
-          "sheet": "previews/wb-flova-05.jpg"
-        },
-        "manifest": "longform/wb-flova-05/longform.json",
-        "fullDialogue": "longform/wb-flova-05/dialogue.md",
-        "fullPrompts": "longform/wb-flova-05/prompts.jsonl",
-        "stats": {
-          "turns": 20,
-          "prompts": 12,
-          "conversationComplete": true,
-          "frames": 240,
-          "resolution": "1280x720"
-        },
-        "dialogueTurns": 20,
-        "promptCount": 12
-      }
-    },
-    {
-      "id": "wb-flova-06",
-      "pack": "3d-long-video",
-      "name": "wb-flova-06",
-      "path": "skills/3d-long-video/wb-flova-06",
-      "description": "Flova · 汶川记忆 白模轨迹与创作文本（原片 178.005s，对话 38 轮，提示词 42 条）：写实的灾区救援场景，画面上下留有黑边。山谷间的公路断裂，灰褐色的山土和成片的混凝土残骸挤在路旁。一队身穿深绿迷彩服的军人穿行其间，天光透过灰黄的尘雾，远山和楼房的轮廓模糊，近处碎石棱角分明。",
-      "files": 5,
-      "installable": true,
-      "dataset": "flova-whitebox-l2",
-      "title": "Flova · 汶川记忆 白模轨迹与创作文本",
-      "blurb": "Flova 178.005s 长片 · 38 轮对话 · 42 提示词 · 2 镜 L2 白模：写实的灾区救援场景，画面上下留有黑边。山谷间的公路断裂，灰褐色的山土和成片的混凝土残骸挤在路旁。一队身穿深绿迷彩服的军人穿行其间，天光透过灰黄的尘雾，远山和楼房的轮廓模糊，…",
-      "labels": {
-        "use": [
-          "叙事短片",
-          "短剧"
-        ],
-        "craft": [
-          "导演规划",
-          "镜头规划",
-          "运镜",
-          "一致性"
-        ],
-        "look": [
-          "3D",
-          "写实电影"
-        ],
-        "pipe": [
-          "视频参考",
-          "多参考"
-        ],
-        "stage": [
-          "director",
-          "shots",
-          "camera",
-          "generate"
-        ]
-      },
-      "level": "进阶",
-      "preview": {
-        "image": "previews/wb-flova-06.jpg",
-        "thumb": "thumbs/wb-flova-06.webp",
-        "video": "previews/wb-flova-06.mp4",
-        "ratio": "16:9",
-        "generated": true
-      },
-      "longform": {
-        "sourceType": "flova",
-        "fullDuration": 178.0,
-        "whiteboxDuration": 10.0,
-        "coverage": "excerpt",
-        "segmentCount": 1,
-        "shotCount": 2,
-        "fps": 24,
-        "tracks": {
-          "compare": "previews/wb-flova-06.mp4",
-          "whitebox": "longform/wb-flova-06/excerpt_L2.mp4",
-          "original": "longform/wb-flova-06/full_original.mp4",
-          "sheet": "previews/wb-flova-06.jpg"
-        },
-        "manifest": "longform/wb-flova-06/longform.json",
-        "fullDialogue": "longform/wb-flova-06/dialogue.md",
-        "fullPrompts": "longform/wb-flova-06/prompts.jsonl",
-        "stats": {
-          "turns": 38,
-          "prompts": 42,
-          "conversationComplete": true,
-          "frames": 240,
-          "resolution": "2560x1440"
-        },
-        "dialogueTurns": 38,
-        "promptCount": 42
-      }
-    },
-    {
-      "id": "wb-flova-07",
-      "pack": "3d-long-video",
-      "name": "wb-flova-07",
-      "path": "skills/3d-long-video/wb-flova-07",
-      "description": "Flova · Gift of the Embers 白模轨迹与创作文本（原片 137.857s，对话 22 轮，提示词 11 条）：写实奇幻冒险短片。室内的琥珀色灯光映着黄铜唱机和蓝黑色唱片，室外则是两堵高耸石墙夹出的幽暗通道。冷白天光照亮悬空的深色棱体，墙下有一名褐发男子、一名黑发女子和一名身材高大的深肤色男子。",
-      "files": 5,
-      "installable": true,
-      "dataset": "flova-whitebox-l2",
-      "title": "Flova · Gift of the Embers 白模轨迹与创作文本",
-      "blurb": "Flova 137.857s 长片 · 22 轮对话 · 11 提示词 · 6 镜 L2 白模：写实奇幻冒险短片。室内的琥珀色灯光映着黄铜唱机和蓝黑色唱片，室外则是两堵高耸石墙夹出的幽暗通道。冷白天光照亮悬空的深色棱体，墙下有一名褐发男子、一名黑发女子和一名身材高大的…",
-      "labels": {
-        "use": [
-          "叙事短片",
-          "短剧"
-        ],
-        "craft": [
-          "导演规划",
-          "镜头规划",
-          "运镜",
-          "一致性"
-        ],
-        "look": [
-          "3D",
-          "写实电影"
-        ],
-        "pipe": [
-          "视频参考",
-          "多参考"
-        ],
-        "stage": [
-          "director",
-          "shots",
-          "camera",
-          "generate"
-        ]
-      },
-      "level": "进阶",
-      "preview": {
-        "image": "previews/wb-flova-07.jpg",
-        "thumb": "thumbs/wb-flova-07.webp",
-        "video": "previews/wb-flova-07.mp4",
-        "ratio": "16:9",
-        "generated": true
-      },
-      "longform": {
-        "sourceType": "flova",
-        "fullDuration": 137.86,
-        "whiteboxDuration": 10.0,
-        "coverage": "excerpt",
-        "segmentCount": 1,
-        "shotCount": 6,
-        "fps": 24,
-        "tracks": {
-          "compare": "previews/wb-flova-07.mp4",
-          "whitebox": "longform/wb-flova-07/excerpt_L2.mp4",
-          "original": "longform/wb-flova-07/full_original.mp4",
-          "sheet": "previews/wb-flova-07.jpg"
-        },
-        "manifest": "longform/wb-flova-07/longform.json",
-        "fullDialogue": "longform/wb-flova-07/dialogue.md",
-        "fullPrompts": "longform/wb-flova-07/prompts.jsonl",
-        "stats": {
-          "turns": 22,
-          "prompts": 11,
-          "conversationComplete": true,
-          "frames": 240,
-          "resolution": "2560x1440"
-        },
-        "dialogueTurns": 22,
-        "promptCount": 11
       }
     },
     {
