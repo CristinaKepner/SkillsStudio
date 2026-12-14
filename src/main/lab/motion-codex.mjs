@@ -1,12 +1,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { runtimeRoot } from './motion-runtime.mjs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { withMotionProvider } from './motion-proxy.mjs';
 
 const exec = promisify(execFile);
-const install = fileURLToPath(new URL('../../../runtime/remotion/author/node_modules/@openai/', import.meta.url));
+const install = path.join(runtimeRoot, 'author/node_modules/@openai');
 const windows = process.platform === 'win32';
 const uuid = /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
 
