@@ -1127,3 +1127,13 @@
 }
 .stage-tool-rail > button.stage-tool-more { color: var(--text-3); }
 .stage-mode-toggle[hidden] { display: none; }
+
+/* A freshly built scene is placed piece by piece; this names the piece landing now. */
+.stage-reveal-caption {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 6;
+  max-width: min(70%, 520px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 6px 14px; border-radius: 999px; pointer-events: none;
+  background: rgba(14, 16, 19, .72); color: #f3f1ec; font-size: 13px; line-height: 18px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .28); backdrop-filter: blur(6px);
+}
+.stage-reveal-caption[hidden] { display: none; }

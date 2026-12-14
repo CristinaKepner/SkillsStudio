@@ -926,22 +926,7 @@ function registerIpc() {
   // 3D long-form text data (full dialogue, full prompt corpus, segment manifests, per-segment
   // solution.py). Bundled copy, else the preview cache, else fetched once from the preview address.
   // null when the file is not published, so the view can fall back to the bundled excerpts.
-  handle('lib:readLongform', async (rel) => {
-    rel = String(rel || '');
-    if (!isLongformText(rel)) throw new Error('bad path');
-    const bundled = within(RESOURCES, path.join(RESOURCES, rel));
-    const cacheRoot = path.join(app.getPath('userData'), 'preview-cache');
-    const cached = within(cacheRoot, path.join(cacheRoot, rel));
-    if (!bundled || !cached) throw new Error('bad path');
-    let file = fs.existsSync(bundled) ? bundled : fs.existsSync(cached) ? cached : null;
-    if (!file) {
-      if (!/^https:\/\//.test(previewBase())) return null;
-      try { await fetchRemote(rel, cached, { maxBytes: MAX_LONGFORM_TEXT }); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
-      file = cached;
-    }
-    if (fs.statSync(file).size > MAX_LONGFORM_TEXT) throw new Error(`${rel} is larger than 12 MB`);
-    return fs.readFileSync(file, 'utf8');
-  });
+  handle('lib:readLongform', (rel) => readLongform(rel));
   handle('lib:files', (rel) => {
     const base = libPath(rel);
     if (!base) throw new Error('bad path');
@@ -1008,6 +993,24 @@ function registerIpc() {
 }
 
 /** Whether full previews can be shown: bundled with a source checkout, or a preview address set. */
+/** A long-form text file (case data) from the app, its cache, or the preview address; null when unpublished. */
+async function readLongform(rel) {
+  rel = String(rel || '');
+  if (!isLongformText(rel)) throw new Error('bad path');
+  const bundled = within(RESOURCES, path.join(RESOURCES, rel));
+  const cacheRoot = path.join(app.getPath('userData'), 'preview-cache');
+  const cached = within(cacheRoot, path.join(cacheRoot, rel));
+  if (!bundled || !cached) throw new Error('bad path');
+  let file = fs.existsSync(bundled) ? bundled : fs.existsSync(cached) ? cached : null;
+  if (!file) {
+    if (!/^https:\/\//.test(previewBase())) return null;
+    try { await fetchRemote(rel, cached, { maxBytes: MAX_LONGFORM_TEXT }); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
+    file = cached;
+  }
+  if (fs.statSync(file).size > MAX_LONGFORM_TEXT) throw new Error(`${rel} is larger than 12 MB`);
+  return fs.readFileSync(file, 'utf8');
+}
+
 function previewSource() {
   if (fs.existsSync(path.join(RESOURCES, 'previews'))) return 'bundled';
   return /^https:\/\//.test(String(settings.get('previewBaseURL') || defaults().previewURL || '')) ? 'remote' : '';
@@ -1095,10 +1098,10 @@ app.whenReady().then(() => {
   registerProtocol();
   updater = createUpdater({ settings, defaults, emit, win: () => win, busy: () => jobs.size > 0 || !!scoutRun || !!lab?.busy() });
   registerIpc();
-  ensureDirectorX = createDirectorXRuntime(settings, { window: () => win, onReturn: projectId => emit({type:'directorx:returned', projectId}) });
+  ensureDirectorX = createDirectorXRuntime(settings, { window: () => win, onReturn: projectId => emit({type:'directorx:returned', projectId}), onShow: projectId => emit({type:'directorx:show', projectId}) });
   handle('lab:openDirectorX', async id => { await ensureDirectorX(id, {focus:true}); return {open:true}; });
   lab = registerLab({
-    ensureDirectorX, previewFile,
+    ensureDirectorX, previewFile, readLongform,
     handle: (name, fn) => { labApi[name] = fn; handle(name, fn); }, settings, net, emit, client, tools, dialog, shell, resources: RESOURCES, version: app.getVersion(),
     win: () => win,
     candStore: () => store,

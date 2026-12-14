@@ -3,7 +3,7 @@ import { z } from "zod";
 const id = z.string().min(1).max(128);
 export const StageViewTarget = z.strictObject({ projectId: z.uuid(), branchId: z.uuid(), nodeId: z.uuid(), sceneId: id });
 export const StageViewAction = z.discriminatedUnion("action", [
-  z.strictObject({ action:z.enum(["open","status","play","pause","stop_recording","handheld_start","handheld_stop","handheld_review","handheld_draft"]) }),
+  z.strictObject({ action:z.enum(["open","status","play","pause","reveal","stop_recording","handheld_start","handheld_stop","handheld_review","handheld_draft"]) }),
   z.strictObject({ action:z.literal("history"), direction:z.enum(["undo","redo"]), expectedHead:z.uuid() }),
   z.strictObject({ action: z.literal("seek"), timeUs: z.int().min(0).max(86400000000) }),
   z.strictObject({ action: z.literal("view"), mode: z.enum(["free", "film", "top"]) }),

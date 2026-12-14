@@ -120,7 +120,11 @@
     L.selectProject(S, p.id);
     L.projectState(p.id).chatOpen = true;
     await L.renderLab(S);
-    if (p.kickoff) L.sendChat(S, p.id, p.kickoff, undefined, p.kickoffShown);
+    // A replicated case is imported, analysed and built on the stage right away (no model call);
+    // the Director takes over from the built scene. If that fails, the Director builds it itself.
+    if (p.three?.mode === 'replicate' && p.three.reference) {
+      if (await L.build3d(S, p.id, p.kickoffShown)) return;
+    } else if (p.kickoff) L.sendChat(S, p.id, p.kickoff, undefined, p.kickoffShown);
   }
   function cta(S, label, tip, run) {
     const { h, guard } = S;
@@ -280,7 +284,7 @@
         swap(h('i', { class: 'n pin' }, svg('pin', 13)), clip(overview, 10), plain(overview), form.sceneTo, (v) => { form.sceneTo = v; }, tr('场景', 'Place'))),
       swatches(S, form),
       h('div', { class: 'grow' }),
-      cta(S, tr('搭出来', 'Build it'), tr('导演把白模重建成可编辑的 3D 场景并查穿模 · 不生成视频', 'The Director rebuilds an editable 3D stage · no video'), () => create(S, {
+      cta(S, tr('搭出来', 'Build it'), tr('导入白模、切镜头、认人物，把第 1 段在导演台里一件件摆出来 · 不生成视频', 'Import, cut and cast, then build segment 1 piece by piece on the stage · no video'), () => create(S, {
         mode: 'replicate', caseId: s.id, story: form.story, style: form.style, duration: Math.ceil(total),
         roles: shown.map((x, i) => ({ from: plain(x.anchor) + '：' + plain(x.appearance).slice(0, 60), to: form.roles[i] || '' })).filter((r) => r.to),
         scene: { from: clip(overview, 60), to: form.sceneTo },

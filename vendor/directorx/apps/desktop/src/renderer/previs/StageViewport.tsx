@@ -87,6 +87,8 @@ interface Props {
   onTerrainDiameter?(diameter: number): void;
   onExitTerrain?(): void;
   suspended?: boolean;
+  /** Changes when a freshly built scene should be placed piece by piece in front of the person. */
+  revealToken?: number;
   meshes?: ReadonlyMap<string, StageMeshData>;
   language: string;
   scene: SceneDocument;
@@ -146,6 +148,9 @@ interface Props {
 
 interface Runtime {
   cameraFocus?:CameraFocus;
+  revealToken?: number;
+  revealSceneId?: string;
+  revealKnown?: Set<string>;
   renderer: THREE.WebGLRenderer;
   projection: ProgramProjection;
   helpers: THREE.Scene;
@@ -203,6 +208,24 @@ const poseOf = (r: Runtime): ViewPose => ({
   near: r.camera.near,
   far: r.camera.far,
 });
+/** Ground, terrain and floor slabs: what the scene stands on rather than what it shows. */
+function isFloor(scene: SceneDocument, object: SceneDocument["objects"][number]): boolean {
+  const [x, y, z] = object.size ?? [0, 0, 0];
+  return object.kind === "ground" || terrainObjectKind(scene, object) === "terrain"
+    || (object.kind === "box" && !object.assetId && Math.abs(y) < 0.3 && Math.max(Math.abs(x), Math.abs(z)) > 8);
+}
+/** Ground and set first, then furniture and props, then the cast; bigger pieces before smaller. */
+function revealOrder(scene: SceneDocument, ids: readonly string[]): string[] {
+  const byId = new Map(scene.objects.map(object => [object.id, object]));
+  const rank = (id: string) => {
+    const object = byId.get(id);
+    if (!object) return 9;
+    if (isFloor(scene, object)) return 0;
+    return object.kind === "character" ? 3 : object.assetId ? 2 : 1;
+  };
+  const volume = (id: string) => { const size = byId.get(id)?.size; return size ? Math.abs(size[0] * size[1] * size[2]) : 0; };
+  return ids.filter(id => byId.get(id)?.kind !== "group").sort((a, b) => rank(a) - rank(b) || volume(b) - volume(a));
+}
 function setPose(r: Runtime, p: ViewPose) {
   // Consume queued damping before assigning the validated pose; intermediate poses are never rendered.
   const damping = r.controls.enableDamping;
@@ -284,6 +307,12 @@ export function StageViewport(props: Props) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     host.current.append(renderer.domElement);
+    const revealCaption = document.createElement("div");
+    revealCaption.className = "stage-reveal-caption";
+    revealCaption.setAttribute("role", "status");
+    revealCaption.dataset.testid = "stage-reveal-caption";
+    revealCaption.hidden = true;
+    host.current.append(revealCaption);
     renderer.domElement.setAttribute(
       "aria-label",
       "3D stage viewport / 三维片场",
@@ -1130,6 +1159,10 @@ export function StageViewport(props: Props) {
       // Read-only inspection and take samples describe the actual photographed view.
       renderer.domElement.dataset.editorView = JSON.stringify({ ...pose, up: vector(display.up) });
       p.onHandheldFrame?.(p.timeUs, pose, focus);
+      if (p.clean || filming) { if (projection.revealing) projection.finishReveal(); }
+      const placing = p.clean || filming ? null : projection.tickReveal(now);
+      const captionText = placing ? `${p.language === "zh" ? "摆放" : "Placing"} ${placing.name} · ${placing.done}/${placing.total}` : "";
+      if (captionText !== revealCaption.textContent) { revealCaption.textContent = captionText; revealCaption.hidden = !captionText; }
       if (p.clean || p.cameraMode || filming) projection.render(renderer, display, focus);
       else composer.render();
       regionEditing.update();
@@ -1207,6 +1240,7 @@ export function StageViewport(props: Props) {
       disposeTree(r.decorations);
       renderer.dispose();
       renderer.domElement.remove();
+      revealCaption.remove();
       runtime.current = null;
     };
   }, []);
@@ -1314,8 +1348,33 @@ export function StageViewport(props: Props) {
       : evaluateScene(props.scene, props.timeUs, { cameraId: props.cameraMode ? props.selectedCameraId ?? undefined : undefined });
     r.cameraFocus = (props.clean ? (ev as ReturnType<typeof evaluatePreview>).camera
       : ev.cameras.find(c=>c.id===props.selectedCameraId))?.focus;
+    // Pieces new to the scene on screen (the Director placing them, or a whole scene just built)
+    // drop into place one by one. Film view and exports always show the finished frame.
+    const objectIds = props.scene.objects.map(object => object.id);
+    const wholeScene = !!props.revealToken && props.revealToken !== r.revealToken;
+    const fresh = wholeScene ? objectIds
+      : r.revealSceneId === props.scene.sceneId && r.revealKnown ? objectIds.filter(id => !r.revealKnown!.has(id)) : [];
+    r.revealToken = props.revealToken; r.revealSceneId = props.scene.sceneId; r.revealKnown = new Set(objectIds);
+    if (props.clean || props.handheldRig || props.onHandheldFrame) r.projection.finishReveal();
+    else if (fresh.length && fresh.length <= 800) {
+      // Only what is on screen at this moment is placed; an actor of a later shot appears in its shot.
+      const onScreen = new Set(ev.objects.filter(object => object.visible).map(object => object.id));
+      r.projection.revealObjects(revealOrder(props.scene, fresh.filter(id => onScreen.has(id))));
+    }
     r.projection.setMeshes(props.meshes, props.scene);
     r.projection.update(ev, props.clean || props.cameraMode || props.handheldRig || props.onHandheldFrame ? undefined : characterColors(props.scene.objects), props.atmosphereDraft);
+    if (wholeScene && fresh.length && !props.clean && !props.cameraMode && !props.handheldRig && !props.onHandheldFrame) {
+      // Frame the whole new scene so the build happens in view.
+      // People and props, not the floor under them, unless the floor is all there is.
+      const kinds = new Map(props.scene.objects.map(object => [object.id, isFloor(props.scene, object)]));
+      const subjects = fresh.filter(id => !kinds.get(id));
+      const bounds = new THREE.Box3();
+      for (const id of subjects.length ? subjects : fresh) { const instance = r.projection.instances.get(id); if (instance?.visible) bounds.expandByObject(instance); }
+      // At least a few metres around them, so the set they stand in is in view too.
+      if (!bounds.isEmpty()) bounds.union(new THREE.Box3().setFromCenterAndSize(bounds.getCenter(new THREE.Vector3()), new THREE.Vector3(6, 2.5, 6)));
+      const fitted = !bounds.isEmpty() && frameBounds(bounds, poseOf(r), 1.3);
+      if (fitted) { r.whole = null; r.activeRegion = null; setPose(r, fitted); }
+    }
     r.zoom.invalidate();
     r.syncTerrainPreview();
     if (props.handheldRig) {
@@ -1497,6 +1556,7 @@ export function StageViewport(props: Props) {
     props.cameraMode,
     props.choreography,
     props.viewCommand?.id,
+    props.revealToken,
     props.enterToken,
     props.topToken,
     props.playing,

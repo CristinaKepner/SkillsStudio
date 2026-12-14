@@ -30,21 +30,26 @@ export function threeSpec(a = {}) {
   return { mode, story, places, people, setting, style, duration, ratio };
 }
 
-const swaps = (t) => [
+export const swaps = (t) => [
   ...t.roles.map((r) => `${r.from} → ${r.to || '（未定）'}`),
   ...(t.scene?.from || t.scene?.to ? [`场景：${t.scene.from || '原片场景'} → ${t.scene.to || '（未定）'}`] : []),
   ...(t.style ? [`画风：${t.style}`] : []),
 ].join('；');
 const names = (xs) => xs.map((x) => (x.look ? `${x.name}（${x.look}）` : x.name)).join('；');
 
+/** Seconds per segment of a whole-film case (equal segments; the last one takes what is left). */
+export const segmentSeconds = (t) => (t?.full ? Math.max(1, Math.round(t.full.seconds / Math.max(1, t.full.segments))) : null);
+
 /** One paragraph for the Director's project digest (empty for an ordinary experiment). */
 export function threeDigest(p) {
   const t = p?.three;
   if (!t) return '';
   if (t.mode === 'replicate') {
-    const ref = t.reference ? `参考白模视频：实验文件夹 reference/${t.reference}（previs_media_pick 会打开到这个文件夹）。` : '参考白模视频还没准备好，需要时用 previs_media_pick 请用户选文件。';
-    const full = t.full ? `整片白模：${t.full.seconds}s，${t.full.segments} 段，${t.full.shots} 镜。` : '';
-    return `3D 复刻：案例 [${t.case}] ${t.title || ''}。${full}${ref}照原片保留：人物动作和姿态、走位和相对位置、运镜、节奏和切点；只换外观。用户的替换：${swaps(t) || '（还没填，沿用原片）'}。\n`;
+    const ref = t.reference ? `参考白模视频：实验文件夹 reference/${t.reference}；previs_media_pick 选视频时会直接导入宿主准备好的片段（不弹文件框）。` : '参考白模视频还没准备好，需要时用 previs_media_pick 请用户选文件。';
+    const full = t.full ? `整片白模：${t.full.seconds}s，${t.full.segments} 段（每段约 ${segmentSeconds(t)} 秒），${t.full.shots} 镜。` : '';
+    const built = (t.segments || []).length ? `已搭好：${t.segments.map((x) => `第 ${x.segment} 段 → 场次「${x.name}」（${x.shots} 镜、${x.seconds} 秒）`).join('；')}。这些场次由宿主按本地分析自动重建，人物暂按「镜头 n · 角色 m」命名，需要你逐镜检查、按原片修走位和相对位置、合并同一个人。` : '';
+    const how = '自己搭一段的做法：previs_media_pick（kind: video）导入 → previs_reference_analyze（vision:false）→ previs_reference_status 直到 succeeded → 按 previs_reference_skill 只取这一段的镜头写 plan → previs_reference_reconstruct 建新场次 → previs_view_control {action:"scene", to:新场次ID} 切过去给用户看。';
+    return `3D 复刻：案例 [${t.case}] ${t.title || ''}。${full}${ref}${built}${how}照原片保留：人物动作和姿态、走位和相对位置、运镜、节奏和切点；只换外观。用户的替换：${swaps(t) || '（还没填，沿用原片）'}。\n`;
   }
   return `3D 世界：${t.story ? `${t.story}。` : ''}地点（每个地点一个场次）：${names(t.places) || '（还没定，按描述决定）'}；人物（所有地点共用）：${names(t.people) || '（还没加）'}；设定：${t.setting.join('、') || '（无）'}${t.style ? `；画风：${t.style}` : ''}。\n`;
 }
@@ -55,7 +60,7 @@ export function threeKickoff(p) {
   if (!t) return '';
   if (t.mode === 'replicate') {
     const ref = t.reference
-      ? `用 previs_media_pick 导入 reference/${t.reference}（文件框会打开到这个文件夹，请我选它）`
+      ? `用 previs_media_pick（kind: video）导入 reference/${t.reference}（会直接导入这条，不用我选）`
       : `参考视频没准备好${t.referenceError ? `（${t.referenceError}）` : ''}，用 previs_media_pick 请我选一个参考视频`;
     return `在 3D 里复刻「${t.title || t.case}」：先读 previs_reference_skill 和案例技能 [${t.case}] 的分镜与空间锚点，再${ref}，分析后在新场次里重建成可编辑的白模场景${t.full ? `。这是整片（${t.full.seconds} 秒、${t.full.segments} 段、${t.full.shots} 镜）：先只重建第 1 段（约 10 秒），给我看过再继续后面的段` : ''}。动作、走位、运镜、节奏和切点照原片。${swaps(t) ? `角色和场景按我的替换命名：${swaps(t)}。` : ''}重建完用 previs_collision_check 逐镜查穿模，修掉明显的问题，再告诉我每一镜的情况。这一步不生成视频。`;
   }

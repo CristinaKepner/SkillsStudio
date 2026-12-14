@@ -67,6 +67,10 @@ export class ProgramProjection {
     tier: WhiteModelTier; material: THREE.MeshStandardMaterial }>();
   private props = new Map<string, { weatherSurface: boolean; assetId: string; source: PropMesh | StageMeshData; root: THREE.Group; mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshPhysicalMaterial[]> }>();
   private meshes: ReadonlyMap<string, StageMeshData> = new Map();
+  /** Build-in animation: object id → start time (ms). Pieces drop into place one after another. */
+  private reveal = new Map<string, number>();
+  private revealTotal = 0;
+  private revealName = "";
   private geometries = new Map<PropMesh | StageMeshData, { geometry: THREE.BufferGeometry; users: number; paint?: ReturnType<typeof terrainPaintTextures>; maps?: (THREE.DataTexture | null)[] }>();
   constructor() {
     this.scene.add(this.content, this.weather.root);
@@ -165,6 +169,8 @@ export class ProgramProjection {
       root.matrix.fromArray(object.worldMatrix);
       root.matrix.decompose(root.position, root.quaternion, root.scale);
       root.visible = object.visible;
+      if (this.reveal.has(object.id)) root.userData.revealBase = root.matrix.clone();
+      else delete root.userData.revealBase;
       root.updateMatrixWorld(true);
       const material = propGeometry ? undefined : cached?.material ?? new THREE.MeshStandardMaterial({
         color: editorColors?.[object.id] ?? object.color ?? "#d7d6d2",
@@ -271,6 +277,65 @@ export class ProgramProjection {
       this.content.add(root);
     }
     this.scene.updateMatrixWorld(true);
+  }
+  /** Queue pieces to be placed in this order, a beat apart, starting after a short pause. */
+  revealObjects(ids: readonly string[], now = performance.now()): void {
+    if (!ids.length) return;
+    if (!this.reveal.size) this.revealTotal = 0;
+    const gap = Math.max(70, Math.min(380, 5200 / ids.length));
+    const begin = Math.max(now + 200, ...[...this.reveal.values()].map(start => start + gap));
+    ids.forEach((id, index) => this.reveal.set(id, begin + index * gap));
+    this.revealTotal += ids.length;
+  }
+  get revealing(): boolean { return this.reveal.size > 0; }
+  /** Put every queued piece straight into its final place. */
+  finishReveal(): void {
+    for (const id of this.reveal.keys()) {
+      const root = this.instances.get(id), base = root?.userData.revealBase as THREE.Matrix4 | undefined;
+      if (!root || !base) continue;
+      root.matrix.copy(base);
+      root.visible = root.userData.revealVisible ?? root.visible;
+      root.updateMatrixWorld(true);
+    }
+    this.reveal.clear();
+  }
+  /** Advance the build-in animation; returns the piece being placed and the count so far, or null. */
+  tickReveal(now: number): { name: string; done: number; total: number } | null {
+    if (!this.reveal.size) return null;
+    const DURATION = 520, scratch = new THREE.Matrix4(), lift = new THREE.Matrix4();
+    let current: { name: string; start: number } | null = null, pending = 0;
+    for (const [id, start] of this.reveal) {
+      const root = this.instances.get(id);
+      const t = (now - start) / DURATION;
+      if (!root) { if (t >= 1) this.reveal.delete(id); else pending++; continue; }
+      const base = (root.userData.revealBase ??= root.matrix.clone()) as THREE.Matrix4;
+      if (root.userData.revealVisible === undefined) {
+        // Pieces hidden at this moment (an actor of a later shot) are not announced or animated.
+        if (!root.visible) { this.reveal.delete(id); this.revealTotal--; delete root.userData.revealBase; continue; }
+        root.userData.revealVisible = true;
+      }
+      if (t >= 1) {
+        root.matrix.copy(base);
+        root.visible = root.userData.revealVisible;
+        delete root.userData.revealBase; delete root.userData.revealVisible;
+        root.updateMatrixWorld(true);
+        this.reveal.delete(id);
+        continue;
+      }
+      pending++;
+      if (t <= 0) { root.visible = false; continue; }
+      root.visible = root.userData.revealVisible;
+      // Ease out with a slight overshoot, dropping the last 0.8 m onto its mark.
+      const c = 1.4, k = t - 1, grow = Math.max(.001, 1 + (c + 1) * k ** 3 + c * k ** 2);
+      const drop = .8 * (1 - t) ** 3;
+      scratch.copy(base).multiply(lift.makeScale(grow, grow, grow));
+      root.matrix.copy(lift.makeTranslation(0, drop, 0).multiply(scratch));
+      root.updateMatrixWorld(true);
+      if (!current || start > current.start) current = { name: root.name, start };
+    }
+    if (!this.reveal.size) return null;
+    if (current) this.revealName = current.name;
+    return { name: this.revealName, done: this.revealTotal - pending, total: this.revealTotal };
   }
   render(renderer:THREE.WebGLRenderer, camera:THREE.PerspectiveCamera, focus?:CameraFocus) {
     let distance=focus?.distanceM;

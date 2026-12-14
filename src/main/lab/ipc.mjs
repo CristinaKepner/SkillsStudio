@@ -6,8 +6,10 @@ import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter, normalizeShots } from './plan.mjs';
 import { createStageTools } from './directorx-tools.mjs';
 import { run } from '../media/tools.mjs';
-import { threeSpec, threeKickoff, threeKickoffShown, THREE_PACK } from './three.mjs';
+import { threeSpec, threeKickoff, threeKickoffShown, THREE_PACK, swaps, segmentSeconds } from './three.mjs';
 import { checkStage, openBlocks, previewFrame, worldOverview, toolData } from './check3d.mjs';
+import { buildFirstSegment, castFromFrames } from './build3d.mjs';
+import { stageStepLabel, isBuildTool } from './stage-steps.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
 import { produce, estimate } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
@@ -23,7 +25,7 @@ import { AssetStore, asCharacter } from './assets.mjs';
 import { webSearch, searchModels } from '../search.mjs';
 import { traceRecord } from '../trace.mjs';
 import { TraceLog } from './traces.mjs';
-import { listVideos, probe, ratioFor, sample, describe, visionModels, clampSource, isFootageShot, VIDEO_EXT } from './footage.mjs';
+import { listVideos, probe, ratioFor, sample, describe, visionModels, clampSource, isFootageShot, grabFrame, VIDEO_EXT } from './footage.mjs';
 import { registerCut, hearClip, listenModels } from './cut-ipc.mjs';
 import { TIGHTEN } from './speech.mjs';
 
@@ -345,7 +347,7 @@ export function registerLab(svc) {
     } finally { await stage.close().catch(() => {}); }
   });
   // Open the stage on one place: focus the view, then switch its scene.
-  handle('lab:openScene', async (id, sceneId) => {
+  async function openScene(id, sceneId) {
     if (!svc.ensureDirectorX) throw new Error('3D 导演台不可用。');
     await svc.ensureDirectorX(id, { focus: true });
     let stage = createStageTools(svc.ensureDirectorX, id, {});
@@ -368,6 +370,157 @@ export function registerLab(svc) {
       }
       return { open: true };
     } finally { await stage.close().catch(() => {}); }
+  }
+  handle('lab:openScene', (id, sceneId) => openScene(id, sceneId));
+  // Play a built scene through its shot cameras, from the start.
+  handle('lab:playScene', async (id, sceneId) => {
+    await openScene(id, sceneId);
+    const stage = createStageTools(svc.ensureDirectorX, id, {});
+    try {
+      const read = toolData(await stage.callTool('previs_read', {}));
+      const at = { projectId: read.projectId, branchId: read.branchId, nodeId: read.nodeId, sceneId: read.scene.sceneId };
+      for (const control of [{ action: 'view', mode: 'film' }, { action: 'seek', timeUs: 0 }, { action: 'play' }]) {
+        const r = await stage.callTool('previs_view_control', { ...at, control });
+        if (r?.isError) throw new Error('导演台没能播放：' + JSON.stringify(toolData(r)).slice(0, 120));
+      }
+      return { playing: true };
+    } finally { await stage.close().catch(() => {}); }
+  });
+
+  // ---------- 3D: 复刻第 1 段 ----------
+  // Without a model call: import the prepared white-model clip (for a whole film, only its first
+  // segment), analyse it on the stage, build it as a new scene in front of the person and switch
+  // to it. The Director takes over from there. Progress goes out as {stage:'build3d', step}.
+  const building = new Map();
+  const BUILD_STEP = { import: 'import3d', analyze: 'analyze3d', cast: 'cast3d', build: 'build3d', show: 'show3d' };
+  handle('lab:build3d', async (id, { shown, segment: want = 1 } = {}) => {
+    if (!svc.ensureDirectorX) throw new Error('3D 导演台不可用。');
+    if (building.has(id)) throw new Error('正在搭，稍等。');
+    let p = store().get(id);
+    const t = p.three;
+    if (t?.mode !== 'replicate' || !t.reference) throw new Error('这个实验没有准备好的参考片。');
+    const segment = Math.max(1, Math.min(t.full?.segments || 1, Math.trunc(Number(want)) || 1));
+    const ac = new AbortController();
+    building.set(id, ac);
+    if (shown) { p.chat.push({ role: 'user', text: String(shown).slice(0, 200), at: new Date().toISOString() }); store().save(p); }
+    // The same live step rows as a Director turn: 导入参考片 → 分析镜头 → 搭白模 → 切过去.
+    const rows = [];
+    let current = null;
+    const step = (name, extra = {}) => {
+      const key = BUILD_STEP[name];
+      const detail = name === 'analyze' && extra.seconds ? `${extra.seconds} 秒` : name === 'analyze' && Number.isFinite(extra.progress) ? `${Math.round(extra.progress * 100)}%`
+        : name === 'build' && extra.shots ? `${extra.shots} 镜，逐件摆出来` : name === 'cast' ? (extra.error ? `没认出：${extra.error}` : extra.missed ? '没认出人物' : '看每镜谁站在哪') : '';
+      if (current && current !== key) trace(id, rows, current, 'done');
+      current = key;
+      trace(id, rows, key, 'running', detail);
+      ev(id, { stage: 'build3d', status: 'running', step: name, ...extra });
+    };
+    const finish = (status) => { if (current) trace(id, rows, current, status); current = null; return rows.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })); };
+    let stage;
+    try {
+      step('import');
+      // A whole film is built a segment at a time: cut that segment so the analysis covers only it.
+      const dir = path.join(store().dir(id), 'reference');
+      const len = segmentSeconds(t);
+      if (len) {
+        const start = (segment - 1) * len, take = segment === t.full.segments ? t.full.seconds - start : Math.min(len, t.full.seconds - start);
+        if (!(take > 0.5)) throw new Error(`整片只有 ${t.full.segments} 段。`);
+        const seg = `${t.reference.replace(/-full\.mp4$/, '').replace(/\.mp4$/, '')}-seg${String(segment).padStart(2, '0')}.mp4`;
+        const out = path.join(dir, seg);
+        if (!fs.existsSync(out)) await run(await ff(), ['-v', 'error', '-y', '-ss', String(start), '-i', path.join(dir, t.reference), '-t', String(Math.round(take * 100) / 100), '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', out]);
+        p = store().get(id);
+        p.three.nextPick = seg;
+        store().save(p);
+      } else if (segment !== 1) throw new Error('这条案例只有一段。');
+      stage = createStageTools(svc.ensureDirectorX, id, { signal: ac.signal });
+      const clip = path.join(dir, store().get(id).three.nextPick || t.reference);
+      // One frame per shot to a vision model, which says who stands where (white models have no
+      // faces for the stage's own analysis). Without a key or a model the build goes on without it.
+      const cast = async (shots) => {
+        const m = moss();
+        // Reading poses off white models needs a strong vision model; a fast one comes after.
+        const avail = await m.availableModels().catch(() => []);
+        const strong = ['gemini-4-carbon', 'claude-sonnet-5-5', 'gemini-3.8-flash', 'claude-opus-5-5'].filter((x) => !avail.length || avail.includes(x));
+        const models = [...new Set([...strong, ...visionModels(settings, avail)])];
+        // The case's own notes on who is in it (by look and place), so the cast gets real names.
+        const caption = t.full ? `longform/${t.case}/segments/SEG_${String(segment).padStart(2, '0')}/caption_v3.json` : null;
+        let subjects = [];
+        try {
+          const text = caption ? await svc.readLongform?.(caption) : fs.readFileSync(path.join(svc.resources, 'skills', THREE_PACK, t.case, 'caption_v3.json'), 'utf8');
+          subjects = (JSON.parse(text || '{}').audit?.subjects || []).slice(0, 12).map((x) => ({ appearance: String(x.appearance || '').slice(0, 200), anchor: String(x.anchor || '').slice(0, 120) }));
+        } catch { subjects = []; }
+        const f = await ff();
+        const frames = [];
+        for (const [i, shot] of shots.entries()) {
+          const png = path.join(dir, '.frames', `seg${segment}-shot${i + 1}.jpg`);
+          await grabFrame(f, clip, (shot.keyframeUs ?? (shot.startUs + shot.endUs) / 2) / 1e6, png);
+          frames.push(fs.readFileSync(png).toString('base64'));
+        }
+        fs.rmSync(path.join(dir, '.frames'), { recursive: true, force: true });
+        let last;
+        const until = Date.now() + 60_000;
+        for (const model of models.slice(0, 3)) {
+          if (Date.now() > until) break;
+          try {
+            const people = await castFromFrames(async ({ system, user, images }) => (await m.chatJSON({ model, system, user, images, maxTokens: 4000, signal: AbortSignal.any([ac.signal, AbortSignal.timeout(Math.max(5_000, until - Date.now()))]) })).json, frames, { subjects });
+            if (people) return people;
+          } catch (e) { if (ac.signal.aborted) throw e; last = e; }
+        }
+        if (last) throw last;
+        return null;
+      };
+      const built = await buildFirstSegment((name, args) => stage.callTool(name, args), {
+        cast,
+        title: `${String(t.title || t.case).replace(/（全片白模）$/, '')}${t.full ? ` · 第 ${segment} 段` : ''}`,
+        signal: ac.signal,
+        onStep: step,
+        show: async () => {
+          // The Lab opens the stage the usual way, so its layout follows; give it a moment.
+          svc.emit({ type: 'directorx:show', projectId: id });
+          await new Promise((r) => setTimeout(r, 1200));
+        },
+      });
+      await stage.close().catch(() => {});
+      stage = null;
+      step('show', { shots: built.shots });
+      await openScene(id, built.sceneId);
+      p = store().get(id);
+      delete p.three.nextPick;
+      const done = { segment, sceneId: built.sceneId, name: built.name, shots: built.shots, seconds: built.seconds, at: new Date().toISOString() };
+      p.three.segments = [...(p.three.segments || []).filter((x) => x.segment !== segment), done].sort((a, b) => a.segment - b.segment);
+      p.three.built = done;
+      const next = t.full && segment < t.full.segments ? segment + 1 : null;
+      const swapped = (t.roles || []).some((r) => r.to) || t.scene?.to;
+      p.chat.push({
+        role: 'agent', at: new Date().toISOString(), trace: finish('done'),
+        text: `${t.full ? `第 ${segment} 段` : '白模'}搭好了：${built.shots} 镜、${built.seconds} 秒${built.actors ? `、${built.actors} 个人物` : ''}，导演台已经切到新场次「${built.name}」。${built.actors ? '人物位置、运镜和切点照原片摆的。' : '这段没认出人物，先摆了每镜的机位和切点，人物可以让导演补上。'}`,
+        ask: { question: '接下来？', options: [
+          { label: '放一遍看看', why: '按原片的机位和切点播这一段', run: 'play3d', sceneId: built.sceneId },
+          { label: '逐镜查穿模，对照原片修走位', why: '导演用 3D 工具一镜一镜检查，修掉明显的问题' },
+          ...(swapped ? [{ label: '按我的替换给人物和场景改名换样', why: swaps(t) }] : []),
+          ...(next ? [{ label: `接着搭第 ${next} 段`, why: `整片 ${t.full.segments} 段，一段一段来`, run: 'build3d', segment: next }] : []),
+        ] },
+      });
+      store().save(p);
+      ev(id, { stage: 'build3d', status: 'done', ...p.three.built });
+      return p.three.built;
+    } catch (e) {
+      const text = String(e?.message || e).slice(0, 300);
+      const halted = ac.signal.aborted;
+      p = store().get(id);
+      delete p.three?.nextPick;
+      p.chat.push({ role: 'agent', at: new Date().toISOString(), trace: finish('failed'), error: !halted, stopped: halted,
+        text: halted ? '已停止。' : `没搭成：${text}`,
+        ...(halted ? {} : { ask: { question: '换个办法？', options: [
+          { label: '再试一次', why: '重新导入、分析和搭建', run: 'build3d', segment },
+          { label: `让导演一步步搭第 ${segment} 段`, why: '导演用 3D 工具自己导入、分析和重建' }] } }) });
+      store().save(p);
+      ev(id, { stage: 'build3d', status: 'failed', text });
+      throw new Error(text);
+    } finally {
+      building.delete(id);
+      await stage?.close().catch(() => {});
+    }
   });
   handle('lab:checkAccept', (id, issueId, accepted = true) => {
     const p = store().get(id);
@@ -512,7 +665,7 @@ export function registerLab(svc) {
     const ac = startCall(id);
     try { return await plan(id, stage, instruction, [], ac.signal); } finally { endCall(id, ac); }
   }));
-  handle('lab:cancel', (id) => { calls.get(id)?.abort(); return true; });
+  handle('lab:cancel', (id) => { calls.get(id)?.abort(); building.get(id)?.abort(); return true; });
   handle('lab:insights', (id) => insights(store().get(id)));
 
   // ---- cast and continuity ----
@@ -737,6 +890,7 @@ export function registerLab(svc) {
       const w = watchCall((e) => ev(id, e), { kind: 'agent', step: 'think' });
       let turn;
       const stage = svc.ensureDirectorX && createStageTools(svc.ensureDirectorX, id, { signal: ac.signal });
+      let stageRow = null, stageShown = false;
       const stageOpts = {
         stage,
         onModelCall: () => {
@@ -752,7 +906,19 @@ export function registerLab(svc) {
           });
           return result.response === 1;
         },
-        onStage: (sequence, tool, status) => trace(id, tr, `3D #${sequence}`, status, tool),
+        // One row per kind of 3D work, in words ("摆物件 ×3"), not tool ids; reading the tool manual
+        // stays hidden. The stage comes forward the moment the Director starts changing it.
+        onStage: (sequence, tool, status, action) => {
+          if (action && action !== 'call') return;
+          const label = stageStepLabel(tool);
+          if (!label) return;
+          if (status === 'running') {
+            if (isBuildTool(tool) && !stageShown) { stageShown = true; svc.emit({ type: 'directorx:show', projectId: id }); }
+            if (stageRow?.label === label) stageRow.count++;
+            else stageRow = { label, count: 1, key: `3d:${label}#${sequence}` };
+          }
+          if (stageRow?.label === label) trace(id, tr, stageRow.key, status, stageRow.count > 1 ? `×${stageRow.count}` : '');
+        },
       };
       let research = null;
       try {

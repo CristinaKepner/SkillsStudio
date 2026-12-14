@@ -23,6 +23,18 @@ function configure(settings, projectId) {
   const root = app.isPackaged ? path.join(process.resourcesPath, 'directorx') : path.join(app.getAppPath(), 'vendor/directorx/apps/desktop/out');
   return { projectDir, userData, root, runtimeDir:path.join(userData, 'runtime'), mcpPath:path.join(root, 'mcp-server.mjs') };
 }
+/** Clips the Lab prepared for a replicated case (reference/<file>), the one to share next first:
+ *  the segment being built (three.nextPick), then the case's clip (three.reference). */
+function preparedReference(settings, projectId) {
+  try {
+    const store = new LabStore(settings.get('workspace'));
+    const three = store.get(projectId)?.three;
+    return [three?.nextPick, three?.reference]
+      .filter(file => file && path.basename(file) === file)
+      .map(file => path.join(store.dir(projectId), 'reference', file))
+      .filter(full => fs.existsSync(full));
+  } catch { return []; }
+}
 // The Lab director's chat panel (440 px, see .botpanel) stays beside the stage on the right, so the
 // person talks to the same director that plans the film. Narrow windows give the stage the whole width.
 export const STAGE_DOCK = 440;
@@ -36,7 +48,7 @@ function resize({owner, view}) {
   view.setBounds(stageBounds(width, height));
 }
 
-export function createDirectorXRuntime(settings, { window, onReturn }) {
+export function createDirectorXRuntime(settings, { window, onReturn, onShow = () => {} }) {
   const sessions = new Map();
   const owners = new WeakSet();
   let active = null, focusRequest = 0;
@@ -107,6 +119,15 @@ export function createDirectorXRuntime(settings, { window, onReturn }) {
       owner, contents:view.webContents, projectDir, runtimeDir, userData,
       assetCache:path.join(app.getPath('userData'), 'cinemap-cloud-cache'),
       visible:() => active === record,
+      // The Lab renderer opens the stage the usual way (so its layout follows); wait for it.
+      show:async () => {
+        if (active === record) return true;
+        if (record.closing || owner.isDestroyed()) return false;
+        onShow(record.id);
+        for (let i = 0; i < 150 && active !== record && !record.closing; i++) await delay(100);
+        return active === record;
+      },
+      preparedReference:() => preparedReference(settings, id),
       returnToLab:() => { if (active === record) { ++focusRequest; detach(record); } },
       onCoreExit:() => { void close(record); },
     });

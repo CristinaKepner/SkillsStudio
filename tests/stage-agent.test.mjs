@@ -38,7 +38,7 @@ test('the normal director turn can discover, inspect and execute a project tool,
   assert.match(turns[2].messages.at(-1).content,/properties/);
   assert.match(turns.at(-1).messages.at(-1).content,/road-fixture/);
   assert.doesNotMatch(turns.at(-1).messages.at(-1).content,/example-binary/);
-  assert.deepEqual(trace.at(-1),[3,'previs_draw_road','done']);
+  assert.deepEqual(trace.at(-1),[3,'previs_draw_road','done','call']);
 });
 
 test('an ordinary planning turn leaves the 3D service unopened',async()=>{
@@ -104,8 +104,12 @@ test('Lab chat IPC drives cloud asset tools through stdio and persists its trace
   assert.deepEqual(receipt.privateEnv,[]);
   assert.ok(receipt.pid!==process.pid);
   assert.equal(result.chat.at(-1).text,'Placed sample.');
-  assert.equal(result.chat.at(-1).trace.filter(r=>r.step.startsWith('3D #')&&r.status==='done').length,3);
-  assert.ok(events.some(r=>r.detail==='previs_place_cloud_asset'&&r.status==='running'));
+  // The person sees 3D work in words, one row per kind; reading the tool list stays hidden.
+  assert.deepEqual(result.chat.at(-1).trace.filter(r=>r.step.startsWith('3d:')).map(r=>[r.step.replace(/#\d+$/,''),r.status]),
+    [['3d:找布景','done'],['3d:摆布景','done']]);
+  assert.ok(!result.chat.at(-1).trace.some(r=>/previs_|discover/.test(r.step+r.detail)));
+  // Placing something brings the stage forward so the person watches it happen.
+  assert.deepEqual(events.filter(e=>e.type==='directorx:show'),[{type:'directorx:show',projectId:created.id}]);
 });
 
 test('preview and reference images use the host multimodal interface after consent', async()=>{

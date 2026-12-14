@@ -121,6 +121,9 @@ import { ProgramExportPanel, type ProgramExportRange, type ProgramExportFormat, 
 import { SurfaceContactCheck } from "./SurfaceContactCheck";
 import "./stage.css";
 
+/** Scene ids each stage node had or showed in this window; a scene outside it is new (just built). */
+const seenStageScenes = new Map<string, Set<string>>();
+
 type Tab = "objects" | "cameras" | "regions" | "lights" | "environment";
 type Apply = (ops: PrevisOperation[]) => Promise<boolean>;
 const sec = (us: number) => Math.round(us / 1000) / 1000;
@@ -208,6 +211,18 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
   const priorProjection = readyProjection.current?.scope === projectionScope ? readyProjection.current : null;
   const viewportScene = priorProjection?.scene ?? scene;
   const viewportMeshes = priorProjection?.meshes ?? stageMeshes.meshes;
+  // A scene that appears while the stage is open (a reconstruction, a new place) is built in front
+  // of the person: the viewport places its pieces one by one. "reveal" replays it on request.
+  // The editor remounts for each scene, so the scenes already seen are kept per stage node.
+  const fresh = useRef<boolean | null>(null);
+  if (document && viewportScene && fresh.current === null) {
+    let seen = seenStageScenes.get(focus.nodeId);
+    if (!seen) seenStageScenes.set(focus.nodeId, seen = new Set(document.scenes.map(s => s.sceneId)));
+    fresh.current = !seen.has(viewportScene.sceneId);
+    seen.add(viewportScene.sceneId);
+  }
+  const [revealAgain, setRevealAgain] = useState(0);
+  const revealToken = (fresh.current ? 1 : 0) + revealAgain;
   const tutorialScope = useMemo(() => ({ projectId: view.projectId, nodeId: focus.nodeId, sceneId: focus.sceneId }),
     [view.projectId, focus.nodeId, focus.sceneId]);
   const tutorial = useStageTutorial(tutorialScope);
@@ -1334,6 +1349,7 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
         return {candidates:await generateMulticam(storedScene,stageMeshes.meshes,control.cameraIds,language,new AbortController().signal,()=>{})};
       }
       case "pause": setPlaying(false); break;
+      case "reveal": setClean(false); setCameraView(false); setRevealAgain(x => x + 1); break;
       case "play":
         if (!allowed("motion") || dialogue.recording) throw new Error("playback-unavailable");
         if (!playing && !await togglePlayback("source")) throw new Error("playback-unavailable"); break;
@@ -1842,7 +1858,7 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
                 aria-pressed={key.timeUs === timeUs} onClick={() => seekSource(key.timeUs)}>{sec(key.timeUs)} s</button>)}</div>
             </details>}
           </div>}
-          {clean && !replanActive && allowed("export") && <ProgramExportPanel {...exportPanel} onSaveGlb={saveGlb} glbDisabled={meshesPending}
+          {clean && !playing && !replanActive && allowed("export") && <ProgramExportPanel {...exportPanel} onSaveGlb={saveGlb} glbDisabled={meshesPending}
             onFrameRateChange={fps => void changeFrameRate(fps)} />}
           {pathPlanning && <div className="stage-path-help" role="status">
             {tr("单击落点 / 长按左键画线 · 滚轮选时间 · V 或右键导航 · 退出导航后 Esc 结束规划", "Click to place / Hold LMB to draw · Wheel sets time · V or RMB to navigate · Esc finishes the route outside navigation")}
@@ -1922,6 +1938,7 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
             }
             enterToken={enterToken}
             topToken={topToken}
+            revealToken={revealToken}
             terrainFrameToken={terrainFrameToken}
             viewCommand={viewCommand}
             onShortcut={handleShortcut}

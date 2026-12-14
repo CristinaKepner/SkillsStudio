@@ -78,13 +78,13 @@ export async function agentTurn({ client, model, project, catalog, message, pers
     usedStage = true;
     const req = out.stage;
     const label = (req.action === 'call' || req.action === 'describe' ? String(req.name) : String(req.action)).slice(0, 120);
-    onStage?.(calls, label, 'running');
+    onStage?.(calls, label, 'running', req.action);
     let observed;
     try {
       observed = await runStage(req, signal);
-      onStage?.(calls, label, observed.isError ? 'failed' : 'done');
+      onStage?.(calls, label, observed.isError ? 'failed' : 'done', req.action);
     } catch (err) {
-      onStage?.(calls, label, 'failed');
+      onStage?.(calls, label, 'failed', req.action);
       signal?.throwIfAborted();
       observed = { isError: true, message: err.message };
     }

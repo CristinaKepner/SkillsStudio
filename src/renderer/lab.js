@@ -111,6 +111,7 @@
       S.$view.querySelector('[data-testid="lab-directorx"]')?.focus({ preventScroll: true });
   }
 
+  const openedStages = new Set();
   async function openDirector(S, projectId) {
     if (openingDirector) return;
     const app = document.getElementById('app');
@@ -123,6 +124,10 @@
     document.body.append(status);
     try {
       await S.api['lab:openDirectorX'](projectId);
+      // The first time in this window, a replicated case opens on the segment built last.
+      const built = projectState(projectId).project?.three?.built?.sceneId;
+      if (built && !openedStages.has(projectId)) await S.api['lab:openScene'](projectId, built).catch(() => {});
+      openedStages.add(projectId);
       S.$view.querySelectorAll('video, audio').forEach(media => media.pause());
       // The stage leaves the right column to this experiment's director chat: one director for both.
       document.body.classList.add('stage-open');
@@ -153,7 +158,7 @@
 
   window.renderLab = renderLab;
   // lab3d.js (the 3D ways in) uses these.
-  window.labHost = { icon, tr, renderLab: (S, id) => renderLab(S, id), selectProject, projectState, navigationIntent, sendChat: (...a) => sendChat(...a), openDirector: (S, id) => openDirector(S, id) };
+  window.labHost = { icon, tr, renderLab: (S, id) => renderLab(S, id), selectProject, projectState, navigationIntent, sendChat: (...a) => sendChat(...a), build3d: (...a) => build3d(...a), openDirector: (S, id) => openDirector(S, id) };
   async function renderLab(S, id = selectedId) {
     if (!visible(S, id)) return;
     const version = ++renderVersion;
@@ -1080,6 +1085,27 @@
     renderLab(S, id);
   }
 
+  /** A replicated case's segment built on the stage without a model call (lab:build3d), shown as a
+   *  turn: the person's line, then live steps 导入参考片 → 分析镜头 → 搭白模 → 切过去看. */
+  async function build3d(S, id, shown, { segment = 1 } = {}) {
+    const L = projectState(id);
+    const request = Symbol();
+    L.busy.agent = request;
+    L.busySince = Date.now();
+    L.trace = [];
+    L.live = null;
+    L.chatOpen = true;
+    if (L.project && shown) { L.project.chat.push({ role: 'user', text: shown }); renderLab(S, id).catch(() => {}); }
+    let ok = true;
+    try { await S.api['lab:build3d'](id, { shown, segment }); } catch { ok = false; }
+    if (L.busy.agent === request) L.busy.agent = false;
+    renderLab(S, id).catch(() => {});
+    return ok;
+  }
+  const answer = (S, id, o) => (o.run === 'build3d' ? build3d(S, id, o.label, { segment: o.segment })
+    : o.run === 'play3d' ? S.guard(async () => { await openDirector(S, id); await S.api['lab:playScene'](id, o.sceneId); })
+    : sendChat(S, id, o.label, o.label));
+
   /** The next step, judged from the project's state: what the folded bot says, with up to three actions. */
   function guide(S, p) {
     const L = projectState(p.id);
@@ -1090,7 +1116,7 @@
     const stop = { label: tr('停止', 'Stop'), ic: 'stop', fn: () => S.api['lab:cancel'](p.id) };
     if (L.busy.agent || Object.values(L.busy).some(Boolean)) return { say: liveLine(L), typing: !L.live?.chars, mood: 'think', acts: [stop, { label: tr('看过程', 'Details'), ic: 'talk', fn: () => { L.chatOpen = true; L.tab = 'chat'; renderLab(S, p.id); } }] };
     if (L.running) return { say: jobLine(L), mood: 'think', acts: [{ label: tr('停止', 'Stop'), ic: 'stop', fn: () => S.api['lab:stop'](p.id) }, { label: tr('看过程', 'Details'), ic: 'talk', fn: () => { L.chatOpen = true; L.tab = 'chat'; renderLab(S, p.id); } }] };
-    if (isLast && last.ask) return { mood: 'talk', say: last.ask.question, acts: last.ask.options.map((o) => ({ label: o.label, title: o.why, ic: 'check', fn: () => sendChat(S, p.id, o.label, o.label) })) };
+    if (isLast && last.ask) return { mood: 'talk', say: last.ask.question, acts: last.ask.options.map((o) => ({ label: o.label, title: o.why, ic: 'check', fn: () => answer(S, p.id, o) })) };
     if (isLast && last.proposals?.length) return { mood: 'talk', say: last.text, acts: last.proposals.slice(0, 2).map((pr, i) => ({ label: pr.label.length > 12 ? pr.label.slice(0, 12) + '…' : pr.label, title: `${pr.label} · ${est(pr.estimate)}`, ic: pr.what === 'keyframes' ? 'image' : pr.what === 'edit' ? 'edit' : 'play', dark: i === 0, fn: run(pr.what, pr.shots) })) };
     if (!p.ingredients?.length && !p.plan) return { say: tr('挑 1–3 个参考？', 'Pick 1–3 references?'), acts: [{ label: tr('去挑', 'Pick'), ic: 'plus', dark: true, fn: () => openPicker(S, p) }, { label: tr('直接排', 'Just plan'), ic: 'director', fn: () => sendChat(S, p.id, tr('开始规划', 'Start planning')) }] };
     if (!p.plan) return { say: tr('我来排分镜？', 'Shall I plan the shots?'), acts: [{ label: tr('开始', 'Start'), ic: 'director', dark: true, fn: () => sendChat(S, p.id, tr('开始规划', 'Start planning')) }] };
@@ -1162,8 +1188,9 @@
         h('small', { class: x.status === 'running' ? 'ttick' : '', 'data-t0': x.t0 }, x.status === 'running' ? secs(Date.now() - x.t0) : secs((x.t1 || x.t0) - x.t0))))) : h('p', { class: 'muted small' }, tr('准备中…', 'Starting…')));
   }
 
-  const STEP = { read: ['读配方', 'Recipe'], memory: ['我的偏好', 'My taste'], think: ['理解', 'Thinking'], director: ['导演', 'Director'], cast: ['角色', 'Cast'], search: ['联网搜索', 'Web search'], answer: ['回答', 'Answering'], shots: ['分镜', 'Shots'], camera: ['运镜', 'Camera'], lighting: ['光效', 'Light'], sound: ['声音', 'Sound'] };
-  const stepName = (k) => tr(...(STEP[k] || [k, k]));
+  const STEP = { import3d: ['导入参考片', 'Import clip'], analyze3d: ['分析镜头', 'Analyse shots'], cast3d: ['认人物', 'Find cast'], build3d: ['搭白模', 'Build'], show3d: ['切过去看', 'Show'], read: ['读配方', 'Recipe'], memory: ['我的偏好', 'My taste'], think: ['理解', 'Thinking'], director: ['导演', 'Director'], cast: ['角色', 'Cast'], search: ['联网搜索', 'Web search'], answer: ['回答', 'Answering'], shots: ['分镜', 'Shots'], camera: ['运镜', 'Camera'], lighting: ['光效', 'Light'], sound: ['声音', 'Sound'] };
+  // Director 3D steps arrive as "3d:<name>#<n>" (see stage-steps.mjs).
+  const stepName = (k) => (String(k).startsWith('3d:') ? String(k).slice(3).replace(/#\d+$/, '') : tr(...(STEP[k] || [k, k])));
   const secs = (ms) => (ms >= 60000 ? `${Math.floor(ms / 60000)}m${Math.round((ms % 60000) / 1000)}s` : `${Math.max(0, Math.round(ms / 1000))}s`);
 
   /** The director's steps for one turn: done ✓, running (live timer), failed ✕. */
@@ -1218,7 +1245,7 @@
         (m.done || []).map((x) => h('span', { class: 'c ok' }, icon('check', 11), x)),
         (m.learned || []).map((l) => h('span', { class: `c ${l.state === '待定' ? 'maybe' : l.state === '已作废' ? 'gone' : 'keep'}`, title: tr('记进需求账本', 'Kept in the ledger') }, l.state === '待定' ? '?' : l.state === '已作废' ? '✕' : '+', ' ', l.text))) : null,
       planned && p.plan ? planCard(S, p, false) : null,
-      last && m.ask ? h('div', { class: 'askcard' }, h('b', {}, m.ask.question), h('div', { class: 'opts' }, m.ask.options.map((o) => h('button', { class: 'opt', onclick: () => sendChat(S, p.id, o.label, o.label) }, h('b', {}, o.label), o.why ? h('small', {}, o.why) : null)))) : null,
+      last && m.ask ? h('div', { class: 'askcard' }, h('b', {}, m.ask.question), h('div', { class: 'opts' }, m.ask.options.map((o) => h('button', { class: 'opt', onclick: () => answer(S, p.id, o) }, h('b', {}, o.label), o.why ? h('small', {}, o.why) : null)))) : null,
       last && m.proposals?.length ? h('div', { class: 'props' }, m.proposals.slice(0, 3).map((pr, i) => h('button', { class: `chipbtn ${i === 0 ? 'dark' : ''}`, disabled: L.running, title: pr.label, onclick: run(pr.what, pr.shots) },
         icon(pr.what === 'keyframes' ? 'image' : pr.what === 'edit' ? 'edit' : pr.what === 'bgm' ? 'music' : 'play', 14), pr.label, est(pr.estimate) ? h('small', {}, est(pr.estimate)) : null))) : null);
   }
@@ -1344,6 +1371,11 @@
 
   // Live updates from the main process.
   window.labOnEvent = function (S, e) {
+    // The Director needs the person to see the stage (a file to choose, playback, a confirmation).
+    if (e.type === 'directorx:show') {
+      if (!openingDirector) S.guard(() => openDirector(S, e.projectId));
+      return;
+    }
     if (e.type === 'directorx:returned') {
       document.body.classList.remove('stage-open');
       if (openingDirector?.projectId === e.projectId) openingDirector.restoreFocus = true;

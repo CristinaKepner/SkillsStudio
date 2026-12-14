@@ -105,5 +105,5 @@ test('a case with a whole-film white model is replicated from that full clip, se
   assert.ok(fs.existsSync(path.join(workspace, 'lab', p.id, 'reference', 'wb-flova-08-whitebox-full.mp4')));
   assert.match(p.kickoff, /这是整片（120\.67 秒、12 段、71 镜）：先只重建第 1 段/);
   assert.equal(p.kickoffShown, '在 3D 里复刻「重生后我不撩太傅了，他却疯了」，先搭第 1 段');
-  assert.match(threeDigest(p), /整片白模：120\.67s，12 段，71 镜。/);
+  assert.match(threeDigest(p), /整片白模：120\.67s，12 段（每段约 10 秒），71 镜。/);
 });

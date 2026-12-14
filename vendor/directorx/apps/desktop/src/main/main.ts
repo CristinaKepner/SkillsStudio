@@ -64,6 +64,10 @@ export interface EmbeddedStageHost {
   runtimeDir: string;
   assetCache: string;
   visible(): boolean;
+  /** Bring this experiment's stage forward in the Lab; resolves whether it is on screen. */
+  show?(): Promise<boolean>;
+  /** Clips the Lab prepared for a replicated case, the next to share first; each is imported once without a picker. */
+  preparedReference?(): string[];
   returnToLab(): void;
   onCoreExit(): void;
 }
@@ -76,6 +80,14 @@ export function createEditorRuntime(embedded?: EmbeddedStageHost) {
   const studioProject = embedded?.projectDir ?? studioProjectArgument(process.argv);
   const studioReady = studioProject ? join(embedded?.runtimeDir ?? process.env.DX_RUNTIME_DIR!, "studio.ready") : null;
   const visible = () => !embedded || embedded.visible();
+  // A Lab director works while the stage is tucked away. Anything that needs the person to see or
+  // answer something (a picker, playback, a confirmation) first brings this stage forward.
+  const foreground = async () => {
+    if (visible()) return true;
+    if (!embedded?.show) return false;
+    try { return await embedded.show(); } catch { return false; }
+  };
+  const referenceShared = new Set<string>();
   const cleanups: Array<() => void> = [];
   const timelineWindows = new Set<BrowserWindow>();
   let disposed = false;
@@ -205,7 +217,9 @@ export function createEditorRuntime(embedded?: EmbeddedStageHost) {
           const reply = (allow: boolean) => {
             if (core === owner) void call("shape.reply", { id, allow }).catch(() => {});
           };
-          const target = visible() ? win : null, turn = turns.get(prompt.turnId);
+          const turn = turns.get(prompt.turnId);
+          void foreground().then(shown => {
+          const target = shown ? win : null;
           if (!target || target.isDestroyed() || !turn || turn.signal.aborted || project?.projectId !== prompt.projectId) {
             reply(false);
             return;
@@ -223,18 +237,21 @@ export function createEditorRuntime(embedded?: EmbeddedStageHost) {
             defaultId: 0, cancelId: 0, signal,
           }).then(answer => reply(visible() && answer.response === 1 && !signal.aborted && project?.projectId === prompt.projectId),
             () => reply(false)).finally(() => shapePrompts.delete(id));
+          });
           return;
         }
         if (msg.type === "reference:dismiss" && msg.jobId) { visionPrompts.get(msg.jobId)?.abort(); return; }
         if (msg.type === "reference:confirm" && msg.jobId) {
           const {projectId,name,jobId}=msg as unknown as {projectId:string;name:string;jobId:string};
-          const target=visible() ? win : null;
           const reply=(allowed:boolean)=>{ if(core===owner) void call("reference.vision.reply",{jobId,allowed}).catch(()=>{}); };
+          void foreground().then(shown=>{
+          const target=shown ? win : null;
           if(!target || target.isDestroyed() || project?.projectId!==projectId) {reply(false);return;}
           const controller=new AbortController();visionPrompts.set(jobId,controller);
           void dialog.showMessageBox(target,{type:"question",message:settings.language==="zh" ? "将参考片的关键帧发送给 Codex 分析？" : "Send representative frames to Codex for analysis?",
             detail:name,buttons:settings.language==="zh"?["取消","发送关键帧"]:["Cancel","Send frames"],defaultId:0,cancelId:0,signal:controller.signal
           }).then(result=>reply(visible() && result.response===1 && project?.projectId===projectId && !controller.signal.aborted),()=>reply(false)).finally(()=>visionPrompts.delete(jobId));
+          });
           return;
         }
         if (msg.type === "stage:media") {
@@ -242,22 +259,30 @@ export function createEditorRuntime(embedded?: EmbeddedStageHost) {
           const reply = (value: { path?: string; error?: string }) => {
             if (core === owner) void call("stage.media.reply", { id: selection.id, ...value }).catch(() => {});
           };
-          const target = visible() ? win : null;
-          if (!target || target.isDestroyed() || project?.projectId !== selection.projectId) { reply({ error: "desktop-picker-unavailable" }); return; }
+          if (project?.projectId !== selection.projectId) { reply({ error: "media-project-changed" }); return; }
+          // A replicated case's reference clip was chosen when the person picked the case: the
+          // Director's video requests get the Lab's prepared clips first, each once, with no picker.
+          const prepared = selection.kind === "video" ? embedded?.preparedReference?.().find(file => !referenceShared.has(file)) : undefined;
+          if (prepared && existsSync(prepared)) { referenceShared.add(prepared); reply({ path: prepared }); return; }
           // SkillsStudio puts the reference clip of a replicated case next to the stage project.
           const referenceDir = studioProject ? join(dirname(studioProject), "reference") : null;
-          void selectStageMediaFile(target, selection.kind, selection.kind === "video" && referenceDir && existsSync(referenceDir) ? referenceDir : undefined).then(path => {
-            reply(visible() && project?.projectId === selection.projectId ? { path } : { error: "media-project-changed" });
-          }, () => reply({ error: "desktop-picker-unavailable" }));
+          void foreground().then(shown => {
+            const target = shown ? win : null;
+            if (!target || target.isDestroyed() || project?.projectId !== selection.projectId) { reply({ error: "desktop-picker-unavailable" }); return; }
+            return selectStageMediaFile(target, selection.kind, selection.kind === "video" && referenceDir && existsSync(referenceDir) ? referenceDir : undefined).then(path => {
+              reply(project?.projectId === selection.projectId ? { path } : { error: "media-project-changed" });
+            });
+          }).catch(() => reply({ error: "desktop-picker-unavailable" }));
           return;
         }
         if (msg.type === "stage:view") {
           const message = (msg as unknown as {message:import("@dx/contracts").StageViewMessage}).message;
           const reply = (reason:string) => { if(core===owner) void call("stage.view.reply",{id:message.id,reason}).catch(()=>{}); };
           const target = win;
-          const needsForeground = ["play", "handheld_start", "handheld_review", "record_dialogue", "glb", "history"].includes(message.request.control.action);
-          if (!target || target.isDestroyed() || (needsForeground && !visible()) || project?.projectId !== message.request.projectId) { reply("desktop-view-unavailable"); return; }
+          const needsForeground = ["play", "reveal", "handheld_start", "handheld_review", "record_dialogue", "glb", "history"].includes(message.request.control.action);
+          if (!target || target.isDestroyed() || project?.projectId !== message.request.projectId) { reply("desktop-view-unavailable"); return; }
           const forward=async()=> {
+            if (needsForeground && !(await foreground())) { reply("desktop-view-unavailable"); return; }
             try { await call("stage.view.validate", {id:message.id}); }
             catch { reply("desktop-view-expired-or-changed"); return; }
             if((needsForeground && !visible()) || core!==owner || target.isDestroyed() || project?.projectId!==message.request.projectId || Date.now()>message.deadline) { reply("desktop-view-expired"); return; }
@@ -265,8 +290,8 @@ export function createEditorRuntime(embedded?: EmbeddedStageHost) {
           };
           if(message.request.control.action==="record_dialogue" || message.request.control.action==="history") {
             const microphone = message.request.control.action === "record_dialogue";
-            void dialog.showMessageBox(target,{type:"question",message:microphone ? "允许导演使用麦克风为所选对白录音？ / Allow microphone recording for this dialogue?" : (message.request.control.action === "history" && message.request.control.direction === "undo" ? "撤销当前工程的上一步？ / Undo the last project edit?" : "重做当前工程的下一步？ / Redo the next project edit?"),
-              buttons:["取消 / Cancel",microphone ? "录音 / Record" : "确认 / Confirm"],defaultId:0,cancelId:0}).then(r=>r.response===1?forward():reply("user-declined"),()=>reply("confirmation-unavailable"));
+            void foreground().then(shown => !shown ? reply("desktop-view-unavailable") : dialog.showMessageBox(target,{type:"question",message:microphone ? "允许导演使用麦克风为所选对白录音？ / Allow microphone recording for this dialogue?" : (message.request.control.action === "history" && message.request.control.direction === "undo" ? "撤销当前工程的上一步？ / Undo the last project edit?" : "重做当前工程的下一步？ / Redo the next project edit?"),
+              buttons:["取消 / Cancel",microphone ? "录音 / Record" : "确认 / Confirm"],defaultId:0,cancelId:0}).then(r=>r.response===1?forward():reply("user-declined"),()=>reply("confirmation-unavailable")));
           } else void forward();
           return;
         }
