@@ -1,0 +1,115 @@
+/*
+ * Design tokens, v2.
+ *
+ * Dark and light themes are flat `oklch` planes with near-zero chroma. Color appears only as semantic
+ * accents (--pick/--agent/--print/--warn/--danger) and stays quiet; everything else is luminance. Borders are
+ * translucent white (dark) or black (light), never solid grays that read as a stripe.
+ *
+ * Three text tiers carry the interface. Data types are distinguished by labels and
+ * icons, never by hue; chroma is reserved for brand and state (busy, needs attention, failed).
+ */
+:root,
+[data-theme="dark"] {
+  /* Canvas, content surfaces and interactive fills. */
+  --bg: oklch(0.17 0.003 106);
+  --canvas: oklch(0.17 0.003 106);
+  --panel: oklch(0.21 0.003 106);
+  --raised: oklch(0.275 0.004 106);
+  --hover: oklch(0.32 0.004 106);
+  --surface: var(--raised);
+  --surface-hover: var(--hover);
+
+  /* One border tone. The three names stay so existing code keeps working; the values are identical. */
+  --line: oklch(0.985 0.002 106 / 14%);
+  --line-strong: var(--line);
+  --line-hover: var(--line);
+
+  /* Text, three solid tiers — no alpha, so type never lands on a different contrast per backdrop. */
+  --text: oklch(0.96 0.002 106);
+  --text-2: oklch(0.80 0.002 106);
+  --text-3: oklch(0.62 0.002 106);
+
+  /* Brand and semantic accents, including speech delivery marks. */
+  --pick: oklch(0.72 0.13 32);            /* user choice (was #ff6a45) */
+  --on-pick: oklch(0.17 0.02 32);
+  --agent: oklch(0.72 0.13 242);          /* director (was #5aa7ff) */
+  --on-agent: oklch(0.13 0.03 242);
+  --print: oklch(0.74 0.13 155);          /* done (was #36cc8a) */
+  --warn: oklch(0.77 0.13 84);            /* was #f2b544 */
+  --danger: oklch(0.66 0.17 25);          /* was #ff6363 */
+
+  /* Backdrop and grid. */
+  --scrim: oklch(0.10 0.003 106 / 72%);
+  --overlay: oklch(0.15 0.003 106 / 72%);
+  --grid-dot: oklch(0.985 0.002 106 / 7%);
+  --grid-dot-major: oklch(0.985 0.002 106 / 13%);
+
+
+  /* How strongly a wire shows when nothing it touches is selected (r42). */
+  --wire-rest: 0.2;
+  --shadow: 0 12px 32px oklch(0.05 0.002 106 / 28%);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: oklch(0.93 0.004 106);
+  --canvas: oklch(0.92 0.004 106);
+  --panel: oklch(0.97 0.003 106);
+  --raised: oklch(0.94 0.004 106);
+  --hover: oklch(0.90 0.004 106);
+  --surface: var(--raised);
+  --surface-hover: var(--hover);
+  --line: oklch(0.15 0.003 106 / 16%);
+  --line-strong: var(--line);
+  --line-hover: var(--line);
+  --text: oklch(0.18 0.003 106);
+  --text-2: oklch(0.36 0.003 106);
+  --text-3: oklch(0.47 0.003 106);
+  --pick: oklch(0.55 0.16 32);
+  --on-pick: oklch(0.97 0.003 106);
+  --agent: oklch(0.50 0.16 242);
+  --on-agent: oklch(0.97 0.003 106);
+  --print: oklch(0.52 0.15 155);
+  --warn: oklch(0.55 0.15 84);
+  --danger: oklch(0.55 0.18 25);
+  --scrim: oklch(0.85 0.003 106 / 60%);
+  --overlay: oklch(0.15 0.003 106 / 72%);
+  --grid-dot: oklch(0.10 0.002 106 / 8%);
+  --grid-dot-major: oklch(0.10 0.002 106 / 14%);
+
+
+  --wire-rest: 0.3;
+  --shadow: 0 12px 32px oklch(0.5 0.01 106 / 14%);
+  color-scheme: light;
+}
+
+:root {
+  /* Type */
+  --font-ui: "Instrument Sans Variable", "Instrument Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+  /* Shared font-size ramp; component-specific sizes remain in app.css. */
+  --fs-meta: 11px;
+  --fs-body: 13px;
+  --fs-title: 15px;
+
+  /* One radius per job: inline marks, controls, surfaces, composer/modal, circles. */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-cap: 9999px;
+
+  /* Motion (designs/04-motion.pen, M0). */
+  --dur-instant: 80ms;
+  --dur-quick: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0; }
+}

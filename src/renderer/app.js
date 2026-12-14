@@ -1373,6 +1373,7 @@
       markUpdate();
     }
     if (e.type === 'lab' && window.labOnEvent) window.labOnEvent(S, e);
+    if (e.type === 'directorx:returned' && window.labOnEvent) window.labOnEvent(S, e);
     if (e.type === 'persona' && window.personaOnEvent) window.personaOnEvent(e);
     if (e.type === 'tools') {
       const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);

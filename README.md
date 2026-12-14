@@ -13,6 +13,8 @@ Learn techniques from great videos, then combine them into your own film, or cut
 
 ![SkillsLab home: say what to make](docs/img/home-en.png)
 
+Each Lab experiment has an editable 3D stage. Open it from the experiment toolbar, or ask the Lab director to place assets, move cameras or edit its timeline. [3D director and private asset setup](docs/DIRECTORX.md)
+
 ## Five places
 
 | | |

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
 import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter, normalizeShots } from './plan.mjs';
+import { createStageTools } from './directorx-tools.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
 import { produce, estimate } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
@@ -572,52 +573,73 @@ export function registerLab(svc) {
       const canSearch = settings.get('webSearch') !== false;
       const w = watchCall((e) => ev(id, e), { kind: 'agent', step: 'think' });
       let turn;
-      try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, canSearch, signal: ac.signal, onProgress: w.onProgress }); } finally { w.end(); }
-      // The director asked to look something up: search, then let it answer with what came back.
+      const stage = svc.ensureDirectorX && createStageTools(svc.ensureDirectorX, id, { signal: ac.signal });
+      const stageOpts = {
+        stage,
+        onModelCall: () => {
+          const current = s.get(id);
+          current.usage.llmCalls++;
+          s.save(current);
+        },
+        confirmStageImages: async () => {
+          const result = await svc.dialog.showMessageBox(svc.win(), {
+            type: 'question', message: '允许导演在本次对话中查看画面？',
+            detail: '3D 预演或参考片的选定帧将发送给当前对话模型 ' + settings.get('model') + '。',
+            buttons: ['仅使用文字', '发送画面'], defaultId: 0, cancelId: 0, signal: ac.signal,
+          });
+          return result.response === 1;
+        },
+        onStage: (sequence, tool, status) => trace(id, tr, `3D #${sequence}`, status, tool),
+      };
       let research = null;
-      if (turn.search?.length) {
-        trace(id, tr, 'think', 'done', `要查：${turn.search.join('；')}`.slice(0, 80));
-        trace(id, tr, 'search', 'running', turn.search.join('；').slice(0, 60));
-        // On a gateway the main key may not reach a search model: try each search model with a key that has it,
-        // and move on to the next one when a model is refused or its key runs out of balance.
-        const base = String(settings.get('baseURL') || settings.get('mediaBaseURL') || '').replace(/\/+$/, '');
-        const routes = [];
-        if (settings.get('provider') === 'gateway') {
-          for (const m of searchModels(settings)) {
-            const k = await moss().keyFor(m).catch(() => null);
-            if (k) routes.push({ model: m, client: { __provider: 'gateway', __sslabBase: base, __key: k, __fetch: (u, i) => svc.net.fetch(u, i) } });
+      try {
+        try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, canSearch, signal: ac.signal, onProgress: w.onProgress, ...stageOpts }); } finally { w.end(); }
+        // The director asked to look something up: search, then let it answer with what came back.
+        if (turn.search?.length) {
+          trace(id, tr, 'think', 'done', `要查：${turn.search.join('；')}`.slice(0, 80));
+          trace(id, tr, 'search', 'running', turn.search.join('；').slice(0, 60));
+          // On a gateway the main key may not reach a search model: try each search model with a key that has it,
+          // and move on to the next one when a model is refused or its key runs out of balance.
+          const base = String(settings.get('baseURL') || settings.get('mediaBaseURL') || '').replace(/\/+$/, '');
+          const routes = [];
+          if (settings.get('provider') === 'gateway') {
+            for (const m of searchModels(settings)) {
+              const k = await moss().keyFor(m).catch(() => null);
+              if (k) routes.push({ model: m, client: { __provider: 'gateway', __sslabBase: base, __key: k, __fetch: (u, i) => svc.net.fetch(u, i) } });
+            }
           }
-        }
-        if (!routes.length) routes.push({ model: searchModels(settings)[0], client: svc.client() });
-        // One after another: each search holds a reservation on the gateway balance while it runs.
-        research = [];
-        for (const q of turn.search) {
-          trace(id, tr, 'search', 'running', `搜：${q}`.slice(0, 60));
-          let got = null;
-          while (!got) {
-            const r = routes[0];
-            got = await webSearch(r.client, { provider: settings.get('provider'), model: r.model, query: q, signal: ac.signal }).catch((e) => ({ query: q, error: String(e.message).slice(0, 160), status: e.status, summary: '', sources: [] }));
-            if (got.error && [400, 401, 402, 403].includes(got.status) && routes.length > 1 && !ac.signal.aborted) { routes.shift(); got = null; }
+          if (!routes.length) routes.push({ model: searchModels(settings)[0], client: svc.client() });
+          // One after another: each search holds a reservation on the gateway balance while it runs.
+          research = [];
+          for (const q of turn.search) {
+            trace(id, tr, 'search', 'running', `搜：${q}`.slice(0, 60));
+            let got = null;
+            while (!got) {
+              const r = routes[0];
+              got = await webSearch(r.client, { provider: settings.get('provider'), model: r.model, query: q, signal: ac.signal }).catch((e) => ({ query: q, error: String(e.message).slice(0, 160), status: e.status, summary: '', sources: [] }));
+              if (got.error && [400, 401, 402, 403].includes(got.status) && routes.length > 1 && !ac.signal.aborted) { routes.shift(); got = null; }
+            }
+            delete got.status;
+            research.push(got);
           }
-          delete got.status;
-          research.push(got);
+          const got = research.filter((r) => !r.error);
+          trace(id, tr, 'search', got.length ? 'done' : 'failed', got.length ? `${got.length} 次搜索 · ${got.reduce((a, r) => a + r.sources.length, 0)} 个来源` : research[0].error);
+          const fresh = s.get(id);
+          fresh.research = [...(fresh.research || []), ...got.map((r) => ({ ...r, at: new Date().toISOString() }))].slice(-8);
+          s.save(fresh);
+          p = fresh;
+          trace(id, tr, 'answer', 'running');
+          const w2 = watchCall((e) => ev(id, e), { kind: 'agent', step: 'answer' });
+          try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, research, signal: ac.signal, onProgress: w2.onProgress, ...stageOpts }); } finally { w2.end(); }
+          trace(id, tr, 'answer', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : ''].filter(Boolean).join(' · ') || '回答了');
         }
-        const got = research.filter((r) => !r.error);
-        trace(id, tr, 'search', got.length ? 'done' : 'failed', got.length ? `${got.length} 次搜索 · ${got.reduce((a, r) => a + r.sources.length, 0)} 个来源` : research[0].error);
-        const fresh = s.get(id);
-        fresh.research = [...(fresh.research || []), ...got.map((r) => ({ ...r, at: new Date().toISOString() }))].slice(-8);
-        s.save(fresh);
-        p = fresh;
-        trace(id, tr, 'answer', 'running');
-        const w2 = watchCall((e) => ev(id, e), { kind: 'agent', step: 'answer' });
-        try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, research, signal: ac.signal, onProgress: w2.onProgress }); } finally { w2.end(); }
-        trace(id, tr, 'answer', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : ''].filter(Boolean).join(' · ') || '回答了');
+      } finally {
+        await stage?.close();
       }
       if (!research) trace(id, tr, 'think', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : '', turn.ask ? '有一个问题' : ''].filter(Boolean).join(' · ') || '想好了');
       // What the director decided this turn, as it came out of the model (the trace's answer).
       traceRecord({ type: 'decision', reply: turn.reply, ask: turn.ask, edits: turn.edits, proposals: turn.proposals, ledger: turn.ledger, search: turn.search, researched: (research || []).map((r) => r.query) });
       p = s.get(id);
-      p.usage.llmCalls++;
       const ledgerBefore = new Map((p.ledger || []).map((l) => [l.id, `${l.state}|${l.text}`]));
       p.ledger = applyLedger(p.ledger, turn.ledger, p.chat.length);
       const learned = p.ledger.filter((l) => ledgerBefore.get(l.id) !== `${l.state}|${l.text}`).map((l) => ({ text: l.text, state: l.state }));
@@ -626,9 +648,11 @@ export function registerLab(svc) {
       // No plan yet: plan first, so the agent's shot edits have shots to land on. A director
       // re-plan redoes every station, so other re-plans in the same turn are dropped.
       let replans = turn.edits.filter((e) => e.type === 'replan');
-      if (replans.some((r) => r.stage === 'director') || !p.plan) replans = [{ type: 'replan', stage: 'director', instruction: (replans.find((r) => r.stage === 'director') || {}).instruction || '' }];
+      const needsInitialPlan = !p.plan && (!turn.usedStage || turn.edits.some(e => e.type === 'replan' || e.type === 'set_shot') || turn.proposals.length > 0);
+      if (replans.some((r) => r.stage === 'director') || needsInitialPlan) replans = [{ type: 'replan', stage: 'director', instruction: (replans.find((r) => r.stage === 'director') || {}).instruction || '' }];
       const hadPlan = !!p.plan;
-      if (!p.plan && p.brief) {
+      if (needsInitialPlan && p.brief) {
+        s.save(p);
         p = await plan(id, 'director', replans[0].instruction, tr, ac.signal);
         done.push('做好了完整规划');
         replans = [];
@@ -750,7 +774,13 @@ export function registerLab(svc) {
   handle('lab:stop', (id) => { jobs.get(id)?.abort(); return true; });
   handle('lab:running', (id) => jobs.has(id));
   handle('lab:fork', (id, note) => store().fork(id, note || ''));
-  handle('lab:remove', (id) => { store().remove(id); return true; });
+  handle('lab:remove', async (id) => {
+    if (jobs.has(id)) throw new Error('请先停止正在生成的实验。 / Stop the running generation first.');
+    calls.get(id)?.abort();
+    await svc.ensureDirectorX?.closeProject(id);
+    store().remove(id);
+    return true;
+  });
   // An outside agent (the user's own Claude or ChatGPT, through the local agent connection) writes
   // the whole plan itself instead of calling the app's planner.
   handle('lab:applyPlan', (id, plan) => {

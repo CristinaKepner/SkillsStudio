@@ -1,0 +1,23 @@
+.stage-program-export { display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0; font-size: 11px; }
+.stage-program-export > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.stage-program-export > header strong { font-size: 12px; font-weight: 500; }
+.stage-program-export button { border: 1px solid var(--line); border-radius: 5px; padding: 5px 8px; background: var(--raised); color: var(--text); font: inherit; }
+.stage-program-export button:hover:not(:disabled) { background: var(--hover); }
+.stage-program-export button:disabled { opacity: .45; cursor: default; }
+.stage-program-export button:focus-visible, .stage-program-export input:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.stage-program-export-range { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stage-program-export-range > label { display: flex; align-items: center; gap: 5px; min-width: 0; color: var(--text-2); }
+.stage-program-export input { width: 0; min-width: 0; flex: 1; box-sizing: border-box; border: 1px solid var(--line); border-radius: 4px; padding: 6px; font: inherit; font-variant-numeric: tabular-nums; background: var(--bg); color: var(--text); }
+.stage-program-export-summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.stage-program-export .stage-program-export-submit { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 30px; }
+.stage-program-export p { margin: 0; line-height: 1.5; }
+.stage-program-export-help { color: var(--text-3); }
+.stage-program-export-status { color: var(--text-2); }
+.stage-program-export-format, .stage-program-export-actions { display: flex; align-items: center; gap: 8px; }
+.stage-program-export-format select { flex: 1; min-width: 0; padding: 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--text); background: var(--bg); font: inherit; }
+.stage-program-export select:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.stage-program-export-actions progress { flex: 1; width: 0; accent-color: var(--text-2); }
+
+.ref-bundle-export { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.ref-bundle-export p { margin: 0; font-size: 12px; }
+.ref-bundle-export .stage-program-export-actions progress { width: 65px; }

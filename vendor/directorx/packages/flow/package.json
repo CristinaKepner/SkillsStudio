@@ -1,0 +1,16 @@
+{
+  "name": "@dx/flow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The flow engine: resolves node inputs, computes semantic hashes and staleness, plans a scoped run in topological order.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./board": "./src/board.ts",
+    "./unlink": "./src/unlink.ts"
+  },
+  "dependencies": {
+    "@dx/contracts": "0.1.0",
+    "@dx/domain": "0.1.0"
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "source": "Cinemap editor window.__workshop.ground.recipeById",
+  "build": "8cf146fc4a",
+  "recipes": {
+    "drumlins": {
+      "density": 0.55,
+      "variation": 0.6,
+      "_kits": [
+        "erratic_boulder",
+        "proc:tussock"
+      ],
+      "scatter": []
+    },
+    "esker": {
+      "density": 0.5,
+      "variation": 0.6,
+      "_kits": [
+        "spruce_tree",
+        "proc:gravel"
+      ],
+      "scatter": []
+    },
+    "cuesta": {
+      "density": 0.5,
+      "variation": 0.6,
+      "_kits": [
+        "scree_pile",
+        "proc:mtn_ledge",
+        "spruce_tree"
+      ],
+      "scatter": [
+        {
+          "kit": "scree_pile",
+          "layer": "debris"
+        },
+        {
+          "kit": "proc:mtn_ledge",
+          "layer": "debris"
+        }
+      ],
+      "steep": {
+        "proc:mtn_ledge": 70
+      }
+    },
+    "graben": {
+      "density": 0.5,
+      "variation": 0.6,
+      "_kits": [
+        "scree_pile",
+        "proc:mtn_fault_stone",
+        "birch"
+      ],
+      "scatter": [
+        {
+          "kit": "scree_pile",
+          "layer": "debris"
+        }
+      ]
+    },
+    "caldera": {
+      "density": 0.5,
+      "variation": 0.6,
+      "_kits": [
+        "lava_flow_block",
+        "proc:vt_bomb",
+        "fumarole_vent"
+      ],
+      "scatter": [
+        {
+          "kit": "lava_flow_block",
+          "layer": "landmark"
+        }
+      ]
+    },
+    "cinder_cones": {
+      "density": 0.5,
+      "variation": 0.6,
+      "_kits": [
+        "fumarole_vent",
+        "proc:vt_bomb",
+        "wd_lava_hornito"
+      ],
+      "scatter": [
+        {
+          "kit": "fumarole_vent",
+          "layer": "landmark"
+        }
+      ]
+    },
+    "shield_volcano": {
+      "density": 0.5,
+      "variation": 0.6,
+      "_kits": [
+        "lava_tube_mouth",
+        "wd_lava_hornito",
+        "proc:vt_lava_block"
+      ],
+      "scatter": [
+        {
+          "kit": "lava_tube_mouth",
+          "layer": "landmark"
+        }
+      ]
+    },
+    "frost_mounds": {
+      "density": 0.5,
+      "variation": 0.8,
+      "_kits": [],
+      "scatter": []
+    },
+    "buttes": {
+      "density": 0.4,
+      "variation": 0.6,
+      "_kits": [
+        "scree_pile",
+        "hoodoo_rock",
+        "proc:gobi_gravel"
+      ],
+      "scatter": [
+        {
+          "kit": "scree_pile",
+          "layer": "debris"
+        },
+        {
+          "kit": "hoodoo_rock",
+          "layer": "cluster"
+        },
+        {
+          "kit": "proc:gobi_gravel",
+          "layer": "debris"
+        }
+      ]
+    },
+    "snow": {
+      "density": 0.2,
+      "variation": 0.7,
+      "_kits": [
+        "erratic_boulder",
+        "bush"
+      ],
+      "scatter": [
+        {
+          "kit": "erratic_boulder",
+          "layer": "landmark"
+        },
+        {
+          "kit": "bush",
+          "layer": "debris"
+        }
+      ]
+    },
+    "gobi": {
+      "density": 0.35,
+      "variation": 0.8,
+      "_kits": [
+        "proc:ventifact",
+        "proc:gobi_gravel",
+        "proc:camelthorn",
+        "mars_ventifact_rock"
+      ],
+      "scatter": [
+        {
+          "kit": "proc:ventifact",
+          "layer": "cluster"
+        },
+        {
+          "kit": "proc:gobi_gravel",
+          "layer": "debris"
+        },
+        {
+          "kit": "proc:camelthorn",
+          "layer": "cluster"
+        },
+        {
+          "kit": "mars_ventifact_rock",
+          "layer": "landmark"
+        }
+      ]
+    },
+    "tundra": {
+      "density": 0.15,
+      "variation": 0.85,
+      "_kits": [
+        "erratic_boulder",
+        "bush"
+      ],
+      "scatter": [
+        {
+          "kit": "erratic_boulder",
+          "layer": "landmark"
+        },
+        {
+          "kit": "bush",
+          "layer": "debris"
+        }
+      ]
+    },
+    "black_sand": {
+      "density": 0.35,
+      "variation": 0.6,
+      "_kits": [
+        "black_sand_mound",
+        "lava_rock"
+      ],
+      "scatter": [
+        {
+          "kit": "black_sand_mound",
+          "layer": "cluster"
+        },
+        {
+          "kit": "lava_rock",
+          "layer": "cluster"
+        }
+      ]
+    },
+    "beach": {
+      "density": 0.35,
+      "variation": 0.6,
+      "_kits": [
+        "beach_granite_boulders",
+        "proc:marram_tuft"
+      ],
+      "scatter": [
+        {
+          "kit": "beach_granite_boulders",
+          "layer": "landmark"
+        },
+        {
+          "kit": "proc:marram_tuft",
+          "layer": "debris"
+        }
+      ]
+    },
+    "salt_crust": {
+      "density": 0.5,
+      "variation": 0.5,
+      "_kits": [
+        "proc:salt_crystal"
+      ],
+      "scatter": []
+    },
+    "pond": {
+      "density": 0.5,
+      "variation": 0.45,
+      "_kits": [],
+      "scatter": []
+    },
+    "spring": {
+      "density": 0.45,
+      "variation": 0.6,
+      "_kits": [],
+      "scatter": []
+    },
+    "lake": {
+      "density": 0.4,
+      "variation": 0.6,
+      "_kits": [],
+      "scatter": []
+    },
+    "river": {
+      "density": 0.45,
+      "variation": 0.6,
+      "_kits": [
+        "shore_rock_segment"
+      ],
+      "scatter": [
+        {
+          "kit": "shore_rock_segment",
+          "layer": "debris"
+        }
+      ]
+    },
+    "stream": {
+      "density": 0.5,
+      "variation": 0.65,
+      "_kits": [
+        "mossy_spring_rocks"
+      ],
+      "scatter": [
+        {
+          "kit": "mossy_spring_rocks",
+          "layer": "debris"
+        }
+      ]
+    },
+    "lagoon": {
+      "density": 0.45,
+      "variation": 0.6,
+      "_kits": [],
+      "scatter": []
+    },
+    "oasis": {
+      "density": 0.55,
+      "variation": 0.6,
+      "_kits": [
+        "palm",
+        "palm_fan",
+        "proc:tamarisk_mound",
+        "oasis_rock_pool"
+      ],
+      "scatter": [
+        {
+          "kit": "palm",
+          "layer": "cluster"
+        },
+        {
+          "kit": "palm_fan",
+          "layer": "cluster"
+        },
+        {
+          "kit": "proc:tamarisk_mound",
+          "layer": "debris"
+        },
+        {
+          "kit": "oasis_rock_pool",
+          "layer": "landmark"
+        }
+      ]
+    },
+    "crater_lake": {
+      "density": 0.4,
+      "variation": 0.5,
+      "_kits": [],
+      "scatter": []
+    }
+  }
+}

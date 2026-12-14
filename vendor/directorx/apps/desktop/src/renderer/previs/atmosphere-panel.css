@@ -1,0 +1,7 @@
+.stage-atmosphere { border: 0; border-top: 1px solid var(--border, #555); margin: 8px 0 0; padding: 9px 0 0; display: grid; gap: 8px; min-inline-size: 0; }
+.stage-atmosphere summary { cursor: pointer; }
+.stage-atmosphere details[open] > summary { margin-bottom: 8px; }
+.stage-atmosphere-slider { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 2px 6px; margin: 4px 0; }
+.stage-atmosphere-slider output { font-variant-numeric: tabular-nums; }
+.stage-atmosphere-slider input[type=range] { grid-column: 1/-1; width: 100%; margin: 0; }
+.stage-daylight-presets {display:flex;flex-wrap:wrap;gap:4px}

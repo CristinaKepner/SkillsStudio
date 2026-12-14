@@ -1,0 +1,4788 @@
+{
+  "spec": "directorx.nodes",
+  "version": "0.1",
+  "date": "2026-10-12",
+  "sources": [
+    "docs/positioning/_src/07-architecture.html (07.7 node set, 07.14 Engine D)",
+    "packages/contracts/spec/domain.schema.json",
+    "packages/contracts/spec/event-registry.json",
+    "docs/positioning/guides/recipe-spec-draft.md",
+    "designs/05-product-canvas.pen (r9)"
+  ],
+  "families": [
+    {
+      "id": "prim",
+      "name": "Primitives"
+    },
+    {
+      "id": "media",
+      "name": "Media"
+    },
+    {
+      "id": "ctl",
+      "name": "Creative controls"
+    },
+    {
+      "id": "scene",
+      "name": "Scene"
+    },
+    {
+      "id": "story",
+      "name": "Story and time"
+    },
+    {
+      "id": "check",
+      "name": "Checks and decisions"
+    },
+    {
+      "id": "run",
+      "name": "Runs and money"
+    }
+  ],
+  "types": [
+    {
+      "id": "Text",
+      "family": "prim",
+      "what": "UTF-8 text, 1–4096 characters.",
+      "wire": "string",
+      "example": "“Moli jasmine”"
+    },
+    {
+      "id": "Number",
+      "family": "prim",
+      "what": "A real number; the parameter sets its unit and range.",
+      "wire": "number",
+      "example": "0.6"
+    },
+    {
+      "id": "Int",
+      "family": "prim",
+      "what": "A whole number.",
+      "wire": "integer",
+      "example": "3"
+    },
+    {
+      "id": "Bool",
+      "family": "prim",
+      "what": "On or off.",
+      "wire": "boolean",
+      "example": "on"
+    },
+    {
+      "id": "Enum",
+      "family": "prim",
+      "what": "One value from the parameter's list, snake_case on the wire.",
+      "wire": "string",
+      "example": "push_in"
+    },
+    {
+      "id": "Duration",
+      "family": "prim",
+      "what": "Time in integer microseconds; shown in seconds.",
+      "wire": "integer µs",
+      "example": "2 000 000 = 2.0 s",
+      "contract": "…Us fields"
+    },
+    {
+      "id": "Span",
+      "family": "prim",
+      "what": "A stretch of time.",
+      "wire": "{startUs, endUs}",
+      "example": "0.0–4.0 s"
+    },
+    {
+      "id": "Ratio",
+      "family": "prim",
+      "what": "A share or strength from 0 to 1.",
+      "wire": "number 0–1",
+      "example": "0.7"
+    },
+    {
+      "id": "Kelvin",
+      "family": "prim",
+      "what": "Colour temperature.",
+      "wire": "integer 1000–12000",
+      "example": "4300 K"
+    },
+    {
+      "id": "Color",
+      "family": "prim",
+      "what": "An sRGB colour.",
+      "wire": "\"#RRGGBB\"",
+      "example": "#2F6B4F",
+      "contract": "TimelineIR.background"
+    },
+    {
+      "id": "Seed",
+      "family": "prim",
+      "what": "A generation seed; null means random, and the one used is recorded.",
+      "wire": "integer | null",
+      "example": "4412",
+      "contract": "ImageParams.seed"
+    },
+    {
+      "id": "Money",
+      "family": "prim",
+      "what": "An amount in yuan, as integer micros.",
+      "wire": "{currency: \"CNY\", micros}",
+      "example": "¥0.15 = 150 000",
+      "contract": "domain#Money"
+    },
+    {
+      "id": "Rect",
+      "family": "prim",
+      "what": "A box in frame coordinates, 0–1.",
+      "wire": "{x, y, w, h}",
+      "example": "0.12, 0.58, 0.46, 0.18"
+    },
+    {
+      "id": "Predicate",
+      "family": "prim",
+      "what": "A finite condition: operator, field path, value. Never a string to evaluate.",
+      "wire": "{op, path, value}",
+      "example": "lt · label.visible · 0.4"
+    },
+    {
+      "id": "Image",
+      "family": "media",
+      "what": "A still, content-addressed and immutable.",
+      "wire": "{assetHash, w, h, fidelity, grantId}",
+      "example": "tin.webp · 1080×1920",
+      "contract": "AssetImported"
+    },
+    {
+      "id": "Video",
+      "family": "media",
+      "what": "A clip, content-addressed and immutable.",
+      "wire": "{assetHash, w, h, fps, durationUs, hasAudio, fidelity}",
+      "example": "take 2 · 2.0 s",
+      "contract": "Preview"
+    },
+    {
+      "id": "Audio",
+      "family": "media",
+      "what": "A sound file with its measured loudness.",
+      "wire": "{assetHash, durationUs, sampleRate, channels, lufs}",
+      "example": "line.wav · 2.1 s",
+      "contract": "AudioClip"
+    },
+    {
+      "id": "Mask",
+      "family": "media",
+      "what": "A one-channel image aligned to a frame: what matters, where.",
+      "wire": "Image (1 channel)",
+      "example": "the label's outline"
+    },
+    {
+      "id": "VoiceProfile",
+      "family": "media",
+      "what": "A voice that narration may speak in, with the speaker's consent grant.",
+      "wire": "{voiceId, sample: Audio?, language, traits, grantId}",
+      "example": "Wen · zh_CN · warm",
+      "contract": "VoiceParams.voiceId"
+    },
+    {
+      "id": "MusicTrack",
+      "family": "media",
+      "what": "Music with its tempo, key, beats and sections.",
+      "wire": "{audio: Audio, bpm, key, beats: BeatGrid, sections}",
+      "example": "Morning tea · 92 BPM · C major"
+    },
+    {
+      "id": "StyleRef",
+      "family": "ctl",
+      "what": "How the film looks: reference images, words, strength.",
+      "wire": "{images: List<Image>, words, strength, avoid}",
+      "example": "Soft morning film · 0.7"
+    },
+    {
+      "id": "LightRig",
+      "family": "ctl",
+      "what": "The light: key source, colour, direction, fill and softness.",
+      "wire": "{key, kelvin, direction, fill, softness}",
+      "example": "window · 4300 K"
+    },
+    {
+      "id": "Grade",
+      "family": "ctl",
+      "what": "A colour pass: LUT, grain, exposure, contrast, saturation, mix.",
+      "wire": "{lut, grain, exposure, contrast, saturation, mix}",
+      "example": "warm · grain 12%"
+    },
+    {
+      "id": "Look",
+      "family": "ctl",
+      "what": "Style, light and grade together; a locked look carries its lock.",
+      "wire": "{style: StyleRef, light: LightRig, grade: Grade, lockId?}",
+      "example": "Soft morning film · locked",
+      "contract": "LockSet"
+    },
+    {
+      "id": "CameraMove",
+      "family": "ctl",
+      "what": "How the camera moves through a shot.",
+      "wire": "{move, speed, height, target?, lens?: LensSpec}",
+      "example": "push_in · slow · eye",
+      "contract": "VideoParams.camera"
+    },
+    {
+      "id": "LensSpec",
+      "family": "ctl",
+      "what": "Focal length, aperture and focus.",
+      "wire": "{focalMm, aperture, focus, distanceM}",
+      "example": "35 mm · f/2.8"
+    },
+    {
+      "id": "Subject",
+      "family": "scene",
+      "what": "Someone or something that must look the same in every shot.",
+      "wire": "{subjectId, kind, refs: List<Image>, words, lockId?}",
+      "example": "Moli tin · product · locked",
+      "contract": "LockSet.referenceHashes"
+    },
+    {
+      "id": "SceneLayout",
+      "family": "scene",
+      "what": "A massing model: objects as boxes and how they relate.",
+      "wire": "{objects: [{id, label, box, subjectId?}], relations: [{a, rel, b}], ground}",
+      "example": "cup left_of tin · window behind"
+    },
+    {
+      "id": "Location",
+      "family": "scene",
+      "what": "Where and when a scene happens.",
+      "wire": "{words, refs: List<Image>, time, season}",
+      "example": "kitchen counter · morning"
+    },
+    {
+      "id": "SceneProgram",
+      "family": "scene",
+      "what": "A shot written in the scene language: set, cast, marks, light, cameras, cut, exports. An asset, rendered the same on every machine.",
+      "wire": "{assetHash, dsl, durationUs, fps, cameras, exports}",
+      "example": "SC 02 “The pour” · cameras A–C",
+      "contract": "Reel 07.14"
+    },
+    {
+      "id": "Brief",
+      "family": "story",
+      "what": "What the video is for. The contract stores the text; fields are parsed from it.",
+      "wire": "{text, goal, platforms, lengthUs, must, avoid}",
+      "example": "Autumn jasmine launch · 20 s",
+      "contract": "BriefRevised.brief"
+    },
+    {
+      "id": "Beat",
+      "family": "story",
+      "what": "One part of the story: what it does and how long it lasts.",
+      "wire": "{beatId, purpose, startUs, durationUs}",
+      "example": "the first sip · 6.0 s"
+    },
+    {
+      "id": "Line",
+      "family": "story",
+      "what": "Words to be spoken, with the time they may take.",
+      "wire": "{text, speaker, language, targetUs, audio?, words?}",
+      "example": "“Light, floral, and a little sweet.” · 2.1 s"
+    },
+    {
+      "id": "ShotSpec",
+      "family": "story",
+      "what": "One shot to make: its intent, framing, length and camera.",
+      "wire": "{shotId, sceneId, intent, framing, durationUs, camera?, subjects}",
+      "example": "SC 03 · shot 3 · close_up · 2.0 s"
+    },
+    {
+      "id": "ShotList",
+      "family": "story",
+      "what": "The shots of a scene, in order.",
+      "wire": "List<ShotSpec>",
+      "example": "1 → 2 → 3"
+    },
+    {
+      "id": "BeatGrid",
+      "family": "story",
+      "what": "Where the music's beats and bars fall.",
+      "wire": "{bpm, offsetUs, beatsUs, downbeatsUs}",
+      "example": "92 BPM from 0.3 s"
+    },
+    {
+      "id": "Keyframe",
+      "family": "story",
+      "what": "The key still of a shot, with how it was made.",
+      "wire": "{image: Image, shotId, atUs, prompt, seed}",
+      "example": "SC 03 · shot 3 · first frame",
+      "contract": "ImageParams"
+    },
+    {
+      "id": "Take",
+      "family": "story",
+      "what": "One rendered version of a shot; reruns add takes, never overwrite.",
+      "wire": "{video: Video, shotId, take, semanticHash, fingerprint, cost: Money}",
+      "example": "SC 03 · shot 3 · take 2",
+      "contract": "TakesOffered"
+    },
+    {
+      "id": "Timeline",
+      "family": "story",
+      "what": "The cut that preview and export both play.",
+      "wire": "domain#TimelineIR {durationUs, width, height, fps, video, audio, captions}",
+      "example": "SC 03 · 6.0 s · 3 clips",
+      "contract": "domain#TimelineIR"
+    },
+    {
+      "id": "Caption",
+      "family": "story",
+      "what": "Text on screen for a stretch of time.",
+      "wire": "{startUs, endUs, text}",
+      "example": "0:04.2–0:06.0",
+      "contract": "domain#Caption"
+    },
+    {
+      "id": "Options",
+      "family": "check",
+      "what": "A question with 2–4 priced, previewed options.",
+      "wire": "domain#DecisionPoint {axis, questionKey, options, recommendedOptionId, hatches}",
+      "example": "Close-up or Wide · +¥0.15 each",
+      "contract": "DecisionOpened"
+    },
+    {
+      "id": "Decision",
+      "family": "check",
+      "what": "Which option was taken, by whom.",
+      "wire": "{decisionId, optionId, by, grantId?}",
+      "example": "#7 · Close-up · you",
+      "contract": "PickTaken"
+    },
+    {
+      "id": "Finding",
+      "family": "check",
+      "what": "Something a check saw, where and how sure.",
+      "wire": "{assetHash, sceneId, timeUs, confidence, finding}",
+      "example": "label 38% legible at 4.2 s",
+      "contract": "FindingRecorded"
+    },
+    {
+      "id": "CheckResult",
+      "family": "check",
+      "what": "A check's verdict and its findings.",
+      "wire": "{check, verdict, score, findings: List<Finding>}",
+      "example": "Label text · warn · 0.38"
+    },
+    {
+      "id": "RuleSet",
+      "family": "check",
+      "what": "Versioned rules a check enforces.",
+      "wire": "{source, version, rules: [{id, kind, value, severity}]}",
+      "example": "Moli brand kit v3"
+    },
+    {
+      "id": "Fact",
+      "family": "check",
+      "what": "An assertion the video must keep true.",
+      "wire": "{assertion, source}",
+      "example": "the label reads “Moli jasmine”",
+      "contract": "FactConfirmed"
+    },
+    {
+      "id": "PlatformSpec",
+      "family": "check",
+      "what": "Where the video goes and that platform's limits.",
+      "wire": "{platform, aspect, maxUs, minHeight, safeArea: Rect, lufs}",
+      "example": "douyin · 9:16 · ≤ 20 s"
+    },
+    {
+      "id": "Signal",
+      "family": "check",
+      "what": "A control signal with a reason; carries no media.",
+      "wire": "{reason}",
+      "example": "re-frame: label 38% < 40%"
+    },
+    {
+      "id": "Quote",
+      "family": "run",
+      "what": "A priced plan: estimate, maximum, scope, expiry.",
+      "wire": "domain#Quote {estimate, maximum, scope, expiresAt}",
+      "example": "¥0.15 · max ¥0.30",
+      "contract": "domain#Quote"
+    },
+    {
+      "id": "Run",
+      "family": "run",
+      "what": "A job's lifecycle, billing and outputs.",
+      "wire": "domain#Run {state, userReserved, userBilled, providerActual, outputs}",
+      "example": "succeeded · ¥0.15",
+      "contract": "RunSettled"
+    },
+    {
+      "id": "Grant",
+      "family": "run",
+      "what": "A recorded permission: consent, rights, spending.",
+      "wire": "{grantId, purpose, scope, revoked}",
+      "example": "speaker consent · Wen",
+      "contract": "AssetImported.grantId"
+    }
+  ],
+  "conversions": [
+    {
+      "from": "Keyframe",
+      "to": "Image",
+      "how": "its image"
+    },
+    {
+      "from": "Take",
+      "to": "Video",
+      "how": "its video"
+    },
+    {
+      "from": "Video",
+      "to": "Image",
+      "how": "the frame at the input's time (default: first)"
+    },
+    {
+      "from": "MusicTrack",
+      "to": "Audio",
+      "how": "the track"
+    },
+    {
+      "from": "MusicTrack",
+      "to": "BeatGrid",
+      "how": "its beats"
+    },
+    {
+      "from": "Look",
+      "to": "StyleRef · LightRig · Grade",
+      "how": "one part"
+    },
+    {
+      "from": "Subject",
+      "to": "List<Image>",
+      "how": "its references"
+    },
+    {
+      "from": "T",
+      "to": "List<T>",
+      "how": "a list of one; more wires append, in wire order"
+    },
+    {
+      "from": "Line",
+      "to": "Caption",
+      "how": "text and timing, once voiced"
+    },
+    {
+      "from": "CheckResult",
+      "to": "Signal",
+      "how": "on warn or fail"
+    },
+    {
+      "from": "Decision",
+      "to": "Signal",
+      "how": "on pick"
+    }
+  ],
+  "portRules": [
+    {
+      "rule": "One type per port",
+      "text": "Each input and output has exactly one type. Multiplicity: 1 required, ? optional, * any number, + at least one."
+    },
+    {
+      "rule": "One handle on the canvas",
+      "text": "A node shows one input and one output handle. A wire fills the input whose type it matches; if two inputs match, the drop asks. This matches the contract: edges are node to node (NodeAdded.upstreamIds)."
+    },
+    {
+      "rule": "Fan-out free, fan-in on lists",
+      "text": "An output can feed any number of inputs. Only List<T> inputs take several wires, appended in wire order."
+    },
+    {
+      "rule": "No cycles",
+      "text": "Graph edits are rejected if they make a cycle. A condition reads findings from the event log, not through a wire, so a retry never loops the graph."
+    },
+    {
+      "rule": "Required inputs block",
+      "text": "An unwired required input stops the node and everything after it, not unrelated nodes; the node says which input it needs."
+    },
+    {
+      "rule": "Values are immutable",
+      "text": "Media are content hashes. A run makes new values; nothing is edited in place. Reruns add takes."
+    },
+    {
+      "rule": "Locks pin values",
+      "text": "A locked node or group never reruns; downstream reads its pinned outputs (LockSet.referenceHashes)."
+    }
+  ],
+  "definitionRules": [
+    {
+      "rule": "Identity",
+      "text": "id = category.name, stable forever (gen.i2v). Version is semver: adding optional inputs or parameters is minor; removing or renaming is major and ships a migration."
+    },
+    {
+      "rule": "Parameters",
+      "text": "Every parameter has a type, default, range or options, unit, and says whether changing it reruns the node. Basic parameters are what the node shows, in at most three rows (a row may join several: OUTPUT = resolution · aspect · duration); the rest are advanced, in the inspector."
+    },
+    {
+      "rule": "Inspector from schema",
+      "text": "The inspector is generated from the parameter schema: Enum → segmented (3 or fewer) or menu; Number, Ratio, Duration, Kelvin → slider; Bool → switch; Text → field; Seed → field with lock."
+    },
+    {
+      "rule": "Execution class",
+      "text": "local (deterministic, no model) · local model · api (priced, needs a quote and approval) · human (waits for a person) · control (no media)."
+    },
+    {
+      "rule": "Three hashes",
+      "text": "Semantic input hash (type@version, canonical parameters, ordered upstream hashes, lock references, fidelity) decides staleness; the execution fingerprint records what actually ran; the asset hash is the output bytes."
+    },
+    {
+      "rule": "Cost before run",
+      "text": "Every api node implements estimate() → Quote before run(); runs above the cap ask first. Cache hits show ¥0."
+    },
+    {
+      "rule": "Progress is honest",
+      "text": "Show a percentage only when the provider reports one; otherwise show queued or running."
+    },
+    {
+      "rule": "Events from the registry",
+      "text": "A node emits only events in the event registry. A new event needs a registry entry and a payload schema first."
+    }
+  ],
+  "executionClasses": {
+    "local": "local · deterministic",
+    "model": "local · model",
+    "api": "api · priced",
+    "human": "human",
+    "control": "control"
+  },
+  "capabilities": {
+    "image": "image",
+    "video": "video",
+    "voice": "voice",
+    "compose": "compose",
+    "llm": "agent · language model",
+    "audio": "audio · not in the contract yet",
+    "—": "—"
+  },
+  "categories": [
+    {
+      "id": "story",
+      "name": "Story",
+      "icon": "book-open"
+    },
+    {
+      "id": "ref",
+      "name": "References",
+      "icon": "image"
+    },
+    {
+      "id": "control",
+      "name": "Controls",
+      "icon": "sliders-horizontal"
+    },
+    {
+      "id": "scene",
+      "name": "Scene",
+      "icon": "boxes"
+    },
+    {
+      "id": "logic",
+      "name": "Logic",
+      "icon": "split"
+    },
+    {
+      "id": "rule",
+      "name": "Checks",
+      "icon": "shield-check"
+    },
+    {
+      "id": "gen",
+      "name": "Generate · model API",
+      "icon": "cpu"
+    },
+    {
+      "id": "out",
+      "name": "Output",
+      "icon": "film"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "story.brief",
+      "version": "0.1.0",
+      "name": "Brief",
+      "category": "story",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "human",
+      "capability": "—",
+      "does": "What the video is for: product, audience, platforms, length and must-haves. Every project graph starts here.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "brief",
+          "type": "Brief",
+          "multiplicity": "1",
+          "note": "read by every planning node"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "goal",
+          "type": "Text",
+          "default": "Autumn jasmine launch",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "platforms",
+          "type": "Enum",
+          "default": "douyin, xiaohongshu",
+          "range": "douyin · xiaohongshu · channels",
+          "shown": "node",
+          "reruns": true,
+          "note": "P1 adds kuaishou, bilibili"
+        },
+        {
+          "name": "length",
+          "type": "Duration",
+          "default": "20.0 s",
+          "range": "15–60 s",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "must",
+          "type": "Text",
+          "default": "show the tin label",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "turned into Facts"
+        },
+        {
+          "name": "avoid",
+          "type": "Text",
+          "default": "superlatives",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "cap",
+          "type": "Money",
+          "default": "¥30.00",
+          "shown": "inspector",
+          "reruns": false,
+          "note": "the project budget"
+        }
+      ],
+      "how": [
+        "Typed by you or drafted by the Director from a conversation. The contract stores the brief as text; the fields are parsed from it and shown back for confirmation.",
+        "Each edit is a BriefRevised event. Nodes that read a changed field go stale through the semantic hash; nothing reruns until you run."
+      ],
+      "cache": "Source node: no run.",
+      "cost": "Free.",
+      "events": [
+        "BriefRevised",
+        "BudgetChanged"
+      ],
+      "failures": [
+        "Missing length or platform → the Director asks before planning."
+      ]
+    },
+    {
+      "id": "story.beats",
+      "version": "0.1.0",
+      "name": "Beat sheet",
+      "category": "story",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "api",
+      "capability": "llm",
+      "does": "The story in beats: what each part does and how long it lasts, split into scenes and first shot lists.",
+      "inputs": [
+        {
+          "name": "brief",
+          "type": "Brief",
+          "multiplicity": "1"
+        },
+        {
+          "name": "beats",
+          "type": "BeatGrid",
+          "multiplicity": "?",
+          "note": "to land beats on the music"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "beats",
+          "type": "Beat",
+          "multiplicity": "*",
+          "note": "in order"
+        },
+        {
+          "name": "shots",
+          "type": "ShotList",
+          "multiplicity": "*",
+          "note": "one per scene"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "angle",
+          "type": "Enum",
+          "default": "ritual",
+          "range": "ritual · origin · social · problem_solution · unboxing",
+          "shown": "node",
+          "reruns": true,
+          "note": "the recipe's angle archetypes"
+        },
+        {
+          "name": "scenes",
+          "type": "Int",
+          "default": "4",
+          "range": "1–8",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "hook",
+          "type": "Text",
+          "default": "steam in morning light",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "first 2 seconds"
+        },
+        {
+          "name": "pacing",
+          "type": "Enum",
+          "default": "calm",
+          "range": "calm · even · brisk",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "how": [
+        "The Director drafts beats with the recipe's playbook (a language model via pi-ai), constrained to its schema, and offers 2–3 angles as a Choice.",
+        "Beats split into scenes and shots whose durations sum to the brief's length; with music, cut points snap to its downbeats."
+      ],
+      "cache": "Semantic hash; a new angle is a new decision, not a cache miss.",
+      "cost": "About ¥0.02 per draft (language model).",
+      "events": [
+        "SceneAdded",
+        "DecisionOpened",
+        "PickTaken"
+      ],
+      "failures": [
+        "Beats can't fit the length → a re-timed proposal with what was cut."
+      ]
+    },
+    {
+      "id": "story.script",
+      "version": "0.1.0",
+      "name": "Script",
+      "category": "story",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "api",
+      "capability": "llm",
+      "does": "The words: narration and dialogue for each scene, each line with the time it may take.",
+      "inputs": [
+        {
+          "name": "beats",
+          "type": "Beat",
+          "multiplicity": "+"
+        },
+        {
+          "name": "brief",
+          "type": "Brief",
+          "multiplicity": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "lines",
+          "type": "Line",
+          "multiplicity": "*",
+          "note": "target length from the beat"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "language",
+          "type": "Enum",
+          "default": "zh_CN",
+          "range": "zh_CN · en_US",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "tone",
+          "type": "Enum",
+          "default": "warm",
+          "range": "warm · bright · calm · playful",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "pace",
+          "type": "Number",
+          "default": "4.0",
+          "range": "2.5–6.0 chars/s",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "sets each line's word budget"
+        },
+        {
+          "name": "captions",
+          "type": "Bool",
+          "default": "on",
+          "shown": "inspector",
+          "reruns": false
+        }
+      ],
+      "how": [
+        "A language model via pi-ai drafts lines per beat within a budget: characters per second × the beat's length.",
+        "Every line passes the Ad claims check before it is voiced, so a banned word never reaches a paid run."
+      ],
+      "cache": "Semantic hash.",
+      "cost": "About ¥0.01 per scene.",
+      "events": [
+        "ParamSet",
+        "FindingRecorded"
+      ],
+      "failures": [
+        "A line over budget → two shorter versions offered."
+      ]
+    },
+    {
+      "id": "ref.image",
+      "version": "0.1.0",
+      "name": "Image reference",
+      "category": "ref",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "model",
+      "capability": "—",
+      "does": "A picture to work from: a product, a person, a place or a mood, and what generation may take from it.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "Image",
+          "multiplicity": "1"
+        },
+        {
+          "name": "subject",
+          "type": "Subject",
+          "multiplicity": "?",
+          "note": "when use is product or subject"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "use",
+          "type": "Enum",
+          "default": "product",
+          "range": "product · subject · style · light · composition",
+          "shown": "node",
+          "reruns": true,
+          "note": "what downstream nodes may take"
+        },
+        {
+          "name": "lock",
+          "type": "Bool",
+          "default": "on",
+          "shown": "node",
+          "reruns": true,
+          "note": "keep it identical in every shot (LockSet)"
+        },
+        {
+          "name": "crop",
+          "type": "Rect",
+          "default": "full frame",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "the part that matters"
+        },
+        {
+          "name": "mask",
+          "type": "Mask",
+          "default": "auto",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "outline from segmentation, editable"
+        },
+        {
+          "name": "rights",
+          "type": "Enum",
+          "default": "owned",
+          "range": "owned · licensed · reference_only",
+          "shown": "inspector",
+          "reruns": false,
+          "note": "reference_only never appears in outputs"
+        },
+        {
+          "name": "weight",
+          "type": "Ratio",
+          "default": "0.8",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "how closely generators follow it"
+        }
+      ],
+      "canvasRows": [
+        [
+          "USE",
+          "product · locked"
+        ]
+      ],
+      "how": [
+        "Stored once by content hash; the node holds the hash, so copies cost nothing.",
+        "On import, segmentation (SAM-class) draws the mask and an image embedding (CLIP-class) indexes it for search and for similarity checks.",
+        "Product or subject: generators get it as identity conditioning (IP-Adapter-class). Style or light: as a style reference."
+      ],
+      "cache": "Import runs once per asset hash.",
+      "cost": "Free; about 2 s on import.",
+      "events": [
+        "AssetImported",
+        "AssetAdopted",
+        "LockSet"
+      ],
+      "failures": [
+        "Rights unknown → treated as reference_only until someone confirms."
+      ]
+    },
+    {
+      "id": "ref.video",
+      "version": "0.1.0",
+      "name": "Video reference",
+      "category": "ref",
+      "phase": "P1",
+      "registry": "reel07-later",
+      "execution": "model",
+      "capability": "—",
+      "does": "A clip to borrow from: its motion, timing, framing or mood, never its pixels.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "Video",
+          "multiplicity": "1"
+        },
+        {
+          "name": "motion",
+          "type": "CameraMove",
+          "multiplicity": "?",
+          "note": "the camera path it found"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "use",
+          "type": "Enum",
+          "default": "motion",
+          "range": "motion · timing · framing · mood",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "span",
+          "type": "Span",
+          "default": "0.0–4.0 s",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "extract",
+          "type": "Enum",
+          "default": "camera",
+          "range": "camera · subject · both",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "strength",
+          "type": "Ratio",
+          "default": "0.6",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "rights",
+          "type": "Enum",
+          "default": "reference_only",
+          "range": "owned · licensed · reference_only",
+          "shown": "inspector",
+          "reruns": false
+        }
+      ],
+      "canvasRows": [
+        [
+          "USE",
+          "motion · 4.0 s"
+        ]
+      ],
+      "how": [
+        "Reel 07's Reference breakdown: shot detection and MOSS-VL read the structure; camera motion is estimated with optical flow and structure from motion (RAFT and COLMAP-class), then simplified into a CameraMove.",
+        "Only derived signals flow downstream; the footage itself never reaches an output."
+      ],
+      "cache": "Analysis cached per asset hash and span.",
+      "cost": "Free; about 1 s per second of video.",
+      "events": [
+        "AssetImported",
+        "AssetAdopted"
+      ],
+      "failures": [
+        "Shaky or very short clips → low motion confidence; falls back to timing only, and says so."
+      ]
+    },
+    {
+      "id": "ref.voice",
+      "version": "0.1.0",
+      "name": "Voice reference",
+      "category": "ref",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "model",
+      "capability": "voice",
+      "does": "A short recording of a voice that narration may speak in, with the speaker's consent on file.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "voice",
+          "type": "VoiceProfile",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "sample",
+          "type": "Span",
+          "default": "0.0–12.0 s",
+          "range": "6–30 s",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "consent",
+          "type": "Text",
+          "default": "grant on file",
+          "shown": "node",
+          "reruns": false,
+          "note": "required; checked before every use"
+        },
+        {
+          "name": "language",
+          "type": "Enum",
+          "default": "zh_CN",
+          "range": "zh_CN · en_US",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "traits",
+          "type": "Text",
+          "default": "warm, unhurried",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "denoise",
+          "type": "Bool",
+          "default": "on",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "canvasRows": [
+        [
+          "SAMPLE",
+          "12 s · warm"
+        ]
+      ],
+      "how": [
+        "The sample is cleaned (denoise, loudness normalised) and encoded into a speaker embedding that zero-shot TTS models accept.",
+        "The consent grant (grantId) is stored with the profile and checked before every use; revoking it disables the voice everywhere."
+      ],
+      "cache": "Embedding cached per sample hash.",
+      "cost": "Free; about 3 s.",
+      "events": [
+        "AssetImported",
+        "AssetAdopted"
+      ],
+      "failures": [
+        "Under 6 s of clean speech → the clone is unreliable; asks for more."
+      ]
+    },
+    {
+      "id": "ref.music",
+      "version": "0.1.0",
+      "name": "Music",
+      "category": "ref",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "model",
+      "capability": "—",
+      "does": "A licensed track that sets the tempo, the beats and the sections the cut can follow.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "track",
+          "type": "MusicTrack",
+          "multiplicity": "1"
+        },
+        {
+          "name": "beats",
+          "type": "BeatGrid",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "span",
+          "type": "Span",
+          "default": "full",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "duck",
+          "type": "Bool",
+          "default": "on",
+          "shown": "node",
+          "reruns": false,
+          "note": "lower under narration"
+        },
+        {
+          "name": "bpm",
+          "type": "Number",
+          "default": "auto (92)",
+          "range": "40–200",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "sections",
+          "type": "Text",
+          "default": "auto",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "intro · verse · chorus"
+        },
+        {
+          "name": "license",
+          "type": "Enum",
+          "default": "library",
+          "range": "library · owned · licensed",
+          "shown": "inspector",
+          "reruns": false
+        }
+      ],
+      "canvasRows": [
+        [
+          "TEMPO",
+          "92 BPM · C major"
+        ]
+      ],
+      "how": [
+        "Beat and downbeat tracking (madmom or librosa-class) builds the BeatGrid; key and sections come from chroma and self-similarity.",
+        "Ducking is a sidechain envelope applied in the mix; the track itself is never re-encoded."
+      ],
+      "cache": "Analysis cached per asset hash.",
+      "cost": "Free; about 2 s.",
+      "events": [
+        "AssetImported",
+        "AssetAdopted"
+      ],
+      "failures": [
+        "No clear pulse → low-confidence grid; cuts fall back to even timing."
+      ]
+    },
+    {
+      "id": "ref.sfx",
+      "version": "0.1.0",
+      "name": "Sound effect",
+      "category": "ref",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "local",
+      "capability": "—",
+      "does": "A sound from the library or your files to place under shots: a kettle, a pour, room tone.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "Audio",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "span",
+          "type": "Span",
+          "default": "full",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "level",
+          "type": "Number",
+          "default": "−24 LUFS",
+          "range": "−40 – −10",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "loop",
+          "type": "Bool",
+          "default": "off",
+          "shown": "inspector",
+          "reruns": false
+        },
+        {
+          "name": "fade",
+          "type": "Duration",
+          "default": "0.2 s",
+          "range": "0–2 s",
+          "shown": "inspector",
+          "reruns": false
+        }
+      ],
+      "how": [
+        "Stored as an asset with loudness measured to ITU-R BS.1770; the mix places it on its own track."
+      ],
+      "cache": "None needed.",
+      "cost": "Free.",
+      "events": [
+        "AssetImported",
+        "AssetAdopted"
+      ],
+      "failures": [
+        "Clipping in the source → flagged, level capped."
+      ]
+    },
+    {
+      "id": "ref.brand",
+      "version": "0.1.0",
+      "name": "Brand kit",
+      "category": "ref",
+      "phase": "P0",
+      "registry": "new-canvas",
+      "execution": "local",
+      "capability": "—",
+      "does": "The brand's fixed parts: logo, colours, type and the product name as written, shared by generation and checks.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "rules",
+          "type": "RuleSet",
+          "multiplicity": "1"
+        },
+        {
+          "name": "logo",
+          "type": "Image",
+          "multiplicity": "1"
+        },
+        {
+          "name": "palette",
+          "type": "Color",
+          "multiplicity": "*"
+        },
+        {
+          "name": "facts",
+          "type": "Fact",
+          "multiplicity": "*",
+          "note": "e.g. the product name"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "kit",
+          "type": "Enum",
+          "default": "Moli · v3",
+          "shown": "node",
+          "reruns": true,
+          "note": "pinned version"
+        },
+        {
+          "name": "strictness",
+          "type": "Enum",
+          "default": "block",
+          "range": "block · warn",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "min_logo",
+          "type": "Ratio",
+          "default": "0.04",
+          "range": "0–0.2",
+          "shown": "inspector",
+          "reruns": false,
+          "note": "share of the frame"
+        },
+        {
+          "name": "safe_area",
+          "type": "Rect",
+          "default": "platform",
+          "shown": "inspector",
+          "reruns": false
+        }
+      ],
+      "how": [
+        "A versioned record shared across projects. Generators get the palette and logo as conditioning, and checks read the same rules, so what is made and what is checked never disagree.",
+        "Projects pin a kit version; a newer kit never changes a project until someone updates it."
+      ],
+      "cache": "Source node.",
+      "cost": "Free.",
+      "events": [
+        "AssetImported",
+        "ParamSet"
+      ],
+      "failures": [
+        "A newer kit exists → shown; the project stays pinned."
+      ]
+    },
+    {
+      "id": "ctl.camera",
+      "version": "0.1.0",
+      "name": "Camera",
+      "category": "control",
+      "phase": "P0",
+      "registry": "new-canvas",
+      "execution": "local",
+      "capability": "—",
+      "maps": "domain#VideoParams.camera",
+      "does": "How the camera moves through a shot: the move, its speed, the height and the lens.",
+      "inputs": [
+        {
+          "name": "motion",
+          "type": "CameraMove",
+          "multiplicity": "?",
+          "note": "from a video reference"
+        },
+        {
+          "name": "layout",
+          "type": "SceneLayout",
+          "multiplicity": "?",
+          "note": "to aim at objects"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "camera",
+          "type": "CameraMove",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "move",
+          "type": "Enum",
+          "default": "push_in",
+          "range": "static · push_in · pan_left · pan_right · orbit",
+          "shown": "node",
+          "reruns": true,
+          "note": "the contract's VideoParams.camera"
+        },
+        {
+          "name": "speed",
+          "type": "Enum",
+          "default": "slow",
+          "range": "slow · medium · fast",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "lens",
+          "type": "Number",
+          "default": "35 mm",
+          "range": "14–135 mm",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "height",
+          "type": "Enum",
+          "default": "eye",
+          "range": "floor · table · eye · high",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "target",
+          "type": "Text",
+          "default": "cup",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "an object in the layout to keep framed"
+        },
+        {
+          "name": "follow_ref",
+          "type": "Ratio",
+          "default": "0.6",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "how much of the referenced motion to keep"
+        },
+        {
+          "name": "shake",
+          "type": "Ratio",
+          "default": "0",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "canvasRows": [
+        [
+          "MOVE",
+          "slow push-in"
+        ],
+        [
+          "LENS",
+          "35 mm · eye level"
+        ]
+      ],
+      "how": [
+        "Maps to the contract's VideoParams.camera. With Engine D (P1, D10) the move becomes a camera line in the scene program, with a per-frame path and lens computed from the geometry.",
+        "Video models get it as motion control where they support it (camera-trajectory conditioning, CameraCtrl-class), otherwise as words; adapters report unsupported controls, never drop them silently (07.8)."
+      ],
+      "cache": "No run of its own; changes make downstream video stale.",
+      "cost": "Free.",
+      "events": [
+        "ParamSet"
+      ],
+      "failures": [
+        "A move the routed model can't follow → the inspector names the models that can; routing may switch."
+      ]
+    },
+    {
+      "id": "ctl.lighting",
+      "version": "0.1.0",
+      "name": "Lighting",
+      "category": "control",
+      "phase": "P0",
+      "registry": "new-canvas",
+      "execution": "local",
+      "capability": "—",
+      "does": "The light in the shot: where the key comes from, its colour, how soft, how much fill.",
+      "inputs": [
+        {
+          "name": "reference",
+          "type": "Image",
+          "multiplicity": "?",
+          "note": "a light reference"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "light",
+          "type": "LightRig",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "key",
+          "type": "Enum",
+          "default": "window",
+          "range": "window · overhead · lamp · backlight · sun",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "temperature",
+          "type": "Kelvin",
+          "default": "4300 K",
+          "range": "2000–8000",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "fill",
+          "type": "Ratio",
+          "default": "0.4",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "fill to key"
+        },
+        {
+          "name": "softness",
+          "type": "Ratio",
+          "default": "0.7",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "direction",
+          "type": "Number",
+          "default": "300°",
+          "range": "0–360",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "azimuth"
+        },
+        {
+          "name": "match_ref",
+          "type": "Ratio",
+          "default": "0.5",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "canvasRows": [
+        [
+          "KEY",
+          "window · 4300 K"
+        ]
+      ],
+      "how": [
+        "Described to generators as structured light terms; a wired reference has its lighting estimated and matched. With Engine D the key's azimuth and elevation are written into the scene program.",
+        "Relight of existing frames (IC-Light-class) is a P2 control in Reel 07.7, where vendors accept it."
+      ],
+      "cache": "No run of its own.",
+      "cost": "Free.",
+      "events": [
+        "ParamSet"
+      ],
+      "failures": [
+        "Conflicts with the style's light → inside a Look group the lock order decides; shown on the group."
+      ]
+    },
+    {
+      "id": "ctl.style",
+      "version": "0.1.0",
+      "name": "Visual style",
+      "category": "control",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "local",
+      "capability": "—",
+      "does": "The look of the film: references and words that define it, and how strongly to follow them.",
+      "inputs": [
+        {
+          "name": "refs",
+          "type": "Image",
+          "multiplicity": "*"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "style",
+          "type": "StyleRef",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "look",
+          "type": "Text",
+          "default": "Soft morning film",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "strength",
+          "type": "Ratio",
+          "default": "0.7",
+          "range": "0–1",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "avoid",
+          "type": "Text",
+          "default": "glossy, oversaturated",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "texture",
+          "type": "Enum",
+          "default": "film",
+          "range": "clean · film · paper",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "palette",
+          "type": "Color",
+          "default": "from refs",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "canvasRows": [
+        [
+          "LOOK",
+          "Soft morning film"
+        ]
+      ],
+      "how": [
+        "Reel 07's Look reference. Reference images become style embeddings (style-adapter class); words become the style part of every prompt.",
+        "Strength scales the conditioning. One StyleRef feeds every shot, so scenes match."
+      ],
+      "cache": "No run of its own.",
+      "cost": "Free.",
+      "events": [
+        "ParamSet"
+      ],
+      "failures": [
+        "References that disagree → shows their spread and suggests dropping the outlier."
+      ]
+    },
+    {
+      "id": "ctl.filter",
+      "version": "0.1.0",
+      "name": "Filter",
+      "category": "control",
+      "phase": "P0",
+      "registry": "new-canvas",
+      "execution": "local",
+      "capability": "—",
+      "does": "A finishing pass on the picture: a LUT, grain and how much of it to mix in.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "grade",
+          "type": "Grade",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "lut",
+          "type": "Enum",
+          "default": "warm",
+          "range": "none · warm · cool · bleach · custom",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "grain",
+          "type": "Ratio",
+          "default": "0.12",
+          "range": "0–1",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "mix",
+          "type": "Ratio",
+          "default": "0.8",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": false
+        },
+        {
+          "name": "halation",
+          "type": "Ratio",
+          "default": "0.1",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": false
+        },
+        {
+          "name": "vignette",
+          "type": "Ratio",
+          "default": "0.05",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": false
+        }
+      ],
+      "canvasRows": [
+        [
+          "GRADE",
+          "warm · grain 12%"
+        ]
+      ],
+      "how": [
+        "Applied after generation as a deterministic colour pass: 3D LUT in linear light, then grain. Changing it reruns nothing upstream.",
+        "Previews in real time on the GPU; export applies the same pass."
+      ],
+      "cache": "Pure function of input and parameters.",
+      "cost": "Free, real time.",
+      "events": [
+        "ParamSet"
+      ],
+      "failures": [
+        "Custom LUT missing → falls back to none, and says so."
+      ]
+    },
+    {
+      "id": "ctl.grade",
+      "version": "0.1.0",
+      "name": "Colour grade",
+      "category": "control",
+      "phase": "P1",
+      "registry": "new-canvas",
+      "execution": "local",
+      "capability": "—",
+      "does": "Exposure, contrast and saturation, matched shot to shot within a scene.",
+      "inputs": [
+        {
+          "name": "reference",
+          "type": "Image",
+          "multiplicity": "?"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "grade",
+          "type": "Grade",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "exposure",
+          "type": "Number",
+          "default": "0.0 EV",
+          "range": "−2 – 2",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "contrast",
+          "type": "Number",
+          "default": "+0.1",
+          "range": "−1 – 1",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "saturation",
+          "type": "Number",
+          "default": "−0.05",
+          "range": "−1 – 1",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "match",
+          "type": "Enum",
+          "default": "scene",
+          "range": "none · scene · reference",
+          "shown": "inspector",
+          "reruns": false
+        },
+        {
+          "name": "white_balance",
+          "type": "Kelvin",
+          "default": "auto",
+          "range": "2000–10000",
+          "shown": "inspector",
+          "reruns": false
+        }
+      ],
+      "how": [
+        "Shot-to-shot matching transfers colour statistics in a perceptual space; manual values add on top. Same deterministic pass as Filter."
+      ],
+      "cache": "Pure function.",
+      "cost": "Free.",
+      "events": [
+        "ParamSet"
+      ],
+      "failures": []
+    },
+    {
+      "id": "ctl.lens",
+      "version": "0.1.0",
+      "name": "Lens",
+      "category": "control",
+      "phase": "P1",
+      "registry": "new-canvas",
+      "execution": "local",
+      "capability": "—",
+      "does": "Focal length, aperture and focus: how much is sharp and how close it feels.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "lens",
+          "type": "LensSpec",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "focal",
+          "type": "Number",
+          "default": "35 mm",
+          "range": "14–135 mm",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "aperture",
+          "type": "Number",
+          "default": "f/2.8",
+          "range": "f/1.4–f/16",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "focus",
+          "type": "Enum",
+          "default": "subject",
+          "range": "auto · subject · distance",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "distance",
+          "type": "Number",
+          "default": "0.6 m",
+          "range": "0.2–10 m",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "how": [
+        "Sent as words and, where supported, as depth-of-field control; in the massing guide render it is a real camera, so framing previews are exact."
+      ],
+      "cache": "No run of its own.",
+      "cost": "Free.",
+      "events": [
+        "ParamSet"
+      ],
+      "failures": []
+    },
+    {
+      "id": "scene.massing",
+      "version": "0.1.0",
+      "name": "Massing",
+      "category": "scene",
+      "phase": "P1",
+      "registry": "reel07-later",
+      "execution": "local",
+      "capability": "—",
+      "does": "The shot's layout in simple blocks: what is where, how big, and how things relate (“cup left of the tin, window behind”).",
+      "inputs": [
+        {
+          "name": "subjects",
+          "type": "Subject",
+          "multiplicity": "*",
+          "note": "bind objects to identities"
+        },
+        {
+          "name": "location",
+          "type": "Location",
+          "multiplicity": "?"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "layout",
+          "type": "SceneLayout",
+          "multiplicity": "1"
+        },
+        {
+          "name": "guide",
+          "type": "Image",
+          "multiplicity": "1",
+          "note": "depth guide for keyframes"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "objects",
+          "type": "Text",
+          "default": "cup · tin · window",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "ground",
+          "type": "Enum",
+          "default": "table",
+          "range": "floor · table · shelf",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "relations",
+          "type": "Text",
+          "default": "cup left_of tin; window behind",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "follow_camera",
+          "type": "Bool",
+          "default": "on",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "aim at the Camera node's target"
+        }
+      ],
+      "canvasRows": [
+        [
+          "LAYOUT",
+          "cup · tin · window"
+        ]
+      ],
+      "how": [
+        "A light 3D scene of boxes and planes, the massing model from architecture: the set part of the scene program (Engine D, Reel 07.14). Relations are solved into positions by a small constraint solver.",
+        "Rendered locally: a depth guide for keyframes now; with Engine D, clay reference video, depth and boxes for the video models that accept them."
+      ],
+      "cache": "Pure function of objects and relations.",
+      "cost": "Free, interactive.",
+      "events": [
+        "ParamSet"
+      ],
+      "failures": [
+        "Contradictory relations → the solver marks the pair that conflicts."
+      ]
+    },
+    {
+      "id": "scene.subject",
+      "version": "0.1.0",
+      "name": "Subject",
+      "category": "scene",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "model",
+      "capability": "—",
+      "does": "Someone or something that must look the same in every shot: a person, a hand model, the product.",
+      "inputs": [
+        {
+          "name": "refs",
+          "type": "Image",
+          "multiplicity": "+"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "subject",
+          "type": "Subject",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "kind",
+          "type": "Enum",
+          "default": "product",
+          "range": "person · product · animal · object",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "lock",
+          "type": "Bool",
+          "default": "on",
+          "shown": "node",
+          "reruns": true,
+          "note": "LockSet over its references"
+        },
+        {
+          "name": "words",
+          "type": "Text",
+          "default": "green tin, gold lid",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "consent",
+          "type": "Text",
+          "default": "grant on file",
+          "shown": "inspector",
+          "reruns": false,
+          "note": "required for people"
+        }
+      ],
+      "how": [
+        "Reel 07's Cast / product reference. Several references fuse into one identity (an embedding plus a short description); generators get it as identity conditioning (InstantID or IP-Adapter-class).",
+        "Continuity checks compare every output against it."
+      ],
+      "cache": "Fused identity cached per reference hashes.",
+      "cost": "Free; about 5 s.",
+      "events": [
+        "LockSet",
+        "LockReleased"
+      ],
+      "failures": [
+        "References of different things → low coherence warning."
+      ]
+    },
+    {
+      "id": "scene.location",
+      "version": "0.1.0",
+      "name": "Location",
+      "category": "scene",
+      "phase": "P1",
+      "registry": "new-canvas",
+      "execution": "local",
+      "capability": "—",
+      "does": "Where the scene happens and when: a kitchen at morning, a shop at night.",
+      "inputs": [
+        {
+          "name": "refs",
+          "type": "Image",
+          "multiplicity": "*"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "location",
+          "type": "Location",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "place",
+          "type": "Text",
+          "default": "kitchen counter",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "time",
+          "type": "Enum",
+          "default": "morning",
+          "range": "dawn · morning · noon · golden · night",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "season",
+          "type": "Enum",
+          "default": "autumn",
+          "range": "spring · summer · autumn · winter",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "consistency",
+          "type": "Ratio",
+          "default": "0.8",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "how": [
+        "Becomes the setting in every prompt and a background reference; with references, a set embedding keeps the place stable across shots."
+      ],
+      "cache": "No run of its own.",
+      "cost": "Free.",
+      "events": [
+        "ParamSet"
+      ],
+      "failures": []
+    },
+    {
+      "id": "scene.program",
+      "version": "0.1.0",
+      "name": "Scene program",
+      "category": "scene",
+      "phase": "P1",
+      "registry": "reel07-later",
+      "execution": "api",
+      "capability": "llm",
+      "does": "Engine D: the Director writes the shot as a program in a small scene language; the app renders it on your machine as live options, a clay reference, a camera path and a measured prompt.",
+      "inputs": [
+        {
+          "name": "shot",
+          "type": "ShotSpec",
+          "multiplicity": "1"
+        },
+        {
+          "name": "layout",
+          "type": "SceneLayout",
+          "multiplicity": "?",
+          "note": "the massing"
+        },
+        {
+          "name": "camera",
+          "type": "CameraMove",
+          "multiplicity": "?"
+        },
+        {
+          "name": "light",
+          "type": "LightRig",
+          "multiplicity": "?"
+        },
+        {
+          "name": "refs",
+          "type": "Image",
+          "multiplicity": "*",
+          "note": "look stays with references"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "program",
+          "type": "SceneProgram",
+          "multiplicity": "1"
+        },
+        {
+          "name": "options",
+          "type": "Options",
+          "multiplicity": "?",
+          "note": "camera options to pick"
+        },
+        {
+          "name": "clay",
+          "type": "Video",
+          "multiplicity": "1",
+          "note": "reference video"
+        },
+        {
+          "name": "path",
+          "type": "CameraMove",
+          "multiplicity": "1",
+          "note": "per-frame path and lens"
+        },
+        {
+          "name": "prompt",
+          "type": "Text",
+          "multiplicity": "1",
+          "note": "measured from the geometry"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "cameras",
+          "type": "Int",
+          "default": "3",
+          "range": "1–3",
+          "shown": "node",
+          "reruns": true,
+          "note": "options offered"
+        },
+        {
+          "name": "export",
+          "type": "Enum",
+          "default": "clay",
+          "range": "clay · prompt · depth · boxes",
+          "shown": "node",
+          "reruns": true,
+          "note": "per vendor capability"
+        },
+        {
+          "name": "seed",
+          "type": "Seed",
+          "default": "7",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "same frames every run"
+        },
+        {
+          "name": "scope",
+          "type": "Text",
+          "default": "camera, staging, timing",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "what the video model may take"
+        },
+        {
+          "name": "probe",
+          "type": "Bool",
+          "default": "on",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "validator and geometry probe (PV-1–PV-7)"
+        }
+      ],
+      "canvasRows": [
+        [
+          "CAMERAS",
+          "A push · B orbit · C crane"
+        ],
+        [
+          "EXPORT",
+          "seedance · clay"
+        ]
+      ],
+      "how": [
+        "A declarative language, not free code: a validator and a geometry probe check every program before it renders (Reel 07.14, guardrails PV-1–PV-8).",
+        "Deterministic by contract: every frame is a function of time, the program and a seed, so a previs is content-addressed and replays exactly. Camera options are a DecisionPoint.",
+        "Two steps cost money: writing the program (about ¥1–2 a shot) and the video model after you pick; rendering and re-rendering are local and free."
+      ],
+      "cache": "The program is an asset; renders are pure functions of it.",
+      "cost": "About ¥1–2 a shot to write; renders free; a variant ¥0.01–0.3.",
+      "events": [
+        "AssetAdopted",
+        "DecisionOpened",
+        "PickTaken",
+        "ParamSet"
+      ],
+      "failures": [
+        "The probe fails → the Director fixes the program before anything renders; repeated failure falls back to words."
+      ]
+    },
+    {
+      "id": "logic.choice",
+      "version": "0.1.0",
+      "name": "Choice",
+      "category": "logic",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "human",
+      "capability": "—",
+      "maps": "domain#DecisionPoint",
+      "does": "Asks you at the point it matters, with rendered options and their prices. Each option is an output; the one you pick flows on.",
+      "inputs": [
+        {
+          "name": "options",
+          "type": "Options",
+          "multiplicity": "1",
+          "note": "2–4 previews"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "picked",
+          "type": "T",
+          "multiplicity": "1",
+          "note": "the picked option's value"
+        },
+        {
+          "name": "decision",
+          "type": "Decision",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "question",
+          "type": "Text",
+          "default": "Close-up on the cup, or wide with the window?",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "recommend",
+          "type": "Int",
+          "default": "1",
+          "range": "1–4",
+          "shown": "node",
+          "reruns": false,
+          "note": "keeps working on it meanwhile"
+        },
+        {
+          "name": "who",
+          "type": "Enum",
+          "default": "you",
+          "range": "you · director",
+          "shown": "inspector",
+          "reruns": false,
+          "note": "director = DelegationGranted"
+        },
+        {
+          "name": "max_options",
+          "type": "Int",
+          "default": "2",
+          "range": "2–4",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "hatches",
+          "type": "Enum",
+          "default": "all",
+          "range": "mix · describe · surprise · delegate",
+          "shown": "inspector",
+          "reruns": false,
+          "note": "the contract's escape hatches"
+        }
+      ],
+      "canvasRows": [
+        [
+          "ASK",
+          "framing · 2 options"
+        ]
+      ],
+      "how": [
+        "Opens a DecisionPoint (DecisionOpened). Work continues on the recommended option meanwhile and switches if you pick another (R-D6).",
+        "Your pick is a PickTaken event: the checkpoint the decision line shows and replays from. More like this, describe, mix and surprise are OptionsRequested."
+      ],
+      "cache": "None: a decision is never cached.",
+      "cost": "Free; its previews cost +¥0.15 each here.",
+      "events": [
+        "DecisionOpened",
+        "OptionsRequested",
+        "PickTaken",
+        "DelegationGranted"
+      ],
+      "failures": [
+        "Nobody answers → stays open; renders continue on the recommendation; nothing ships until it is answered or delegated."
+      ]
+    },
+    {
+      "id": "logic.if",
+      "version": "0.1.0",
+      "name": "If",
+      "category": "logic",
+      "phase": "P0",
+      "registry": "new-canvas",
+      "execution": "control",
+      "capability": "—",
+      "does": "Routes the flow on a condition: when a check fails, re-frame once; otherwise go on.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "then",
+          "type": "Signal",
+          "multiplicity": "1"
+        },
+        {
+          "name": "else",
+          "type": "Signal",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "when",
+          "type": "Predicate",
+          "default": "label.visible < 0.4",
+          "shown": "node",
+          "reruns": false,
+          "note": "reads findings from the log"
+        },
+        {
+          "name": "then",
+          "type": "Enum",
+          "default": "re_frame",
+          "range": "re_run · re_frame · skip · ask",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "max",
+          "type": "Int",
+          "default": "1",
+          "range": "1–3",
+          "shown": "node",
+          "reruns": false,
+          "note": "times"
+        },
+        {
+          "name": "else",
+          "type": "Enum",
+          "default": "continue",
+          "range": "continue · skip",
+          "shown": "inspector",
+          "reruns": false
+        },
+        {
+          "name": "cap",
+          "type": "Money",
+          "default": "¥0.30",
+          "shown": "inspector",
+          "reruns": false,
+          "note": "spend limit for the reruns"
+        }
+      ],
+      "canvasRows": [
+        [
+          "WHEN",
+          "label < 40% seen"
+        ],
+        [
+          "THEN",
+          "re-frame, once"
+        ]
+      ],
+      "how": [
+        "The condition is a finite predicate AST over findings in the event log, never a string to evaluate; it has no wire input, so the graph stays acyclic.",
+        "Then and else are Signals that request a scoped rerun or a skip; max and the cap bound the loop so a failing check can't spend without limit."
+      ],
+      "cache": "None.",
+      "cost": "Free; the rerun it requests is quoted and charged to its node.",
+      "events": [
+        "ParamSet"
+      ],
+      "failures": [
+        "Invalid predicate → the node shows the error and blocks."
+      ]
+    },
+    {
+      "id": "logic.sequence",
+      "version": "0.1.0",
+      "name": "Sequence",
+      "category": "logic",
+      "phase": "P0",
+      "registry": "new-canvas",
+      "execution": "local",
+      "capability": "—",
+      "does": "Puts shots in order and sets each one's length, cutting on the beat.",
+      "inputs": [
+        {
+          "name": "shots",
+          "type": "ShotList",
+          "multiplicity": "1"
+        },
+        {
+          "name": "beats",
+          "type": "BeatGrid",
+          "multiplicity": "?"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shots",
+          "type": "ShotList",
+          "multiplicity": "1",
+          "note": "ordered and timed"
+        },
+        {
+          "name": "timeline",
+          "type": "Timeline",
+          "multiplicity": "1",
+          "note": "a skeleton for Compose"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "order",
+          "type": "Text",
+          "default": "1 → 2 → 3",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "cut",
+          "type": "Enum",
+          "default": "on_beat",
+          "range": "on_beat · even · free",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "total",
+          "type": "Duration",
+          "default": "6.0 s",
+          "range": "1–60 s",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "scene length"
+        },
+        {
+          "name": "min_shot",
+          "type": "Duration",
+          "default": "1.0 s",
+          "range": "0.5–5 s",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "snap",
+          "type": "Enum",
+          "default": "downbeat",
+          "range": "beat · downbeat · bar",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "canvasRows": [
+        [
+          "ORDER",
+          "1 → 2 → 3"
+        ],
+        [
+          "CUT",
+          "on the beat"
+        ]
+      ],
+      "how": [
+        "Solves shot lengths to fit the scene with cut points snapped to the BeatGrid (a small integer program over beat indices).",
+        "Re-ordering or re-timing keeps every shot that still fits: only the takes whose length changed go stale."
+      ],
+      "cache": "Pure function.",
+      "cost": "Free.",
+      "events": [
+        "ParamSet",
+        "GraphPatched"
+      ],
+      "failures": [
+        "Shots can't fit (count × min > total) → asks to drop a shot or lengthen the scene."
+      ]
+    },
+    {
+      "id": "logic.foreach",
+      "version": "0.1.0",
+      "name": "For each",
+      "category": "logic",
+      "phase": "P1",
+      "registry": "new-canvas",
+      "execution": "control",
+      "capability": "—",
+      "does": "Runs the nodes inside it once for every item: each shot, each format, each variant.",
+      "inputs": [
+        {
+          "name": "items",
+          "type": "T",
+          "multiplicity": "+"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "results",
+          "type": "U",
+          "multiplicity": "*",
+          "note": "in item order"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "over",
+          "type": "Enum",
+          "default": "shots",
+          "range": "shots · formats · variants",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "parallel",
+          "type": "Int",
+          "default": "3",
+          "range": "1–8",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "stop_on_fail",
+          "type": "Bool",
+          "default": "off",
+          "shown": "inspector",
+          "reruns": false
+        },
+        {
+          "name": "budget_each",
+          "type": "Money",
+          "default": "¥1.00",
+          "shown": "inspector",
+          "reruns": false
+        }
+      ],
+      "how": [
+        "A subgraph template instantiated per item with the item bound to its input; runs fan out under the project's concurrency and budget limits."
+      ],
+      "cache": "Per item, by each instance's semantic hash.",
+      "cost": "The sum of its instances.",
+      "events": [
+        "GraphPatched"
+      ],
+      "failures": [
+        "One item fails → the others continue unless stop_on_fail."
+      ]
+    },
+    {
+      "id": "logic.select",
+      "version": "0.1.0",
+      "name": "Select",
+      "category": "logic",
+      "phase": "P1",
+      "registry": "new-canvas",
+      "execution": "control",
+      "capability": "—",
+      "does": "Picks one of several inputs by a rule, without asking: the best-scoring take, the first that passes, the cheapest.",
+      "inputs": [
+        {
+          "name": "candidates",
+          "type": "T",
+          "multiplicity": "+"
+        },
+        {
+          "name": "scores",
+          "type": "CheckResult",
+          "multiplicity": "*"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "chosen",
+          "type": "T",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "rule",
+          "type": "Enum",
+          "default": "best_score",
+          "range": "best_score · first_pass · cheapest · newest",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "min_score",
+          "type": "Ratio",
+          "default": "0.6",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "how": [
+        "Deterministic ranking over the candidates' check results and costs; each choice is logged, so you can override it on the decision line."
+      ],
+      "cache": "Pure function.",
+      "cost": "Free.",
+      "events": [
+        "TakeChosen"
+      ],
+      "failures": [
+        "Nothing passes → passes the best with a warning."
+      ]
+    },
+    {
+      "id": "check.brand",
+      "version": "0.1.0",
+      "name": "Brand",
+      "category": "rule",
+      "phase": "P1",
+      "registry": "reel07-later",
+      "execution": "model",
+      "capability": "—",
+      "does": "Checks that the logo, colours and type follow the brand kit.",
+      "inputs": [
+        {
+          "name": "media",
+          "type": "Take",
+          "multiplicity": "+"
+        },
+        {
+          "name": "rules",
+          "type": "RuleSet",
+          "multiplicity": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "CheckResult",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "rules",
+          "type": "Enum",
+          "default": "Moli · v3",
+          "shown": "node",
+          "reruns": true,
+          "note": "from the kit"
+        },
+        {
+          "name": "on_fail",
+          "type": "Enum",
+          "default": "warn",
+          "range": "warn · block",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "logo_min",
+          "type": "Ratio",
+          "default": "0.04",
+          "range": "0–0.2",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "tolerance",
+          "type": "Number",
+          "default": "ΔE 6",
+          "range": "1–20",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "CIEDE2000"
+        },
+        {
+          "name": "sample",
+          "type": "Duration",
+          "default": "0.5 s",
+          "range": "0.1–2 s",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "frame interval"
+        }
+      ],
+      "canvasRows": [
+        [
+          "RULES",
+          "logo · colours"
+        ]
+      ],
+      "how": [
+        "Part of Reel 07's Critic (MOSS-VL and rules, P1). Finds the logo by feature matching against the kit's artwork; compares colours in CIELAB (ΔE2000) against the palette on frames that show the product.",
+        "Each issue is a Finding with time, region and confidence."
+      ],
+      "cache": "Per take hash and rules version.",
+      "cost": "Free (local); about 1 s per shot.",
+      "events": [
+        "FindingRecorded",
+        "FindingConfirmed"
+      ],
+      "failures": [
+        "Logo hidden by hands → not visible is a warn, not a fail."
+      ]
+    },
+    {
+      "id": "check.text",
+      "version": "0.1.0",
+      "name": "Label text",
+      "category": "rule",
+      "phase": "P1",
+      "registry": "reel07-later",
+      "execution": "model",
+      "capability": "—",
+      "does": "Reads the text on screen and checks it against the facts: the product name exactly, legible long enough.",
+      "inputs": [
+        {
+          "name": "media",
+          "type": "Take",
+          "multiplicity": "+"
+        },
+        {
+          "name": "facts",
+          "type": "Fact",
+          "multiplicity": "+"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "CheckResult",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "fact",
+          "type": "Text",
+          "default": "Moli jasmine",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "min_visible",
+          "type": "Ratio",
+          "default": "0.4",
+          "range": "0–1",
+          "shown": "node",
+          "reruns": true,
+          "note": "share of the shot where it is legible"
+        },
+        {
+          "name": "match",
+          "type": "Enum",
+          "default": "exact",
+          "range": "exact · normalized",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "languages",
+          "type": "Enum",
+          "default": "zh_en",
+          "range": "zh · en · zh_en",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "region",
+          "type": "Rect",
+          "default": "product mask",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "canvasRows": [
+        [
+          "FACT",
+          "“Moli jasmine”"
+        ]
+      ],
+      "how": [
+        "Part of Reel 07's Critic (P1). OCR on sampled frames (PaddleOCR-class detector and recogniser) inside the product mask; the text is normalised and compared to the Fact.",
+        "The share of frames where it is legible is the score. Generated text is the commonest artefact, so this runs on every take that shows text."
+      ],
+      "cache": "Per take hash and fact.",
+      "cost": "Free (local); about 2 s per shot.",
+      "events": [
+        "FindingRecorded",
+        "FactConfirmed"
+      ],
+      "failures": [
+        "Stylised lettering → low OCR confidence → warn, with frames for a person to look at."
+      ]
+    },
+    {
+      "id": "check.platform",
+      "version": "0.1.0",
+      "name": "Platform spec",
+      "category": "rule",
+      "phase": "P0",
+      "registry": "new-canvas",
+      "execution": "local",
+      "capability": "—",
+      "does": "Checks the cut against where it will be posted: aspect, length, resolution, safe areas, loudness.",
+      "inputs": [
+        {
+          "name": "timeline",
+          "type": "Timeline",
+          "multiplicity": "1"
+        },
+        {
+          "name": "spec",
+          "type": "PlatformSpec",
+          "multiplicity": "?"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "CheckResult",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "platform",
+          "type": "Enum",
+          "default": "douyin",
+          "range": "douyin · xiaohongshu · channels",
+          "shown": "node",
+          "reruns": true,
+          "note": "P1 adds kuaishou, bilibili"
+        },
+        {
+          "name": "max",
+          "type": "Duration",
+          "default": "20.0 s",
+          "range": "5–180 s",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "aspect",
+          "type": "Enum",
+          "default": "9:16",
+          "range": "9:16 · 1:1 · 16:9",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "3:4 needs a contract change"
+        },
+        {
+          "name": "min_height",
+          "type": "Int",
+          "default": "1080",
+          "range": "720–2160",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "loudness",
+          "type": "Number",
+          "default": "−14 LUFS",
+          "range": "−24 – −10",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "canvasRows": [
+        [
+          "SPEC",
+          "9:16 · ≤ 20 s"
+        ]
+      ],
+      "how": [
+        "Metadata and geometry checks, plus text inside the safe area from the OCR boxes and integrated loudness (ITU-R BS.1770).",
+        "Presets are versioned data, re-validated with platform owners before they are locked."
+      ],
+      "cache": "Per timeline hash and preset version.",
+      "cost": "Free, instant.",
+      "events": [
+        "FindingRecorded"
+      ],
+      "failures": [
+        "Over length → suggests where to trim: the weakest beat."
+      ]
+    },
+    {
+      "id": "check.continuity",
+      "version": "0.1.0",
+      "name": "Continuity",
+      "category": "rule",
+      "phase": "P1",
+      "registry": "reel07-later",
+      "execution": "model",
+      "capability": "—",
+      "does": "Checks that what must stay the same does: the hands, the cup, the tin, the light between shots.",
+      "inputs": [
+        {
+          "name": "takes",
+          "type": "Take",
+          "multiplicity": "+"
+        },
+        {
+          "name": "hold",
+          "type": "Subject",
+          "multiplicity": "+"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "CheckResult",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "hold",
+          "type": "Text",
+          "default": "hands · cup",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "tolerance",
+          "type": "Enum",
+          "default": "normal",
+          "range": "strict · normal · loose",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "compare",
+          "type": "Enum",
+          "default": "neighbours",
+          "range": "neighbours · all",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "light",
+          "type": "Bool",
+          "default": "on",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "canvasRows": [
+        [
+          "HOLD",
+          "hands · cup"
+        ]
+      ],
+      "how": [
+        "Part of Reel 07's Critic (P1); with Engine D it also reads the program's continuity facts. Tracks each held subject across the cut (detection plus re-identification embeddings) and compares appearance, position against the layout, and light direction between adjacent shots.",
+        "Flags the shot pair and the frames."
+      ],
+      "cache": "Per take hashes.",
+      "cost": "Free (local); about 3 s per scene.",
+      "events": [
+        "FindingRecorded",
+        "FindingConfirmed"
+      ],
+      "failures": [
+        "An intended change (a new outfit) → mark it on the Subject to stop the flag."
+      ]
+    },
+    {
+      "id": "check.claims",
+      "version": "0.1.0",
+      "name": "Ad claims",
+      "category": "rule",
+      "phase": "P0",
+      "registry": "new-canvas",
+      "execution": "model",
+      "capability": "—",
+      "does": "Flags words and claims the advertising law forbids or that need proof: superlatives, health claims, absolute promises.",
+      "inputs": [
+        {
+          "name": "text",
+          "type": "Line",
+          "multiplicity": "*",
+          "note": "script and captions"
+        },
+        {
+          "name": "media",
+          "type": "Take",
+          "multiplicity": "*",
+          "note": "on-screen text"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "CheckResult",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "law",
+          "type": "Enum",
+          "default": "prc_ad_law",
+          "range": "prc_ad_law",
+          "shown": "node",
+          "reruns": true,
+          "note": "《广告法》"
+        },
+        {
+          "name": "on_fail",
+          "type": "Enum",
+          "default": "block",
+          "range": "block · warn",
+          "shown": "node",
+          "reruns": false,
+          "note": "blocks render, not editing"
+        },
+        {
+          "name": "list",
+          "type": "Enum",
+          "default": "2026.09",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "versioned word list"
+        },
+        {
+          "name": "implied",
+          "type": "Bool",
+          "default": "on",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "a language-model judge for implied claims"
+        },
+        {
+          "name": "allow",
+          "type": "Text",
+          "default": "",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "per-brand allow list"
+        }
+      ],
+      "how": [
+        "A versioned word list (极限词 such as 最, 第一, 国家级) matched on the script, captions and OCR text.",
+        "A language-model judge with a rubric flags implied claims the list misses, always citing the line."
+      ],
+      "cache": "Per text hash and list version.",
+      "cost": "About ¥0.01 per scene for the judge.",
+      "events": [
+        "FindingRecorded"
+      ],
+      "failures": [
+        "A brand name containing a listed word → allow list per brand."
+      ]
+    },
+    {
+      "id": "check.safety",
+      "version": "0.1.0",
+      "name": "Content safety",
+      "category": "rule",
+      "phase": "P0",
+      "registry": "new-canvas",
+      "execution": "model",
+      "capability": "—",
+      "does": "Checks every generated asset against platform and DirectorX content rules before it is shown or shipped. Always on.",
+      "inputs": [
+        {
+          "name": "media",
+          "type": "Take",
+          "multiplicity": "+"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "CheckResult",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "policy",
+          "type": "Enum",
+          "default": "platform",
+          "range": "strict · platform",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "on_fail",
+          "type": "Enum",
+          "default": "block",
+          "range": "block",
+          "shown": "node",
+          "reruns": false,
+          "note": "cannot be lowered"
+        },
+        {
+          "name": "categories",
+          "type": "Text",
+          "default": "all",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "how": [
+        "A classifier ensemble on frames and text runs on every generated asset before display; the provider's own moderation result is recorded alongside ours."
+      ],
+      "cache": "Per asset hash.",
+      "cost": "Free (local).",
+      "events": [
+        "FindingRecorded"
+      ],
+      "failures": [
+        "Blocked asset → hidden with the reason; never retried silently."
+      ]
+    },
+    {
+      "id": "check.loudness",
+      "version": "0.1.0",
+      "name": "Audio levels",
+      "category": "rule",
+      "phase": "P1",
+      "registry": "new-canvas",
+      "execution": "local",
+      "capability": "—",
+      "does": "Checks the mix: narration clear over the music, no clipping, the platform's loudness target.",
+      "inputs": [
+        {
+          "name": "timeline",
+          "type": "Timeline",
+          "multiplicity": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result",
+          "type": "CheckResult",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "target",
+          "type": "Number",
+          "default": "−14 LUFS",
+          "range": "−24 – −10",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "voice_over_music",
+          "type": "Number",
+          "default": "9 dB",
+          "range": "3–18 dB",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "true_peak",
+          "type": "Number",
+          "default": "−1 dBTP",
+          "range": "−3 – 0",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "how": [
+        "Integrated and short-term loudness (ITU-R BS.1770 / EBU R128), true peak by oversampling, and the voice-to-music ratio from the stems the timeline keeps."
+      ],
+      "cache": "Per timeline hash.",
+      "cost": "Free.",
+      "events": [
+        "FindingRecorded"
+      ],
+      "failures": []
+    },
+    {
+      "id": "gen.image",
+      "version": "0.1.0",
+      "name": "Keyframes",
+      "category": "gen",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "api",
+      "capability": "image",
+      "maps": "domain#ImageParams",
+      "does": "Generates the key still of each shot from the shot's intent, the look, the layout and the references.",
+      "inputs": [
+        {
+          "name": "shots",
+          "type": "ShotList",
+          "multiplicity": "1"
+        },
+        {
+          "name": "look",
+          "type": "Look",
+          "multiplicity": "?"
+        },
+        {
+          "name": "layout",
+          "type": "SceneLayout",
+          "multiplicity": "?"
+        },
+        {
+          "name": "refs",
+          "type": "Image",
+          "multiplicity": "*",
+          "note": "product, subject"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "keyframes",
+          "type": "Keyframe",
+          "multiplicity": "*",
+          "note": "one per shot"
+        },
+        {
+          "name": "options",
+          "type": "Options",
+          "multiplicity": "?",
+          "note": "with variants, for a Choice"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "model",
+          "type": "Enum",
+          "default": "auto",
+          "range": "auto · qwen_image · seedream",
+          "shown": "node",
+          "reruns": true,
+          "note": "routes by need"
+        },
+        {
+          "name": "aspect",
+          "type": "Enum",
+          "default": "9:16",
+          "range": "9:16 · 16:9 · 1:1",
+          "shown": "node",
+          "reruns": true,
+          "note": "ImageParams.aspect"
+        },
+        {
+          "name": "seed",
+          "type": "Seed",
+          "default": "4412",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "variants",
+          "type": "Int",
+          "default": "1",
+          "range": "1–3",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "2–3 to offer a Choice"
+        },
+        {
+          "name": "guidance",
+          "type": "Number",
+          "default": "5.0",
+          "range": "1–12",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "layout_strength",
+          "type": "Ratio",
+          "default": "0.6",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "identity_strength",
+          "type": "Ratio",
+          "default": "0.8",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "avoid",
+          "type": "Text",
+          "default": "text artefacts, extra fingers",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "canvasRows": [
+        [
+          "MODEL",
+          "image · auto"
+        ],
+        [
+          "SIZE",
+          "1080×1920 · ×3"
+        ],
+        [
+          "SEED",
+          "4412"
+        ]
+      ],
+      "how": [
+        "Routes to Qwen-Image or Seedream by need (identity, text on product, speed) from the capability catalog (GET /v1/capabilities), through the gateway.",
+        "Conditioning: a prompt from the shot's intent and the Look; layout as depth or edge control; product and people as identity references. Fixed seeds make reruns reproducible."
+      ],
+      "cache": "Semantic hash; variants need an explicit nonce and a priced run.",
+      "cost": "About ¥0.20 per image; 8–15 s.",
+      "events": [
+        "JobQueued",
+        "RunSettled",
+        "AssetAdopted"
+      ],
+      "failures": [
+        "Provider error or timeout → retried once on another route; a safety block is shown, never retried silently."
+      ]
+    },
+    {
+      "id": "gen.i2v",
+      "version": "0.1.0",
+      "name": "Image → video",
+      "category": "gen",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "api",
+      "capability": "video",
+      "maps": "domain#VideoParams",
+      "does": "Animates a keyframe into a shot, following the camera move and the motion reference.",
+      "inputs": [
+        {
+          "name": "keyframe",
+          "type": "Keyframe",
+          "multiplicity": "1",
+          "note": "the first frame"
+        },
+        {
+          "name": "camera",
+          "type": "CameraMove",
+          "multiplicity": "?"
+        },
+        {
+          "name": "motion",
+          "type": "Video",
+          "multiplicity": "?",
+          "note": "a motion reference"
+        },
+        {
+          "name": "layout",
+          "type": "SceneLayout",
+          "multiplicity": "?"
+        },
+        {
+          "name": "look",
+          "type": "Look",
+          "multiplicity": "?"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "take",
+          "type": "Take",
+          "multiplicity": "1",
+          "note": "rerun = take 2, never overwritten"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "model",
+          "type": "Enum",
+          "default": "seedance",
+          "range": "auto · seedance · kling · wan · minimax_h3",
+          "shown": "node",
+          "reruns": true,
+          "note": "the recipe's routing hints"
+        },
+        {
+          "name": "resolution",
+          "type": "Enum",
+          "default": "720p",
+          "range": "480p · 720p · 1080p",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "aspect",
+          "type": "Enum",
+          "default": "9:16",
+          "range": "9:16 · 1:1 · 16:9",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "duration",
+          "type": "Duration",
+          "default": "2.0 s",
+          "range": "1–10 s",
+          "shown": "node",
+          "reruns": true,
+          "note": "snaps to the model's lengths"
+        },
+        {
+          "name": "fidelity",
+          "type": "Enum",
+          "default": "draft",
+          "range": "animatic · draft · final",
+          "shown": "node",
+          "reruns": true,
+          "note": "draft 720p, final 1080p"
+        },
+        {
+          "name": "motion",
+          "type": "Ratio",
+          "default": "0.6",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "reference",
+          "type": "Ratio",
+          "default": "0.7",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "how closely to hold the product"
+        },
+        {
+          "name": "seed",
+          "type": "Seed",
+          "default": "4412",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "locked"
+        },
+        {
+          "name": "avoid",
+          "type": "Text",
+          "default": "text artefacts, extra fingers",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "retry",
+          "type": "Bool",
+          "default": "on",
+          "shown": "inspector",
+          "reruns": false,
+          "note": "once, if a check fails"
+        }
+      ],
+      "canvasRows": [
+        [
+          "MODEL",
+          "seedance"
+        ],
+        [
+          "OUTPUT",
+          "720p · 9:16 · 2.0 s"
+        ],
+        [
+          "FIDELITY",
+          "draft · ¥0.15"
+        ]
+      ],
+      "how": [
+        "Calls a video model's image-to-video API with the keyframe as the first frame; the camera move goes as motion control where supported, else as words.",
+        "Duration snaps to the model's allowed lengths. The estimate is resolution × duration × fidelity at the price-book version, computed before the run.",
+        "Takes are versioned: a rerun adds take 2 and never overwrites. Three takes means three priced jobs (TakesOffered)."
+      ],
+      "cache": "Semantic hash; new takes need an explicit nonce.",
+      "cost": "¥0.15 per 2 s at draft 720p; about 40 s.",
+      "events": [
+        "JobQueued",
+        "RunSettled",
+        "TakesOffered",
+        "TakeChosen"
+      ],
+      "failures": [
+        "Duration or aspect not supported → snaps to the nearest and says so; timeout → retried once."
+      ]
+    },
+    {
+      "id": "gen.t2v",
+      "version": "0.1.0",
+      "name": "Text → video",
+      "category": "gen",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "api",
+      "capability": "video",
+      "maps": "domain#VideoParams",
+      "does": "Generates a shot from words alone when there is no keyframe: establishing shots, b-roll.",
+      "inputs": [
+        {
+          "name": "shot",
+          "type": "ShotSpec",
+          "multiplicity": "1"
+        },
+        {
+          "name": "look",
+          "type": "Look",
+          "multiplicity": "?"
+        },
+        {
+          "name": "camera",
+          "type": "CameraMove",
+          "multiplicity": "?"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "take",
+          "type": "Take",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "model",
+          "type": "Enum",
+          "default": "auto",
+          "range": "auto · seedance · kling · wan · minimax_h3",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "duration",
+          "type": "Duration",
+          "default": "2.0 s",
+          "range": "1–10 s",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "fidelity",
+          "type": "Enum",
+          "default": "draft",
+          "range": "animatic · draft · final",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "seed",
+          "type": "Seed",
+          "default": "random",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "avoid",
+          "type": "Text",
+          "default": "",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "how": [
+        "The same contract as Image → video without a first frame. Identity is weaker, so it is not offered for product shots by default."
+      ],
+      "cache": "Semantic hash.",
+      "cost": "About ¥0.15 per 2 s at draft.",
+      "events": [
+        "JobQueued",
+        "RunSettled"
+      ],
+      "failures": [
+        "A product appears → suggests Keyframes then Image → video."
+      ]
+    },
+    {
+      "id": "gen.extend",
+      "version": "0.1.0",
+      "name": "Extend",
+      "category": "gen",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "api",
+      "capability": "video",
+      "does": "Continues a take past its last frame, when a shot needs to run longer than the model's limit.",
+      "inputs": [
+        {
+          "name": "take",
+          "type": "Take",
+          "multiplicity": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "take",
+          "type": "Take",
+          "multiplicity": "1",
+          "note": "the longer take"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "by",
+          "type": "Duration",
+          "default": "2.0 s",
+          "range": "1–5 s",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "model",
+          "type": "Enum",
+          "default": "same",
+          "range": "same · auto",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "blend",
+          "type": "Duration",
+          "default": "0.3 s",
+          "range": "0–1 s",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "overlap at the seam"
+        }
+      ],
+      "how": [
+        "Feeds the last frames as context to the same model's continuation API; the seam is checked by Continuity."
+      ],
+      "cache": "Semantic hash.",
+      "cost": "Same rate as the source model.",
+      "events": [
+        "JobQueued",
+        "RunSettled"
+      ],
+      "failures": [
+        "Visible seam → offers a cut on the beat instead."
+      ]
+    },
+    {
+      "id": "gen.tts",
+      "version": "0.1.0",
+      "name": "Narration · TTS",
+      "category": "gen",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "api",
+      "capability": "voice",
+      "maps": "domain#VoiceParams",
+      "does": "Speaks a line in the chosen voice, timed to fit its shot.",
+      "inputs": [
+        {
+          "name": "line",
+          "type": "Line",
+          "multiplicity": "1"
+        },
+        {
+          "name": "voice",
+          "type": "VoiceProfile",
+          "multiplicity": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "Audio",
+          "multiplicity": "1"
+        },
+        {
+          "name": "line",
+          "type": "Line",
+          "multiplicity": "1",
+          "note": "with word timings"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "voice",
+          "type": "Enum",
+          "default": "Wen",
+          "shown": "node",
+          "reruns": true,
+          "note": "VoiceParams.voiceId"
+        },
+        {
+          "name": "speed",
+          "type": "Number",
+          "default": "1.0",
+          "range": "0.5–2.0",
+          "shown": "node",
+          "reruns": true,
+          "note": "VoiceParams.speed"
+        },
+        {
+          "name": "emotion",
+          "type": "Enum",
+          "default": "calm",
+          "range": "calm · warm · bright",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "fit",
+          "type": "Enum",
+          "default": "stretch",
+          "range": "none · stretch · rewrite",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "to meet the target length"
+        },
+        {
+          "name": "pronounce",
+          "type": "Text",
+          "default": "茉莉 mò lì",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "canvasRows": [
+        [
+          "VOICE",
+          "Wen · speed 1.0"
+        ],
+        [
+          "LINE",
+          "2.1 s"
+        ]
+      ],
+      "how": [
+        "MOSS-TTS, zero-shot, with the profile's speaker embedding.",
+        "The target length is met by speed first, then time-stretching within ±8% (WSOLA-class), then by asking for a shorter line. Word timings come back for captions."
+      ],
+      "cache": "Semantic hash (text, voice, speed).",
+      "cost": "About ¥0.10 per line; about 5 s.",
+      "events": [
+        "JobQueued",
+        "RunSettled"
+      ],
+      "failures": [
+        "A line too long for its shot → proposes a shorter line as a Choice."
+      ]
+    },
+    {
+      "id": "gen.dialogue",
+      "version": "0.1.0",
+      "name": "Dialogue",
+      "category": "gen",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "api",
+      "capability": "voice",
+      "does": "Voices a conversation between speakers, with turn timing and overlaps.",
+      "inputs": [
+        {
+          "name": "lines",
+          "type": "Line",
+          "multiplicity": "+"
+        },
+        {
+          "name": "voices",
+          "type": "VoiceProfile",
+          "multiplicity": "+"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "Audio",
+          "multiplicity": "*",
+          "note": "one per speaker"
+        },
+        {
+          "name": "lines",
+          "type": "Line",
+          "multiplicity": "*",
+          "note": "timed"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "gap",
+          "type": "Duration",
+          "default": "0.25 s",
+          "range": "0–1 s",
+          "shown": "node",
+          "reruns": true,
+          "note": "between turns"
+        },
+        {
+          "name": "overlap",
+          "type": "Bool",
+          "default": "off",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "room",
+          "type": "Enum",
+          "default": "dry",
+          "range": "dry · room · street",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "how": [
+        "MOSS-TTSD voices each turn with its speaker's profile; turns are aligned on one clock and stems stay separate for the mix."
+      ],
+      "cache": "Per line.",
+      "cost": "About ¥0.10 per line.",
+      "events": [
+        "JobQueued",
+        "RunSettled"
+      ],
+      "failures": [
+        "A speaker without consent → blocked."
+      ]
+    },
+    {
+      "id": "gen.voice",
+      "version": "0.1.0",
+      "name": "Voice design",
+      "category": "gen",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "api",
+      "capability": "voice",
+      "does": "Creates a new voice from a description when no one should be cloned.",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "voice",
+          "type": "VoiceProfile",
+          "multiplicity": "1"
+        },
+        {
+          "name": "options",
+          "type": "Options",
+          "multiplicity": "?",
+          "note": "three candidates to pick from"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "describe",
+          "type": "Text",
+          "default": "warm, unhurried, late 20s",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "language",
+          "type": "Enum",
+          "default": "zh_CN",
+          "range": "zh_CN · en_US",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "candidates",
+          "type": "Int",
+          "default": "3",
+          "range": "1–3",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "how": [
+        "VoiceGenerator samples synthetic speakers from the description; you pick one, and it becomes a VoiceProfile with no real speaker behind it."
+      ],
+      "cache": "Semantic hash plus nonce per candidate.",
+      "cost": "About ¥0.30 for three candidates.",
+      "events": [
+        "JobQueued",
+        "RunSettled",
+        "DecisionOpened",
+        "PickTaken"
+      ],
+      "failures": [
+        "Too close to a known voice → rejected by similarity check."
+      ]
+    },
+    {
+      "id": "gen.music",
+      "version": "0.1.0",
+      "name": "Score",
+      "category": "gen",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "api",
+      "capability": "audio",
+      "does": "Makes or fits music to the cut's length and mood when no licensed track fits.",
+      "inputs": [
+        {
+          "name": "brief",
+          "type": "Brief",
+          "multiplicity": "?"
+        },
+        {
+          "name": "timeline",
+          "type": "Timeline",
+          "multiplicity": "?",
+          "note": "to hit the cut points"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "track",
+          "type": "MusicTrack",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "mood",
+          "type": "Text",
+          "default": "calm, morning",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "length",
+          "type": "Duration",
+          "default": "20.0 s",
+          "range": "5–180 s",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "bpm",
+          "type": "Number",
+          "default": "auto",
+          "range": "60–160",
+          "shown": "inspector",
+          "reruns": true
+        },
+        {
+          "name": "stems",
+          "type": "Bool",
+          "default": "on",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "so the mix can duck"
+        }
+      ],
+      "how": [
+        "Licensed library tracks are tried first and edited to length on bar lines; otherwise MOSS music, conditioned on length and tempo. Generated music is labelled as such."
+      ],
+      "cache": "Semantic hash.",
+      "cost": "Library edit free; generation about ¥0.50.",
+      "events": [
+        "JobQueued",
+        "RunSettled"
+      ],
+      "failures": [
+        "The edit lands off a bar → re-cuts on the nearest downbeat."
+      ]
+    },
+    {
+      "id": "gen.sfx",
+      "version": "0.1.0",
+      "name": "Sound · generate",
+      "category": "gen",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "api",
+      "capability": "audio",
+      "does": "Generates a sound effect from words, timed to an action in the shot.",
+      "inputs": [
+        {
+          "name": "take",
+          "type": "Take",
+          "multiplicity": "?",
+          "note": "to time it to the picture"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "Audio",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "describe",
+          "type": "Text",
+          "default": "kettle starting to steam",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "length",
+          "type": "Duration",
+          "default": "2.0 s",
+          "range": "0.5–10 s",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "sync",
+          "type": "Bool",
+          "default": "on",
+          "shown": "inspector",
+          "reruns": true,
+          "note": "align onsets to motion"
+        }
+      ],
+      "how": [
+        "SoundEffect, a text-to-audio model; with a take wired, onsets are aligned to visual motion peaks."
+      ],
+      "cache": "Semantic hash.",
+      "cost": "About ¥0.05.",
+      "events": [
+        "JobQueued",
+        "RunSettled"
+      ],
+      "failures": []
+    },
+    {
+      "id": "gen.upscale",
+      "version": "0.1.0",
+      "name": "Upscale · interpolate",
+      "category": "gen",
+      "phase": "P1",
+      "registry": "reel07-later",
+      "execution": "model",
+      "capability": "video",
+      "does": "Raises resolution and frame rate for the final render.",
+      "inputs": [
+        {
+          "name": "take",
+          "type": "Take",
+          "multiplicity": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "take",
+          "type": "Take",
+          "multiplicity": "1"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "to",
+          "type": "Enum",
+          "default": "1080p",
+          "range": "1080p · 1440p · 2160p",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "fps",
+          "type": "Enum",
+          "default": "30",
+          "range": "24 · 30 · 60",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "denoise",
+          "type": "Ratio",
+          "default": "0.2",
+          "range": "0–1",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "how": [
+        "Video super-resolution and frame interpolation (Real-ESRGAN and RIFE-class), local GPU or provider; runs only for final fidelity, never on drafts."
+      ],
+      "cache": "Semantic hash.",
+      "cost": "Local free; about ¥0.05 per second by provider.",
+      "events": [
+        "JobQueued",
+        "RunSettled"
+      ],
+      "failures": []
+    },
+    {
+      "id": "out.shot",
+      "version": "0.1.0",
+      "name": "Shot",
+      "category": "out",
+      "phase": "P0",
+      "registry": "new-canvas",
+      "execution": "local",
+      "capability": "—",
+      "does": "Lands a take in its storyboard slot on the controller, with its timing.",
+      "inputs": [
+        {
+          "name": "take",
+          "type": "Take",
+          "multiplicity": "1"
+        },
+        {
+          "name": "checks",
+          "type": "CheckResult",
+          "multiplicity": "*"
+        }
+      ],
+      "outputs": [],
+      "parameters": [
+        {
+          "name": "slot",
+          "type": "Text",
+          "default": "SC 03 · shot 3",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "accept",
+          "type": "Enum",
+          "default": "when_checks_pass",
+          "range": "when_checks_pass · ask",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "keep_takes",
+          "type": "Int",
+          "default": "3",
+          "range": "1–9",
+          "shown": "inspector",
+          "reruns": false,
+          "note": "earlier takes stay as alternates"
+        }
+      ],
+      "canvasRows": [
+        [
+          "SLOT",
+          "SC 03 · shot 3"
+        ],
+        [
+          "TIME",
+          "0:04–0:06"
+        ]
+      ],
+      "how": [
+        "Binds the take to the storyboard (AssetAdopted); the controller reads storyboards, not the graph, so the two never disagree.",
+        "A blocking check leaves the take in the slot with a warning, not accepted."
+      ],
+      "cache": "None.",
+      "cost": "Free.",
+      "events": [
+        "AssetAdopted",
+        "TakeChosen"
+      ],
+      "failures": [
+        "A blocking finding → shown in the slot, not accepted."
+      ]
+    },
+    {
+      "id": "out.captions",
+      "version": "0.1.0",
+      "name": "Captions",
+      "category": "out",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "local",
+      "capability": "compose",
+      "does": "Turns voiced lines into timed captions in the brand's type, kept inside the safe area.",
+      "inputs": [
+        {
+          "name": "lines",
+          "type": "Line",
+          "multiplicity": "+",
+          "note": "with word timings"
+        },
+        {
+          "name": "spec",
+          "type": "PlatformSpec",
+          "multiplicity": "?"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "captions",
+          "type": "Caption",
+          "multiplicity": "*"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "style",
+          "type": "Enum",
+          "default": "brand",
+          "range": "brand · plain · none",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "burn",
+          "type": "Bool",
+          "default": "on",
+          "shown": "node",
+          "reruns": false,
+          "note": "burned in at export"
+        },
+        {
+          "name": "max_chars",
+          "type": "Int",
+          "default": "14",
+          "range": "8–24",
+          "shown": "inspector",
+          "reruns": false,
+          "note": "per line"
+        }
+      ],
+      "how": [
+        "Line breaks on word timings; text goes into a controlled subtitle file with escaped syntax and pinned fonts, never into a shell command."
+      ],
+      "cache": "Pure function.",
+      "cost": "Free.",
+      "events": [
+        "ParamSet"
+      ],
+      "failures": [
+        "Caption outside the safe area → moved up and flagged."
+      ]
+    },
+    {
+      "id": "out.mix",
+      "version": "0.1.0",
+      "name": "Mix",
+      "category": "out",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "local",
+      "capability": "compose",
+      "does": "Balances narration, music and effects: levels, ducking, fades.",
+      "inputs": [
+        {
+          "name": "voice",
+          "type": "Audio",
+          "multiplicity": "*"
+        },
+        {
+          "name": "music",
+          "type": "MusicTrack",
+          "multiplicity": "?"
+        },
+        {
+          "name": "sfx",
+          "type": "Audio",
+          "multiplicity": "*"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "Audio",
+          "multiplicity": "*",
+          "note": "stems kept for the timeline"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "duck",
+          "type": "Number",
+          "default": "−8 dB",
+          "range": "−18 – 0",
+          "shown": "node",
+          "reruns": false,
+          "note": "the recipe default"
+        },
+        {
+          "name": "target",
+          "type": "Number",
+          "default": "−14 LUFS",
+          "range": "−24 – −10",
+          "shown": "node",
+          "reruns": false
+        },
+        {
+          "name": "fades",
+          "type": "Duration",
+          "default": "0.3 s",
+          "range": "0–2 s",
+          "shown": "inspector",
+          "reruns": false
+        }
+      ],
+      "how": [
+        "Gains, ducking and fades become AudioClip fields (gainDb, fadeInUs, fadeOutUs) in the timeline, so preview and export mix identically."
+      ],
+      "cache": "Pure function.",
+      "cost": "Free.",
+      "events": [
+        "ParamSet"
+      ],
+      "failures": [
+        "Narration masked by music → raises the duck and flags it."
+      ]
+    },
+    {
+      "id": "out.compose",
+      "version": "0.1.0",
+      "name": "Compose",
+      "canvasTitle": "Animatic",
+      "category": "out",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "local",
+      "capability": "compose",
+      "maps": "domain#ComposeParams",
+      "does": "Assembles the timeline (shots, narration, music, captions) that the preview and the export both play. On the canvas it is titled by its fidelity: Animatic, Draft cut, Final cut.",
+      "inputs": [
+        {
+          "name": "timeline",
+          "type": "Timeline",
+          "multiplicity": "1"
+        },
+        {
+          "name": "audio",
+          "type": "Audio",
+          "multiplicity": "*"
+        },
+        {
+          "name": "captions",
+          "type": "Caption",
+          "multiplicity": "*"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preview",
+          "type": "Video",
+          "multiplicity": "1",
+          "note": "to the controller"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "fidelity",
+          "type": "Enum",
+          "default": "animatic",
+          "range": "animatic · draft · final",
+          "shown": "node",
+          "reruns": true,
+          "note": "labelled on the preview"
+        },
+        {
+          "name": "preset",
+          "type": "Enum",
+          "default": "vertical_1080",
+          "range": "vertical_1080 · landscape_1080 · square_1080",
+          "shown": "node",
+          "reruns": true,
+          "note": "ComposeParams.presetId"
+        },
+        {
+          "name": "background",
+          "type": "Color",
+          "default": "#0B0D11",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "canvasRows": [
+        [
+          "SCENE",
+          "SC 03 · 6.0 s"
+        ],
+        [
+          "TO",
+          "controller"
+        ]
+      ],
+      "how": [
+        "A deterministic edit, no model: TimelineIR compiled into an allowlisted filter graph and rendered with ffmpeg-class tools.",
+        "Fast enough to rebuild on every change; never substitutes a sketch into an approved final silently."
+      ],
+      "cache": "Per timeline hash and preset.",
+      "cost": "Free (local); about 2 s per scene at animatic.",
+      "events": [
+        "ProjectionInvalidated"
+      ],
+      "failures": [
+        "A missing final asset → the preview labels its fidelity; export waits."
+      ]
+    },
+    {
+      "id": "out.export",
+      "version": "0.1.0",
+      "name": "Export",
+      "category": "out",
+      "phase": "P0",
+      "registry": "p0-registry",
+      "execution": "local",
+      "capability": "compose",
+      "does": "Renders the final file for each platform: full resolution, captions, loudness, names.",
+      "inputs": [
+        {
+          "name": "timeline",
+          "type": "Timeline",
+          "multiplicity": "1"
+        },
+        {
+          "name": "specs",
+          "type": "PlatformSpec",
+          "multiplicity": "+"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "files",
+          "type": "Video",
+          "multiplicity": "*",
+          "note": "one per platform"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "presets",
+          "type": "Enum",
+          "default": "vertical_1080",
+          "range": "vertical_1080 · landscape_1080 · square_1080",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "captions",
+          "type": "Bool",
+          "default": "on",
+          "shown": "node",
+          "reruns": true
+        },
+        {
+          "name": "file_name",
+          "type": "Text",
+          "default": "{project}-{platform}-{date}",
+          "shown": "inspector",
+          "reruns": false
+        },
+        {
+          "name": "watermark",
+          "type": "Bool",
+          "default": "off",
+          "shown": "inspector",
+          "reruns": true
+        }
+      ],
+      "how": [
+        "Needs RenderApproved: a person approves the quote and plan. Then upscales where needed, burns captions, normalises loudness per platform and writes MP4 (H.264 and AAC, 48 kHz).",
+        "Probes codec, size, duration and streams before marking the file delivered."
+      ],
+      "cache": "Per timeline hash and preset.",
+      "cost": "Upscaling only; about 1–3 min.",
+      "events": [
+        "RenderApproved",
+        "ExportRequested",
+        "Exported"
+      ],
+      "failures": [
+        "A blocking finding → export waits until it is fixed or waived by a person."
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "group.look",
+      "version": "0.1.0",
+      "name": "Look · Soft morning film",
+      "nodes": [
+        "ctl.style",
+        "ctl.lighting",
+        "ctl.filter"
+      ],
+      "locked": true,
+      "does": "The project's look: style, light and grade decided together and locked after the Look decision (#4).",
+      "inputs": [
+        {
+          "name": "refs",
+          "type": "Image",
+          "multiplicity": "*",
+          "note": "→ Visual style"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "look",
+          "type": "Look",
+          "multiplicity": "1",
+          "note": "style + light + grade"
+        }
+      ],
+      "exposed": [
+        {
+          "name": "strength",
+          "path": "ctl.style.strength",
+          "value": "0.7"
+        },
+        {
+          "name": "temperature",
+          "path": "ctl.lighting.temperature",
+          "value": "4300 K"
+        },
+        {
+          "name": "grain",
+          "path": "ctl.filter.grain",
+          "value": "0.12"
+        }
+      ],
+      "rule": "Locked: no member reruns; unlocking (LockReleased) is a new checkpoint, and everything that read the look goes stale."
+    },
+    {
+      "id": "group.hero",
+      "version": "0.1.0",
+      "name": "Product hero shot",
+      "nodes": [
+        "ctl.camera",
+        "ctl.lighting",
+        "check.text"
+      ],
+      "locked": false,
+      "does": "A shot that sells the product: a slow move to the label, light that reads the label, and a check that it does.",
+      "inputs": [
+        {
+          "name": "product",
+          "type": "Subject",
+          "multiplicity": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "camera",
+          "type": "CameraMove",
+          "multiplicity": "1"
+        },
+        {
+          "name": "light",
+          "type": "LightRig",
+          "multiplicity": "1"
+        },
+        {
+          "name": "label",
+          "type": "CheckResult",
+          "multiplicity": "1"
+        }
+      ],
+      "exposed": [
+        {
+          "name": "move",
+          "path": "ctl.camera.move",
+          "value": "push_in"
+        },
+        {
+          "name": "key",
+          "path": "ctl.lighting.key",
+          "value": "window"
+        },
+        {
+          "name": "fact",
+          "path": "check.text.fact",
+          "value": "Moli jasmine"
+        }
+      ],
+      "rule": "Unlocked: members can be tuned; the group keeps them wired."
+    },
+    {
+      "id": "group.checks",
+      "version": "0.1.0",
+      "name": "Checks · brand-safe",
+      "nodes": [
+        "check.brand",
+        "check.text",
+        "check.platform",
+        "check.continuity",
+        "check.claims"
+      ],
+      "locked": false,
+      "does": "Every check a brand video needs before it ships, run on every take and on the cut.",
+      "inputs": [
+        {
+          "name": "media",
+          "type": "Take",
+          "multiplicity": "+"
+        },
+        {
+          "name": "timeline",
+          "type": "Timeline",
+          "multiplicity": "?"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "results",
+          "type": "CheckResult",
+          "multiplicity": "*"
+        },
+        {
+          "name": "pass",
+          "type": "Signal",
+          "multiplicity": "1",
+          "note": "when nothing blocks"
+        }
+      ],
+      "exposed": [
+        {
+          "name": "platform",
+          "path": "check.platform.platform",
+          "value": "douyin"
+        },
+        {
+          "name": "fact",
+          "path": "check.text.fact",
+          "value": "Moli jasmine"
+        },
+        {
+          "name": "on_fail",
+          "path": "check.brand.on_fail",
+          "value": "warn"
+        }
+      ],
+      "rule": "Content safety runs on every asset anyway and is not part of any group."
+    },
+    {
+      "id": "group.scene",
+      "version": "0.1.0",
+      "name": "Scene pipeline",
+      "nodes": [
+        "gen.image",
+        "logic.choice",
+        "gen.i2v",
+        "gen.tts",
+        "out.mix"
+      ],
+      "locked": false,
+      "does": "The recipe's scene group: keyframes, an optional choice, image to video, narration and the scene mix.",
+      "inputs": [
+        {
+          "name": "shots",
+          "type": "ShotList",
+          "multiplicity": "1"
+        },
+        {
+          "name": "look",
+          "type": "Look",
+          "multiplicity": "?"
+        },
+        {
+          "name": "lines",
+          "type": "Line",
+          "multiplicity": "*"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "takes",
+          "type": "Take",
+          "multiplicity": "*"
+        },
+        {
+          "name": "audio",
+          "type": "Audio",
+          "multiplicity": "*"
+        }
+      ],
+      "exposed": [
+        {
+          "name": "model",
+          "path": "gen.i2v.model",
+          "value": "seedance"
+        },
+        {
+          "name": "fidelity",
+          "path": "gen.i2v.fidelity",
+          "value": "draft"
+        },
+        {
+          "name": "variants",
+          "path": "gen.image.variants",
+          "value": "1"
+        }
+      ],
+      "rule": "Recipe nodeGroups.scene: keyframe → image-to-video → upscale? → narration-line → mix."
+    },
+    {
+      "id": "group.cut",
+      "version": "0.1.0",
+      "name": "Cut",
+      "nodes": [
+        "out.compose",
+        "out.captions",
+        "out.export"
+      ],
+      "locked": false,
+      "does": "The recipe's cut group: compose the timeline, add captions, export per platform.",
+      "inputs": [
+        {
+          "name": "timeline",
+          "type": "Timeline",
+          "multiplicity": "1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "files",
+          "type": "Video",
+          "multiplicity": "*"
+        }
+      ],
+      "exposed": [
+        {
+          "name": "presets",
+          "path": "out.export.presets",
+          "value": "vertical_1080"
+        },
+        {
+          "name": "captions",
+          "path": "out.captions.style",
+          "value": "brand"
+        }
+      ],
+      "rule": "Recipe nodeGroups.cut: compose → captions → export."
+    }
+  ],
+  "groupSchema": "{\n  id, name, version,\n  nodes:   [{id, type@version, params}],\n  edges:   [[fromNode, toNode]],\n  exposed: {inputs: [{port, to: node}], outputs: [{port, from: node}],\n            params: [{name, path: node.param}]},\n  lock:    {lockId, referenceHashes} | null\n}",
+  "recipeAliases": {
+    "keyframe": "gen.image",
+    "image-to-video": "gen.i2v",
+    "upscale": "gen.upscale",
+    "narration-line": "gen.tts",
+    "score-slice": "ref.music",
+    "mix": "out.mix",
+    "compose": "out.compose",
+    "captions": "out.captions",
+    "export": "out.export"
+  },
+  "openQuestions": [
+    {
+      "topic": "Registry",
+      "question": "Nodes new on the canvas (camera, lighting, filter, grade, lens, location, if, sequence, for each, select, brand kit, shot, platform, claims, safety, loudness) are in neither the P0 registry nor Reel 07.7. Register them, or move them later."
+    },
+    {
+      "topic": "Engine D",
+      "question": "Massing and the scene program depend on D10 (Reel 11.2). Until then, Massing makes only the depth guide for keyframes."
+    },
+    {
+      "topic": "The Critic",
+      "question": "Brand, label text and continuity are the Critic's work (MOSS-VL and rules), P1 in Reel 07.7, though the canvas shows them now."
+    },
+    {
+      "topic": "Findings in P0",
+      "question": "The P0 checks (platform, claims, safety) emit FindingRecorded, but finding.record comes later in the contract."
+    },
+    {
+      "topic": "Audio capability",
+      "question": "Music and sound generation need a capability; the contract lists image, video, voice, compose."
+    },
+    {
+      "topic": "Aspect 3:4",
+      "question": "The recipe lists 3:4 for Xiaohongshu; ImageParams and VideoParams allow 9:16, 16:9, 1:1 only."
+    },
+    {
+      "topic": "Camera moves",
+      "question": "VideoParams.camera allows static, push_in, pan_left, pan_right, orbit. Tilt, crane, pull-out and handheld need a contract change."
+    },
+    {
+      "topic": "Progress",
+      "question": "Show percentages only when the provider reports them; otherwise the node shows queued or running."
+    }
+  ]
+}

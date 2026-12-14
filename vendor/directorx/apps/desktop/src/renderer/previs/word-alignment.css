@@ -1,0 +1,45 @@
+.stage-word-editor { border-top: 1px solid var(--line, #444); padding-top: 8px; display: grid; gap: 8px; }
+.stage-word-editor p, .stage-apex-editor p { margin: 0; color: var(--text-2, #bbb); font-size: 11px; line-height: 1.5; }
+.stage-word-buttons, .stage-word-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.stage-word-list { max-height: 130px; overflow-y: auto; }
+.stage-word-list button { padding: 4px 7px; min-width: 0; min-height: 26px; font-size: 12px; }
+.stage-word-list button[aria-pressed="true"] { outline: 1px solid var(--text, #eee); }
+.stage-word-list button.untimed { border-bottom: 1px dashed var(--text-2, #bbb); }
+.stage-word-detail, .stage-apex-editor { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 8px; }
+.stage-apex-editor { border-top: 1px solid var(--line, #444); padding-top: 10px; }
+.stage-apex-editor > * { min-width: 0; max-width: 100%; }
+.stage-action-editor .stage-apex-editor label { flex-direction: column; align-items: stretch; }
+.stage-apex-editor select, .stage-apex-editor input[type="range"] { width: 100%; }
+.stage-apex-editor p { overflow-wrap: anywhere; }
+.stage-word-track .stage-track-lane { height: 30px; min-height: 30px; }
+.stage-word-track .stage-word-block { position: absolute; display: flex; align-items: stretch; top: 3px; height: 24px; min-width: 2px; box-sizing: border-box; border: 1px solid var(--line, #444); background: var(--panel, #222); color: var(--text, #eee); border-radius: 2px; touch-action: none; }
+.stage-word-block[data-selected="true"], .stage-word-block.dragging { outline: 1px solid var(--text, #eee); }
+.stage-word-block.speaking { background: var(--text, #eee); color: var(--bg, #222); }
+.stage-word-track .stage-word-body { flex: 1; min-width: 0; min-height: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 2px; border: 0; border-radius: 0; background: transparent; color: inherit; font-size: 10px; cursor: grab; touch-action: none; }
+.stage-word-block[data-locked="true"] .stage-word-body { cursor: pointer; }
+.stage-word-track .stage-word-edge { flex: 0 1 4px; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; cursor: ew-resize; touch-action: none; }
+.stage-word-edge::after { content: ""; width: 1px; height: 10px; background: currentColor; opacity: .45; }
+.stage-word-apex { position: absolute; top: 0; bottom: 0; width: 1px; background: currentColor; pointer-events: none; z-index: 2; }
+.stage-word-apex::before { content: ""; position: absolute; top: 0; left: -2px; width: 5px; height: 5px; background: currentColor; transform: rotate(45deg); }
+.stage-apex-marker { position: absolute; top: 0; bottom: 0; width: 1px; background: currentColor; pointer-events: none; }
+
+.stage-apex-disclosure { border-top: 1px solid var(--line); padding-top: 10px; }
+.stage-apex-disclosure summary { cursor: pointer; font-weight: 500; }
+.stage-apex-disclosure .stage-apex-editor { border-top: 0; }
+
+.stage-overlay-editor .stage-properties.stage-floating-panel.stage-word-inspector { right: calc(var(--stage-properties-width, 248px) + 24px); width: var(--stage-properties-width, 248px); }
+.stage-word-inspector .stage-floating-header { justify-content: space-between; }
+.stage-word-inspector .stage-floating-header > span { padding: 0 10px; }
+.stage-word-full-text { font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }
+.stage-word-binding-section, .stage-word-binding { display: grid; gap: 8px; min-width: 0; }
+.stage-word-binding-section { border-top: 1px solid var(--line); padding-top: 10px; }
+.stage-word-binding { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.stage-word-binding > span { overflow-wrap: anywhere; }
+.pop.stage-word-tooltip { max-width: min(360px, calc(100vw - 24px)); padding: 6px 10px; border-radius: 4px; font-size: 12px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; pointer-events: none; z-index: 100; }
+.stage-word-tooltip strong { display: block; font-size: 13px; font-weight: 500; }
+.stage-word-tooltip span { color: var(--text-2); }
+@media (max-width: 720px) {
+  .stage-overlay-editor:has(.stage-word-inspector) .stage-dialogue-panel,
+  .stage-overlay-editor .stage-properties.stage-floating-panel.stage-word-inspector { width: calc((100% - 36px) / 2); max-width: calc((100% - 36px) / 2); }
+  .stage-overlay-editor .stage-properties.stage-floating-panel.stage-word-inspector { right: calc((100% - 36px) / 2 + 24px); }
+}

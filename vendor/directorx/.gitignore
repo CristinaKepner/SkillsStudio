@@ -1,0 +1,33 @@
+# What the MVP worktree keeps out of git: one list, with a note for each rule.
+#
+# Each checkout reads only the .gitignore files in its own tree. The main directory's .gitignore
+# (agents/, docs/) does not reach in here, so this file holds every rule for this line
+# of work, and no folder keeps a list of its own. What stays out of git, and why, is also in
+# docs/repository-guide.md (Not in git).
+
+# Review comments saved by tools/serve.mjs, one JSON file per page. Kept locally; remove this rule
+# to commit them with the documents.
+comments/
+
+# The app (apps/, packages/): dependencies, build output, test reports and screenshots.
+node_modules/
+apps/desktop/out/
+apps/desktop/release/
+apps/desktop/test-results/
+apps/desktop/test/e2e/shots/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# The contract's runnable reference (packages/contracts/reference/): its build and its local database.
+packages/contracts/reference/dist/
+packages/contracts/reference/runtime/
+
+# DirectorX projects are local work; the test fixtures in packages/fixtures/ are the exception.
+*.dxproj/
+!packages/fixtures/**/*.dxproj/
+
+# Python caches and macOS folder settings.
+__pycache__/
+*.pyc
+.DS_Store

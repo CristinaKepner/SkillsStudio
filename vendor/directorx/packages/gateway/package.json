@@ -1,0 +1,16 @@
+{
+  "name": "@dx/gateway",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The execution port and its local implementation: price book, quotes, the budget guard, and provider adapters for Seedance (Volcengine Ark) and MOSS-Image (official Hugging Face Space).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./pricebook": "./src/pricebook.ts"
+  },
+  "dependencies": {
+    "@dx/contracts": "0.1.0",
+    "@dx/domain": "0.1.0",
+    "@dx/flow": "0.1.0"
+  }
+}

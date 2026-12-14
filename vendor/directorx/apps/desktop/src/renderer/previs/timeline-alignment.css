@@ -1,0 +1,1 @@
+.stage-timeline-alignment { position: fixed; z-index: 10000; pointer-events: none; border-left: 1px dashed var(--text, #eee); color: var(--text, #eee); font-size: 10px; padding: 2px 4px; box-sizing: border-box; text-shadow: 0 1px 2px var(--panel, #111); }

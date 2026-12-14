@@ -1,0 +1,41 @@
+{
+  "name": "moss-create-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DirectorX MVP: a node canvas with asset, reference and generation nodes, a priced Seedance and MOSS-Image gateway, and a Director that plans nodes through MCP.",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @dx/desktop",
+    "build": "npm run build -w @dx/desktop",
+    "start": "npm run start -w @dx/desktop",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run e2e -w @dx/desktop",
+    "package": "npm run package -w @dx/desktop --",
+    "package:mac": "npm run package -w @dx/desktop -- --mac",
+    "package:win": "npm run package -w @dx/desktop -- --win",
+    "smoke": "npm run smoke -w @dx/desktop --",
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "npm run typecheck && npm test",
+    "dx": "node apps/desktop/out/cli.mjs",
+    "mcp": "node apps/desktop/out/mcp-server.mjs"
+  },
+  "overrides": {
+    "onnxruntime-node": { "adm-zip": "0.6.1" }
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12"
+  }
+}

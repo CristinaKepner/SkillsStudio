@@ -1,0 +1,14 @@
+.joint-curve-content { display: grid; gap: 8px; padding-top: 8px; }
+.joint-curve-content fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.joint-curve-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 8px; }
+.joint-curve-grid .stage-field { margin-bottom: 4px; }
+.joint-curve-layer { grid-column: 1 / -1; }
+.joint-curve-panel svg { display: block; width: 100%; background: var(--bg); border-radius: 4px; }
+.joint-curve-baseline { fill: none; stroke: var(--line); }
+.joint-curve-playhead { fill: none; stroke: var(--text-3); }
+.joint-curve-path { fill: none; stroke: #79a9ef; stroke-width: 1.5; }
+.joint-curve-panel svg circle { fill: #79a9ef; }
+.joint-curve-panel svg circle.is-selected { fill: var(--text); }
+.joint-curve-keys { display: flex; gap: 4px; flex-wrap: wrap; max-height: 100px; overflow: auto; }
+.joint-curve-keys .btn[aria-pressed=true] { outline: 1px solid #79a9ef; outline-offset: -1px; }
+.joint-curve-buttons { display: flex; flex-wrap: wrap; gap: 6px; }

@@ -9,6 +9,7 @@ import { Store } from './store.mjs';
 import { ScoutBrowser, scoutSession } from './scout/driver.mjs';
 import { runScout } from './scout/agent.mjs';
 import { makeClient, MODELS, PROVIDERS } from './llm.mjs';
+import { createDirectorXRuntime } from './lab/directorx-runtime.mjs';
 import { registerLab } from './lab/ipc.mjs';
 import { findTools, ensureFfmpeg, setToolsDir } from './media/tools.mjs';
 import { fetchVideo, importLocalFile, isXPost, canonicalXUrl } from './media/fetch.mjs';
@@ -37,11 +38,14 @@ if (process.env.SKILLSLAB_PROXY) {
 }
 if (process.env.SKILLSLAB_USER_DATA) app.setPath('userData', process.env.SKILLSLAB_USER_DATA);
 
+app.commandLine.appendSwitch('force_high_performance_gpu');
 protocol.registerSchemesAsPrivileged([
+  { scheme: 'dx-asset', privileges: { standard:true, secure:true, supportFetchAPI:true, stream:true, corsEnabled:true } },
   { scheme: 'sslab', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, corsEnabled: false } },
 ]);
 
 let win = null;
+let ensureDirectorX;
 let settings;
 let store;
 let browser;
@@ -451,6 +455,7 @@ function pipelineSteps(c) {
 function handle(name, fn) {
   ipcMain.handle(name, async (_e, ...args) => {
     try {
+      if (!win || _e.sender !== win.webContents || _e.senderFrame !== win.webContents.mainFrame) throw new Error("Lab window required");
       return { ok: true, data: await fn(...args) };
     } catch (err) {
       return { ok: false, error: String(err && err.message ? err.message : err) };
@@ -481,12 +486,12 @@ function registerIpc() {
     settings.setMediaKey(String(key || '').trim());
     return settings.public();
   });
-  handle('settings:set', (patch) => {
+  handle('settings:set', async (patch) => {
     if (patch && ('agentBridge' in patch || 'agentPort' in patch)) setTimeout(() => syncBridge(true), 0);
     const before = settings.get('workspace');
     const channelBefore = settings.get('updateChannel');
     const r = settings.set(patch);
-    if (r.workspace !== before) store = new Store(r.workspace);
+    if (r.workspace !== before) { await ensureDirectorX?.closeAll(); store = new Store(r.workspace); }
     if (r.updateChannel !== channelBefore) updater.reset();
     return r;
   });
@@ -1041,7 +1046,10 @@ app.whenReady().then(() => {
   registerProtocol();
   updater = createUpdater({ settings, defaults, emit, win: () => win, busy: () => jobs.size > 0 || !!scoutRun || !!lab?.busy() });
   registerIpc();
+  ensureDirectorX = createDirectorXRuntime(settings, { window: () => win, onReturn: projectId => emit({type:'directorx:returned', projectId}) });
+  handle('lab:openDirectorX', async id => { await ensureDirectorX(id, {focus:true}); return {open:true}; });
   lab = registerLab({
+    ensureDirectorX,
     handle: (name, fn) => { labApi[name] = fn; handle(name, fn); }, settings, net, emit, client, tools, dialog, shell, resources: RESOURCES, version: app.getVersion(),
     win: () => win,
     candStore: () => store,
@@ -1063,7 +1071,7 @@ app.whenReady().then(() => {
   setTimeout(() => {
     try { classifyMine(mineEntries(store.skillsRoot()).filter((e) => e.classified === 'none' || e.classified === 'guess').map((e) => e.name)); } catch {}
   }, 4000);
-  if (process.env.SKILLSLAB_SELFTEST) import(pathToFileURL(process.env.SKILLSLAB_SELFTEST).href).then((m) => m.selftest({ win, browser, settings, store, emit, client, stepAnalyze, stepReverse, tools })).catch((e) => {
+  if (process.env.SKILLSLAB_SELFTEST) import(pathToFileURL(process.env.SKILLSLAB_SELFTEST).href).then((m) => m.selftest({ win, browser, settings, store, ensureDirectorX, emit, client, stepAnalyze, stepReverse, tools })).catch((e) => {
     console.error('SELFTEST FAILED', e);
     app.exit(1);
   });
@@ -1073,6 +1081,12 @@ app.whenReady().then(() => {
 });
 
 app.on('will-quit', () => { bridge?.close().catch(() => {}); });
+let readyToQuit = false;
+app.on('before-quit', (event) => {
+  if (readyToQuit || !ensureDirectorX) return;
+  event.preventDefault();
+  ensureDirectorX.closeAll().finally(() => { readyToQuit = true; app.quit(); });
+});
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();

@@ -1,0 +1,19 @@
+{
+  "name": "@dx/cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "dx: the terminal entry point. Opens a project headless, runs the Director from the terminal, prints MCP setup for Claude Code and Codex.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dx/contracts": "0.1.0",
+    "@dx/director": "0.1.0",
+    "@dx/flow": "0.1.0",
+    "@dx/gateway": "0.1.0",
+    "@dx/local-core": "0.1.0",
+    "@dx/mcp-server": "0.1.0",
+    "@modelcontextprotocol/sdk": "1.32.1"
+  }
+}

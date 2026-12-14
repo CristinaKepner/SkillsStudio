@@ -84,7 +84,7 @@ jobs:
           fi
 
       # The dmg is made here rather than by electron-builder, whose formats stop at bzip2: LZMA
-      # (ULMO, macOS 10.15+) is about a fifth smaller, which keeps it under 100 MB.
+      # (ULMO, macOS 10.15+) is about a fifth smaller.
       - name: Make the dmg (LZMA)
         run: |
           APP=$(ls -d dist/mac*/"SkillsLab Studio.app" | head -1)
@@ -132,9 +132,9 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$APP/Contents/Info.plist" | tee dist/minos-darwin.txt
           echo "minos=$(cat dist/minos-darwin.txt)" >> "$GITHUB_OUTPUT"
           ls -la dist/*.dmg
-          # Installers are kept small (no ffmpeg, fetched on first use; thumbnails only). Over 100 MB
-          # is reported, not fatal: size is not a release blocker.
-          for f in dist/*.dmg; do s=$(stat -f%z "$f"); echo "$f $((s/1048576)) MB ($s bytes)"; [ "$s" -lt 104857600 ] || echo "::warning::$f is over 100 MB"; done
+          # Installers are kept small (ffmpeg is fetched on first use; thumbnails only). Over 100 MB is
+          # reported, not fatal. The 3D director (WebGL, native inference) must keep each package under 250 MiB.
+          for f in dist/*.dmg; do s=$(stat -f%z "$f"); echo "$f $((s/1048576)) MB ($s bytes)"; [ "$s" -lt 104857600 ] || echo "::warning::$f is over 100 MB"; [ "$s" -lt 262144000 ] || { echo "::error::$f is over 250 MiB"; exit 1; }; done
 
       # Launch the packaged app and run the self test against it: the scout driver on a local
       # fixture page (gates included) and the media pipeline with the bundled ffmpeg.
@@ -227,7 +227,7 @@ jobs:
           test -f "$APP/SkillsLab Studio.exe"
           ls dist/*setup*.exe dist/*portable*.exe
           du -sh "$APP"/* | sort -h | tail -8
-          for f in dist/*setup*.exe dist/*portable*.exe; do s=$(stat -c%s "$f"); echo "$f $((s/1048576)) MB"; [ "$s" -lt 104857600 ] || echo "::warning::$f is over 100 MB"; done
+          for f in dist/*setup*.exe dist/*portable*.exe; do s=$(stat -c%s "$f"); echo "$f $((s/1048576)) MB"; [ "$s" -lt 104857600 ] || echo "::warning::$f is over 100 MB"; [ "$s" -lt 262144000 ] || { echo "::error::$f is over 250 MiB"; exit 1; }; done
       # Run the packaged app's self test: the scout driver on a local fixture page and the media
       # pipeline with the bundled ffmpeg. Results are read from report.json, not stdout.
       - name: Self test the packaged app

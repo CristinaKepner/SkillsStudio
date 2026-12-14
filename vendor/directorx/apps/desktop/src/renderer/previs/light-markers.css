@@ -1,0 +1,25 @@
+.stage-light-marker {
+  position: absolute; z-index: 4; transform: translate(-50%, -50%); display: grid; place-items: center;
+  width: 30px; height: 30px; padding: 0; border: 1px solid #ffffffa8; border-radius: 50%;
+  color: var(--light-color, #fff); background: #242626dc; box-shadow: 0 1px 5px #0004;
+  cursor: pointer;
+}
+.stage-light-marker[hidden] { display: none; }
+.stage-light-marker:hover, .stage-light-marker[aria-pressed="true"] { background: #171919; outline: 2px solid #ffffffb8; outline-offset: 2px; }
+
+.stage-light-grip {
+  position: absolute; z-index: 5; transform: translate(-50%, -50%); width: 20px; height: 20px;
+  display: grid; place-items: center; padding: 0; border: 0; background: transparent;
+  cursor: grab; touch-action: none; user-select: none;
+}
+.stage-light-grip[hidden] { display: none; }
+.stage-light-grip::before {
+  content: ""; width: 8px; height: 8px; box-sizing: border-box; border-radius: 2px;
+  background: white; border: 1px solid #473622; box-shadow: 0 0 0 1px #ffbd69;
+}
+.stage-light-grip:hover::before, .stage-light-grip:active::before { background: #ffcf87; }
+.stage-light-grip:active { cursor: grabbing; }
+.stage-light-grip[data-size]::after {
+  content: attr(data-size); position: absolute; bottom: 100%; width: max-content; pointer-events: none;
+  color: white; background: #242626ed; border-radius: 3px; padding: 2px 5px; font: 12px/1.4 system-ui;
+}

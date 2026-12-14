@@ -1,0 +1,15 @@
+{
+  "name": "@dx/previs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portable whitebox stage documents, deterministic evaluation and editing geometry.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./reference-film-skill": "./src/reference-film-skill.ts"
+  },
+  "devDependencies": {
+    "three": "0.187.0",
+    "@types/three": "0.187.0"
+  }
+}

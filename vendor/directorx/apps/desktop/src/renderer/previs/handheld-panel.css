@@ -1,0 +1,148 @@
+.stage-camera-browser {
+  container: camera-browser / inline-size;
+}
+.stage-overlay-editor .stage-camera-browser > .stage-floating-body {
+  display: grid;
+  grid-template-columns: clamp(80px, 33%, 128px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  padding: 0;
+}
+.stage-camera-selector {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-inline-end: 1px solid var(--line);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.stage-camera-actions,
+.stage-camera-list {
+  display: grid;
+  gap: 3px;
+  padding: 5px;
+}
+.stage-camera-actions {
+  border-bottom: 1px solid var(--line);
+}
+.stage-camera-selector .btn {
+  justify-content: flex-start;
+  min-height: 26px;
+  height: auto;
+  gap: 4px;
+  padding: 5px 3px;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: start;
+}
+.stage-camera-actions button[aria-pressed="true"],
+.stage-camera-list .stage-list-item[aria-pressed="true"] {
+  background: var(--hover);
+  box-shadow: inset 2px 0 currentColor;
+  color: var(--text);
+}
+.stage-camera-list .stage-list-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 4px;
+  row-gap: 2px;
+  min-width: 0;
+}
+.stage-camera-list small {
+  grid-column: 2;
+}
+.stage-camera-detail {
+  min-width: 0;
+  min-height: 0;
+  padding: 8px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.stage-camera-detail .stage-inline > label {
+  align-items: stretch;
+}
+.stage-camera-detail .stage-field > span {
+  white-space: normal;
+}
+.stage-camera-detail .stage-handheld {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.stage-camera-detail .btn {
+  min-height: 26px;
+  height: auto;
+  padding: 5px 6px;
+  line-height: 1.3;
+}
+@container camera-browser (max-width: 230px) {
+  .stage-overlay-editor .stage-camera-browser > .stage-floating-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .stage-camera-selector {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .stage-camera-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: 0;
+  }
+  .stage-camera-list {
+    display: flex;
+    gap: 4px;
+    padding-top: 0;
+    overflow-x: auto;
+  }
+  .stage-camera-list .stage-list-item {
+    flex: none;
+    width: auto;
+    max-width: 95%;
+  }
+  .stage-camera-list small {
+    display: none;
+  }
+}
+.stage-handheld {
+  display: grid;
+  gap: 6px;
+  margin-block: 6px;
+  padding-block: 6px;
+  border-block: 1px solid var(--border);
+}
+.stage-handheld .btn kbd {
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding-inline: 3px;
+  font: 10px/14px var(--font-ui);
+}
+.stage-handheld fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 5px;
+}
+.stage-handheld small {
+  color: var(--text-2);
+}
+.stage-handheld-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 6px;
+}
+.stage-handheld-range input {
+  grid-column: 1/-1;
+  width: 100%;
+}
+.stage-camera-focus {
+  display: grid;
+  gap: 4px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}

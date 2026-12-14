@@ -6,3 +6,4 @@ workspace/
 *.log
 .env
 resources/defaults.json
+__pycache__/

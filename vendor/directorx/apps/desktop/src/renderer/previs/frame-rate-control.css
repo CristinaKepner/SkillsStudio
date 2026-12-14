@@ -1,0 +1,4 @@
+.stage-frame-rate { display: inline-flex; align-items: center; gap: 5px; color: var(--text-2, #bbb); font-size: 11px; white-space: nowrap; }
+.stage-frame-rate select { min-width: 72px; min-height: 25px; padding: 2px 4px; border: 1px solid var(--line, #383838); border-radius: 4px; color: var(--text, #eee); background: var(--panel, #191919); font: inherit; font-variant-numeric: tabular-nums; }
+.stage-frame-rate select:focus-visible { outline: 2px solid var(--text-2, #aaa); outline-offset: 2px; }
+.stage-frame-rate select:disabled { opacity: .45; }

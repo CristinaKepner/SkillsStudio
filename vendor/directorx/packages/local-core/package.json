@@ -1,0 +1,20 @@
+{
+  "name": "@dx/local-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The single writer: SQLite event store, operation handlers, projections, the content-addressed asset store and the project folder (.dxproj).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./oss-content": "./src/oss-content.ts"
+  },
+  "dependencies": {
+    "@dx/contracts": "0.1.0",
+    "@dx/domain": "0.1.0",
+    "@dx/flow": "0.1.0",
+    "@dx/gateway": "0.1.0",
+    "@dx/previs": "0.1.0",
+    "fflate": "^0.8.3"
+  }
+}

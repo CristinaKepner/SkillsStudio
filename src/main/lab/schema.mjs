@@ -84,3 +84,14 @@ export const AGENT_SCHEMA = obj({
   search: arr({ type: 'string' }, '0–3 web search queries when the answer needs facts, real references, trends or anything current you are not sure of; empty otherwise'),
   proposals: arr(obj({ what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'all'] }, shots: arr({ type: 'integer' }), label: str('button text, e.g. "先出 12 张关键帧"') })),
 });
+
+// Attach the stage loop only when the host provides its project-scoped service.
+export const STAGE_AGENT_SCHEMA = obj({
+  ...AGENT_SCHEMA.properties,
+  stage: { anyOf: [{ type: 'null' }, obj({
+    action: { type: 'string', enum: ['discover', 'describe', 'call', 'page'] },
+    name: str('discover: keywords (empty = all); describe/call: exact tool name; page: JSON pointer or empty'),
+    args: str('call: JSON object string. Otherwise empty.'),
+    offset: { type: 'integer', minimum: 0, description: 'page: next character offset. Otherwise 0.' },
+  })] },
+});

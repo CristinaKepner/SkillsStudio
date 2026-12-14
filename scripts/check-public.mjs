@@ -28,6 +28,7 @@ function walk(dir) {
     if (e.name.startsWith('.') && e.name !== '.github') continue;
     if (SKIP.has(e.name)) continue;
     const p = path.join(dir, e.name);
+    if (p === path.join(ROOT, 'vendor/directorx/apps/desktop/out')) continue;
     if (e.isDirectory()) {
       walk(p);
       continue;

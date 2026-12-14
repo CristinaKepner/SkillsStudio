@@ -1,0 +1,12 @@
+.stage-dialogue-text-popover { position: fixed; z-index: 1000; width: 300px; max-width: calc(100vw - 16px); box-sizing: border-box; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel, #242424); color: var(--text, #eee); box-shadow: 0 4px 18px #0005; font-size: 12px; }
+.stage-dialogue-text-popover header, .stage-dialogue-text-popover footer { display: flex; align-items: center; gap: 8px; }
+.stage-dialogue-text-popover header { margin-bottom: 8px; justify-content: space-between; }
+.stage-dialogue-text-popover header span, .stage-dialogue-text-popover small { color: var(--text-2); font-size: 11px; }
+.stage-dialogue-text-popover textarea { width: 100%; box-sizing: border-box; resize: vertical; min-height: 64px; max-height: 240px; border: 1px solid var(--line); background: var(--raised); color: inherit; border-radius: 4px; padding: 7px; font: inherit; }
+.stage-dialogue-text-popover footer { margin-top: 8px; }
+.stage-dialogue-text-popover footer small { flex: 1; }
+.stage-dialogue-text-popover button { padding: 5px 9px; border: 1px solid var(--line); border-radius: 4px; background: var(--raised); color: inherit; font: inherit; cursor: pointer; }
+.stage-dialogue-text-popover p { margin: 6px 0; }
+.stage-track-tools .stage-track-focus { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 11px; cursor: pointer; }
+.stage-track-focus input { margin: 0; accent-color: var(--text); }
+.stage-dialogue-draft { position: absolute; top: 4px; height: 38px; border: 1px dashed var(--text-2); border-radius: 3px; box-sizing: border-box; color: var(--text-2); padding: 5px; pointer-events: none; font-size: 11px; overflow: hidden; }

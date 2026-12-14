@@ -1,0 +1,211 @@
+[
+  {
+    "id": "in_room_classroom",
+    "name": "教室",
+    "nameEn": "Classroom",
+    "kind": "interior",
+    "objects": 32,
+    "meshes": 12,
+    "file": "scene-packages/2e3540ec81011f7bc2e991c1407f9c4e9bdfdea11d1a40ef93084a31763f50fc.zip",
+    "bytes": 203644,
+    "sha256": "2e3540ec81011f7bc2e991c1407f9c4e9bdfdea11d1a40ef93084a31763f50fc"
+  },
+  {
+    "id": "in_room_office",
+    "name": "开放办公区",
+    "nameEn": "Open Office",
+    "kind": "interior",
+    "objects": 33,
+    "meshes": 17,
+    "file": "scene-packages/20e2ffb2c3375b3249e4d99a59f573b3783c2dbaace8b74378500e4740445789.zip",
+    "bytes": 477676,
+    "sha256": "20e2ffb2c3375b3249e4d99a59f573b3783c2dbaace8b74378500e4740445789"
+  },
+  {
+    "id": "in_room_meeting",
+    "name": "会议室",
+    "nameEn": "Meeting Room",
+    "kind": "interior",
+    "objects": 26,
+    "meshes": 14,
+    "file": "scene-packages/5a559128764f2d673d03b10fc31b1dbef257d0c095d01e65ced69a4242460b67.zip",
+    "bytes": 468381,
+    "sha256": "5a559128764f2d673d03b10fc31b1dbef257d0c095d01e65ced69a4242460b67"
+  },
+  {
+    "id": "in_room_living",
+    "name": "客厅",
+    "nameEn": "Living Room",
+    "kind": "interior",
+    "objects": 27,
+    "meshes": 24,
+    "file": "scene-packages/e546006955dafa79f6e8a1b5cfe4316f16eb7cc96deb4a4dadd4d74b6be557cb.zip",
+    "bytes": 725446,
+    "sha256": "e546006955dafa79f6e8a1b5cfe4316f16eb7cc96deb4a4dadd4d74b6be557cb"
+  },
+  {
+    "id": "in_room_bedroom",
+    "name": "卧室",
+    "nameEn": "Bedroom",
+    "kind": "interior",
+    "objects": 20,
+    "meshes": 18,
+    "file": "scene-packages/f69d0b5aac33ab6ec5e90d3f9a643c89d1be5036eff24f1399f74b6683be422c.zip",
+    "bytes": 321111,
+    "sha256": "f69d0b5aac33ab6ec5e90d3f9a643c89d1be5036eff24f1399f74b6683be422c"
+  },
+  {
+    "id": "in_room_cafe",
+    "name": "咖啡馆",
+    "nameEn": "Café",
+    "kind": "interior",
+    "objects": 28,
+    "meshes": 16,
+    "file": "scene-packages/90eec483603621206d3f8ce4afd4789929a5b671f38ebf789abd9a9fb58c5fb1.zip",
+    "bytes": 529249,
+    "sha256": "90eec483603621206d3f8ce4afd4789929a5b671f38ebf789abd9a9fb58c5fb1"
+  },
+  {
+    "id": "city_shanghai",
+    "name": "上海 · 外滩与陆家嘴",
+    "nameEn": "Shanghai · The Bund and Lujiazui",
+    "kind": "city",
+    "objects": 743,
+    "meshes": 133,
+    "file": "scene-packages/8df989b879734bd0746426cbaec2c72c46ac9c4e485a52ff5ce7e69cdb885ca1.zip",
+    "bytes": 7708843,
+    "sha256": "8df989b879734bd0746426cbaec2c72c46ac9c4e485a52ff5ce7e69cdb885ca1"
+  },
+  {
+    "id": "city_american_small_town",
+    "name": "美国小镇 · 主街与郊区",
+    "nameEn": "American Small Town · Main Street and Suburbs",
+    "kind": "city",
+    "objects": 787,
+    "meshes": 238,
+    "file": "scene-packages/fe2a2e0c41ea4854241b61468b1515c58b0defad9182c3316dbca2ba122f8914.zip",
+    "bytes": 35931639,
+    "sha256": "fe2a2e0c41ea4854241b61468b1515c58b0defad9182c3316dbca2ba122f8914"
+  },
+  {
+    "id": "meadow",
+    "name": "空白草地",
+    "nameEn": "Open Grassland",
+    "kind": "landscape",
+    "objects": 67,
+    "meshes": 67,
+    "file": "scene-packages/715556efbd63f279a6587a965b9bdf1a11a9152edbb8f01522a75633ef315672.zip",
+    "bytes": 48159423,
+    "sha256": "715556efbd63f279a6587a965b9bdf1a11a9152edbb8f01522a75633ef315672"
+  },
+  {
+    "id": "coast",
+    "name": "海岸",
+    "nameEn": "Coast",
+    "kind": "landscape",
+    "objects": 89,
+    "meshes": 89,
+    "file": "scene-packages/07adc395aed17b5fd39d2a0d6895b52f9687440c4f0cf25d336a52eb331fc83c.zip",
+    "bytes": 48306738,
+    "sha256": "07adc395aed17b5fd39d2a0d6895b52f9687440c4f0cf25d336a52eb331fc83c"
+  },
+  {
+    "id": "river_valley",
+    "name": "河谷",
+    "nameEn": "River Valley",
+    "kind": "landscape",
+    "objects": 75,
+    "meshes": 75,
+    "file": "scene-packages/ed7d0c457178e555a397cb4744b4c6ab7545a079da084cf05f78df09d4523761.zip",
+    "bytes": 45756529,
+    "sha256": "ed7d0c457178e555a397cb4744b4c6ab7545a079da084cf05f78df09d4523761"
+  },
+  {
+    "id": "lake_island",
+    "name": "湖心岛",
+    "nameEn": "Lake Island",
+    "kind": "landscape",
+    "objects": 91,
+    "meshes": 91,
+    "file": "scene-packages/4efb5e923569ffc4c4100595366ea3e7a545059fb8cd5be2cd1d46cf45fc479d.zip",
+    "bytes": 47019264,
+    "sha256": "4efb5e923569ffc4c4100595366ea3e7a545059fb8cd5be2cd1d46cf45fc479d"
+  },
+  {
+    "id": "desert_oasis",
+    "name": "沙漠绿洲",
+    "nameEn": "Desert Oasis",
+    "kind": "landscape",
+    "objects": 69,
+    "meshes": 69,
+    "file": "scene-packages/1eb92c9931ccc3b921a31f152d7a67cb6ac04e13782bf29cd1868879738f5081.zip",
+    "bytes": 48210592,
+    "sha256": "1eb92c9931ccc3b921a31f152d7a67cb6ac04e13782bf29cd1868879738f5081"
+  },
+  {
+    "id": "snow_foothills",
+    "name": "雪山脚",
+    "nameEn": "Snowy foothills",
+    "kind": "landscape",
+    "objects": 71,
+    "meshes": 70,
+    "file": "scene-packages/ef7bdfbf48f701e76bc1b1a34d6ee758253a420751247545bcab2c73316f00b4.zip",
+    "bytes": 47984690,
+    "sha256": "ef7bdfbf48f701e76bc1b1a34d6ee758253a420751247545bcab2c73316f00b4"
+  },
+  {
+    "id": "farm_plain",
+    "name": "农田平原",
+    "nameEn": "Agricultural Plain",
+    "kind": "landscape",
+    "objects": 68,
+    "meshes": 68,
+    "file": "scene-packages/3f51cf98aedb98d6fef8e40be371b0e55105259fec736fe01fa13dba19a3f4a1.zip",
+    "bytes": 48401889,
+    "sha256": "3f51cf98aedb98d6fef8e40be371b0e55105259fec736fe01fa13dba19a3f4a1"
+  },
+  {
+    "id": "city_base",
+    "name": "城市底板",
+    "nameEn": "City base",
+    "kind": "landscape",
+    "objects": 80,
+    "meshes": 80,
+    "file": "scene-packages/927f3afe7a3e2a82c5b458f0943f87e3a46513e267495033c7932da471a52c21.zip",
+    "bytes": 26802849,
+    "sha256": "927f3afe7a3e2a82c5b458f0943f87e3a46513e267495033c7932da471a52c21"
+  },
+  {
+    "id": "rural_terraced_valley",
+    "name": "山间梯田",
+    "nameEn": "Mountain Terraces",
+    "kind": "landscape",
+    "objects": 81,
+    "meshes": 81,
+    "file": "scene-packages/6d96d74f9587ebb6682479642e90a6deaf56cf67a68b4406871cef391893ecf2.zip",
+    "bytes": 40989876,
+    "sha256": "6d96d74f9587ebb6682479642e90a6deaf56cf67a68b4406871cef391893ecf2"
+  },
+  {
+    "id": "city_roman_city",
+    "name": "古罗马城 · 广场与竞技场",
+    "nameEn": "Ancient Roman City · Forum and Arena",
+    "kind": "city",
+    "objects": 523,
+    "meshes": 245,
+    "file": "scene-packages/22cec780f9947f13fc92a4906966c35246d01dd2dbfb4fe2210dbf5b40f4ca6f.zip",
+    "bytes": 32582286,
+    "sha256": "22cec780f9947f13fc92a4906966c35246d01dd2dbfb4fe2210dbf5b40f4ca6f"
+  },
+  {
+    "id": "city_tokyo_shitamachi",
+    "name": "东京下町 · 商店街与电车道口",
+    "nameEn": "Tokyo Shitamachi · Shopping Arcade and Railway Crossing",
+    "kind": "city",
+    "objects": 820,
+    "meshes": 128,
+    "file": "scene-packages/eaf86de2c3ee649a2a94bb0cb13ef54d050febe58bb67fc454f089897ecae0ad.zip",
+    "bytes": 43158858,
+    "sha256": "eaf86de2c3ee649a2a94bb0cb13ef54d050febe58bb67fc454f089897ecae0ad"
+  }
+]

@@ -1,0 +1,874 @@
+{
+  "version": 1,
+  "status": "proposed",
+  "operations": [
+    {
+      "name": "project.create",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "recipePin",
+        "brief",
+        "referenceHashes",
+        "constraints"
+      ],
+      "events": [
+        "ProjectCreated"
+      ],
+      "semanticGuard": "Imported assets granted; required inputs and disclosed initial price; one root",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "implemented_and_tested",
+      "referenceArtifact": "../reference/src/core.mjs"
+    },
+    {
+      "name": "project.rename",
+      "phase": "P0",
+      "roles": [
+        "person",
+        "director",
+        "integration",
+        "evaluation"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "title"
+      ],
+      "events": [
+        "ProjectRenamed"
+      ],
+      "semanticGuard": "Fresh head; non-empty title up to 80 characters; preserves project contents; undoable checkpoint",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "implemented_and_tested",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "project.open",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "projectGrantId"
+      ],
+      "events": [],
+      "semanticGuard": "OS grant and supported project format",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "brief.revise",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "brief"
+      ],
+      "events": [
+        "BranchCreated",
+        "BriefRevised"
+      ],
+      "semanticGuard": "Fork at root, preserve previous paths",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "implemented_and_tested",
+      "referenceArtifact": "../reference/src/core.mjs"
+    },
+    {
+      "name": "decision.open",
+      "phase": "P0",
+      "roles": [
+        "director",
+        "evaluation"
+      ],
+      "owner": "B",
+      "payloadFields": [
+        "decision"
+      ],
+      "events": [
+        "DecisionOpened"
+      ],
+      "semanticGuard": "At most one active decision; valid real previews; unique IDs; recommendation in set; one declared axis",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "implemented_and_tested",
+      "referenceArtifact": "../reference/src/core.mjs"
+    },
+    {
+      "name": "decision.pick",
+      "phase": "P0",
+      "roles": [
+        "person",
+        "director",
+        "integration",
+        "evaluation"
+      ],
+      "owner": "B",
+      "payloadFields": [
+        "decisionId",
+        "revision",
+        "optionId",
+        "grantId"
+      ],
+      "events": [
+        "PickTaken"
+      ],
+      "semanticGuard": "Option from presented revision; delegation required for nonhuman; checkpoint atomic",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "implemented_and_tested",
+      "referenceArtifact": "../reference/src/core.mjs"
+    },
+    {
+      "name": "decision.request_options",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "B",
+      "payloadFields": [
+        "decisionId",
+        "revision",
+        "kind",
+        "text",
+        "optionIds"
+      ],
+      "events": [
+        "OptionsRequested"
+      ],
+      "semanticGuard": "Mix requires two options; text echoed as preview; no pick checkpoint",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "decision.delegate",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "B",
+      "payloadFields": [
+        "decisionId",
+        "maxDecisions"
+      ],
+      "events": [
+        "DelegationGranted"
+      ],
+      "semanticGuard": "Explicit scope; revocable; cannot grant money or lock release",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "scene.add",
+      "phase": "P0",
+      "roles": [
+        "person",
+        "director",
+        "integration",
+        "evaluation"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "sceneId",
+        "name",
+        "durationUs",
+        "orderKey"
+      ],
+      "events": [
+        "SceneAdded"
+      ],
+      "semanticGuard": "Valid timing and stable IDs",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "node.add",
+      "phase": "P0",
+      "roles": [
+        "person",
+        "director",
+        "integration",
+        "evaluation"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "nodeId",
+        "sceneId",
+        "nodeType",
+        "version",
+        "parameters",
+        "upstreamIds"
+      ],
+      "events": [
+        "NodeAdded"
+      ],
+      "semanticGuard": "Registered type, ports, acyclic dependencies, project-owned references",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "param.set",
+      "phase": "P0",
+      "roles": [
+        "person",
+        "director",
+        "integration",
+        "evaluation"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "nodeId",
+        "path",
+        "value",
+        "impactId"
+      ],
+      "events": [
+        "ParamSet"
+      ],
+      "semanticGuard": "Typed known parameter; locks and current impact",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "graph.patch",
+      "phase": "P2",
+      "roles": [
+        "person",
+        "director",
+        "integration",
+        "evaluation"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "patches",
+        "impactId"
+      ],
+      "events": [
+        "GraphPatched"
+      ],
+      "semanticGuard": "Atomic graph validation, no cycle or locked write",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "head.move",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "checkpointId"
+      ],
+      "events": [
+        "HeadMoved"
+      ],
+      "semanticGuard": "Target exists and preserves original tip",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "implemented_and_tested",
+      "referenceArtifact": "../reference/src/core.mjs"
+    },
+    {
+      "name": "branch.create",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "fromEventId",
+        "name"
+      ],
+      "events": [
+        "BranchCreated"
+      ],
+      "semanticGuard": "Valid ancestry; shared assets",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "implemented_and_tested",
+      "referenceArtifact": "../reference/src/core.mjs"
+    },
+    {
+      "name": "branch.hide",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "branchId"
+      ],
+      "events": [
+        "BranchHidden"
+      ],
+      "semanticGuard": "Hide only; no implicit purge",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "checkpoint.name",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "checkpointId",
+        "label"
+      ],
+      "events": [
+        "CheckpointNamed"
+      ],
+      "semanticGuard": "Committed content boundary",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "implemented_and_tested",
+      "referenceArtifact": "../reference/src/core.mjs"
+    },
+    {
+      "name": "lock.set",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "lockId",
+        "targetId",
+        "referenceHashes"
+      ],
+      "events": [
+        "LockSet"
+      ],
+      "semanticGuard": "Human reference authority",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "lock.release",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "lockId",
+        "impactId"
+      ],
+      "events": [
+        "LockReleased"
+      ],
+      "semanticGuard": "Explicit human action with impact",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "run.estimate",
+      "phase": "P0",
+      "roles": [
+        "person",
+        "director",
+        "integration",
+        "evaluation"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "scope",
+        "planFingerprint"
+      ],
+      "events": [],
+      "semanticGuard": "No inference, current inputs, authoritative quote for dispatch",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "run.start",
+      "phase": "P0",
+      "roles": [
+        "person",
+        "director",
+        "integration",
+        "evaluation"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "run"
+      ],
+      "events": [
+        "JobQueued"
+      ],
+      "semanticGuard": "Consume bounded grant and fresh quote; durable outbox; service reservation before vendor call",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "run.cancel",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "runId"
+      ],
+      "events": [
+        "CancelRequested"
+      ],
+      "semanticGuard": "Reconcile in-flight effects, do not claim stopped prematurely",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "render.approve",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "quote",
+        "policyVersion"
+      ],
+      "events": [
+        "RenderApproved"
+      ],
+      "semanticGuard": "Human visible scope and maximum; matching cap/consent revision",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "asset.adopt",
+      "phase": "P0",
+      "roles": [
+        "person",
+        "director",
+        "integration",
+        "evaluation"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "nodeId",
+        "assetHash",
+        "impactId"
+      ],
+      "events": [
+        "AssetAdopted"
+      ],
+      "semanticGuard": "Current ticket/hash/locks, granted project media; cross-branch scene adaptation exposed P2",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "refine.propose",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "B",
+      "payloadFields": [
+        "sceneId",
+        "assetHash",
+        "timeUs",
+        "timelineRevision",
+        "reactionCode",
+        "region"
+      ],
+      "events": [
+        "RefineRequested"
+      ],
+      "semanticGuard": "Frame identity and normalized video-space coordinates",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "takes.offer",
+      "phase": "P0",
+      "roles": [
+        "director",
+        "evaluation"
+      ],
+      "owner": "B",
+      "payloadFields": [
+        "sceneId",
+        "takeAssetHashes",
+        "impactId"
+      ],
+      "events": [
+        "TakesOffered"
+      ],
+      "semanticGuard": "Three valid comparable draft takes under budget and declared scope",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "take.choose",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "B",
+      "payloadFields": [
+        "sceneId",
+        "assetHash",
+        "impactId"
+      ],
+      "events": [
+        "TakeChosen"
+      ],
+      "semanticGuard": "Offered take; checkpoint; outside-scene identity",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "summary.write",
+      "phase": "P0",
+      "roles": [
+        "director",
+        "evaluation"
+      ],
+      "owner": "B",
+      "payloadFields": [
+        "phase",
+        "sourceHead",
+        "oneLine",
+        "fullText"
+      ],
+      "events": [
+        "SummaryWritten"
+      ],
+      "semanticGuard": "Completed phase, source-linked facts, no hidden authority",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "export.create",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "presetId",
+        "destinationGrantId",
+        "head"
+      ],
+      "events": [
+        "ExportRequested",
+        "Exported"
+      ],
+      "semanticGuard": "Safe destination; validate media plus manifest; Exported only after both publish",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "asset.import",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "fileGrantId"
+      ],
+      "events": [
+        "AssetImported"
+      ],
+      "semanticGuard": "Granted file, quarantine/decode/hash; no arbitrary paths",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "budget.set",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "cap",
+        "expectedRevision"
+      ],
+      "events": [
+        "BudgetChanged"
+      ],
+      "semanticGuard": "Authoritative service cap cannot undercut billed plus holds; nonrewindable",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "consent.set",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "purpose",
+        "enabled",
+        "policyVersion"
+      ],
+      "events": [
+        "ConsentChanged"
+      ],
+      "semanticGuard": "Purpose-specific audit; training only P1; revocation applies to queued uploads",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "finding.record",
+      "phase": "P1",
+      "roles": [
+        "director",
+        "engine"
+      ],
+      "owner": "B",
+      "payloadFields": [
+        "assetHash",
+        "sceneId",
+        "timeUs",
+        "confidence",
+        "finding"
+      ],
+      "events": [
+        "FindingRecorded"
+      ],
+      "semanticGuard": "Observation only; evidence and calibrated channel",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "fact.confirm",
+      "phase": "P2",
+      "roles": [
+        "person"
+      ],
+      "owner": "B",
+      "payloadFields": [
+        "findingId",
+        "assertion"
+      ],
+      "events": [
+        "FactConfirmed"
+      ],
+      "semanticGuard": "Human confirmation; explicit scope/supersession",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "sync.pull",
+      "phase": "P1",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "remoteCursor"
+      ],
+      "events": [
+        "SyncImported"
+      ],
+      "semanticGuard": "Ownership, hashes, ancestry closure and format; retain divergent branches",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "sync.push",
+      "phase": "P1",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "branchIds"
+      ],
+      "events": [
+        "SyncPublished"
+      ],
+      "semanticGuard": "Separate sync grant; immutable segments, no live DB upload",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "recipe.save",
+      "phase": "P2",
+      "roles": [
+        "person"
+      ],
+      "owner": "B",
+      "payloadFields": [
+        "name",
+        "head"
+      ],
+      "events": [
+        "RecipeSaved"
+      ],
+      "semanticGuard": "Data-only compiler; strip personal assets and credentials",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "share.create",
+      "phase": "P2",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "head",
+        "expiresAt"
+      ],
+      "events": [
+        "ShareCreated"
+      ],
+      "semanticGuard": "Explicit disclosure, scoped revocable access",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "publish.start",
+      "phase": "P2",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "exportId",
+        "platform",
+        "approvalId"
+      ],
+      "events": [
+        "PublishRequested"
+      ],
+      "semanticGuard": "Platform scope, human confirmation, dedup and status reconciliation",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "asset.purge",
+      "phase": "P0",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "inventoryHash",
+        "confirmationId"
+      ],
+      "events": [
+        "AssetsPurged"
+      ],
+      "semanticGuard": "Human confirms current reachability inventory; retain all visible branch export active-job and sync references",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "finding.confirm",
+      "phase": "P1",
+      "roles": [
+        "person"
+      ],
+      "owner": "B",
+      "payloadFields": [
+        "findingId",
+        "assetHash"
+      ],
+      "events": [
+        "FindingConfirmed"
+      ],
+      "semanticGuard": "Human confirms an observation about this output; create reviewed fixture candidate; does not rewrite intended world facts",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    },
+    {
+      "name": "project.import",
+      "phase": "P1",
+      "roles": [
+        "person"
+      ],
+      "owner": "C",
+      "payloadFields": [
+        "manifestGrantId"
+      ],
+      "events": [
+        "ProjectImported"
+      ],
+      "semanticGuard": "Validate portable intent in a new import namespace; replay no paid effects; preserve source identities as provenance",
+      "payloadSchema": "domain.schema.json#/$defs/Command",
+      "runtimeStatus": "specified_not_implemented",
+      "referenceStatus": "not_implemented",
+      "referenceArtifact": null
+    }
+  ]
+}

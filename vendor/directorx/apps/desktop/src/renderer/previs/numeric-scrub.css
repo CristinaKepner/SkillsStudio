@@ -1,0 +1,2 @@
+.stage-numeric-scrub:not(:disabled):not([readonly]) { cursor: ew-resize; touch-action: pan-y; }
+.stage-numeric-scrub[data-scrubbing="true"] { user-select: none; }

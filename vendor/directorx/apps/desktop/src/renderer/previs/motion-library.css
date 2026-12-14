@@ -1,0 +1,15 @@
+.stage-motion-library { display: flex; flex-direction: column; gap: 10px; font-size: 11px; }
+.stage-motion-library p { margin: 0; line-height: 1.5; }
+.stage-motion-list { display: flex; flex-direction: column; gap: 5px; }
+.stage-motion-list > button { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 12px 10px; text-align: left; border: 1px solid var(--line); border-radius: 5px; background: var(--raised); color: var(--text); }
+.stage-motion-list > button:hover:not(:disabled) { background: var(--hover); }
+.stage-motion-list > button[draggable="true"] { cursor: grab; }
+.stage-motion-list > button[draggable="true"]:active { cursor: grabbing; }
+.stage-motion-list > button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.stage-motion-list > button:disabled { opacity: .45; cursor: default; }
+.stage-motion-list > button > svg { flex: none; }
+.stage-motion-card-info { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
+.stage-motion-card-info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; font-size: 12px; }
+.stage-motion-card-info small { color: var(--text-3); font-variant-numeric: tabular-nums; }
+.stage-motion-card-add { display: grid; place-items: center; flex: none; width: 24px; height: 24px; }
+.stage-motion-message { color: var(--text-2); }
