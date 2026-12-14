@@ -1,19 +1,21 @@
 # Run Remotion shots
 
-SkillsLab runs Codex CLI on the host to write each project's animation code. Docker only renders the source, with no network or host mounts. This developer runtime is separate from the desktop installer.
+Codex CLI writes each project's animation code on the machine running SkillsLab. A separate local process renders it with Remotion and a temporary browser profile. Install this developer runtime separately from the desktop app.
 
 ## Install the author and renderer
 
-From the repository root, install the pinned CLI and build the image with Docker Engine in Linux container mode:
+Install Chrome, Edge or Chromium. From the repository root, install the pinned CLI and the renderer on the machine where you run SkillsLab:
 
 ```sh
 npm ci --prefix runtime/remotion/author --ignore-scripts
-docker build -t skillsstudio-motion:1 runtime/remotion
+npm ci --prefix runtime/remotion --ignore-scripts
 ```
+
+For a packaged app, set `SKILLSSTUDIO_MOTION_RUNTIME` to the absolute path of the installed `runtime/remotion` directory before launching SkillsLab. If the browser is not in a standard location, set `SKILLSSTUDIO_MOTION_BROWSER` to its executable path.
 
 The CLI lives under `runtime/remotion/author/node_modules`, separate from the app dependencies. SkillsLab does not search your global PATH for Codex. To use a separate installation, set `SKILLSSTUDIO_CODEX_BIN` to the absolute path of its native executable, not a shell wrapper. You also need FFmpeg and tar. Windows uses the system tar.exe.
 
-The planner checks the CLI and caches the Docker image check for one minute. Set `SKILLSSTUDIO_MOTION=0` to disable animation. Setting it to `1` skips detection for development. It does not install either dependency.
+The planner checks for the local CLI, renderer dependencies and browser. Set `SKILLSSTUDIO_MOTION=0` to disable animation. Setting it to `1` overrides the planner check for development. It does not install missing dependencies.
 
 ## Choose the model API
 
@@ -32,7 +34,7 @@ ANTHROPIC_AUTH_TOKEN=replace-with-your-token
 ANTHROPIC_MODEL=your-gateway-model-id
 ```
 
-Use `ANTHROPIC_API_KEY` for x-api-key authentication. For a native Responses endpoint, use `OPENAI_BASE_URL` (including the API prefix such as `/v1`), `OPENAI_API_KEY` and `OPENAI_MODEL`. Use one provider per file. Local endpoints keep their host address. No Docker hostname rewrite is needed.
+Use `ANTHROPIC_API_KEY` for x-api-key authentication. For a native Responses endpoint, use `OPENAI_BASE_URL` (including the API prefix such as `/v1`), `OPENAI_API_KEY` and `OPENAI_MODEL`. Use one provider per file. Local endpoints keep their host address.
 
 The app opens a temporary loopback endpoint for each Codex invocation. It translates Codex requests for Anthropic Messages, Chat Completions and Gemini's OpenAI-compatible interface, or forwards native Responses requests. Only the app sends the provider key upstream. Codex gets a temporary token that its shell commands do not inherit. The model must support tool calls. Animation uses the configured API account, not your personal Codex login or your external director's subscription.
 
@@ -46,13 +48,13 @@ Each project stores its own files in `<workspace>/lab/<id>/remotion/`:
 
 Codex runs with the workspace-write sandbox and no interactive approvals. This limits writes but does not provide a separate operating system. Use only trusted skills. Add the bundled 科普示意动画 or use `target-agent: remotion` in an imported skill's frontmatter. SkillsLab refreshes the selected skills before each turn. Removing a skill does not erase earlier messages.
 
-A fork starts a new workspace. Old Docker source and history volumes remain untouched. The first Codex turn starts fresh rather than importing an old Claude session. Each accepted clip keeps its exact `source.tar` alongside `clip.mp4`. Only the current shot directory and shared code enter the renderer.
+A fork starts a new workspace. Each accepted clip keeps its exact `source.tar` alongside `clip.mp4`. The renderer stages only the current shot and shared files in a temporary directory. Scenes can import React, React DOM, Remotion and relative files from the snapshot. Use trusted code and skills. The local renderer is not a system sandbox.
 
 ## Direct a Remotion shot over MCP
 
 Keep SkillsLab open and enable the local agent connection in **Settings → Models & accounts**. Use the following tools from your MCP client. The external agent writes the plan. The animation agent uses the API configuration above.
 
-1. Call `skillslab_overview`. Check `remotion.runtime`, `remotion.codexInstalled` and `remotion.authorConfigured`. These checks do not send a request to the provider.
+1. Call `skillslab_overview`. Check `remotion.runtime`, `remotion.codexInstalled`, `remotion.rendererInstalled` and `remotion.authorConfigured`. If renderer detection fails, read `remotion.rendererError`. These checks do not send a request to the provider.
 2. Call `lab_create` with `{"brief":"Show the Moon orbiting Earth"}`. Use the returned project `id` below.
 3. Optionally call `skills_search` with `{"target":"remotion"}`. To use the bundled animation skill, call `lab_add_skill` with `{"id":"<id>","skill":"remotion-explainer"}`.
 4. Call `lab_write_plan` with the example below. This replaces the plan and clears existing clips. To change only one generated shot, use `lab_update_shot` with `{"id":"<id>","n":1,"fields":{"executor":"remotion"}}` instead.
@@ -83,6 +85,6 @@ node runtime/remotion/smoke.mjs
 node runtime/remotion/gateway-smoke.mjs --render
 ```
 
-The first check runs real Codex commands against a local fixture. It checks session continuity, project isolation and skill loading without Docker. The second renders a test scene and checks its first and last frames. To check a new build without replacing the current tag, pass its image ID as the first argument to `smoke.mjs`. The third also checks that Codex can repair invalid TSX after the renderer rejects it.
+The first check runs real Codex commands against a local fixture. It checks session continuity, project isolation and skill loading. The second renders a test scene, checks its first and last frames and rejects an import outside the snapshot. The third checks that Codex can repair invalid TSX after the renderer rejects it.
 
 Remotion is subject to the [Remotion License](https://www.remotion.dev/license), not the application's MIT license. Check eligibility before commercial use.
