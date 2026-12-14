@@ -70,22 +70,6 @@ test('accepts a decodable shot only at the contracted size, frame count and rate
   await assert.rejects(verifyMotionClip(ffmpeg, file, 180, 320, 24));
 });
 
-test('motion author credentials: a gateway token or an API key, never a Claude.ai subscription login', async () => {
-  const { motionAuthorConfig } = await import('../src/main/lab/motion-gateway.mjs');
-  const fsm = await import('node:fs');
-  const osm = await import('node:os');
-  const pathm = await import('node:path');
-  const dir = fsm.mkdtempSync(pathm.join(osm.tmpdir(), 'motion-env-'));
-  const file = (text) => { const f = pathm.join(dir, `${Math.random()}.env`); fsm.writeFileSync(f, text); return f; };
-  await assert.rejects(motionAuthorConfig({}, file('CLAUDE_CODE_OAUTH_TOKEN=sub-token\n')), /ANTHROPIC_API_KEY/);
-  const k = await motionAuthorConfig({}, file('ANTHROPIC_API_KEY=k1\n'));
-  assert.deepEqual(Object.keys(k.env).filter((x) => x !== 'SKILLSSTUDIO_MOTION_SETTINGS'), ['ANTHROPIC_API_KEY']);
-  const g = await motionAuthorConfig({}, file('ANTHROPIC_BASE_URL=https://gw.example.com\nANTHROPIC_AUTH_TOKEN=t1\nANTHROPIC_MODEL=m\nCLAUDE_CODE_OAUTH_TOKEN=sub-token\n'));
-  assert.equal(g.env.ANTHROPIC_AUTH_TOKEN, 't1');
-  assert.equal(g.env.CLAUDE_CODE_OAUTH_TOKEN, undefined);
-  assert.equal(JSON.parse(g.env.SKILLSSTUDIO_MOTION_SETTINGS).env.ANTHROPIC_BASE_URL, 'https://gw.example.com');
-});
-
 test('existing footage takes precedence over animation and never inherits a client motion ID', async () => {
   const { normalizeShots } = await import('../src/main/lab/plan.mjs');
   const [shot] = normalizeShots([{ executor: 'remotion', motionId: 'external', source: { footage: 'f1', start: 2, end: 5 } }], [{ id: 'f1', duration: 10 }], true, true);

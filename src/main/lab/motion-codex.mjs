@@ -28,13 +28,17 @@ async function directory(parent, name) {
   return dir;
 }
 
-export async function motionWorkspace(projectDir) {
+export async function motionWorkspace(projectDir, shotId) {
   const root = await directory(projectDir, 'remotion');
   const home = await directory(root, 'codex-home');
   const cwd = await directory(root, 'work');
   const tmp = await directory(root, 'tmp');
   await directory(cwd, 'shared');
-  await directory(cwd, 'shots');
+  const shots = await directory(cwd, 'shots');
+  if (shotId) {
+    if (!uuid.test(shotId)) throw Error('无效的动画镜头 ID。');
+    await directory(shots, shotId);
+  }
   return { home, cwd, tmp, session: path.join(root, 'thread') };
 }
 
