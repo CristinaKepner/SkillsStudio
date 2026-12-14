@@ -1,0 +1,140 @@
+{
+  "tier": "L2",
+  "caption_v3": {
+    "overview": "写实灾难电影，客机在飞行中遭遇颠簸。深蓝织物座椅挤满狭长的客舱，灰白舱壁衬着发亮的舷窗。昏暗的蓝灰色调中，间歇的冷白强光映出几名年轻乘客紧张的神情。上下有黑边，中英文字幕居中，上行白字带蓝边，下行英文较小。",
+    "watermark": null,
+    "bgm": null,
+    "shots": [
+      {
+        "shot_index": 1,
+        "start_time": 0.0,
+        "end_time": 0.041666666666666664,
+        "description": "过道两侧的深蓝高背椅背后嵌着灰色折叠桌板。左前方是黑色短发、穿深色上衣的乘客，右前方是灰褐短发男子。隔帘后隐约可见浅发乘务员的蓝色衣袖，旁边是银灰色柜门。下方字幕为<text>朋友们 可能飞机在下几分钟里 将会有点颠簸</text>\n<text>Folks, it appears we're gonna have a bit of a bumpy ride for the next few minutes.</text>"
+      },
+      {
+        "shot_index": 2,
+        "start_time": 0.041666666666666664,
+        "end_time": 2.625,
+        "description": "右侧靠前的青年男子黑褐短发略乱，眉浓，嘴微张，橄榄绿外套内是蓝色格纹衬衫。左侧邻座的年轻女子扎深色马尾，穿浅蓝针织衫，神色不安。右后方露出一名短卷发女乘客。舱内有蓝白闪光。字幕有<text>朋友们 可能飞机在下几分钟里 将会有点颠簸</text>\n<text>Folks, it appears we're gonna have a bit of a bumpy ride for the next few minutes.</text>和<text>请系好您的安全带 把面前的餐盘合好...</text>\n<text>Please fasten your seat belts and put your tray tables...</text>"
+      },
+      {
+        "shot_index": 3,
+        "start_time": 2.625,
+        "end_time": 4.583333333333333,
+        "description": "右侧年轻女子肤色白皙，深棕发束在脑后，浅蓝针织衫内露出细条纹尖领。左后方窗边的深肤色男青年留短发，戴方框眼镜，穿深蓝套衫、浅蓝衬衫和领带。左下方椅背遮住一部分亮白舷窗。字幕有<text>请系好您的安全带 把面前的餐盘合好...</text>\n<text>Please fasten your seat belts and put your tray tables...</text>和<text>...然后在座位上坐好 直到我们飞过气流为止 谢谢</text>\n<text>...and seat backs in their upright positions until we get through this. Thank you.</text>"
+      },
+      {
+        "shot_index": 4,
+        "start_time": 4.583333333333333,
+        "end_time": 7.625,
+        "description": "前方偏左的年轻男子有浓密的深褐色短发，面色发白，双唇微分，橄榄绿布外套的宽翻领下是深蓝格纹衬衫。右后方靠走道是浅棕短发男子，右边缘的中年男子鬓发灰白。几排深蓝座椅后，舷窗透出蓝白强光，浅灰舱壁上方有横排暖白灯。下方字幕为<text>...然后在座位上坐好 直到我们飞过气流为止 谢谢</text>\n<text>...and seat backs in their upright positions until we get through this. Thank you.</text>"
+      },
+      {
+        "shot_index": 5,
+        "start_time": 7.625,
+        "end_time": 8.75,
+        "description": "右侧近处的年轻女子深色头发在脑后扎紧，脸颊微红，眼睛睁大，嘴唇微张。雾蓝色针织衫内是蓝白细条纹衬衫，领口附近有一道银色反光。左后方的短发男青年肤色深，方框眼镜映着窗光，藏蓝色套衫内有浅蓝衬衫和深色领带。下方字幕为<text>...然后在座位上坐好 直到我们飞过气流为止 谢谢</text>\n<text>...and seat backs in their upright positions until we get through this. Thank you.</text>"
+      },
+      {
+        "shot_index": 6,
+        "start_time": 8.75,
+        "end_time": 9.833333333333334,
+        "description": "客舱过道两侧坐满乘客。左前方是深色短发、穿橄榄绿外套和蓝格衬衫的青年男子，表情惊愕，深色长裤与扶手之间有一只折口白纸袋。右前方男子身穿黑色西装、浅蓝衬衫和小花纹领带，腰间有银色带扣。两侧深蓝椅背之间露出后排乘客，乳白色弧形顶板上有成对的灯带和成排风口。下方字幕为<text>喔!</text>\n<text>Whoa!</text>"
+      },
+      {
+        "shot_index": 7,
+        "start_time": 9.833333333333334,
+        "end_time": 10.0,
+        "description": "两幅藏蓝隔帘中间露出配餐间。左侧女乘务员留金色齐肩短发，穿淡蓝色衬衫和深蓝马甲，身前有一只带深色把手的圆筒形容器。右侧女乘务员的金发拢在脑后，蓝色制服领口有深蓝丝巾。两人之间有灰色长方形托盘。近处有一碗半透明的冰块、浅色杯子和斜放的长柄器具，右边是横纹隔板。字幕为<text>喔!</text>\n<text>Whoa!</text>"
+      }
+    ]
+  },
+  "reference_role": "白模参考视频 V1 严格用于还原人物肢体动作与关节姿态、手脚接触时机、相对位置、动作时序和镜头运动。人物相貌、服装、道具与环境的真实外观、材质、光照和画面质感以文字描述为准，呈现符合文字描述画风、色彩与材质细节的目标画面。禁止复制白模的灰白色外观、简化几何形状、材质、照明和渲染风格。",
+  "audit": {
+    "tier": "L2",
+    "proxy_verified": true,
+    "omitted_conflicts": [
+      "远处只露出局部的乘客按排数和可见轮廓概括，个别后排乘客的细小动作及座位遮挡未逐人精确对应。",
+      "配餐间圆筒的透明效果、乘务员发丝的摆动和衣物褶皱未表现，托盘倾角和小物件位置为近似。",
+      "首帧柜门上的小图标未逐个表现。"
+    ],
+    "subjects": [
+      {
+        "anchor": "开头左前方椅背上方",
+        "appearance": "黑色短发乘客，深色上衣，肩侧有蓝色。"
+      },
+      {
+        "anchor": "开头左排远处、隔帘左边",
+        "appearance": "深色短发男子，穿黑色外衣。"
+      },
+      {
+        "anchor": "开头右前方椅背上方",
+        "appearance": "灰褐色短发男子，深色外套。"
+      },
+      {
+        "anchor": "开头右侧较远的过道座椅",
+        "appearance": "浅棕发乘客，衣着暗，侧面被前排遮挡。"
+      },
+      {
+        "anchor": "开头隔帘后方",
+        "appearance": "浅发女乘务员，深蓝制服和蓝色衣袖。"
+      },
+      {
+        "anchor": "成对座位右侧靠前，过道两侧可见时在左前方",
+        "appearance": "年轻男子，白皙肤色，深褐短发和粗眉，蓝色格纹布衬衫、橄榄绿外套、深色长裤。"
+      },
+      {
+        "anchor": "青年男子左边的邻座，窗边两人中位于右侧",
+        "appearance": "年轻女子，深色马尾，浅蓝色针织衫和蓝白条纹衬衫，眉间带忧色。"
+      },
+      {
+        "anchor": "青年男子肩后靠右边缘",
+        "appearance": "中年女子，深色短卷发，穿深色外衣。"
+      },
+      {
+        "anchor": "两名青年身后椅背之间",
+        "appearance": "数名乘客，只露出局部深色头发及模糊的侧脸。"
+      },
+      {
+        "anchor": "浅蓝针织衫女子左后方，紧邻明亮舷窗",
+        "appearance": "深肤色年轻男子，极短黑发，方框眼镜，深蓝套衫、浅蓝衬衫和深色领带。"
+      },
+      {
+        "anchor": "橄榄绿外套男子单独靠前时，左后排",
+        "appearance": "棕色中长发女子及几位短发男子，深色衣物，轮廓模糊。"
+      },
+      {
+        "anchor": "橄榄绿外套男子右后方靠过道",
+        "appearance": "浅棕色短发成年男子，深色西装，浅色衬衫。"
+      },
+      {
+        "anchor": "橄榄绿外套男子右后方的亮窗前",
+        "appearance": "短发男乘客，深色上衣，面部处于阴影中。"
+      },
+      {
+        "anchor": "橄榄绿外套男子后方靠右边缘",
+        "appearance": "中年男乘客，黑发夹有灰白，深色外套。"
+      },
+      {
+        "anchor": "过道右前方，白纸袋对面",
+        "appearance": "短发成年男子，黑色西装、浅蓝衬衫、深色花纹领带，腰间有金属扣。"
+      },
+      {
+        "anchor": "过道左侧纵列，橄榄绿外套男子身后",
+        "appearance": "深色短发女乘客及数名穿深色外衣的乘客。"
+      },
+      {
+        "anchor": "过道右侧纵列，黑西装男子后方",
+        "appearance": "棕发戴眼镜的成年男子，其余乘客的深色衣领和头部局部可见。"
+      },
+      {
+        "anchor": "配餐间帘缝左侧、圆筒容器旁",
+        "appearance": "女乘务员，浅金色齐肩发，蓝衬衫和深蓝色马甲。"
+      },
+      {
+        "anchor": "配餐间帘缝右侧、置物架前",
+        "appearance": "女乘务员，金发束起，蓝色制服和深蓝色领巾。"
+      }
+    ]
+  }
+}

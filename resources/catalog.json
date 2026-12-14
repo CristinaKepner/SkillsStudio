@@ -1,7 +1,14 @@
 {
   "schema": "sslab.catalog/2",
-  "built": "2026-12-08",
+  "built": "2026-12-13",
   "packs": [
+    {
+      "id": "3d-long-video",
+      "title": {
+        "zh": "3D 长视频（10 条白模轨迹）",
+        "en": "3D Long-Form Video (10 white-model trajectories)"
+      }
+    },
     {
       "id": "craft",
       "title": {
@@ -159,6 +166,456 @@
     "edit": "剪辑合成"
   },
   "skills": [
+    {
+      "id": "wb-case-01",
+      "pack": "3d-long-video",
+      "name": "wb-case-01",
+      "path": "skills/3d-long-video/wb-case-01",
+      "description": "星际穿越 · 浅海涉水白模轨迹（Blender 5.2.2 L2 白模轨迹）：写实科幻电影质感。阴云下是一片看不见岸的灰绿色海水，天光带着淡淡的暖黄，水纹和湿漉漉的金属残件泛着冷光。两名宇航员身穿厚重的白色航天服，神情紧张。",
+      "files": 3,
+      "installable": true,
+      "dataset": "whitebox-l2",
+      "title": "星际穿越 · 浅海涉水白模轨迹",
+      "blurb": "1280×720 · 240 帧 · 2 镜 L2 白模对比：写实科幻电影质感。阴云下是一片看不见岸的灰绿色海水，天光带着淡淡的暖黄，水纹和湿漉漉的金属残件泛着冷光。两名宇航员身穿厚重的白色航天服，神情紧张。",
+      "labels": {
+        "use": [
+          "叙事短片"
+        ],
+        "craft": [
+          "镜头规划",
+          "运镜",
+          "表演",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-case-01.jpg",
+        "thumb": "thumbs/wb-case-01.webp",
+        "video": "previews/wb-case-01.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-case-02",
+      "pack": "3d-long-video",
+      "name": "wb-case-02",
+      "path": "skills/3d-long-video/wb-case-02",
+      "description": "三国演义 · 骑兵越坡白模轨迹（Blender 5.2.2 L2 白模轨迹）：写实古装战争电视剧画面，两侧有黑边，影像略柔和，日光下的黄土坡和枯草地以浅褐、沙黄为主。两名留须男子面色凝重，军士身着粗布衣和深色甲胄，远处的马队与各色旗幡层层相叠。",
+      "files": 3,
+      "installable": true,
+      "dataset": "whitebox-l2",
+      "title": "三国演义 · 骑兵越坡白模轨迹",
+      "blurb": "1280×720 · 240 帧 · 4 镜 L2 白模对比：写实古装战争电视剧画面，两侧有黑边，影像略柔和，日光下的黄土坡和枯草地以浅褐、沙黄为主。两名留须男子面色凝重，军士身着粗布衣和深色甲胄，远处的马队与各色旗幡层层相叠。",
+      "labels": {
+        "use": [
+          "叙事短片"
+        ],
+        "craft": [
+          "镜头规划",
+          "运镜",
+          "表演",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-case-02.jpg",
+        "thumb": "thumbs/wb-case-02.webp",
+        "video": "previews/wb-case-02.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-case-03",
+      "pack": "3d-long-video",
+      "name": "wb-case-03",
+      "path": "skills/3d-long-video/wb-case-03",
+      "description": "新警察故事 · 展柜追逐打斗白模轨迹（Blender 5.2.2 L2 白模轨迹）：真人动作片质感，明亮的积木玩具展厅里，两名男子在方形展柜之间交锋。红黄蓝绿的装饰与蓝紫色地毯相映，顶部的灯光照亮白色展台，玻璃边缘泛着冷白亮光。黑色天花下悬着彩色气球和一串串红旗，画面上下留有黑边。",
+      "files": 3,
+      "installable": true,
+      "dataset": "whitebox-l2",
+      "title": "新警察故事 · 展柜追逐打斗白模轨迹",
+      "blurb": "960×528 · 240 帧 · 7 镜 L2 白模对比：真人动作片质感，明亮的积木玩具展厅里，两名男子在方形展柜之间交锋。红黄蓝绿的装饰与蓝紫色地毯相映，顶部的灯光照亮白色展台，玻璃边缘泛着冷白亮光。黑色天花下悬着彩色气球和一串串红旗，画面上下留有黑边。",
+      "labels": {
+        "use": [
+          "叙事短片"
+        ],
+        "craft": [
+          "镜头规划",
+          "运镜",
+          "表演",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-case-03.jpg",
+        "thumb": "thumbs/wb-case-03.webp",
+        "video": "previews/wb-case-03.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-case-04",
+      "pack": "3d-long-video",
+      "name": "wb-case-04",
+      "path": "skills/3d-long-video/wb-case-04",
+      "description": "忠犬八公 · 花坛人犬互动白模轨迹（Blender 5.2.2 L2 白模轨迹）：写实电影画面，冬日街角的阳光偏暖，阴影泛着冷灰色。圆形砖砌花坛旁是一位身材敦实的中年男子和一只黄白相间的秋田犬，对面是一位戴针织帽的摄影者。街边店铺和行人略显朦胧，上下有窄黑边。",
+      "files": 3,
+      "installable": true,
+      "dataset": "whitebox-l2",
+      "title": "忠犬八公 · 花坛人犬互动白模轨迹",
+      "blurb": "1280×720 · 240 帧 · 3 镜 L2 白模对比：写实电影画面，冬日街角的阳光偏暖，阴影泛着冷灰色。圆形砖砌花坛旁是一位身材敦实的中年男子和一只黄白相间的秋田犬，对面是一位戴针织帽的摄影者。街边店铺和行人略显朦胧，上下有窄黑边。",
+      "labels": {
+        "use": [
+          "叙事短片"
+        ],
+        "craft": [
+          "镜头规划",
+          "运镜",
+          "表演",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-case-04.jpg",
+        "thumb": "thumbs/wb-case-04.webp",
+        "video": "previews/wb-case-04.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-case-05",
+      "pack": "3d-long-video",
+      "name": "wb-case-05",
+      "path": "skills/3d-long-video/wb-case-05",
+      "description": "当幸福来敲门 · 交易大厅穿行白模轨迹（Blender 5.2.2 L2 白模轨迹）：写实剧情片风格，冷灰和青蓝色的开放式证券办公室里，顶灯与窗外白光交织。浅色方柱间排列着老式电脑和办公桌，西装衬衫的职员密集分布。人群中一名穿灰夹克的深肤色男子，脸上和脖子上沾有零星白点。",
+      "files": 3,
+      "installable": true,
+      "dataset": "whitebox-l2",
+      "title": "当幸福来敲门 · 交易大厅穿行白模轨迹",
+      "blurb": "1024×576 · 240 帧 · 3 镜 L2 白模对比：写实剧情片风格，冷灰和青蓝色的开放式证券办公室里，顶灯与窗外白光交织。浅色方柱间排列着老式电脑和办公桌，西装衬衫的职员密集分布。人群中一名穿灰夹克的深肤色男子，脸上和脖子上沾有零星白点。",
+      "labels": {
+        "use": [
+          "叙事短片"
+        ],
+        "craft": [
+          "镜头规划",
+          "运镜",
+          "表演",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-case-05.jpg",
+        "thumb": "thumbs/wb-case-05.webp",
+        "video": "previews/wb-case-05.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-case-06",
+      "pack": "3d-long-video",
+      "name": "wb-case-06",
+      "path": "skills/3d-long-video/wb-case-06",
+      "description": "生活大爆炸 · 客厅厨房五镜对话白模轨迹（Blender 5.2.2 L2 白模轨迹）：暖色调的真人室内情景喜剧，客厅与开放式厨房相连，散射的暖光从上方照亮人物，皮革和金属表面有柔亮反光。两名深发年轻男子和一位金发年轻女子在公寓里交谈。木色家具、深蓝靠垫与浅绿色墙砖构成主要色块。",
+      "files": 3,
+      "installable": true,
+      "dataset": "whitebox-l2",
+      "title": "生活大爆炸 · 客厅厨房五镜对话白模轨迹",
+      "blurb": "1024×576 · 240 帧 · 5 镜 L2 白模对比：暖色调的真人室内情景喜剧，客厅与开放式厨房相连，散射的暖光从上方照亮人物，皮革和金属表面有柔亮反光。两名深发年轻男子和一位金发年轻女子在公寓里交谈。木色家具、深蓝靠垫与浅绿色墙砖构成主要色块。",
+      "labels": {
+        "use": [
+          "叙事短片"
+        ],
+        "craft": [
+          "镜头规划",
+          "运镜",
+          "表演",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-case-06.jpg",
+        "thumb": "thumbs/wb-case-06.webp",
+        "video": "previews/wb-case-06.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-case-07",
+      "pack": "3d-long-video",
+      "name": "wb-case-07",
+      "path": "skills/3d-long-video/wb-case-07",
+      "description": "让子弹飞 · 室内六镜群戏白模轨迹（Blender 5.2.2 L2 白模轨迹）：写实的年代电影画面，山谷里巨石嶙峋，林木间透出明亮的日光。几名身穿深蓝立领制服的男子与一名蓄着浓密络腮胡的壮汉、一名穿浅色长衫的长发男人同处山林。暖褐岩壁、墨绿树影和深蓝衣料色彩浓郁，明暗反差鲜明。",
+      "files": 3,
+      "installable": true,
+      "dataset": "whitebox-l2",
+      "title": "让子弹飞 · 室内六镜群戏白模轨迹",
+      "blurb": "1280×720 · 240 帧 · 6 镜 L2 白模对比：写实的年代电影画面，山谷里巨石嶙峋，林木间透出明亮的日光。几名身穿深蓝立领制服的男子与一名蓄着浓密络腮胡的壮汉、一名穿浅色长衫的长发男人同处山林。暖褐岩壁、墨绿树影和深蓝衣料色彩浓郁，明暗反差鲜明。",
+      "labels": {
+        "use": [
+          "叙事短片"
+        ],
+        "craft": [
+          "镜头规划",
+          "运镜",
+          "表演",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-case-07.jpg",
+        "thumb": "thumbs/wb-case-07.webp",
+        "video": "previews/wb-case-07.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-case-08",
+      "pack": "3d-long-video",
+      "name": "wb-case-08",
+      "path": "skills/3d-long-video/wb-case-08",
+      "description": "肖申克的救赎 · 阅览室切食堂长桌白模轨迹（Blender 5.2.2 L2 白模轨迹）：写实年代剧情片，监狱阅览室和公共食堂都透着冷灰蓝色，木桌和肤色带着暗暖的棕调。高窗的白光勾出发丝、肩线与金属器皿的亮边，面部多在阴影里。穿褪色蓝布衬衫的男子中，留长鬓角的青年格外显眼。",
+      "files": 3,
+      "installable": true,
+      "dataset": "whitebox-l2",
+      "title": "肖申克的救赎 · 阅览室切食堂长桌白模轨迹",
+      "blurb": "1280×720 · 240 帧 · 2 镜 L2 白模对比：写实年代剧情片，监狱阅览室和公共食堂都透着冷灰蓝色，木桌和肤色带着暗暖的棕调。高窗的白光勾出发丝、肩线与金属器皿的亮边，面部多在阴影里。穿褪色蓝布衬衫的男子中，留长鬓角的青年格外显眼。",
+      "labels": {
+        "use": [
+          "叙事短片"
+        ],
+        "craft": [
+          "镜头规划",
+          "运镜",
+          "表演",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-case-08.jpg",
+        "thumb": "thumbs/wb-case-08.webp",
+        "video": "previews/wb-case-08.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-case-09",
+      "pack": "3d-long-video",
+      "name": "wb-case-09",
+      "path": "skills/3d-long-video/wb-case-09",
+      "description": "后天 · 机舱颠簸七镜调度白模轨迹（Blender 5.2.2 L2 白模轨迹）：写实灾难电影，客机在飞行中遭遇颠簸。深蓝织物座椅挤满狭长的客舱，灰白舱壁衬着发亮的舷窗。昏暗的蓝灰色调中，间歇的冷白强光映出几名年轻乘客紧张的神情。上下有黑边，中英文字幕居中，上行白字带蓝边，下行英文较小。",
+      "files": 3,
+      "installable": true,
+      "dataset": "whitebox-l2",
+      "title": "后天 · 机舱颠簸七镜调度白模轨迹",
+      "blurb": "1024×576 · 240 帧 · 7 镜 L2 白模对比：写实灾难电影，客机在飞行中遭遇颠簸。深蓝织物座椅挤满狭长的客舱，灰白舱壁衬着发亮的舷窗。昏暗的蓝灰色调中，间歇的冷白强光映出几名年轻乘客紧张的神情。上下有黑边，中英文字幕居中，上行白字带蓝边，下行…",
+      "labels": {
+        "use": [
+          "叙事短片"
+        ],
+        "craft": [
+          "镜头规划",
+          "运镜",
+          "表演",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-case-09.jpg",
+        "thumb": "thumbs/wb-case-09.webp",
+        "video": "previews/wb-case-09.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-case-10",
+      "pack": "3d-long-video",
+      "name": "wb-case-10",
+      "path": "skills/3d-long-video/wb-case-10",
+      "description": "巴顿将军 · 战地双人对话与车辆过境白模轨迹（Blender 5.2.2 L2 白模轨迹）：写实彩色战争片，画幅上下有黑边。浅蓝天幕下是连绵的深绿山林，泥泞土路旁堆着灰黄色碎石。左上方的日光照亮两名军官的钢盔和肩头，盔沿下阴影浓重。画面以橄榄绿、土褐色为主，带有细密的胶片颗粒。",
+      "files": 3,
+      "installable": true,
+      "dataset": "whitebox-l2",
+      "title": "巴顿将军 · 战地双人对话与车辆过境白模轨迹",
+      "blurb": "1024×576 · 240 帧 · 1 镜 L2 白模对比：写实彩色战争片，画幅上下有黑边。浅蓝天幕下是连绵的深绿山林，泥泞土路旁堆着灰黄色碎石。左上方的日光照亮两名军官的钢盔和肩头，盔沿下阴影浓重。画面以橄榄绿、土褐色为主，带有细密的胶片颗粒。",
+      "labels": {
+        "use": [
+          "叙事短片"
+        ],
+        "craft": [
+          "镜头规划",
+          "运镜",
+          "表演",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-case-10.jpg",
+        "thumb": "thumbs/wb-case-10.webp",
+        "video": "previews/wb-case-10.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
     {
       "id": "craft-camera",
       "pack": "craft",

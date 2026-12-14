@@ -920,7 +920,7 @@
       const group = cat.skills.filter(s => target === 'all' || s.target === target);
       const counts = { all: group.length };
       group.forEach((x) => { counts[x.pack] = (counts[x.pack] || 0) + 1; });
-      put(tabsRow, [['all', t('lib.all')], ...[...cat.packs].filter((p) => counts[p.id]).sort((a, b) => (b.id === 'mine') - (a.id === 'mine') || (counts[b.id] || 0) - (counts[a.id] || 0)).map((p) => [p.id, packName(p.id)])].map(([id, label]) =>
+      put(tabsRow, [['all', t('lib.all')], ...[...cat.packs].filter((p) => counts[p.id]).sort((a, b) => (b.id === 'mine') - (a.id === 'mine') || (b.id === '3d-long-video') - (a.id === '3d-long-video') || (counts[b.id] || 0) - (counts[a.id] || 0)).map((p) => [p.id, packName(p.id)])].map(([id, label]) =>
         h('button', { role: 'tab', 'aria-selected': String(pack === id), class: pack === id ? 'on' : '', onclick: () => { state.libPack = id; limit = 60; draw(); } }, label, ' ', h('span', {}, String(counts[id] || 0)))));
       const shown = state.libFacetOpen ? facetKeys : facetKeys.filter((k) => k === 'use' || state.libFacet[k]);
       put(facetRow, shown.map((k) => {

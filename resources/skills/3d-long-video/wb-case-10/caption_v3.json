@@ -1,0 +1,101 @@
+{
+  "tier": "L2",
+  "caption_v3": {
+    "overview": "写实彩色战争片，画幅上下有黑边。浅蓝天幕下是连绵的深绿山林，泥泞土路旁堆着灰黄色碎石。左上方的日光照亮两名军官的钢盔和肩头，盔沿下阴影浓重。画面以橄榄绿、土褐色为主，带有细密的胶片颗粒。",
+    "watermark": null,
+    "bgm": null,
+    "shots": [
+      {
+        "shot_index": 1,
+        "start_time": 0.0,
+        "end_time": 10.0,
+        "description": "左前方的中老年男子戴金边眼镜，深绿钢盔后有浅绿带，棕色军服背上斜跨棕黄皮带。偏右的中老年男子肤色红润，眉头紧锁，盔前三颗银星，褐色军服配卡其领带、彩色勋表和红边蓝底白字<text>A</text>臂章，黑皮手套旁可见棕色短杖。后方履带车上和路边的士兵穿土黄色军装，右侧篷车内是帆布包。下方白色双语字幕的中文为<text>而且我也会杀德军</text>、<text>给我40万加仑 我会推进到柏林</text>、<text>乔治 我不能这样</text>、<text>布拉德 齐格弗里德防线是空壳子</text>、<text>他们已经拆掉所有的装备送到东线</text>、<text>它长满了杂草而且牛群漫步 我两天之内就能穿越它</text>。"
+      }
+    ]
+  },
+  "reference_role": "白模参考视频 V1 严格用于还原人物肢体动作与关节姿态、手脚接触时机、相对位置、动作时序和镜头运动。人物相貌、服装、道具与环境的真实外观、材质、光照和画面质感以文字描述为准，呈现符合文字描述画风、色彩与材质细节的目标画面。禁止复制白模的灰白色外观、简化几何形状、材质、照明和渲染风格。",
+  "audit": {
+    "tier": "L2",
+    "proxy_verified": true,
+    "omitted_conflicts": [
+      "远处乘员常被遮挡，人数、坐姿及微小动作按可辨轮廓近似。",
+      "短杖只露出圆头和一小段杖身，画幅下方的握持位置及长度为估计。"
+    ],
+    "subjects": [
+      {
+        "anchor": "左侧前景、背部占据左下方的军官",
+        "appearance": "中老年男性，浅肤色，鼻梁上有细金属框眼镜。深橄榄绿钢盔后绕浅绿系带，棕褐色厚布军服，肩背斜跨浅棕色皮带。"
+      },
+      {
+        "anchor": "中央偏右、面向左侧的军官",
+        "appearance": "中老年男性，肤色略红，方颌，眉间有深纹，神情坚决。墨绿色钢盔前有三枚银星，橄榄褐色军服配浅卡其领带、彩色勋表、红蓝白臂章与黑色皮手套。"
+      },
+      {
+        "anchor": "右侧篷车后方露出的履带车顶部",
+        "appearance": "多名成年男性，深浅不一的土黄和橄榄褐色军装，圆顶钢盔，长裤和深色靴子。"
+      },
+      {
+        "anchor": "左后方停放的车辆上",
+        "appearance": "数名穿深褐色军装的成年男性，钢盔带灰绿色反光。"
+      },
+      {
+        "anchor": "最左边土路边缘、停放车辆旁",
+        "appearance": "钢盔下脸部偏暗的成年男子，深棕色军装和长裤。"
+      },
+      {
+        "anchor": "两人之间的后方土路、枯树左侧较近处",
+        "appearance": "较高的成年男性，浅灰绿色钢盔、卡其上衣和深褐长裤。"
+      },
+      {
+        "anchor": "土路上较高士兵左后方",
+        "appearance": "略矮的成年男子，灰绿色钢盔，棕色上衣和深色长裤。"
+      },
+      {
+        "anchor": "枯树与立柱附近更远处",
+        "appearance": "稀疏的成年士兵，头盔和军服呈灰绿与暗褐色，细节模糊。"
+      },
+      {
+        "anchor": "右后方朝上车轮与篷车之间的远处车辆上",
+        "appearance": "几名成年士兵，卡其色上衣，深色头盔。"
+      }
+    ],
+    "on_screen_text": [
+      {
+        "start_frame": 1,
+        "end_frame": 24,
+        "upper": "<text>而且我也会杀德军</text>",
+        "lower": "<text>I'll kill Germans, too.</text>"
+      },
+      {
+        "start_frame": 26,
+        "end_frame": 76,
+        "upper": "<text>给我40万加仑 我会推进到柏林</text>",
+        "lower": "<text>Give me 400,000 gallons. I'll go to Berlin.</text>"
+      },
+      {
+        "start_frame": 79,
+        "end_frame": 118,
+        "upper": "<text>乔治 我不能这样</text>",
+        "lower": "<text>George, I can't do it.</text>"
+      },
+      {
+        "start_frame": 121,
+        "end_frame": 172,
+        "upper": "<text>布拉德 齐格弗里德防线是空壳子</text>",
+        "lower": "<text>Bradley, the Siegfried line is an empty shell.</text>"
+      },
+      {
+        "start_frame": 174,
+        "end_frame": 228,
+        "upper": "<text>他们已经拆掉所有的装备送到东线</text>",
+        "lower": "<text>They've stripped the equipment and sent it eastern front.</text>"
+      },
+      {
+        "start_frame": 230,
+        "end_frame": 240,
+        "upper": "<text>它长满了杂草而且牛群漫步 我两天之内就能穿越它</text>",
+        "lower": "<text>It's over growing crawling with cows. I can punch through in two days.</text>"
+      }
+    ]
+  }
+}
