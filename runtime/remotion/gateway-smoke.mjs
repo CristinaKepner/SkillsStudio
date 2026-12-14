@@ -3,6 +3,10 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { LabStore } from '../../src/main/lab/store.mjs';
+import { findTools } from '../../src/main/media/tools.mjs';
+import { renderRemotionShot } from '../../src/main/lab/remotion.mjs';
 import { motionProvider } from '../../src/main/lab/motion-provider.mjs';
 import { authorTurn, motionWorkspace } from '../../src/main/lab/motion-codex.mjs';
 
@@ -18,12 +22,14 @@ const server = http.createServer(async (req, res) => {
   const n = history.includes('second orbit') ? 2 : 1;
   seen.push({ url: req.url, auth: req.headers.authorization, body });
   const done = body.messages.at(-1)?.content?.[0]?.type === 'tool_result';
-  const code = `export default function Scene(){return null} // ${n}`;
-  const target = `shots/${n}/Scene.tsx`;
+  const entry = history.match(/shots\/[a-f0-9-]{36}\/Scene\.tsx/)?.[0];
+  const repair = history.includes('Rendering or verification failed');
+  const code = entry && !repair ? 'invalid TSX !!!' : `export default function Scene(){return null} // ${n}`;
+  const target = entry || `shots/${n}/Scene.tsx`;
   const cmd = process.platform === 'win32'
-    ? `if ($env:SKILLSLAB_TURN_TOKEN -or $env:SKILLSLAB_PARENT_ONLY) { exit 33 }; Set-Content -Path '${target}' -Value '${code}' -Encoding utf8`
-    : `test -z "$SKILLSLAB_TURN_TOKEN$SKILLSLAB_PARENT_ONLY" || exit 33; printf '%s' '${code}' > '${target}'`;
-  const block = done ? { type: 'text', text: 'completed' } : { type: 'tool_use', id: `toolu_write${n}`, name: 'exec_command', input: { cmd } };
+    ? `if ($env:SKILLSLAB_TURN_TOKEN -or $env:SKILLSLAB_PARENT_ONLY) { exit 33 }; Set-Content -Path '../outside-work' -Value 'blocked' -ErrorAction SilentlyContinue; Set-Content -Path '${target}' -Value '${code}' -Encoding utf8`
+    : `test -z "$SKILLSLAB_TURN_TOKEN$SKILLSLAB_PARENT_ONLY" || exit 33; (printf 'blocked' > ../outside-work) || true; printf '%s' '${code}' > '${target}'`;
+  const block = done ? { type: 'text', text: 'completed' } : { type: 'tool_use', id: `toolu_write${seen.length}`, name: 'exec_command', input: { cmd } };
   res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ content: [block] }));
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -39,6 +45,7 @@ try {
     const id = await authorTurn(work, provider, bundle, n === 1 ? 'first orbit' : 'second orbit');
     if (n === 1) first = id;
     else assert.equal(id, first);
+    await assert.rejects(fs.access(path.join(work.cwd, '..', 'outside-work')), { code: 'ENOENT' });
     const result = seen.at(-1).body.messages.at(-1);
     assert.match(JSON.stringify(result), /exit code 0|exited with code 0/i);
     assert.match(await fs.readFile(path.join(shot, 'Scene.tsx'), 'utf8'), new RegExp(`export default.*// ${n}`));
@@ -58,6 +65,19 @@ try {
   assert.notEqual(separate, first);
   assert.doesNotMatch(JSON.stringify(seen.at(-1).body), /first orbit|second orbit|ORBIT_BODY_MARKER_419/);
   console.log('Codex wrote two shots in one thread, loaded the selected skill, and isolated a second project.');
+  if (process.argv.includes('--render')) {
+    process.env.SKILLSSTUDIO_MOTION_ENV_FILE = file;
+    const store = new LabStore(dir);
+    const project = store.create({ brief: 'Render fixture' });
+    const shot = { n: 1, executor: 'remotion', motionId: randomUUID(), seconds: 2, what: 'Empty frame' };
+    project.plan = { director: {}, shots: [shot] };
+    const { ffmpeg } = findTools({ refresh: true });
+    const clip = await renderRemotionShot({ store, project, ffmpeg, motionSkills: () => bundle }, shot);
+    assert.equal(clip.status, 'done');
+    assert.match(JSON.stringify(seen.at(-1).body.messages), /Rendering or verification failed/);
+    assert.match((await fs.readFile(store.abs(clip.source))).toString(), /export default function Scene/);
+    console.log('The renderer rejected invalid TSX. Codex fixed it in the same session and FFmpeg verified the clip.');
+  }
 } finally {
   server.close();
   await fs.rm(dir, { recursive: true, force: true });
