@@ -183,7 +183,9 @@ async function motionClient(t, { confirm, renderMotion, ffmpeg = null } = {}) {
 test('MCP exposes animation readiness and the bundled Remotion skill without credentials', async (t) => {
   const call = await motionClient(t);
   const overview = await call('skillslab_overview');
-  assert.deepEqual(overview.remotion, { runtime: true, authorConfigured: true });
+  assert.equal(overview.remotion.runtime, true);
+  assert.equal(overview.remotion.authorConfigured, true);
+  assert.equal(typeof overview.remotion.codexInstalled, 'boolean');
   assert.doesNotMatch(JSON.stringify(overview), /test-only-secret/);
   const hits = await call('skills_search', { target: 'remotion' });
   const skill = hits.find(s => s.id === 'remotion-explainer');
@@ -194,7 +196,9 @@ test('MCP exposes animation readiness and the bundled Remotion skill without cre
   assert.equal(recipe[0].target, 'remotion');
   process.env.SKILLSSTUDIO_MOTION = '0';
   fs.writeFileSync(process.env.SKILLSSTUDIO_MOTION_ENV_FILE, 'ANTHROPIC_API_KEY=\n');
-  assert.deepEqual((await call('skillslab_overview')).remotion, { runtime: false, authorConfigured: false });
+  const unavailable = (await call('skillslab_overview')).remotion;
+  assert.equal(unavailable.runtime, false);
+  assert.equal(unavailable.authorConfigured, false);
 });
 
 test('MCP director selects Remotion for a shot or a whole plan without silent fallback', async (t) => {

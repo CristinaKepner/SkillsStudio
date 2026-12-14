@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
-import { motionAuthorConfig } from './motion-gateway.mjs';
+import { motionProvider } from './motion-provider.mjs';
+import { codexBinary } from './motion-codex.mjs';
 import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter, normalizeShots, setExecutor } from './plan.mjs';
 import { createStageTools } from './directorx-tools.mjs';
@@ -181,13 +182,12 @@ export function registerLab(svc) {
     }
   }
 
-  // Remotion shots need a local animation runtime: Docker with the image built from runtime/remotion
-  // (a developer machine; installers do not carry it), or SKILLSSTUDIO_MOTION=1. Without it the
-  // planner never routes a shot to Remotion. Checked at most once a minute.
+  // Cache the Docker probe, not the CLI installation or the user's provider settings.
+  const codexInstalled = () => codexBinary().then(() => true, () => false);
   let motionSeen = { at: 0, ok: false };
   async function motionReady() {
     if (process.env.SKILLSSTUDIO_MOTION === '1') return true;
-    if (process.env.SKILLSSTUDIO_MOTION === '0') return false;
+    if (process.env.SKILLSSTUDIO_MOTION === '0' || !(await codexInstalled())) return false;
     if (Date.now() - motionSeen.at < 60000) return motionSeen.ok;
     const { execFile } = await import('node:child_process');
     const ok = await new Promise((done) => execFile('docker', ['image', 'inspect', 'skillsstudio-motion:1'], { timeout: 8000, windowsHide: true }, (e) => done(!e)));
@@ -197,13 +197,14 @@ export function registerLab(svc) {
 
   handle('lab:motionStatus', async () => ({
     runtime: await motionReady(),
-    authorConfigured: await motionAuthorConfig().then(() => true, () => false),
+    codexInstalled: await codexInstalled(),
+    authorConfigured: await motionProvider(settings).then(() => true, () => false),
   }));
 
   function checkExecutor(p, shot, motion) {
     if (shot.executor !== undefined && !['video', 'remotion'].includes(shot.executor)) throw Error('Use executor "video" or "remotion".');
     const target = route(p, shot);
-    if (target === 'remotion' && !motion) throw Error('Remotion is unavailable. Start Docker with the skillsstudio-motion:1 image. The plan was not changed.');
+    if (target === 'remotion' && !motion) throw Error('Remotion is unavailable. Check the local Codex CLI and Docker renderer (skillsstudio-motion:1). The plan was not changed.');
     return target;
   }
 
