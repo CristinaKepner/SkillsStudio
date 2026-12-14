@@ -130,10 +130,10 @@ for (const channel of channels) {
 }
 
 // ---------- upload ----------
-if (oss) {
-  const { c, p, put, putFile } = oss;
+if (oss && written.length) {
+  const { c, p, putFile } = oss;
   const type = (f) => (f.endsWith('.dmg') ? 'application/x-apple-diskimage' : f.endsWith('.json') ? 'application/json' : 'application/octet-stream');
   for (const f of files) await putFile(c, `${p}${version}/${f}`, path.join(dir, f), type(f));
   // Feeds last, so nobody is pointed at a file that is not there yet.
-  for (const t of written) await put(c, `${p}${path.basename(t)}`, fs.readFileSync(t), type(t));
+  for (const t of written) await putFile(c, `${p}${path.basename(t)}`, t, type(t));
 }
