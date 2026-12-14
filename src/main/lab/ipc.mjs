@@ -1249,7 +1249,7 @@ export function registerLab(svc) {
         return fresh.ratio === p.ratio && JSON.stringify(fresh.plan?.shots.find(x => x.n === shot.n)) === JSON.stringify(shot);
       };
       const motionSkills = () => motionSkillFiles(s.get(id).ingredients, catalog(), svc.resources, svc.mineRoot?.());
-      const ctx = { get moss() { return moss(); }, motionSkills, motionIsCurrent, motionReady, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
+      const ctx = { get moss() { return moss(); }, renderMotion: svc.renderMotion, motionSkills, motionIsCurrent, motionReady, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
       try {
         await traces.run(id, { kind: 'generate', what: what || 'all', shots: shots || [] }, () => produce(ctx, what || 'all', shots));
         const allClips = p.plan.shots.every((x) => p.assets.clips[x.n]?.file);
