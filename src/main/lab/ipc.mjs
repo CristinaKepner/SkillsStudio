@@ -20,6 +20,8 @@ import { webSearch, searchModels } from '../search.mjs';
 import { traceRecord } from '../trace.mjs';
 import { TraceLog } from './traces.mjs';
 import { listVideos, probe, ratioFor, sample, describe, visionModels, clampSource, isFootageShot, VIDEO_EXT } from './footage.mjs';
+import { registerCut, hearClip, listenModels } from './cut-ipc.mjs';
+import { TIGHTEN } from './speech.mjs';
 
 const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题材', '表演', '转场'];
 
@@ -213,10 +215,15 @@ export function registerLab(svc) {
 
   handle('lab:list', () => store().list());
   handle('lab:get', (id) => store().get(id));
-  handle('lab:create', ({ brief, duration, ratio, ingredients, footage } = {}) => {
+  handle('lab:create', ({ brief, duration, ratio, ingredients, footage, mode, cut } = {}) => {
     const items = (footage || []).map((f) => picked.get(f)).filter(Boolean);
     const p = store().create({ brief: String(brief || ''), duration: Number(duration) || 60, ratio: ratio || (items.length ? ratioFor(items) : '16:9') });
     if (items.length) p.footage = footageEntries([], items);
+    // A film cut from the user's own footage: pick, cut the pauses, package (cut-ipc.mjs).
+    if (items.length && mode === 'cut') {
+      p.mode = 'cut';
+      p.cut = { tighten: TIGHTEN[cut?.tighten] ? cut.tighten : 'tight', pkg: String(cut?.pkg || 'talk'), fixes: {}, pick: null };
+    }
     for (const id of ingredients || []) { const s = addIngredient(p, { id }); if (s) learn('skill', { id: s.id, title: s.title || s.name, project: p.id }); }
     learn('experiment', { project: p.id });
     return store().save(p);
@@ -291,7 +298,10 @@ export function registerLab(svc) {
       if (!todo.length) return s.get(id);
       const f = await ff();
       const m = moss();
-      const models = visionModels(settings, await m.availableModels().catch(() => []));
+      const avail = await m.availableModels().catch(() => []);
+      const models = visionModels(settings, avail);
+      const cutMode = s.get(id).mode === 'cut';
+      const ears = listenModels(settings, avail);
       const put = (fid, patch) => { const x = s.get(id); const it = (x.footage || []).find((y) => y.id === fid); if (it) Object.assign(it, patch); s.save(x); };
       let i = 0;
       await Promise.all(Array.from({ length: Math.min(3, todo.length) }, async () => {
@@ -304,7 +314,9 @@ export function registerLab(svc) {
             const frames = smp.frames.map((x) => ({ t: x.t, file: path.join(dir, path.basename(x.file)) }));
             put(it.id, { frames, meanDb: smp.meanDb, status: 'looking' });
             const desc = await describe({ moss: m, models, name: it.name, info: it, frames: smp.frames, wav: smp.wav, meanDb: smp.meanDb });
-            put(it.id, { desc, status: 'done', error: '' });
+            // Cutting your own footage: where the talk is and what is said, to the hundredth of a second.
+            const talk = cutMode ? await hearClip({ ffmpeg: f, moss: m, models: ears, clip: it, dir: s.abs(dir) }) : {};
+            put(it.id, { desc, ...talk, status: 'done', error: '' });
             ev(id, { stage: 'footage', item: it.id, status: 'done', detail: desc.summary });
           } catch (e) {
             put(it.id, { status: 'failed', error: String(e.message).slice(0, 200) });
@@ -799,13 +811,16 @@ export function registerLab(svc) {
   handle('lab:export', async (id) => {
     const p = store().get(id);
     if (!p.assets.final?.file) throw new Error('还没有成片。');
-    const r = await svc.dialog.showSaveDialog(svc.win(), { defaultPath: `${(p.plan?.director?.title || p.id).replace(/[\\/:*?"<>|]/g, '_')}.mp4` });
+    const r = await svc.dialog.showSaveDialog(svc.win(), { defaultPath: `${(p.plan?.director?.title || p.title || p.id).replace(/[\\/:*?"<>|]/g, '_')}.mp4` });
     if (r.canceled) return null;
     fs.copyFileSync(store().abs(p.assets.final.file), r.filePath);
+    // A footage cut's subtitles go along as an .srt next to the film.
+    if (p.assets.final.srt && fs.existsSync(store().abs(p.assets.final.srt))) { try { fs.copyFileSync(store().abs(p.assets.final.srt), r.filePath.replace(/\.[^.\\/]+$/, '') + '.srt'); } catch {} }
     learn('film', { title: p.plan?.director?.title, project: p.root || p.id });
     return r.filePath;
   });
   handle('media:models', async () => moss().availableModels());
+  registerCut({ handle, store, moss, settings, svc, ev, jobs, ff, traces, learn, persona: () => { try { return persona().digest(catalog()); } catch { return ''; } } });
   return { busy: () => jobs.size > 0, traces };
 }
 

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { PLAN_SCHEMA } from './lab/schema.mjs';
+import { pickText } from './lab/roughcut.mjs';
 
 const execFileP = promisify(execFile);
 const str = (description) => ({ type: 'string', description });
@@ -32,6 +33,7 @@ export function relaxed(schema) {
 
 export const INSTRUCTIONS = `SkillsLab is a desktop app for planning and making short AI films. You are the director: you plan, the user approves anything that costs money.
 Typical work: lab_list or lab_create → skills_search / skill_read for techniques → lab_write_plan (the whole plan: director, characters, shots) → lab_check (continuity, gaps, cost) → lab_generate (the app asks the user to approve) → lab_status → lab_look to see the result. Use lab_say to leave a short note the user sees in the app.
+Experiments made from the user's own footage (mode "cut") are edited, not planned: cut_read gives the transcript by sentence id and the pictures by id; cut_write sets the order (and pictures over talk) and cuts, free and local.
 Write the plan in the user's language. Shots: one main action each, 2–15 s, concrete and visible; keep characters' looks, outfits and props consistent from shot to shot.`;
 
 const SHOT_FIELDS = ['act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'story', 'state', 'source'];
@@ -203,6 +205,40 @@ export function agentTools(deps) {
         const rel = p.assets.keyframes[Number(n)];
         if (!rel) throw new Error(`Shot ${n} has no keyframe yet.`);
         return { content: [await picture(deps.abs(rel)), { type: 'text', text: `Shot ${n}: ${p.plan.shots.find((s) => s.n === Number(n))?.what || ''}` }] };
+      },
+    },
+    {
+      name: 'cut_read', title: 'Read a footage cut',
+      description: 'For an experiment made from the user\'s own footage (mode "cut"): what was said, sentence by sentence with ids like f1.3 (clip, seconds, words), the pictures with ids like f2@4.5, the current paper edit, and the pause and package settings. Use these ids with cut_write.',
+      inputSchema: obj({ id: str('Experiment id') }, ['id']),
+      run: async ({ id }) => {
+        const p = await project(id);
+        if (p.mode !== 'cut') throw new Error('Not a footage cut. lab_open shows planned films.');
+        const { talk, pics } = pickText(p.footage);
+        const packages = await call('lab:packages');
+        deps.show?.(p.id);
+        return text({ brief: p.brief, target_seconds: p.duration, ratio: p.ratio, talk: talk || '(nobody talks in this footage)', pictures: pics || '(none)', current: p.cut?.pick || null, fixes: p.cut?.fixes || {}, tighten: p.cut?.tighten || 'tight', tighten_options: { natural: 'pauses over 0.5 s cut', tight: 'over 0.28 s', max: 'over 0.15 s' }, package: p.cut?.pkg || 'talk', packages: packages.map((x) => ({ id: x.id, name: x.name[0], what: x.blurb[0] })), film: p.assets.final?.file ? deps.abs(p.assets.final.file) : null });
+      },
+    },
+    {
+      name: 'cut_write', title: 'Write the paper edit and cut',
+      description: 'Set which sentences and pictures go in the film, in order, then cut it (local and free: the pauses are cut by the sound, the package laid over). Each item is {line: "f1.3", cover: "f2@4.5" or ""} for talk (cover puts that picture over the talk, the sound stays) or {broll: "f2@4.5", seconds: 1.5–6} for a picture on its own. Use only ids from cut_read; never times. Keep the last good take of anything said twice.',
+      inputSchema: obj({
+        id: str('Experiment id'),
+        cut: { type: 'array', items: obj({ line: str('Sentence id'), cover: str('Picture id over this sentence, or empty'), broll: str('Picture id for a stand-alone picture'), seconds: { type: 'number' } }), description: 'The film in order' },
+        title: str('Title shown at the start'),
+        chapters: { type: 'array', items: obj({ before: str('Item id (sentence or picture) the chapter card comes before'), text: str('Chapter title') }, ['before', 'text']) },
+        keywords: { type: 'array', items: obj({ line: str('Sentence id'), words: { type: 'array', items: { type: 'string' } } }, ['line', 'words']), description: 'Words to highlight in that sentence\'s subtitles' },
+        tighten: { type: 'string', enum: ['natural', 'tight', 'max'] },
+        package: str('Package id from cut_read'),
+        render: { type: 'boolean', description: 'Cut right away (default true)' },
+      }, ['id', 'cut']),
+      run: async ({ id, cut, title, chapters, keywords, tighten, package: pkg, render = true }) => {
+        const p = await call('lab:cutApply', String(id), { cut, title, chapters, keywords, tighten, package: pkg, via: deps.client() });
+        await call('lab:say', p.id, { text: `${deps.client()} 挑好了内容：${p.cut.pick.cut.filter((x) => x.line).length} 句${p.cut.pick.cut.some((x) => x.broll) ? `、${p.cut.pick.cut.filter((x) => x.broll).length} 段空镜` : ''}${render ? '，开始剪。' : '。'}`, via: deps.client() });
+        if (render) await call('lab:cut', p.id, {});
+        deps.show?.(p.id);
+        return text({ kept: p.cut.pick.cut, next: render ? 'Cutting now (usually under a minute). Call lab_status, then lab_look with film_at to check frames.' : 'Saved. Call cut_write again with render true, or let the user press Cut.' });
       },
     },
     {
