@@ -956,15 +956,15 @@
   }
 
   // ---------- guide bot ----------
-  async function sendChat(S, id, text, choice) {
+  async function sendChat(S, id, text, choice, shown) {
     const L = projectState(id);
     const request = Symbol();
     L.busy.agent = request;
     L.busySince = Date.now();
     L.trace = [];
     L.live = null;
-    if (L.project) { L.project.chat.push({ role: 'user', text: choice || text }); renderLab(S, id).catch(() => {}); }
-    try { await S.api['lab:chat'](id, { text, choice }); } catch (e) { projectToast(S, id, e.message, 'err'); }
+    if (L.project) { L.project.chat.push({ role: 'user', text: choice || shown || text }); renderLab(S, id).catch(() => {}); }
+    try { await S.api['lab:chat'](id, { text, choice, ...(shown ? { shown } : {}) }); } catch (e) { projectToast(S, id, e.message, 'err'); }
     if (L.busy.agent !== request) return;
     L.busy.agent = false;
     renderLab(S, id);

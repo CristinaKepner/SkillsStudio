@@ -1311,3 +1311,4 @@ body.stage-open .botpanel { box-shadow: -1px 0 0 var(--line); }
 .l3d-beat small { color: var(--muted); font-size: 11px; }
 .l3d-beat b { font-size: 16px; }
 .l3d-beat span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.l3d-player img.still { display: block; width: 100%; max-height: 420px; object-fit: contain; background: #000; }

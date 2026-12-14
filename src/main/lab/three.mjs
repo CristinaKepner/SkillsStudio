@@ -61,3 +61,15 @@ export function threeKickoff(p) {
   }
   return `在 3D 里搭这个世界${t.story ? `：${t.story}` : ''}。${t.places.length ? `地点：${names(t.places)}` : '先按描述定下 2–4 个地点'}，每个地点建一个场次，优先在云端布景库（previs_cinemap_catalog、previs_cloud_assets）里找相近的整套布景导入，没有就用空白地形和物件搭。3D 工具只能改当前打开的场次：建好新场次后，用 previs_view_control 的 {action:"scene", to:场次ID} 切过去再往里放东西。${t.people.length ? `人物：${names(t.people)}，先放进他们第一次出场的地点。` : ''}${t.setting.length ? `设定：${t.setting.join('、')}。` : ''}${t.style ? `画风：${t.style}。` : ''}搭好后告诉我每个场次里有什么。这一步不生成视频。`;
 }
+
+/** The one line the chat shows for the kickoff (the director gets threeKickoff). */
+export function threeKickoffShown(p) {
+  const t = p?.three;
+  if (!t) return '';
+  if (t.mode === 'replicate') {
+    const name = String(t.title || t.case).replace(/ ?白模轨迹.*$/, '').replace(/（全片白模）$/, '').replace(/^Flova · /, '');
+    return t.full ? `在 3D 里复刻「${name}」，先搭第 1 段` : `在 3D 里复刻「${name}」`;
+  }
+  const where = t.places.map((x) => x.name).join('、');
+  return where ? `在 3D 里搭世界：${where}` : `在 3D 里搭世界：${String(t.story).slice(0, 30)}`;
+}

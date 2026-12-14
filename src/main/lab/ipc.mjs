@@ -6,7 +6,7 @@ import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter, normalizeShots } from './plan.mjs';
 import { createStageTools } from './directorx-tools.mjs';
 import { run } from '../media/tools.mjs';
-import { threeSpec, threeKickoff, THREE_PACK } from './three.mjs';
+import { threeSpec, threeKickoff, threeKickoffShown, THREE_PACK } from './three.mjs';
 import { checkStage, openBlocks, previewFrame, worldOverview, toolData } from './check3d.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
 import { produce, estimate } from './produce.mjs';
@@ -256,12 +256,12 @@ export function registerLab(svc) {
       }
       learn('skill', { id: s.id, title: s.title || s.name, project: p.id });
       learn('experiment', { project: p.id });
-      return { ...store().save(p), kickoff: threeKickoff(p) };
+      return { ...store().save(p), kickoff: threeKickoff(p), kickoffShown: threeKickoffShown(p) };
     }
     const p = store().create({ brief: spec.story || `搭一个世界：${spec.places.map((x) => x.name).join('、')}`, duration: spec.duration || 60, ratio: spec.ratio || '16:9' });
     p.three = spec;
     learn('experiment', { project: p.id });
-    return { ...store().save(p), kickoff: threeKickoff(p) };
+    return { ...store().save(p), kickoff: threeKickoff(p), kickoffShown: threeKickoffShown(p) };
   });
   // ---------- 3D: 预演检查 ----------
   // Reads the experiment's stage with its own tools (no model call), keeps the report on p.check,
@@ -694,12 +694,14 @@ export function registerLab(svc) {
   handle('persona:reflect', async () => { await persona().reflect({ client: svc.client(), model: settings.get('model') }); return persona().view(); });
   handle('lab:estimate', (id, { what, shots } = {}) => estimate(store().get(id), what, shots, prices()));
 
-  handle('lab:chat', traced('chat', (a = {}) => ({ message: String(a.choice || a.text || '').slice(0, 8000), choice: !!a.choice }), async (id, { text, choice } = {}) => {
+  handle('lab:chat', traced('chat', (a = {}) => ({ message: String(a.choice || a.text || '').slice(0, 8000), choice: !!a.choice }), async (id, { text, choice, shown } = {}) => {
     const s = store();
     let p = s.get(id);
     const said = choice ? `${choice}` : String(text || '').trim();
     if (!said) return p;
-    p.chat.push({ role: 'user', text: said, at: new Date().toISOString() });
+    // shown: a short line for the chat when the app writes the request (e.g. the 3D kickoff); the
+    // director still gets the whole request this turn.
+    p.chat.push({ role: 'user', text: shown ? String(shown).trim().slice(0, 200) || said : said, at: new Date().toISOString() });
     s.save(p);
     ev(id, { stage: 'agent', status: 'running' });
     const tr = [];

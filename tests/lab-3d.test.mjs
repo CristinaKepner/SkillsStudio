@@ -85,6 +85,7 @@ test('building a world records places, people and settings for the Director', as
   const p = await call('lab:create3d', { mode: 'world', story: '民国江南小镇的雨夜', places: [{ name: '码头' }, { name: '石桥', look: '青石拱桥' }], people: [{ name: '阿晴' }], setting: ['雨', '民国'], style: '写实电影' });
   assert.deepEqual([p.brief, p.three.mode, p.three.places.map((x) => x.name), p.ingredients.length], ['民国江南小镇的雨夜', 'world', ['码头', '石桥'], 0]);
   assert.match(p.kickoff, /地点：码头；石桥（青石拱桥）/);
+  assert.equal(p.kickoffShown, '在 3D 里搭世界：码头、石桥');
 });
 
 test('a case with a whole-film white model is replicated from that full clip, segment by segment', async (t) => {
@@ -100,5 +101,6 @@ test('a case with a whole-film white model is replicated from that full clip, se
   assert.equal(p.three.reference, 'wb-flova-08-whitebox-full.mp4');
   assert.ok(fs.existsSync(path.join(workspace, 'lab', p.id, 'reference', 'wb-flova-08-whitebox-full.mp4')));
   assert.match(p.kickoff, /这是整片（120\.67 秒、12 段、71 镜）：先只重建第 1 段/);
+  assert.equal(p.kickoffShown, '在 3D 里复刻「重生后我不撩太傅了，他却疯了」，先搭第 1 段');
   assert.match(threeDigest(p), /整片白模：120\.67s，12 段，71 镜。/);
 });

@@ -120,7 +120,7 @@
     L.selectProject(S, p.id);
     L.projectState(p.id).chatOpen = true;
     await L.renderLab(S);
-    if (p.kickoff) L.sendChat(S, p.id, p.kickoff);
+    if (p.kickoff) L.sendChat(S, p.id, p.kickoff, undefined, p.kickoffShown);
   }
   function cta(S, label, tip, run) {
     const { h, guard } = S;
@@ -226,7 +226,7 @@
       top(S, { view: 'replicate', caseId: null }, shortTitle(s)),
       h('div', { class: 'l3d-split' },
         h('div', { class: 'l3d-main' },
-          player(S, pv(lf ? lf.tracks.compare : s.preview?.video)),
+          player(S, pv(lf ? lf.tracks.compare : s.preview?.video), pv(lf?.tracks?.sheet || s.preview?.image)),
           segs.length
             ? h('div', { class: 'l3d-shots', title: tr(`${segs.length} 段 · ${lf.shotCount} 镜`, `${segs.length} segments · ${lf.shotCount} shots`) }, segs.map((x) => h('div', { class: 'l3d-shot', style: `flex:${Math.max(1, x.duration_s / total * 20)} 1 0`, title: plain(x.shots?.[0]?.description) },
               h('b', {}, String(x.seg_index)), h('small', {}, tr(`${(x.shots || []).length} 镜`, `${(x.shots || []).length} sh`)))))
@@ -240,7 +240,7 @@
   }
 
   /** Original | white model side by side, sized to the clip (some cases are portrait pairs). */
-  function player(S, src) {
+  function player(S, src, poster) {
     const { h } = S, { tr } = window.labHost;
     const v = h('video', { src, controls: true, loop: true, muted: true, playsinline: true });
     const box = h('div', { class: 'l3d-player' }, v,
@@ -254,6 +254,8 @@
       v.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`;
     };
     v.addEventListener('loadedmetadata', fit);
+    // No preview source (or offline): show the still instead of a dead player.
+    v.addEventListener('error', () => { if (poster) v.replaceWith(h('img', { class: 'still', src: poster, alt: '', title: tr('预览连不上，先看静帧', 'Preview unavailable; showing a still') })); });
     return box;
   }
 
