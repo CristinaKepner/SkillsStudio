@@ -1,0 +1,143 @@
+{
+  "work_title": "刺秦",
+  "full_duration_s": 317.069,
+  "total_prompts_in_work": 385,
+  "sample_count": 15,
+  "prompts": [
+    {
+      "node_id": "Shot_Cabin_Alliance_Start_video",
+      "name": "Shot_Cabin_Alliance_Start_video",
+      "asset_type": "video",
+      "duration": 15,
+      "model": "10",
+      "resolution": "720p",
+      "prompt_text": "参考image_1<<<1cb4656ca0c4450f948b27c5bce09b18>>>的12格分镜序列还原全部关键帧动作，参考image_2<<<6d130884ff14458c90b2f9299b8ebf74>>>的太子丹角色形象，参考image_3<<<90005468a91b4cb69803892cb839db49>>>的荆轲角色形象，以audio_1<<<92189f05e3a64f44bd6a894119d2049f>>>的音色驱动太子丹口型同步。请生成一条严格15秒的视频，超写实游戏CG感，霹雳布袋戏华丽实体木偶质感，BJD球关节树脂材质。\n\n【核心修正——绝对优先】：太子丹说话时嘴部必须产生清晰可见的张合动作，口型严格与audio_1<<<92189f05e3a64f44bd6a894119d2049f>>>的台词发音完全同步，嘴唇运动幅度自然真实，面部微表情随台词情绪同步波动（焦灼颤抖，眼神充满惶恐与希冀）。荆轲全程保持沉默，嘴部不动，神色冷峻。\n\n【镜头序列（严格线性还原1-12格）】：\nFirst — 极远景：易水孤屋立于乱石滩，干冰烟雾如潮水没过地基，深秋暮色冷蓝色调，建筑轮廓在暗橙天光下剪影化；\nThen — 外景中景：木屋剪影对抗深橙黑色黄昏天幕，单扇木窗透出暖铜色油灯微光；\nThen — 室内全景：幽暗木屋内景，太子丹<<<6d130884ff14458c90b2f9299b8ebf74>>>与荆轲<<<90005468a91b4cb69803892cb839db49>>>隔低木案相对而坐，案上铺展督亢图卷轴，摇曳青铜油灯投下深重阴影，冷蓝光从窗缝渗入；\nThen — 室内中景：太子丹<<<6d130884ff14458c90b2f9299b8ebf74>>>华服面色惨白，指尖用力按压督亢图秦境边缘，指节因过度发力泛白，荆轲<<<90005468a91b4cb69803892cb839db49>>>双手交叠于膝，黑袍如铁，目视地图，神色冷峻不动；\nThen — 太子丹中近景特写：太子丹<<<6d130884ff14458c90b2f9299b8ebf74>>>抬头望向荆轲，眼神充满希冀与惶恐，【关键动作】嘴部开始张合，口型与audio_1<<<92189f05e3a64f44bd6a894119d2049f>>>严格同步，说出台词：\"嬴政的'黑水龙气'……已达先天圆满。\"——嘴唇运动清晰可见，发音节拍精准对应；\nThen — 荆轲反应镜：荆轲<<<90005468a91b4cb69803892cb839db49>>>保持静坐，目光向下，神情冷峻不动，嘴部无任何动作；\nThen — 推镜至地图：镜头缓缓向督亢图卷轴推进，地图表面战国疆域线清晰可见，秦境边缘处匕首扎穿的孔洞成为焦点；\nThen — 地图极特写：匕首穿孔特写，细丝状冷气从孔洞缓缓溢出，羊皮地图纹理清晰；\nThen — 回切太子丹：太子丹<<<6d130884ff14458c90b2f9299b8ebf74>>>【关键动作】嘴部再度开合，口型与audio_1<<<92189f05e3a64f44bd6a894119d2049f>>>完全同步，继续说出台词：\"若再不刺……天下，便真的……姓嬴了。\"——嘴唇张合幅度与语速节奏精准匹配，面部表情悲怆颤抖；\nThen — 过肩镜：越过荆轲<<<90005468a91b4cb69803892cb839db49>>>肩部望向太子丹<<<6d130884ff14458c90b2f9299b8ebf74>>>苍白面孔，青铜灯光照亮其侧颜，空间纵深感强烈；\nThen — 双人中景：两人隔案对视，太子丹<<<6d130884ff14458c90b2f9299b8ebf74>>>身体微微前倾，双手颤抖，荆轲<<<90005468a91b4cb69803892cb839db49>>>纹丝不动如磐石，督亢图卷轴横亘两人之间，冷蓝与暖橙对角线分割画面；\nFinally — 收尾全景：室内全景，干冰烟雾从门缝悄然渗入，两人剪影沉默对峙，冷蓝夜色压迫窗外，油灯火焰微微摇曳，画面定格。\n\n强烈电影感与镜头语言，空间层次分明，近大远小强透视，景深虚化背景突出主体，动态模糊强化运动帧。色调：幽冷压抑暗橙+冷蓝对比，低调打光（Lo"
+    },
+    {
+      "node_id": "Shot_Cabin_Alliance_Start_video",
+      "name": "Shot_Cabin_Alliance_Start_video",
+      "asset_type": "video",
+      "duration": 15,
+      "model": "10",
+      "resolution": "720p",
+      "prompt_text": "Referencing the 12-panel sequential storyboard keyframe action progression of <<<90005468a91b4cb69803892cb839db49>>>, the character appearance of Jing Ke <<<6d130884ff14458c90b2f9299b8ebf74>>>, the character appearance of Prince Dan <<<6d130884ff14458c90b2f9299b8ebf74>>>, and matching the voice and lip sync of <<<92189f05e3a64f44bd6a894119d2049f>>>. Generate a strictly 15-second hyperrealistic cinematic CG video. First: wide establishing shot of an isolated riverside wooden house at deep autumn dusk, cold blue mist rolls like a tide over the rocky bank foundation. Then: interior medium shot — Prince Dan <<<6d130884ff14458c90b2f9299b8ebf74>>> (ornate robes, ashen face) presses fingertip onto the edge of the Dukang map's Qin territory border, knuckle visibly whitening from extreme pressure; Jing Ke <<<6d130884ff14458c90b2f9299b8ebf74>>> sits opposite with hands clasped on knees, black robes like iron, expression cold and still, eyes fixed on the map. Finally: camera slowly pushes into the map surface detail — a dagger puncture hole at its center faintly leaks wisps of cold qi into the air. Strictly restore the linear action progression of panels 1–12 in chronological order, no logic gaps. Cinematic wide-format 16:9, strong depth of field, cold blue and warm gold contrast lighting, low-key dramatic atmosphere. 100% physically real — absolutely no arrows, watermarks, borders, subtitles, or any text in frame. No background music. Character dialogue via audio and lip sync only — Prince Dan speaks: '嬴政的黑水龙气……已达先天圆满。若再不刺……天下便真的姓嬴了。'"
+    },
+    {
+      "node_id": "Shot_Cabin_Alliance_Start_video",
+      "name": "Shot_Cabin_Alliance_Start_video",
+      "asset_type": "video",
+      "duration": 15,
+      "model": "10",
+      "resolution": "720p",
+      "prompt_text": "参考image_1<<<1cb4656ca0c4450f948b27c5bce09b18>>>的12格分镜序列还原全部关键帧动作，参考image_2<<<6d130884ff14458c90b2f9299b8ebf74>>>的太子丹角色形象，参考image_3<<<90005468a91b4cb69803892cb839db49>>>的荆轲角色形象，以audio_1<<<92189f05e3a64f44bd6a894119d2049f>>>的音色驱动太子丹口型同步。请生成一条严格15秒的视频，超写实游戏CG感，霹雳布袋戏华丽实体木偶质感，BJD球关节树脂材质。\n\n【核心修正——绝对优先】：太子丹说话时嘴部必须产生清晰可见的张合动作，口型严格与audio_1<<<92189f05e3a64f44bd6a894119d2049f>>>的台词发音完全同步，嘴唇运动幅度自然真实，面部微表情随台词情绪同步波动（焦灼颤抖，眼神充满惶恐与希冀）。荆轲全程保持沉默，嘴部不动，神色冷峻。\n\n【镜头序列（严格线性还原1-12格）】：\nFirst — 极远景：易水孤屋立于乱石滩，干冰烟雾如潮水没过地基，深秋暮色冷蓝色调，建筑轮廓在暗橙天光下剪影化；\nThen — 外景中景：木屋剪影对抗深橙黑色黄昏天幕，单扇木窗透出暖铜色油灯微光；\nThen — 室内全景：幽暗木屋内景，太子丹<<<6d130884ff14458c90b2f9299b8ebf74>>>与荆轲<<<90005468a91b4cb69803892cb839db49>>>隔低木案相对而坐，案上铺展督亢图卷轴，摇曳青铜油灯投下深重阴影，冷蓝光从窗缝渗入；\nThen — 室内中景：太子丹<<<6d130884ff14458c90b2f9299b8ebf74>>>华服面色惨白，指尖用力按压督亢图秦境边缘，指节因过度发力泛白，荆轲<<<90005468a91b4cb69803892cb839db49>>>双手交叠于膝，黑袍如铁，目视地图，神色冷峻不动；\nThen — 太子丹中近景特写：太子丹<<<6d130884ff14458c90b2f9299b8ebf74>>>抬头望向荆轲，眼神充满希冀与惶恐，【关键动作】嘴部开始张合，口型与audio_1<<<92189f05e3a64f44bd6a894119d2049f>>>严格同步，说出台词：\"嬴政的'黑水龙气'……已达先天圆满。\"——嘴唇运动清晰可见，发音节拍精准对应；\nThen — 荆轲反应镜：荆轲<<<90005468a91b4cb69803892cb839db49>>>保持静坐，目光向下，神情冷峻不动，嘴部无任何动作；\nThen — 推镜至地图：镜头缓缓向督亢图卷轴推进，地图表面战国疆域线清晰可见，秦境边缘处匕首扎穿的孔洞成为焦点；\nThen — 地图极特写：匕首穿孔特写，细丝状冷气从孔洞缓缓溢出，羊皮地图纹理清晰；\nThen — 回切太子丹：太子丹<<<6d130884ff14458c90b2f9299b8ebf74>>>【关键动作】嘴部再度开合，口型与audio_1<<<92189f05e3a64f44bd6a894119d2049f>>>完全同步，继续说出台词：\"若再不刺……天下，便真的……姓嬴了。\"——嘴唇张合幅度与语速节奏精准匹配，面部表情悲怆颤抖；\nThen — 过肩镜：越过荆轲<<<90005468a91b4cb69803892cb839db49>>>肩部望向太子丹<<<6d130884ff14458c90b2f9299b8ebf74>>>苍白面孔，青铜灯光照亮其侧颜，空间纵深感强烈；\nThen — 双人中景：两人隔案对视，太子丹<<<6d130884ff14458c90b2f9299b8ebf74>>>身体微微前倾，双手颤抖，荆轲<<<90005468a91b4cb69803892cb839db49>>>纹丝不动如磐石，督亢图卷轴横亘两人之间，冷蓝与暖橙对角线分割画面；\nFinally — 收尾全景：室内全景，干冰烟雾从门缝悄然渗入，两人剪影沉默对峙，冷蓝夜色压迫窗外，油灯火焰微微摇曳，画面定格。\n\n强烈电影感与镜头语言，空间层次分明，近大远小强透视，景深虚化背景突出主体，动态模糊强化运动帧。色调：幽冷压抑暗橙+冷蓝对比，低调打光（Lo"
+    },
+    {
+      "node_id": "Shot_Cabin_Alliance_Start_video",
+      "name": "Shot_Cabin_Alliance_Start_video",
+      "asset_type": "video",
+      "duration": 15,
+      "model": "10",
+      "resolution": "720p",
+      "prompt_text": "Referencing the action sequence and keyframe progression of <<<6d130884ff14458c90b2f9299b8ebf74>>>, with character appearances of Prince Dan <<<90005468a91b4cb69803892cb839db49>>> and Jing Ke <<<90005468a91b4cb69803892cb839db49>>>, and the voice timbre of <<<92189f05e3a64f44bd6a894119d2049f>>>. Generate a strictly 15-second video. Hyper-realistic game CG aesthetic, ultra-cinematic lens language, strong spatial depth and layering.\n\nScene: Interior of a solitary wooden cabin by the Yi River. Late autumn dusk. Single bronze oil lamp casts flickering amber light — low-key lighting, dark warm-orange and cold-blue contrast color grade, suffocating and oppressive atmosphere.\n\nAction progression strictly restoring all 12 keyframes in sequential order:\nFirst — Wide establishing shot: the lone cabin exterior sits upon a rocky riverbank, dry-ice fog floods the foundation like a slow tide.\nThen — Interior medium shot: Prince Dan <<<90005468a91b4cb69803892cb839db49>>>, dressed in ornate but faded royal robes, complexion deathly pale, fingertip pressing hard against the edge of the Dukang map at the Qin territory border — knuckle visibly white from the pressure. Jing Ke <<<90005468a91b4cb69803892cb839db49>>> sits opposite, black robes still as iron, both hands folded on his knees, gaze fixed cold and unblinking on the map.\nThen — Camera slowly pushes in toward Prince Dan <<<90005468a91b4cb69803892cb839db49>>>'s face: eyes lifting to meet Jing Ke's, expression filled with desperate hope layered over barely suppressed terror. Lips part — dialogue begins synced to <<<92189f05e3a64f44bd6a894119d2049f>>>.\nThen — Camera cuts to a close insert of the map: a dagger puncture hole at the center of the Qin territory, a thin wisp of cold mist rising from the wound in the parchment.\nFinally — Ret"
+    },
+    {
+      "node_id": "Shot_Cabin_Alliance_Start_video",
+      "name": "Shot_Cabin_Alliance_Start_video",
+      "asset_type": "video",
+      "duration": 15,
+      "model": "10",
+      "resolution": "720p",
+      "prompt_text": "Referencing the action sequence and keyframe progression of <<<6d130884ff14458c90b2f9299b8ebf74>>>, with character appearances of Prince Dan <<<90005468a91b4cb69803892cb839db49>>> and Jing Ke <<<90005468a91b4cb69803892cb839db49>>>, and the voice timbre of <<<92189f05e3a64f44bd6a894119d2049f>>>. Generate a strictly 15-second video. Hyper-realistic game CG aesthetic, ultra-cinematic lens language, strong spatial depth and layering.\n\nScene: Interior of a solitary wooden cabin by the Yi River. Late autumn dusk. Single bronze oil lamp casts flickering amber light — low-key lighting, dark warm-orange and cold-blue contrast color grade, suffocating and oppressive atmosphere.\n\nAction progression strictly restoring all 12 keyframes in sequential order:\nFirst — Wide establishing shot: the lone cabin exterior sits upon a rocky riverbank, dry-ice fog floods the foundation like a slow tide.\nThen — Interior medium shot: Prince Dan <<<90005468a91b4cb69803892cb839db49>>>, dressed in ornate but faded royal robes, complexion deathly pale, fingertip pressing hard against the edge of the Dukang map at the Qin territory border — knuckle visibly white from the pressure. Jing Ke <<<90005468a91b4cb69803892cb839db49>>> sits opposite, black robes still as iron, both hands folded on his knees, gaze fixed cold and unblinking on the map.\nThen — Camera slowly pushes in toward Prince Dan <<<90005468a91b4cb69803892cb839db49>>>'s face: eyes lifting to meet Jing Ke's, expression filled with desperate hope layered over barely suppressed terror. Lips part — dialogue begins synced to <<<92189f05e3a64f44bd6a894119d2049f>>>.\nThen — Camera cuts to a close insert of the map: a dagger puncture hole at the center of the Qin territory, a thin wisp of cold mist rising from the wound in the parchment.\nFinally — Ret"
+    },
+    {
+      "node_id": "Shot_Cabin_Assassin_Boast_video",
+      "name": "Shot_Cabin_Assassin_Boast_video",
+      "asset_type": "video",
+      "duration": 15,
+      "model": "10",
+      "resolution": "720p",
+      "prompt_text": "Referencing the 12-keyframe storyboard sequence of <<<c6f1449d1d9b41a4a24e2a93cb884338>>>, the character costume, facial features, and arrogant expression of Qin Wuyang <<<ec5684b1846b46bba9a2f33a243c1fa0>>>, and the character design of Jing Ke <<<90005468a91b4cb69803892cb839db49>>>, with the voice timbre of <<<076bf9be08e54f5698f112224eb3971f>>>. Please generate a strictly 15-second video, ultra-realistic game CG quality with Pili Budaixi physical puppet aesthetic. Restore all 12 keyframe progressions linearly and seamlessly from <<<c6f1449d1d9b41a4a24e2a93cb884338>>>. First: interior wooden cabin, dim crimson candlelight, Qin Wuyang in blood-red warrior hanfu with black leather armor leans casually against a dark carved pillar, a short blood-red blade twirling horizontally between his fingers, slicing crimson arcs of reflected candlelight in the air — blurred silhouettes of Jing Ke and Prince Dan watching from background shadows. Then: Qin Wuyang snaps the blade into its sheath in one decisive motion with a sharp metallic clang, gold sparks at the blade guard, then steps deliberately forward from the pillar with a cold arrogant smirk carved into his BJD porcelain puppet face. Finally: side-profile close-up of Qin Wuyang turning his gaze toward Jing Ke (off-frame), extreme arrogance in the set jaw and cold blue eyes, cold blue light sculpting his profile edge — Jing Ke's dark impassive figure visible in midground, tension static between them. Strong spatial depth, near-large far-small perspective, sharp foreground BJD puppet with bokeh background. Cinematic warm crimson plus cold blue color contrast. No music, no dialogue. The final video must maintain 100% physical authenticity — absolutely no arrows, no watermarks, no borders, no subtitles, no text of any kind in the"
+    },
+    {
+      "node_id": "Shot_Cabin_Assassin_Boast_video",
+      "name": "Shot_Cabin_Assassin_Boast_video",
+      "asset_type": "video",
+      "duration": 15,
+      "model": "10",
+      "resolution": "720p",
+      "prompt_text": "参考image_1<<<c6f1449d1d9b41a4a24e2a93cb884338>>>的12格关键帧序列分镜动作轨迹，image_2<<<ec5684b1846b46bba9a2f33a243c1fa0>>>的秦舞阳角色形象，image_3<<<90005468a91b4cb69803892cb839db49>>>的荆轲角色形象，以及audio_1<<<076bf9be08e54f5698f112224eb3971f>>>的音色。请生成一条严格15秒的视频，超写实游戏CG感，霹雳布袋戏实体木偶美学。\n\n镜头动作序列（严格线性还原1-12格关键帧）：\nFirst — 室内全景建立：木屋密室内，猩红烛火与冷蓝光源交织，空间纵深强烈。秦舞阳<<<ec5684b1846b46bba9a2f33a243c1fa0>>>身着血色战国武士服与黑色皮甲，斜靠在深色雕纹木梁柱旁，姿态散漫冷傲。背景中荆轲<<<90005468a91b4cb69803892cb839db49>>>与太子丹虚化剪影静静注视，冷蓝光包裹背景人物，前景秦舞阳锐利清晰，景深分离显著。\nThen — 刀旋动作段：秦舞阳<<<ec5684b1846b46bba9a2f33a243c1fa0>>>指间横向旋动血色短刀，刀锋划出猩红弧线，烛光在刀刃上折射出炽热橙色光芒。极特写：BJD树脂指关节与刀身金属质感超精细。刀旋动作逐渐加速，猩红运动残影明显。\nThen — 收刀入鞘：秦舞阳<<<ec5684b1846b46bba9a2f33a243c1fa0>>>猛然一个决断动作将短刀收入鞘中，刀护撞击产生金属火星，动势凌厉，关节动态清晰。\nThen — 踏步前行（低角仰拍）：秦舞阳<<<ec5684b1846b46bba9a2f33a243c1fa0>>>从梁柱旁向前踏出一步，低角度轻微仰拍，烛火从左下方打亮面部，阴冷冷笑从嘴角雕刻般浮现，傲慢气场全开。\nThen — 侧脸切镜：切至秦舞阳<<<ec5684b1846b46bba9a2f33a243c1fa0>>>极度清晰的侧脸特写，视线转向荆轲方向（画外），下颌线与眉骨被冷蓝边光精准雕刻，BJD骨骼结构超精细，神态极度自傲，无任何嘴部动作。\nFinally — 收尾双人静帧：秦舞阳<<<ec5684b1846b46bba9a2f33a243c1fa0>>>前景右侧，荆轲<<<90005468a91b4cb69803892cb839db49>>>中景左侧，两人均清晰入焦。冷静对峙，张力如凝固的呼吸。猩红+冷蓝光线从画面中轴分割。\n\n角色台词控制：秦舞阳的台词通过audio_1<<<076bf9be08e54f5698f112224eb3971f>>>音频驱动，视频中秦舞阳嘴部必须产生清晰可见的口型同步动作，严格对齐音频时间点：\n秦舞阳（踏步前行段）：\"杀人与杀龙，对我而言，不过是刀进刀出的区别。\"\n秦舞阳（侧脸转向段）：\"这刺秦的首功……我拿定了。\"\n\n技术规格：强烈电影感与镜头语言，空间层次分明，近大远小透视锚定，动态模糊与景深虚化确保主体清晰背景虚化。色调：猩红暖金与冷蓝对比。最终视频画面必须保持绝对纯净，不要出现任何箭头、水印、边框、字幕或其他文字信息，100%还原物理真实。no music，no dialogue beyond specified lip-sync audio."
+    },
+    {
+      "node_id": "Shot_Cabin_Assassin_Boast_video",
+      "name": "Shot_Cabin_Assassin_Boast_video",
+      "asset_type": "video",
+      "duration": 15,
+      "model": "10",
+      "resolution": "720p",
+      "prompt_text": "Referencing the 12-panel sequential storyboard keyframe action progression of <<<ec5684b1846b46bba9a2f33a243c1fa0>>>, the character appearance of Qin Wuyang <<<90005468a91b4cb69803892cb839db49>>>, the character appearance of Jing Ke <<<6d130884ff14458c90b2f9299b8ebf74>>>, the character appearance of Prince Dan <<<6d130884ff14458c90b2f9299b8ebf74>>>, and matching the voice and lip sync of <<<076bf9be08e54f5698f112224eb3971f>>>. Generate a strictly 15-second hyperrealistic cinematic CG video. First: interior medium shot, crimson cold light, Qin Wuyang <<<90005468a91b4cb69803892cb839db49>>> leans against a timber pillar, fingers spinning a blood-red short blade horizontally — the blade traces crimson arcs through the air. Then: he snaps the blade sharply into its sheath with a crisp metallic ring, steps forward one pace, a cold smirk on the corner of his lips. Finally: side-profile close-up of Qin Wuyang's face expressing extreme arrogance, his gaze sliding toward Jing Ke <<<6d130884ff14458c90b2f9299b8ebf74>>>; soft-focus silhouettes of Jing Ke and Prince Dan <<<6d130884ff14458c90b2f9299b8ebf74>>> in the background observe silently. Strictly restore linear action progression of panels 1–12. Cinematic 16:9, strong dramatic tension, vivid facial detail. 100% physically real — absolutely no arrows, watermarks, borders, subtitles, or any text in frame. No background music. Character dialogue via audio and lip sync only — Qin Wuyang speaks: '杀人与杀龙，对我而言，不过是刀进刀出的区别。这刺秦的首功……我拿定了。'"
+    },
+    {
+      "node_id": "Audio_Epic_Elegy_Guzheng_audio",
+      "name": "Audio_Epic_Elegy_Guzheng_audio",
+      "asset_type": "music",
+      "duration": 217.0,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "Epic Chinese historical orchestral elegy. Guzheng as the primary melodic backbone, weaving a sorrowful and majestic melody throughout. Layered with ancient bronze chime bells (bianzhong) for ceremonial gravitas, thundering war drums (zhangu) for pulse and tension, and sweeping cinematic strings and brass for epic grandeur. Mood: deeply mournful yet heroic, heavy with the weight of inevitable sacrifice — the solemn resolve of a warrior riding to his death. Slow to mid tempo, building in waves of emotional intensity. No vocals, no lyrics, purely instrumental. Cinematic quality, Warring States era aesthetic."
+    },
+    {
+      "node_id": "Audio_Epic_Elegy_Guzheng_audio",
+      "name": "Audio_Epic_Elegy_Guzheng_audio",
+      "asset_type": "music",
+      "duration": 254.0,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "Epic Chinese historical orchestral elegy. Guzheng as the primary melodic backbone, weaving a sorrowful and majestic melody throughout. Layered with ancient bronze chime bells (bianzhong) for ceremonial gravitas, thundering war drums (zhangu) for pulse and tension, and sweeping cinematic strings and brass for epic grandeur. Mood: deeply mournful yet heroic, heavy with the weight of inevitable sacrifice — the solemn resolve of a warrior riding to his death. Slow to mid tempo, building in waves of emotional intensity. No vocals, no lyrics, purely instrumental. Cinematic quality, Warring States era aesthetic."
+    },
+    {
+      "node_id": "Element_Char_Fan_Yuqi_img",
+      "name": "Element_Char_Fan_Yuqi_img_2",
+      "asset_type": "image",
+      "duration": null,
+      "model": "2",
+      "resolution": "1920x1080",
+      "prompt_text": "Referencing the existing character design sheet of <<<e64be938a2cb4b9585cc65f2bbcb5e15>>>, fix only the LEFT SIDE face close-up: the bust portrait MUST now show Fan Yuqi wearing his battle-worn costume with clearly visible collar and upper-body garment — heavily worn dark crimson-maroon coarse linen battle robe with crossed lapel collar at the chest showing the rough linen weave texture, tattered and frayed edges, single silver skull-motif shoulder armor plate partially visible at the right shoulder — strictly matching the costume design from <<<8e5cd123ceff49d1bb08757bdf13168e>>>. The face (bald head, deeply furrowed brow, white beard, sunken eyes with tragic expression), BJD porcelain doll features with carved aged vein-like texture, and all other LEFT SIDE details remain completely unchanged. The RIGHT SIDE three full-body views remain completely unchanged. Neutral clean light gray background, no text, no watermarks."
+    },
+    {
+      "node_id": "Element_Char_Fan_Yuqi_img_2",
+      "name": "Element_Char_Fan_Yuqi_img_2",
+      "asset_type": "image",
+      "duration": null,
+      "model": "2",
+      "resolution": "1920x1080",
+      "prompt_text": "Referencing the existing character design sheet of <<<e64be938a2cb4b9585cc65f2bbcb5e15>>>, fix only the LEFT SIDE face close-up: the bust portrait MUST now show Fan Yuqi wearing his battle-worn costume with clearly visible collar and upper-body garment — heavily worn dark crimson-maroon coarse linen battle robe with crossed lapel collar at the chest showing the rough linen weave texture, tattered and frayed edges, single silver skull-motif shoulder armor plate partially visible at the right shoulder — strictly matching the costume design from <<<8e5cd123ceff49d1bb08757bdf13168e>>>. The face (bald head, deeply furrowed brow, white beard, sunken eyes with tragic expression), BJD porcelain doll features with carved aged vein-like texture, and all other LEFT SIDE details remain completely unchanged. The RIGHT SIDE three full-body views remain completely unchanged. Neutral clean light gray background, no text, no watermarks."
+    },
+    {
+      "node_id": "Element_Char_Gao_Jianli_img_3",
+      "name": "Element_Char_Gao_Jianli_img_3",
+      "asset_type": "image",
+      "duration": null,
+      "model": "2",
+      "resolution": "1920x1080",
+      "prompt_text": "Full CGI 3D render quality BJD ball-jointed doll character design sheet for Gao Jianli, a YOUNG male musician in his mid-20s to early 30s from the Warring States period. High-specular hard resin surface, strong subsurface scattering on pale skin, volumetric cinematic lighting, deep 3D sculptural depth — absolutely NOT 2D illustration, NOT flat anime style, NOT painterly. CRITICAL AGE: young adult male face — smooth unlined skin, youthful bone structure with angular jawline and strong brow ridge, NO beard, NO goatee, NO mustache, COMPLETELY CLEAN-SHAVEN face, no facial hair whatsoever. Referencing the exact hairstyle, long flowing white silver hair, silver floral hair ornament crown, layered celadon-blue hanfu garment structure, wide sleeves, cloud-pattern embroidery, sash belt, and all costume details of <<<29452cb033b74c29974195f325a7e328>>>. BLINDFOLD — CRITICAL: the eye blindfold on the LEFT side close-up portrait must strictly replicate the cloth shape, wrapping style, rectangular flat panel form, fabric texture, embroidered floral pattern, and precise draping method shown in <<<34394da96598400fb598129466ca953f>>> — a flat rectangular linen-textured cloth panel sitting flush against the face, covering from brow to mid-cheek, with clean straight top and bottom edges, embroidered cloud-floral motifs on its surface, no loose dangling ends, no bandage-wrap style. Wide single 16:9 image layout on neutral clean light gray studio background. LEFT SIDE: a large masculine close-up bust portrait with full costume clearly visible — strong 3D resin doll face, young clean-shaven smooth skin, the flat rectangular embroidered cloth blindfold covering eyes exactly as in <<<34394da96598400fb598129466ca953f>>>, melancholic sorrowful expression, BJD ball joint visible at neck. RIGHT S"
+    },
+    {
+      "node_id": "Element_Char_Jing_Ke_img",
+      "name": "Element_Char_Jing_Ke_robe_fix_img",
+      "asset_type": "image",
+      "duration": null,
+      "model": "2",
+      "resolution": "1920x1080",
+      "prompt_text": "Referencing the existing character design sheet of <<<846ecf76a4744bcb8adbea49f169005b>>>, fix only the LEFT SIDE face close-up: the bust portrait MUST now show Jing Ke wearing his layered coarse white hemp mourning robes (缟素白衣) with clearly visible crossed lapel collar at the chest, rough ink-wash weathered linen textile visible at the neckline and upper body, black and grey outer cloak with worn embossed shoulder guards partially visible at the shoulders — strictly matching the costume design from <<<3a0400b9c58e498fa3ea514491385a74>>>. The face, hair (high bun with antler-branch crown), expression, BJD porcelain doll skin, and all other LEFT SIDE details remain completely unchanged. The RIGHT SIDE three full-body views remain completely unchanged. Neutral clean light gray background, no text, no watermarks."
+    },
+    {
+      "node_id": "Element_Char_Jing_Ke_robe_fix_img",
+      "name": "Element_Char_Jing_Ke_robe_fix_img",
+      "asset_type": "image",
+      "duration": null,
+      "model": "2",
+      "resolution": "1920x1080",
+      "prompt_text": "Referencing the existing character design sheet of <<<846ecf76a4744bcb8adbea49f169005b>>>, fix only the LEFT SIDE face close-up: the bust portrait MUST now show Jing Ke wearing his layered coarse white hemp mourning robes (缟素白衣) with clearly visible crossed lapel collar at the chest, rough ink-wash weathered linen textile visible at the neckline and upper body, black and grey outer cloak with worn embossed shoulder guards partially visible at the shoulders — strictly matching the costume design from <<<3a0400b9c58e498fa3ea514491385a74>>>. The face, hair (high bun with antler-branch crown), expression, BJD porcelain doll skin, and all other LEFT SIDE details remain completely unchanged. The RIGHT SIDE three full-body views remain completely unchanged. Neutral clean light gray background, no text, no watermarks."
+    }
+  ]
+}

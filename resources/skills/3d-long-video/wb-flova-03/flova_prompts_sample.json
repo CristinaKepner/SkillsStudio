@@ -1,0 +1,143 @@
+{
+  "work_title": "醒狮少年：传承的鼓点",
+  "full_duration_s": 251.612,
+  "total_prompts_in_work": 764,
+  "sample_count": 15,
+  "prompts": [
+    {
+      "node_id": "Shot_AmingsChildishAnswer_video",
+      "name": "Shot_AmingsChildishAnswer_video",
+      "asset_type": "video",
+      "duration": 10,
+      "model": "3",
+      "resolution": "1080p",
+      "prompt_text": "近景镜头缓慢旋转，小男孩喝了口水，然后和奶奶对话，不假思索地回答：“我知呀！我细个嗰阵就有啦！电视度过年都演呢个！”，奶奶摸了摸小男孩的头然后放下手，电影感"
+    },
+    {
+      "node_id": "Shot_AmingsChildishAnswer_video",
+      "name": "Shot_AmingsChildishAnswer_video",
+      "asset_type": "video",
+      "duration": 10,
+      "model": "3",
+      "resolution": "1080p",
+      "prompt_text": "近景镜头缓慢旋转，小男孩喝了口水，然后和奶奶对话，不假思索地回答：“我知呀！我细个嗰阵就有啦！电视度过年都演呢个！”电影感"
+    },
+    {
+      "node_id": "Shot_AmingsChildishAnswer_video",
+      "name": "Shot_AmingsChildishAnswer_video",
+      "asset_type": "video",
+      "duration": 10,
+      "model": "3",
+      "resolution": "1080p",
+      "prompt_text": "Overall, Aming confidently answers Grandmother's question with innocent, childlike reasoning in Cantonese. Character Dynamics: First, the 10-year-old boy lifts the glass of water to his lips with both small hands and takes a sip, his throat visibly swallowing. Then, he immediately lowers the glass while his face brightens with confident enthusiasm, his eyes sparkling with the innocent certainty of a child who thinks he knows the answer. Finally, he speaks without hesitation, his facial expression animated and his head slightly nodding as if confirming his own answer. Dialogue: '我知呀!我细个嗰阵就有啦!电视度过年都演呢个!' (I know! It existed since I was little! TV shows it every New Year!). Camera Movement: static close-up shot, fixed framing tightly focused on Aming's face and upper shoulders, allowing full view of his innocent facial expressions and the water glass. Sound Effects: soft sound of drinking water and swallowing, no sound effects. Environmental Changes: the convenience store setting visible in soft-focus background remains unchanged under bright noon sunlight. Lighting: bright noon sunlight creates natural, warm illumination on Aming's youthful face, consistent throughout. (no music, no subtitles)"
+    },
+    {
+      "node_id": "Shot_AmingsCuriosity_video",
+      "name": "Shot_AmingsCuriosity_video",
+      "asset_type": "video",
+      "duration": 10,
+      "model": "3",
+      "resolution": "1080p",
+      "prompt_text": "镜头旋转缓慢推进，聚焦到奶奶和小男孩同框，奶奶笑着边摇头边和小男孩说话，小男孩眼睛一亮，立刻凑到奶奶身边，两只手握住奶奶的手说话"
+    },
+    {
+      "node_id": "Shot_AmingsCuriosity_video",
+      "name": "Shot_AmingsCuriosity_video",
+      "asset_type": "video",
+      "duration": 10,
+      "model": "3",
+      "resolution": "1080p",
+      "prompt_text": "镜头旋转缓慢推进，聚焦到奶奶和小男孩同框，奶奶笑着摇头：“唔啱唔啱，醒狮嘅年份，仲老过你阿爷嘅阿爷啊。” 眼睛一亮，立刻凑到奶奶身边，拉着她的胳膊：“奶奶奶奶，快啲同我讲下！佢究竟系点嚟㗎？”"
+    },
+    {
+      "node_id": "Shot_AmingsCuriosity_video",
+      "name": "Shot_AmingsCuriosity_video",
+      "asset_type": "video",
+      "duration": 10,
+      "model": "3",
+      "resolution": "1080p",
+      "prompt_text": "镜头旋转缓慢推进，聚焦到奶奶和小男孩同框，奶奶笑着边摇头边和小男孩说话，小男孩眼睛一亮，漏出惊讶的表情，立刻凑到奶奶身边，两只手握住奶奶的手说话"
+    },
+    {
+      "node_id": "Shot_AmingsCuriosity_video",
+      "name": "Shot_AmingsCuriosity_video",
+      "asset_type": "video",
+      "duration": 5,
+      "model": "3",
+      "resolution": "1080p",
+      "prompt_text": "镜头旋转缓慢推进，聚焦到奶奶和小男孩同框，奶奶笑着边摇头边和小男孩说话，小男孩眼睛一亮，立刻凑到奶奶身边，两只手握住奶奶的手说话"
+    },
+    {
+      "node_id": "Shot_AmingsCuriosity_video",
+      "name": "Shot_AmingsCuriosity_video",
+      "asset_type": "video",
+      "duration": 10,
+      "model": "3",
+      "resolution": "1080p",
+      "prompt_text": "固定镜头，远处的卡车往前开"
+    },
+    {
+      "node_id": "Audio_Shot_AmingsChildishAnswer",
+      "name": "Audio_Shot_AmingsChildishAnswer",
+      "asset_type": "audio",
+      "duration": 5,
+      "model": "1",
+      "resolution": null,
+      "prompt_text": "我知道啊！我小时候就有了！电视里过年都演这个！"
+    },
+    {
+      "node_id": "Audio_Shot_AmingsChildishAnswer",
+      "name": "Audio_Shot_AmingsChildishAnswer",
+      "asset_type": "audio",
+      "duration": 6,
+      "model": "1",
+      "resolution": null,
+      "prompt_text": "我知呀！我细个嗰阵就有啦！电视度过年都演呢个！"
+    },
+    {
+      "node_id": "Audio_Shot_AmingsCuriosity_Aming",
+      "name": "Audio_Shot_AmingsCuriosity_Aming",
+      "asset_type": "audio",
+      "duration": 5,
+      "model": "1",
+      "resolution": null,
+      "prompt_text": "奶奶奶奶，快跟我讲讲！它究竟是怎么来的呀？"
+    },
+    {
+      "node_id": "Audio_Shot_AmingsCuriosity_Aming",
+      "name": "Audio_Shot_AmingsCuriosity_Aming",
+      "asset_type": "audio",
+      "duration": 6,
+      "model": "1",
+      "resolution": null,
+      "prompt_text": "奶奶奶奶，快啲同我讲下！佢究竟系点嚟㗎？"
+    },
+    {
+      "node_id": "Audio_Shot_AmingsCuriosity_Grandma",
+      "name": "Audio_Shot_AmingsCuriosity_Grandma",
+      "asset_type": "audio",
+      "duration": 7,
+      "model": "1",
+      "resolution": null,
+      "prompt_text": "不对不对，醒狮的年份，比你爷爷的爷爷还要老呢。"
+    },
+    {
+      "node_id": "Audio_Shot_AmingsCuriosity_Grandma",
+      "name": "Audio_Shot_AmingsCuriosity_Grandma",
+      "asset_type": "audio",
+      "duration": 8,
+      "model": "1",
+      "resolution": null,
+      "prompt_text": "唔啱唔啱，醒狮嘅年份，仲老过你阿爷嘅阿爷啊。"
+    },
+    {
+      "node_id": "Audio_Shot_AmingsQuestionOnCaiQing",
+      "name": "Audio_Shot_AmingsQuestionOnCaiQing",
+      "asset_type": "audio",
+      "duration": 6,
+      "model": "1",
+      "resolution": null,
+      "prompt_text": "原来这么久了！那……那采青也是那时候就有的吗？"
+    }
+  ]
+}

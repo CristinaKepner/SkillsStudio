@@ -1,0 +1,98 @@
+{
+  "work_title": "Gift of the Embers",
+  "full_duration_s": 137.857,
+  "total_prompts_in_work": 11,
+  "sample_count": 10,
+  "prompts": [
+    {
+      "node_id": "Shot_01_Bunker_Establishing_video",
+      "name": "Shot_01_Bunker_Establishing_video",
+      "asset_type": "video",
+      "duration": 6,
+      "model": "10",
+      "resolution": "720p",
+      "prompt_text": "3-cut sequence, 9:16 vertical format, 6 seconds total. Monochrome black/deep-gray/pure-white palette, extreme low-key lighting throughout, cold and monumental sci-fi religious aesthetic. No subtitles, no on-screen text, no dialogue, no music.\n\nCut 1 (0–2s): Extreme wide establishing shot referencing the symmetrical underground temple environment of image_1 <<<cd505a8010ee41069e2df5d27826ffd7>>>. Camera begins at ground level on the mirror-black obsidian floor, the perfect reflection doubling the depth of the vast hall; towering vertical obsidian panels flank both sides converging toward the vanishing point. The central pyramid structure — composed of hundreds of tiny luminous human figures — blazes a single blinding white beam straight upward into darkness. Camera executes a slow, deliberate pull-back dolly move, revealing the full monumental scale of the space. Ambient hum reverberates in the cavernous void. Anamorphic lens flare on the beam apex.\n\nCut 2 (2–4s): Medium close-up, low-angle slight upward tilt, referencing the face and appearance of image_2 <<<fa7a8a59e6774450b5e1c6c001c4dd52>>>. The High Priest — gaunt, bald, cross-shaped scalp scars clearly visible, mechanical spinal exoskeleton catching faint reflected light — stands before the pyramid glow. His skeletal, trembling hands extend slowly forward toward the camera, presenting a heavy cylindrical industrial canister radiating a deep, eerie blue fluorescent glow that washes over his sunken features. His face is half-illuminated by the pyramid's white glow on one side, bathed in cold blue on the other. His cracked, paper-thin lips part slightly as he delivers a silent solemn command, his sunken eyes carrying absolute authority. The canister's blue glow pulses faintly. Sound: faint mechanical breath from the e"
+    },
+    {
+      "node_id": "Shot_05_Stakes_And_Team_video",
+      "name": "Shot_05_Stakes_And_Team_video",
+      "asset_type": "video",
+      "duration": 5,
+      "model": "10",
+      "resolution": "720p",
+      "prompt_text": "3-cut sequence, 9:16 vertical format, 5 seconds total. Monochrome black/deep-gray/pure-white palette, oppressive low-key lighting throughout, cold blue ambient undertone. No subtitles, no dialogue, no music.\n\nCut 1 (0–2s): Macro extreme close-up, top-down angle, lens pressed near the mirror-black obsidian floor surface. Frost crystals nucleate from a single point and rapidly branch outward across the reflective surface in fractal patterns — each crystalline arm growing with sharp, organic speed, crackling quietly. The cold blue ambient light catches the ice edges, creating razor-thin white highlights against the deep black mirror. The reflection of the distant pyramid's white beam is partially obscured as the frost spreads. Sound: near-silent crystalline crackling, faint subsonic vibration. No characters visible. Macro lens optical bokeh on frost edges.\n\nCut 2 (2–4s): Medium shot, slight low-angle, referencing the appearance of image_2 <<<40b67979e16a4ac1bbb7cf15d8ee63de>>> (Jax) and image_1 <<<1bed78d2e82e4a50a4bbc5e61b1d2167>>> (Wren). Jax — imposing dark-skinned male with massive cybernetic gauntlets and thick conduits at shoulders, high-contrast white cross face paint — stands on the left, body coiled, gauntlets raised slightly, weight forward. Wren — East Asian female with pale iridescent blue eyes, white tribal face paint, complex braided dark hair — stands on the right, posture tense and predatory. Both figures are submerged in deep shadow; only a faint cold blue edge light traces their silhouettes and catches the whites of their face paint. Their eyes are fixed forward, expressions locked and hard. Sound: slow controlled breathing, faint low mechanical hum from Jax's gauntlets.\n\nCut 3 (4–5s): Medium close-up, referencing the appearance of image_3 <<<f6a251457d7a"
+    },
+    {
+      "node_id": "Shot_09_The_Command_video",
+      "name": "Shot_09_The_Command_video",
+      "asset_type": "video",
+      "duration": 9,
+      "model": "10",
+      "resolution": "720p",
+      "prompt_text": "3-cut sequence, 9:16 vertical format, 9 seconds total. Monochrome black/gray/white palette, cold and monumental lighting, extreme low-key throughout. No subtitles, no on-screen text, no music.\n\nCut 1 (0–3s): Extreme close-up, referencing the face and appearance of image_1 <<<f6a251457d7a48c1abd1d1d37ca71925>>> (Kyle). Kyle raises his left forearm directly toward the camera lens — the motion is deliberate and controlled, stopping with the wrist centered in frame. A pale blue holographic countdown display [05:30] projects upward from the wrist device, casting cold blue light across his sharp features: cheekbones, jaw, and blue-grey eyes all lit from below by the projection. He stares directly into the lens — no blinking, no hesitation — and delivers a short commanding order in a low, controlled voice with his jaw barely moving: \"Move out. Five minutes thirty.\" His eyes carry absolute calm authority. Sound: faint holographic hum from the wrist device, low ambient vault resonance, Kyle's clipped dialogue delivery. Slight focus rack from wrist display to eyes mid-cut.\n\nCut 2 (3–7s): Dutch angle wide shot — approximately 15-degree tilt, low-angle looking up slightly. The three armored figures occupy the full vertical frame: Kyle center, referencing image_1 <<<f6a251457d7a48c1abd1d1d37ca71925>>>; Wren on left, referencing image_2 <<<1bed78d2e82e4a50a4bbc5e61b1d2167>>>; Jax on right, referencing image_3 <<<40b67979e16a4ac1bbb7cf15d8ee63de>>>. All three turn in near-unison from facing camera and begin walking with heavy, deliberate steps toward the pitch-black abyss at the far end of the obsidian hall. The camera holds the Dutch angle as they recede — their silhouettes shrinking into the dark, the mirror-black floor reflecting fragmented shapes beneath them. The pyramid's white "
+    },
+    {
+      "node_id": "Audio_BGM_Industrial_audio",
+      "name": "Audio_BGM_Industrial_audio",
+      "asset_type": "music",
+      "duration": 312.0,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "Apocalyptic industrial electronic BGM. Genre: dark industrial electronic with dystopian cinematic atmosphere. Mood: claustrophobic, tense, desperate, ice-cold dread — conveying a last stand before annihilation. Key Instruments: deep sub-bass synth pulses with a slow metallic rhythmic heartbeat, sparse high-frequency electronic pings, distant low drone pads, and cold metallic percussion impacts. Tempo: slow and relentless, approximately 60–70 BPM, every beat deliberate and heavy. No melody, no vocals, pure texture and suspense."
+    },
+    {
+      "node_id": "Audio_BGM_Industrial_audio",
+      "name": "Audio_BGM_Industrial_audio",
+      "asset_type": "music",
+      "duration": 293.0,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "Apocalyptic industrial electronic BGM. Genre: dark industrial electronic with dystopian cinematic atmosphere. Mood: claustrophobic, tense, desperate, ice-cold dread — conveying a last stand before annihilation. Key Instruments: deep sub-bass synth pulses with a slow metallic rhythmic heartbeat, sparse high-frequency electronic pings, distant low drone pads, and cold metallic percussion impacts. Tempo: slow and relentless, approximately 60–70 BPM, every beat deliberate and heavy. No melody, no vocals, pure texture and suspense."
+    },
+    {
+      "node_id": "Audio_BGM_Industrial_audio",
+      "name": "Audio_BGM_Industrial_audio",
+      "asset_type": "music",
+      "duration": 293.0,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "Apocalyptic industrial electronic BGM. Genre: dark industrial electronic with dystopian cinematic atmosphere. Mood: claustrophobic, tense, desperate, ice-cold dread — conveying a last stand before annihilation. Key Instruments: deep sub-bass synth pulses with a slow metallic rhythmic heartbeat, sparse high-frequency electronic pings, distant low drone pads, and cold metallic percussion impacts. Tempo: slow and relentless, approximately 60–70 BPM, every beat deliberate and heavy. No melody, no vocals, pure texture and suspense."
+    },
+    {
+      "node_id": "Audio_BGM_Industrial_audio",
+      "name": "Audio_BGM_Industrial_audio",
+      "asset_type": "music",
+      "duration": 202.0,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "Apocalyptic industrial electronic BGM. Genre: dark industrial electronic with dystopian cinematic atmosphere. Mood: claustrophobic, tense, desperate, ice-cold dread — conveying a last stand before annihilation. Key Instruments: deep sub-bass synth pulses with a slow metallic rhythmic heartbeat, sparse high-frequency electronic pings, distant low drone pads, and cold metallic percussion impacts. Tempo: slow and relentless, approximately 60–70 BPM, every beat deliberate and heavy. No melody, no vocals, pure texture and suspense."
+    },
+    {
+      "node_id": "Audio_Kyle_Command_audio",
+      "name": "Audio_Kyle_Command_audio",
+      "asset_type": "audio",
+      "duration": 3,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "Move out. Finish the path before the God descends."
+    },
+    {
+      "node_id": "Audio_Kyle_Command_audio",
+      "name": "Audio_Kyle_Command_audio",
+      "asset_type": "audio",
+      "duration": 3,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "Move out. Finish the path before the God descends."
+    },
+    {
+      "node_id": "Audio_Priest_Speech_audio",
+      "name": "Audio_Priest_Speech_audio",
+      "asset_type": "audio",
+      "duration": 3,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "Dusk has fallen. Go and pave the final path."
+    }
+  ]
+}

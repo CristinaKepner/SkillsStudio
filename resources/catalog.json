@@ -5,8 +5,8 @@
     {
       "id": "3d-long-video",
       "title": {
-        "zh": "3D 长视频（10 条白模轨迹）",
-        "en": "3D Long-Form Video (10 white-model trajectories)"
+        "zh": "3D 长视频（20 条白模轨迹 · 影视剧 + Flova）",
+        "en": "3D Long-Form Video (20 white-model trajectories: Film + Flova)"
       }
     },
     {
@@ -166,6 +166,466 @@
     "edit": "剪辑合成"
   },
   "skills": [
+    {
+      "id": "wb-flova-01",
+      "pack": "3d-long-video",
+      "name": "wb-flova-01",
+      "path": "skills/3d-long-video/wb-flova-01",
+      "description": "Flova · 蒲公英之城3025 白模轨迹与创作文本（原片 775.64s，对话 30 轮，提示词 13 条）：写实科幻短片，深青黑的金属控制室与狭长通道里，琥珀色灯光和冰蓝色屏光交错。身着黑色兜帽长衣的中年男子、银发老人和有着机械身躯的年轻女子神情严肃。皮肤与织物纹理细腻，金属边缘泛着冷光，暗处散落着柔和的光斑。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 蒲公英之城3025 白模轨迹与创作文本",
+      "blurb": "Flova 775.64s 长片 · 30 轮对话 · 13 提示词 · 4 镜 L2 白模：写实科幻短片，深青黑的金属控制室与狭长通道里，琥珀色灯光和冰蓝色屏光交错。身着黑色兜帽长衣的中年男子、银发老人和有着机械身躯的年轻女子神情严肃。皮肤与织物纹理细腻，金属边缘泛…",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-01.jpg",
+        "thumb": "thumbs/wb-flova-01.webp",
+        "video": "previews/wb-flova-01.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-flova-02",
+      "pack": "3d-long-video",
+      "name": "wb-flova-02",
+      "path": "skills/3d-long-video/wb-flova-02",
+      "description": "Flova · 南都驱魔录（第一集）白模轨迹与创作文本（原片 260.016s，对话 26 轮，提示词 216 条）：写实电影质感的都市奇幻场景。旧楼内水泥方柱成排，窗外透进幽蓝冷光，橙金色火光照亮尘雾。一名黑发青年女子身穿灰绿色长风衣，身边是烟雾般的苍白怪影。暗处另有一名黑甲身影，冰蓝色的弧光格外醒目。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 南都驱魔录（第一集）白模轨迹与创作文本",
+      "blurb": "Flova 260.016s 长片 · 26 轮对话 · 216 提示词 · 8 镜 L2 白模：写实电影质感的都市奇幻场景。旧楼内水泥方柱成排，窗外透进幽蓝冷光，橙金色火光照亮尘雾。一名黑发青年女子身穿灰绿色长风衣，身边是烟雾般的苍白怪影。暗处另有一名黑甲身影，冰蓝…",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-02.jpg",
+        "thumb": "thumbs/wb-flova-02.webp",
+        "video": "previews/wb-flova-02.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-flova-03",
+      "pack": "3d-long-video",
+      "name": "wb-flova-03",
+      "path": "skills/3d-long-video/wb-flova-03",
+      "description": "Flova · 醒狮少年：传承的鼓点 白模轨迹与创作文本（原片 251.612s，对话 44 轮，提示词 764 条）：写实的岭南小镇生活片段，金黄的斜阳照着老铺门口的一老一少和一只彩绘醒狮头。褐色的木器、斑驳的粉墙和深色瓦顶带着岁月痕迹，街巷尽头的山峦笼在暖橙色薄雾里。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 醒狮少年：传承的鼓点 白模轨迹与创作文本",
+      "blurb": "Flova 251.612s 长片 · 44 轮对话 · 764 提示词 · 2 镜 L2 白模：写实的岭南小镇生活片段，金黄的斜阳照着老铺门口的一老一少和一只彩绘醒狮头。褐色的木器、斑驳的粉墙和深色瓦顶带着岁月痕迹，街巷尽头的山峦笼在暖橙色薄雾里。",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-03.jpg",
+        "thumb": "thumbs/wb-flova-03.webp",
+        "video": "previews/wb-flova-03.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-flova-04",
+      "pack": "3d-long-video",
+      "name": "wb-flova-04",
+      "path": "skills/3d-long-video/wb-flova-04",
+      "description": "Flova · 一面镜子，五世爱情 白模轨迹与创作文本（原片 230.273s，对话 10 轮，提示词 60 条）：古装写实短片，暖褐色的木作间里有一对中年男女。花瓣形金属圆镜映出两人的面容。窗边透进柔和的浅金色日光，暗处泛青，皮肤上的汗光、衣料的细纹和镜框的金银光泽都清晰可见。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 一面镜子，五世爱情 白模轨迹与创作文本",
+      "blurb": "Flova 230.273s 长片 · 10 轮对话 · 60 提示词 · 3 镜 L2 白模：古装写实短片，暖褐色的木作间里有一对中年男女。花瓣形金属圆镜映出两人的面容。窗边透进柔和的浅金色日光，暗处泛青，皮肤上的汗光、衣料的细纹和镜框的金银光泽都清晰可见。",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-04.jpg",
+        "thumb": "thumbs/wb-flova-04.webp",
+        "video": "previews/wb-flova-04.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-flova-05",
+      "pack": "3d-long-video",
+      "name": "wb-flova-05",
+      "path": "skills/3d-long-video/wb-flova-05",
+      "description": "Flova · 这里有只妖大王 白模轨迹与创作文本（原片 187.848s，对话 20 轮，提示词 12 条）：中式志怪题材的写实奇幻动画。石殿里冷蓝的天光和橘红的火光交错，湿石板泛着亮斑，兽毛边缘透出一圈细光。通身金橙色的小猴身形浑圆，与身旁两头敦实高大的兽妖、殿上威严的野猪妖和一名青衣长耳男子形成鲜明对照。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 这里有只妖大王 白模轨迹与创作文本",
+      "blurb": "Flova 187.848s 长片 · 20 轮对话 · 12 提示词 · 6 镜 L2 白模：中式志怪题材的写实奇幻动画。石殿里冷蓝的天光和橘红的火光交错，湿石板泛着亮斑，兽毛边缘透出一圈细光。通身金橙色的小猴身形浑圆，与身旁两头敦实高大的兽妖、殿上威严的野猪妖和一…",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-05.jpg",
+        "thumb": "thumbs/wb-flova-05.webp",
+        "video": "previews/wb-flova-05.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-flova-06",
+      "pack": "3d-long-video",
+      "name": "wb-flova-06",
+      "path": "skills/3d-long-video/wb-flova-06",
+      "description": "Flova · 汶川记忆 白模轨迹与创作文本（原片 178.005s，对话 38 轮，提示词 42 条）：写实的灾区救援场景，画面上下留有黑边。山谷间的公路断裂，灰褐色的山土和成片的混凝土残骸挤在路旁。一队身穿深绿迷彩服的军人穿行其间，天光透过灰黄的尘雾，远山和楼房的轮廓模糊，近处碎石棱角分明。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 汶川记忆 白模轨迹与创作文本",
+      "blurb": "Flova 178.005s 长片 · 38 轮对话 · 42 提示词 · 2 镜 L2 白模：写实的灾区救援场景，画面上下留有黑边。山谷间的公路断裂，灰褐色的山土和成片的混凝土残骸挤在路旁。一队身穿深绿迷彩服的军人穿行其间，天光透过灰黄的尘雾，远山和楼房的轮廓模糊，…",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-06.jpg",
+        "thumb": "thumbs/wb-flova-06.webp",
+        "video": "previews/wb-flova-06.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-flova-07",
+      "pack": "3d-long-video",
+      "name": "wb-flova-07",
+      "path": "skills/3d-long-video/wb-flova-07",
+      "description": "Flova · Gift of the Embers 白模轨迹与创作文本（原片 137.857s，对话 22 轮，提示词 11 条）：写实奇幻冒险短片。室内的琥珀色灯光映着黄铜唱机和蓝黑色唱片，室外则是两堵高耸石墙夹出的幽暗通道。冷白天光照亮悬空的深色棱体，墙下有一名褐发男子、一名黑发女子和一名身材高大的深肤色男子。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · Gift of the Embers 白模轨迹与创作文本",
+      "blurb": "Flova 137.857s 长片 · 22 轮对话 · 11 提示词 · 6 镜 L2 白模：写实奇幻冒险短片。室内的琥珀色灯光映着黄铜唱机和蓝黑色唱片，室外则是两堵高耸石墙夹出的幽暗通道。冷白天光照亮悬空的深色棱体，墙下有一名褐发男子、一名黑发女子和一名身材高大的…",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-07.jpg",
+        "thumb": "thumbs/wb-flova-07.webp",
+        "video": "previews/wb-flova-07.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-flova-08",
+      "pack": "3d-long-video",
+      "name": "wb-flova-08",
+      "path": "skills/3d-long-video/wb-flova-08",
+      "description": "Flova · 重生后我不撩太傅了 白模轨迹与创作文本（原片 120.675s，对话 46 轮，提示词 26 条）：古装短剧的竖幅画面，人物五官细腻，肤色透亮，两名年轻女子身处夜色中的中式廊下。朱红与浅杏粉的衣料在暖光里泛着柔和的光泽，背景木柱、窗格和青灰色石阶略显朦胧，金色饰物与灯火格外醒目。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 重生后我不撩太傅了 白模轨迹与创作文本",
+      "blurb": "Flova 120.675s 长片 · 46 轮对话 · 26 提示词 · 5 镜 L2 白模：古装短剧的竖幅画面，人物五官细腻，肤色透亮，两名年轻女子身处夜色中的中式廊下。朱红与浅杏粉的衣料在暖光里泛着柔和的光泽，背景木柱、窗格和青灰色石阶略显朦胧，金色饰物与灯火格…",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-08.jpg",
+        "thumb": "thumbs/wb-flova-08.webp",
+        "video": "previews/wb-flova-08.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-flova-09",
+      "pack": "3d-long-video",
+      "name": "wb-flova-09",
+      "path": "skills/3d-long-video/wb-flova-09",
+      "description": "Flova · 刺秦 白模轨迹与创作文本（原片 317.069s，对话 50 轮，提示词 385 条）：古风奇幻动画，夜色下的竹林深处有一张圆石桌，银白长发的青衣琴师与身披深色肩甲的黑发青年隔桌相对。画面以墨蓝和青灰为主，冷光沿发丝、衣褶和金属饰物勾出细亮的边缘，人物皮肤细腻，林间幽暗。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 刺秦 白模轨迹与创作文本",
+      "blurb": "Flova 317.069s 长片 · 50 轮对话 · 385 提示词 · 7 镜 L2 白模：古风奇幻动画，夜色下的竹林深处有一张圆石桌，银白长发的青衣琴师与身披深色肩甲的黑发青年隔桌相对。画面以墨蓝和青灰为主，冷光沿发丝、衣褶和金属饰物勾出细亮的边缘，人物皮肤细…",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-09.jpg",
+        "thumb": "thumbs/wb-flova-09.webp",
+        "video": "previews/wb-flova-09.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
+    {
+      "id": "wb-flova-10",
+      "pack": "3d-long-video",
+      "name": "wb-flova-10",
+      "path": "skills/3d-long-video/wb-flova-10",
+      "description": "Flova · 余烬星海 白模轨迹与创作文本（原片 328.145s，对话 50 轮，提示词 97 条）：写实科幻动画带有东方武侠气息。广阔的金属平台和高大的舱门笼在烟尘里，铁灰、深蓝的暗部衬出天边炽亮的橙金色弧光。黑衣男子有一双机械小腿，身边伴着一台小巧的悬浮机器人。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 余烬星海 白模轨迹与创作文本",
+      "blurb": "Flova 328.145s 长片 · 50 轮对话 · 97 提示词 · 4 镜 L2 白模：写实科幻动画带有东方武侠气息。广阔的金属平台和高大的舱门笼在烟尘里，铁灰、深蓝的暗部衬出天边炽亮的橙金色弧光。黑衣男子有一双机械小腿，身边伴着一台小巧的悬浮机器人。",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-10.jpg",
+        "thumb": "thumbs/wb-flova-10.webp",
+        "video": "previews/wb-flova-10.mp4",
+        "ratio": "16:9",
+        "generated": true
+      }
+    },
     {
       "id": "wb-case-01",
       "pack": "3d-long-video",

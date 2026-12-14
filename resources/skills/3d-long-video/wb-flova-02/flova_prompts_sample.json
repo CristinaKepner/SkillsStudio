@@ -1,0 +1,143 @@
+{
+  "work_title": "南都驱魔录（第一集）",
+  "full_duration_s": 260.016,
+  "total_prompts_in_work": 216,
+  "sample_count": 15,
+  "prompts": [
+    {
+      "node_id": "Shot_Aftermath_Corridor_video",
+      "name": "Shot_Aftermath_Corridor_video",
+      "asset_type": "video",
+      "duration": 6,
+      "model": "6",
+      "resolution": "1080p",
+      "prompt_text": "女人向前走两步，眼神看向下方，彷佛下面坐着个人，（【冷漠的表情】）：“起来吧，他们都走了”"
+    },
+    {
+      "node_id": "Shot_Aftermath_Corridor_video",
+      "name": "Shot_Aftermath_Corridor_video",
+      "asset_type": "video",
+      "duration": 4,
+      "model": "6",
+      "resolution": "1080p",
+      "prompt_text": "女人依然看着右下方，【冷漠的表情】）：“起来吧，他们都走了”"
+    },
+    {
+      "node_id": "Shot_Aftermath_Corridor_video",
+      "name": "Shot_Aftermath_Corridor_video",
+      "asset_type": "video",
+      "duration": 6,
+      "model": "6",
+      "resolution": "1080p",
+      "prompt_text": "固定镜头女人放下产品，垂头丧气：（【叹气、小声】）唉……又没卖出去。*镜头缓缓推进，随后收回目光，转头看向远方。"
+    },
+    {
+      "node_id": "Shot_Aftermath_Corridor_video",
+      "name": "Shot_Aftermath_Corridor_video",
+      "asset_type": "video",
+      "duration": 8,
+      "model": "6",
+      "resolution": "720p",
+      "prompt_text": "**女人**：（【忽然认真】）你说皮肤啊……正好，你试试这个。\"茅山灵露\"，天然草本精华，安神养颜，熬夜必备。我自己也用。。表演不要太浮夸。"
+    },
+    {
+      "node_id": "Shot_Aftermath_Corridor_video",
+      "name": "Shot_Aftermath_Corridor_video",
+      "asset_type": "video",
+      "duration": 5,
+      "model": "6",
+      "resolution": "1080p",
+      "prompt_text": "女人：（【随口、安抚式的敷衍】）受到点惊吓。没事的，睡一觉就好了。"
+    },
+    {
+      "node_id": "Shot_Aftermath_Corridor_video",
+      "name": "Shot_Aftermath_Corridor_video",
+      "asset_type": "video",
+      "duration": 8,
+      "model": "7",
+      "resolution": "1080p",
+      "prompt_text": "女人（【惊魂未定、懵的，边说边站起来。）刚刚发生了什么事……？我脸色怎么样？，（不要出现字幕，不要音乐）"
+    },
+    {
+      "node_id": "Shot_Aftermath_Corridor_video",
+      "name": "Shot_Aftermath_Corridor_video",
+      "asset_type": "video",
+      "duration": 8,
+      "model": "6",
+      "resolution": "1080p",
+      "prompt_text": "女人（【惊魂未定、懵的】）刚刚发生了什么事……？我脸色怎么样？，边说边站起来。（不要出现字幕）"
+    },
+    {
+      "node_id": "Shot_Aftermath_Corridor_video",
+      "name": "Shot_Aftermath_Corridor_video",
+      "asset_type": "video",
+      "duration": 8,
+      "model": "6",
+      "resolution": "1080p",
+      "prompt_text": "**女人**：（【忽然认真】）你说皮肤啊……正好，你试试这个。\"茅山灵露\"，天然草本精华，安神养颜，熬夜必备。我自己也用。。表演不要太浮夸。"
+    },
+    {
+      "node_id": "Audio_Action_Theme_main_theme_audio",
+      "name": "Audio_Action_Theme_main_theme_audio",
+      "asset_type": "music",
+      "duration": 198.0,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "High-energy modern electronic symphony fused with traditional Chinese instruments, loud traditional large drums, sharp copper bells, fast cinematic strings, powerful synths, epic and heroic action, builds to a huge crescendo."
+    },
+    {
+      "node_id": "Audio_Action_Theme_main_theme_audio",
+      "name": "Audio_Action_Theme_main_theme_audio",
+      "asset_type": "music",
+      "duration": 187.0,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "High-energy modern electronic symphony fused with traditional Chinese instruments, loud traditional large drums, sharp copper bells, fast cinematic strings, powerful synths, epic and heroic action, builds to a huge crescendo."
+    },
+    {
+      "node_id": "Audio_Creepy_Ambience_bgm_audio",
+      "name": "Audio_Creepy_Ambience_bgm_audio",
+      "asset_type": "music",
+      "duration": 177.0,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "The movie trailer features a somber, terrifying soundscape: humming static, low-frequency rumbling, overlapping whispers, unsettling frequency vibrations, a lack of melody, and cinematic sound design. The fear escalates before abruptly ending."
+    },
+    {
+      "node_id": "Audio_Creepy_Ambience_bgm_audio",
+      "name": "Audio_Creepy_Ambience_bgm_audio",
+      "asset_type": "music",
+      "duration": 179.0,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "urban demon hunter ost"
+    },
+    {
+      "node_id": "Audio_Creepy_Ambience_bgm_audio",
+      "name": "Audio_Creepy_Ambience_bgm_audio",
+      "asset_type": "music",
+      "duration": 164.0,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "urban demon hunter ost"
+    },
+    {
+      "node_id": "Audio_Creepy_Ambience_bgm_audio",
+      "name": "Audio_Creepy_Ambience_bgm_audio",
+      "asset_type": "music",
+      "duration": 188.0,
+      "model": "1",
+      "resolution": null,
+      "prompt_text": "The movie trailer begins with a tense and oppressive soundscape, then the tension builds to a fever pitch, escalating the fear before abruptly ending."
+    },
+    {
+      "node_id": "Audio_Creepy_Ambience_bgm_audio",
+      "name": "Audio_Creepy_Ambience_bgm_audio",
+      "asset_type": "music",
+      "duration": 149.0,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "The movie trailer features a somber, terrifying soundscape: humming static, low-frequency rumbling, overlapping whispers, unsettling frequency vibrations, a lack of melody, and cinematic sound design. The fear escalates before abruptly ending."
+    }
+  ]
+}

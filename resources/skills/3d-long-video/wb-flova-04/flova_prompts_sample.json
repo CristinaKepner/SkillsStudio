@@ -1,0 +1,98 @@
+{
+  "work_title": "一面镜子，五世爱情",
+  "full_duration_s": 230.273,
+  "total_prompts_in_work": 60,
+  "sample_count": 10,
+  "prompts": [
+    {
+      "node_id": "Shot_Scene3_Crafting_Focus_final_video",
+      "name": "Shot_Scene3_Crafting_Focus_final_video",
+      "asset_type": "video",
+      "duration": 12,
+      "model": "10",
+      "resolution": "1080p",
+      "prompt_text": "镜头一：低角度近景，静止镜头缓缓向上倾斜。崔庆可 <<<b186ee33ce514e3596253ee992c5eaf0>>> 专注的眉眼被暖琥珀色油灯光从侧下方打亮，额角微微渗出一粒汗珠，脸部轮廓在铜金色光束中立体而深邃。背景是工坊案台 <<<26038a0d06c24234b4bc36f1455060e1>>> 的虚化剪影，浅景深令工具轮廓化为温暖的焦外光斑。铜金色调梦境滤镜，轻微朦胧泛光。然后切换镜头二：极特写，镜头定格在崔庆可 <<<b186ee33ce514e3596253ee992c5eaf0>>> 手持錾刀的手指上——刀尖沿着银鎏金镜 <<<948fa71161e0402cac2cf90a529c9806>>> 的莲瓣纹边缘缓缓游走，刻出细腻螺旋纹路，细密闪烁的金属粉尘在斜射光束 <<<26038a0d06c24234b4bc36f1455060e1>>> 中漂浮飞舞。强烈明暗对比，影院级光影质感，梦境泛光滤镜。铜金色主色调，90%画面笼罩在深暖金阴影中。no dialogue, no music, <crisp metallic tapping ring>, no subtitles."
+    },
+    {
+      "node_id": "Shot_Scene3_Dust_And_Hammer_crafting_sequence_video",
+      "name": "Shot_Scene3_Dust_And_Hammer_crafting_sequence_video",
+      "asset_type": "video",
+      "duration": 15,
+      "model": "10",
+      "resolution": "1080p",
+      "prompt_text": "第1个镜头[0-2秒]中景， <<<b186ee33ce514e3596253ee992c5eaf0>>> 的主角坐在木质工作台前，身体微微前倾，目光盯着台面中央的金属底座 <<<eedfa277d3684cc9b7a2c67f939d32eb>>> ，金铜色侧光从画面左侧打进来，空气里细密的金属粉尘在光束中漂浮，画面整体亮起。音效：房间里低频环境静声，远处木架轻微吱响，粉尘被气流带动的细小沙沙声。\n\n第2个镜头[2-4秒]特写，主角粗糙有力的手握着小锤，锤头对准金属底座 <<<eedfa277d3684cc9b7a2c67f939d32eb>>> 中心位置，手腕发力下砸，金属表面出现清晰凹点，粉尘被震起一圈。 <<<67956b72bb18416593b6df1206481594>>> 音效：清脆的“叮”一声金属敲击声，锤柄与手掌摩擦声，细小金属屑落在台面的沙沙声。\n\n第3个镜头[4-6秒]近景，主角继续敲击同一位置，凹点扩大成穿孔的边缘，金属底座被他另一只手稳稳按住，敲击节奏稳定，台面上的工具轻微震动。音效：连续两到三下清脆敲击声，金属底座轻微共振的嗡鸣，工具被震动带起的轻响。\n\n第4个镜头[6-7.5秒]中近景，主角停锤，把金属底座从画面中心拿起，向右侧轻放到一旁的垫布上，底座边缘的金色纹饰在光里闪一下。音效：金属放到布面上的闷响，布料摩擦声，主角呼吸声短促放松一下。\n\n第5个镜头[7.5-9秒]特写，主角伸手拿起小圆镜 <<<e1f5e5e3ae5f480ca549979076456bca>>> ，用布快速擦拭镜子背面的花纹， <<<38c7f33ec640404f9cd1bdcff70b614c>>> 镜面反光扫过镜头，擦拭动作干脆。音效：布料在金属表面来回摩擦的沙沙声，镜子边缘与指甲轻碰的细响。\n\n第6个镜头[9-10.5秒]近景，主角用小刷子蘸取金漆， <<<e1f5e5e3ae5f480ca549979076456bca>>> 在盖子上均匀涂抹一圈，金漆在纹理上形成湿润高光，金粉在光束里更明显。音效：刷毛刮过金属的细刷刷声，漆料轻微粘连的声音，主角手腕带动衣袖摩擦声。\n\n第7个镜头[10.5-13秒]中近景，主角抬起小圆镜 <<<ab4b47c16bf54e57ba6bbc3a4b8ed5a1>>> <<<e1f5e5e3ae5f480ca549979076456bca>>> 在手里转动检查，眼睛跟着边缘移动确认漆面， <<<cb8053ecf3404211ae9a258262d16498>>> 然后伸手把右侧的金属底座拿回到画面中心，对准孔位把小圆镜安装进去，镜子背面的花纹面朝内，手指按压到位并轻轻旋紧固定。音效：金属零件对位的轻碰声，旋紧时细小的咔哒声，指腹压住金属的摩擦声。\n\n第8个镜头[13-15秒]特写，组装完成的镜子被主角举到脸前，镜面里出现主角的面部反射， <<<770be3c33cb3432ab87bd1dc10980a01>>>  他的表情专注、平静，眼睛微微调整焦点看自己的脸，金铜色光线在镜面边缘流动，粉尘仍在背景光束中缓慢漂浮。音效：主角均匀的呼吸声，镜子轻微晃动带来的金属细响，房间安静的环境底噪。无音乐，无字幕。"
+    },
+    {
+      "node_id": "Shot_Scene3_Dust_And_Hammer_final_video",
+      "name": "Shot_Scene3_Dust_And_Hammer_final_video",
+      "asset_type": "video",
+      "duration": 15,
+      "model": "10",
+      "resolution": "1080p",
+      "prompt_text": "镜头一：极特写，参考<<<b186ee33ce514e3596253ee992c5eaf0>>>人物的粗糙有力的双手握着小锤和錾刀，在参考金属木质镜框底座<<<ad64d8b901b0427bbb760066fd096c48>>>  中心敲击打孔，参考<<<572cea3a34364c068dc9db32b6f039d5>>>工坊氛围——铜金色斜射光束穿透敞开的木格窗，空气中细密的金属粉尘在光柱中飞舞闪烁，工作台上散布着参考<<<572cea3a34364c068dc9db32b6f039d5>>>的錾刻工具。镜头缓缓从手部推近至錾刀接触镜面的极特写，<rhythmic metallic tapping sound>。\n\n镜头二：切至中景，参考<<<b186ee33ce514e3596253ee992c5eaf0>>>的匠人崔庆可——穿粗麻唐装、戴黑色幞头、系旧皮围裙——坐于长案前，低头全神贯注地将<<<ad64d8b901b0427bbb760066fd096c48>>> 放在一旁，拿起参考<<<e1f5e5e3ae5f480ca549979076456bca>>>小圆铜镜，调整錾刻纹路，参考的匠人劳作姿态与工坊构图。暖琥珀色侧逆光打在他专注的眉眼与额角，额角微见细汗。\n\n镜头三：近景，参考<<<38c7f33ec640404f9cd1bdcff70b614c>>>的擦拭动作\n\n镜头五：参考<<<770be3c33cb3432ab87bd1dc10980a01>>>——他从案边取出参考<<<ad64d8b901b0427bbb760066fd096c48>>> 金属底座，将参考<<<e1f5e5e3ae5f480ca549979076456bca>>>小圆铜镜，花纹面朝里，素面朝外，对准卡槽，双手稳稳按压安装，发出轻微的金属咬合声<soft metallic click>。\n\n镜头六：特写至中景缓缓上移，参考<<<image_9>>>——他将组装完成的镜子<<<948fa71161e0402cac2cf90a529c9806>>>翻转正面朝向自己，借着金铜色光束照见自己的面容，神情沉静而专注。镜面中映出他的眼睛特写，金色光斑轻颤。\n\n全程视觉风格：铜金色主色调，梦境滤镜（轻微朦胧泛光），空气中持续漂浮细密金属粉尘，影院感强烈明暗对比，暖琥珀油灯光质感，16:9横屏。(no music) <metallic tapping, soft cloth wiping, faint ambient workshop sounds> no dialogue, no subtitles, no watermark."
+    },
+    {
+      "node_id": "Shot_Scene3_Dust_And_Hammer_final_video",
+      "name": "Shot_Scene3_Dust_And_Hammer_final_video",
+      "asset_type": "video",
+      "duration": 15,
+      "model": "10",
+      "resolution": "1080p",
+      "prompt_text": "镜头一：极特写，参考<<<b186ee33ce514e3596253ee992c5eaf0>>>人物的粗糙有力的双手握着小锤和錾刀，在参考金属木质镜框底座<<<ad64d8b901b0427bbb760066fd096c48>>>  中心敲击打孔，参考<<<572cea3a34364c068dc9db32b6f039d5>>>工坊氛围——铜金色斜射光束穿透敞开的木格窗，空气中细密的金属粉尘在光柱中飞舞闪烁，工作台上散布着参考<<<572cea3a34364c068dc9db32b6f039d5>>>的錾刻工具。镜头缓缓从手部推近至錾刀接触镜面的极特写，<rhythmic metallic tapping sound>。\n\n镜头二：切至中景，参考<<<b186ee33ce514e3596253ee992c5eaf0>>>的匠人崔庆可——穿粗麻唐装、戴黑色幞头、系旧皮围裙——坐于长案前，低头全神贯注地将<<<ad64d8b901b0427bbb760066fd096c48>>> 放在一旁，拿起参考<<<e1f5e5e3ae5f480ca549979076456bca>>>小圆铜镜，调整錾刻纹路，参考的匠人劳作姿态与工坊构图。暖琥珀色侧逆光打在他专注的眉眼与额角，额角微见细汗。\n\n镜头三：近景，参考<<<38c7f33ec640404f9cd1bdcff70b614c>>>的擦拭动作\n镜头四：近景，参考<<<cb8053ecf3404211ae9a258262d16498>>>的审视动作——他将小圆镜捧起举至眼前，眯眼端详，嘴角微抿，匠人的审慎与满足并存。\n\n镜头五：参考<<<770be3c33cb3432ab87bd1dc10980a01>>>——他从案边取出参考<<<948fa71161e0402cac2cf90a529c9806>>>金属底座，将参考<<<e1f5e5e3ae5f480ca549979076456bca>>>的花纹面小圆铜镜对准 <<<ad64d8b901b0427bbb760066fd096c48>>> 卡槽，双手稳稳按压安装，素镜面朝外，发出轻微的金属咬合声<soft metallic click>。\n\n镜头六：特写至中景缓缓上移，参考<<<image_9>>>——他将组装完成的镜子\n<<<948fa71161e0402cac2cf90a529c9806>>>，翻转正面朝向自己，借着金铜色光束照见自己的面容，神情沉静而专注。镜面中映出他的眼睛特写，金色光斑轻颤。\n\n全程视觉风格：铜金色主色调，梦境滤镜（轻微朦胧泛光），空气中持续漂浮细密金属粉尘，影院感强烈明暗对比，暖琥珀油灯光质感，16:9横屏。(no music) <metallic tapping, soft cloth wiping, faint ambient workshop sounds> no dialogue, no subtitles, no watermark."
+    },
+    {
+      "node_id": "Shot_Scene3_Dust_And_Hammer_final_video",
+      "name": "Shot_Scene3_Dust_And_Hammer_final_video",
+      "asset_type": "video",
+      "duration": 15,
+      "model": "10",
+      "resolution": "720p",
+      "prompt_text": "镜头一：极特写，参考<<<b186ee33ce514e3596253ee992c5eaf0>>>人物的粗糙有力的双手握着小锤和錾刀，在参考金属木质镜框底座<<<ad64d8b901b0427bbb760066fd096c48>>>  中心敲击打孔，参考<<<572cea3a34364c068dc9db32b6f039d5>>>工坊氛围——铜金色斜射光束穿透敞开的木格窗，空气中细密的金属粉尘在光柱中飞舞闪烁，工作台上散布着参考<<<572cea3a34364c068dc9db32b6f039d5>>>的錾刻工具。镜头缓缓从手部推近至錾刀接触镜面的极特写，<rhythmic metallic tapping sound>。\n\n镜头二：切至中景，参考<<<b186ee33ce514e3596253ee992c5eaf0>>>的匠人崔庆可——穿粗麻唐装、戴黑色幞头、系旧皮围裙——坐于长案前，低头全神贯注地将<<<ad64d8b901b0427bbb760066fd096c48>>> 放在一旁，拿起参考<<<e1f5e5e3ae5f480ca549979076456bca>>>小圆铜镜，调整錾刻纹路，参考的匠人劳作姿态与工坊构图。暖琥珀色侧逆光打在他专注的眉眼与额角，额角微见细汗。\n\n镜头三：近景，参考<<<38c7f33ec640404f9cd1bdcff70b614c>>>的擦拭动作\n镜头四：近景，参考<<<cb8053ecf3404211ae9a258262d16498>>>的审视动作——他将小圆镜捧起举至眼前，眯眼端详，嘴角微抿，匠人的审慎与满足并存。\n\n镜头五：参考<<<770be3c33cb3432ab87bd1dc10980a01>>>——他从案边取出参考<<<948fa71161e0402cac2cf90a529c9806>>>金属底座，将参考<<<e1f5e5e3ae5f480ca549979076456bca>>>小圆铜镜对准卡槽，双手稳稳按压安装，发出轻微的金属咬合声<soft metallic click>。\n\n镜头六：特写至中景缓缓上移，参考<<<image_9>>>——他将组装完成的镜子（镜面造型参考<<<e1f5e5e3ae5f480ca549979076456bca>>>与<<<948fa71161e0402cac2cf90a529c9806>>>，装饰纹理参考<<<948fa71161e0402cac2cf90a529c9806>>>）翻转正面朝向自己，借着金铜色光束照见自己的面容，神情沉静而专注。镜面中映出他的眼睛特写，金色光斑轻颤。\n\n全程视觉风格：铜金色主色调，梦境滤镜（轻微朦胧泛光），空气中持续漂浮细密金属粉尘，影院感强烈明暗对比，暖琥珀油灯光质感，16:9横屏。(no music) <metallic tapping, soft cloth wiping, faint ambient workshop sounds> no dialogue, no subtitles, no watermark."
+    },
+    {
+      "node_id": "Shot_Scene3_Dust_And_Hammer_final_video",
+      "name": "Shot_Scene3_Dust_And_Hammer_final_video",
+      "asset_type": "video",
+      "duration": 15,
+      "model": "10",
+      "resolution": "720p",
+      "prompt_text": "镜头一：极特写，参考<<<b186ee33ce514e3596253ee992c5eaf0>>>人物的粗糙有力的双手握着小锤和錾刀，在参考<<<e1f5e5e3ae5f480ca549979076456bca>>>小圆铜镜的中心叮当敲击打孔，参考<<<572cea3a34364c068dc9db32b6f039d5>>>工坊氛围——铜金色斜射光束穿透敞开的木格窗，空气中细密的金属粉尘在光柱中飞舞闪烁，工作台上散布着参考<<<572cea3a34364c068dc9db32b6f039d5>>>的錾刻工具。镜头缓缓从手部推近至錾刀接触镜面的极特写，<rhythmic metallic tapping sound>。\n\n镜头二：切至中景，参考<<<b186ee33ce514e3596253ee992c5eaf0>>>的匠人崔庆可——穿粗麻唐装、戴黑色幞头、系旧皮围裙——坐于长案前，低头全神贯注地将参考<<<948fa71161e0402cac2cf90a529c9806>>>金属底座放在一旁，拿起参考<<<e1f5e5e3ae5f480ca549979076456bca>>>小圆铜镜，用镊子贴附金银薄片，调整錾刻纹路，参考<<<67956b72bb18416593b6df1206481594>>>的匠人劳作姿态与工坊构图。暖琥珀色侧逆光打在他专注的眉眼与额角，额角微见细汗。\n\n镜头三：近景，参考<<<38c7f33ec640404f9cd1bdcff70b614c>>>的擦拭动作——他用绢布在盖面涂抹金漆，随后反复抛光擦拭，镜面渐显光泽。镜头从侧面推近，金漆的光晕在铜金色光束中跳动。\n\n镜头四：近景，参考<<<cb8053ecf3404211ae9a258262d16498>>>的审视动作——他将小圆镜捧起举至眼前，眯眼端详，嘴角微抿，匠人的审慎与满足并存。\n\n镜头五：参考<<<770be3c33cb3432ab87bd1dc10980a01>>>——他从案边取出参考<<<948fa71161e0402cac2cf90a529c9806>>>金属底座，将参考<<<e1f5e5e3ae5f480ca549979076456bca>>>小圆铜镜对准卡槽，双手稳稳按压安装，发出轻微的金属咬合声<soft metallic click>。\n\n镜头六：特写至中景缓缓上移，参考<<<image_9>>>——他将组装完成的镜子（镜面造型参考<<<e1f5e5e3ae5f480ca549979076456bca>>>与<<<948fa71161e0402cac2cf90a529c9806>>>，装饰纹理参考<<<948fa71161e0402cac2cf90a529c9806>>>）翻转正面朝向自己，借着金铜色光束照见自己的面容，神情沉静而专注。镜面中映出他的眼睛特写，金色光斑轻颤。\n\n全程视觉风格：铜金色主色调，梦境滤镜（轻微朦胧泛光），空气中持续漂浮细密金属粉尘，影院感强烈明暗对比，暖琥珀油灯光质感，16:9横屏。(no music) <metallic tapping, soft cloth wiping, faint ambient workshop sounds> no dialogue, no subtitles, no watermark."
+    },
+    {
+      "node_id": "Shot_Scene4_Farewell_And_Stare_crafting_sequence_video",
+      "name": "Shot_Scene4_Farewell_And_Stare_crafting_sequence_video",
+      "asset_type": "video",
+      "duration": 15,
+      "model": "10",
+      "resolution": "1080p",
+      "prompt_text": "镜头一：中景，机位静止。曹娘子 <<<e82e536ebe1c42d18d4b5def205d8f36>>> 将竹篮往崔庆可 <<<b186ee33ce514e3596253ee992c5eaf0>>> 手边轻轻推了推，说 {篮子放门房就行。明日再来看你。}，随后转身，沿石板小巷缓步离去，身形单薄纤细，脚步声渐渐远去，身影在巷口光影中消融。铜金色梦境滤镜，午后斜阳温暖朦胧，影院级景深。然后切换镜头二：工匠主观视角，中远景。镜头凝望曹娘子 <<<e82e536ebe1c42d18d4b5def205d8f36>>> 的背影消失在巷口。随后崔庆可 <<<b186ee33ce514e3596253ee992c5eaf0>>> 低下头，用绢布在银鎏金镜 <<<948fa71161e0402cac2cf90a529c9806>>> 镜面上再轻轻擦过一遍——镜面反射出一道温暖的流光，短暂扫过他的眉眼。镜头呼吸感缓慢，浅景深，梦境暖雾，影院级构图。铜金色主调，深暖金阴影主导。no music, <stone footsteps fading into distance, ambient courtyard silence>, no subtitles."
+    },
+    {
+      "node_id": "Shot_Scene4_Farewell_And_Stare_crafting_sequence_video",
+      "name": "Shot_Scene4_Farewell_And_Stare_crafting_sequence_video",
+      "asset_type": "video",
+      "duration": 11,
+      "model": "10",
+      "resolution": "1080p",
+      "prompt_text": "第1个镜头[0-8秒]双人中近景， <<<af73e280627044d28948d3067501e08e>>>  女人将手放在男人的肩膀上，身体微微靠近男人，她开口说：“食盒放门房就行。明日再来看你。”接着，女人拍了一下男人，转身走向敞开的木门，男人转头看着她。音效：手掌拍打衣服肩膀的轻微拍击声，女人说话的声音。鞋底踩在木地板上的脚步声，裙摆摩擦声。<<<ded0ea01382e47d39ec8b19f57a2862d>>> 第4个镜头[8-11秒] 男人脸部特写，他抬着头，视线看着前方女人离开的方向，嘴角上扬露出微笑 <<<ef5092089ae44eabbabfd0251de6e847>>> 。音效：一声轻微的呼气声。无字幕，无背景音乐。"
+    },
+    {
+      "node_id": "Audio_BGM_Memory_Strings_bgm_audio",
+      "name": "Audio_BGM_Memory_Strings_bgm_audio",
+      "asset_type": "music",
+      "duration": 201.0,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "Gentle classical Chinese instrumental, guqin and cello interweaving in slow melancholic dialogue. Sparse, meditative, dreamlike haze. Slow tempo with ample breathing room and natural pauses — leaving space for ambient sounds: distant metallic tapping of a hammer on silver, stone slab footsteps, hollow wooden night-watchman clapper. Longing across time, quiet sorrow, ancient Tang dynasty aesthetic. Warm low register, subtle tremolo strings, no percussion, no choir, no dramatic swells."
+    },
+    {
+      "node_id": "Audio_BGM_Memory_Strings_bgm_audio",
+      "name": "Audio_BGM_Memory_Strings_bgm_audio",
+      "asset_type": "music",
+      "duration": 199.0,
+      "model": "2",
+      "resolution": null,
+      "prompt_text": "Gentle classical Chinese instrumental, guqin and cello interweaving in slow melancholic dialogue. Sparse, meditative, dreamlike haze. Slow tempo with ample breathing room and natural pauses — leaving space for ambient sounds: distant metallic tapping of a hammer on silver, stone slab footsteps, hollow wooden night-watchman clapper. Longing across time, quiet sorrow, ancient Tang dynasty aesthetic. Warm low register, subtle tremolo strings, no percussion, no choir, no dramatic swells."
+    }
+  ]
+}
