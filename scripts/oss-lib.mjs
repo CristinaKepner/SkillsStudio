@@ -74,20 +74,24 @@ export async function put(c, key, body, contentType) {
     return;
   }
   const headers = sign(c, { method: 'PUT', key, body, contentType });
-  const res = await fetch(`${c.endpoint}/${key.split('/').map(encodeURIComponent).join('/')}`, { method: 'PUT', headers, body });
-  if (!res.ok) throw new Error(`PUT ${key} -> ${res.status} ${(await res.text()).slice(0, 400)}`);
+  const res = await fetch(`${c.endpoint}/${key.split('/').map(encodeURIComponent).join('/')}`, { method: 'PUT', headers, body, signal: AbortSignal.timeout(120000) });
+  if (!res.ok) throw httpError('PUT', key, res, await res.text());
   console.log(`put ${key} (${body.length} B)`);
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function retry(what, fn, tries = 5) {
+function httpError(method, key, res, text) {
+  const code = text.match(/<Code>([\w.-]+)<\/Code>/)?.[1] || 'OSS error';
+  return Object.assign(new Error(`${method} ${key} -> ${res.status} ${code}`), { status: res.status });
+}
+async function retry(what, fn, tries = 6) {
   for (let t = 1; ; t++) {
     try {
       return await fn();
     } catch (e) {
-      if (t >= tries) throw e;
+      if (t >= tries || (e.status >= 400 && e.status < 500 && ![408, 429].includes(e.status))) throw e;
       console.log(`  ${what}: ${e.cause?.code || e.message.split('\n')[0]}; retry ${t}`);
-      await sleep(3000 * t);
+      await sleep(Math.min(16000, 1000 * 2 ** (t - 1)) + Math.floor(Math.random() * 750));
     }
   }
 }
@@ -106,8 +110,8 @@ function signV1(c, { method, key, query = '', contentType = '' }) {
 async function ossFetch(c, { method, key, query = '', contentType = '', body, timeout }) {
   const url = `${c.endpoint}/${key.split('/').map(encodeURIComponent).join('/')}${query ? `?${query}` : ''}`;
   const res = await fetch(url, { method, headers: signV1(c, { method, key, query, contentType }), body, signal: AbortSignal.timeout(timeout) });
-  const text = method === 'PUT' ? '' : await res.text();
-  if (!res.ok) throw new Error(`${method} ${key}${query ? `?${query.split('&')[0]}` : ''} -> ${res.status} ${(text || (await res.text())).slice(0, 300)}`);
+  const text = await res.text();
+  if (!res.ok) throw httpError(method, key, res, text);
   return { res, text };
 }
 
@@ -116,36 +120,63 @@ async function ossFetch(c, { method, key, query = '', contentType = '', body, ti
  * its own: one request for a whole installer over a slow, far link (a CI runner abroad to a
  * bucket in China) is what times out.
  */
-export async function putFile(c, key, file, contentType, { partSize = 8 << 20, concurrency = 6 } = {}) {
+// Keep each request well below undici's header timeout, even on slow cross-region routes.
+// OSS permits at most 10,000 parts. Only the last part may be smaller than 100 KiB.
+export async function putFile(c, key, file, contentType, { partSize = 512 * 1024, concurrency = 3 } = {}) {
   const size = fs.statSync(file).size;
+  if (!Number.isSafeInteger(partSize) || partSize < 1 || !Number.isSafeInteger(concurrency) || concurrency < 1) {
+    throw new Error('Invalid multipart settings');
+  }
+  partSize = Math.max(partSize, 100 * 1024, Math.ceil(size / 10000));
   if (DRY) return console.log(`DRY put ${key} (${size} B, ${contentType}${size > partSize ? ', multipart' : ''})`);
   if (size <= partSize) return retry(key, () => put(c, key, fs.readFileSync(file), contentType));
   const t0 = Date.now();
-  const { text } = await retry(`${key} start`, () => ossFetch(c, { method: 'POST', key, query: 'uploads', contentType, timeout: 60000 }));
-  const uploadId = (text.match(/<UploadId>([^<]+)<\/UploadId>/) || [])[1];
-  if (!uploadId) throw new Error(`no UploadId for ${key}: ${text.slice(0, 200)}`);
   const count = Math.ceil(size / partSize);
+  console.log(`Uploading ${key}: ${count} parts, ${partSize} B per part, ${concurrency} workers`);
+  const { text } = await retry(`${key} start`, () => ossFetch(c, { method: 'POST', key, query: 'uploads', contentType, timeout: 60000 }));
+  const uploadId = text.match(/<UploadId>([^<]+)<\/UploadId>/)?.[1];
+  if (!uploadId) throw new Error(`no UploadId for ${key}`);
+  const query = `uploadId=${uploadId}`;
   const etags = new Array(count);
-  const fh = await fs.promises.open(file, 'r');
+  let next = 0, done = 0, failed = false;
   try {
-    let next = 0;
-    const worker = async () => {
-      while (next < count) {
-        const i = next++;
-        const len = Math.min(partSize, size - i * partSize);
-        const buf = Buffer.alloc(len);
-        await fh.read(buf, 0, len, i * partSize);
-        const query = `partNumber=${i + 1}&uploadId=${uploadId}`;
-        const { res } = await retry(`${key} part ${i + 1}/${count}`, () => ossFetch(c, { method: 'PUT', key, query, body: buf, timeout: 10 * 60000 }));
-        etags[i] = res.headers.get('etag');
-      }
-    };
-    await Promise.all(Array.from({ length: Math.min(concurrency, count) }, worker));
-  } finally {
-    await fh.close();
+    const fh = await fs.promises.open(file, 'r');
+    try {
+      const worker = async () => {
+        try {
+          while (!failed && next < count) {
+            const i = next++;
+            const len = Math.min(partSize, size - i * partSize);
+            const buf = Buffer.alloc(len);
+            const { bytesRead } = await fh.read(buf, 0, len, i * partSize);
+            if (bytesRead !== len) throw new Error(`Short read: ${key} part ${i + 1}`);
+            etags[i] = await retry(`${key} part ${i + 1}/${count}`, async () => {
+              const { res } = await ossFetch(c, { method: 'PUT', key, query: `partNumber=${i + 1}&${query}`, body: buf, timeout: 60000 });
+              const etag = res.headers.get('etag');
+              if (!etag) throw new Error('Missing part ETag');
+              return etag;
+            });
+            if (++done % 25 === 0 || done === count) console.log(`${key}: ${done}/${count} parts uploaded`);
+          }
+        } catch (error) {
+          failed = true;
+          throw error;
+        }
+      };
+      // Let in-flight workers settle before closing their shared file or aborting the upload.
+      const results = await Promise.allSettled(Array.from({ length: Math.min(concurrency, count) }, worker));
+      const failure = results.find((r) => r.status === 'rejected');
+      if (failure) throw failure.reason;
+    } finally {
+      await fh.close();
+    }
+    const xml = `<CompleteMultipartUpload>${etags.map((e, i) => `<Part><PartNumber>${i + 1}</PartNumber><ETag>${e}</ETag></Part>`).join('')}</CompleteMultipartUpload>`;
+    const result = await retry(`${key} finish`, () => ossFetch(c, { method: 'POST', key, query, contentType: 'application/xml', body: xml, timeout: 120000 }));
+    if (!result.text.includes('<CompleteMultipartUploadResult')) throw new Error(`OSS did not confirm completion for ${key}`);
+  } catch (error) {
+    await ossFetch(c, { method: 'DELETE', key, query, timeout: 15000 }).catch(() => console.warn(`Could not abort multipart upload for ${key}`));
+    throw error;
   }
-  const xml = `<CompleteMultipartUpload>${etags.map((e, i) => `<Part><PartNumber>${i + 1}</PartNumber><ETag>${e}</ETag></Part>`).join('')}</CompleteMultipartUpload>`;
-  await retry(`${key} finish`, () => ossFetch(c, { method: 'POST', key, query: `uploadId=${uploadId}`, contentType: 'application/xml', body: xml, timeout: 120000 }));
   console.log(`put ${key} (${size} B, ${count} parts, ${((Date.now() - t0) / 1000).toFixed(0)} s)`);
 }
 
