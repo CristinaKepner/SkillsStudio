@@ -28,7 +28,34 @@ For imported skills, set `target-agent: remotion` in `SKILL.md` frontmatter, or 
 
 Each accepted clip keeps `clip.mp4` and the exact input `source.tar` together. The app never extracts agent-provided archives on the host. Removing a project does not delete its Docker volumes; remove them separately when the animation workspace is no longer needed.
 
-Verify without spending model credits:
+## Direct a Remotion shot over MCP
+
+Keep SkillsLab open and enable the local agent connection in **Settings → Models & accounts**. Use the following tools from your MCP client. The external agent writes the plan. The animation agent still uses the separate credentials above.
+
+1. Call `skillslab_overview`. Check `remotion.runtime` for the local runtime and `remotion.authorConfigured` for the author configuration. Neither check makes a paid request or tests the credentials against the provider.
+2. Call `lab_create` with `{"brief":"Show the Moon orbiting Earth"}`. Use the returned project `id` below.
+3. Optionally call `skills_search` with `{"target":"remotion"}`. To use the bundled animation skill, call `lab_add_skill` with `{"id":"<id>","skill":"remotion-explainer"}`.
+4. Call `lab_write_plan` with the example below. This replaces the plan and clears existing clips. To change only one generated shot, use `lab_update_shot` with `{"id":"<id>","n":1,"fields":{"executor":"remotion"}}` instead.
+
+   ```json
+   {
+     "id": "<id>",
+     "plan": {
+       "director": { "title": "Lunar orbit" },
+       "shots": [
+         { "what": "Hold Earth in the center as the Moon traces one circular orbit.", "seconds": 5, "executor": "remotion" }
+       ]
+     }
+   }
+   ```
+
+5. Call `lab_check` to see `cost.motionShots`. Call `lab_generate` with `{"id":"<id>","what":"clips","shots":[1]}`. Approve the request in SkillsLab. The media estimate excludes animation API charges.
+6. Poll `lab_status` until the job stops. When the clip is `done`, call `lab_look` with `{"id":"<id>","n":1,"clip_at":2}`. Omit `clip_at` for the middle frame. If the clip is `stale`, render it again.
+7. Call `lab_generate` with `{"id":"<id>","what":"edit"}` to cut the film.
+
+For mixed plans, use `executor: "video"` for ordinary video shots. Set `director.forbidVideoModel` to `true` to route all generated shots to Remotion and disable generated music. Existing footage takes priority. If the local runtime is unavailable, MCP rejects requests for animation instead of substituting video.
+
+## Verify without spending model credits
 
 ```sh
 node runtime/remotion/smoke.mjs
