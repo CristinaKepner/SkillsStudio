@@ -70,6 +70,13 @@ test('motion author credentials: a gateway token or an API key, never a Claude.a
   assert.equal(JSON.parse(g.env.SKILLSSTUDIO_MOTION_SETTINGS).env.ANTHROPIC_BASE_URL, 'https://gw.example.com');
 });
 
+test('existing footage takes precedence over animation and never inherits a client motion ID', async () => {
+  const { normalizeShots } = await import('../src/main/lab/plan.mjs');
+  const [shot] = normalizeShots([{ executor: 'remotion', motionId: 'external', source: { footage: 'f1', start: 2, end: 5 } }], [{ id: 'f1', duration: 10 }], true, true);
+  assert.deepEqual(shot.source, { footage: 'f1', start: 2, end: 5 });
+  assert.equal(shot.motionId, undefined);
+});
+
 test('without a local animation runtime the planner never routes a shot to Remotion', async () => {
   const { planAll, MOTION_RULE } = await import('../src/main/lab/plan.mjs');
   const shots = [{ n: 1, seconds: 4, what: '数据图', executor: 'remotion' }, { n: 2, seconds: 4, what: '街景', executor: 'video' }];
