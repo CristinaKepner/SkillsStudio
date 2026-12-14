@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import http from 'node:http';
 import { motionProvider } from '../src/main/lab/motion-provider.mjs';
+import { withMotionProvider } from '../src/main/lab/motion-proxy.mjs';
 
 const settings = values => ({ get: k => values[k], apiKey: () => 'app-secret' });
 
@@ -40,4 +42,44 @@ test('the existing private animation gateway keeps its host URL and cannot borro
   const direct = await motionProvider(app, env);
   assert.equal(direct.endpoint, 'https://proxy.invalid/v1/responses');
   assert.equal(direct.headers.authorization, 'Bearer codex-key');
+});
+
+test('the per-turn adapter pins the upstream model and key and round-trips Codex tools', async t => {
+  const calls = [];
+  const server = http.createServer(async (req, res) => {
+    let raw = '';
+    for await (const chunk of req) raw += chunk;
+    calls.push({ body: JSON.parse(raw), auth: req.headers.authorization });
+    if (req.url === '/native') return res.writeHead(200).end('data: native-response\n\n');
+    if (req.url === '/error') return res.writeHead(401).end('provider echoed app-secret');
+    res.writeHead(200).end(JSON.stringify({ choices: [{ message: { tool_calls: [
+      { id: 'call-2', function: { name: 'exec_command', arguments: '{"cmd":"pwd"}' } },
+    ] } }] }));
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const config = { model: 'active', headers: { authorization: 'Bearer app-secret' } };
+  const request = {
+    model: 'other', instructions: 'write animations', tools: [{ type: 'function', name: 'exec_command', parameters: { type: 'object' } }],
+    input: [{ type: 'message', role: 'user', content: [{ type: 'input_text', text: 'write' }] },
+      { type: 'function_call', call_id: 'call-1', name: 'exec_command', arguments: '{}' },
+      { type: 'function_call_output', call_id: 'call-1', output: 'done' }],
+  };
+  async function run({ url, token }) {
+    const endpoint = url + '/responses';
+    assert.equal((await fetch(endpoint, { method: 'POST' })).status, 403);
+    const result = await fetch(endpoint, { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: JSON.stringify(request) });
+    return result.text();
+  }
+  const response = await withMotionProvider({ ...config, protocol: 'chat', endpoint: base + '/chat' }, run);
+  const item = response.split('\n').filter(s => s.startsWith('data: ')).map(s => JSON.parse(s.slice(6))).find(e => e.item).item;
+  assert.deepEqual([item.type, item.call_id, item.name, JSON.parse(item.arguments)], ['function_call', 'call-2', 'exec_command', { cmd: 'pwd' }]);
+  assert.equal(calls[0].auth, 'Bearer app-secret');
+  assert.deepEqual(calls[0].body.messages.at(-1), { role: 'tool', tool_call_id: 'call-1', content: 'done' });
+  assert.equal(calls[0].body.model, 'active');
+  assert.equal(await withMotionProvider({ ...config, protocol: 'responses', endpoint: base + '/native' }, run), 'data: native-response\n\n');
+  assert.deepEqual(calls[1].body, { ...request, model: 'active' });
+  assert.equal(await withMotionProvider({ ...config, protocol: 'responses', endpoint: base + '/error' }, run), 'Animation provider HTTP 401');
+  assert.equal(calls.length, 3);
 });
