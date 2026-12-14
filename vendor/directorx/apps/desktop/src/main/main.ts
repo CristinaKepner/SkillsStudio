@@ -244,7 +244,9 @@ export function createEditorRuntime(embedded?: EmbeddedStageHost) {
           };
           const target = visible() ? win : null;
           if (!target || target.isDestroyed() || project?.projectId !== selection.projectId) { reply({ error: "desktop-picker-unavailable" }); return; }
-          void selectStageMediaFile(target, selection.kind).then(path => {
+          // SkillsStudio puts the reference clip of a replicated case next to the stage project.
+          const referenceDir = studioProject ? join(dirname(studioProject), "reference") : null;
+          void selectStageMediaFile(target, selection.kind, selection.kind === "video" && referenceDir && existsSync(referenceDir) ? referenceDir : undefined).then(path => {
             reply(visible() && project?.projectId === selection.projectId ? { path } : { error: "media-project-changed" });
           }, () => reply({ error: "desktop-picker-unavailable" }));
           return;

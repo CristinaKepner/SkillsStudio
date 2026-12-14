@@ -85,7 +85,7 @@ import { SceneStrip } from "./SceneStrip";
 import { ShotPrompt } from "./ShotPrompt";
 import { ReferenceDesk } from "./ReferenceDesk";
 import { ProductionLibrary, type TakeLocation } from "./ProductionLibrary";
-import { StageToolRail, stageToolLabel, type StageBrowserTool } from "./StageToolRail";
+import { SIMPLE_STAGE_TOOLS, StageToolRail, stageToolLabel, type StageBrowserTool } from "./StageToolRail";
 import { StageTimeline } from "./StageTimeline";
 import { DialoguePanel } from "./DialoguePanel";
 import { WordInspector } from "./WordInspector";
@@ -130,6 +130,7 @@ const CAMERA_MOVEMENT_LABELS: Record<StageCamera["motion"]["type"], [string, str
   orbit: ["环绕", "Orbit"], keyframes: ["关键帧", "Keyframes"],
 };
 const CAMERA_KEY_INTERVAL_STORAGE = "mosscreate.camera-key-interval-us.v1";
+const STAGE_MODE_STORAGE = "skillslab.stage-mode.v1";
 function loadCameraKeyInterval() {
   try {
     const value = Number(localStorage.getItem(CAMERA_KEY_INTERVAL_STORAGE));
@@ -220,6 +221,17 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
     ...(allowed("camera") ? ["cameras" as const] : []),
   ];
   useEffect(() => { if (!hosted && scene) enterTutorial(tutorialScope); }, [hosted, tutorialScope, !!scene]);
+  // Simple stage (default inside SkillsStudio): fewer tools, no multicam or motion choreography.
+  // The pro stage is the full original editor. The choice is remembered per profile.
+  const [simpleStage, setSimpleStage] = useState(() => {
+    try {
+      const stored = localStorage.getItem(STAGE_MODE_STORAGE);
+      if (stored === "pro") return false;
+      if (stored === "simple") return true;
+    } catch { /* Fall back to the host default. */ }
+    return embedded;
+  });
+  const railTools = allowedTools ?? (simpleStage ? SIMPLE_STAGE_TOOLS : undefined);
   const [tab, setTab] = useState<Tab>("objects"),
     [selected, setSelected] = useState<string | null>(null),
     [cameraId, setCameraId] = useState<string | null>(null),
@@ -806,8 +818,17 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
       take: { timeUs: location.timeUs, cameraId: location.cameraId, shotId: location.shotId },
     }});
   };
-  const openBrowserTool = (tool: StageBrowserTool) => {
+  const setStageMode = (simple: boolean) => {
+    setSimpleStage(simple);
+    try { localStorage.setItem(STAGE_MODE_STORAGE, simple ? "simple" : "pro"); } catch { /* In-memory choice still applies. */ }
+    if (simple) {
+      setChoreography(false);
+      if (browserOpen && !SIMPLE_STAGE_TOOLS.includes(browserTool)) setBrowserOpen(false);
+    }
+  };
+  const openBrowserTool = (tool: StageBrowserTool, force = false) => {
     if (allowedTools && !allowedTools.includes(tool)) return;
+    if (!force && simpleStage && !SIMPLE_STAGE_TOOLS.includes(tool)) return;
     if (tool === "motions" && selectedObject?.kind !== "character") return;
     setPendingPlacement(null);
     setBrowserOpen(!browserOpen || browserTool !== tool);
@@ -1271,9 +1292,9 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
   const inspectorUnlocked = !tutorial.isActive || tutorial.step === "complete";
   const cameraPropertiesShown = inspectorUnlocked && cameraPane === "properties" && tab === "cameras" && !!selectedCamera;
   const cameraInspector = tab === "cameras" && selectedCamera && <>
-    <MulticamPanel key={scene.sceneId} scene={scene} meshes={stageMeshes.meshes} language={language} timeUs={timeUs}
+    {!simpleStage && <MulticamPanel key={scene.sceneId} scene={scene} meshes={stageMeshes.meshes} language={language} timeUs={timeUs}
       disabled={sceneBusy || meshesPending || sampleBusy} playing={playing} onPlay={() => void togglePlayback("source")}
-      onSeek={seekSource} onOpenScene={selectScene} onApply={apply} />
+      onSeek={seekSource} onOpenScene={selectScene} onApply={apply} />}
     <CameraProperties key={selectedCamera.id} camera={selectedCamera} scene={scene} timeUs={timeUs}
       onSeek={seekSource} onLensPreview={(atUs, fov) => previewCameraLens(selectedCamera.id, atUs, fov)} apply={apply} tr={tr} />
   </>;
@@ -1322,7 +1343,9 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
         setCameraView(false); setClean(control.mode === "film"); if(control.mode==="top") setTopToken(old=>old+1); break;
       case "panel":
         if (allowedTools && !allowedTools.includes(control.panel) || control.panel === "motions" && selectedObject?.kind !== "character") throw new Error("panel-unavailable");
-        if (!browserOpen || browserTool !== control.panel) openBrowserTool(control.panel); break;
+        // The Director may open any panel; a pro-only one switches the stage to pro.
+        if (simpleStage && !SIMPLE_STAGE_TOOLS.includes(control.panel)) setStageMode(false);
+        if (!browserOpen || browserTool !== control.panel) openBrowserTool(control.panel, true); break;
       case "select":
         if(!scene.objects.some(o=>o.id===control.objectId)) throw new Error("scene-object-not-found");
         setSelected(control.objectId); setCameraId(null); setLightId(null); break;
@@ -1414,12 +1437,19 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
             title={tr("删除当前场次，可撤销。最后一场删除后保留一个空白场次。", "Delete this scene; Undo restores it. Deleting the last scene leaves a new blank scene.")}
             onClick={() => void deleteScene()}><Trash2 size={14} /></button>
         </div>
+        <div hidden={!allowed("settings")} className="stage-mode-toggle" role="group" aria-label={tr("导演台模式", "Stage mode")}>
+          <button type="button" data-testid="stage-mode-simple" aria-pressed={simpleStage} onClick={() => setStageMode(true)}
+            title={tr("只留常用工具，按镜头编辑", "Common tools only")}>{tr("简单", "Simple")}</button>
+          <button type="button" data-testid="stage-mode-pro" aria-pressed={!simpleStage} onClick={() => setStageMode(false)}
+            title={tr("全部工具：多机位、运动编排、区域、环境、拍摄资料", "Every tool: multicam, choreography, regions, environment, production")}>{tr("专业", "Pro")}</button>
+        </div>
         <button hidden={!allowed("settings")} disabled={cinemapBusy} className="ib stage-settings-button" data-testid="stage-settings-toggle" aria-label={tr("导演台设置", "Stage settings")}
           title={tr("导演台设置 · 快捷键、画幅与导出", "Stage settings · Shortcuts, format and export")} aria-pressed={settingsOpen}
           onClick={() => setSettingsOpen(value => !value)}><Settings2 size={16} /></button>
       </header>
       <div className="stage-workspace" ref={layout.workspaceRef} inert={sampleBusy}>
-        <StageToolRail disabled={cinemapBusy || replanActive} allowedTools={allowedTools} active={browserOpen ? browserTool : null} onSelect={openBrowserTool} tr={tr} characterSelected={selectedObject?.kind === "character"} />
+        <StageToolRail disabled={cinemapBusy || replanActive} allowedTools={railTools} active={browserOpen ? browserTool : null} onSelect={tool => openBrowserTool(tool)} tr={tr} characterSelected={selectedObject?.kind === "character"}
+          onMore={simpleStage && !allowedTools ? () => setStageMode(false) : undefined} />
         {browserOpen && (!allowedTools || allowedTools.includes(browserTool)) && (browserTool !== "motions" || selectedObject?.kind === "character") && <aside className={`stage-browser stage-floating-panel${cameraBrowserOpen ? " stage-camera-browser" : ""}`} aria-label={stageToolLabel(browserTool, tr)}>
           <header className="stage-floating-header">
             <button disabled={cinemapBusy} aria-expanded="true" aria-controls="stage-browser-content" onClick={() => setBrowserOpen(false)}>
@@ -1712,7 +1742,7 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
               <button hidden={!allowed("camera")} data-testid="stage-camera-view" disabled={cameraBusy} aria-pressed={cameraView}
                 title={tr("进入机位模式并直接调整镜头，Esc 返回自由模式", "Enter camera mode and compose directly; Esc returns to Free")}
                 onClick={() => void enterCameraMode()}>{tr("机位模式", "Camera")}</button>
-              <button hidden={!allowed("choreography")} data-testid="stage-choreography" aria-pressed={choreography} onClick={() => {
+              <button hidden={!allowed("choreography") || simpleStage} data-testid="stage-choreography" aria-pressed={choreography} onClick={() => {
                 const next = !choreography;
                 setChoreography(next); setCameraView(false); setClean(false); setPlaying(false); setPendingPlacement(null);
                 setPathPlanning(false); setBoundaryEditing(false); setRegionDraft(null);

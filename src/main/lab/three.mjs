@@ -1,0 +1,62 @@
+// What a 3D experiment was started with: replicate a long-video case from the Skill Library, or
+// build a world of places and people. Kept on the experiment as p.three; the Director reads it in
+// its digest and builds the stage with the 3D tools (previs_*). Pure functions, no I/O.
+
+export const THREE_PACK = '3d-long-video';
+export const THREE_STYLES = ['写实电影', '动画', '水墨', '黏土'];
+
+const clean = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+const list = (v, max) => (Array.isArray(v) ? v.slice(0, max) : []);
+const named = (v, max) => list(v, max).map((x) => ({ name: clean(x?.name, 40), look: clean(x?.look, 200) })).filter((x) => x.name);
+
+/** The person's choices from the 3D pages, cleaned and bounded. Throws on an unusable request. */
+export function threeSpec(a = {}) {
+  const mode = a.mode === 'world' ? 'world' : 'replicate';
+  const story = clean(a.story, 1000);
+  const style = clean(a.style, 40);
+  const duration = Number(a.duration) > 0 ? Math.max(5, Math.min(600, Math.round(Number(a.duration)))) : null;
+  const ratio = ['16:9', '9:16', '1:1'].includes(a.ratio) ? a.ratio : '16:9';
+  if (mode === 'replicate') {
+    const id = String(a.caseId || '');
+    if (!/^[A-Za-z0-9._-]{1,80}$/.test(id)) throw new Error('选一条 3D 长视频案例。');
+    const roles = list(a.roles, 24).map((r) => ({ from: clean(r?.from, 120), to: clean(r?.to, 120) })).filter((r) => r.from);
+    const scene = { from: clean(a.scene?.from, 200), to: clean(a.scene?.to, 200) };
+    return { mode, case: id, story, roles, scene, style, duration };
+  }
+  const places = named(a.places, 12);
+  if (!places.length && !story) throw new Error('写一句话，或者至少加一个地点。');
+  const people = named(a.people, 12);
+  const setting = list(a.setting, 12).map((x) => clean(x, 40)).filter(Boolean);
+  return { mode, story, places, people, setting, style, duration, ratio };
+}
+
+const swaps = (t) => [
+  ...t.roles.map((r) => `${r.from} → ${r.to || '（未定）'}`),
+  ...(t.scene?.from || t.scene?.to ? [`场景：${t.scene.from || '原片场景'} → ${t.scene.to || '（未定）'}`] : []),
+  ...(t.style ? [`画风：${t.style}`] : []),
+].join('；');
+const names = (xs) => xs.map((x) => (x.look ? `${x.name}（${x.look}）` : x.name)).join('；');
+
+/** One paragraph for the Director's project digest (empty for an ordinary experiment). */
+export function threeDigest(p) {
+  const t = p?.three;
+  if (!t) return '';
+  if (t.mode === 'replicate') {
+    const ref = t.reference ? `参考白模视频：实验文件夹 reference/${t.reference}（previs_media_pick 会打开到这个文件夹）。` : '参考白模视频还没准备好，需要时用 previs_media_pick 请用户选文件。';
+    return `3D 复刻：案例 [${t.case}] ${t.title || ''}。${ref}照原片保留：人物动作和姿态、走位和相对位置、运镜、节奏和切点；只换外观。用户的替换：${swaps(t) || '（还没填，沿用原片）'}。\n`;
+  }
+  return `3D 世界：${t.story ? `${t.story}。` : ''}地点（每个地点一个场次）：${names(t.places) || '（还没定，按描述决定）'}；人物（所有地点共用）：${names(t.people) || '（还没加）'}；设定：${t.setting.join('、') || '（无）'}${t.style ? `；画风：${t.style}` : ''}。\n`;
+}
+
+/** The first message to the Director after the experiment is created: build the stage, no video. */
+export function threeKickoff(p) {
+  const t = p?.three;
+  if (!t) return '';
+  if (t.mode === 'replicate') {
+    const ref = t.reference
+      ? `用 previs_media_pick 导入 reference/${t.reference}（文件框会打开到这个文件夹，请我选它）`
+      : `参考视频没准备好${t.referenceError ? `（${t.referenceError}）` : ''}，用 previs_media_pick 请我选一个参考视频`;
+    return `在 3D 里复刻「${t.title || t.case}」：先读 previs_reference_skill 和案例技能 [${t.case}] 的分镜与空间锚点，再${ref}，分析后在新场次里重建成可编辑的白模场景。动作、走位、运镜、节奏和切点照原片。${swaps(t) ? `角色和场景按我的替换命名：${swaps(t)}。` : ''}重建完用 previs_collision_check 逐镜查穿模，修掉明显的问题，再告诉我每一镜的情况。这一步不生成视频。`;
+  }
+  return `在 3D 里搭这个世界${t.story ? `：${t.story}` : ''}。${t.places.length ? `地点：${names(t.places)}` : '先按描述定下 2–4 个地点'}，每个地点建一个场次，优先在云端布景库（previs_cinemap_catalog、previs_cloud_assets）里找相近的整套布景导入，没有就用空白地形和物件搭。${t.people.length ? `人物：${names(t.people)}，先放进他们第一次出场的地点。` : ''}${t.setting.length ? `设定：${t.setting.join('、')}。` : ''}${t.style ? `画风：${t.style}。` : ''}搭好后告诉我每个场次里有什么。这一步不生成视频。`;
+}

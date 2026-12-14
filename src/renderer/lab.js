@@ -144,12 +144,14 @@
   }
 
   window.renderLab = renderLab;
+  // lab3d.js (the 3D ways in) uses these.
+  window.labHost = { icon, tr, renderLab: (S, id) => renderLab(S, id), selectProject, projectState, navigationIntent, sendChat: (...a) => sendChat(...a) };
   async function renderLab(S, id = selectedId) {
     if (!visible(S, id)) return;
     const version = ++renderVersion;
     const current = () => version === renderVersion && visible(S, id);
     const { h, put, api, $view } = S;
-    if (!id) return renderStart(S, current);
+    if (!id) return S.state.lab3d && window.renderLab3D ? window.renderLab3D(S, current) : renderStart(S, current);
     const L = projectState(id);
     let p;
     try { p = await api['lab:get'](id); } catch {
@@ -211,7 +213,8 @@
         h('div', { class: 'row center' },
           pills([15, 30, 60, 120], duration, (v) => { duration = v; S.state.labDuration = v; }, 'clock', (v) => (v >= 60 ? `${v / 60}m` : `${v}s`)),
           pills(['16:9', '9:16', '1:1'], ratio, (v) => { ratio = v; S.state.labRatio = v; }, 'frame', (v) => v)),
-        h('div', { class: 'row center' }, h('button', { class: 'linkish footentry', onclick: () => openFootageStart(S) }, icon('film', 15), tr('用我拍的素材做片', 'Make a film from my footage'))),
+        h('div', { class: 'row center' }, h('button', { class: 'linkish footentry', onclick: () => openFootageStart(S) }, icon('film', 15), tr('用我拍的素材做片', 'Make a film from my footage')),
+          h('button', { class: 'linkish footentry', 'data-testid': 'lab-3d-entry', onclick: () => { S.state.lab3d = { view: 'start' }; renderLab(S, null); } }, icon('layers', 15), tr('用 3D 拍：复刻长视频或搭一个世界', 'Shoot in 3D: replicate a long video or build a world'))),
         pending.length ? h('div', { class: 'tiles center' }, pending.map((x) => h('div', { class: 'tile sm' }, x.image ? h('img', { src: `sslab://pv/${thumbPath(x.image)}`, alt: '' }) : h('div', { class: 'ph' }), h('small', {}, x.title)))) : null),
       list.length ? h('div', { class: 'labgrid' }, list.map((x) => h('button', { class: 'labitem', onclick: () => { selectProject(S, x.id); renderLab(S); } },
         x.poster ? h('img', { src: ws(x.poster), alt: '' }) : h('div', { class: 'ph' }, icon('film', 22)),

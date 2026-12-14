@@ -204,6 +204,16 @@ async function servePreview(rel, req) {
   return serve(cached);
 }
 
+/** A preview video as a local file (bundled, cached, or downloaded now), for the Lab to read. */
+async function previewFile(rel) {
+  if (!/^previews\/[A-Za-z0-9._-]+\.mp4$/.test(rel)) throw new Error('bad preview path');
+  const bundled = path.join(RESOURCES, rel);
+  if (fs.existsSync(bundled)) return bundled;
+  const cached = path.join(app.getPath('userData'), 'preview-cache', rel);
+  if (!fs.existsSync(cached)) await fetchRemote(rel, cached);
+  return cached;
+}
+
 /** Download one file from the preview address (plain prefix or presigned manifest) into dest. */
 function fetchRemote(key, dest) {
   if (!pvInflight.has(key)) {
@@ -1049,7 +1059,7 @@ app.whenReady().then(() => {
   ensureDirectorX = createDirectorXRuntime(settings, { window: () => win, onReturn: projectId => emit({type:'directorx:returned', projectId}) });
   handle('lab:openDirectorX', async id => { await ensureDirectorX(id, {focus:true}); return {open:true}; });
   lab = registerLab({
-    ensureDirectorX,
+    ensureDirectorX, previewFile,
     handle: (name, fn) => { labApi[name] = fn; handle(name, fn); }, settings, net, emit, client, tools, dialog, shell, resources: RESOURCES, version: app.getVersion(),
     win: () => win,
     candStore: () => store,

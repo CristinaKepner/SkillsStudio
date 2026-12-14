@@ -5,6 +5,8 @@ import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
 import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter, normalizeShots } from './plan.mjs';
 import { createStageTools } from './directorx-tools.mjs';
+import { run } from '../media/tools.mjs';
+import { threeSpec, threeKickoff, THREE_PACK } from './three.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
 import { produce, estimate } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
@@ -221,6 +223,38 @@ export function registerLab(svc) {
     for (const id of ingredients || []) { const s = addIngredient(p, { id }); if (s) learn('skill', { id: s.id, title: s.title || s.name, project: p.id }); }
     learn('experiment', { project: p.id });
     return store().save(p);
+  });
+  // ---------- 3D: replicate a long-video case, or build a world ----------
+  // The experiment keeps what the person chose (p.three); the Director reads it in its digest and
+  // builds the stage with the 3D tools. Nothing is generated or paid for here.
+  handle('lab:create3d', async (a = {}) => {
+    const spec = threeSpec(a);
+    if (spec.mode === 'replicate') {
+      const s = catalog().skills.find((x) => x.id === spec.case && x.pack === THREE_PACK);
+      if (!s) throw new Error('没有这条 3D 长视频案例：' + spec.case);
+      const p = store().create({ brief: spec.story || `复刻「${s.title}」`, duration: spec.duration || 10, ratio: '16:9' });
+      addIngredient(p, { id: s.id });
+      p.three = { ...spec, title: s.title, reference: null };
+      // The preview is the original and the white model side by side; the Director rebuilds the
+      // stage from the white-model half, which the stage's file picker opens to (reference/).
+      if (s.preview?.video && svc.previewFile) {
+        try {
+          const src = await svc.previewFile(s.preview.video);
+          const dir = path.join(store().dir(p.id), 'reference');
+          fs.mkdirSync(dir, { recursive: true });
+          const out = path.join(dir, `${s.id}-whitebox.mp4`);
+          await run(await ff(), ['-v', 'error', '-y', '-i', src, '-vf', 'crop=trunc(iw/4)*2:ih:trunc(iw/4)*2:0', '-an', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', out]);
+          p.three.reference = path.basename(out);
+        } catch (e) { p.three.referenceError = String(e.message || e).slice(0, 200); }
+      }
+      learn('skill', { id: s.id, title: s.title || s.name, project: p.id });
+      learn('experiment', { project: p.id });
+      return { ...store().save(p), kickoff: threeKickoff(p) };
+    }
+    const p = store().create({ brief: spec.story || `搭一个世界：${spec.places.map((x) => x.name).join('、')}`, duration: spec.duration || 60, ratio: spec.ratio || '16:9' });
+    p.three = spec;
+    learn('experiment', { project: p.id });
+    return { ...store().save(p), kickoff: threeKickoff(p) };
   });
   handle('lab:update', (id, patch = {}) => {
     const p = store().get(id);
