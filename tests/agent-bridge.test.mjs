@@ -232,6 +232,17 @@ test('MCP director selects Remotion for a shot or a whole plan without silent fa
   assert.deepEqual((await call('lab_open', { id })).plan.shots[0], forcedShot);
 });
 
+async function waitForJob(call, id) {
+  const deadline = Date.now() + 30000;
+  let status = await call('lab_status', { id });
+  while (status.running && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 100));
+    status = await call('lab_status', { id });
+  }
+  assert.equal(status.running, false, 'generation timed out');
+  return status;
+}
+
 test('MCP asks before rendering only the selected animation with its recipe skills', async (t) => {
   const renders = [];
   const approvals = [];
@@ -255,7 +266,7 @@ test('MCP asks before rendering only the selected animation with its recipe skil
   approve = true;
   const started = await call('lab_generate', clips);
   assert.deepEqual(started.estimate, { images: 0, videoSeconds: 0, cost: null, motionShots: 1 });
-  const status = await call('lab_status', { id });
+  const status = await waitForJob(call, id);
   assert.deepEqual(renders, [[1, motionId, ['remotion-explainer']]]);
   assert.deepEqual(status.shots.map(s => [s.executor, s.clip]), [['remotion', 'done'], ['video', 'none']]);
   await call('lab_update_shot', { id, n: 1, fields: { what: 'Orbit faster' } });
@@ -281,17 +292,13 @@ test('MCP previews a Remotion clip without a keyframe and cuts it into the film'
   const { id } = await call('lab_create', { brief: 'Blue' });
   await call('lab_write_plan', { id, plan: { director: {}, shots: [{ what: 'Blue', executor: 'remotion', seconds: 2 }] } });
   await call('lab_generate', { id, what: 'clips' });
+  await waitForJob(call, id);
   const preview = await call('lab_look', { id, n: 1 });
   assert.equal(preview.mimeType, 'image/jpeg');
   assert.equal(Buffer.from(preview.data, 'base64').readUInt16BE(0), 0xffd8);
   assert.equal((await call('lab_look', { id, n: 1, clip_at: 0.5 })).mimeType, 'image/jpeg');
   await call('lab_generate', { id, what: 'edit' });
-  const deadline = Date.now() + 30000;
-  let status = await call('lab_status', { id });
-  while (status.running && Date.now() < deadline) {
-    await new Promise(resolve => setTimeout(resolve, 100));
-    status = await call('lab_status', { id });
-  }
+  const status = await waitForJob(call, id);
   assert.match(status.film || '', /\.mp4$/, status.last.join('\n'));
   assert.equal((await call('lab_look', { id, film_at: 0.5 })).mimeType, 'image/jpeg');
   await call('lab_update_shot', { id, n: 1, fields: { what: 'Green' } });

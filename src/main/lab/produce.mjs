@@ -163,7 +163,7 @@ export async function produce(ctx, what, shots) {
         const event = { stage: 'generate', item: `clip:${shot.n}` };
         ctx.emit({ ...event, status: 'running', note: 'Remotion' });
         try {
-          if (ctx.motionReady && !(await ctx.motionReady())) throw Error('本地动画环境不可用，请检查独立 Codex CLI 和 Docker 中的 Remotion 渲染镜像。');
+          if (ctx.motionReady && !(await ctx.motionReady())) throw Error('本地动画环境不可用，请检查 Codex CLI、本机 Remotion 渲染器和 Chrome 或 Edge。');
           const clip = await (ctx.renderMotion || renderRemotionShot)(ctx, shot);
           ctx.signal?.throwIfAborted();
           if (ctx.motionIsCurrent && !ctx.motionIsCurrent(shot)) throw Error('分镜已修改，本次渲染不再使用。');
