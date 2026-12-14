@@ -83,6 +83,6 @@ node runtime/remotion/smoke.mjs
 node runtime/remotion/gateway-smoke.mjs --render
 ```
 
-The first check runs real Codex commands against a local fixture. It checks session continuity, project isolation and skill loading without Docker. The second renders a test scene and checks its first and last frames. The third also checks that Codex can repair invalid TSX after the renderer rejects it.
+The first check runs real Codex commands against a local fixture. It checks session continuity, project isolation and skill loading without Docker. The second renders a test scene and checks its first and last frames. To check a new build without replacing the current tag, pass its image ID as the first argument to `smoke.mjs`. The third also checks that Codex can repair invalid TSX after the renderer rejects it.
 
 Remotion is subject to the [Remotion License](https://www.remotion.dev/license), not the application's MIT license. Check eligibility before commercial use.

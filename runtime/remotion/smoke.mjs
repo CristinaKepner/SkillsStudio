@@ -11,6 +11,7 @@ import { motionWorkspace } from '../../src/main/lab/motion-codex.mjs';
 const { ffmpeg } = findTools({ refresh: true });
 if (!ffmpeg) throw Error('Install FFmpeg before running the renderer check.');
 
+const image = process.argv[2] || 'skillsstudio-motion:1';
 const id = '00000000-0000-4000-8000-000000000001';
 const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'motion-smoke-'));
 try {
@@ -18,7 +19,7 @@ try {
   const shot = path.join(cwd, 'shots', id);
   await fs.writeFile(path.join(shot, 'Scene.tsx'), `import React from 'react'; import {AbsoluteFill,useCurrentFrame} from 'remotion'; export default function Scene(){return <AbsoluteFill style={{background:useCurrentFrame()<12?'red':'blue'}}/>}`);
   const archive = await motionSnapshot(cwd, id);
-  const video = execFileSync('docker', ['run', '--rm', '--pull=never', '-i', '--network=none', '--user', 'node', '--cap-drop=ALL', '--security-opt=no-new-privileges', '--shm-size=512m', 'skillsstudio-motion:1', 'node', '/opt/motion/render.cjs', id, '320', '180', '24'], { input: archive, timeout: 180000 });
+  const video = execFileSync('docker', ['run', '--rm', '--pull=never', '-i', '--network=none', '--user', 'node', '--cap-drop=ALL', '--security-opt=no-new-privileges', '--shm-size=512m', image, 'node', '/opt/motion/render.cjs', id, '320', '180', '24'], { input: archive, timeout: 180000 });
   const file = path.join(dir, 'clip.mp4');
   await fs.writeFile(file, video);
   await verifyMotionClip(ffmpeg, file, 320, 180, 24);
