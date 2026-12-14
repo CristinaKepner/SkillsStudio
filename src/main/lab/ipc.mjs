@@ -4,6 +4,7 @@ import path from 'node:path';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
 import { motionProvider } from './motion-provider.mjs';
 import { codexBinary } from './motion-codex.mjs';
+import { localRenderer } from './motion-runtime.mjs';
 import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter, normalizeShots, setExecutor } from './plan.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
@@ -172,29 +173,25 @@ export function registerLab(svc) {
     }
   }
 
-  // Cache the Docker probe, not the CLI installation or the user's provider settings.
-  const codexInstalled = () => codexBinary().then(() => true, () => false);
-  let motionSeen = { at: 0, ok: false };
-  async function motionReady() {
-    if (process.env.SKILLSSTUDIO_MOTION === '1') return true;
-    if (process.env.SKILLSSTUDIO_MOTION === '0' || !(await codexInstalled())) return false;
-    if (Date.now() - motionSeen.at < 60000) return motionSeen.ok;
-    const { execFile } = await import('node:child_process');
-    const ok = await new Promise((done) => execFile('docker', ['image', 'inspect', 'skillsstudio-motion:1'], { timeout: 8000, windowsHide: true }, (e) => done(!e)));
-    motionSeen = { at: Date.now(), ok };
-    return ok;
+  async function motionStatus() {
+    const codexInstalled = await codexBinary().then(() => true, () => false);
+    let rendererError;
+    try { localRenderer(); } catch (err) { rendererError = err.message; }
+    const override = process.env.SKILLSSTUDIO_MOTION;
+    const runtime = override === '1' || (override !== '0' && codexInstalled && !rendererError);
+    return { runtime, codexInstalled, rendererInstalled: !rendererError, rendererError };
   }
+  const motionReady = async () => (await motionStatus()).runtime;
 
   handle('lab:motionStatus', async () => ({
-    runtime: await motionReady(),
-    codexInstalled: await codexInstalled(),
+    ...await motionStatus(),
     authorConfigured: await motionProvider(settings).then(() => true, () => false),
   }));
 
   function checkExecutor(p, shot, motion) {
     if (shot.executor !== undefined && !['video', 'remotion'].includes(shot.executor)) throw Error('Use executor "video" or "remotion".');
     const target = route(p, shot);
-    if (target === 'remotion' && !motion) throw Error('Remotion is unavailable. Check the local Codex CLI and Docker renderer (skillsstudio-motion:1). The plan was not changed.');
+    if (target === 'remotion' && !motion) throw Error('Remotion is unavailable. Check the local Codex CLI, Remotion renderer and Chrome or Edge. The plan was not changed.');
     return target;
   }
 
