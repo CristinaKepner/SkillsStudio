@@ -43,6 +43,22 @@ test('normal Make film exports code shots without a media provider or generated 
   assert.equal(project.assets.final, oldFinal);
 });
 
+test('a two-second silent animation cuts to a playable film without music', async t => {
+  if (!ffmpeg) return t.skip('no ffmpeg on this machine');
+  const ws = await fs.mkdtemp(path.join(os.tmpdir(), 'motion-silent-'));
+  t.after(() => fs.rm(ws, { recursive: true, force: true }));
+  const store = new LabStore(ws);
+  const project = store.create();
+  project.plan = { director: {}, shots: [{ n: 1, executor: 'remotion', seconds: 2 }] };
+  const file = store.rel(project.id, 'silent.mp4');
+  execFileSync(ffmpeg, ['-v', 'error', '-f', 'lavfi', '-i', 'color=blue:s=320x180:r=24:d=2', store.abs(file)]);
+  project.assets.clips[1] = { kind: 'remotion', file };
+  await produce({ project, store, ffmpeg, save: p => store.save(p), emit() {} }, 'edit');
+  const film = store.abs(project.assets.final.file);
+  const audio = execFileSync(ffmpeg, ['-v', 'error', '-i', film, '-map', '0:a', '-t', '1', '-ar', '48000', '-ac', '2', '-f', 's16le', '-']);
+  assert.deepEqual(audio, Buffer.alloc(48000 * 2 * 2));
+});
+
 test('accepts a decodable shot only at the contracted size, frame count and rate', async t => {
   if (!ffmpeg) return t.skip('no ffmpeg on this machine');
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'motion-contract-'));

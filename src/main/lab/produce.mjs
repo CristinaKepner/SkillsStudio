@@ -485,8 +485,11 @@ async function editInner(ctx) {
     f += `[${n}:a]atrim=${ms.toFixed(3)}:${(ms + total).toFixed(3)},asetpts=N/SR/TB,afade=t=in:d=1.5,afade=t=out:st=${Math.max(0, total - 2.5).toFixed(3)}:d=2.5,volume=0.55[bg];`;
     f += `${a}asplit=2[fx][key];[bg][key]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[duck];`;
     f += `[fx][duck]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[mix]`;
-  } else {
+  } else if (shots.some(s => info[s.n].audio)) {
     f += `${a}loudnorm=I=-16:TP=-1.5:LRA=11[mix]`;
+  } else {
+    // loudnorm can produce NaNs on short tracks made entirely from anullsrc.
+    f += `${a}anull[mix]`;
   }
   const finalRel = store.rel(p.id, `final-v${p.version || 1}.mp4`);
   await run(ff, ['-v', 'error', '-y', ...inputs, ...(bgm ? ['-i', bgm] : []), '-filter_complex', f.replace(/;$/, ''), '-map', v, '-map', '[mix]',
