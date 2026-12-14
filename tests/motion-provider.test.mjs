@@ -83,7 +83,7 @@ test('the per-turn adapter pins the upstream model and key and round-trips Codex
   assert.equal(calls[0].auth, 'Bearer app-secret');
   assert.deepEqual(calls[0].body.messages.at(-1), { role: 'tool', tool_call_id: 'call-1', content: 'done' });
   assert.equal(calls[0].body.model, 'active');
-  assert.equal(calls[0].body.max_tokens, 16000);
+  assert.equal(calls[0].body.max_tokens, 32000);
   assert.equal(await withMotionProvider({ ...config, protocol: 'responses', endpoint: base + '/native' }, run), 'data: native-response\n\n');
   assert.deepEqual(calls[1].body, { ...request, model: 'active' });
   assert.equal(await withMotionProvider({ ...config, protocol: 'responses', endpoint: base + '/error' }, run), 'Animation provider HTTP 401');
