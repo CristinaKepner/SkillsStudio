@@ -95,18 +95,6 @@ jobs:
           # hdiutil on the hosted runners sometimes answers "Resource busy"; try again.
           for i in 1 2 3 4; do hdiutil create -volname "SkillsLab Studio" -srcfolder "$DIR" -ov -format ULMO "$OUT" && break; [ $i = 4 ] && exit 1; echo "hdiutil busy, retry $i"; sleep $((i * 15)); done
           echo "ULMO default: $(stat -f%z "$OUT") bytes"
-          # A higher LZMA level, if this hdiutil accepts it; keep whichever is smaller.
-          sleep 5
-          if hdiutil create -volname "SkillsLab Studio" -srcfolder "$DIR" -ov -format ULMO -imagekey lzma-level=9 /tmp/l9.dmg >/dev/null 2>&1; then
-            echo "ULMO level 9: $(stat -f%z /tmp/l9.dmg) bytes"
-            [ "$(stat -f%z /tmp/l9.dmg)" -lt "$(stat -f%z "$OUT")" ] && mv /tmp/l9.dmg "$OUT"
-          fi
-          # The same files laid out by APFS compress a few hundred KB differently; keep the smallest.
-          sleep 5
-          if hdiutil create -volname "SkillsLab Studio" -srcfolder "$DIR" -ov -fs APFS -format ULMO /tmp/apfs.dmg >/dev/null 2>&1; then
-            echo "ULMO APFS: $(stat -f%z /tmp/apfs.dmg) bytes"
-            [ "$(stat -f%z /tmp/apfs.dmg)" -lt "$(stat -f%z "$OUT")" ] && mv /tmp/apfs.dmg "$OUT"
-          fi
           rm "$DIR/Applications"
           du -sh "$APP/Contents/Frameworks/"* "$APP/Contents/Resources/"* | sort -h | tail -8
           du -sh "$APP/Contents/Frameworks/Electron Framework.framework/Versions/A/"*/* 2>/dev/null | sort -h | tail -8
