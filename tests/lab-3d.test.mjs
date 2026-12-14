@@ -86,3 +86,19 @@ test('building a world records places, people and settings for the Director', as
   assert.deepEqual([p.brief, p.three.mode, p.three.places.map((x) => x.name), p.ingredients.length], ['民国江南小镇的雨夜', 'world', ['码头', '石桥'], 0]);
   assert.match(p.kickoff, /地点：码头；石桥（青石拱桥）/);
 });
+
+test('a case with a whole-film white model is replicated from that full clip, segment by segment', async (t) => {
+  const asked = [];
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lab-3d-full-'));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const clip = path.join(tmp, 'full_L2.mp4');
+  execFileSync(require('ffmpeg-static'), ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=72x128:rate=24:duration=1', '-pix_fmt', 'yuv420p', clip]);
+  const { workspace, call } = lab(t, { previewFile: async (rel) => { asked.push(rel); return clip; } });
+  const p = await call('lab:create3d', { mode: 'replicate', caseId: 'wb-flova-08' });
+  assert.deepEqual(asked, ['longform/wb-flova-08/full_L2.mp4']);
+  assert.deepEqual([p.ratio, p.duration, p.three.full], ['9:16', 121, { seconds: 120.67, segments: 12, shots: 71 }]);
+  assert.equal(p.three.reference, 'wb-flova-08-whitebox-full.mp4');
+  assert.ok(fs.existsSync(path.join(workspace, 'lab', p.id, 'reference', 'wb-flova-08-whitebox-full.mp4')));
+  assert.match(p.kickoff, /这是整片（120\.67 秒、12 段、71 镜）：先只重建第 1 段/);
+  assert.match(threeDigest(p), /整片白模：120\.67s，12 段，71 镜。/);
+});

@@ -7,7 +7,7 @@ const CALLS = [
   'scout:open', 'scout:start', 'scout:stop', 'scout:answer', 'scout:status',
   'cand:list', 'cand:get', 'cand:addUrl', 'cand:addFile', 'cand:run', 'cand:stop', 'cand:note', 'cand:review', 'cand:remove', 'cand:reveal',
   'skill:distill', 'skill:list', 'skill:install', 'skill:export', 'skill:reveal', 'skill:delete', 'skill:import', 'skill:classify', 'skill:setLabels',
-  'lib:catalog', 'lib:read', 'lib:files', 'lib:install', 'lib:fork', 'lib:installedNames', 'lib:remote', 'lib:remoteInstall',
+  'lib:catalog', 'lib:read', 'lib:readLongform', 'lib:files', 'lib:install', 'lib:fork', 'lib:installedNames', 'lib:remote', 'lib:remoteInstall',
   'settings:setMediaKey', 'media:models',
   'traces:stats', 'traces:export', 'traces:clear', 'agent:status', 'agent:set', 'agent:preview', 'agent:copy', 'agent:installDesktop', 'agent:rotate', 'lab:openDirectorX', 'lab:create3d', 'lab:list', 'lab:get', 'lab:create', 'lab:update', 'lab:addIngredient', 'lab:addVideo', 'lab:pickFootage', 'lab:addFootage', 'lab:removeFootage', 'lab:analyzeFootage', 'lab:setIngredient', 'lab:removeIngredient',
   'lab:plan', 'lab:cancel', 'lab:continuity', 'lab:fixContinuity', 'lab:castSet', 'lab:castLock', 'lab:castFromShot', 'lab:castRedraw', 'lab:archetypes', 'lab:applyArchetype', 'lab:exportProject', 'lab:castFromAsset', 'lab:castToAsset', 'lab:settingToAsset', 'assets:list', 'assets:save', 'assets:remove', 'assets:setMain', 'assets:removeRef', 'assets:addRef', 'assets:describe', 'assets:sheet', 'lab:insights', 'lab:recommend', 'persona:get', 'persona:set', 'persona:forget', 'persona:reflect', 'lab:estimate', 'lab:chat', 'lab:generate', 'lab:stop', 'lab:running', 'lab:fork', 'lab:remove', 'lab:reveal', 'lab:export',

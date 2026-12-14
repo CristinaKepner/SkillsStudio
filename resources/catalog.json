@@ -167,6 +167,79 @@
   },
   "skills": [
     {
+      "id": "wb-flova-08",
+      "pack": "3d-long-video",
+      "name": "wb-flova-08",
+      "path": "skills/3d-long-video/wb-flova-08",
+      "description": "Flova · 重生后我不撩太傅了，他却疯了 全片连续白模轨迹与创作文本（全片 120.67s / 2,896 帧 / 12 段无缝拼接 / 71 镜，完整对话 46 轮，提示词 26 条）：写实感竖屏古装短剧，从榻前金链对峙、雪地回忆、辞别廊下到腕痕尾声全片 100% 转化为 Blender 5.2.2 L2 白模轨迹，支持并排对比、纯白模、完整原片与 12 段代码/分镜逐段跳转。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 重生后我不撩太傅了，他却疯了（全片白模）",
+      "blurb": "全片 120.67s 连续 L2 白模 · 12 段 2,896 帧 · 71 镜 · 46 轮对话 · 26 提示词：古装竖屏短剧全片逐帧白模轨迹重建，含红衣女主、白袍太傅、侍女三角色一致性色标与完整创作对话、节点提示词。",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-08.jpg",
+        "thumb": "thumbs/wb-flova-08.webp",
+        "video": "previews/wb-flova-08.mp4",
+        "ratio": "16:9",
+        "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 120.67,
+        "whiteboxDuration": 120.67,
+        "coverage": "full",
+        "segmentCount": 12,
+        "shotCount": 71,
+        "fps": 24,
+        "tracks": {
+          "compare": "longform/wb-flova-08/full_compare.mp4",
+          "whitebox": "longform/wb-flova-08/full_L2.mp4",
+          "original": "longform/wb-flova-08/full_original.mp4",
+          "sheet": "longform/wb-flova-08/full_contact_sheet.jpg"
+        },
+        "manifest": "longform/wb-flova-08/longform.json",
+        "fullDialogue": "longform/wb-flova-08/dialogue.md",
+        "fullPrompts": "longform/wb-flova-08/prompts.jsonl",
+        "stats": {
+          "turns": 46,
+          "prompts": 26,
+          "conversationComplete": true,
+          "frames": 2896,
+          "resolution": "720x1280"
+        },
+        "dialogueTurns": 46,
+        "promptCount": 26
+      }
+    },
+    {
       "id": "wb-flova-01",
       "pack": "3d-long-video",
       "name": "wb-flova-01",
@@ -210,6 +283,33 @@
         "video": "previews/wb-flova-01.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 775.64,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 4,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-flova-01.mp4",
+          "whitebox": "longform/wb-flova-01/excerpt_L2.mp4",
+          "original": "longform/wb-flova-01/full_original.mp4",
+          "sheet": "previews/wb-flova-01.jpg"
+        },
+        "manifest": "longform/wb-flova-01/longform.json",
+        "fullDialogue": "longform/wb-flova-01/dialogue.md",
+        "fullPrompts": "longform/wb-flova-01/prompts.jsonl",
+        "stats": {
+          "turns": 30,
+          "prompts": 13,
+          "conversationComplete": true,
+          "frames": 240,
+          "resolution": "2560x1440"
+        },
+        "dialogueTurns": 30,
+        "promptCount": 13
       }
     },
     {
@@ -256,6 +356,33 @@
         "video": "previews/wb-flova-02.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 260.02,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 8,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-flova-02.mp4",
+          "whitebox": "longform/wb-flova-02/excerpt_L2.mp4",
+          "original": "longform/wb-flova-02/full_original.mp4",
+          "sheet": "previews/wb-flova-02.jpg"
+        },
+        "manifest": "longform/wb-flova-02/longform.json",
+        "fullDialogue": "longform/wb-flova-02/dialogue.md",
+        "fullPrompts": "longform/wb-flova-02/prompts.jsonl",
+        "stats": {
+          "turns": 26,
+          "prompts": 216,
+          "conversationComplete": true,
+          "frames": 240,
+          "resolution": "1944x1080"
+        },
+        "dialogueTurns": 26,
+        "promptCount": 216
       }
     },
     {
@@ -302,6 +429,33 @@
         "video": "previews/wb-flova-03.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 251.61,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 2,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-flova-03.mp4",
+          "whitebox": "longform/wb-flova-03/excerpt_L2.mp4",
+          "original": "longform/wb-flova-03/full_original.mp4",
+          "sheet": "previews/wb-flova-03.jpg"
+        },
+        "manifest": "longform/wb-flova-03/longform.json",
+        "fullDialogue": "longform/wb-flova-03/dialogue.md",
+        "fullPrompts": "longform/wb-flova-03/prompts.jsonl",
+        "stats": {
+          "turns": 44,
+          "prompts": 764,
+          "conversationComplete": true,
+          "frames": 240,
+          "resolution": "5052x2160"
+        },
+        "dialogueTurns": 44,
+        "promptCount": 764
       }
     },
     {
@@ -348,6 +502,33 @@
         "video": "previews/wb-flova-04.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 230.27,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 3,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-flova-04.mp4",
+          "whitebox": "longform/wb-flova-04/excerpt_L2.mp4",
+          "original": "longform/wb-flova-04/full_original.mp4",
+          "sheet": "previews/wb-flova-04.jpg"
+        },
+        "manifest": "longform/wb-flova-04/longform.json",
+        "fullDialogue": "longform/wb-flova-04/dialogue.md",
+        "fullPrompts": "longform/wb-flova-04/prompts.jsonl",
+        "stats": {
+          "turns": 10,
+          "prompts": 60,
+          "conversationComplete": true,
+          "frames": 240,
+          "resolution": "1920x1080"
+        },
+        "dialogueTurns": 10,
+        "promptCount": 60
       }
     },
     {
@@ -394,6 +575,33 @@
         "video": "previews/wb-flova-05.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 187.85,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 6,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-flova-05.mp4",
+          "whitebox": "longform/wb-flova-05/excerpt_L2.mp4",
+          "original": "longform/wb-flova-05/full_original.mp4",
+          "sheet": "previews/wb-flova-05.jpg"
+        },
+        "manifest": "longform/wb-flova-05/longform.json",
+        "fullDialogue": "longform/wb-flova-05/dialogue.md",
+        "fullPrompts": "longform/wb-flova-05/prompts.jsonl",
+        "stats": {
+          "turns": 20,
+          "prompts": 12,
+          "conversationComplete": true,
+          "frames": 240,
+          "resolution": "1280x720"
+        },
+        "dialogueTurns": 20,
+        "promptCount": 12
       }
     },
     {
@@ -440,6 +648,33 @@
         "video": "previews/wb-flova-06.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 178.0,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 2,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-flova-06.mp4",
+          "whitebox": "longform/wb-flova-06/excerpt_L2.mp4",
+          "original": "longform/wb-flova-06/full_original.mp4",
+          "sheet": "previews/wb-flova-06.jpg"
+        },
+        "manifest": "longform/wb-flova-06/longform.json",
+        "fullDialogue": "longform/wb-flova-06/dialogue.md",
+        "fullPrompts": "longform/wb-flova-06/prompts.jsonl",
+        "stats": {
+          "turns": 38,
+          "prompts": 42,
+          "conversationComplete": true,
+          "frames": 240,
+          "resolution": "2560x1440"
+        },
+        "dialogueTurns": 38,
+        "promptCount": 42
       }
     },
     {
@@ -486,52 +721,33 @@
         "video": "previews/wb-flova-07.mp4",
         "ratio": "16:9",
         "generated": true
-      }
-    },
-    {
-      "id": "wb-flova-08",
-      "pack": "3d-long-video",
-      "name": "wb-flova-08",
-      "path": "skills/3d-long-video/wb-flova-08",
-      "description": "Flova · 重生后我不撩太傅了 白模轨迹与创作文本（原片 120.675s，对话 46 轮，提示词 26 条）：古装短剧的竖幅画面，人物五官细腻，肤色透亮，两名年轻女子身处夜色中的中式廊下。朱红与浅杏粉的衣料在暖光里泛着柔和的光泽，背景木柱、窗格和青灰色石阶略显朦胧，金色饰物与灯火格外醒目。",
-      "files": 5,
-      "installable": true,
-      "dataset": "flova-whitebox-l2",
-      "title": "Flova · 重生后我不撩太傅了 白模轨迹与创作文本",
-      "blurb": "Flova 120.675s 长片 · 46 轮对话 · 26 提示词 · 5 镜 L2 白模：古装短剧的竖幅画面，人物五官细腻，肤色透亮，两名年轻女子身处夜色中的中式廊下。朱红与浅杏粉的衣料在暖光里泛着柔和的光泽，背景木柱、窗格和青灰色石阶略显朦胧，金色饰物与灯火格…",
-      "labels": {
-        "use": [
-          "叙事短片",
-          "短剧"
-        ],
-        "craft": [
-          "导演规划",
-          "镜头规划",
-          "运镜",
-          "一致性"
-        ],
-        "look": [
-          "3D",
-          "写实电影"
-        ],
-        "pipe": [
-          "视频参考",
-          "多参考"
-        ],
-        "stage": [
-          "director",
-          "shots",
-          "camera",
-          "generate"
-        ]
       },
-      "level": "进阶",
-      "preview": {
-        "image": "previews/wb-flova-08.jpg",
-        "thumb": "thumbs/wb-flova-08.webp",
-        "video": "previews/wb-flova-08.mp4",
-        "ratio": "16:9",
-        "generated": true
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 137.86,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 6,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-flova-07.mp4",
+          "whitebox": "longform/wb-flova-07/excerpt_L2.mp4",
+          "original": "longform/wb-flova-07/full_original.mp4",
+          "sheet": "previews/wb-flova-07.jpg"
+        },
+        "manifest": "longform/wb-flova-07/longform.json",
+        "fullDialogue": "longform/wb-flova-07/dialogue.md",
+        "fullPrompts": "longform/wb-flova-07/prompts.jsonl",
+        "stats": {
+          "turns": 22,
+          "prompts": 11,
+          "conversationComplete": true,
+          "frames": 240,
+          "resolution": "2560x1440"
+        },
+        "dialogueTurns": 22,
+        "promptCount": 11
       }
     },
     {
@@ -578,6 +794,33 @@
         "video": "previews/wb-flova-09.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 317.07,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 7,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-flova-09.mp4",
+          "whitebox": "longform/wb-flova-09/excerpt_L2.mp4",
+          "original": "longform/wb-flova-09/full_original.mp4",
+          "sheet": "previews/wb-flova-09.jpg"
+        },
+        "manifest": "longform/wb-flova-09/longform.json",
+        "fullDialogue": "longform/wb-flova-09/dialogue.md",
+        "fullPrompts": "longform/wb-flova-09/prompts.jsonl",
+        "stats": {
+          "turns": 50,
+          "prompts": 385,
+          "conversationComplete": false,
+          "frames": 240,
+          "resolution": "1920x1080"
+        },
+        "dialogueTurns": 50,
+        "promptCount": 385
       }
     },
     {
@@ -624,6 +867,33 @@
         "video": "previews/wb-flova-10.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 328.14,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 4,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-flova-10.mp4",
+          "whitebox": "longform/wb-flova-10/excerpt_L2.mp4",
+          "original": "longform/wb-flova-10/full_original.mp4",
+          "sheet": "previews/wb-flova-10.jpg"
+        },
+        "manifest": "longform/wb-flova-10/longform.json",
+        "fullDialogue": "longform/wb-flova-10/dialogue.md",
+        "fullPrompts": "longform/wb-flova-10/prompts.jsonl",
+        "stats": {
+          "turns": 50,
+          "prompts": 97,
+          "conversationComplete": false,
+          "frames": 240,
+          "resolution": "1920x824"
+        },
+        "dialogueTurns": 50,
+        "promptCount": 97
       }
     },
     {
@@ -669,6 +939,28 @@
         "video": "previews/wb-case-01.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "film",
+        "fullDuration": 600.0,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 0,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-case-01.mp4",
+          "whitebox": "longform/wb-case-01/excerpt_L2.mp4",
+          "original": "longform/film-10min/full_original.mp4",
+          "sheet": "previews/wb-case-01.jpg"
+        },
+        "manifest": "longform/wb-case-01/longform.json",
+        "stats": {
+          "turns": 0,
+          "prompts": 0,
+          "frames": 240,
+          "resolution": "1280x720"
+        }
       }
     },
     {
@@ -714,6 +1006,28 @@
         "video": "previews/wb-case-02.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "film",
+        "fullDuration": 600.0,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 0,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-case-02.mp4",
+          "whitebox": "longform/wb-case-02/excerpt_L2.mp4",
+          "original": "longform/film-10min/full_original.mp4",
+          "sheet": "previews/wb-case-02.jpg"
+        },
+        "manifest": "longform/wb-case-02/longform.json",
+        "stats": {
+          "turns": 0,
+          "prompts": 0,
+          "frames": 240,
+          "resolution": "1280x720"
+        }
       }
     },
     {
@@ -759,6 +1073,28 @@
         "video": "previews/wb-case-03.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "film",
+        "fullDuration": 600.0,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 0,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-case-03.mp4",
+          "whitebox": "longform/wb-case-03/excerpt_L2.mp4",
+          "original": "longform/film-10min/full_original.mp4",
+          "sheet": "previews/wb-case-03.jpg"
+        },
+        "manifest": "longform/wb-case-03/longform.json",
+        "stats": {
+          "turns": 0,
+          "prompts": 0,
+          "frames": 240,
+          "resolution": "960x528"
+        }
       }
     },
     {
@@ -804,6 +1140,28 @@
         "video": "previews/wb-case-04.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "film",
+        "fullDuration": 600.0,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 0,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-case-04.mp4",
+          "whitebox": "longform/wb-case-04/excerpt_L2.mp4",
+          "original": "longform/film-10min/full_original.mp4",
+          "sheet": "previews/wb-case-04.jpg"
+        },
+        "manifest": "longform/wb-case-04/longform.json",
+        "stats": {
+          "turns": 0,
+          "prompts": 0,
+          "frames": 240,
+          "resolution": "1280x720"
+        }
       }
     },
     {
@@ -849,6 +1207,28 @@
         "video": "previews/wb-case-05.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "film",
+        "fullDuration": 600.0,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 0,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-case-05.mp4",
+          "whitebox": "longform/wb-case-05/excerpt_L2.mp4",
+          "original": "longform/film-10min/full_original.mp4",
+          "sheet": "previews/wb-case-05.jpg"
+        },
+        "manifest": "longform/wb-case-05/longform.json",
+        "stats": {
+          "turns": 0,
+          "prompts": 0,
+          "frames": 240,
+          "resolution": "1024x576"
+        }
       }
     },
     {
@@ -894,6 +1274,28 @@
         "video": "previews/wb-case-06.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "film",
+        "fullDuration": 600.0,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 0,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-case-06.mp4",
+          "whitebox": "longform/wb-case-06/excerpt_L2.mp4",
+          "original": "longform/film-10min/full_original.mp4",
+          "sheet": "previews/wb-case-06.jpg"
+        },
+        "manifest": "longform/wb-case-06/longform.json",
+        "stats": {
+          "turns": 0,
+          "prompts": 0,
+          "frames": 240,
+          "resolution": "1024x576"
+        }
       }
     },
     {
@@ -939,6 +1341,28 @@
         "video": "previews/wb-case-07.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "film",
+        "fullDuration": 600.0,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 0,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-case-07.mp4",
+          "whitebox": "longform/wb-case-07/excerpt_L2.mp4",
+          "original": "longform/film-10min/full_original.mp4",
+          "sheet": "previews/wb-case-07.jpg"
+        },
+        "manifest": "longform/wb-case-07/longform.json",
+        "stats": {
+          "turns": 0,
+          "prompts": 0,
+          "frames": 240,
+          "resolution": "1280x720"
+        }
       }
     },
     {
@@ -984,6 +1408,28 @@
         "video": "previews/wb-case-08.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "film",
+        "fullDuration": 600.0,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 0,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-case-08.mp4",
+          "whitebox": "longform/wb-case-08/excerpt_L2.mp4",
+          "original": "longform/film-10min/full_original.mp4",
+          "sheet": "previews/wb-case-08.jpg"
+        },
+        "manifest": "longform/wb-case-08/longform.json",
+        "stats": {
+          "turns": 0,
+          "prompts": 0,
+          "frames": 240,
+          "resolution": "1280x720"
+        }
       }
     },
     {
@@ -1029,6 +1475,28 @@
         "video": "previews/wb-case-09.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "film",
+        "fullDuration": 600.0,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 0,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-case-09.mp4",
+          "whitebox": "longform/wb-case-09/excerpt_L2.mp4",
+          "original": "longform/film-10min/full_original.mp4",
+          "sheet": "previews/wb-case-09.jpg"
+        },
+        "manifest": "longform/wb-case-09/longform.json",
+        "stats": {
+          "turns": 0,
+          "prompts": 0,
+          "frames": 240,
+          "resolution": "1024x576"
+        }
       }
     },
     {
@@ -1074,6 +1542,28 @@
         "video": "previews/wb-case-10.mp4",
         "ratio": "16:9",
         "generated": true
+      },
+      "longform": {
+        "sourceType": "film",
+        "fullDuration": 600.0,
+        "whiteboxDuration": 10.0,
+        "coverage": "excerpt",
+        "segmentCount": 1,
+        "shotCount": 0,
+        "fps": 24,
+        "tracks": {
+          "compare": "previews/wb-case-10.mp4",
+          "whitebox": "longform/wb-case-10/excerpt_L2.mp4",
+          "original": "longform/film-10min/full_original.mp4",
+          "sheet": "previews/wb-case-10.jpg"
+        },
+        "manifest": "longform/wb-case-10/longform.json",
+        "stats": {
+          "turns": 0,
+          "prompts": 0,
+          "frames": 240,
+          "resolution": "1024x576"
+        }
       }
     },
     {

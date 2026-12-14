@@ -43,7 +43,8 @@ export function threeDigest(p) {
   if (!t) return '';
   if (t.mode === 'replicate') {
     const ref = t.reference ? `参考白模视频：实验文件夹 reference/${t.reference}（previs_media_pick 会打开到这个文件夹）。` : '参考白模视频还没准备好，需要时用 previs_media_pick 请用户选文件。';
-    return `3D 复刻：案例 [${t.case}] ${t.title || ''}。${ref}照原片保留：人物动作和姿态、走位和相对位置、运镜、节奏和切点；只换外观。用户的替换：${swaps(t) || '（还没填，沿用原片）'}。\n`;
+    const full = t.full ? `整片白模：${t.full.seconds}s，${t.full.segments} 段，${t.full.shots} 镜。` : '';
+    return `3D 复刻：案例 [${t.case}] ${t.title || ''}。${full}${ref}照原片保留：人物动作和姿态、走位和相对位置、运镜、节奏和切点；只换外观。用户的替换：${swaps(t) || '（还没填，沿用原片）'}。\n`;
   }
   return `3D 世界：${t.story ? `${t.story}。` : ''}地点（每个地点一个场次）：${names(t.places) || '（还没定，按描述决定）'}；人物（所有地点共用）：${names(t.people) || '（还没加）'}；设定：${t.setting.join('、') || '（无）'}${t.style ? `；画风：${t.style}` : ''}。\n`;
 }
@@ -56,7 +57,7 @@ export function threeKickoff(p) {
     const ref = t.reference
       ? `用 previs_media_pick 导入 reference/${t.reference}（文件框会打开到这个文件夹，请我选它）`
       : `参考视频没准备好${t.referenceError ? `（${t.referenceError}）` : ''}，用 previs_media_pick 请我选一个参考视频`;
-    return `在 3D 里复刻「${t.title || t.case}」：先读 previs_reference_skill 和案例技能 [${t.case}] 的分镜与空间锚点，再${ref}，分析后在新场次里重建成可编辑的白模场景。动作、走位、运镜、节奏和切点照原片。${swaps(t) ? `角色和场景按我的替换命名：${swaps(t)}。` : ''}重建完用 previs_collision_check 逐镜查穿模，修掉明显的问题，再告诉我每一镜的情况。这一步不生成视频。`;
+    return `在 3D 里复刻「${t.title || t.case}」：先读 previs_reference_skill 和案例技能 [${t.case}] 的分镜与空间锚点，再${ref}，分析后在新场次里重建成可编辑的白模场景${t.full ? `。这是整片（${t.full.seconds} 秒、${t.full.segments} 段、${t.full.shots} 镜）：先只重建第 1 段（约 10 秒），给我看过再继续后面的段` : ''}。动作、走位、运镜、节奏和切点照原片。${swaps(t) ? `角色和场景按我的替换命名：${swaps(t)}。` : ''}重建完用 previs_collision_check 逐镜查穿模，修掉明显的问题，再告诉我每一镜的情况。这一步不生成视频。`;
   }
   return `在 3D 里搭这个世界${t.story ? `：${t.story}` : ''}。${t.places.length ? `地点：${names(t.places)}` : '先按描述定下 2–4 个地点'}，每个地点建一个场次，优先在云端布景库（previs_cinemap_catalog、previs_cloud_assets）里找相近的整套布景导入，没有就用空白地形和物件搭。${t.people.length ? `人物：${names(t.people)}，先放进他们第一次出场的地点。` : ''}${t.setting.length ? `设定：${t.setting.join('、')}。` : ''}${t.style ? `画风：${t.style}。` : ''}搭好后告诉我每个场次里有什么。这一步不生成视频。`;
 }

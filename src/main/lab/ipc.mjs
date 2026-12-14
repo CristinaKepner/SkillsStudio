@@ -232,18 +232,24 @@ export function registerLab(svc) {
     if (spec.mode === 'replicate') {
       const s = catalog().skills.find((x) => x.id === spec.case && x.pack === THREE_PACK);
       if (!s) throw new Error('没有这条 3D 长视频案例：' + spec.case);
-      const p = store().create({ brief: spec.story || `复刻「${s.title}」`, duration: spec.duration || 10, ratio: '16:9' });
+      // A case whose whole film has a white model (longform.coverage "full") is replicated from
+      // that full clip; otherwise from the 10 s excerpt in its preview.
+      const lf = s.longform?.coverage === 'full' && s.longform.tracks?.whitebox ? s.longform : null;
+      const [w, hgt] = String(lf?.stats?.resolution || '').split('x').map(Number);
+      const p = store().create({ brief: spec.story || `复刻「${s.title}」`, duration: lf ? Math.ceil(lf.fullDuration) : spec.duration || 10, ratio: w && hgt && w < hgt ? '9:16' : '16:9' });
       addIngredient(p, { id: s.id });
-      p.three = { ...spec, title: s.title, reference: null };
-      // The preview is the original and the white model side by side; the Director rebuilds the
-      // stage from the white-model half, which the stage's file picker opens to (reference/).
-      if (s.preview?.video && svc.previewFile) {
+      p.three = { ...spec, title: s.title, reference: null, ...(lf ? { full: { seconds: lf.fullDuration, segments: lf.segmentCount, shots: lf.shotCount } } : {}) };
+      // The Director rebuilds the stage from the white-model clip, which the stage's file picker
+      // opens to (reference/). A preview is original | white model side by side: keep the right half.
+      const source = lf ? lf.tracks.whitebox : s.preview?.video;
+      if (source && svc.previewFile) {
         try {
-          const src = await svc.previewFile(s.preview.video);
+          const src = await svc.previewFile(source);
           const dir = path.join(store().dir(p.id), 'reference');
           fs.mkdirSync(dir, { recursive: true });
-          const out = path.join(dir, `${s.id}-whitebox.mp4`);
-          await run(await ff(), ['-v', 'error', '-y', '-i', src, '-vf', 'crop=trunc(iw/4)*2:ih:trunc(iw/4)*2:0', '-an', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', out]);
+          const out = path.join(dir, `${s.id}-whitebox${lf ? '-full' : ''}.mp4`);
+          if (lf) fs.copyFileSync(src, out);
+          else await run(await ff(), ['-v', 'error', '-y', '-i', src, '-vf', 'crop=trunc(iw/4)*2:ih:trunc(iw/4)*2:0', '-an', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', out]);
           p.three.reference = path.basename(out);
         } catch (e) { p.three.referenceError = String(e.message || e).slice(0, 200); }
       }
