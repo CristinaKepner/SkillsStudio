@@ -25,6 +25,13 @@
     plus: 'M12 5v14M5 12h14',
     x: 'M6 6l12 12M18 6L6 18',
     film: 'M3 5h18v14H3zM7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4',
+    overlap: 'M9 12a5 5 0 1 0 0-.01M15 12a5 5 0 1 0 0-.01',
+    frame: 'M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M14 9l4 3-4 3',
+    camera: 'M3 7h12v10H3zM15 10l6-3v10l-6-3',
+    clock: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 8v4l3 2',
+    empty: 'M4 6h16v12H4zM9 12h6',
+    check: 'M5 12l5 5L20 7',
+    cube: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',
   };
   const svg = (name, size = 16) => {
     const s = document.createElement('span');
@@ -324,4 +331,121 @@
         settings),
       h('div', { class: 'l3d-bottom' }, swatches(S, form), h('div', { class: 'grow' }), go3d)));
   }
+  // ---------- 预演检查 ----------
+  const KINDS = [['overlap', '穿模', 'Overlap'], ['frame', '出画', 'Out of frame'], ['camera', '相机', 'Camera'], ['clock', '时长', 'Length'], ['empty', '空场次', 'Empty scene']];
+  const kindIcon = (k) => (k === 'length' ? 'clock' : k === 'unchecked' ? 'frame' : k);
+  const secs = (us) => (Math.round(us / 1e5) / 10).toString();
+  const allIssues = (c) => (c ? c.scenes.flatMap((sc) => [...sc.issues.map((x) => ({ ...x, scene: sc })), ...sc.shots.flatMap((sh) => sh.issues.map((x) => ({ ...x, scene: sc, shot: sh })))]) : []);
+
+  window.renderLab3DCheck = function (S, p, L, current) {
+    if (!current()) return;
+    const { h, put, guard, api, $view } = S, { tr, renderLab, sendChat, openDirector } = window.labHost;
+    const c = p.check;
+    const run = L.check?.status === 'running' ? L.check : null;
+    const accepted = c?.accepted || {};
+    const issues = allIssues(c);
+    const blocks = issues.filter((x) => x.severity === 'block' && !accepted[x.id]);
+    const shots = c ? c.scenes.flatMap((sc) => sc.shots.map((sh) => ({ ...sh, scene: sc }))) : [];
+    const pick = shots.find((x) => x.id === L.checkShot) || shots.find((x) => x.issues.some((i) => !accepted[i.id] && i.severity === 'block')) || shots[0];
+    const back = () => { S.state.lab3dCheck = null; renderLab(S, p.id); };
+    const start = () => guard(async () => { L.check = { status: 'running', done: 0, total: 0 }; draw(); try { await api['lab:check3d'](p.id); } finally { L.check = null; } renderLab(S, p.id); });
+    const draw = () => window.renderLab3DCheck(S, p, L, current);
+    const say = run ? tr(run.total ? `在查 ${run.done}/${run.total} 镜…` : '在读 3D 场景…', run.total ? `Checking ${run.done}/${run.total}…` : 'Reading the stage…')
+      : !c ? tr('查 5 项，不花钱。', 'Five checks. Free.')
+        : blocks.length ? tr(`${blocks.length} 个问题要处理。`, `${blocks.length} to fix.`) : tr('都过了，可以出片。', 'All clear. Ready to film.');
+    const legend = h('div', { class: 'l3d-legend' }, KINDS.map(([k, zh, en]) => {
+      const open = issues.filter((x) => kindIcon(x.kind) === k && !accepted[x.id]);
+      const n = open.length;
+      const cls = !c ? '' : open.some((x) => x.severity === 'block') ? 'bad' : n ? 'warn' : 'ok';
+      return h('span', { class: cls, title: tr(zh, en) }, svg(k, 15), h('small', {}, tr(zh, en)), n ? h('b', {}, String(n)) : null);
+    }));
+    const card = (x) => {
+      const ok = !!accepted[x.id];
+      const where = x.shot ? `${x.shot.name}` : x.scene.name;
+      const fix = () => { S.state.lab3dCheck = null; L.chatOpen = true; sendChat(S, p.id, tr(`修「${x.scene.name} · ${where}」：${x.text}${x.startUs != null ? `（${secs(x.startUs)}–${secs(x.endUs)} 秒）` : ''}。改完告诉我，我再查一遍。`, `Fix "${where}": ${x.text}.`)); };
+      return h('div', { class: `l3d-issue ${x.severity}${ok ? ' accepted' : ''}` },
+        h('span', { class: 'k' }, svg(kindIcon(x.kind), 18)),
+        h('div', { class: 'what' }, h('b', {}, x.text), x.startUs != null ? h('small', {}, `${secs(x.startUs)}–${secs(x.endUs)}s`) : null),
+        ok ? h('button', { class: 'l3d-act', onclick: () => guard(async () => { p.check = await api['lab:checkAccept'](p.id, x.id, false); draw(); }) }, tr('撤回', 'Undo'))
+          : [h('button', { class: 'l3d-act main', title: tr('让导演修', 'Let the Director fix it'), onclick: fix }, h('span', { class: 'face', html: window.sslabBot ? window.sslabBot('talk', 18) : '' }), tr('让导演修', 'Fix')),
+            h('button', { class: 'l3d-act', title: tr('回 3D 自己调', 'Adjust in 3D'), onclick: () => guard(() => openDirector(S, p.id)) }, svg('cube', 15), tr('回 3D', '3D')),
+            h('button', { class: 'l3d-act', title: tr('这样也行', 'Accept'), onclick: () => guard(async () => { p.check = await api['lab:checkAccept'](p.id, x.id, true); draw(); }) }, svg('check', 15), tr('这样也行', 'OK'))]);
+    };
+    const tile = (sh) => {
+      const open = sh.issues.filter((i) => !accepted[i.id]);
+      const bad = open.some((i) => i.severity === 'block');
+      return h('button', { class: `l3d-ctile${sh === pick || sh.id === pick?.id ? ' on' : ''}`, onclick: () => { L.checkShot = sh.id; draw(); } },
+        sh.thumb ? h('img', { src: `sslab://ws/${sh.thumb}`, alt: '' }) : h('div', { class: 'ph' }, svg('camera', 18)),
+        h('span', { class: 'nm' }, sh.name), h('span', { class: `st ${bad ? 'bad' : open.length ? 'warn' : 'ok'}` }, bad || open.length ? String(open.length) : svg('check', 12)));
+    };
+    const film = h('button', { class: 'l3d-cta', disabled: !c || blocks.length || run ? true : null, title: tr('出片：生成视频（花钱）', 'Make the film (paid)'),
+      onclick: () => guard(async () => { await api['lab:generate'](p.id, { what: 'all' }); back(); }) }, tr('出片', 'Make the film'), svg('arrow', 16));
+    put($view, h('div', { class: 'lab2 l3d l3d-check' },
+      h('div', { class: 'lab2top' },
+        h('button', { class: 'iconbtn', 'aria-label': tr('返回实验', 'Back'), title: tr('返回实验', 'Back'), onclick: back }, icon('back', 18)),
+        h('b', { class: 'l3d-title' }, tr('预演检查', 'Pre-shoot check')), h('div', { class: 'grow' }),
+        h('button', { class: 'chipbtn', disabled: run ? true : null, onclick: start }, svg('replay', 15), c ? tr('再查一遍', 'Check again') : tr('开始检查', 'Check'))),
+      h('div', { class: 'l3d-checkhead' }, bot(S, say, run ? 'think' : c && !blocks.length ? 'done' : 'talk'), legend),
+      !c ? h('div', { class: 'l3d-empty' }, run ? h('div', { class: 'l3d-progress' }, h('i', { style: `width:${run.total ? Math.round(run.done / run.total * 100) : 8}%` })) : h('button', { class: 'l3d-cta', onclick: start }, svg('replay', 16), tr('开始检查', 'Check')))
+        : h('div', { class: 'l3d-checkbody' },
+          h('div', { class: 'l3d-shotlist' }, c.scenes.map((sc) => h('div', { class: 'l3d-scene' },
+            h('small', {}, sc.name), sc.issues.map(card), h('div', { class: 'l3d-tiles' }, sc.shots.map((sh) => tile({ ...sh, scene: sc })))))),
+          h('div', { class: 'l3d-focus' }, pick ? [
+            h('div', { class: 'l3d-frame' }, pick.thumb ? h('img', { src: `sslab://ws/${pick.thumb}`, alt: '' }) : h('div', { class: 'ph' }, svg('camera', 28)),
+              h('span', { class: 'l3d-tag l' }, `${pick.scene.name} · ${pick.name}`), h('span', { class: 'l3d-tag rr' }, `${secs(pick.inUs)}–${secs(pick.outUs)}s`)),
+            pick.issues.length ? h('div', { class: 'l3d-issues' }, pick.issues.map((x) => card({ ...x, scene: pick.scene, shot: pick })))
+              : h('div', { class: 'l3d-pass' }, svg('check', 18), tr('这一镜没问题', 'This shot is fine'))] : null),
+          h('div', { class: 'l3d-filmcard' },
+            h('div', { class: 'n' }, h('b', {}, String(shots.length)), h('small', {}, tr('镜', 'shots'))),
+            h('div', { class: 'n' }, h('b', { class: blocks.length ? 'bad' : 'ok' }, String(blocks.length)), h('small', {}, tr('问题', 'issues'))),
+            film,
+            h('button', { class: 'chipbtn', onclick: () => guard(() => openDirector(S, p.id)) }, svg('cube', 15), tr('回 3D 调', 'Open 3D'))))));
+    function icon(n, z) { return window.labHost.icon(n, z); }
+  };
+  // ---------- 世界总览 ----------
+  // Places are the stage's scenes. Places listed when the world was started but not built yet show
+  // as dashed cards the Director can build.
+  const SCENE_TINTS = ['#2F5BD3', '#C2541F', '#1F7A4D', '#8A5A12', '#7A3FA0', '#0E7490'];
+  window.renderLab3DWorld = function (S, p, L, current) {
+    if (!current()) return;
+    const { h, put, guard, api, $view } = S, { tr, renderLab, sendChat, openDirector } = window.labHost;
+    const w = p.world;
+    const busy = L.worldBusy;
+    const back = () => { S.state.lab3dWorld = null; renderLab(S, p.id); };
+    const draw = () => window.renderLab3DWorld(S, p, L, current);
+    const load = () => guard(async () => { L.worldBusy = true; draw(); try { p.world = await api['lab:world3d'](p.id); } finally { L.worldBusy = false; } draw(); });
+    if (!w && !busy) { load(); return; }
+    const places = w?.places || [];
+    const built = new Set(places.map((x) => x.name));
+    const planned = (p.three?.places || []).filter((x) => !built.has(x.name));
+    const allShots = places.flatMap((pl, i) => pl.shots.map((sh) => ({ ...sh, place: pl, tint: SCENE_TINTS[i % SCENE_TINTS.length] })));
+    const enter = (pl) => guard(async () => { await openDirector(S, p.id); await api['lab:openScene'](p.id, pl.sceneId); });
+    const build = (x) => { S.state.lab3dWorld = null; L.chatOpen = true; sendChat(S, p.id, tr(`在 3D 里搭「${x.name}」${x.look ? `（${x.look}）` : ''}：新建一个场次，先找相近的现成布景。不生成视频。`, `Build "${x.name}" as a new scene.`)); };
+    const say = busy ? tr('在看这个世界…', 'Looking at the world…') : places.length ? tr(`${places.length} 个地点，${allShots.length} 镜。`, `${places.length} places, ${allShots.length} shots.`) : tr('还没有地点，让我先搭一个。', 'No places yet.');
+    put($view, h('div', { class: 'lab2 l3d l3d-world' },
+      h('div', { class: 'lab2top' },
+        h('button', { class: 'iconbtn', 'aria-label': tr('返回实验', 'Back'), title: tr('返回实验', 'Back'), onclick: back }, window.labHost.icon('back', 18)),
+        h('b', { class: 'l3d-title' }, tr('世界', 'World')), h('div', { class: 'grow' }),
+        h('button', { class: 'chipbtn', disabled: busy ? true : null, onclick: load }, svg('replay', 15), tr('刷新', 'Refresh'))),
+      bot(S, say, busy ? 'think' : 'talk'),
+      h('div', { class: 'l3d-places' },
+        places.map((pl, i) => h('div', { class: 'l3d-place' },
+          h('div', { class: 'pic', style: `--tint:${SCENE_TINTS[i % SCENE_TINTS.length]}` }, pl.thumb ? h('img', { src: `sslab://ws/${pl.thumb}?v=${Date.parse(w.at) || 0}`, alt: '' }) : svg('pin', 26), h('i', {}, String(i + 1))),
+          h('div', { class: 'meta' },
+            h('b', {}, pl.name),
+            h('div', { class: 'facts' },
+              h('span', { title: tr('人物', 'People') }, svg('user', 13), String(pl.people.length)),
+              h('span', { title: tr('镜头', 'Shots') }, svg('camera', 13), String(pl.shots.length)),
+              h('span', { title: tr('物件', 'Objects') }, svg('cube', 13), String(pl.things))),
+            pl.people.length ? h('div', { class: 'who' }, pl.people.slice(0, 4).map((n) => h('span', {}, n)), pl.people.length > 4 ? h('span', {}, `+${pl.people.length - 4}`) : null) : null),
+          h('button', { class: 'l3d-act main', onclick: () => enter(pl) }, svg('cube', 14), tr('进入', 'Open')))),
+        planned.map((x) => h('div', { class: 'l3d-place todo' },
+          h('div', { class: 'pic' }, svg('pin', 26)),
+          h('div', { class: 'meta' }, h('b', {}, x.name), h('small', {}, tr('待搭', 'Not built'))),
+          h('button', { class: 'l3d-act main', onclick: () => build(x) }, h('span', { class: 'face', html: window.sslabBot ? window.sslabBot('talk', 18) : '' }), tr('搭出来', 'Build'))))),
+      allShots.length ? h('div', { class: 'l3d-story' },
+        h('div', { class: 'l3d-storyhead' }, svg('film', 15), h('b', {}, tr('故事', 'Story'))),
+        h('div', { class: 'l3d-storyrow' }, allShots.map((sh, i) => h('div', { class: 'l3d-beat', style: `--tint:${sh.tint}`, title: `${sh.place.name} · ${sh.name}` },
+          h('small', {}, `${sh.place.name}`), h('b', {}, String(i + 1)), h('span', {}, sh.name))))) : null));
+  };
 })();

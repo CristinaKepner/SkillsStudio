@@ -59,5 +59,5 @@ export function threeKickoff(p) {
       : `参考视频没准备好${t.referenceError ? `（${t.referenceError}）` : ''}，用 previs_media_pick 请我选一个参考视频`;
     return `在 3D 里复刻「${t.title || t.case}」：先读 previs_reference_skill 和案例技能 [${t.case}] 的分镜与空间锚点，再${ref}，分析后在新场次里重建成可编辑的白模场景${t.full ? `。这是整片（${t.full.seconds} 秒、${t.full.segments} 段、${t.full.shots} 镜）：先只重建第 1 段（约 10 秒），给我看过再继续后面的段` : ''}。动作、走位、运镜、节奏和切点照原片。${swaps(t) ? `角色和场景按我的替换命名：${swaps(t)}。` : ''}重建完用 previs_collision_check 逐镜查穿模，修掉明显的问题，再告诉我每一镜的情况。这一步不生成视频。`;
   }
-  return `在 3D 里搭这个世界${t.story ? `：${t.story}` : ''}。${t.places.length ? `地点：${names(t.places)}` : '先按描述定下 2–4 个地点'}，每个地点建一个场次，优先在云端布景库（previs_cinemap_catalog、previs_cloud_assets）里找相近的整套布景导入，没有就用空白地形和物件搭。${t.people.length ? `人物：${names(t.people)}，先放进他们第一次出场的地点。` : ''}${t.setting.length ? `设定：${t.setting.join('、')}。` : ''}${t.style ? `画风：${t.style}。` : ''}搭好后告诉我每个场次里有什么。这一步不生成视频。`;
+  return `在 3D 里搭这个世界${t.story ? `：${t.story}` : ''}。${t.places.length ? `地点：${names(t.places)}` : '先按描述定下 2–4 个地点'}，每个地点建一个场次，优先在云端布景库（previs_cinemap_catalog、previs_cloud_assets）里找相近的整套布景导入，没有就用空白地形和物件搭。3D 工具只能改当前打开的场次：建好新场次后，用 previs_view_control 的 {action:"scene", to:场次ID} 切过去再往里放东西。${t.people.length ? `人物：${names(t.people)}，先放进他们第一次出场的地点。` : ''}${t.setting.length ? `设定：${t.setting.join('、')}。` : ''}${t.style ? `画风：${t.style}。` : ''}搭好后告诉我每个场次里有什么。这一步不生成视频。`;
 }

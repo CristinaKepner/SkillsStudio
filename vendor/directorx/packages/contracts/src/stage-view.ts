@@ -8,6 +8,8 @@ export const StageViewAction = z.discriminatedUnion("action", [
   z.strictObject({ action: z.literal("seek"), timeUs: z.int().min(0).max(86400000000) }),
   z.strictObject({ action: z.literal("view"), mode: z.enum(["free", "film", "top"]) }),
   z.strictObject({ action: z.literal("select"), objectId: id }),
+  // SkillsStudio's world overview opens the stage on one place (scene) of the experiment.
+  z.strictObject({ action: z.literal("scene"), to: id }),
   z.strictObject({ action: z.literal("panel"), panel: z.enum(["production","library","terrain","objects","characters","motions","assets","cameras","regions","lights","environment"]) }),
   z.strictObject({ action: z.literal("timeline"), collapsed: z.boolean().optional(), zoom: z.number().min(1).max(8).optional(),
     onlySelected: z.boolean().optional(), expandedObjects: z.array(id).max(256).optional() }),

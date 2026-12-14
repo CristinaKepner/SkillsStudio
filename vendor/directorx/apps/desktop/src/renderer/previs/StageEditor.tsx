@@ -1346,6 +1346,10 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
         // The Director may open any panel; a pro-only one switches the stage to pro.
         if (simpleStage && !SIMPLE_STAGE_TOOLS.includes(control.panel)) setStageMode(false);
         if (!browserOpen || browserTool !== control.panel) openBrowserTool(control.panel, true); break;
+      case "scene":
+        if (!document.scenes.some(s => s.sceneId === control.to)) throw new Error("scene-not-found");
+        if (control.to !== scene.sceneId) selectScene(control.to);
+        break;
       case "select":
         if(!scene.objects.some(o=>o.id===control.objectId)) throw new Error("scene-object-not-found");
         setSelected(control.objectId); setCameraId(null); setLightId(null); break;

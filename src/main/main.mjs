@@ -200,7 +200,8 @@ async function servePreview(rel, req) {
   const bundled = path.join(RESOURCES, rel);
   const cached = path.join(app.getPath('userData'), 'preview-cache', rel);
   // Long clips get real byte ranges locally too, so they can be scrubbed end to end.
-  const serve = (f) => (isLongformStream(rel) ? serveFileRange(f, req.headers, rel) : net.fetch(pathToFileURL(f).toString(), { headers: req.headers }));
+  // Every clip gets real byte ranges, so players can seek (the 3D entry starts its reel mid-clip).
+  const serve = (f) => (/\.mp4$/.test(rel) ? serveFileRange(f, req.headers, rel) : net.fetch(pathToFileURL(f).toString(), { headers: req.headers }));
   if (fs.existsSync(bundled)) return serve(bundled);
   if (fs.existsSync(cached)) return serve(cached);
   const base = previewBase();

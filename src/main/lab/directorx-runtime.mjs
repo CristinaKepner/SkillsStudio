@@ -23,10 +23,17 @@ function configure(settings, projectId) {
   const root = app.isPackaged ? path.join(process.resourcesPath, 'directorx') : path.join(app.getAppPath(), 'vendor/directorx/apps/desktop/out');
   return { projectDir, userData, root, runtimeDir:path.join(userData, 'runtime'), mcpPath:path.join(root, 'mcp-server.mjs') };
 }
+// The Lab director's chat panel (440 px, see .botpanel) stays beside the stage on the right, so the
+// person talks to the same director that plans the film. Narrow windows give the stage the whole width.
+export const STAGE_DOCK = 440;
+export function stageBounds(width, height) {
+  const dock = width >= 1100 ? STAGE_DOCK : 0;
+  return { x:0, y:0, width:width - dock, height };
+}
 function resize({owner, view}) {
   if (owner.isDestroyed()) return;
   const [width, height] = owner.getContentSize();
-  view.setBounds({ x:0, y:0, width, height });
+  view.setBounds(stageBounds(width, height));
 }
 
 export function createDirectorXRuntime(settings, { window, onReturn }) {

@@ -122,6 +122,12 @@
     try {
       await S.api['lab:openDirectorX'](projectId);
       S.$view.querySelectorAll('video, audio').forEach(media => media.pause());
+      // The stage leaves the right column to this experiment's director chat: one director for both.
+      document.body.classList.add('stage-open');
+      if (S.state.lab3dCheck === projectId) S.state.lab3dCheck = null;
+      if (S.state.lab3dWorld === projectId) S.state.lab3dWorld = null;
+      projectState(projectId).chatOpen = true;
+      renderLab(S, projectId).catch(() => {});
     } catch (error) {
       request.restoreFocus = true;
       throw error;
@@ -145,7 +151,7 @@
 
   window.renderLab = renderLab;
   // lab3d.js (the 3D ways in) uses these.
-  window.labHost = { icon, tr, renderLab: (S, id) => renderLab(S, id), selectProject, projectState, navigationIntent, sendChat: (...a) => sendChat(...a) };
+  window.labHost = { icon, tr, renderLab: (S, id) => renderLab(S, id), selectProject, projectState, navigationIntent, sendChat: (...a) => sendChat(...a), openDirector: (S, id) => openDirector(S, id) };
   async function renderLab(S, id = selectedId) {
     if (!visible(S, id)) return;
     const version = ++renderVersion;
@@ -166,6 +172,8 @@
     ]);
     if (!current()) return;
     Object.assign(L, { project: p, running, ins: ins || {}, cont: cont || [] });
+    if (S.state.lab3dCheck === id && window.renderLab3DCheck) return window.renderLab3DCheck(S, p, L, current);
+    if (S.state.lab3dWorld === id && window.renderLab3DWorld) return window.renderLab3DWorld(S, p, L, current);
     const all = list.filter((x) => x.root === (p.root || p.id)).sort((a, b) => a.version - b.version);
     put($view, h('div', { class: `lab2 r${String(p.ratio || '16:9').replace(':', 'x')}` },
       topBar(S, p, all),
@@ -232,10 +240,23 @@
       h('button', { class: 'btn lab-director-button', 'data-testid': 'lab-directorx',
         onclick: () => guard(() => openDirector(S, p.id)) },
       icon('camera', 16), tr('打开 3D 导演台','Open 3D director')),
+      p.three?.mode === 'world' || p.world ? h('button', { class: 'btn lab-world-button', 'data-testid': 'lab-world3d', title: tr('世界总览：地点、人物、镜头', 'World: places, people, shots'),
+        onclick: () => { S.state.lab3dWorld = p.id; renderLab(S, p.id); } }, icon('layers', 15), tr('世界', 'World')) : null,
+      p.three || p.check ? checkButton(S, p) : null,
       h('div', { class: 'grow' }),
       h('span', { class: 'usage', title: tr('已生成', 'Generated') }, icon('image', 14), String(u.images || 0), icon('video', 14), `${u.videoSeconds || 0}s`),
       all.map((x) => h('button', { class: `ver ${x.id === p.id ? 'on' : ''}`, title: x.id === p.id ? p.note || x.title : x.title, onclick: () => { selectProject(S, x.id); renderLab(S); } }, `v${x.version || 1}`)),
       h('button', { class: 'iconbtn dashed', 'aria-label': tr('分支一个实验', 'Branch'), title: tr('分支一个实验', 'Branch'), onclick: () => guard(() => forkProject(S, p.id)) }, icon('branch', 15)));
+  }
+
+  // 预演检查 (lab3d.js): a dot says whether the stage passed; red with the number of open issues.
+  function checkButton(S, p) {
+    const { h } = S;
+    const c = p.check;
+    const open = c ? c.scenes.flatMap((sc) => [...sc.issues, ...sc.shots.flatMap((x) => x.issues)]).filter((x) => x.severity === 'block' && !(c.accepted || {})[x.id]).length : null;
+    return h('button', { class: 'btn lab-check-button', 'data-testid': 'lab-check3d', title: tr('出片前在 3D 里查一遍：穿模、出画、相机、时长', 'Check the 3D stage before making the film'),
+      onclick: () => { S.state.lab3dCheck = p.id; renderLab(S, p.id); } },
+    h('span', { class: `dot ${open == null ? '' : open ? 'bad' : 'ok'}` }), tr('预演检查', 'Pre-shoot check'), open ? h('b', {}, String(open)) : null);
   }
 
   async function forkProject(S, id) {
@@ -1214,6 +1235,7 @@
   // Live updates from the main process.
   window.labOnEvent = function (S, e) {
     if (e.type === 'directorx:returned') {
+      document.body.classList.remove('stage-open');
       if (openingDirector?.projectId === e.projectId) openingDirector.restoreFocus = true;
       else if (!openingDirector) restoreDirectorButton(S, e.projectId);
       return;
@@ -1221,6 +1243,7 @@
     if (e.type !== 'lab' || !e.id) return;
     const L = projectState(e.id);
     const active = visible(S, e.id);
+    if (e.stage === 'check') L.check = e;
     if (e.stage === 'job') {
       if (e.status === 'running') { L.running = true; L.job = { t0: Date.now(), items: {} }; }
       else {

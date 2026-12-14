@@ -74,6 +74,8 @@ function Workspace() {
   const settingsOpen = useStore((s) => s.settingsOpen);
   const lineEditor = useStore((s) => s.lineEditor);
   const stageFocus = useStore((s) => s.stageFocus);
+  // Inside SkillsStudio the Lab's own director chat sits beside the stage; this dock would be a second director.
+  const embeddedStage = useStore((s) => s.app?.embedded === true);
   const projectId = useStore((s) => s.view?.projectId);
   const studioStage = useStore(s => s.app?.studio ? s.view?.nodes.find(n => n.type === "scene.program")?.id : undefined);
   useEffect(() => {
@@ -115,7 +117,7 @@ function Workspace() {
           </div>
           {stageFocus && <Suspense fallback={<div className="stage-loading">Loading 3D / 加载导演台…</div>}><StageEditor key={`${stageFocus.nodeId}:${stageFocus.sceneId}`} onOpenDirector={() => setStageDirectorOpen(true)} onOpenDialogue={() => setStageDirectorOpen(false)} /></Suspense>}
           {!stageFocus && panel !== "director" && <DirectorBar />}
-          {stageFocus && <StageDirectorOverlay open={stageDirectorOpen} onOpen={() => setStageDirectorOpen(true)} onClose={() => setStageDirectorOpen(false)}
+          {stageFocus && !embeddedStage && <StageDirectorOverlay open={stageDirectorOpen} onOpen={() => setStageDirectorOpen(true)} onClose={() => setStageDirectorOpen(false)}
             tutorialScope={tutorialActive ? tutorialScope : undefined} />}
           <Toasts />
         </div>

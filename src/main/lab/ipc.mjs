@@ -7,6 +7,7 @@ import { planAll, replanStage, staleAfter, normalizeShots } from './plan.mjs';
 import { createStageTools } from './directorx-tools.mjs';
 import { run } from '../media/tools.mjs';
 import { threeSpec, threeKickoff, THREE_PACK } from './three.mjs';
+import { checkStage, openBlocks, previewFrame, worldOverview, toolData } from './check3d.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
 import { produce, estimate } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
@@ -262,6 +263,114 @@ export function registerLab(svc) {
     learn('experiment', { project: p.id });
     return { ...store().save(p), kickoff: threeKickoff(p) };
   });
+  // ---------- 3D: 预演检查 ----------
+  // Reads the experiment's stage with its own tools (no model call), keeps the report on p.check,
+  // and one clean frame per shot under check/. Accepting an issue ("这样也行") is kept per issue id.
+  const checking = new Map();
+  handle('lab:check3d', async (id) => {
+    if (!svc.ensureDirectorX) throw new Error('3D 导演台不可用。');
+    if (checking.has(id)) throw new Error('正在检查，稍等。');
+    const ac = new AbortController();
+    checking.set(id, ac);
+    const stage = createStageTools(svc.ensureDirectorX, id, { signal: ac.signal });
+    const call = (name, args) => stage.callTool(name, args);
+    const dir = path.join(store().dir(id), 'check');
+    ev(id, { stage: 'check', status: 'running', done: 0, total: 0 });
+    // The stage renders only the scene it shows; shots of other scenes keep their last frame.
+    const lastThumbs = new Map((store().get(id).check?.scenes || []).flatMap((sc) => sc.shots.map((x) => [x.id, x.thumb])).filter(([, t]) => t));
+    try {
+      fs.mkdirSync(dir, { recursive: true });
+      const report = await checkStage(call, {
+        signal: ac.signal,
+        onProgress: (x) => ev(id, { stage: 'check', status: 'running', ...x }),
+        thumbs: async (ctx) => {
+          if (ctx.scene.sceneId !== ctx.read.scene.sceneId) return lastThumbs.get(ctx.shot.id) || null;
+          const png = await previewFrame(call, ctx, { onMiss: (why, st) => console.warn('预演检查: no frame for', ctx.shot.id, why, JSON.stringify(st || '').slice(0, 300)) });
+          if (!png) return null;
+          const name = `${String(ctx.shot.id).replace(/[^A-Za-z0-9._-]/g, '_')}.png`;
+          fs.writeFileSync(path.join(dir, name), png);
+          return store().rel(id, 'check', name);
+        },
+      });
+      const p = store().get(id);
+      // Keep acceptances of issues that are still there.
+      const before = p.check?.accepted || {};
+      const ids = new Set(report.scenes.flatMap((sc) => [...sc.issues, ...sc.shots.flatMap((x) => x.issues)]).map((x) => x.id));
+      report.accepted = Object.fromEntries(Object.entries(before).filter(([k]) => ids.has(k)));
+      p.check = report;
+      store().save(p);
+      ev(id, { stage: 'check', status: 'done', blocks: openBlocks(report).length });
+      return report;
+    } catch (e) {
+      ev(id, { stage: 'check', status: 'failed', error: String(e.message || e).slice(0, 200) });
+      throw e;
+    } finally {
+      checking.delete(id);
+      await stage.close().catch(() => {});
+    }
+  });
+  // 世界总览: the places (scenes) of the experiment's stage, who is in each, their shots, one frame each.
+  handle('lab:world3d', async (id) => {
+    if (!svc.ensureDirectorX) throw new Error('3D 导演台不可用。');
+    const stage = createStageTools(svc.ensureDirectorX, id, {});
+    const call = (name, args) => stage.callTool(name, args);
+    try {
+      const read = toolData(await call('previs_read', {}));
+      if (!read?.scene) throw new Error('读不到 3D 场景，先打开一次 3D 导演台。');
+      const places = worldOverview(read);
+      const dir = path.join(store().dir(id), 'world');
+      fs.mkdirSync(dir, { recursive: true });
+      // The stage renders only the scene it shows; other places keep their last frame.
+      const before = new Map((store().get(id).world?.places || []).map((x) => [x.sceneId, x.thumb]));
+      for (const pl of places) {
+        if (before.get(pl.sceneId)) pl.thumb = before.get(pl.sceneId);
+        if (!pl.view) continue;
+        const png = pl.sceneId === read.scene.sceneId ? await previewFrame(call, { read, scene: { sceneId: pl.sceneId, revision: pl.revision }, shot: pl.view }).catch(() => null) : null;
+        if (!png) continue;
+        const name = `${String(pl.sceneId).replace(/[^A-Za-z0-9._-]/g, '_')}.png`;
+        fs.writeFileSync(path.join(dir, name), png);
+        pl.thumb = store().rel(id, 'world', name);
+      }
+      const p = store().get(id);
+      p.world = { at: new Date().toISOString(), places };
+      store().save(p);
+      return p.world;
+    } finally { await stage.close().catch(() => {}); }
+  });
+  // Open the stage on one place: focus the view, then switch its scene.
+  handle('lab:openScene', async (id, sceneId) => {
+    if (!svc.ensureDirectorX) throw new Error('3D 导演台不可用。');
+    await svc.ensureDirectorX(id, { focus: true });
+    let stage = createStageTools(svc.ensureDirectorX, id, {});
+    try {
+      const read = toolData(await stage.callTool('previs_read', {}));
+      if (read?.scene && read.scene.sceneId !== sceneId) {
+        const r = await stage.callTool('previs_view_control', { projectId: read.projectId, branchId: read.branchId, nodeId: read.nodeId, sceneId: read.scene.sceneId, control: { action: 'scene', to: String(sceneId) } }).catch((e) => ({ isError: true, error: e }));
+        if (r?.isError) {
+          // Changing the active scene revokes this tool session's lease, so the reply to the very call
+          // that switched it can fail. Read again in a new session to see where the stage is.
+          await stage.close().catch(() => {});
+          let now = null;
+          for (let i = 0; i < 6 && now?.scene?.sceneId !== sceneId; i++) {
+            await new Promise((r) => setTimeout(r, 300));
+            const again = createStageTools(svc.ensureDirectorX, id, {});
+            try { now = toolData(await again.callTool('previs_read', {})); } catch { now = null; } finally { await again.close().catch(() => {}); }
+          }
+          if (now?.scene?.sceneId !== sceneId) throw new Error('切换场次失败，请在 3D 里点场次标签切换。');
+        }
+      }
+      return { open: true };
+    } finally { await stage.close().catch(() => {}); }
+  });
+  handle('lab:checkAccept', (id, issueId, accepted = true) => {
+    const p = store().get(id);
+    if (!p.check) throw new Error('还没有检查过。');
+    p.check.accepted = { ...(p.check.accepted || {}) };
+    if (accepted) p.check.accepted[String(issueId)] = true;
+    else delete p.check.accepted[String(issueId)];
+    return store().save(p).check;
+  });
+
   handle('lab:update', (id, patch = {}) => {
     const p = store().get(id);
     if (patch.brief !== undefined) p.brief = String(patch.brief);
@@ -733,6 +842,14 @@ export function registerLab(svc) {
 
   function generate(id, { what, shots } = {}) {
     if (jobs.has(id)) throw new Error('这个实验正在生成，等它结束或先停止。');
+    // A 3D experiment pays for video only after its stage passed the check (or the person accepted
+    // what is left). Pictures, references and the edit are not gated.
+    const gated = store().get(id);
+    if (gated.three && ['clips', 'all'].includes(what || 'all')) {
+      if (!gated.check) throw new Error('先做一次预演检查，再出片。');
+      const left = openBlocks(gated.check);
+      if (left.length) throw new Error(`预演检查还有 ${left.length} 个问题：${left[0].text}。修好或点「这样也行」后再出片。`);
+    }
     const ac = new AbortController();
     jobs.set(id, ac);
     const s = store();
