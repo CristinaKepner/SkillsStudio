@@ -230,17 +230,18 @@ async function makeFootageShots(ctx, list) {
   const todo = list.filter((s) => isFootageShot(p, s) && (!p.assets.clips[s.n]?.file || !p.assets.keyframes[s.n]));
   await pool(todo, 2, async (s) => {
     const f = p.footage.find((x) => x.id === s.source.footage);
-    if (!fs.existsSync(f.path)) throw new Error(`找不到素材文件：${f.path}`);
+    const source = store.footagePath(f);
+    if (!fs.existsSync(source)) throw new Error(`找不到素材文件：${f.path}`);
     const nn = String(s.n).padStart(2, '0');
     ctx.emit({ stage: 'generate', item: `clip:${s.n}`, status: 'running', note: 'cut from footage' });
     if (!p.assets.keyframes[s.n]) {
       const kf = store.rel(p.id, 'keyframes', `${nn}.jpg`);
-      await grabFrame(ctx.ffmpeg, f.path, s.source.start + 0.1, store.abs(kf));
+      await grabFrame(ctx.ffmpeg, source, s.source.start + 0.1, store.abs(kf));
       p.assets.keyframes[s.n] = kf;
     }
     if (!p.assets.clips[s.n]?.file) {
       const rel = store.rel(p.id, 'clips', `${nn}.mp4`);
-      const r = await cutShot(ctx.ffmpeg, f.path, s.source.start, s.source.end - s.source.start, store.abs(rel));
+      const r = await cutShot(ctx.ffmpeg, source, s.source.start, s.source.end - s.source.start, store.abs(rel));
       p.assets.clips[s.n] = { status: 'done', file: rel, from: { footage: f.id, start: r.start, end: r.start + r.dur } };
     }
     ctx.save(p);
@@ -297,15 +298,18 @@ async function makeClips(ctx, list) {
   const { project: p, store, settings } = ctx;
   await pool(list.filter((s) => !p.assets.clips[s.n]?.file && !isFootageShot(p, s)), 4, async (s) => {
     const rel = store.rel(p.id, 'clips', `${String(s.n).padStart(2, '0')}.mp4`);
-    const kf = p.assets.keyframes[s.n];
+    const previous = p.assets.clips[s.n];
+    const taskId = ['running', 'interrupted'].includes(previous?.status) ? previous.task : undefined;
+    const kf = !taskId && p.assets.keyframes[s.n];
     const assets = kf ? [{ role: 'first_frame', url: `data:image/png;base64,${fs.readFileSync(store.abs(kf)).toString('base64')}` }] : undefined;
-    p.assets.clips[s.n] = { status: 'running', prompt: clipPrompt(p.plan, s, p.language) };
+    const clip = { status: 'running', prompt: clipPrompt(p.plan, s, p.language), task: taskId };
+    p.assets.clips[s.n] = clip;
     ctx.save(p);
     ctx.emit({ stage: 'generate', item: `clip:${s.n}`, status: 'running' });
     const gen = (withFrame) => ctx.moss.generateVideo({
-      prompt: p.assets.clips[s.n].prompt, model: settings.get('videoModel'), duration: clipSeconds(s.seconds), resolution: settings.get('videoResolution'), ratio: p.ratio,
+      taskId, prompt: clip.prompt, model: settings.get('videoModel'), duration: clipSeconds(s.seconds), resolution: settings.get('videoResolution'), ratio: p.ratio,
       assets: withFrame ? assets : undefined, generateAudio: true, file: store.abs(rel), signal: ctx.signal,
-      onTask: (id) => { p.assets.clips[s.n].task = id; ctx.save(p); },
+      onTask: (id) => { clip.task = id; ctx.save(p); },
       onStatus: (st) => ctx.emit({ stage: 'generate', item: `clip:${s.n}`, status: 'running', note: st }),
     });
     try {
@@ -315,7 +319,7 @@ async function makeClips(ctx, list) {
       } catch (e) {
         // The video model may refuse a first frame (e.g. a photoreal face). Fall back to text only
         // and say so on the shot, instead of losing it.
-        if (!assets || !/upstream_status":4\d\d|HTTP 400/.test(String(e.message))) throw e;
+        if (clip.task || !assets || !/upstream_status":4\d\d|HTTP 400/.test(String(e.message))) throw e;
         ctx.emit({ stage: 'generate', item: `clip:${s.n}`, status: 'running', note: 'first frame refused, text only' });
         r = await gen(false);
         p.assets.clips[s.n].fallback = 'text_only';
@@ -326,7 +330,8 @@ async function makeClips(ctx, list) {
       try { p.assets.clips[s.n].qa = await reviewClip(ctx, s, store.abs(rel)); } catch (e) { p.assets.clips[s.n].qa = { error: String(e.message).slice(0, 200) }; }
       ctx.emit({ stage: 'generate', item: `clip:${s.n}`, status: 'done', file: rel });
     } catch (e) {
-      p.assets.clips[s.n] = { ...p.assets.clips[s.n], status: 'failed', error: String(e.message).slice(0, 300) };
+      const status = clip.task && !e.videoTerminal ? 'interrupted' : 'failed';
+      p.assets.clips[s.n] = { ...clip, status, error: String(e.message).slice(0, 300) };
       ctx.emit({ stage: 'generate', item: `clip:${s.n}`, status: 'failed', error: e.message });
       throw e;
     } finally {

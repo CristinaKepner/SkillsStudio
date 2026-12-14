@@ -66,7 +66,6 @@ function client() {
 }
 
 // ---------- the local agent connection (see agent-bridge.mjs) ----------
-const labApi = {};
 let bridge = null;
 let bridgeError = '';
 // Unpacked from app.asar when packaged (build.asarUnpack): other programs start it by path.
@@ -94,8 +93,8 @@ async function syncBridge(restart = false) {
   if (!want || bridge) { if (!want) bridgeError = ''; emit({ type: 'agent', status: 'changed' }); return; }
   const latest = () => { const c = bridge?.status().clients || []; return c.length ? c[c.length - 1].name : 'Agent'; };
   const toolList = agentTools({
-    call: async (name, ...args) => { if (!labApi[name]) throw new Error(`no ${name}`); return labApi[name](...args); },
-    catalog: () => libraryCatalog(JSON.parse(fs.readFileSync(path.join(RESOURCES, 'catalog.json'), 'utf8')), RESOURCES, store.skillsRoot()),
+    call: lab.call,
+    catalog: lab.catalog,
     readSkill: (rel) => { const p = libPath(rel); if (!p) throw new Error('bad path'); return fs.readFileSync(p, 'utf8'); },
     confirm: confirmAgent,
     abs: (rel) => path.resolve(settings.get('workspace'), rel),
@@ -563,7 +562,7 @@ function registerIpc() {
     fs.mkdirSync(dest);
     try {
       const ws = settings.get('workspace');
-      const manifest = lab.traces.collect(dest, { sessionsDir: path.join(store.root, 'sessions'), personaFile: path.join(ws, 'agent', 'persona.json'), list: () => labApi['lab:list']?.() || [] });
+      const manifest = lab.traces.collect(dest, { sessionsDir: path.join(store.root, 'sessions'), personaFile: path.join(ws, 'agent', 'persona.json'), list: () => lab.store().list() });
       zipDir(dest, r.filePath);
       return { file: r.filePath, ...manifest };
     } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
@@ -1042,7 +1041,7 @@ app.whenReady().then(() => {
   updater = createUpdater({ settings, defaults, emit, win: () => win, busy: () => jobs.size > 0 || !!scoutRun || !!lab?.busy() });
   registerIpc();
   lab = registerLab({
-    handle: (name, fn) => { labApi[name] = fn; handle(name, fn); }, settings, net, emit, client, tools, dialog, shell, resources: RESOURCES, version: app.getVersion(),
+    handle, settings, net, emit, client, tools, dialog, shell, resources: RESOURCES, version: app.getVersion(),
     win: () => win,
     candStore: () => store,
     mineRoot: () => store.skillsRoot(),

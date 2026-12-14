@@ -5,6 +5,18 @@
   "description": "Find AI-video techniques, reverse-engineer them into template cards, distil them into installable skills with generated previews, and combine videos and skills in a Lab that plans and generates films with dialogue, SFX and music.",
   "main": "src/main/main.mjs",
   "type": "module",
+  "bin": {
+    "skillslab": "src/main/cli.mjs"
+  },
+  "files": [
+    "src/main",
+    "resources/catalog.json",
+    "resources/cast.json",
+    "resources/skills",
+    "resources/motion-skills",
+    "docs/cli.md",
+    "NOTICE.md"
+  ],
   "license": "MIT",
   "scripts": {
     "start": "electron .",

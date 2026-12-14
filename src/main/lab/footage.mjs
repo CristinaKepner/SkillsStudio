@@ -161,8 +161,8 @@ export async function cutShot(ffmpeg, src, start, dur, dst) {
   const s = Math.max(0, Math.min(start, Math.max(0, info.duration - 0.5)));
   const d = Math.max(0.5, Math.min(dur, info.duration - s));
   const args = ['-v', 'error', '-y', '-ss', String(s), '-i', src];
-  if (!info.audio) args.push('-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo');
-  args.push('-t', String(d), '-map', '0:v:0', '-map', info.audio ? '0:a:0' : '1:a:0',
+  // The editor adds silence. A synthetic track here makes it run loudnorm on silence.
+  args.push('-t', String(d), '-map', '0:v:0', '-map', '0:a:0?',
     '-vf', "scale='if(gt(iw,ih),min(1920,iw),-2)':'if(gt(iw,ih),-2,min(1920,ih))',setsar=1,format=yuv420p", '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-ar', '48000', '-shortest', dst);
   await execFileP(ffmpeg, args, { maxBuffer: 1 << 22 });
   return { start: s, dur: d };

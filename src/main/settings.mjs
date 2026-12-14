@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { app, safeStorage } from 'electron';
+import { MEDIA_DEFAULTS } from './onboard.mjs';
 import { DEFAULT_ALLOWED_HOSTS } from './scout/policy.mjs';
 
 const DEFAULTS = {
@@ -37,10 +38,7 @@ const DEFAULTS = {
   ytdlpPath: '',
   // Lab: image / video / sound generation through a MossHub-style gateway.
   mediaBaseURL: '', // e.g. the MossHub gateway's /v1 address
-  imageModel: 'gpt-image-2.5-sunburst',
-  videoModel: 'doubao-seedance-2-5-260628',
-  videoResolution: '1080p',
-  listenModel: 'gemini-3.8-flash', // checks generated sound (dialogue, SFX, BGM) by listening
+  ...MEDIA_DEFAULTS,
   labBudget: 80, // a soft limit shown in the Lab, in the user's currency
   priceImage: 0, // optional unit prices for the Lab's estimates; 0 = show counts only
   priceVideoSecond: 0,

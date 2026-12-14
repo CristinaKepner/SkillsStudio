@@ -33,10 +33,18 @@ export function relaxed(schema) {
   return copy;
 }
 
-export const INSTRUCTIONS = `SkillsLab is a desktop app for planning and making short AI films. You are the director: you plan, the user approves anything that costs money.
-Typical work: lab_list or lab_create → skills_search / skill_read for techniques → lab_write_plan (the whole plan: director, characters, shots) → lab_check (continuity, gaps, cost) → lab_generate (the app asks the user to approve) → lab_status → lab_look to see the result. Use lab_say to leave a short note the user sees in the app.
+export function agentInstructions(headless = false) {
+  const intro = headless
+    ? `You are the director. Write the plan yourself. Paid generation starts immediately without approval or a budget cap. Use lab_check before spending. Local files are relative to the workspace. Use lab_add_footage before writing shots with source. Use lab_generate with what="edit" to cut existing clips without generation fees. Get the MP4 path from lab_status.film. If interrupted, request clips again for the same shots to resume saved video tasks.`
+    : `SkillsLab is a desktop app for planning and making short AI films. You are the director: you plan, the user approves anything that costs money. Use lab_say to leave a short note the user sees in the app.`;
+  return `${intro}
+Typical work: lab_list or lab_create → skills_search / skill_read for techniques → lab_write_plan (the whole plan: director, characters, shots) → lab_check (continuity, gaps, cost) → lab_generate → lab_status → lab_look to see the result.
 For silent code animation, check skillslab_overview.remotion. Planning needs runtime (local Docker image). Rendering also needs authorConfigured (separate animation API credentials). Use skills_search with target="remotion" and lab_add_skill for optional animation skills. Set shots[].executor="remotion" or director.forbidVideoModel=true for all non-footage shots. Use lab_generate with what="clips" and shots=[n] to render selected shots. Never substitute video without permission.
 Write the plan in the user's language. Shots: one main action each, 2–15 s, concrete and visible; keep characters' looks, outfits and props consistent from shot to shot.`;
+}
+
+export const INSTRUCTIONS = agentInstructions();
+const GENERATE = ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'all'];
 
 const SHOT_FIELDS = ['executor', 'act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'story', 'state', 'source'];
 
@@ -46,6 +54,8 @@ const SHOT_FIELDS = ['executor', 'act', 'seconds', 'what', 'shot_size', 'camera'
  */
 export function agentTools(deps) {
   const call = deps.call;
+  const headless = deps.headless === true;
+  const payment = headless ? 'paid, starts immediately without approval' : 'paid; the user approves each run';
   const text = (v) => ({ content: [{ type: 'text', text: typeof v === 'string' ? v : JSON.stringify(v, null, 1) }] });
   const project = (id) => call('lab:get', String(id || ''));
   const brief = (p) => ({ id: p.id, title: p.title || p.plan?.director?.title || '', brief: p.brief, duration: p.duration, ratio: p.ratio, version: p.version, shots: p.plan?.shots?.length || 0, film: p.assets?.final?.file ? 'made' : 'none' });
@@ -74,7 +84,7 @@ export function agentTools(deps) {
       run: async () => {
         const list = (await call('lab:list')) || [];
         const remotion = await call('lab:motionStatus');
-        return text({ app: `SkillsLab ${deps.version}`, remotion, generation: deps.canGenerate() ? 'available (paid; the user approves each run)' : 'not set up: planning, editing plans and cutting the user\'s own footage still work', experiments: list.length, recent: list.slice(0, 5).map(entry), how: INSTRUCTIONS });
+        return text({ app: `SkillsLab ${deps.version}`, remotion, generation: deps.canGenerate() ? `available (${payment})` : 'not set up: planning, editing plans and cutting the user\'s own footage still work', experiments: list.length, recent: list.slice(0, 5).map(entry), how: agentInstructions(headless), ...deps.environment });
       },
     },
     {
@@ -85,7 +95,7 @@ export function agentTools(deps) {
     },
     {
       name: 'lab_open', title: 'Read an experiment',
-      description: 'Everything about one experiment: brief, recipe, the plan (director, characters, every shot with its fields), what has been generated, the user\'s own footage, continuity issues and station tips. Also shows it in the app window.',
+      description: 'Everything about one experiment: brief, recipe, the plan (director, characters, every shot with its fields), what has been generated, the user\'s own footage, continuity issues and station tips.',
       inputSchema: obj({ id: str('Experiment id from lab_list') }, ['id']),
       run: async ({ id }) => {
         const p = await project(id);
@@ -110,6 +120,7 @@ export function agentTools(deps) {
       description: 'Replace the experiment\'s plan with yours: director (title, logline, acts, style_anchor, characters with fixed identity and wardrobe, settings, music) and shots. Shot numbers, lengths and the user\'s footage ranges are normalised. Generated pictures from the old plan are dropped.',
       inputSchema: obj({ id: str('Experiment id'), plan: relaxed(PLAN_SCHEMA) }, ['id', 'plan']),
       run: async ({ id, plan }) => {
+        if (headless && await call('lab:running', String(id))) throw new Error('Wait for generation to finish before replacing the plan.');
         const p = await call('lab:applyPlan', String(id), plan);
         await call('lab:say', p.id, { text: `${deps.client()} 写好了规划：《${p.plan.director.title || p.title || ''}》，${p.plan.shots.length} 镜。`, via: deps.client() });
         const cont = await call('lab:continuity', p.id).catch(() => []);
@@ -124,7 +135,9 @@ export function agentTools(deps) {
         const clean = Object.fromEntries(Object.entries(fields || {}).filter(([k]) => SHOT_FIELDS.includes(k)));
         if (!Object.keys(clean).length) throw new Error(`No known fields. Use: ${SHOT_FIELDS.join(', ')}`);
         const p = await call('lab:update', String(id), { shot: { n: Number(n), fields: clean } });
-        return text(p.plan.shots.find((s) => s.n === Number(n)));
+        const shot = p.plan?.shots.find(s => s.n === Number(n));
+        if (!shot) throw new Error(`Unknown shot: ${n}`);
+        return text(shot);
       },
     },
     {
@@ -168,12 +181,20 @@ export function agentTools(deps) {
     },
     {
       name: 'lab_generate', title: 'Make pictures, clips, music or the cut',
-      description: 'Start generation: characters (reference sheets), keyframes, clips (including Remotion), bgm, edit (the cut only, free) or all. For a Remotion shot use clips with shots=[n], no keyframe needed. The app asks first. Check lab_status for results.',
-      inputSchema: obj({ id: str('Experiment id'), what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'all'] }, shots: { type: 'array', items: { type: 'integer' }, description: 'Only these shots (optional)' } }, ['id', 'what']),
+      description: `Start generation: characters (reference sheets), keyframes, clips (including Remotion), bgm, edit (the cut only, free) or all. For a Remotion shot use clips with shots=[n], no keyframe needed. ${headless ? 'Paid requests start immediately.' : 'The app asks first.'} Check lab_status for results.`,
+      inputSchema: obj({ id: str('Experiment id'), what: { type: 'string', enum: GENERATE }, shots: { type: 'array', items: { type: 'integer' }, description: 'Only these shots (optional)' } }, ['id', 'what']),
       run: async ({ id, what, shots }) => {
         const p = await project(id);
+        if (!p.plan) throw new Error('Write a plan with lab_write_plan first.');
+        if (!GENERATE.includes(what)) throw new Error(`Specify what: ${GENERATE.join(', ')}`);
+        if (shots !== undefined) {
+          const known = new Set(p.plan.shots.map(s => s.n));
+          if (!Array.isArray(shots) || !shots.length || shots.some(n => !known.has(n))) throw new Error('Pass a nonempty list of known shot numbers or omit shots.');
+        }
+        if (headless && what === 'edit' && !deps.ffmpeg()) throw new Error('Install FFmpeg or set SKILLSLAB_FFMPEG.');
         const est = await call('lab:estimate', p.id, { what, shots });
-        if (est.images || est.videoSeconds || est.motionShots || what !== 'edit') {
+        if (headless && (est.images || est.videoSeconds) && !deps.canGenerate()) throw new Error('Set SKILLSLAB_API_KEY and SKILLSLAB_BASE_URL for media generation.');
+        if (!headless && (est.images || est.videoSeconds || est.motionShots || what !== 'edit')) {
           const parts = [
             est.images ? `${est.images} 张图` : '',
             est.videoSeconds ? `${est.videoSeconds} 秒视频` : '',
@@ -184,7 +205,7 @@ export function agentTools(deps) {
           if (!ok) return text('The user declined. Ask what they would like changed.');
         }
         await call('lab:generate', p.id, { what, shots });
-        return text({ started: what, estimate: est, next: 'Call lab_status in a minute or two.' });
+        return text({ started: what, estimate: est, next: 'Poll lab_status until running is false.' });
       },
     },
     {
@@ -196,10 +217,20 @@ export function agentTools(deps) {
         const running = await call('lab:running', p.id);
         const shots = (p.plan?.shots || []).map((s) => {
           const c = p.assets.clips[s.n];
-          return { n: s.n, executor: route(p, s), keyframe: !!p.assets.keyframes[s.n], clip: clipState(c), qa: c?.qa?.score ?? null, issues: c?.qa?.issues || [] };
+          const keyframeFile = p.assets.keyframes[s.n];
+          return {
+            n: s.n, executor: route(p, s), keyframe: !!keyframeFile, clip: clipState(c),
+            qa: c?.qa?.score ?? null, issues: c?.qa?.issues || [],
+            ...(headless ? { task: c?.task, error: c?.error, keyframeFile, clipFile: c?.file } : {}),
+          };
         });
         const notes = (p.chat || []).filter((m) => m.kind === 'job').slice(-3).map((m) => m.text);
-        return text({ running, shots, bgm: !!p.assets.bgm?.file, film: p.assets.final?.file ? deps.abs(p.assets.final.file) : null, last: notes });
+        const { characters, settings, final, bgm } = p.assets;
+        const details = headless ? {
+          interrupted: !running && (p.stages.generate === 'running' || shots.some(s => s.clip === 'interrupted')),
+          references: { characters, settings }, missing: final?.missing,
+        } : {};
+        return text({ running, shots, ...details, bgm: !!bgm?.file, film: final?.file ? deps.abs(final.file) : null, last: notes });
       },
     },
     {
@@ -227,11 +258,63 @@ export function agentTools(deps) {
         return { content: [await picture(deps.abs(rel)), { type: 'text', text: `Shot ${n}: ${shot.what}` }] };
       },
     },
+    ...(headless ? localTools(deps) : []),
     {
       name: 'lab_say', title: 'Leave a note for the user',
       description: 'A short message that appears in the experiment\'s director chat in the app, marked as coming from you.',
       inputSchema: obj({ id: str('Experiment id'), text: str('The message') }, ['id', 'text']),
-      run: async ({ id, text: t }) => { await call('lab:say', String(id), { text: t, via: deps.client() }); return text('shown in the app'); },
+      run: async ({ id, text: t }) => { await call('lab:say', String(id), { text: t, via: deps.client() }); return text(headless ? 'saved to project' : 'shown in the app'); },
+    },
+  ];
+}
+
+function localTools({ call, addFootage, localFile, canGenerate }) {
+  const id = str('Experiment id');
+  return [
+    {
+      name: 'lab_stop', title: 'Stop the current job',
+      description: 'Stop local generation for a project. A submitted provider task may still finish and incur charges.',
+      inputSchema: obj({ id }, ['id']),
+      run: async ({ id }) => ({ requested: await call('lab:stop', String(id)) }),
+    },
+    {
+      name: 'lab_models', title: 'List media models', description: 'List the models accessible with the configured media key.',
+      inputSchema: obj({}),
+      run: () => {
+        if (!canGenerate()) throw new Error('Set SKILLSLAB_API_KEY and SKILLSLAB_BASE_URL for media generation.');
+        return call('media:models');
+      },
+    },
+    {
+      name: 'lab_add_footage', title: 'Use a local video',
+      description: 'Probe a workspace video and return its ID for shots[].source = {footage,start,end} in seconds. Keep the source in the workspace.',
+      inputSchema: obj({ id, file: str('Workspace-relative video path') }, ['id', 'file']),
+      run: ({ id, file }) => addFootage(String(id), file),
+    },
+    {
+      name: 'lab_assets', title: 'List library assets', description: 'List saved characters, settings and props with reference files.',
+      inputSchema: obj({}), run: () => call('assets:list'),
+    },
+    {
+      name: 'lab_cast', title: 'Cast a character from the library',
+      description: 'After writing a plan, assign a library character to a character ID. Pass a workspace image instead to save the planned character and use that image as the main reference.',
+      inputSchema: obj({ id, character: str('Character ID in the plan'), asset: str('Character asset ID from lab_assets'), file: str('Workspace-relative image instead of asset') }, ['id', 'character']),
+      run: async ({ id, character, asset, file }) => {
+        const p = await call('lab:get', String(id));
+        if (!p.plan?.director.characters.some(x => x.id === character) || !/^[a-z0-9_-]+$/i.test(character)) throw new Error('Use an existing character ID with letters, digits, _ or -.');
+        if (!!asset === !!file) throw new Error('Pass either asset or file.');
+        if (await call('lab:running', p.id)) throw new Error('Wait for generation to finish before changing the cast.');
+        if (file) {
+          const src = localFile(file);
+          if (!/\.(png|jpe?g|webp)$/i.test(src)) throw new Error('Use a PNG, JPEG or WebP reference.');
+          const saved = await call('lab:castToAsset', p.id, { character });
+          asset = saved.id;
+          const updated = await call('assets:addRef', asset, { paths: [src] });
+          await call('assets:setMain', asset, updated.refs.at(-1).file);
+        }
+        const cast = await call('lab:castFromAsset', p.id, { character, asset });
+        return { character, asset, reference: cast.assets.characters[character] };
+      },
     },
   ];
 }

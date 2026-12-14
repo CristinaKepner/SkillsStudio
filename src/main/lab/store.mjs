@@ -28,6 +28,10 @@ export class LabStore {
     return p;
   }
 
+  footagePath(file) {
+    return path.isAbsolute(file.path) ? file.path : this.abs(file.path);
+  }
+
   list() {
     const out = [];
     for (const id of fs.readdirSync(this.root)) {

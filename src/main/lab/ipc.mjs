@@ -28,7 +28,16 @@ const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题�
  * svc: {handle, settings, net, emit, client(), tools(), resources, candStore(), dialog, shell, win(), mineRoot()}
  */
 export function registerLab(svc) {
-  const { handle, settings } = svc;
+  const { settings } = svc;
+  const handlers = new Map();
+  const handle = (name, fn) => {
+    handlers.set(name, fn);
+    svc.handle?.(name, fn);
+  };
+  const call = async (name, ...args) => {
+    if (!handlers.has(name)) throw new Error(`Unknown Lab operation: ${name}`);
+    return handlers.get(name)(...args);
+  };
   let lab = null;
   let labWs = null;
   const store = () => {
@@ -205,7 +214,10 @@ export function registerLab(svc) {
     const ALIAS = { description: 'what', picture: 'what', action: 'what', 画面: 'what', light: 'lighting', sound: 'sfx', duration: 'seconds' };
     fields = Object.fromEntries(Object.entries(fields || {}).map(([k, v]) => [ALIAS[k] || k, v]));
     for (const [k, v] of Object.entries(fields || {})) if (allowed.includes(k)) sh[k] = k === 'seconds' ? Math.max(1, Math.min(15, Number(v) || sh.seconds)) : v;
-    if (fields.source !== undefined) Object.assign(sh, clampSource(sh, p.footage));
+    if (fields.source !== undefined) {
+      if (sh.source?.footage && !isFootageShot(p, sh)) throw Error(`Unknown footage: ${sh.source.footage}`);
+      Object.assign(sh, clampSource(sh, p.footage));
+    }
     if (motion !== undefined) {
       if (fields.executor !== undefined) sh.executor = fields.executor;
       const target = checkExecutor(p, sh, motion);
@@ -247,7 +259,7 @@ export function registerLab(svc) {
     if (patch.duration !== undefined) p.duration = Math.max(5, Math.min(600, Number(patch.duration) || p.duration));
     if (patch.ratio && ['16:9', '9:16', '1:1'].includes(patch.ratio)) p.ratio = patch.ratio;
     if (patch.note !== undefined) p.note = String(patch.note);
-    if (patch.shot) setShot(p, Number(patch.shot.n), fields, motion);
+    if (patch.shot && setShot(p, Number(patch.shot.n), fields, motion)) p.assets.final = null;
     if (patch.director && p.plan) Object.assign(p.plan.director, patch.director);
     if (patch.editPrefs) p.editPrefs = { ...(p.editPrefs || {}), ...Object.fromEntries(Object.entries(patch.editPrefs).filter(([k]) => ['beats', 'exposure', 'trimHead', 'levels'].includes(k)).map(([k, v]) => [k, !!v])) };
     return store().save(p);
@@ -267,6 +279,9 @@ export function registerLab(svc) {
       : { properties: ['openFile', 'multiSelections'], filters: [{ name: 'Video', extensions: ['mp4', 'mov', 'm4v', 'webm', 'mkv', 'avi', 'mts', 'm2ts', '3gp'] }] });
     if (r.canceled || !r.filePaths?.length) return [];
     const files = (folder ? listVideos(r.filePaths[0]) : r.filePaths.filter((f) => VIDEO_EXT.test(f))).slice(0, 300);
+    return probeFootage(files);
+  }
+  async function probeFootage(files) {
     const f = await ff();
     const out = [];
     for (const file of files) {
@@ -291,11 +306,21 @@ export function registerLab(svc) {
   }
   handle('lab:pickFootage', (opts) => pickFootage(opts));
   handle('lab:addFootage', async (id, opts = {}) => {
-    const items = await pickFootage(opts);
+    return addFootage(id, await pickFootage(opts));
+  });
+  function addFootage(id, items) {
     const p = store().get(id);
     if (items.length) p.footage = footageEntries(p.footage || [], items);
     return store().save(p);
-  });
+  }
+  // Only the CLI can supply a path directly. Renderer IPC still requires a native file picker.
+  async function importFootage(id, file) {
+    const [item] = await probeFootage([file]);
+    if (!item) throw new Error('Cannot read this video. Check the file and FFmpeg.');
+    const rel = path.relative(store().workspace, file).split(path.sep).join('/');
+    const p = addFootage(id, [{ ...item, path: rel }]);
+    return p.footage.find(f => f.path === rel);
+  }
   handle('lab:removeFootage', (id, fid) => {
     const p = store().get(id);
     p.footage = (p.footage || []).filter((f) => f.id !== fid);
@@ -320,7 +345,7 @@ export function registerLab(svc) {
           ev(id, { stage: 'footage', item: it.id, status: 'running', name: it.name });
           try {
             const dir = s.rel(id, 'footage', it.id);
-            const smp = await sample(f, it.path, it, s.abs(dir));
+            const smp = await sample(f, s.footagePath(it), it, s.abs(dir));
             const frames = smp.frames.map((x) => ({ t: x.t, file: path.join(dir, path.basename(x.file)) }));
             put(it.id, { frames, meanDb: smp.meanDb, status: 'looking' });
             const desc = await describe({ moss: m, models, name: it.name, info: it, frames: smp.frames, wav: smp.wav, meanDb: smp.meanDb });
@@ -501,6 +526,7 @@ export function registerLab(svc) {
       else cs.push({ ...pick, ref: undefined });
       if (ref) { p.assets.characters[cid] = ref; p.locks = { ...(p.locks || {}), characters: { ...(p.locks?.characters || {}), [cid]: true } }; }
       dropShotsWith(p, cid);
+      p.assets.final = null;
     }
     assets().save({ id: a.id, usedIn: [...(a.usedIn || []), p.root || p.id] });
     return store().save(p);
@@ -782,7 +808,10 @@ export function registerLab(svc) {
     const motion = needsMotion && await motionReady();
     const s = store();
     const p = s.get(id);
-    for (const shot of plan.shots) checkExecutor({ footage: p.footage, plan }, shot, motion);
+    for (const shot of plan.shots) {
+      if (shot.source?.footage && !isFootageShot(p, shot)) throw Error(`Unknown footage: ${shot.source.footage}`);
+      checkExecutor({ footage: p.footage, plan }, shot, motion);
+    }
     const director = { acts: [], characters: [], settings: [], setups: [], ...d };
     const next = { director, shots: normalizeShots(plan.shots, p.footage, director.forbidVideoModel, motion) };
     p.plan = next;
@@ -830,7 +859,7 @@ export function registerLab(svc) {
     return r.filePath;
   });
   handle('media:models', async () => moss().availableModels());
-  return { busy: () => jobs.size > 0, traces };
+  return { busy: () => jobs.size > 0, traces, call, catalog, store, importFootage };
 }
 
 /** One line per planning station, for the bot's live trace. */

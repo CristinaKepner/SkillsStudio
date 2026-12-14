@@ -7,6 +7,13 @@ const IMAGE_PREF = ['gpt-image-2.5-sunburst'];
 const VIDEO_PREF = ['doubao-seedance-2-5-260628'];
 const LISTEN_PREF = ['gemini-3.8-flash'];
 
+export const MEDIA_DEFAULTS = {
+  imageModel: IMAGE_PREF[0],
+  videoModel: VIDEO_PREF[0],
+  videoResolution: '1080p',
+  listenModel: LISTEN_PREF[0],
+};
+
 const isImage = (m) => /image|seedream|dall-e|imagen/i.test(m);
 const isVideo = (m) => /seedance|video|kling|veo|wan2|hailuo/i.test(m);
 const isChat = (m) => /claude|gpt-|gemini|deepseek|qwen|glm|kimi/i.test(m) && !isImage(m) && !isVideo(m) && !/embed|tts|whisper|audio-only/i.test(m);

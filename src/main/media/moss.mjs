@@ -196,7 +196,11 @@ export function createMoss(cfg) {
       const d = await call('/videos/' + encodeURIComponent(id), { timeout: 60000, pinned: true, key: taskKeys.get(id) || (await keyFor('doubao-seedance-2-5-260628')) });
       onStatus?.(d.status);
       if (d.status === 'succeeded' || d.result_available) return d;
-      if (['failed', 'cancelled', 'canceled', 'expired'].includes(d.status)) throw new Error(`Video ${d.status}: ${d.failure_code || ''} ${JSON.stringify(d.error || '').slice(0, 200)}`);
+      if (['failed', 'cancelled', 'canceled', 'expired'].includes(d.status)) {
+        const error = new Error(`Video ${d.status}: ${d.failure_code || ''} ${JSON.stringify(d.error || '').slice(0, 200)}`);
+        error.videoTerminal = true;
+        throw error;
+      }
       await sleep(every);
     }
     throw new Error('Video timed out');
@@ -218,7 +222,9 @@ export function createMoss(cfg) {
   }
 
   async function generateVideo(opts) {
-    const id = await submitVideo(opts);
+    // Once the provider issued an ID, reconnecting must not buy the same clip again.
+    const id = opts.taskId || await submitVideo(opts);
+    if (opts.taskId && !taskKeys.has(id)) taskKeys.set(id, await keyFor(opts.model));
     opts.onTask?.(id);
     await pollVideo(id, { signal: opts.signal, onStatus: opts.onStatus });
     await downloadVideo(id, opts.file);

@@ -77,6 +77,10 @@ A personal agent that gets better the more you use the Lab, from your own work o
 - Every few turns and after each film the model tidies the memory: it merges, generalises and drops one-offs. Weight halves after 30 days without a new sighting.
 - You see all of it, can switch learning off, forget one item or everything; what you forget is not learned again. It is stored as plain JSON in your workspace.
 
+## Run the MCP server on Linux
+
+[SkillsLab CLI](docs/cli.md) lets a local agent write a storyboard, generate shots, and export an MP4 without the desktop app. Run `skillslab mcp serve` over stdio. With a media key configured, the CLI runs paid requests without confirmation or a budget limit.
+
 ## Your own agent account
 
 ![Settings: direct with your own agent account](docs/img/agent-en.png)
