@@ -52,6 +52,11 @@ test('the per-turn adapter pins the upstream model and key and round-trips Codex
     calls.push({ body: JSON.parse(raw), auth: req.headers.authorization });
     if (req.url === '/native') return res.writeHead(200).end('data: native-response\n\n');
     if (req.url === '/error') return res.writeHead(401).end('provider echoed app-secret');
+    if (req.url === '/truncated' || !calls.at(-1).body.max_tokens) {
+      return res.writeHead(200).end(JSON.stringify({ choices: [{ finish_reason: 'length', message: { tool_calls: [
+        { id: 'call-2', function: { name: 'exec_command', arguments: '{}' } },
+      ] } }], usage: { completion_tokens: 4096 } }));
+    }
     res.writeHead(200).end(JSON.stringify({ choices: [{ message: { tool_calls: [
       { id: 'call-2', function: { name: 'exec_command', arguments: '{"cmd":"pwd"}' } },
     ] } }] }));
@@ -78,8 +83,12 @@ test('the per-turn adapter pins the upstream model and key and round-trips Codex
   assert.equal(calls[0].auth, 'Bearer app-secret');
   assert.deepEqual(calls[0].body.messages.at(-1), { role: 'tool', tool_call_id: 'call-1', content: 'done' });
   assert.equal(calls[0].body.model, 'active');
+  assert.equal(calls[0].body.max_tokens, 16000);
   assert.equal(await withMotionProvider({ ...config, protocol: 'responses', endpoint: base + '/native' }, run), 'data: native-response\n\n');
   assert.deepEqual(calls[1].body, { ...request, model: 'active' });
   assert.equal(await withMotionProvider({ ...config, protocol: 'responses', endpoint: base + '/error' }, run), 'Animation provider HTTP 401');
-  assert.equal(calls.length, 3);
+  const truncated = await withMotionProvider({ ...config, protocol: 'chat', endpoint: base + '/truncated' }, run);
+  assert.match(truncated, /truncated.*4096/);
+  assert.doesNotMatch(truncated, /response.completed|function_call/);
+  assert.equal(calls.length, 4);
 });
