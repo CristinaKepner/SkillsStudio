@@ -605,6 +605,152 @@
       }
     },
     {
+      "id": "wb-flova-02",
+      "pack": "3d-long-video",
+      "name": "wb-flova-02",
+      "path": "skills/3d-long-video/wb-flova-02",
+      "description": "Flova · 南都驱魔录（第一集） 全片连续白模轨迹与创作文本（全片 260.00s / 6,240 帧 / 26 段无缝拼接 / 121 镜，完整对话 26 轮，提示词 216 条）：全片 100% 转化为 Blender 5.2.2 L2 白模轨迹，支持并排对比、纯白模、完整原片与 26 段代码/分镜逐段跳转。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 南都驱魔录（第一集）（全片白模）",
+      "blurb": "全片 260.00s 连续 L2 白模 · 26 段 6,240 帧 · 121 镜 · 26 轮对话 · 216 提示词：全片 260.00 秒（6,240 帧，26 段无缝拼接，共 121 镜）L2 连续白模轨迹重建：《南都驱魔录（第一集）》。",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-02.jpg",
+        "thumb": "thumbs/wb-flova-02.webp",
+        "video": "previews/wb-flova-02.mp4",
+        "ratio": "16:9",
+        "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 260.0,
+        "whiteboxDuration": 260.0,
+        "coverage": "full",
+        "segmentCount": 26,
+        "shotCount": 121,
+        "fps": 24,
+        "tracks": {
+          "compare": "longform/wb-flova-02/full_compare.mp4",
+          "whitebox": "longform/wb-flova-02/full_L2.mp4",
+          "original": "longform/wb-flova-02/full_original.mp4",
+          "sheet": "longform/wb-flova-02/full_contact_sheet.jpg"
+        },
+        "manifest": "longform/wb-flova-02/longform.json",
+        "fullDialogue": "longform/wb-flova-02/dialogue.md",
+        "fullPrompts": "longform/wb-flova-02/prompts.jsonl",
+        "stats": {
+          "turns": 26,
+          "prompts": 216,
+          "conversationComplete": true,
+          "frames": 6240,
+          "resolution": "1944x1080"
+        },
+        "dialogueTurns": 26,
+        "promptCount": 216
+      }
+    },
+    {
+      "id": "wb-flova-09",
+      "pack": "3d-long-video",
+      "name": "wb-flova-09",
+      "path": "skills/3d-long-video/wb-flova-09",
+      "description": "Flova · 刺秦 全片连续白模轨迹与创作文本（全片 317.04s / 7,609 帧 / 32 段无缝拼接 / 218 镜，完整对话 50 轮，提示词 385 条）：全片 100% 转化为 Blender 5.2.2 L2 白模轨迹，支持并排对比、纯白模、完整原片与 32 段代码/分镜逐段跳转。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 刺秦（全片白模）",
+      "blurb": "全片 317.04s 连续 L2 白模 · 32 段 7,609 帧 · 218 镜 · 50 轮对话 · 385 提示词：全片 317.04 秒（7,609 帧，32 段无缝拼接，共 218 镜）L2 连续白模轨迹重建：《刺秦》。",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-09.jpg",
+        "thumb": "thumbs/wb-flova-09.webp",
+        "video": "previews/wb-flova-09.mp4",
+        "ratio": "16:9",
+        "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 317.04,
+        "whiteboxDuration": 317.04,
+        "coverage": "full",
+        "segmentCount": 32,
+        "shotCount": 218,
+        "fps": 24,
+        "tracks": {
+          "compare": "longform/wb-flova-09/full_compare.mp4",
+          "whitebox": "longform/wb-flova-09/full_L2.mp4",
+          "original": "longform/wb-flova-09/full_original.mp4",
+          "sheet": "longform/wb-flova-09/full_contact_sheet.jpg"
+        },
+        "manifest": "longform/wb-flova-09/longform.json",
+        "fullDialogue": "longform/wb-flova-09/dialogue.md",
+        "fullPrompts": "longform/wb-flova-09/prompts.jsonl",
+        "stats": {
+          "turns": 50,
+          "prompts": 385,
+          "conversationComplete": false,
+          "frames": 7609,
+          "resolution": "1920x1080"
+        },
+        "dialogueTurns": 50,
+        "promptCount": 385
+      }
+    },
+    {
       "id": "wb-flova-01",
       "pack": "3d-long-video",
       "name": "wb-flova-01",
@@ -675,152 +821,6 @@
         },
         "dialogueTurns": 30,
         "promptCount": 13
-      }
-    },
-    {
-      "id": "wb-flova-02",
-      "pack": "3d-long-video",
-      "name": "wb-flova-02",
-      "path": "skills/3d-long-video/wb-flova-02",
-      "description": "Flova · 南都驱魔录（第一集）白模轨迹与创作文本（原片 260.016s，对话 26 轮，提示词 216 条）：写实电影质感的都市奇幻场景。旧楼内水泥方柱成排，窗外透进幽蓝冷光，橙金色火光照亮尘雾。一名黑发青年女子身穿灰绿色长风衣，身边是烟雾般的苍白怪影。暗处另有一名黑甲身影，冰蓝色的弧光格外醒目。",
-      "files": 5,
-      "installable": true,
-      "dataset": "flova-whitebox-l2",
-      "title": "Flova · 南都驱魔录（第一集）白模轨迹与创作文本",
-      "blurb": "Flova 260.016s 长片 · 26 轮对话 · 216 提示词 · 8 镜 L2 白模：写实电影质感的都市奇幻场景。旧楼内水泥方柱成排，窗外透进幽蓝冷光，橙金色火光照亮尘雾。一名黑发青年女子身穿灰绿色长风衣，身边是烟雾般的苍白怪影。暗处另有一名黑甲身影，冰蓝…",
-      "labels": {
-        "use": [
-          "叙事短片",
-          "短剧"
-        ],
-        "craft": [
-          "导演规划",
-          "镜头规划",
-          "运镜",
-          "一致性"
-        ],
-        "look": [
-          "3D",
-          "写实电影"
-        ],
-        "pipe": [
-          "视频参考",
-          "多参考"
-        ],
-        "stage": [
-          "director",
-          "shots",
-          "camera",
-          "generate"
-        ]
-      },
-      "level": "进阶",
-      "preview": {
-        "image": "previews/wb-flova-02.jpg",
-        "thumb": "thumbs/wb-flova-02.webp",
-        "video": "previews/wb-flova-02.mp4",
-        "ratio": "16:9",
-        "generated": true
-      },
-      "longform": {
-        "sourceType": "flova",
-        "fullDuration": 260.02,
-        "whiteboxDuration": 10.0,
-        "coverage": "excerpt",
-        "segmentCount": 1,
-        "shotCount": 8,
-        "fps": 24,
-        "tracks": {
-          "compare": "previews/wb-flova-02.mp4",
-          "whitebox": "longform/wb-flova-02/excerpt_L2.mp4",
-          "original": "longform/wb-flova-02/full_original.mp4",
-          "sheet": "previews/wb-flova-02.jpg"
-        },
-        "manifest": "longform/wb-flova-02/longform.json",
-        "fullDialogue": "longform/wb-flova-02/dialogue.md",
-        "fullPrompts": "longform/wb-flova-02/prompts.jsonl",
-        "stats": {
-          "turns": 26,
-          "prompts": 216,
-          "conversationComplete": true,
-          "frames": 240,
-          "resolution": "1944x1080"
-        },
-        "dialogueTurns": 26,
-        "promptCount": 216
-      }
-    },
-    {
-      "id": "wb-flova-09",
-      "pack": "3d-long-video",
-      "name": "wb-flova-09",
-      "path": "skills/3d-long-video/wb-flova-09",
-      "description": "Flova · 刺秦 白模轨迹与创作文本（原片 317.069s，对话 50 轮，提示词 385 条）：古风奇幻动画，夜色下的竹林深处有一张圆石桌，银白长发的青衣琴师与身披深色肩甲的黑发青年隔桌相对。画面以墨蓝和青灰为主，冷光沿发丝、衣褶和金属饰物勾出细亮的边缘，人物皮肤细腻，林间幽暗。",
-      "files": 5,
-      "installable": true,
-      "dataset": "flova-whitebox-l2",
-      "title": "Flova · 刺秦 白模轨迹与创作文本",
-      "blurb": "Flova 317.069s 长片 · 50 轮对话 · 385 提示词 · 7 镜 L2 白模：古风奇幻动画，夜色下的竹林深处有一张圆石桌，银白长发的青衣琴师与身披深色肩甲的黑发青年隔桌相对。画面以墨蓝和青灰为主，冷光沿发丝、衣褶和金属饰物勾出细亮的边缘，人物皮肤细…",
-      "labels": {
-        "use": [
-          "叙事短片",
-          "短剧"
-        ],
-        "craft": [
-          "导演规划",
-          "镜头规划",
-          "运镜",
-          "一致性"
-        ],
-        "look": [
-          "3D",
-          "写实电影"
-        ],
-        "pipe": [
-          "视频参考",
-          "多参考"
-        ],
-        "stage": [
-          "director",
-          "shots",
-          "camera",
-          "generate"
-        ]
-      },
-      "level": "进阶",
-      "preview": {
-        "image": "previews/wb-flova-09.jpg",
-        "thumb": "thumbs/wb-flova-09.webp",
-        "video": "previews/wb-flova-09.mp4",
-        "ratio": "16:9",
-        "generated": true
-      },
-      "longform": {
-        "sourceType": "flova",
-        "fullDuration": 317.07,
-        "whiteboxDuration": 10.0,
-        "coverage": "excerpt",
-        "segmentCount": 1,
-        "shotCount": 7,
-        "fps": 24,
-        "tracks": {
-          "compare": "previews/wb-flova-09.mp4",
-          "whitebox": "longform/wb-flova-09/excerpt_L2.mp4",
-          "original": "longform/wb-flova-09/full_original.mp4",
-          "sheet": "previews/wb-flova-09.jpg"
-        },
-        "manifest": "longform/wb-flova-09/longform.json",
-        "fullDialogue": "longform/wb-flova-09/dialogue.md",
-        "fullPrompts": "longform/wb-flova-09/prompts.jsonl",
-        "stats": {
-          "turns": 50,
-          "prompts": 385,
-          "conversationComplete": false,
-          "frames": 240,
-          "resolution": "1920x1080"
-        },
-        "dialogueTurns": 50,
-        "promptCount": 385
       }
     },
     {
