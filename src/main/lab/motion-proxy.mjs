@@ -41,12 +41,6 @@ function translate(body, anthropic) {
 }
 
 function reply(res, data, body, anthropic) {
-  // Some gateways replace truncated command arguments with valid but empty JSON.
-  if (anthropic ? data.stop_reason === 'max_tokens' : data.choices?.[0]?.finish_reason === 'length') {
-    const used = anthropic ? data.usage?.output_tokens : data.usage?.completion_tokens;
-    const detail = Number.isInteger(used) ? ` at ${used} output tokens` : '';
-    return res.writeHead(422).end(`Animation provider truncated the response${detail}. Split the scene into smaller edits.`);
-  }
   const message = data.choices?.[0]?.message;
   const blocks = anthropic ? data.content : [
     { type: 'text', text: message?.content },
@@ -77,6 +71,7 @@ export async function withMotionProvider(config, run, signal) {
   const token = randomUUID();
   const stop = new AbortController();
   const requestSignal = signal ? AbortSignal.any([stop.signal, signal]) : stop.signal;
+  let retriedTruncation = false;
   const server = http.createServer(async (req, res) => {
     if (req.method !== 'POST' || req.url !== '/v1/responses' || req.headers.origin || req.headers.authorization !== `Bearer ${token}`) return res.writeHead(403).end();
     try {
@@ -90,16 +85,31 @@ export async function withMotionProvider(config, run, signal) {
       body.model = config.model;
       const native = config.protocol === 'responses';
       const anthropic = config.protocol === 'messages';
-      const upstream = await fetch(config.endpoint, {
-        method: 'POST', redirect: 'error', signal: requestSignal,
-        headers: { 'content-type': 'application/json', ...config.headers },
-        body: JSON.stringify(native ? body : translate(body, anthropic)),
-      });
-      if (!upstream.ok) return res.writeHead(upstream.status).end(`Animation provider HTTP ${upstream.status}`);
-      if (native) {
-        res.writeHead(200, { 'content-type': 'text/event-stream' });
-        await pipeline(Readable.fromWeb(upstream.body), res);
-      } else reply(res, await upstream.json(), body, anthropic);
+      const request = native ? body : translate(body, anthropic);
+      while (!res.destroyed) {
+        const upstream = await fetch(config.endpoint, {
+          method: 'POST', redirect: 'error', signal: requestSignal,
+          headers: { 'content-type': 'application/json', ...config.headers },
+          body: JSON.stringify(request),
+        });
+        if (!upstream.ok) return res.writeHead(upstream.status).end(`Animation provider HTTP ${upstream.status}`);
+        if (native) {
+          res.writeHead(200, { 'content-type': 'text/event-stream' });
+          await pipeline(Readable.fromWeb(upstream.body), res);
+          return;
+        }
+        const data = await upstream.json();
+        const truncated = anthropic ? data.stop_reason === 'max_tokens' : data.choices?.[0]?.finish_reason === 'length';
+        if (!truncated) return reply(res, data, body, anthropic);
+        // Discard the entire partial reply. No command from it has reached Codex.
+        if (retriedTruncation) {
+          const used = anthropic ? data.usage?.output_tokens : data.usage?.completion_tokens;
+          const detail = Number.isInteger(used) ? ` at ${used} output tokens` : '';
+          return res.writeHead(422).end(`Animation provider truncated the response${detail}. Split the scene into smaller edits.`);
+        }
+        retriedTruncation = true;
+        request.messages.push({ role: 'user', content: 'Your previous response was truncated. None of its commands ran. Keep earlier successful edits. Send just the next small edit in one tool call under 2000 characters, then wait for the result.' });
+      }
     } catch {
       if (!res.headersSent) res.writeHead(502);
       res.end('Animation provider request failed. Check the API endpoint and protocol.');

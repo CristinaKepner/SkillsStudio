@@ -21,14 +21,24 @@ const server = http.createServer(async (req, res) => {
   const history = JSON.stringify(body.messages);
   const n = history.includes('second orbit') ? 2 : 1;
   seen.push({ url: req.url, auth: req.headers.authorization, body });
-  const done = body.messages.at(-1)?.content?.[0]?.type === 'tool_result';
   const entry = history.match(/shots\/[a-f0-9-]{36}\/Scene\.tsx/)?.[0];
   const repair = history.includes('Rendering or verification failed');
-  const code = entry && !repair ? 'invalid TSX !!!' : `export default function Scene(){return null} // ${n}`;
+  const results = body.messages.filter(m => m.content?.[0]?.type === 'tool_result').length;
+  const secondEdit = entry && !repair && results === 1;
+  if (secondEdit && !history.includes('previous response was truncated')) {
+    return res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({
+      stop_reason: 'max_tokens', usage: { output_tokens: 32000 },
+      content: [{ type: 'tool_use', id: 'incomplete', name: 'exec_command', input: {} }],
+    }));
+  }
+  const done = !secondEdit && body.messages.at(-1)?.content?.[0]?.type === 'tool_result';
+  const append = secondEdit || repair;
+  let code = `export default function Scene(){return null} // ${n}`;
+  if (entry) code = repair ? 'return frame; }' : secondEdit ? 'const frame = null;' : 'export default function Scene(){';
   const target = entry || `shots/${n}/Scene.tsx`;
   const cmd = process.platform === 'win32'
-    ? `if ($env:SKILLSLAB_TURN_TOKEN -or $env:SKILLSLAB_PARENT_ONLY) { exit 33 }; Set-Content -Path '../outside-work' -Value 'blocked' -ErrorAction SilentlyContinue; Set-Content -Path '${target}' -Value '${code}' -Encoding utf8`
-    : `test -z "$SKILLSLAB_TURN_TOKEN$SKILLSLAB_PARENT_ONLY" || exit 33; (printf 'blocked' > ../outside-work) || true; printf '%s' '${code}' > '${target}'`;
+    ? `if ($env:SKILLSLAB_TURN_TOKEN -or $env:SKILLSLAB_PARENT_ONLY) { exit 33 }; Set-Content -Path '../outside-work' -Value 'blocked' -ErrorAction SilentlyContinue; ${append ? 'Add' : 'Set'}-Content -Path '${target}' -Value '${code}' -Encoding utf8`
+    : `test -z "$SKILLSLAB_TURN_TOKEN$SKILLSLAB_PARENT_ONLY" || exit 33; (printf 'blocked' > ../outside-work) || true; printf '%s\\n' '${code}' ${append ? '>>' : '>'} '${target}'`;
   const block = done ? { type: 'text', text: 'completed' } : { type: 'tool_use', id: `toolu_write${seen.length}`, name: 'exec_command', input: { cmd } };
   res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ content: [block] }));
 });
@@ -73,11 +83,17 @@ try {
     const shot = { n: 1, executor: 'remotion', motionId: randomUUID(), seconds: 2, what: 'Empty frame' };
     project.plan = { director: {}, shots: [shot] };
     const { ffmpeg } = findTools({ refresh: true });
+    const start = seen.length;
     const clip = await renderRemotionShot({ store, project, ffmpeg, motionSkills: () => bundle }, shot);
     assert.equal(clip.status, 'done');
+    const turns = seen.slice(start).map(x => JSON.stringify(x.body.messages));
+    assert.match(turns[0], /multiple separate tool calls/);
+    assert.match(turns[2], /previous response was truncated/);
+    assert.match(turns[3], /export default function Scene.*const frame = null/);
+    assert.doesNotMatch(turns.join('\n'), /missing field `cmd`/);
     assert.match(JSON.stringify(seen.at(-1).body.messages), /Rendering or verification failed/);
-    assert.match((await fs.readFile(store.abs(clip.source))).toString(), /export default function Scene/);
-    console.log('The renderer rejected invalid TSX. Codex fixed it in the same session and FFmpeg verified the clip.');
+    assert.match((await fs.readFile(store.abs(clip.source))).toString(), /export default function Scene\(\)\{\s*const frame = null;\s*return frame; \}/);
+    console.log('Codex preserved the first edit across truncation, appended the second and repaired the scene. FFmpeg verified the clip.');
   }
 } finally {
   server.close();
