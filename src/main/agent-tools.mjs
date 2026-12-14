@@ -9,8 +9,10 @@ import { promisify } from 'node:util';
 import { PLAN_SCHEMA } from './lab/schema.mjs';
 import { pickText } from './lab/roughcut.mjs';
 import { skillTarget } from './lab/motion-skills.mjs';
+import { route } from './lab/produce.mjs';
 
 const execFileP = promisify(execFile);
+const clipState = c => c?.stale ? 'stale' : c?.status || (c?.file ? 'done' : 'none');
 const str = (description) => ({ type: 'string', description });
 const int = (description) => ({ type: 'integer', description });
 const obj = (properties, required = [], description) => ({ type: 'object', properties, required, ...(description ? { description } : {}) });
@@ -91,7 +93,7 @@ export function agentTools(deps) {
         const p = await project(id);
         const [cont, ins] = await Promise.all([call('lab:continuity', p.id).catch(() => []), call('lab:insights', p.id).catch(() => ({}))]);
         deps.show?.(p.id);
-        return text({ summary: deps.digest(p), plan: p.plan, footage: (p.footage || []).map((f) => ({ id: f.id, name: f.name, seconds: f.duration, seen: f.desc?.summary || null, moments: f.desc?.moments || [] })), generated: { keyframes: Object.keys(p.assets.keyframes || {}).map(Number), clips: Object.fromEntries(Object.entries(p.assets.clips || {}).map(([n, c]) => [n, c.status || (c.file ? 'done' : '')])), bgm: !!p.assets.bgm?.file, film: p.assets.final?.file || null }, continuity: cont, tips: ins });
+        return text({ summary: deps.digest(p), plan: p.plan, footage: (p.footage || []).map((f) => ({ id: f.id, name: f.name, seconds: f.duration, seen: f.desc?.summary || null, moments: f.desc?.moments || [] })), generated: { keyframes: Object.keys(p.assets.keyframes || {}).map(Number), clips: Object.fromEntries(Object.entries(p.assets.clips || {}).map(([n, c]) => [n, clipState(c)])), bgm: !!p.assets.bgm?.file, film: p.assets.final?.file || null }, continuity: cont, tips: ins });
       },
     },
     {
@@ -168,14 +170,18 @@ export function agentTools(deps) {
     },
     {
       name: 'lab_generate', title: 'Make pictures, clips, music or the cut',
-      description: 'Start generation: characters (reference sheets), keyframes, clips, bgm, edit (the cut only, free) or all. Costs money except edit: the app shows the user the estimate and asks first. Returns at once; follow with lab_status.',
+      description: 'Start generation: characters (reference sheets), keyframes, clips (including Remotion), bgm, edit (the cut only, free) or all. For a Remotion shot use clips with shots=[n], no keyframe needed. The app asks first. Check lab_status for results.',
       inputSchema: obj({ id: str('Experiment id'), what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'all'] }, shots: { type: 'array', items: { type: 'integer' }, description: 'Only these shots (optional)' } }, ['id', 'what']),
       run: async ({ id, what, shots }) => {
         const p = await project(id);
         const est = await call('lab:estimate', p.id, { what, shots });
-        const paid = (est.images || 0) + (est.videoSeconds || 0) > 0;
-        if (paid || what !== 'edit') {
-          const parts = [est.images ? `${est.images} 张图` : '', est.videoSeconds ? `${est.videoSeconds} 秒视频` : '', est.cost != null ? `约 ${est.cost}` : ''].filter(Boolean).join(' · ') || '不需要新生成';
+        if (est.images || est.videoSeconds || est.motionShots || what !== 'edit') {
+          const parts = [
+            est.images ? `${est.images} 张图` : '',
+            est.videoSeconds ? `${est.videoSeconds} 秒视频` : '',
+            est.cost != null && (est.images || est.videoSeconds) ? `约 ${est.cost}` : '',
+            est.motionShots ? `${est.motionShots} 个 Remotion 动画镜头（动画 Agent 的 API 费用另计）` : '',
+          ].filter(Boolean).join(' · ') || '不需要新生成';
           const ok = await deps.confirm({ message: `${deps.client()} 想在「${p.title || p.brief.slice(0, 20)}」里生成：${what}${shots?.length ? `（第 ${shots.join('、')} 镜）` : ''}`, detail: `预计：${parts}。允许吗？` });
           if (!ok) return text('The user declined. Ask what they would like changed.');
         }
@@ -185,12 +191,15 @@ export function agentTools(deps) {
     },
     {
       name: 'lab_status', title: 'Progress and results',
-      description: 'Whether a generation job is running, what each shot has (keyframe, clip, QA score), and the film file when made.',
+      description: 'Whether a job is running, each shot’s executor (video, footage or remotion), keyframe, clip status, QA score and the film file. A stale clip needs a new render.',
       inputSchema: obj({ id: str('Experiment id') }, ['id']),
       run: async ({ id }) => {
         const p = await project(id);
         const running = await call('lab:running', p.id);
-        const shots = (p.plan?.shots || []).map((s) => { const c = p.assets.clips[s.n]; return { n: s.n, keyframe: !!p.assets.keyframes[s.n], clip: c?.status || (c?.file ? 'done' : 'none'), qa: c?.qa?.score ?? null, issues: c?.qa?.issues || [] }; });
+        const shots = (p.plan?.shots || []).map((s) => {
+          const c = p.assets.clips[s.n];
+          return { n: s.n, executor: route(p, s), keyframe: !!p.assets.keyframes[s.n], clip: clipState(c), qa: c?.qa?.score ?? null, issues: c?.qa?.issues || [] };
+        });
         const notes = (p.chat || []).filter((m) => m.kind === 'job').slice(-3).map((m) => m.text);
         return text({ running, shots, bgm: !!p.assets.bgm?.file, film: p.assets.final?.file ? deps.abs(p.assets.final.file) : null, last: notes });
       },
