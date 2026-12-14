@@ -117,8 +117,18 @@ async function ask(client, model, system, user, schema, { signal, onProgress } =
   }
 }
 
+export function setExecutor(shot, executor) {
+  shot.executor = executor;
+  if (executor === 'remotion') shot.motionId ||= randomUUID();
+  else delete shot.motionId;
+}
+
 export function normalizeShots(shots, footage, forbidVideoModel, motion = false) {
-  return (shots || []).map((s, i) => clampSource({ ...s, ...(motion && (forbidVideoModel || s.executor === 'remotion') ? { executor: 'remotion', motionId: randomUUID() } : { executor: 'video' }), n: i + 1, seconds: Math.max(2, Math.min(15, Number(s.seconds) || 5)), characters: s.characters || [], skills: s.skills || [], transition: s.transition || 'cut' }, footage));
+  return (shots || []).map(({ motionId, ...s }, i) => {
+    const shot = clampSource({ ...s, n: i + 1, seconds: Math.max(2, Math.min(15, Number(s.seconds) || 5)), characters: s.characters || [], skills: s.skills || [], transition: s.transition || 'cut' }, footage);
+    setExecutor(shot, motion && !shot.source.footage && (forbidVideoModel || s.executor === 'remotion') ? 'remotion' : 'video');
+    return shot;
+  });
 }
 
 export async function planAll({ client, model, project, catalog, resources, persona, motion = false, signal, onProgress }) {

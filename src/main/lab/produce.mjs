@@ -96,8 +96,7 @@ export function bgmPrompt(plan, seconds, part, parts) {
   ].join(' ');
 }
 
-/** What a generation request would make, for the confirmation line. */
-function route(project, shot) {
+export function route(project, shot) {
   if (isFootageShot(project, shot)) return 'footage';
   return project.plan.director?.forbidVideoModel || shot.executor === 'remotion' ? 'remotion' : 'video';
 }

@@ -3,9 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
 import { LabStore } from './store.mjs';
-import { planAll, replanStage, staleAfter, normalizeShots } from './plan.mjs';
+import { planAll, replanStage, staleAfter, normalizeShots, setExecutor } from './plan.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
-import { produce, estimate } from './produce.mjs';
+import { produce, estimate, route } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
 import { createMoss } from '../media/moss.mjs';
 import { Persona } from './persona.mjs';
@@ -184,7 +184,14 @@ export function registerLab(svc) {
     return ok;
   }
 
-  function setShot(p, n, fields) {
+  function checkExecutor(p, shot, motion) {
+    if (shot.executor !== undefined && !['video', 'remotion'].includes(shot.executor)) throw Error('Use executor "video" or "remotion".');
+    const target = route(p, shot);
+    if (target === 'remotion' && !motion) throw Error('Remotion is unavailable. Start Docker with the skillsstudio-motion:1 image. The plan was not changed.');
+    return target;
+  }
+
+  function setShot(p, n, fields, motion) {
     const sh = p.plan?.shots.find((x) => x.n === n);
     if (!sh) return false;
     const allowed = ['act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'skills', 'story', 'state', 'source'];
@@ -192,11 +199,16 @@ export function registerLab(svc) {
     const ALIAS = { description: 'what', picture: 'what', action: 'what', 画面: 'what', light: 'lighting', sound: 'sfx', duration: 'seconds' };
     fields = Object.fromEntries(Object.entries(fields || {}).map(([k, v]) => [ALIAS[k] || k, v]));
     for (const [k, v] of Object.entries(fields || {})) if (allowed.includes(k)) sh[k] = k === 'seconds' ? Math.max(1, Math.min(15, Number(v) || sh.seconds)) : v;
-    if (fields?.source) Object.assign(sh, clampSource(sh, p.footage));
+    if (fields.source !== undefined) Object.assign(sh, clampSource(sh, p.footage));
+    if (motion !== undefined) {
+      if (fields.executor !== undefined) sh.executor = fields.executor;
+      const target = checkExecutor(p, sh, motion);
+      setExecutor(sh, target === 'remotion' ? 'remotion' : 'video');
+    }
     // Anything visual or audible changed: this shot's media must be remade.
-    if (Object.keys(fields || {}).some((k) => ['what', 'shot_size', 'camera', 'lighting', 'characters', 'setting', 'state', 'source'].includes(k))) delete p.assets.keyframes[n];
-    if (Object.keys(fields || {}).some((k) => k !== 'music_cue' && k !== 'transition')) {
-      if (p.assets.clips[n]?.kind === 'remotion' && !sh.source?.footage) p.assets.clips[n].stale = true;
+    if (Object.keys(fields).some((k) => ['executor', 'what', 'shot_size', 'camera', 'lighting', 'characters', 'setting', 'state', 'source'].includes(k))) delete p.assets.keyframes[n];
+    if (Object.keys(fields).some((k) => k !== 'music_cue' && k !== 'transition')) {
+      if (p.assets.clips[n]?.kind === 'remotion' && route(p, sh) === 'remotion') p.assets.clips[n].stale = true;
       else delete p.assets.clips[n];
     }
     return true;
@@ -221,13 +233,15 @@ export function registerLab(svc) {
     learn('experiment', { project: p.id });
     return store().save(p);
   });
-  handle('lab:update', (id, patch = {}) => {
+  handle('lab:update', async (id, patch = {}) => {
+    const fields = patch.shot?.fields;
+    const motion = fields?.executor !== undefined || fields?.source !== undefined ? await motionReady() : undefined;
     const p = store().get(id);
     if (patch.brief !== undefined) p.brief = String(patch.brief);
     if (patch.duration !== undefined) p.duration = Math.max(5, Math.min(600, Number(patch.duration) || p.duration));
     if (patch.ratio && ['16:9', '9:16', '1:1'].includes(patch.ratio)) p.ratio = patch.ratio;
     if (patch.note !== undefined) p.note = String(patch.note);
-    if (patch.shot) setShot(p, Number(patch.shot.n), patch.shot.fields);
+    if (patch.shot) setShot(p, Number(patch.shot.n), fields, motion);
     if (patch.director && p.plan) Object.assign(p.plan.director, patch.director);
     if (patch.editPrefs) p.editPrefs = { ...(p.editPrefs || {}), ...Object.fromEntries(Object.entries(patch.editPrefs).filter(([k]) => ['beats', 'exposure', 'trimHead', 'levels'].includes(k)).map(([k, v]) => [k, !!v])) };
     return store().save(p);
@@ -753,14 +767,18 @@ export function registerLab(svc) {
   handle('lab:remove', (id) => { store().remove(id); return true; });
   // An outside agent (the user's own Claude or ChatGPT, through the local agent connection) writes
   // the whole plan itself instead of calling the app's planner.
-  handle('lab:applyPlan', (id, plan) => {
-    const s = store();
-    const p = s.get(id);
+  handle('lab:applyPlan', async (id, plan) => {
     const d = plan?.director;
     if (!d || typeof d !== 'object' || !Array.isArray(plan.shots) || !plan.shots.length) throw new Error('A plan needs a director object and at least one shot.');
     if (plan.shots.some((x) => !String(x?.what || '').trim())) throw new Error('Every shot needs "what".');
+    if (d.forbidVideoModel !== undefined && typeof d.forbidVideoModel !== 'boolean') throw Error('forbidVideoModel must be a boolean.');
+    const needsMotion = d.forbidVideoModel || plan.shots.some(x => x.executor === 'remotion');
+    const motion = needsMotion && await motionReady();
+    const s = store();
+    const p = s.get(id);
+    for (const shot of plan.shots) checkExecutor({ footage: p.footage, plan }, shot, motion);
     const director = { acts: [], characters: [], settings: [], setups: [], ...d };
-    const next = { director, shots: normalizeShots(plan.shots, p.footage, director.forbidVideoModel, false) };
+    const next = { director, shots: normalizeShots(plan.shots, p.footage, director.forbidVideoModel, motion) };
     p.plan = next;
     p.title = director.title || p.title;
     for (const st of PLAN_STAGES) p.stages[st] = 'done';
