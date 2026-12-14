@@ -36,7 +36,7 @@ Typical work: lab_list or lab_create → skills_search / skill_read for techniqu
 Experiments made from the user's own footage (mode "cut") are edited, not planned: cut_read gives the transcript by sentence id and the pictures by id; cut_write sets the order (and pictures over talk) and cuts, free and local.
 Write the plan in the user's language. Shots: one main action each, 2–15 s, concrete and visible; keep characters' looks, outfits and props consistent from shot to shot.`;
 
-const SHOT_FIELDS = ['act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'story', 'state', 'source'];
+const SHOT_FIELDS = ['executor', 'act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'story', 'state', 'source'];
 
 /**
  * deps: { call(name, ...args), catalog(), readSkill(path) → text, confirm({ message, detail }) → bool,
@@ -116,7 +116,7 @@ export function agentTools(deps) {
     {
       name: 'lab_update_shot', title: 'Change one shot',
       description: `Change fields of one shot: ${SHOT_FIELDS.join(', ')}. Its keyframe and clip are made again next time.`,
-      inputSchema: obj({ id: str('Experiment id'), n: int('Shot number'), fields: { type: 'object', description: 'Fields to set', additionalProperties: true } }, ['id', 'n', 'fields']),
+      inputSchema: obj({ id: str('Experiment id'), n: int('Shot number'), fields: { type: 'object', description: 'Fields to set', properties: { executor: PLAN_SCHEMA.properties.shots.items.properties.executor }, additionalProperties: true } }, ['id', 'n', 'fields']),
       run: async ({ id, n, fields }) => {
         const clean = Object.fromEntries(Object.entries(fields || {}).filter(([k]) => SHOT_FIELDS.includes(k)));
         if (!Object.keys(clean).length) throw new Error(`No known fields. Use: ${SHOT_FIELDS.join(', ')}`);

@@ -142,6 +142,65 @@ test('agent tools: write a plan, check it, and never generate without the user s
   assert.equal(r.properties.director.required, undefined);
 });
 
+async function motionClient(t) {
+  const { registerLab } = await import('../src/main/lab/ipc.mjs');
+  const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'bridge-motion-'));
+  const oldMotion = process.env.SKILLSSTUDIO_MOTION;
+  t.after(() => {
+    if (oldMotion === undefined) delete process.env.SKILLSSTUDIO_MOTION;
+    else process.env.SKILLSSTUDIO_MOTION = oldMotion;
+    fs.rmSync(ws, { recursive: true, force: true });
+  });
+  process.env.SKILLSSTUDIO_MOTION = '1';
+  const H = {};
+  registerLab({
+    handle: (name, fn) => { H[name] = fn; }, resources: ws, emit() {}, client: () => null,
+    settings: { get: k => k === 'workspace' ? ws : undefined, mediaKeys: () => [] }, tools: () => ({ ffmpeg: null }),
+  });
+  const tools = agentTools({ call: async (name, ...args) => H[name](...args), client: () => 'Test', digest: () => '' });
+  const bridge = await startAgentBridge({ port: 0, token: TOKEN, tools, info: { name: 'skillslab', version: 'test' } });
+  t.after(() => bridge.close());
+  async function call(name, args = {}) {
+    const { body } = await rpc(bridge.port, { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } });
+    const first = body.result.content[0];
+    if (body.result.isError) throw Error(first.text);
+    if (first.type === 'image') return first;
+    try { return JSON.parse(first.text); } catch { return first.text; }
+  }
+  return call;
+}
+
+test('MCP director selects Remotion for a shot or a whole plan without silent fallback', async (t) => {
+  const call = await motionClient(t);
+  const { id } = await call('lab_create', { brief: 'Orbit' });
+  const plan = { director: {}, shots: [{ what: 'Orbit', executor: 'remotion', seconds: 2, motionId: 'client-supplied' }, { what: 'Sky', seconds: 4 }] };
+  await call('lab_write_plan', { id, plan });
+  const saved = (await call('lab_open', { id })).plan;
+  assert.deepEqual(saved.shots.map(s => s.executor), ['remotion', 'video']);
+  const { motionId } = saved.shots[0];
+  assert.match(motionId, /^[a-f0-9-]{36}$/);
+  const update = fields => call('lab_update_shot', { id, n: 1, fields });
+  assert.equal((await update({ what: 'Orbit faster' })).motionId, motionId);
+  const video = await update({ executor: 'video' });
+  assert.equal(video.executor, 'video');
+  assert.equal(video.motionId, undefined);
+  const switched = await update({ executor: 'remotion' });
+  assert.match(switched.motionId, /^[a-f0-9-]{36}$/);
+  assert.notEqual(switched.motionId, motionId);
+  await assert.rejects(update({ executor: 'typo' }), /executor/);
+  const forced = { director: { forbidVideoModel: true }, shots: [{ what: 'Diagram', seconds: 3 }] };
+  await call('lab_write_plan', { id, plan: forced });
+  const forcedShot = (await call('lab_open', { id })).plan.shots[0];
+  assert.equal(forcedShot.executor, 'remotion');
+  assert.match(forcedShot.motionId, /^[a-f0-9-]{36}$/);
+  process.env.SKILLSSTUDIO_MOTION = '0';
+  await assert.rejects(call('lab_write_plan', { id, plan: { director: {}, shots: [{ what: 'oops', executor: 'typo' }] } }), /executor/);
+  await assert.rejects(call('lab_write_plan', { id, plan }), /Remotion/);
+  await assert.rejects(call('lab_write_plan', { id, plan: forced }), /Remotion/);
+  await assert.rejects(update({ executor: 'remotion', what: 'Rejected' }), /Remotion/);
+  assert.deepEqual((await call('lab_open', { id })).plan.shots[0], forcedShot);
+});
+
 test('lab:applyPlan normalises a hand-written plan and lab:say leaves a note', async () => {
   const { registerLab } = await import('../src/main/lab/ipc.mjs');
   const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'bridge-lab-'));
