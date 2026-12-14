@@ -91,9 +91,12 @@ export async function renderRemotionShot(ctx, shot) {
   const entry = `shots/${shot.motionId}/Scene.tsx`;
   const spec = { entry, width, height, fps: 24, frames, brief: project.brief, director: project.plan.director, storyboard: project.plan.shots.map(s => ({ n: s.n, what: s.what })), currentShot: shot };
   const prompt = `Create or revise this silent Remotion shot. Write a default-export React component to ${entry}. Use frame-driven animation. Share reusable components in shared/. Edit only the current shot and shared/. The local renderer provides React and Remotion. Use only these libraries and relative imports from the shot or shared/ directories. Do not install packages, use network resources, run generated code or register the composition. Job:\n${JSON.stringify(spec)}`;
+  const edits = `Build the scene in multiple separate tool calls. Send only one small edit per response, then wait for its tool result.
+For a new shot, write a minimal Scene.tsx first. Add the layout, components and animation in subsequent edits. Keep each command or patch under 4000 characters. Never emit the whole implementation in one command or chat message.
+For an existing shot or a repair, inspect the files and patch only what needs changing. Preserve completed edits. Check the assembled files before finishing.`;
   let repair;
   for (let attempt = 0; attempt < 2; attempt++) {
-    await authorTurn(workspace, provider, ctx.motionSkills?.(), repair || prompt, signal);
+    await authorTurn(workspace, provider, ctx.motionSkills?.(), `${edits}\n${repair || prompt}`, signal);
     const rel = store.rel(project.id, 'clips', `motion-${randomUUID()}`);
     const dst = store.abs(rel);
     await fs.mkdir(dst, { recursive: true });
