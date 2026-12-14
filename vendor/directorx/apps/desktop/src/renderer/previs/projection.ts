@@ -282,7 +282,8 @@ export class ProgramProjection {
   revealObjects(ids: readonly string[], now = performance.now()): void {
     if (!ids.length) return;
     if (!this.reveal.size) this.revealTotal = 0;
-    const gap = Math.max(70, Math.min(380, 5200 / ids.length));
+    // About five seconds however big the set: a room's pieces one by one, a town's in a quick sweep.
+    const gap = Math.max(1, Math.min(380, 5200 / ids.length));
     const begin = Math.max(now + 200, ...[...this.reveal.values()].map(start => start + gap));
     ids.forEach((id, index) => this.reveal.set(id, begin + index * gap));
     this.revealTotal += ids.length;

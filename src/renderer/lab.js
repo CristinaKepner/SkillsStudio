@@ -176,7 +176,7 @@
 
   window.renderLab = renderLab;
   // lab3d.js (the 3D ways in) uses these.
-  window.labHost = { icon, tr, renderLab: (S, id) => renderLab(S, id), selectProject, projectState, navigationIntent, sendChat: (...a) => sendChat(...a), build3d: (...a) => build3d(...a), openDirector: (S, id) => openDirector(S, id) };
+  window.labHost = { icon, tr, renderLab: (S, id) => renderLab(S, id), selectProject, projectState, navigationIntent, sendChat: (...a) => sendChat(...a), build3d: (...a) => build3d(...a), buildWorld: (...a) => buildWorld(...a), openDirector: (S, id) => openDirector(S, id) };
   async function renderLab(S, id = selectedId) {
     if (!visible(S, id)) return;
     const version = ++renderVersion;
@@ -1106,6 +1106,11 @@
   /** A replicated case's segment built on the stage without a model call (lab:build3d), shown as a
    *  turn: the person's line, then live steps 导入参考片 → 分析镜头 → 搭白模 → 切过去看. */
   async function build3d(S, id, shown, { segment = 1, batch = false } = {}) {
+    return runBuild(S, id, shown, 'lab:build3d', { segment, batch }, segment);
+  }
+  /** "搭世界": each place imported from the scene library and built in front of the person (lab:buildWorld). */
+  const buildWorld = (S, id, shown) => runBuild(S, id, shown, 'lab:buildWorld', {});
+  async function runBuild(S, id, shown, api, args, segment = null) {
     const L = projectState(id);
     const request = Symbol();
     L.busy.agent = request;
@@ -1116,7 +1121,7 @@
     L.chatOpen = true;
     if (L.project && shown) { L.project.chat.push({ role: 'user', text: shown }); renderLab(S, id).catch(() => {}); }
     let ok = true;
-    try { await S.api['lab:build3d'](id, { shown, segment, batch }); } catch { ok = false; }
+    try { await S.api[api](id, { shown, ...args }); } catch { ok = false; }
     if (L.busy.agent === request) L.busy.agent = false;
     L.buildingSeg = null;
     renderLab(S, id).catch(() => {});
@@ -1163,6 +1168,7 @@
       h('div', { class: 'segrow' }, chips));
   }
   const answer = (S, id, o) => (o.run === 'build3d' ? build3d(S, id, o.label, { segment: o.segment })
+    : o.run === 'buildWorld' ? buildWorld(S, id, o.label)
     : o.run === 'play3d' ? S.guard(async () => { await openDirector(S, id); await S.api['lab:playScene'](id, o.sceneId); })
     : sendChat(S, id, o.label, o.label));
 

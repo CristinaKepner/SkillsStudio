@@ -222,6 +222,7 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
     seen.add(viewportScene.sceneId);
   }
   const [revealAgain, setRevealAgain] = useState(0);
+  const [frameRequest, setFrameRequest] = useState<{ id: number; objectIds: string[] } | null>(null);
   const revealToken = (fresh.current ? 1 : 0) + revealAgain;
   const tutorialScope = useMemo(() => ({ projectId: view.projectId, nodeId: focus.nodeId, sceneId: focus.sceneId }),
     [view.projectId, focus.nodeId, focus.sceneId]);
@@ -1365,6 +1366,11 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
       }
       case "pause": setPlaying(false); break;
       case "reveal": setClean(false); setCameraView(false); setRevealAgain(x => x + 1); break;
+      case "frame": {
+        const ids = control.objectIds ?? scene.objects.map(o => o.id);
+        if (!ids.length || ids.some(id => !scene.objects.some(o => o.id === id))) throw new Error("scene-object-not-found");
+        setClean(false); setCameraView(false); setFrameRequest({ id: Date.now(), objectIds: ids }); break;
+      }
       case "play":
         if (!allowed("motion") || dialogue.recording) throw new Error("playback-unavailable");
         if (!playing && !await togglePlayback("source")) throw new Error("playback-unavailable"); break;
@@ -1954,6 +1960,7 @@ export default function StageEditor({ onOpenDialogue, onOpenDirector }: { onOpen
             enterToken={enterToken}
             topToken={topToken}
             revealToken={revealToken}
+            frameRequest={frameRequest}
             terrainFrameToken={terrainFrameToken}
             viewCommand={viewCommand}
             onShortcut={handleShortcut}

@@ -122,9 +122,9 @@
     await L.renderLab(S);
     // A replicated case is imported, analysed and built on the stage right away (no model call);
     // the Director takes over from the built scene. If that fails, the Director builds it itself.
-    if (p.three?.mode === 'replicate' && p.three.reference) {
-      if (await L.build3d(S, p.id, p.kickoffShown)) return;
-    } else if (p.kickoff) L.sendChat(S, p.id, p.kickoff, undefined, p.kickoffShown);
+    if (p.three?.mode === 'replicate' && p.three.reference) await L.build3d(S, p.id, p.kickoffShown);
+    else if (p.three?.mode === 'world') await L.buildWorld(S, p.id, p.kickoffShown);
+    else if (p.kickoff) L.sendChat(S, p.id, p.kickoff, undefined, p.kickoffShown);
   }
   function cta(S, label, tip, run) {
     const { h, guard } = S;
@@ -324,7 +324,7 @@
         const on = form.setting.includes(zh);
         return h('button', { class: `l3d-toggle${on ? ' on' : ''}`, 'aria-pressed': on ? 'true' : 'false', onclick: () => { form.setting = on ? form.setting.filter((x) => x !== zh) : [...form.setting, zh]; redraw(); } }, tr(zh, en));
       })));
-    const go3d = cta(S, tr('搭出来', 'Build it'), tr('每个地点一个场次，先找相近的现成布景 · 不生成视频', 'One scene per place, from similar ready-made sets · no video'),
+    const go3d = cta(S, tr('搭出来', 'Build it'), tr('每个地点挑一套最像的现成布景，一件件搭出来，人物站进第一个地点 · 不生成视频', 'Each place from the closest ready-made set, built piece by piece, the cast in the first place · no video'),
       () => create(S, { mode: 'world', story: form.story, places: form.places, people: form.people, setting: form.setting, style: form.style }));
     go3d.disabled = !ready();
     put($view, h('div', { class: 'lab2 l3d' },

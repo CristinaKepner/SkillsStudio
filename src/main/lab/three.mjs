@@ -51,7 +51,8 @@ export function threeDigest(p) {
     const how = '自己搭一段的做法：previs_media_pick（kind: video）导入 → previs_reference_analyze（vision:false）→ previs_reference_status 直到 succeeded → 按 previs_reference_skill 只取这一段的镜头写 plan → previs_reference_reconstruct 建新场次 → previs_view_control {action:"scene", to:新场次ID} 切过去给用户看。';
     return `3D 复刻：案例 [${t.case}] ${t.title || ''}。${full}${ref}${built}${how}照原片保留：人物动作和姿态、走位和相对位置、运镜、节奏和切点；只换外观。用户的替换：${swaps(t) || '（还没填，沿用原片）'}。\n`;
   }
-  return `3D 世界：${t.story ? `${t.story}。` : ''}地点（每个地点一个场次）：${names(t.places) || '（还没定，按描述决定）'}；人物（所有地点共用）：${names(t.people) || '（还没加）'}；设定：${t.setting.join('、') || '（无）'}${t.style ? `；画风：${t.style}` : ''}。\n`;
+  const built = (t.worldScenes || []).length ? `已搭好（宿主从云端布景库导入，场次已按地点改名）：${t.worldScenes.map((x) => `「${x.place}」→ 场次 ${x.sceneId}（布景 ${x.templateName}）`).join('；')}${t.people?.length ? `；人物都先放在第一个地点` : ''}。改某个场次前先用 previs_view_control {action:"scene", to} 切过去。` : '';
+  return `3D 世界：${t.story ? `${t.story}。` : ''}地点（每个地点一个场次）：${names(t.places) || '（还没定，按描述决定）'}；人物（所有地点共用）：${names(t.people) || '（还没加）'}；设定：${t.setting.join('、') || '（无）'}${t.style ? `；画风：${t.style}` : ''}。${built}\n`;
 }
 
 /** The first message to the Director after the experiment is created: build the stage, no video. */

@@ -10,6 +10,8 @@ import { threeSpec, threeKickoff, threeKickoffShown, THREE_PACK, swaps, segmentS
 import { checkStage, openBlocks, previewFrame, worldOverview, toolData } from './check3d.mjs';
 import { buildFirstSegment, castFromFrames } from './build3d.mjs';
 import { stageStepLabel, isBuildTool, stagePointer, pointerLabel } from './stage-steps.mjs';
+import { matchTemplate, catalogLines, castPositions, importProblem, isFloorObject, fallbackSpots, settleMove } from './world3d.mjs';
+import { randomUUID } from 'node:crypto';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
 import { produce, estimate } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
@@ -525,6 +527,150 @@ export function registerLab(svc) {
       building.delete(id);
       await stage?.close().catch(() => {});
     }
+  });
+  // ---------- 3D: 搭世界 ----------
+  // Without a Director turn: each place becomes a scene imported from the cloud scene library
+  // (closest template by name, else a quick model pick, else blank terrain), renamed to the place,
+  // and built in front of the person; the cast stands in the first place. The Director takes over.
+  handle('lab:buildWorld', async (id, { shown } = {}) => {
+    if (!svc.ensureDirectorX) throw new Error('3D 导演台不可用。');
+    if (building.has(id)) throw new Error('正在搭，稍等。');
+    let p = store().get(id);
+    const t = p.three;
+    if (t?.mode !== 'world') throw new Error('这个实验不是搭世界。');
+    const places = (t.places?.length ? t.places : [{ name: String(t.story || '世界').slice(0, 12), look: t.story || '' }]).slice(0, 4);
+    const people = (t.people || []).slice(0, 8);
+    const ac = new AbortController();
+    building.set(id, ac);
+    if (shown) { p.chat.push({ role: 'user', text: String(shown).slice(0, 200), at: new Date().toISOString() }); store().save(p); }
+    const rows = [];
+    let current = null;
+    const step = (key, detail = '') => { if (current && current !== key) trace(id, rows, current, 'done'); current = key; trace(id, rows, key, 'running', detail); };
+    const finish = (status) => { if (current) trace(id, rows, current, status); current = null; return rows.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })); };
+    const session = async (fn) => {
+      const stage = createStageTools(svc.ensureDirectorX, id, { signal: ac.signal });
+      const call = async (name, args, fallback) => {
+        const r = await stage.callTool(name, args);
+        const d = toolData(r);
+        if (r?.isError || d?.ok === false) throw new Error(`${fallback}：${importProblem(d?.error?.reason || d?.error?.code || d?.message || JSON.stringify(d))}`);
+        return d;
+      };
+      try { return await fn(call); } finally { await stage.close().catch(() => {}); }
+    };
+    const scope = (r) => ({ projectId: r.projectId, branchId: r.branchId, nodeId: r.nodeId, sceneId: r.scene.sceneId, expectedHead: r.head, expectedSceneRevision: r.scene.revision, commandId: randomUUID() });
+    try {
+      step('3d:选布景#0');
+      const entries = await session(async (call) => (await call('previs_cinemap_catalog', { library: 'cloud', limit: 100 }, '读不到布景库')).entries || []);
+      if (!entries.length) throw new Error('布景库是空的。');
+      const picks = places.map((pl) => matchTemplate(pl, entries)?.entry || null);
+      // Places no name matched: one quick model pick from the catalogue, else blank terrain.
+      if (picks.some((x) => !x)) {
+        const lost = places.filter((_, i) => !picks[i]);
+        try {
+          const m = moss();
+          const avail = await m.availableModels().catch(() => []);
+          const models = ['gemini-3.8-flash', 'gemini-4-carbon', 'claude-sonnet-5-5'].filter((x) => !avail.length || avail.includes(x));
+          for (const model of models.slice(0, 2)) {
+            try {
+              const { json } = await m.chatJSON({ model, maxTokens: 800, signal: AbortSignal.any([ac.signal, AbortSignal.timeout(25_000)]),
+                system: '你在给一个 3D 预演挑布景。只从给出的布景 id 里选。',
+                user: `地点：\n${lost.map((pl) => `- ${pl.name}${pl.look ? `（${pl.look}）` : ''}`).join('\n')}${t.story ? `\n故事：${t.story}` : ''}\n\n布景（id｜名字｜类型｜说明）：\n${catalogLines(entries)}\n\n为每个地点选一个最接近的布景，只回 JSON：{"picks":[{"place":"地点名","id":"布景 id"}]}` });
+              for (const x of json?.picks || []) {
+                const i = places.findIndex((pl, k) => !picks[k] && pl.name === x?.place);
+                const e = entries.find((en) => en.id === x?.id && en.importable !== false);
+                if (i >= 0 && e) picks[i] = e;
+              }
+              break;
+            } catch (e) { if (ac.signal.aborted) throw e; }
+          }
+        } catch (e) { if (ac.signal.aborted) throw e; }
+        const blank = entries.find((e) => e.id === 'blank_terrain');
+        for (let i = 0; i < picks.length; i++) picks[i] ||= blank || entries[0];
+      }
+      trace(id, rows, '3d:选布景#0', 'running', places.map((pl, i) => `${pl.name} → ${String(picks[i].name).replace(/ · .*$/, '')}`).join('；').slice(0, 80));
+      // The person watches each place go up.
+      svc.emit({ type: 'directorx:show', projectId: id });
+      await new Promise((r) => setTimeout(r, 1200));
+      const made = [];
+      for (const [i, pl] of places.entries()) {
+        ac.signal.throwIfAborted();
+        step(`3d:搭「${String(pl.name).slice(0, 12)}」#${i + 1}`, String(picks[i].name).replace(/ · .*$/, ''));
+        const imported = await session(async (call) => {
+          const r = await call('previs_read', {}, '读不到 3D 场景');
+          return call('previs_import_cinemap', { ...scope(r), templateId: picks[i].id, ...(picks[i].source ? { source: picks[i].source } : {}) }, `「${pl.name}」的布景没导进来`);
+        });
+        if (!imported?.sceneId) throw new Error(`「${pl.name}」的布景没导进来。`);
+        await openScene(id, imported.sceneId);
+        await session(async (call) => {
+          const r = await call('previs_read', {}, '读不到 3D 场景');
+          if (r.scene.sceneId !== imported.sceneId) throw new Error('没能切到新场次。');
+          await call('previs_apply', { ...scope(r), operations: [{ op: 'scene.rename', name: String(pl.name).slice(0, 120) }] }, '场次没改名');
+          if (i > 0 || !people.length) return;
+          step('3d:放人物#9', people.map((x) => x.name).join('、').slice(0, 60));
+          const spots = castPositions(r.scene, people.length, { open: true });
+          const floors = new Set((r.scene.objects || []).filter(isFloorObject).map((o) => o.id));
+          const frameUs = Math.round(1e6 / (r.scene.exportSettings?.fps || 30));
+          for (const [k, person] of people.entries()) {
+            const now = await call('previs_read', {}, '读不到 3D 场景');
+            const added = await call('previs_object_add', { ...scope(now), kind: 'character', name: String(person.name).slice(0, 120), position: spots[k] }, `「${person.name}」没放上去`);
+            const actorId = added?.objectId || added?.objectIds?.[0]
+              || (await call('previs_read', {}, '读不到 3D 场景')).scene.objects.filter((o) => o.kind === 'character' && o.name === String(person.name).slice(0, 120)).at(-1)?.id;
+            // Stand on the ground, not in it, and not inside a wall or a car: lift out of the
+            // ground, or try the next spot around, a few times at most.
+            const tries = fallbackSpots(spots[k]);
+            let at = tries[0];
+            for (let n = 0, next = 1; actorId && n < 8; n++) {
+              const here = await call('previs_read', {}, '读不到 3D 场景');
+              const scan = await call('previs_collision_check', { nodeId: here.nodeId, sceneId: here.scene.sceneId, startUs: 0, endUs: frameUs, actorIds: [actorId], minDepthM: 0.02, maxResults: 50 }, '查穿模失败').catch(() => null);
+              const what = settleMove(scan?.events, floors);
+              if (what.ok || !scan) break;
+              const offset = what.lift ? [0, what.lift, 0] : next < tries.length ? [tries[next][0] - at[0], 0, tries[next][2] - at[2]] : null;
+              if (!offset) break;
+              if (!what.lift) at = tries[next++];
+              await call('previs_object_transform', { ...scope(here), objectIds: [actorId], space: 'WORLD', action: { kind: 'translate', offset } }, `「${person.name}」挪不动`);
+            }
+            await new Promise((res) => setTimeout(res, 450));
+          }
+        });
+        made.push({ place: pl.name, sceneId: imported.sceneId, template: picks[i].id, templateName: picks[i].name, objects: imported.objects || 0 });
+        // Let this place finish landing before the next one is imported.
+        if (i < places.length - 1) await new Promise((res) => setTimeout(res, 3000));
+      }
+      step('show3d');
+      if (made.length > 1) await openScene(id, made[0].sceneId);
+      // End on the cast, with the place around them.
+      if (people.length) await session(async (call) => {
+        const r = await call('previs_read', {}, '读不到 3D 场景');
+        const cast = (r.scene.objects || []).filter((o) => o.kind === 'character').map((o) => o.id);
+        if (cast.length) await call('previs_view_control', { projectId: r.projectId, branchId: r.branchId, nodeId: r.nodeId, sceneId: r.scene.sceneId, control: { action: 'frame', objectIds: cast.slice(0, 64) } }, '导演台没对准人物');
+      }).catch(() => {});
+      p = store().get(id);
+      p.three.worldScenes = made;
+      p.three.built = { sceneId: made[0].sceneId, name: made[0].place, at: new Date().toISOString() };
+      const first = made[0].place;
+      p.chat.push({ role: 'agent', at: new Date().toISOString(), trace: finish('done'),
+        text: `搭好了 ${made.length} 个地点：${made.map((x) => `「${x.place}」（${String(x.templateName).replace(/ · .*$/, '')}）`).join('、')}。${people.length ? `${people.map((x) => x.name).join('、')}先站在「${first}」。` : ''}导演台停在「${first}」。`,
+        ask: { question: '接下来？', options: [
+          { label: `在「${first}」排第一场戏`, why: '导演按故事给人物走位、摆机位' },
+          { label: '换一个布景', why: '告诉导演哪个地点不像，换成别的' },
+          ...(people.length ? [] : [{ label: '加几个人物', why: '说说谁在这里' }]),
+        ] } });
+      store().save(p);
+      ev(id, { stage: 'buildWorld', status: 'done' });
+      return made;
+    } catch (e) {
+      const halted = ac.signal.aborted;
+      const text = String(e?.message || e).slice(0, 300);
+      p = store().get(id);
+      p.chat.push({ role: 'agent', at: new Date().toISOString(), trace: finish('failed'), error: !halted, stopped: halted,
+        text: halted ? '已停止。' : `没搭成：${text}`,
+        ...(halted ? {} : { ask: { question: '换个办法？', options: [
+          { label: '再试一次', why: '重新挑布景、导入、放人物', run: 'buildWorld' },
+          { label: '让导演一步步搭', why: '导演用 3D 工具自己找布景和摆放' }] } }) });
+      store().save(p);
+      ev(id, { stage: 'buildWorld', status: 'failed', text });
+      throw new Error(text);
+    } finally { building.delete(id); }
   });
   handle('lab:checkAccept', (id, issueId, accepted = true) => {
     const p = store().get(id);

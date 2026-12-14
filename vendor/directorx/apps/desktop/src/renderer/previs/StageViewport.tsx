@@ -89,6 +89,8 @@ interface Props {
   suspended?: boolean;
   /** Changes when a freshly built scene should be placed piece by piece in front of the person. */
   revealToken?: number;
+  /** Point the free view at these objects (with room around them) when the id changes. */
+  frameRequest?: { id: number; objectIds: string[] } | null;
   meshes?: ReadonlyMap<string, StageMeshData>;
   language: string;
   scene: SceneDocument;
@@ -1356,7 +1358,7 @@ export function StageViewport(props: Props) {
       : r.revealSceneId === props.scene.sceneId && r.revealKnown ? objectIds.filter(id => !r.revealKnown!.has(id)) : [];
     r.revealToken = props.revealToken; r.revealSceneId = props.scene.sceneId; r.revealKnown = new Set(objectIds);
     if (props.clean || props.handheldRig || props.onHandheldFrame) r.projection.finishReveal();
-    else if (fresh.length && fresh.length <= 800) {
+    else if (fresh.length && fresh.length <= 6000) {
       // Only what is on screen at this moment is placed; an actor of a later shot appears in its shot.
       const onScreen = new Set(ev.objects.filter(object => object.visible).map(object => object.id));
       r.projection.revealObjects(revealOrder(props.scene, fresh.filter(id => onScreen.has(id))));
@@ -1621,6 +1623,23 @@ export function StageViewport(props: Props) {
     r.controls.update();
     r.previous = poseOf(r);
   }, [props.topToken]);
+  useEffect(() => {
+    const r = runtime.current, request = props.frameRequest;
+    if (!r || !request || props.suspended || props.clean || props.cameraMode) return;
+    const bounds = new THREE.Box3();
+    for (const id of request.objectIds) { const instance = r.projection.instances.get(id); if (instance?.visible) bounds.expandByObject(instance); }
+    if (bounds.isEmpty()) return;
+    const c = bounds.getCenter(new THREE.Vector3());
+    bounds.union(new THREE.Box3().setFromCenterAndSize(c, new THREE.Vector3(6, 2.5, 6)));
+    // From above and behind the current view direction, so low walls and fences stay below the lens.
+    const prior = poseOf(r), dir = new THREE.Vector3().fromArray(prior.position).sub(new THREE.Vector3().fromArray(prior.target));
+    dir.y = 0;
+    if (dir.lengthSq() < 1e-6) dir.set(1, 0, 1);
+    dir.normalize();
+    const fitted = frameBounds(bounds, { ...prior, target: c.toArray() as [number, number, number],
+      position: [c.x + dir.x * 10, c.y + 8, c.z + dir.z * 10] }, 1.3);
+    if (fitted) { r.navigation.reset(); r.whole = null; r.activeRegion = null; setPose(r, fitted); }
+  }, [props.frameRequest?.id, props.suspended]);
   useEffect(() => {
     const r = runtime.current, token = props.terrainFrameToken ?? 0;
     if (!r || !token || token === handledTerrainFrame.current || props.suspended || props.clean || props.cameraMode) return;

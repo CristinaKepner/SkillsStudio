@@ -296,7 +296,7 @@ export function createEditorRuntime(embedded?: EmbeddedStageHost) {
           const message = (msg as unknown as {message:import("@dx/contracts").StageViewMessage}).message;
           const reply = (reason:string) => { if(core===owner) void call("stage.view.reply",{id:message.id,reason}).catch(()=>{}); };
           const target = win;
-          const needsForeground = ["play", "reveal", "handheld_start", "handheld_review", "record_dialogue", "glb", "history"].includes(message.request.control.action);
+          const needsForeground = ["play", "reveal", "frame", "handheld_start", "handheld_review", "record_dialogue", "glb", "history"].includes(message.request.control.action);
           if (!target || target.isDestroyed() || project?.projectId !== message.request.projectId) { reply("desktop-view-unavailable"); return; }
           const forward=async()=> {
             if (needsForeground && !(await foreground())) { reply("desktop-view-unavailable"); return; }
