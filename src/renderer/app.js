@@ -1042,56 +1042,87 @@
   // ---------- updates ----------
   // The card on the settings page; filled again in place on each 'update' event, so it never
   // re-renders the settings form around it.
+  // Controls shared by Settings and the update card: switches, segmented choices, steppers, status
+  // chips and an (i) that holds what used to be a paragraph.
+  function setKit() {
+    const ico = (d, n = 18) => h('span', { class: 'ico', html: `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>` });
+    const I = {
+      ok: 'M5 12l5 5L20 7', no: 'M6 6l12 12M18 6L6 18', info: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 11v6M12 7.5v.5',
+      gate: 'M15 7a4 4 0 1 0-3.9 4.9L4 19v2h3v-2h2v-2h2l1.1-1.1A4 4 0 0 0 15 7z', key: 'M3 11h18v10H3zM7 11V7a5 5 0 0 1 10 0v4', agent: 'M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21c0-4 4-6 8-6s8 2 8 6M19 4l2 2-2 2',
+      chat: 'M21 12a8 8 0 0 1-12 7l-6 2 2-6a8 8 0 1 1 16-3z', image: 'M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M15 9a1.5 1.5 0 1 0 0-.01', video: 'M23 7l-7 5 7 5zM1 5h15v14H1z',
+      cut: 'M6 9a3 3 0 1 0 0-6a3 3 0 1 0 0 6M6 21a3 3 0 1 0 0-6a3 3 0 1 0 0 6M8 8l12 12M8 16L20 4', globe: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+      ear: 'M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0', frame: 'M2 6h20v12H2z', coin: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9 10h6M9 14h6M12 10v7',
+      lang: 'M4 5h10M9 3v2M6 5c1 4 4 7 8 8M13 5c-1 4-4 7-8 8M14 21l4-9 4 9M15.5 18h5', bolt: 'M13 2L4 14h7l-1 8 9-12h-7z', repeat: 'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3',
+      list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01', eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6', filter: 'M3 4h18l-7 9v6l-4 2v-8z',
+      folder: 'M3 6h6l2 2h10v11H3z', tool: 'M14.7 6.3a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.7-8.7a4 4 0 0 0-2-2z', shield: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',
+      link: 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', update: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',
+      code: 'M8 6l-6 6 6 6M16 6l6 6-6 6', desktop: 'M2 4h20v13H2zM8 21h8M12 17v4', term: 'M4 17l6-5-6-5M12 19h8', plug: 'M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4',
+      persona: 'M6 3h12v18l-6-4-6 4z', branch: 'M6 3a2 2 0 1 0 0 4a2 2 0 1 0 0-4M6 17a2 2 0 1 0 0 4a2 2 0 1 0 0-4M18 6a2 2 0 1 0 0 4a2 2 0 1 0 0-4M6 7v10M18 10c0 4-6 3-12 7', clock: 'M12 5a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 9v4l2 2M9 2h6', dot: 'M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2',
+    };
+    const tip = (txt) => h('span', { class: 'tipi', tabindex: '0', title: txt, 'aria-label': txt }, ico(I.info, 14));
+    const chip = (ok, label, title) => h('span', { class: `cap ${ok ? 'ok' : ''}`, title: title || null }, ico(ok ? I.ok : I.no, 12), label);
+    const sw = (checked, onChange, label, disabled) => {
+      const box = h('input', { type: 'checkbox', role: 'switch', 'aria-label': label, disabled: !!disabled });
+      box.checked = !!checked;
+      box.addEventListener('change', () => onChange(box.checked));
+      return h('label', { class: 'switch', title: label }, box, h('span', { class: 'knob' }));
+    };
+    // A segmented choice; marks itself at once, then reports the pick.
+    const seg = (cur, opts, onPick, label, disabled) => h('div', { class: 'segtabs', role: 'radiogroup', 'aria-label': label }, opts.map(([v, l, title]) => h('button', {
+      class: v === cur ? 'on' : '', role: 'radio', 'aria-checked': String(v === cur), title: title || null, disabled: !!disabled,
+      onclick: (e) => { for (const b of e.currentTarget.parentNode.children) { b.classList.toggle('on', b === e.currentTarget); b.setAttribute('aria-checked', String(b === e.currentTarget)); } onPick(v); },
+    }, l)));
+    const row = (icon, label, control, tipText, cls = '') => h('div', { class: `setrow ${cls}` }, h('span', { class: 'sico' }, ico(icon, 16)), h('span', { class: 'slbl' }, label, tipText ? tip(tipText) : null), h('div', { class: 'sctl' }, control));
+    return { ico, I, tip, chip, sw, seg, row };
+  }
+
   function fillUpdateCard(card) {
     const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);
+    const { I, chip, sw, seg, row } = setKit();
     const u = state.update || {};
     const s = state.settings || {};
     const follow = /-/.test(u.current || '') ? 'beta' : 'stable';
     const chName = (c) => (c === 'beta' ? tr('测试版', 'Beta') : tr('正式版', 'Stable'));
-    const status = !u.enabled ? tr('这个版本不检查更新（开发运行）。', 'This build does not check for updates (development run).')
-      : u.status === 'checking' ? tr('正在检查……', 'Checking…')
-      : u.status === 'available' ? (u.required ? tr(`需要更新到 ${u.latest}`, `Update to ${u.latest} required`) : tr(`有新版本 ${u.latest}`, `${u.latest} is available`)) + (u.needsSystem ? tr(`，需要系统 ${u.needsSystem} 或更新`, `, needs system ${u.needsSystem} or later`) : '') + (u.skipped ? tr('（已跳过）', ' (skipped)') : '')
-      : u.status === 'none' ? tr('已经是最新版本', 'You’re up to date')
-      : u.status === 'error' ? tr(`没能检查：${u.error}`, `Couldn’t check: ${u.error}`) : '';
-    const auto = h('input', { type: 'checkbox', disabled: !u.enabled });
-    auto.checked = s.autoCheckUpdates !== false;
-    auto.addEventListener('change', () => guard(async () => { state.settings = await api['settings:set']({ autoCheckUpdates: auto.checked }); }));
-    const ch = h('select', { disabled: !u.enabled }, [['', tr(`跟随当前版本（${chName(follow)}）`, `Follow this build (${chName(follow)})`)], ['beta', chName('beta')], ['stable', chName('stable')]].map(([v, l]) => h('option', { value: v }, l)));
-    ch.value = s.updateChannel || '';
-    ch.addEventListener('change', () => guard(async () => { state.settings = await api['settings:set']({ updateChannel: ch.value }); await api['update:check'](); }));
+    const status = !u.enabled ? tr('开发运行，不检查', 'Dev run: no checks')
+      : u.status === 'checking' ? tr('正在检查…', 'Checking…')
+      : u.status === 'available' ? (u.required ? tr(`需要更新到 ${u.latest}`, `Update to ${u.latest} required`) : tr(`有新版本 ${u.latest}`, `${u.latest} is available`)) + (u.needsSystem ? tr(`，需要系统 ${u.needsSystem}+`, `, needs system ${u.needsSystem}+`) : '') + (u.skipped ? tr('（已跳过）', ' (skipped)') : '')
+      : u.status === 'none' ? tr('已是最新', 'Up to date')
+      : u.status === 'error' ? tr('没能检查', 'Couldn’t check') : '';
     // In-app download and install (P1): 'nsis' / 'bundle' install themselves, 'open' hands over the
     // verified file, 'browser' opens the link.
     const d = u.download && u.download.version === u.latest ? u.download : null;
     const inApp = u.asset && u.mode && u.mode !== 'browser';
     const selfInstall = u.mode === 'nsis' || u.mode === 'bundle';
     const pct = d && d.total ? Math.min(100, Math.round((d.got / d.total) * 100)) : 0;
-    const dlLine = !d ? '' : d.status === 'downloading' ? tr(`正在下载 ${u.latest}… ${pct}%`, `Downloading ${u.latest}… ${pct}%`)
-      : d.status === 'ready' ? (selfInstall ? (u.installOnQuit ? tr(`${u.latest} 已下载，退出 App 时自动安装`, `${u.latest} is downloaded and installs when you quit`) : tr(`${u.latest} 已下载，重启即可安装`, `${u.latest} is downloaded; restart to install`)) : tr(`${u.latest} 已下载并校验`, `${u.latest} is downloaded and verified`))
-      : d.status === 'error' ? tr(`下载没成功：${d.error}`, `Download failed: ${d.error}`) : '';
+    const dlLine = !d ? '' : d.status === 'downloading' ? tr(`下载中 ${pct}%`, `Downloading ${pct}%`)
+      : d.status === 'ready' ? (selfInstall ? (u.installOnQuit ? tr('退出时安装', 'Installs on quit') : tr('已下载，重启即装', 'Downloaded; restart to install')) : tr('已下载并校验', 'Downloaded and verified'))
+      : d.status === 'error' ? tr('下载没成功', 'Download failed') : '';
     const li = u.lastInstall;
-    const lastLine = li && li.outcome === 'installed' && li.version === u.current ? tr(`已从 ${li.from} 更新到 ${li.version}`, `Updated from ${li.from} to ${li.version}`) : '';
+    const lastLine = li && li.outcome === 'installed' && li.version === u.current ? tr(`刚从 ${li.from} 更新`, `Updated from ${li.from}`) : '';
     let action = null;
     if (u.status === 'installing') action = null;
     else if (d && d.status === 'downloading') action = h('button', { class: 'ghost', onclick: () => guard(() => api['update:cancel']()) }, tr('取消', 'Cancel'));
     else if (d && d.status === 'ready') action = h('span', { class: 'row' },
       h('button', { class: 'primary', onclick: () => guard(() => api['update:install']()) }, selfInstall ? tr('重启并安装', 'Restart and install') : tr('打开安装包', 'Open the installer')),
       selfInstall && u.installOnQuit ? h('button', { class: 'ghost', onclick: () => guard(() => api['update:cancel']()) }, tr('退出时不安装', 'Don’t install on quit')) : null);
-    else if (u.status === 'available' && inApp) action = h('button', { class: 'primary', onclick: () => guard(() => api['update:download']()) }, selfInstall ? tr(`下载并安装 ${u.latest}`, `Download and install ${u.latest}`) : tr(`下载 ${u.latest}`, `Download ${u.latest}`));
-    else if (u.status === 'available' && (u.asset || u.page)) action = h('button', { class: 'primary', onclick: () => guard(() => api['update:open']()) }, u.asset ? tr(`下载 ${u.latest}`, `Download ${u.latest}`) : tr('打开发布页', 'Open release page'));
+    else if (u.status === 'available' && inApp) action = h('button', { class: 'primary', onclick: () => guard(() => api['update:download']()) }, selfInstall ? tr('下载并安装', 'Download and install') : tr('下载', 'Download'));
+    else if (u.status === 'available' && (u.asset || u.page)) action = h('button', { class: 'primary', onclick: () => guard(() => api['update:open']()) }, u.asset ? tr('下载', 'Download') : tr('打开发布页', 'Open release page'));
+    const ok = u.status === 'none' || (d && d.status === 'ready');
+    const errText = u.status === 'error' ? u.error : d && d.status === 'error' ? d.error : '';
     put(card,
-      h('h3', {}, tr('更新', 'Updates')),
-      h('div', { class: 'row updrow' },
+      h('div', { class: 'updhero' },
+        h('span', { class: `updico ${u.status === 'available' ? 'new' : ''}` }, setKit().ico(I.update, 22)),
         h('div', { class: 'grow' }, h('b', {}, `SkillsLab Studio ${u.current || ''}`),
-          h('div', { class: `muted ${u.status === 'available' ? 'updnew' : ''}` }, u.status === 'installing' ? tr('正在重启并安装……', 'Restarting to install…') : dlLine || status),
-          d && d.status === 'downloading' ? h('div', { class: 'updbar' }, h('i', { style: `width:${pct}%` })) : null,
-          lastLine ? h('div', { class: 'muted' }, lastLine) : null),
+          h('div', { class: 'row tight' },
+            u.status === 'installing' ? chip(true, tr('正在重启安装…', 'Restarting to install…')) : chip(ok || u.status === 'available', dlLine || status, errText || null),
+            lastLine ? chip(true, lastLine) : null),
+          d && d.status === 'downloading' ? h('div', { class: 'updbar' }, h('i', { style: `width:${pct}%` })) : null),
         action,
-        h('button', { class: 'ghost', disabled: !u.enabled || u.status === 'checking', onclick: () => guard(() => api['update:check']()) }, tr('检查更新', 'Check now'))),
+        h('button', { class: 'iconbtn', title: tr('检查更新', 'Check now') + (u.lastCheck ? ` · ${new Date(u.lastCheck).toLocaleString()}` : ''), 'aria-label': tr('检查更新', 'Check now'), disabled: !u.enabled || u.status === 'checking', onclick: () => guard(() => api['update:check']()) }, setKit().ico(I.update, 16))),
       u.status === 'available' && u.notes?.length ? h('ul', { class: 'updnotes' }, u.notes.map((n) => h('li', {}, n))) : null,
-      h('div', { class: 'grid2' },
-        field(tr('更新通道', 'Channel'), ch),
-        h('label', { class: 'check' }, auto, tr('自动检查更新', 'Check for updates automatically'))),
-      h('small', { class: 'muted' }, tr('上次检查：', 'Last checked: ') + (u.lastCheck ? new Date(u.lastCheck).toLocaleString() : tr('还没有', 'never'))));
+      row(I.branch, tr('通道', 'Channel'), seg(s.updateChannel || '', [['', tr(`跟随（${chName(follow)}）`, `Follow (${chName(follow)})`)], ['beta', chName('beta')], ['stable', chName('stable')]],
+        (v) => guard(async () => { state.settings = await api['settings:set']({ updateChannel: v }); await api['update:check'](); }), tr('更新通道', 'Channel'), !u.enabled)),
+      row(I.clock, tr('自动检查', 'Check automatically'), sw(s.autoCheckUpdates !== false, (v) => guard(async () => { state.settings = await api['settings:set']({ autoCheckUpdates: v }); }), tr('自动检查更新', 'Check for updates automatically'), !u.enabled)));
   }
   function markUpdate() {
     const u = state.update;
@@ -1108,235 +1139,258 @@
     const traceStats = (await api['traces:stats']().catch(() => null)) || { on: false, files: 0, bytes: 0, turns: 0, projects: 0 };
     if (!s) return;
     const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);
-    const inp = (k, type = 'text', attrs = {}) => {
-      const el = h('input', { type, ...attrs });
-      if (type === 'checkbox') el.checked = !!s[k];
-      else el.value = s[k] ?? '';
-      el.dataset.k = k;
-      return el;
+    const { ico, I, tip, chip, sw, seg, row } = setKit();
+    // Every control saves itself; secrets keep their own Save button.
+    const save1 = (k, v, again) => guard(async () => { state.settings = await api['settings:set']({ [k]: v }); toast(t('common.saved')); if (again) renderSettings(); });
+    const swk = (k, label, again) => sw(s[k], (v) => save1(k, v, again), label);
+    const segk = (k, opts, label) => seg(s[k], opts, (v) => save1(k, v), label);
+    const text = (k, attrs = {}) => { const el = h('input', { type: 'text', 'aria-label': k, ...attrs }); el.value = s[k] ?? ''; el.addEventListener('change', () => save1(k, el.value.trim())); return el; };
+    const num = (k, attrs = {}) => { const el = h('input', { type: 'number', class: 'numin', 'aria-label': k, ...attrs }); el.value = s[k] ?? 0; el.addEventListener('change', () => save1(k, Number(el.value) || 0)); return el; };
+    const stepper = (k, min, max, step = 1) => {
+      const n = h('input', { type: 'number', class: 'stepin', min: String(min), max: String(max), step: String(step), 'aria-label': k });
+      n.value = s[k] ?? min;
+      const set = (v) => { v = Math.max(min, Math.min(max, Math.round(v))); n.value = v; save1(k, v); };
+      n.addEventListener('change', () => set(Number(n.value) || min));
+      return h('div', { class: 'stepper' }, h('button', { 'aria-label': tr('减少', 'Less'), onclick: () => set((Number(n.value) || 0) - step) }, '−'), n, h('button', { 'aria-label': tr('增加', 'More'), onclick: () => set((Number(n.value) || 0) + step) }, '+'));
     };
-    const sel = (k, opts) => {
-      const el = h('select', {}, opts.map(([v, l]) => h('option', { value: v }, l)));
-      el.value = s[k];
-      el.dataset.k = k;
-      return el;
-    };
-    const ico = (d, n = 18) => h('span', { class: 'ico', html: `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>` });
-    const I = { gate: 'M15 7a4 4 0 1 0-3.9 4.9L4 19v2h3v-2h2v-2h2l1.1-1.1A4 4 0 0 0 15 7z', key: 'M3 11h18v10H3zM7 11V7a5 5 0 0 1 10 0v4', agent: 'M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8M4 21c0-4 4-6 8-6s8 2 8 6M19 4l2 2-2 2', ok: 'M5 12l5 5L20 7', no: 'M6 6l12 12M18 6L6 18' };
-    const efforts = ['low', 'medium', 'high', 'xhigh', 'max'].map((x) => [x, x]);
-    const save = () => guard(async () => {
-      const patch = {};
-      $view.querySelectorAll('[data-k]').forEach((el) => {
-        const k = el.dataset.k;
-        patch[k] = el.type === 'checkbox' ? el.checked : el.type === 'number' ? Number(el.value) : el.value;
-      });
-      patch.extraHosts = [...$view.querySelectorAll('.hosts input[type=checkbox]')].filter((c) => c.checked).map((c) => c.value);
-      state.settings = await api['settings:set'](patch);
-      toast(t('common.saved'));
-    });
+    const more = (label, ...kids) => h('details', { class: 'setmore' }, h('summary', {}, label), h('div', { class: 'slist' }, kids));
+    const secHead = (icon, title, tipText) => h('h2', {}, h('span', { class: 'h2ico' }, ico(icon, 18)), title, tipText ? tip(tipText) : null);
+    const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const short = (label) => String(label || '').split(/[（(]/)[0].trim();
 
-    // ---------- 模型与账户: how the director thinks ----------
+    // ---------- the overview: what works now; anything missing leads to where it is fixed ----------
     const mode = s.accountMode || (s.provider === 'gateway' ? 'gateway' : s.hasApiKey ? 'apikey' : agent.on ? 'agent' : 'gateway');
+    const mossOk = s.provider === 'gateway' && s.hasApiKey;
+    const keyOk = s.provider !== 'gateway' && s.hasApiKey;
+    const lastSeen = agent.clients?.length ? agent.clients[agent.clients.length - 1] : null;
+    const thinkOk = mode === 'agent' ? agent.on : s.hasApiKey;
+    const genOk = s.mediaKeyCount > 0;
+    const webOk = s.webSearch !== false && thinkOk;
+    const overview = [
+      [I.chat, tr('规划和对话', 'Planning'), thinkOk, thinkOk ? (mode === 'agent' ? lastSeen?.name || tr('你的 Agent', 'Your agent') : s.model) : tr('去连接', 'Connect'), 'set-acct'],
+      [I.image, tr('图像', 'Images'), genOk, genOk ? s.imageModel : tr('加生成 Key', 'Add a key'), 'set-gen'],
+      [I.video, tr('视频', 'Video'), genOk, genOk ? s.videoModel : tr('加生成 Key', 'Add a key'), 'set-gen'],
+      [I.cut, tr('剪自己的素材', 'Your footage'), true, genOk ? tr('听写 + 剪气口', 'Transcribe + cut') : tr('只剪气口', 'Pauses only'), 'set-gen'],
+      [I.globe, tr('联网搜索', 'Web search'), webOk, webOk ? tr('开', 'On') : s.webSearch === false ? tr('已关', 'Off') : tr('先连接模型', 'Connect first'), s.webSearch === false ? 'set-gen' : 'set-acct'],
+    ];
+    const ovSec = h('div', { class: 'ovtiles', 'aria-label': tr('现在能做什么', 'What works now') }, overview.map(([d, name, ok, sub, target]) =>
+      h('button', { class: `ovtile ${ok ? 'ok' : 'no'}`, onclick: () => go(target), title: ok ? name : tr(`${name}：去设置`, `${name}: set it up`) },
+        h('span', { class: 'ovi' }, ico(d, 20)), h('b', {}, name), h('small', {}, sub || ''), h('span', { class: 'ovst' }, ico(ok ? I.ok : I.no, 12)))));
+
+    // ---------- 模型与账户: who does the director's thinking ----------
     const setMode = (m) => guard(async () => {
       const patch = { accountMode: m };
       if (m === 'apikey' && s.provider === 'gateway') Object.assign(patch, { provider: 'anthropic', baseURL: '' });
       state.settings = await api['settings:set'](patch);
       renderSettings();
     });
-    const mossOk = s.provider === 'gateway' && s.hasApiKey;
-    const keyOk = s.provider !== 'gateway' && s.hasApiKey;
-    const lastSeen = agent.clients?.length ? agent.clients[agent.clients.length - 1] : null;
     const tiles = [
-      ['gateway', I.gate, tr('MossHub', 'MossHub'), tr('一个 Key 全包：对话、图像、视频、声音', 'One key for chat, images, video and sound'), mossOk ? tr('已连接', 'Connected') : tr('未连接', 'Not connected'), mossOk],
-      ['apikey', I.key, tr('自己的 API Key', 'Your own API key'), tr('Anthropic、OpenAI、Gemini 或其他兼容接口', 'Anthropic, OpenAI, Gemini or any compatible endpoint'), keyOk ? `${(s.providers?.[s.provider]?.label || s.provider).split('（')[0]} · ${s.model}` : tr('没有填 Key', 'No key yet'), keyOk],
-      ['agent', I.agent, tr('我的 Agent 账户', 'My agent account'), tr('让你自己的 Claude 或 ChatGPT（Codex）当导演，用你的套餐', 'Your own Claude or ChatGPT (Codex) directs, on your plan'), !agent.on ? tr('连接没打开', 'Connection off') : lastSeen ? tr(`${lastSeen.name} 已连上`, `${lastSeen.name} connected`) : tr('等你的 Agent 连进来', 'Waiting for your agent'), agent.on && !!lastSeen],
+      ['gateway', I.gate, 'MossHub', tr('一个 Key 全包', 'One key for all'), mossOk ? tr('已连接', 'Connected') : tr('未连接', 'Not connected'), mossOk, tr('对话、图像、视频、声音都用这一个 Key', 'Chat, images, video and sound on one key')],
+      ['apikey', I.key, tr('自己的 API Key', 'Your API key'), 'Anthropic · OpenAI · Gemini', keyOk ? `${short(s.providers?.[s.provider]?.label || s.provider)} · ${s.model}` : tr('没有 Key', 'No key'), keyOk, tr('也支持其他兼容 OpenAI 的接口', 'Any OpenAI-compatible endpoint works too')],
+      ['agent', I.agent, tr('我的 Agent 账户', 'My agent'), 'Claude · Codex', !agent.on ? tr('连接没开', 'Off') : lastSeen ? tr(`${lastSeen.name} 已连上`, `${lastSeen.name} connected`) : tr('等待连接', 'Waiting'), agent.on && !!lastSeen, tr('你自己的 Claude 或 ChatGPT（Codex）当导演，用你的套餐', 'Your own Claude or ChatGPT (Codex) directs, on your plan')],
     ];
-    const tileRow = h('div', { class: 'acctiles', role: 'radiogroup', 'aria-label': tr('导演用谁来想', 'Who directs') }, tiles.map(([id, d, title, sub, st, ok]) =>
-      h('button', { class: `acctile ${mode === id ? 'on' : ''}`, role: 'radio', 'aria-checked': String(mode === id), onclick: () => mode !== id && setMode(id) },
+    const tileRow = h('div', { class: 'acctiles', role: 'radiogroup', 'aria-label': tr('导演用谁来想', 'Who directs') }, tiles.map(([id, d, title, sub, st, ok, hint]) =>
+      h('button', { class: `acctile ${mode === id ? 'on' : ''}`, role: 'radio', 'aria-checked': String(mode === id), title: hint, onclick: () => mode !== id && setMode(id) },
         h('span', { class: 'acci' }, ico(d, 20)), h('b', {}, title), h('small', {}, sub),
         h('span', { class: `accst ${ok ? 'ok' : ''}` }, ico(ok ? I.ok : I.no, 12), st))));
+    const testBtn = () => h('button', { class: 'ghost', onclick: () => guard(async () => { const r = await api['settings:testKey'](); toast(`${r.model}: ${r.text}`); }) }, ico(I.plug, 14), t('set.test'));
 
     let detail;
     if (mode === 'gateway') {
-      detail = h('div', { class: 'accdetail' },
-        h('p', { class: 'muted' }, mossOk ? tr(`主 Key 已连接，生成用 ${s.mediaKeyCount || 0} 个 Key。`, `Main key connected; ${s.mediaKeyCount || 0} generation key(s).`) : tr('填一个 MossHub Key，对话和生成就都能用了。', 'Paste a MossHub key and both chat and generation work.')),
-        h('div', { class: 'row' },
+      detail = h('div', { class: 'slist' },
+        row(I.gate, 'MossHub', [chip(mossOk, mossOk ? tr('已连接', 'Connected') : tr('未连接', 'Not connected')), mossOk ? chip(genOk, tr(`生成 Key × ${s.mediaKeyCount || 0}`, `Generation keys × ${s.mediaKeyCount || 0}`)) : null]),
+        h('div', { class: 'sact' },
           h('button', { class: 'primary', onclick: () => { state.welcome = null; setPage('welcome'); } }, mossOk ? tr('重新连接', 'Reconnect') : tr('连接 MossHub', 'Connect MossHub')),
-          mossOk ? h('button', { class: 'ghost', onclick: () => guard(async () => { const r = await api['settings:testKey'](); toast(`${r.model}: ${r.text}`); }) }, t('set.test')) : null));
+          mossOk ? testBtn() : null));
     } else if (mode === 'apikey') {
-      const key = h('input', { type: 'password', placeholder: t('set.keyPh'), autocomplete: 'off' });
-      const choices = Object.entries(s.providers || {}).filter(([id]) => id !== 'gateway').map(([id, p]) => [id, p.label]);
-      const provider = h('select', { 'aria-label': tr('服务', 'Service') }, choices.map(([v, l]) => h('option', { value: v }, l)));
-      provider.value = s.provider === 'gateway' ? 'anthropic' : s.provider;
-      provider.addEventListener('change', () => guard(async () => {
-        const pv = (s.providers || {})[provider.value] || {};
-        state.settings = await api['settings:set']({ provider: provider.value, baseURL: pv.base || '', model: pv.model || s.model });
-        renderSettings();
-      }));
-      detail = h('div', { class: 'accdetail' },
-        h('div', { class: 'grid2' },
-          field(tr('服务', 'Service'), provider, tr('其他兼容 OpenAI 的接口也选「OpenAI 兼容」，再改地址', 'For any other OpenAI-compatible endpoint, pick OpenAI-compatible and change the address')),
-          field(t('set.key'), h('div', { class: 'row' }, key, h('button', { class: 'primary', onclick: () => guard(async () => { state.settings = await api['settings:setKey'](key.value); key.value = ''; toast(t('common.saved')); renderSettings(); }) }, t('set.saveKey'))), keyOk ? '✓' : '✕'),
-          field(t('set.base'), inp('baseURL', 'text', { placeholder: s.providers?.[s.provider]?.base || 'https://api.anthropic.com' })),
-          field(t('set.model'), (() => { const el = inp('model', 'text', { list: 'modelids' }); return h('div', {}, el, h('datalist', { id: 'modelids' }, ['claude-opus-5-5', 'claude-sonnet-5-5', 'gpt-6.1-sol', 'gemini-3.1-pro-preview', 'gemini-3.8-flash'].map((m) => h('option', { value: m })))); })()),
-          field(t('set.auth'), sel('authMode', [['x-api-key', 'x-api-key'], ['bearer', 'Authorization: Bearer']]))),
-        h('div', { class: 'row' }, h('button', { class: 'ghost', onclick: () => guard(async () => { const r = await api['settings:testKey'](); toast(`${r.model}: ${r.text}`); }) }, t('set.test')),
-          h('small', { class: 'muted' }, tr('X 侦察只能用 Anthropic；其余功能哪家都行。', 'X scouting needs Anthropic; everything else works with any of them.'))));
+      const key = h('input', { type: 'password', placeholder: tr('粘贴 Key', 'Paste a key'), autocomplete: 'off', 'aria-label': t('set.key') });
+      const choices = Object.entries(s.providers || {}).filter(([id]) => id !== 'gateway');
+      const cur = s.provider === 'gateway' ? 'anthropic' : s.provider;
+      const modelIn = text('model', { list: 'modelids' });
+      detail = h('div', { class: 'slist' },
+        row(I.globe, tr('服务', 'Service'), seg(cur, choices.map(([id, p]) => [id, short(p.label), p.label]), (v) => guard(async () => {
+          const pv = (s.providers || {})[v] || {};
+          state.settings = await api['settings:set']({ provider: v, baseURL: pv.base || '', model: pv.model || s.model });
+          renderSettings();
+        }), tr('服务', 'Service')), tr('其他兼容 OpenAI 的接口：选「OpenAI 兼容」，再在「高级」里改地址', 'Any other OpenAI-compatible endpoint: pick OpenAI, then change the address under Advanced')),
+        row(I.key, 'Key', h('div', { class: 'keyrow' }, key, h('button', { class: 'primary', onclick: () => guard(async () => { state.settings = await api['settings:setKey'](key.value); key.value = ''; toast(t('common.saved')); renderSettings(); }) }, t('set.saveKey')), chip(keyOk, keyOk ? tr('已存', 'Saved') : tr('没有', 'None'), tr('保存在系统钥匙串', 'Stored in the system keychain'))), t('set.keyHint')),
+        row(I.chat, t('set.model'), [modelIn, h('datalist', { id: 'modelids' }, ['claude-opus-5-5', 'claude-sonnet-5-5', 'gpt-6.1-sol', 'gemini-3.1-pro-preview', 'gemini-3.8-flash'].map((m) => h('option', { value: m })))], tr('X 侦察只能用 Anthropic；其余功能哪家都行', 'X scouting needs Anthropic; everything else works with any')),
+        more(tr('高级', 'Advanced'),
+          row(I.link, tr('地址', 'Address'), text('baseURL', { placeholder: s.providers?.[s.provider]?.base || 'https://api.anthropic.com' }), t('set.base')),
+          row(I.shield, t('set.auth'), segk('authMode', [['x-api-key', 'x-api-key'], ['bearer', 'Bearer']], t('set.auth')))),
+        h('div', { class: 'sact' }, testBtn()));
     } else {
-      const clients = [['claude-desktop', 'Claude Desktop'], ['claude-code', 'Claude Code'], ['codex', tr('Codex（ChatGPT）', 'Codex (ChatGPT)')]];
+      // Three steps: open the connection, add it to your agent, talk to it.
+      const clients = [['claude-desktop', I.desktop, 'Claude Desktop'], ['claude-code', I.term, 'Claude Code'], ['codex', I.term, 'Codex']];
       const cur = state.agentClient || 'claude-desktop';
       const pre = h('pre', { class: 'agentpre' }, '…');
       api['agent:preview'](cur).then((x) => { pre.textContent = x; }).catch(() => {});
       const howTo = {
-        'claude-desktop': tr('一键写进 Claude Desktop 的配置（原文件会备份），然后重启 Claude Desktop。', 'Write it into Claude Desktop’s config (the old file is backed up), then restart Claude Desktop.'),
-        'claude-code': tr('复制这条命令，在终端里运行一次。', 'Copy this command and run it once in a terminal.'),
-        codex: tr('复制这段，加到 ~/.codex/config.toml 里。ChatGPT 网页版和桌面版暂时连不了本机，用 Codex。', 'Copy this into ~/.codex/config.toml. ChatGPT on the web and desktop cannot reach this computer yet; use Codex.'),
+        'claude-desktop': tr('写进 Claude Desktop 的配置（原文件会备份），然后重启 Claude Desktop', 'Written into Claude Desktop’s config (the old file is backed up); then restart Claude Desktop'),
+        'claude-code': tr('复制命令，在终端里运行一次', 'Copy the command and run it once in a terminal'),
+        codex: tr('复制后加到 ~/.codex/config.toml。ChatGPT 网页版和桌面版暂时连不了本机，用 Codex', 'Copy into ~/.codex/config.toml. ChatGPT on the web and desktop cannot reach this computer yet; use Codex'),
       }[cur];
-      const onBox = h('input', { type: 'checkbox' });
-      onBox.checked = !!agent.on;
-      onBox.addEventListener('change', () => guard(async () => { await api['agent:set']({ on: onBox.checked }); renderSettings(); }));
+      const ago = (iso) => { const m = Math.round((Date.now() - Date.parse(iso)) / 60000); return m < 1 ? tr('刚刚', 'just now') : m < 60 ? tr(`${m} 分钟前`, `${m} min ago`) : tr(`${Math.round(m / 60)} 小时前`, `${Math.round(m / 60)} h ago`); };
+      const example = tr('在 SkillsLab 里新建一个 30 秒的咖啡馆短片实验，规划好给我看', 'Make a 30-second café film experiment in SkillsLab and show me the plan');
       const portBox = h('input', { type: 'number', value: String(agent.port || 47821), min: '1024', max: '65535', class: 'portin', 'aria-label': tr('端口', 'Port') });
       portBox.addEventListener('change', () => guard(async () => { await api['agent:set']({ port: Number(portBox.value) }); renderSettings(); }));
-      const ago = (iso) => { const m = Math.round((Date.now() - Date.parse(iso)) / 60000); return m < 1 ? tr('刚刚', 'just now') : m < 60 ? tr(`${m} 分钟前`, `${m} min ago`) : tr(`${Math.round(m / 60)} 小时前`, `${Math.round(m / 60)} h ago`); };
-      detail = h('div', { class: 'accdetail' },
-        h('label', { class: 'check big' }, onBox, h('b', {}, tr('允许这台电脑上的 Agent 连接 SkillsLab', 'Let agents on this computer connect to SkillsLab'))),
-        agent.on ? h('p', { class: `agentst ${agent.error ? 'err' : agent.listening ? 'ok' : ''}` },
-          agent.error ? agent.error : agent.listening
-            ? [tr(`正在本机 127.0.0.1:${agent.port} 等待连接`, `Listening on 127.0.0.1:${agent.port}`), lastSeen ? tr(` · ${lastSeen.name} 连上过（${ago(lastSeen.seen)}）`, ` · ${lastSeen.name} connected (${ago(lastSeen.seen)})`) : '', agent.lastCall ? tr(` · 最近：${agent.lastCall.tool}`, ` · last: ${agent.lastCall.tool}`) : ''].join('')
-            : tr('启动中……', 'Starting…')) : null,
-        agent.on ? h('div', { class: 'agentsetup' },
-          h('div', { class: 'segtabs', role: 'tablist' }, clients.map(([id, label]) => h('button', { class: id === cur ? 'on' : '', role: 'tab', 'aria-selected': String(id === cur), onclick: () => { state.agentClient = id; renderSettings(); } }, label))),
-          h('p', { class: 'muted' }, howTo),
-          pre,
-          h('div', { class: 'row' },
-            cur === 'claude-desktop' && agent.desktop ? h('button', { class: 'primary', onclick: () => guard(async () => { const f = await api['agent:installDesktop'](); if (f) toast(tr('已写入，重启 Claude Desktop 后生效', 'Written; restart Claude Desktop')); }) }, tr('一键加到 Claude Desktop', 'Add to Claude Desktop')) : null,
-            h('button', { class: cur === 'claude-desktop' && agent.desktop ? 'ghost' : 'primary', onclick: () => guard(async () => { await api['agent:copy'](cur); toast(tr('已复制（含连接口令）', 'Copied (with the connection token)')); }) }, tr('复制', 'Copy')),
-            h('div', { class: 'grow' }),
-            h('small', { class: 'muted' }, tr('端口', 'Port')), portBox,
-            h('button', { class: 'ghost', title: tr('换一个连接口令，之前的配置都会失效', 'New token; earlier setups stop working'), onclick: () => guard(async () => { if (!confirm(tr('换口令后，已经配好的 Agent 都要重新复制配置。继续？', 'Agents already set up will need the new setup. Continue?'))) return; await api['agent:rotate'](); renderSettings(); }) }, tr('换口令', 'New token'))),
-          h('p', { class: 'muted small' }, tr('连上以后，在你的 Agent 里直接说，比如：「在 SkillsLab 里新建一个 30 秒的咖啡馆短片实验，规划好给我看」。它能读写实验、查技能库、检查连续性；要花钱生成时，SkillsLab 会先弹窗问你。', 'Once connected, just ask your agent, e.g. “make a 30-second café film experiment in SkillsLab and show me the plan”. It can read and write experiments, search skills and check continuity; before anything costs money, SkillsLab asks you.'))) : null,
-        h('p', { class: 'muted small' }, tr('SkillsLab 不登录、也不保存你的 Claude 或 ChatGPT 账户：是你的 Agent 连到这台电脑上的 SkillsLab，用量算在你自己的套餐里。连接只对本机开放，要带口令。', 'SkillsLab never signs in to or stores your Claude or ChatGPT account: your agent connects to SkillsLab on this computer, on your own plan. The connection is local-only and needs a token.')));
+      const step = (n, done, title, ...body) => h('div', { class: `gstep ${done ? 'done' : ''}` }, h('span', { class: 'gnum' }, done ? ico(I.ok, 14) : String(n)), h('div', { class: 'gbody' }, h('b', {}, title), body));
+      const listening = agent.on && agent.listening && !agent.error;
+      detail = h('div', { class: 'guide' },
+        step(1, listening, tr('打开本机连接', 'Open the local connection'),
+          h('div', { class: 'row tight' }, sw(agent.on, (v) => guard(async () => { await api['agent:set']({ on: v }); renderSettings(); }), tr('允许这台电脑上的 Agent 连接', 'Let agents on this computer connect')),
+            agent.on ? (agent.error ? chip(false, tr('没打开', 'Failed'), agent.error) : chip(listening, listening ? `127.0.0.1:${agent.port}` : tr('启动中…', 'Starting…'))) : null)),
+        step(2, !!lastSeen, tr('加到你的 Agent', 'Add it to your agent'),
+          h('div', { class: `clientcards ${agent.on ? '' : 'off'}`, role: 'radiogroup', 'aria-label': tr('你的 Agent', 'Your agent') }, clients.map(([id, d, label]) =>
+            h('button', { class: `clientcard ${id === cur ? 'on' : ''}`, role: 'radio', 'aria-checked': String(id === cur), disabled: !agent.on, onclick: () => { state.agentClient = id; renderSettings(); } }, ico(d, 18), h('span', {}, label)))),
+          agent.on ? h('div', { class: 'row tight' },
+            cur === 'claude-desktop' && agent.desktop ? h('button', { class: 'primary', onclick: () => guard(async () => { const f = await api['agent:installDesktop'](); if (f) toast(tr('已写入，重启 Claude Desktop 后生效', 'Written; restart Claude Desktop')); }) }, ico(I.plug, 14), tr('一键添加', 'Add')) : null,
+            h('button', { class: cur === 'claude-desktop' && agent.desktop ? 'ghost' : 'primary', onclick: () => guard(async () => { await api['agent:copy'](cur); toast(tr('已复制（含连接口令）', 'Copied (with the connection token)')); }) }, ico(I.copy, 14), tr('复制', 'Copy')),
+            tip(howTo),
+            h('details', { class: 'peek' }, h('summary', {}, tr('看一眼', 'Peek')), pre)) : null),
+        step(3, !!agent.lastCall, tr('在 Agent 里直接说', 'Just ask your agent'),
+          h('div', { class: 'saycard' }, h('span', { class: 'grow' }, `“${example}”`),
+            h('button', { class: 'iconbtn', 'aria-label': tr('复制这句', 'Copy this'), title: tr('复制这句', 'Copy this'), onclick: () => { navigator.clipboard?.writeText(example).then(() => toast(tr('已复制', 'Copied')), () => {}); } }, ico(I.copy, 14))),
+          h('div', { class: 'row tight' },
+            lastSeen ? chip(true, tr(`${lastSeen.name} · ${ago(lastSeen.seen)}`, `${lastSeen.name} · ${ago(lastSeen.seen)}`)) : chip(false, tr('还没连上', 'Not connected yet')),
+            agent.lastCall ? chip(true, agent.lastCall.tool) : null)),
+        h('div', { class: 'row tight trust' },
+          chip(true, tr('不登录你的账户', 'Never signs in as you'), tr('SkillsLab 不登录、也不保存你的 Claude 或 ChatGPT 账户：是你的 Agent 连到这台电脑上的 SkillsLab，用量算在你自己的套餐里。', 'SkillsLab never signs in to or stores your Claude or ChatGPT account: your agent connects to SkillsLab on this computer, on your own plan.')),
+          chip(true, tr('只对本机开放', 'Local only')),
+          chip(true, tr('要口令', 'Token required')),
+          chip(true, tr('花钱前先问你', 'Asks before paid runs'), tr('Agent 要生成画面或视频时，SkillsLab 会先弹窗问你', 'Before your agent generates pictures or video, SkillsLab asks you'))),
+        more(tr('高级', 'Advanced'),
+          row(I.plug, tr('端口', 'Port'), portBox),
+          row(I.key, tr('连接口令', 'Token'), h('button', { class: 'ghost', onclick: () => guard(async () => { if (!confirm(tr('换口令后，已经配好的 Agent 都要重新复制配置。继续？', 'Agents already set up will need the new setup. Continue?'))) return; await api['agent:rotate'](); renderSettings(); }) }, tr('换一个', 'New token')), tr('换口令后，之前配好的 Agent 都要重新复制', 'Earlier setups stop working'))));
     }
-    // What works with this setup.
-    const caps = [
-      [tr('规划和对话', 'Planning & chat'), mode === 'agent' ? agent.on : s.hasApiKey, mode === 'agent' ? tr('你的 Agent', 'your agent') : (s.providers?.[s.provider]?.label || '').split('（')[0]],
-      [tr('图像', 'Images'), s.mediaKeyCount > 0, s.imageModel],
-      [tr('视频（带对白音效）', 'Video (with sound)'), s.mediaKeyCount > 0, s.videoModel],
-      [tr('剪自己的素材', 'Cutting your footage'), true, tr('本机，不花钱', 'local, free')],
-      [tr('联网搜索', 'Web search'), s.webSearch !== false && (mode === 'agent' || s.hasApiKey), ''],
-    ];
-    const capRow = h('div', { class: 'caps' }, caps.map(([name, ok, note]) => h('span', { class: `cap ${ok ? 'ok' : ''}`, title: note || '' }, ico(ok ? I.ok : I.no, 12), name)));
     const acctSec = h('section', { class: 'setsec', id: 'set-acct' },
-      h('h2', {}, tr('模型与账户', 'Models & accounts')),
-      h('p', { class: 'muted' }, tr('导演（规划、对话、看素材）用谁来想，选一种。画面和声音的生成在下一节单独设置。', 'Pick who does the director’s thinking (planning, chat, looking at footage). Generating pictures and sound is set up in the next section.')),
-      tileRow, h('div', { class: 'card form' }, detail), capRow);
+      secHead(I.chat, tr('模型与账户', 'Models & accounts'), tr('导演（规划、对话、看素材）用谁来想。画面和声音在下一节。', 'Who does the director’s thinking (planning, chat, looking at footage). Pictures and sound are in the next section.')),
+      tileRow, h('div', { class: 'card' }, detail));
 
     // ---------- 画面和声音 ----------
-    const mediaKey = h('textarea', { rows: 2, placeholder: tr('MossHub Key，可以填多个（每行一个），每个 Key 能用的模型不同时会自动分配', 'MossHub keys, one per line; calls are routed to a key that can use the model'), autocomplete: 'off' });
+    const mediaKey = h('textarea', { rows: 1, placeholder: tr('粘贴 Key，每行一个', 'Paste keys, one per line'), autocomplete: 'off', 'aria-label': tr('生成用 Key', 'Generation keys') });
+    const modelsP = genOk ? api['media:models']().catch(() => []) : Promise.resolve([]);
+    // A model: a list of what the keys can use when we know it, else a text box.
+    const modelPick = (k, re) => {
+      const box = h('span', { class: 'mpick' }, text(k));
+      modelsP.then((all) => {
+        const list = (all || []).filter((m) => re.test(m));
+        if (!list.length) return;
+        const el = h('select', { 'aria-label': k }, [...new Set([s[k], ...list].filter(Boolean))].map((m) => h('option', { value: m }, m)));
+        el.value = s[k] || list[0];
+        el.addEventListener('change', () => save1(k, el.value));
+        put(box, el);
+      });
+      return box;
+    };
     const genSec = h('section', { class: 'setsec', id: 'set-gen' },
-      h('h2', {}, tr('画面和声音', 'Pictures & sound')),
-      h('p', { class: 'muted' }, mode === 'agent'
-        ? tr('你的 Agent 负责规划；出定妆照、关键帧、视频和配乐仍要一个生成用的 Key。只剪自己拍的素材不需要。', 'Your agent plans; reference sheets, keyframes, video and music still need a generation key. Cutting your own footage does not.')
-        : tr('定妆照、关键帧、带对白音效的视频和配乐，都通过 MossHub 这类网关生成。选 MossHub 时主 Key 会自动用上。', 'Reference sheets, keyframes, video with sound and music are generated through a MossHub-style gateway; with MossHub the main key is used.')),
-      h('div', { class: 'card form' },
-        field(tr('生成用 Key', 'Generation keys'), h('div', { class: 'row' }, mediaKey,
+      secHead(I.image, tr('画面和声音', 'Pictures & sound'), tr('定妆照、关键帧、带对白音效的视频和配乐，都通过 MossHub 这类网关生成；选 MossHub 时主 Key 自动用上。只剪自己拍的素材不需要 Key。', 'Reference sheets, keyframes, video with sound and music go through a MossHub-style gateway; with MossHub the main key is used. Cutting your own footage needs no key.')),
+      h('div', { class: 'card slist' },
+        row(I.key, tr('生成 Key', 'Keys'), h('div', { class: 'keyrow' }, mediaKey,
           h('button', { class: 'primary', onclick: () => guard(async () => { state.settings = await api['settings:setMediaKey'](mediaKey.value); mediaKey.value = ''; toast(t('common.saved')); renderSettings(); }) }, t('set.saveKey')),
-          h('button', { class: 'ghost', onclick: () => guard(async () => { const m = await api['media:models'](); toast(tr(`可用模型 ${m.length} 个：`, `${m.length} models: `) + m.slice(0, 8).join(', ')); }) }, t('set.test'))),
-          s.mediaKeyCount ? `✓ ${s.mediaKeyCount} ${tr('个 Key', 'key(s)')}${s.mediaKeyShared ? tr('（使用主 Key）', ' (main key)') : ''}` : '✕'),
-        h('div', { class: 'grid2' },
-          field(tr('接口地址', 'Endpoint'), inp('mediaBaseURL', 'text', { placeholder: tr('网关的 /v1 地址', 'The gateway /v1 address') })),
-          field(tr('图像模型', 'Image model'), inp('imageModel')),
-          field(tr('视频模型（含原生音频）', 'Video model (native audio)'), inp('videoModel')),
-          field(tr('视频分辨率', 'Video resolution'), sel('videoResolution', [['1080p', '1080p'], ['720p', '720p'], ['480p', '480p']])),
-          field(tr('听音检查模型', 'Listening model'), inp('listenModel'))),
-        h('details', { class: 'setmore' }, h('summary', {}, tr('搜索、预览和预算', 'Search, previews and budget')),
-          h('div', { class: 'grid2' },
-            h('label', { class: 'check' }, inp('webSearch', 'checkbox'), tr('导演可以联网搜索（查参考片、事实、趋势）', 'The director may search the web (references, facts, trends)')),
-            field(tr('搜索用的模型（留空自动选）', 'Search model (empty: automatic)'), inp('searchModel', 'text', { placeholder: 'gpt-6.1-sol / claude-opus-5-5' })),
-            field(tr('预览资源地址（大图和预览视频）', 'Preview address (full stills and clips)'), inp('previewBaseURL', 'text', { placeholder: s.previewSource === 'remote' ? tr('已内置', 'built in') : 'https://…' })),
-            field(tr('实验预算', 'Lab budget'), inp('labBudget', 'number')),
-            field(tr('单张图价格（可选，用于估算）', 'Price per image (optional)'), inp('priceImage', 'number', { step: '0.01' })),
-            field(tr('每秒视频价格（可选）', 'Price per video second (optional)'), inp('priceVideoSecond', 'number', { step: '0.01' }))))));
+          chip(genOk, genOk ? `× ${s.mediaKeyCount}${s.mediaKeyShared ? tr(' · 主 Key', ' · main') : ''}` : tr('没有', 'None')),
+          h('button', { class: 'iconbtn', title: t('set.test'), 'aria-label': t('set.test'), onclick: () => guard(async () => { const m = await api['media:models'](); toast(tr(`可用模型 ${m.length} 个：`, `${m.length} models: `) + m.slice(0, 8).join(', ')); }) }, ico(I.plug, 15))),
+          tr('可以填多个，每个 Key 能用的模型不同时会自动分配', 'Several keys: each call goes to a key that can use the model')),
+        row(I.image, tr('图像', 'Images'), modelPick('imageModel', /image|seedream|banana|imagen|flux/i)),
+        row(I.video, tr('视频', 'Video'), modelPick('videoModel', /seedance|video|veo|kling|wan|hailuo|sora/i), tr('带原生对白和音效', 'With native dialogue and sound')),
+        row(I.frame, tr('清晰度', 'Resolution'), segk('videoResolution', [['480p', '480p'], ['720p', '720p'], ['1080p', '1080p']], tr('视频分辨率', 'Video resolution'))),
+        row(I.ear, tr('听音', 'Listening'), modelPick('listenModel', /gemini|audio/i), tr('检查生成的声音，也给自己拍的素材写字幕', 'Checks generated sound and transcribes your footage')),
+        row(I.globe, tr('联网搜索', 'Web search'), swk('webSearch', tr('导演可以联网搜索', 'The director may search the web'), true), tr('查参考片、事实、趋势', 'References, facts, trends')),
+        more(tr('地址、预览和预算', 'Address, previews and budget'),
+          row(I.link, tr('接口地址', 'Endpoint'), text('mediaBaseURL', { placeholder: tr('网关的 /v1 地址', 'The gateway /v1 address') })),
+          row(I.globe, tr('搜索模型', 'Search model'), text('searchModel', { placeholder: tr('自动', 'Automatic') })),
+          row(I.eye, tr('预览地址', 'Previews'), text('previewBaseURL', { placeholder: s.previewSource === 'remote' ? tr('已内置', 'built in') : 'https://…' }), tr('大图和预览视频从这里取', 'Where full stills and clips come from')),
+          row(I.coin, tr('实验预算', 'Budget'), stepper('labBudget', 0, 100000, 10)),
+          row(I.image, tr('每张图', 'Per image'), num('priceImage', { step: '0.01', min: '0' }), tr('可选，用于估算花费', 'Optional, for estimates')),
+          row(I.video, tr('每秒视频', 'Per video second'), num('priceVideoSecond', { step: '0.01', min: '0' }), tr('可选，用于估算花费', 'Optional, for estimates')))));
 
     // ---------- 我的导演 ----------
     const personaSec = h('section', { class: 'setsec', id: 'set-persona' },
-      h('h2', {}, tr('我的导演', 'My director')),
-      h('div', { class: 'card personacard' }, h('span', { class: 'botface', html: window.sslabBot ? window.sslabBot('done', 40) : '' }),
-        h('div', { class: 'grow' }, h('p', { class: 'muted' }, tr('从你的实验里学口味和经验，下次规划时直接用上。', 'Learns your taste and what worked from your experiments, and uses it next time.'))),
+      secHead(I.persona, tr('我的导演', 'My director')),
+      h('div', { class: 'card personacard', title: tr('从你的实验里学口味和经验，下次规划时直接用上', 'Learns your taste and what worked, and uses it next time') },
+        h('span', { class: 'botface', html: window.sslabBot ? window.sslabBot('done', 40) : '' }),
+        h('div', { class: 'grow' }, h('b', {}, tr('越用越懂你', 'Gets to know you')), h('div', { class: 'row tight' }, chip(true, tr('口味', 'Taste')), chip(true, tr('经验', 'What worked')), chip(true, tr('只在本机', 'On this computer')))),
         h('button', { class: 'primary', onclick: () => window.openPersona(S) }, tr('打开', 'Open'))));
 
     // ---------- 学技法 ----------
-    const screenKey = h('input', { type: 'password', placeholder: t('set.screenKeyPh'), autocomplete: 'off' });
+    const screenKey = h('input', { type: 'password', placeholder: tr('粘贴 Key', 'Paste a key'), autocomplete: 'off', 'aria-label': t('set.screenKey') });
     const optional = ['youtube.com', 'youtu.be', 'bilibili.com', 'github.com', 'reddit.com', 'vimeo.com', 'instagram.com', 'tiktok.com', 'xiaohongshu.com'];
-    const hostBoxes = optional.map((hst) => { const cb = h('input', { type: 'checkbox', value: hst }); cb.checked = (s.extraHosts || []).includes(hst); return h('label', { class: 'check' }, cb, hst); });
+    const hosts = new Set(s.extraHosts || []);
+    const hostChips = h('div', { class: 'hostchips' },
+      ['x.com', 'twitter.com'].map((x) => h('span', { class: 'chip on fixed', title: tr('总是允许', 'Always allowed') }, ico(I.ok, 12), x)),
+      optional.map((x) => h('button', { class: `chip ${hosts.has(x) ? 'on' : ''}`, 'aria-pressed': String(hosts.has(x)), onclick: (e) => {
+        if (hosts.has(x)) hosts.delete(x); else hosts.add(x);
+        e.currentTarget.classList.toggle('on', hosts.has(x));
+        e.currentTarget.setAttribute('aria-pressed', String(hosts.has(x)));
+        save1('extraHosts', [...hosts]);
+      } }, x)));
+    const efforts = [['low', tr('低', 'Low')], ['medium', tr('中', 'Med')], ['high', tr('高', 'High')], ['xhigh', tr('更高', 'X-high')], ['max', tr('最高', 'Max')]];
     const learnSec = h('section', { class: 'setsec', id: 'set-learn' },
-      h('h2', {}, tr('学技法', 'Learn')),
-      h('div', { class: 'card form' },
-        h('div', { class: 'grid2' },
-          field(t('set.language'), sel('language', [['Chinese', '中文'], ['English', 'English'], ['Japanese', '日本語']])),
-          field(t('set.scoutEffort'), sel('scoutEffort', efforts)),
-          field(t('set.analysisEffort'), sel('analysisEffort', efforts)),
-          field(t('set.maxCands'), inp('maxCandidates', 'number')),
-          field(t('set.maxTurns'), inp('maxTurns', 'number')),
-          field(t('set.maxFrames'), inp('maxFrames', 'number')),
-          h('label', { class: 'check' }, inp('autoReverse', 'checkbox'), t('set.auto'))),
-        field(t('set.hosts'), h('div', { class: 'hosts' }, h('span', { class: 'muted' }, 'x.com · twitter.com · t.co · twimg.com +'), hostBoxes)),
-        h('details', { class: 'setmore' }, h('summary', {}, t('set.screen')),
-          h('p', { class: 'muted' }, t('set.screenHint')),
-          h('label', { class: 'check' }, inp('screenEnabled', 'checkbox'), t('set.screenOn')),
-          h('div', { class: 'grid2' },
-            field(t('set.screenBase'), inp('screenBaseURL', 'text', { placeholder: 'https://your-gateway.example.com/v1' })),
-            field(t('set.screenModel'), inp('screenModel', 'text', { placeholder: 'gemini-3.8-flash' })),
-            field(t('set.screenWindow'), inp('screenWindow', 'number')),
-            field(t('set.screenStride'), inp('screenStride', 'number')),
-            field(t('set.screenTopK'), inp('screenTopK', 'number'))),
-          field(t('set.screenKey'), h('div', { class: 'row' }, screenKey,
+      secHead(I.eye, tr('学技法', 'Learn')),
+      h('div', { class: 'card slist' },
+        row(I.lang, t('set.language'), segk('language', [['Chinese', '中文'], ['English', 'EN'], ['Japanese', '日本語']], t('set.language'))),
+        row(I.bolt, tr('侦察力度', 'Scout effort'), segk('scoutEffort', efforts, t('set.scoutEffort')), tr('越高越仔细，也越慢、越贵', 'Higher is more careful, slower and costlier')),
+        row(I.bolt, tr('逆向力度', 'Analysis effort'), segk('analysisEffort', efforts, t('set.analysisEffort')), tr('逆向和蒸馏用', 'For reverse-engineering and distilling')),
+        row(I.repeat, tr('自动逆向', 'Auto reverse'), swk('autoReverse', t('set.auto')), t('set.auto')),
+        more(tr('侦察范围', 'Scout scope'),
+          row(I.list, tr('候选', 'Candidates'), stepper('maxCandidates', 1, 30), t('set.maxCands')),
+          row(I.repeat, tr('轮数', 'Turns'), stepper('maxTurns', 5, 120, 5), t('set.maxTurns')),
+          row(I.image, tr('关键帧', 'Keyframes'), stepper('maxFrames', 6, 40, 2), t('set.maxFrames')),
+          row(I.globe, tr('网站', 'Sites'), hostChips, t('set.hosts'), 'stack')),
+        more(t('set.screen'),
+          row(I.filter, t('set.screenOn'), swk('screenEnabled', t('set.screenOn')), t('set.screenHint')),
+          row(I.link, t('set.screenBase'), text('screenBaseURL', { placeholder: 'https://your-gateway.example.com/v1' })),
+          row(I.chat, t('set.screenModel'), text('screenModel', { placeholder: 'gemini-3.8-flash' })),
+          row(I.clock, tr('窗口 / 步长（秒）', 'Window / stride (s)'), [stepper('screenWindow', 3, 30), stepper('screenStride', 1, 30)]),
+          row(I.list, t('set.screenTopK'), stepper('screenTopK', 1, 6)),
+          row(I.key, 'Key', h('div', { class: 'keyrow' }, screenKey,
             h('button', { class: 'primary', onclick: () => guard(async () => { state.settings = await api['settings:setScreenKey'](screenKey.value); screenKey.value = ''; toast(t('common.saved')); renderSettings(); }) }, t('set.saveKey')),
-            h('button', { class: 'ghost', onclick: () => guard(async () => { const r = await api['settings:testScreen'](); toast(`${r.model}: ${r.text}`); }) }, t('set.test'))), s.hasScreenKey ? '✓' : '✕'))));
+            chip(!!s.hasScreenKey, s.hasScreenKey ? tr('已存', 'Saved') : tr('没有', 'None')),
+            h('button', { class: 'iconbtn', title: t('set.test'), 'aria-label': t('set.test'), onclick: () => guard(async () => { const r = await api['settings:testScreen'](); toast(`${r.model}: ${r.text}`); }) }, ico(I.plug, 15)))))));
 
     // ---------- 存储和工具 ----------
-    const ws = inp('workspace');
-    const sd = inp('skillsInstallDir');
+    const pathCtl = (k) => {
+      // Long paths keep their end, which is the part that tells folders apart.
+      const tail = (x) => (!x ? '—' : x.length > 44 ? `…${x.slice(-43)}` : x);
+      const code = h('code', { class: 'pathv', title: s[k] || '' }, tail(s[k]));
+      return h('div', { class: 'pathctl' }, code, h('button', { class: 'ghost', onclick: () => guard(async () => { const d = await api['app:pickDir'](); if (d) { code.textContent = tail(d); code.title = d; save1(k, d); } }) }, ico(I.folder, 14), t('set.pick')));
+    };
     const storeSec = h('section', { class: 'setsec', id: 'set-store' },
-      h('h2', {}, tr('存储和工具', 'Storage & tools')),
-      h('div', { class: 'card form' },
-        field(t('set.workspace'), h('div', { class: 'row' }, ws, h('button', { class: 'ghost', onclick: async () => { const d = await api['app:pickDir'](); if (d) ws.value = d; } }, t('set.pick')))),
-        field(t('set.skillsDir'), h('div', { class: 'row' }, sd, h('button', { class: 'ghost', onclick: async () => { const d = await api['app:pickDir'](); if (d) sd.value = d; } }, t('set.pick')))),
-        field(t('set.tools'), h('div', {}, h('div', {}, tools && tools.ffmpeg ? `ffmpeg: ${tools.ffmpeg}` : t('set.ffmpegMissing')), h('div', {}, tools && tools.ytdlp ? `yt-dlp: ${tools.ytdlp}` : t('set.ytdlpMissing')), h('small', { class: 'muted' }, `v${tools ? tools.version : ''}`)))));
+      secHead(I.folder, tr('存储和工具', 'Storage & tools')),
+      h('div', { class: 'card slist' },
+        row(I.folder, t('set.workspace'), pathCtl('workspace'), tr('实验、素材分析和成片都放在这里', 'Experiments, footage notes and films live here')),
+        row(I.folder, tr('技能', 'Skills'), pathCtl('skillsInstallDir'), t('set.skillsDir')),
+        row(I.tool, t('set.tools'), [
+          chip(!!tools?.ffmpeg, 'ffmpeg', tools?.ffmpeg || t('set.ffmpegMissing')),
+          chip(!!tools?.ytdlp, 'yt-dlp', tools?.ytdlp || t('set.ytdlpMissing')),
+          h('span', { class: 'cap' }, `v${tools ? tools.version : ''}`)])));
 
     // ---------- 数据：完整对话轨迹 ----------
-    const traceBox = h('input', { type: 'checkbox' });
-    traceBox.checked = !!s.saveTraces;
-    traceBox.addEventListener('change', () => guard(async () => { state.settings = await api['settings:set']({ saveTraces: traceBox.checked }); renderSettings(); }));
     const mb = (b) => (b < 1048576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1048576).toFixed(1)} MB`);
     const dataSec = h('section', { class: 'setsec', id: 'set-data' },
-      h('h2', {}, tr('数据', 'Data')),
-      h('div', { class: 'card form' },
-        h('label', { class: 'check big' }, traceBox, h('b', {}, tr('保存完整对话轨迹', 'Keep full conversation traces'))),
-        h('p', { class: 'muted small' }, tr('打开后，导演每一轮对话、重新规划、看素材和生成，都会把发给模型的完整内容、模型原样的回复（含思考过程）、用量和耗时存进实验文件夹；你的 Agent 通过本机连接调用的每个工具也一起记下。图片和声音只记大小。只存在这台电脑上，导出时才会打包。', 'When on, every director turn, replan, footage look and generation keeps the complete request sent to the model, its raw reply (thinking included), usage and time in the experiment\'s folder; tool calls from your agent over the local connection are kept too. Images and sound are recorded by size only. It stays on this computer until you export it.')),
-        h('div', { class: 'row tracerow' },
-          h('span', { class: 'muted small' }, traceStats.files ? tr(`已保存 ${traceStats.turns} 轮 · ${traceStats.projects} 个实验 · ${mb(traceStats.bytes)}`, `${traceStats.turns} turns · ${traceStats.projects} experiments · ${mb(traceStats.bytes)}`) : tr('还没有保存的轨迹', 'No traces yet')),
-          h('div', { class: 'grow' }),
-          h('button', { class: 'primary', disabled: !traceStats.files, onclick: () => guard(async () => { const r = await api['traces:export'](); if (r) toast(tr(`已导出 ${r.files} 个文件、${r.experiments.length} 个实验`, `Exported ${r.files} files from ${r.experiments.length} experiments`)); }) }, tr('一键导出', 'Export')),
-          h('button', { class: 'ghost', disabled: !traceStats.files, onclick: () => guard(async () => { await api['traces:clear'](); renderSettings(); }) }, tr('清空', 'Clear'))),
-        h('p', { class: 'muted small' }, tr('导出是一个 zip：所有轨迹、相关实验的对话和规划（project.json）、侦察记录、「我的导演」记忆，外加一份说明文件。', 'The export is a zip: all traces, each experiment\'s chat and plan (project.json), scouting logs, the My director memory, and a manifest.'))));
+      secHead(I.list, tr('数据', 'Data')),
+      h('div', { class: 'card slist' },
+        row(I.list, tr('完整对话轨迹', 'Full traces'), swk('saveTraces', tr('保存完整对话轨迹', 'Keep full conversation traces'), true),
+          tr('打开后，每一轮对话、规划、看素材和生成，发给模型的完整内容、原样回复（含思考）、用量和耗时都存进实验文件夹；你的 Agent 调用的工具也记下。图片和声音只记大小。只在本机，导出时才打包。', 'When on, every turn, plan, footage look and generation keeps the full request, the raw reply (thinking included), usage and time in the experiment’s folder; your agent’s tool calls too. Images and sound by size only. Stays on this computer until exported.')),
+        h('div', { class: 'setrow' }, h('span', { class: 'sico' }), h('div', { class: 'row tight grow' },
+          traceStats.files ? [chip(true, tr(`${traceStats.turns} 轮`, `${traceStats.turns} turns`)), chip(true, tr(`${traceStats.projects} 个实验`, `${traceStats.projects} experiments`)), chip(true, mb(traceStats.bytes))] : chip(false, tr('还没有', 'None yet'))),
+          h('div', { class: 'sctl' },
+            h('button', { class: 'primary', disabled: !traceStats.files, title: tr('一个 zip：所有轨迹、相关实验的对话和规划、侦察记录、「我的导演」记忆和一份说明', 'One zip: all traces, each experiment’s chat and plan, scouting logs, the My director memory and a manifest'), onclick: () => guard(async () => { const r = await api['traces:export'](); if (r) toast(tr(`已导出 ${r.files} 个文件、${r.experiments.length} 个实验`, `Exported ${r.files} files from ${r.experiments.length} experiments`)); }) }, ico(I.copy, 14), tr('导出', 'Export')),
+            h('button', { class: 'ghost', disabled: !traceStats.files, onclick: () => guard(async () => { await api['traces:clear'](); renderSettings(); }) }, tr('清空', 'Clear'))))));
 
     // ---------- 更新 · 开发者 ----------
-    const updCard = h('div', { class: 'card form', id: 'updcard' });
+    const updCard = h('div', { class: 'card slist', id: 'updcard' });
     fillUpdateCard(updCard);
-    const dev = h('input', { type: 'checkbox' });
-    dev.checked = !!s.devMode;
-    dev.addEventListener('change', () => guard(async () => { state.settings = await api['settings:set']({ devMode: dev.checked }); render(); }));
-    const updSec = h('section', { class: 'setsec', id: 'set-upd' }, h('h2', {}, tr('更新', 'Updates')), updCard);
-    const devSec = h('section', { class: 'setsec', id: 'set-dev' }, h('h2', {}, tr('开发者', 'Developer')),
-      h('div', { class: 'card' }, h('label', { class: 'check' }, dev, h('b', {}, t('set.dev'))), h('p', { class: 'muted devhint' }, t('set.devHint'))));
+    const updSec = h('section', { class: 'setsec', id: 'set-upd' }, secHead(I.update, tr('更新', 'Updates')), updCard);
+    const devSec = h('section', { class: 'setsec', id: 'set-dev' }, secHead(I.code, tr('开发者', 'Developer')),
+      h('div', { class: 'card slist' }, row(I.code, t('set.dev'), sw(s.devMode, (v) => guard(async () => { state.settings = await api['settings:set']({ devMode: v }); render(); }), t('set.dev')), t('set.devHint'))));
 
-    const secs = [['set-acct', tr('模型与账户', 'Models & accounts')], ['set-gen', tr('画面和声音', 'Pictures & sound')], ['set-persona', tr('我的导演', 'My director')], ['set-learn', tr('学技法', 'Learn')], ['set-store', tr('存储和工具', 'Storage & tools')], ['set-data', tr('数据', 'Data')], ['set-upd', tr('更新', 'Updates')], ['set-dev', tr('开发者', 'Developer')]];
+    const secs = [['set-acct', I.chat, tr('模型', 'Models')], ['set-gen', I.image, tr('画面声音', 'Media')], ['set-persona', I.persona, tr('导演', 'Director')], ['set-learn', I.eye, tr('学技法', 'Learn')], ['set-store', I.folder, tr('存储', 'Storage')], ['set-data', I.list, tr('数据', 'Data')], ['set-upd', I.update, tr('更新', 'Updates')], ['set-dev', I.code, tr('开发者', 'Developer')]];
     put($view,
       h('header', { class: 'pagehead' }, h('h1', {}, t('set.title'))),
-      h('nav', { class: 'setnav', 'aria-label': tr('设置分区', 'Sections') }, secs.map(([id, label]) => h('button', { onclick: () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, label))),
-      acctSec, genSec, personaSec, learnSec, storeSec, dataSec, updSec, devSec,
-      h('div', { class: 'setsave' }, h('small', { class: 'muted' }, tr('改完输入框里的内容记得保存；开关和按钮会马上生效。', 'Text fields need Save; switches and buttons take effect at once.')), h('div', { class: 'grow' }), h('button', { class: 'primary', onclick: save }, t('set.save'))));
+      ovSec,
+      h('nav', { class: 'setnav', 'aria-label': tr('设置分区', 'Sections') }, secs.map(([id, d, label]) => h('button', { onclick: () => go(id) }, ico(d, 14), label))),
+      acctSec, genSec, personaSec, learnSec, storeSec, dataSec, updSec, devSec);
   }
 
   // ---------- events from main ----------

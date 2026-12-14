@@ -21,7 +21,7 @@ Each Lab experiment has an editable 3D stage. Open it from the experiment toolba
 |---|---|
 | **Home** | One box. Say what to make and it opens a Lab experiment; paste a link or drop a video to learn from it; or start from the videos you shot. |
 | **Skills** | 635 video-generation skills, each with a preview, plus the ones you import. |
-| **Lab** | Pick a few videos and skills as a recipe; a director agent plans and makes a longer film with dialogue, sound effects and BGM, from scratch or from your footage. |
+| **Lab** | Pick a few videos and skills as a recipe; a director agent plans and makes a longer film with dialogue, sound effects and BGM. Footage you shot gets a cut bench instead: AI picks what to keep, the pauses are cut, a package goes on top. |
 | **Assets** | Characters, settings and props you reuse across experiments; finished films are collected here. |
 | **Learn** | Find videos on X → reverse-engineer them shot by shot → distill a `SKILL.md`. |
 
@@ -58,14 +58,20 @@ Each Lab experiment has an editable 3D stage. Open it from the experiment toolba
 
 ![Make a film from my footage](docs/img/footage-en.png)
 
-Shot a lot on a trip and want a vlog? Start from **Make a film from my footage** on Home (or the Lab).
+Talked to camera for seven minutes and want one? Shot a trip and want a vlog? Start from **Make a film from my footage** on Home. Nothing is generated: the film is cut from your clips in three steps, and you can check each one.
 
-- **Pick the videos** you shot, or a whole folder. They stay where they are; nothing is copied.
-- **Say what to make** (*a light 1-minute vlog of my Paris trip, in order*) and add skills if you like; editing and vlog skills are suggested from your words.
-- **The director looks first**: every clip is sampled and described by a vision model (a model that can listen also hears it): the place, the people, whether someone speaks, and the best few seconds.
-- **Then it plans the film from your footage**: each shot names a clip and the seconds it takes. Those shots are cut on your computer right after planning, so they cost nothing; only what your footage lacks (an opening mood shot, a bridge between scenes) is generated. Then BGM and the cut as above.
-- In the Lab, **My footage** shows every clip and how often it is used, and a shot can be pointed at any stretch of any clip.
-- It is also a quick way to test a brief: same footage, different words, see what the director makes of it.
+1. **AI picks the content.** Each clip's sound is measured every 10 ms to find where someone talks, to a hundredth of a second, and a listening model writes down the words of each stretch, marking "um", breaths and noise. A model then reads the transcript sentence by sentence, each with an id, plus what the silent clips show, and returns a paper edit: which sentences to keep and in what order, which picture goes over which sentence, where scenery stands on its own, chapters and words to highlight. It keeps the last good take of anything said twice and drops what goes nowhere. It names ids only, never times, so no cut lands mid-word.
+2. **The pauses are cut by the sound.** Each kept sentence is cut at its own pauses: breaths and filler go, and pauses close down to **Natural**, **Tight** or **Fast** (anything over 0.5, 0.28 or 0.15 s), with a little room left so speech doesn't sound clipped. Cuts land on whole frames with the sound to match, so a hundred jump cuts stay in sync.
+3. **A fixed package goes on top.** Captions from the transcript, a title, chapter cards, music ducked under the talk and even loudness, from a template: **Talk · white captions**, **Vlog · light**, **Explainer · highlights** or **Cut only**. A skill you import that carries a `packaging.json` (with its own logo, intro, outro, music or `.cube` look) becomes a package too. Every export comes with an `.srt`.
+
+![The cut bench](docs/img/footage-lab-en.png)
+
+On the **cut bench** you can untick a sentence (ticking it again puts it back where it was), click its words to fix a caption, put a picture over it, move it up or down, switch the pause setting, package or music, rename the film, or write *shorter, only the how-to parts* and let the AI pick again. Then **Cut again**. Cutting happens on your computer and costs nothing.
+
+- Your clips stay where they are; nothing is copied, and your footage never goes to video generation.
+- Without a generation key the talk is still found and the pauses still cut, without captions.
+- Your own agent can do the picking: `cut_read` gives it the transcript by id, `cut_write` sets the cut ([below](#your-own-agent-account)).
+- How it works: [docs/design/2026-12-footage-cut.md](docs/design/2026-12-footage-cut.md).
 
 ## My director
 
@@ -85,11 +91,11 @@ A personal agent that gets better the more you use the Lab, from your own work o
 
 The director can be your own Claude or ChatGPT instead of a key you paste in. Under **Settings → Models & accounts** pick one of three: **MossHub** (one key for chat, images, video and sound), **your own API key** (Anthropic, OpenAI, Gemini or any compatible endpoint), or **my agent account**.
 
-- **How it connects**: turn on *Let agents on this computer connect*. SkillsLab opens a local connection (MCP) on 127.0.0.1, and your agent connects to it: **Claude Desktop** in one click (its config is written for you, the old file backed up), **Claude Code** with one command, **Codex** with a few lines for `~/.codex/config.toml`. ChatGPT on the web and desktop cannot reach your computer yet; use Codex.
-- **What it can do**: create and read experiments, write the whole plan (director, characters, every shot), change a shot, check continuity and cost, search and read the skill library, look at keyframes and the finished film, and leave notes in the experiment's chat, marked with who wrote them.
+- **How it connects**: Settings walks you through three steps. Open the local connection: SkillsLab listens for MCP on 127.0.0.1. Add it to your agent: **Claude Desktop** in one click (its config is written for you, the old file backed up), **Claude Code** with one copied command, **Codex** with a few copied lines for `~/.codex/config.toml`. Then just ask it. Each step turns green when it's done. ChatGPT on the web and desktop cannot reach your computer yet; use Codex.
+- **What it can do**: create and read experiments, write the whole plan (director, characters, every shot), change a shot, check continuity and cost, search and read the skill library, look at keyframes and the finished film, read a footage cut's transcript and set the cut (`cut_read`, `cut_write`), and leave notes in the experiment's chat, marked with who wrote them.
 - **Money stays your call**: before anything is generated, SkillsLab shows the estimate in a dialog and waits for your yes.
 - **Your account stays yours**: SkillsLab never signs in to or stores your Claude or ChatGPT account; your agent connects to SkillsLab, and its usage counts against your own plan. The connection only accepts this computer, needs a token (kept in the system keychain, shown masked) and refuses requests from web pages. **New token** cuts off every earlier setup.
-- Pictures, video and music still need a generation key (MossHub or another gateway); cutting your own footage does not.
+- Pictures, video and music still need a generation key (MossHub or another gateway). Cutting your own footage works without one; with one, it is also transcribed and captioned.
 
 ## Conversation traces
 
@@ -112,7 +118,7 @@ Tracing never changes what is sent. Everything stays on your computer. **Export*
 1. Download from [Releases](../../releases/latest).
    - **macOS**: the `.dmg` for your chip; drag the app to Applications. It is signed and notarised.
    - **Windows 10/11 (x64)**: `SkillsLab-Studio-<version>-setup-x64.exe` installs for your user only, no admin needed. It is not signed yet, so SmartScreen asks once: **More info → Run anyway**. The `…-portable-x64.exe` runs without installing. Windows on ARM runs it under emulation.
-2. Open it and choose who directs: paste a MossHub key (one key for everything), your own API key (Anthropic, OpenAI-compatible or Gemini), or connect your own agent account ([above](#your-own-agent-account)). Keys are stored in the system keychain. With a gateway, enter its /v1 address once under Settings → Pictures & sound and the same key also drives image, video and sound generation in the Lab; with another provider add a gateway key there. X scouting needs Anthropic. `ant auth login` or `ANTHROPIC_API_KEY` work too. For segment screening, add an OpenAI-compatible endpoint that accepts video (Settings → Learn → Segment screening); without one, videos are analysed whole.
+2. Open it and choose who directs: paste a MossHub key (one key for everything), your own API key (Anthropic, OpenAI-compatible or Gemini), or connect your own agent account ([above](#your-own-agent-account)). Keys are stored in the system keychain. With a gateway, enter its /v1 address once under Settings → Pictures & sound and the same key also drives image, video and sound generation in the Lab; with another provider add a gateway key there. X scouting needs Anthropic. `ant auth login` or `ANTHROPIC_API_KEY` work too. For segment screening, add an OpenAI-compatible endpoint that accepts video (Settings → Learn → Segment screening); without one, videos are analysed whole. Settings opens with a row of tiles showing what works now; a crossed-out tile takes you to what it needs, and every setting takes effect as you change it.
 3. Updates: the app checks for a new version a little after it starts and then every few hours, shows what changed, and downloads and installs it when you agree (restart now or when you quit; on macOS it puts the old version back if the new one does not start) (Settings → Updates: channel, automatic checks, check now; **Check for Updates…** in the app menu on macOS).
 4. Optional: yt-dlp for YouTube and Bilibili links (`brew install yt-dlp` on macOS, `winget install yt-dlp` on Windows). ffmpeg is fetched automatically the first time it is needed (about 30 MB), unless one is already installed.
 
@@ -163,6 +169,7 @@ Each manifest line is `{"id", "file", "label", "note", "meta": {"dataset"}}`. Ru
 - The scout is read-only. A click that would like, repost, reply, follow or post is intercepted and needs your yes; the default is no.
 - It opens x.com, twitter.com, t.co and twimg.com, and nothing else unless you add a site.
 - Videos stay on your computer. A skill carries technique descriptions, your own generalised prompts and a credits file, never the creator's media or their prompt text copied word for word.
+- Cutting your own footage sends short stretches of sound and a few frames per clip to the listening and vision models, only to transcribe and describe them; the footage itself is never sent to video generation.
 - The agent connection is off until you turn it on, listens only on this computer, needs a token and refuses web pages; paid generation always asks you first.
 - Conversation traces are off by default and never leave your computer unless you export them. The app sends no analytics of its own.
 
