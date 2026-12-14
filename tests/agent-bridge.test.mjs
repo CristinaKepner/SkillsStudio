@@ -142,7 +142,7 @@ test('agent tools: write a plan, check it, and never generate without the user s
   assert.equal(r.properties.director.required, undefined);
 });
 
-async function motionClient(t) {
+async function motionClient(t, { confirm, renderMotion, ffmpeg = null } = {}) {
   const { registerLab } = await import('../src/main/lab/ipc.mjs');
   const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'bridge-motion-'));
   const { libraryCatalog } = await import('../src/main/lab/mine.mjs');
@@ -162,9 +162,12 @@ async function motionClient(t) {
   const H = {};
   registerLab({
     handle: (name, fn) => { H[name] = fn; }, resources, emit() {}, client: () => null,
-    settings: { get: k => k === 'workspace' ? ws : undefined, mediaKeys: () => [] }, tools: () => ({ ffmpeg: null }),
+    settings: { get: k => k === 'workspace' ? ws : undefined, mediaKeys: () => [] }, tools: () => ({ ffmpeg }), renderMotion,
   });
-  const tools = agentTools({ call: async (name, ...args) => H[name](...args), client: () => 'Test', digest: () => '', catalog: () => catalog, canGenerate: () => false });
+  const tools = agentTools({
+    call: async (name, ...args) => H[name](...args), client: () => 'Test', digest: () => '', catalog: () => catalog,
+    canGenerate: () => false, confirm, ffmpeg: () => ffmpeg, abs: rel => path.resolve(ws, rel),
+  });
   const bridge = await startAgentBridge({ port: 0, token: TOKEN, tools, info: { name: 'skillslab', version: 'test' } });
   t.after(() => bridge.close());
   async function call(name, args = {}) {
@@ -223,6 +226,39 @@ test('MCP director selects Remotion for a shot or a whole plan without silent fa
   await assert.rejects(call('lab_write_plan', { id, plan: forced }), /Remotion/);
   await assert.rejects(update({ executor: 'remotion', what: 'Rejected' }), /Remotion/);
   assert.deepEqual((await call('lab_open', { id })).plan.shots[0], forcedShot);
+});
+
+test('MCP asks before rendering only the selected animation with its recipe skills', async (t) => {
+  const renders = [];
+  const approvals = [];
+  let approve = false;
+  const call = await motionClient(t, {
+    confirm: async ({ detail }) => { approvals.push(detail); return approve; },
+    renderMotion: async (ctx, shot) => {
+      renders.push([shot.n, shot.motionId, ctx.motionSkills().names]);
+      return { kind: 'remotion', status: 'done', file: 'fixture.mp4' };
+    },
+  });
+  const { id } = await call('lab_create', { brief: 'Orbit' });
+  await call('lab_add_skill', { id, skill: 'remotion-explainer' });
+  await call('lab_write_plan', { id, plan: { director: {}, shots: [{ what: 'Orbit', executor: 'remotion', seconds: 2 }, { what: 'Sky', seconds: 4 }] } });
+  const { motionId } = (await call('lab_open', { id })).plan.shots[0];
+  assert.equal((await call('lab_check', { id })).cost.motionShots, 1);
+  const clips = { id, what: 'clips', shots: [1] };
+  assert.match(await call('lab_generate', clips), /declined/);
+  assert.match(approvals[0], /1.*Remotion/);
+  assert.deepEqual(renders, []);
+  approve = true;
+  const started = await call('lab_generate', clips);
+  assert.deepEqual(started.estimate, { images: 0, videoSeconds: 0, cost: null, motionShots: 1 });
+  const status = await call('lab_status', { id });
+  assert.deepEqual(renders, [[1, motionId, ['remotion-explainer']]]);
+  assert.deepEqual(status.shots.map(s => [s.executor, s.clip]), [['remotion', 'done'], ['video', 'none']]);
+  await call('lab_update_shot', { id, n: 1, fields: { what: 'Orbit faster' } });
+  assert.equal((await call('lab_status', { id })).shots[0].clip, 'stale');
+  assert.equal((await call('lab_open', { id })).generated.clips[1], 'stale');
+  await call('lab_update_shot', { id, n: 1, fields: { executor: 'video' } });
+  assert.equal((await call('lab_status', { id })).shots[0].clip, 'none');
 });
 
 test('lab:applyPlan normalises a hand-written plan and lab:say leaves a note', async () => {
