@@ -55,6 +55,7 @@ try {
     assert.equal(url, '/v1/messages');
     assert.equal(auth, 'Bearer fixture-gateway-token');
     assert.equal(body.model, 'motion-test-model');
+    assert.equal(body.max_tokens, 32000);
     assert.doesNotMatch(JSON.stringify(body), /fixture-gateway-token/);
   }
   assert.match(JSON.stringify(seen.at(-1).body.messages), /first orbit/);

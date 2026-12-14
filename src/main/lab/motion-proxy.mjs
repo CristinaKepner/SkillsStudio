@@ -35,7 +35,7 @@ function translate(body, anthropic) {
     }
   }
   const instructions = system.filter(Boolean).join('\n');
-  const max_tokens = 16000;
+  const max_tokens = 32000;
   if (anthropic) return { model: body.model, messages, tools, system: instructions, max_tokens };
   return { model: body.model, messages: [{ role: 'system', content: instructions }, ...messages], tools, stream: false, max_tokens };
 }

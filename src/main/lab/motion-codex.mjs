@@ -6,6 +6,7 @@ import { promisify } from 'node:util';
 import { withMotionProvider } from './motion-proxy.mjs';
 
 const exec = promisify(execFile);
+const authorTimeoutMs = 15 * 60 * 1000;
 const install = path.join(runtimeRoot, 'author/node_modules/@openai');
 const windows = process.platform === 'win32';
 const uuid = /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
@@ -80,11 +81,12 @@ export async function authorTurn(workspace, provider, bundle, prompt, signal) {
       '-c', 'model_provider="skillslab"',
       '-c', `model_providers.skillslab={name="SkillsLab",base_url="${url}",wire_api="responses",env_key="SKILLSLAB_TURN_TOKEN",stream_max_retries=0,request_max_retries=0}`,
       ...(previous ? ['resume', previous] : []), '-'];
-    const proc = exec(bin, args, { cwd, env: environment(workspace, token, bin), signal, windowsHide: true, timeout: 300000, maxBuffer: 16 << 20 });
+    const proc = exec(bin, args, { cwd, env: environment(workspace, token, bin), signal, windowsHide: true, timeout: authorTimeoutMs, maxBuffer: 16 << 20 });
     proc.child.stdin.on('error', () => {});
     proc.child.stdin.end(`${selected ? `Use these selected project skills: ${selected}.\n` : ''}${prompt}`);
     const { stdout } = await proc.catch(e => {
       signal?.throwIfAborted();
+      if (e.killed) throw Error(`Codex 编写动画超过 ${authorTimeoutMs / 60000} 分钟，请精简镜头后重试。`);
       const detail = e.stdout?.trim().split('\n').map(line => { try { return JSON.parse(line); } catch { return null; } }).findLast(x => x?.type === 'turn.failed')?.error?.message;
       throw Error(`Codex 动画执行失败：${String(detail || e.stderr || e.code).replaceAll(token, '[redacted]').slice(-600)}`);
     });
