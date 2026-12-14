@@ -5,14 +5,15 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { threeSpec, threeDigest, threeKickoff } from '../src/main/lab/three.mjs';
 import { registerLab } from '../src/main/lab/ipc.mjs';
 import { digest } from '../src/main/lab/agent.mjs';
+import { findTools } from '../src/main/media/tools.mjs';
 
-const require = createRequire(import.meta.url);
 const RESOURCES = fileURLToPath(new URL('../resources', import.meta.url));
+// The bundled ffmpeg-static binary, or one on PATH; CI installs without it (npm ci --ignore-scripts).
+const FFMPEG = findTools({ refresh: true }).ffmpeg;
 
 test('a 3D request is cleaned and bounded; unusable ones are refused', () => {
   assert.throws(() => threeSpec({ mode: 'replicate', caseId: '../etc' }), /3D 长视频案例/);
@@ -46,13 +47,14 @@ function lab(t, extra = {}) {
     handle: (name, cb) => handlers.set(name, cb),
     settings: { get: (key) => ({ workspace, model: 'test-model' })[key] },
     resources: RESOURCES, client: () => null, emit: () => {},
-    tools: () => ({ ffmpeg: require('ffmpeg-static') }),
+    tools: () => ({ ffmpeg: FFMPEG }),
     ...extra,
   });
   return { workspace, call: (name, ...a) => handlers.get(name)(...a) };
 }
 
 test('replicating a case makes an experiment with the case, the choices and the white-model clip', async (t) => {
+  if (!FFMPEG) return t.skip('no ffmpeg on this machine');
   const asked = [];
   const { workspace, call } = lab(t, { previewFile: async (rel) => { asked.push(rel); return path.join(RESOURCES, rel); } });
   const p = await call('lab:create3d', { mode: 'replicate', caseId: 'wb-case-02', story: '火星骑兵', roles: [{ from: '骑兵前排', to: '机甲骑手' }], scene: { from: '黄土坡', to: '红色沙丘' }, style: '写实电影', duration: 10 });
@@ -63,7 +65,7 @@ test('replicating a case makes an experiment with the case, the choices and the 
   assert.ok(fs.existsSync(clip));
   // The white-model half of the 1280×360 side-by-side preview.
   let info = '';
-  try { execFileSync(require('ffmpeg-static'), ['-hide_banner', '-i', clip], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { info = String(e.stderr); }
+  try { execFileSync(FFMPEG, ['-hide_banner', '-i', clip], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { info = String(e.stderr); }
   assert.match(info, /640x360/);
   assert.match(p.kickoff, /reference\/wb-case-02-whitebox\.mp4/);
   const saved = await call('lab:get', p.id);
@@ -89,11 +91,12 @@ test('building a world records places, people and settings for the Director', as
 });
 
 test('a case with a whole-film white model is replicated from that full clip, segment by segment', async (t) => {
+  if (!FFMPEG) return t.skip('no ffmpeg on this machine');
   const asked = [];
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lab-3d-full-'));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
   const clip = path.join(tmp, 'full_L2.mp4');
-  execFileSync(require('ffmpeg-static'), ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=72x128:rate=24:duration=1', '-pix_fmt', 'yuv420p', clip]);
+  execFileSync(FFMPEG, ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=72x128:rate=24:duration=1', '-pix_fmt', 'yuv420p', clip]);
   const { workspace, call } = lab(t, { previewFile: async (rel) => { asked.push(rel); return clip; } });
   const p = await call('lab:create3d', { mode: 'replicate', caseId: 'wb-flova-08' });
   assert.deepEqual(asked, ['longform/wb-flova-08/full_L2.mp4']);
