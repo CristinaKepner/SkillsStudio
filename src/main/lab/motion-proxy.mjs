@@ -35,11 +35,18 @@ function translate(body, anthropic) {
     }
   }
   const instructions = system.filter(Boolean).join('\n');
-  if (anthropic) return { model: body.model, messages, tools, system: instructions, max_tokens: 16000 };
-  return { model: body.model, messages: [{ role: 'system', content: instructions }, ...messages], tools, stream: false };
+  const max_tokens = 16000;
+  if (anthropic) return { model: body.model, messages, tools, system: instructions, max_tokens };
+  return { model: body.model, messages: [{ role: 'system', content: instructions }, ...messages], tools, stream: false, max_tokens };
 }
 
 function reply(res, data, body, anthropic) {
+  // Some gateways replace truncated command arguments with valid but empty JSON.
+  if (anthropic ? data.stop_reason === 'max_tokens' : data.choices?.[0]?.finish_reason === 'length') {
+    const used = anthropic ? data.usage?.output_tokens : data.usage?.completion_tokens;
+    const detail = Number.isInteger(used) ? ` at ${used} output tokens` : '';
+    return res.writeHead(422).end(`Animation provider truncated the response${detail}. Split the scene into smaller edits.`);
+  }
   const message = data.choices?.[0]?.message;
   const blocks = anthropic ? data.content : [
     { type: 'text', text: message?.content },
