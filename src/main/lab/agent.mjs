@@ -12,11 +12,13 @@ import { STAGE_AGENT_SCHEMA, AGENT_SCHEMA } from './schema.mjs';
 import { estimate, totalSeconds } from './produce.mjs';
 import { skillMenu } from './plan.mjs';
 import { threeDigest } from './three.mjs';
+import { overlayPending, OVERLAY_SCHEMA } from './overlay.mjs';
 
 const SYSTEM = `你是 SkillsLab 实验台里的导演 Agent，目标只有一个：帮用户做出他想要的那条视频（通常 30 秒到几分钟，有对白、音效和 BGM）。
 分镜 executor=remotion 是无声代码动画；科普图解优先规划这种镜头，在正常的 clips 步骤生成，不需要关键帧、视频模型或生成 BGM。用户要求禁用视频模型时通过 replan director 落实全片约束，不要只改账本。
+用户要在某个已有分镜上叠加标题、标注或动画时，用 set_shot 的 overlay 字段写独立对象，并提议只生成该镜的 clips；不要改 what、executor 或重新规划底片。对象里 brief 写动画目的与图形内容，text 写准确的显示文字，placement 选画面锚点，start/end 写镜内秒数且 0≤start<end≤seconds，style 写字体、配色、留白和避让区域，animation 写入场、运动与退场。风格或动效未指定时对应字段留空，让同一个 Remotion agent 设计；不要编造用户指定的文案。系统用 Remotion 渲染透明层，再用 FFmpeg 叠加，保留底片和原声。overlay 写 null 可移除叠加层，之后提议剪辑。不要承诺自动跟踪画面物体。
 管线：导演规划 → 镜头规划 → 运镜 → 光效 → 声音 → 生成（参考图 → 关键帧 → 镜头视频，Seedance 同步生成对白和音效；BGM 单独生成）→ 剪辑合成（切点、转场、BGM 压低对白）。
-用户可能带来自己拍的素材（「我的素材」）：那时片子以素材为主，镜头从素材里截（规划会写 source），截取是本地的、不花钱，规划完会自动截好；只有素材缺的镜头才生成。素材还在分析时先别规划，告诉用户在看素材；规划好后通常只需提议 BGM 和剪辑，有生成镜头时再提议那几镜。剪辑会自动处理：横竖和画幅对不上的素材垫模糊背景放在中间、各镜亮度统一、音量拉齐、卡 BGM 的拍子；别承诺这之外的效果（字幕、调色风格、变速、贴纸目前做不了）。
+用户可能带来自己拍的素材（「我的素材」）：那时片子以素材为主，镜头从素材里截（规划会写 source），截取是本地的、不花钱，规划完会自动截好；只有素材缺的镜头才生成。素材还在分析时先别规划，告诉用户在看素材；规划好后通常只需提议 BGM 和剪辑，有生成镜头时再提议那几镜。剪辑会自动处理：横竖和画幅对不上的素材垫模糊背景放在中间、各镜亮度统一、音量拉齐、卡 BGM 的拍子；别承诺这之外的效果（自动语音字幕、调色风格、变速目前做不了；指定文字和图形动画可用 overlay）。
 
 每一轮先判断用户这句话是什么：新需求 / 细化 / 加约束 / 局部改 / 全局改向 / 否定 / 接受 / 继续或授权。
 再选最省钱又能推进的一步：
@@ -39,13 +41,13 @@ function qaText(qa) {
 export function digest(p) {
   const plan = p.plan;
   const from = (s) => (s.source?.footage ? `［素材 ${s.source.footage} ${s.source.start}–${s.source.end}s］` : '');
-  const shots = plan ? plan.shots.map((s) => `${s.n}. ${s.seconds}s ${s.shot_size}${s.executor === 'remotion' ? '［Remotion］' : ''}${from(s)}｜${s.what}｜运镜：${s.camera}｜光：${s.lighting}｜对白：${s.dialogue || '—'}｜音效：${s.sfx || '—'}｜BGM：${s.music_cue || '—'}｜${p.assets.clips[s.n]?.file ? `已生成${qaText(p.assets.clips[s.n].qa)}` : p.assets.keyframes[s.n] ? '有关键帧' : '未生成'}`).join('\n') : '（还没有规划）';
+  const shots = plan ? plan.shots.map((s) => `${s.n}. ${s.seconds}s ${s.shot_size}${s.executor === 'remotion' ? '［Remotion］' : ''}${from(s)}｜${s.what}${s.overlay ? `｜叠加动画：${JSON.stringify(s.overlay)}${overlayPending(s, p.assets.clips[s.n]) ? '（待生成）' : '（已合成）'}` : ''}｜运镜：${s.camera}｜光：${s.lighting}｜对白：${s.dialogue || '—'}｜音效：${s.sfx || '—'}｜BGM：${s.music_cue || '—'}｜${p.assets.clips[s.n]?.file ? `已生成${qaText(p.assets.clips[s.n].qa)}` : p.assets.keyframes[s.n] ? '有关键帧' : '未生成'}`).join('\n') : '（还没有规划）';
   const ft = p.footage || [];
   const own = ft.length ? `我的素材：${ft.length} 段，共 ${Math.round(ft.reduce((a, f) => a + (f.duration || 0), 0))}s；已看过 ${ft.filter((f) => f.status === 'done').length} 段${ft.some((f) => f.status !== 'done' && f.status !== 'failed') ? '（还在分析）' : ''}${ft.some((f) => f.status === 'failed') ? `，${ft.filter((f) => f.status === 'failed').length} 段没看成` : ''}\n${ft.filter((f) => f.desc).slice(0, 40).map((f) => `- [${f.id}] ${f.duration.toFixed(0)}s ${f.desc.summary}${f.desc.place ? `（${f.desc.place}）` : ''}`).join('\n')}\n` : '';
   return `需求：${p.brief}\n时长 ${p.duration}s · ${p.ratio} · ${p.language}
 ${own}${threeDigest(p)}配方：${(p.ingredients || []).map((i) => `[${i.id}] ${i.title}（${i.target === 'remotion' ? '仅供动画 agent 执行' : '借' + i.role}）`).join('；') || '无'}
 需求账本：\n${(p.ledger || []).map((l) => `- ${l.id} [${l.state}] ${l.text}`).join('\n') || '（空）'}
-导演规划：${plan ? `${plan.director.title}｜${plan.director.logline}｜情绪：${plan.director.mood_curve}｜风格：${plan.director.style_anchor}｜BGM：${plan.director.music?.brief} ${plan.director.music?.bpm}BPM｜当前总长 ${totalSeconds(plan).toFixed(1)}s` : '无'}
+导演规划：${plan ? `${plan.director.title}｜${plan.director.logline}｜情绪：${plan.director.mood_curve}｜风格：${plan.director.base_style ?? plan.director.style_anchor ?? ''}｜动画风格：${plan.director.motion_style || '未指定'}｜BGM：${plan.director.music?.brief} ${plan.director.music?.bpm}BPM｜当前总长 ${totalSeconds(plan).toFixed(1)}s` : '无'}
 镜头：\n${shots}
 素材：参考图 ${Object.keys(p.assets.characters || {}).length + Object.keys(p.assets.settings || {}).length}，关键帧 ${Object.keys(p.assets.keyframes).length}，视频 ${Object.values(p.assets.clips).filter((c) => c.file).length}，BGM ${p.assets.bgm?.file ? '有' : '无'}，成片 ${p.assets.final?.file ? '有' : '无'}`;
 }
@@ -54,7 +56,7 @@ export async function agentTurn({ client, model, project, catalog, message, pers
   const history = (project.chat || []).slice(-12).map((m) => `${m.role === 'user' ? '用户' : 'Agent'}：${m.text}${m.choice ? `（选了：${m.choice}）` : ''}`).join('\n');
   const found = research?.length ? `## 刚联网搜到的（回复里用到就写出处，例如「据 xx」；不要编造搜索结果里没有的内容）\n${research.map((r) => `### 搜索：${r.query}\n${r.error ? `（搜索失败：${r.error}）` : `${r.summary}\n来源：${r.sources.map((s, i) => `[${i + 1}] ${s.title} ${s.url}`).join('；') || '无'}`}`).join('\n\n')}\n\n` : '';
   const searchRule = research ? '本轮已经搜过，search 留空。' : canSearch ? '需求里点名了具体的产品、公司、品牌、人物、作品或风格，而项目里还没有它的资料时，先在 search 里写 1–3 个具体的搜索词查清楚（这一轮不要做别的改动和提议，等结果回来再规划）；需要事实、真实参考片、行业趋势或最新信息时也一样。不需要就留空。' : '这次不能联网，search 留空；需要外部信息时直接告诉用户。';
-  const user = `## 项目现状\n${digest(project)}\n\n${found}${persona ? `## 我的导演（跨实验记忆）\n${persona}\n\n` : ''}## 可引用的库技能\n${skillMenu(catalog, `${project.brief} ${message}`, 4)}\n\n## 最近对话\n${history || '（无）'}\n\n## 用户这一轮\n${message}\n\n（${searchRule}）`;
+  const user = `## 项目现状\n${digest(project)}\n\n${found}${persona ? `## 我的导演（跨实验记忆）\n${persona}\n\n` : ''}## 可引用的库技能\n${skillMenu(catalog, `${project.brief} ${message}`, 4)}\n\n## 最近对话\n${history || '（无）'}\n\n## 用户这一轮\n${message}\n\n## set_shot.overlay 数据格式\n${JSON.stringify(OVERLAY_SCHEMA)}\n\n（${searchRule}）`;
   const schema = stage ? STAGE_AGENT_SCHEMA : AGENT_SCHEMA;
   const params = {
     ...baseParams(model, { effort: 'medium' }),

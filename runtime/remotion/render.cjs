@@ -31,10 +31,14 @@ function restrictImports(root) {
 }
 
 async function main() {
-  const [root, browserExecutable, shot, w, h, frames] = process.argv.slice(2);
+  const [root, browserExecutable, shot, w, h, frames, mode, first = '0', last = frames] = process.argv.slice(2);
   if (!/^[\da-f-]{36}$/.test(shot)) throw Error('Invalid shot id');
+  const overlay = mode === 'overlay';
+  const start = Number(first), end = Number(last);
+  if (overlay && (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end <= start || end > Number(frames))) throw Error('Invalid overlay frame window');
+  const scene = overlay ? `()=> <Sequence from={${start}} durationInFrames={${end - start}}><Scene/></Sequence>` : 'Scene';
   const entryPoint = path.join(root, 'index.jsx');
-  await fs.writeFile(entryPoint, `import React from 'react'; import {Composition,registerRoot} from 'remotion'; import Scene from './shots/${shot}/Scene.tsx'; registerRoot(()=> <Composition id="Shot" component={Scene} fps={24} width={${Number(w)}} height={${Number(h)}} durationInFrames={${Number(frames)}}/>);`, { flag: 'wx' });
+  await fs.writeFile(entryPoint, `import React from 'react'; import {Composition,Sequence,registerRoot} from 'remotion'; import Scene from './shots/${shot}/Scene.tsx'; registerRoot(()=> <Composition id="Shot" component={${scene}} fps={24} width={${Number(w)}} height={${Number(h)}} durationInFrames={${Number(frames)}}/>);`, { flag: 'wx' });
   const serveUrl = await bundle({ entryPoint, rootDir: __dirname, outDir: path.join(root, 'bundle'), enableCaching: false, webpackOverride: restrictImports(root) });
   const index = path.join(serveUrl, 'index.html');
   const policy = "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
@@ -43,7 +47,7 @@ async function main() {
   await fs.writeFile(index, html.replace('<head>', `<head><meta http-equiv="Content-Security-Policy" content="${policy}">`));
   const options = { serveUrl, browserExecutable, chromeMode: 'chrome-for-testing', logLevel: 'error' };
   const composition = await selectComposition({ ...options, id: 'Shot' });
-  await renderMedia({ ...options, composition, codec: 'h264', outputLocation: path.join(root, 'clip.mp4'), concurrency: 2 });
+  await renderMedia({ ...options, composition, outputLocation: path.join(root, overlay ? 'overlay.mov' : 'clip.mp4'), concurrency: 2, ...(overlay ? { codec: 'prores', proResProfile: '4444', pixelFormat: 'yuva444p10le', imageFormat: 'png' } : { codec: 'h264' }) });
 }
 
 main().catch(e => { console.error(e.message); process.exitCode = 1; });
