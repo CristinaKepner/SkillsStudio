@@ -6,8 +6,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { findTools } from '../src/main/media/tools.mjs';
 
-test('real Lab UI manages a Remotion layer on an ordinary shot', { skip: process.platform === 'linux' && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY }, async () => {
+test('real Lab UI manages a Remotion layer on an ordinary shot', { skip: !findTools({ refresh: true }).ffmpeg || (process.platform === 'linux' && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY) }, async () => {
   const { default: electron } = await import('electron');
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'overlay-app-'));
   try {

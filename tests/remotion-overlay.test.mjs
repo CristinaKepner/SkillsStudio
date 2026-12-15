@@ -42,7 +42,7 @@ async function fixture(t) {
   return { ws, store, project, ctx, requests, baseFile, layerFile };
 }
 
-test('selected existing shot gets an alpha overlay without replacing its base or audio', async t => {
+test('selected existing shot gets an alpha overlay without replacing its base or audio', { skip: !ffmpeg }, async t => {
   const { project, ctx, requests, store, baseFile } = await fixture(t);
   assert.deepEqual(estimate(project, 'clips', [1]), { images: 0, videoSeconds: 0, cost: null, motionShots: 1 });
   const untouched = project.assets.clips[2];
@@ -62,7 +62,7 @@ test('selected existing shot gets an alpha overlay without replacing its base or
   assert.deepEqual(estimate(project, 'clips', [1]), { images: 0, videoSeconds: 0, cost: null });
 });
 
-test('overlay revisions reuse the clean base and removal restores it through Lab IPC', async t => {
+test('overlay revisions reuse the clean base and removal restores it through Lab IPC', { skip: !ffmpeg }, async t => {
   const { ws, project, store, ctx, baseFile } = await fixture(t);
   const handlers = new Map();
   registerLab({ handle: (name, fn) => handlers.set(name, fn), settings: { get: key => key === 'workspace' ? ws : undefined } });
@@ -87,7 +87,7 @@ test('overlay revisions reuse the clean base and removal restores it through Lab
   await assert.rejects(update({ ...spec(), end: 2 }), /分镜时长/);
 });
 
-test('failed and obsolete overlays leave the base intact and cannot silently export', async t => {
+test('failed and obsolete overlays leave the base intact and cannot silently export', { skip: !ffmpeg }, async t => {
   const { ctx, project } = await fixture(t);
   const base = project.assets.clips[1];
   const failed = Object.assign(Object.create(ctx), { renderMotion: async () => { throw Error('alpha render failed'); } });
@@ -98,7 +98,7 @@ test('failed and obsolete overlays leave the base intact and cannot silently exp
   assert.equal(project.assets.clips[1], base);
 });
 
-test('an overlay on a Remotion base renders the base once and retains its independent source', async t => {
+test('an overlay on a Remotion base renders the base once and retains its independent source', { skip: !ffmpeg }, async t => {
   const { ctx, project, baseFile, layerFile, store } = await fixture(t);
   const shot = project.plan.shots[0];
   shot.executor = 'remotion';
@@ -118,7 +118,7 @@ test('an overlay on a Remotion base renders the base once and retains its indepe
   assert.equal(calls.length, 2);
 });
 
-test('footage remains the base route when a shot requests an overlay', async t => {
+test('footage remains the base route when a shot requests an overlay', { skip: !ffmpeg }, async t => {
   const { ctx, project, store, baseFile, requests } = await fixture(t);
   project.footage = [{ id: 'own', path: store.abs(baseFile), duration: 1 }];
   const shot = project.plan.shots[0];
@@ -130,7 +130,7 @@ test('footage remains the base route when a shot requests an overlay', async t =
   assert.equal(project.assets.clips[1].base.file, baseFile);
 });
 
-test('MCP can attach and remove an overlay without replacing the saved video', async t => {
+test('MCP can attach and remove an overlay without replacing the saved video', { skip: !ffmpeg }, async t => {
   const { ws, project, store, baseFile } = await fixture(t);
   const handlers = {};
   registerLab({ handle: (name, fn) => { handlers[name] = fn; }, emit() {}, settings: { get: key => key === 'workspace' ? ws : undefined } });
@@ -158,7 +158,7 @@ test('overlay contracts validate director fields and detect every material revis
   for (const patch of [{ text: 'New text' }, { start: 0.25 }, { end: 0.75 }, { placement: 'bottom-right' }, { style: 'gold' }, { animation: 'slide' }]) assert.equal(overlayPending({ overlay: { ...expected, ...patch } }, clip), true);
 });
 
-test('external plans keep overlay and base executors separate and reject unavailable animation', async t => {
+test('external plans keep overlay and base executors separate and reject unavailable animation', { skip: !ffmpeg }, async t => {
   const { ws, project, store } = await fixture(t);
   const handlers = {};
   const before = process.env.SKILLSSTUDIO_MOTION;
@@ -178,7 +178,7 @@ test('external plans keep overlay and base executors separate and reject unavail
   assert.deepEqual(shot.overlay, spec());
 });
 
-test('legacy saved requests upgrade at the project boundary without losing accepted media', async t => {
+test('legacy saved requests upgrade at the project boundary without losing accepted media', { skip: !ffmpeg }, async t => {
   const { project, store } = await fixture(t);
   project.plan.shots[0].overlay = 'old request';
   project.assets.clips[1].overlay = { brief: 'old request', file: 'accepted-alpha.mov' };
@@ -189,7 +189,7 @@ test('legacy saved requests upgrade at the project boundary without losing accep
   assert.equal(overlayPending(read.plan.shots[0], read.assets.clips[1]), false);
 });
 
-test('silent bases stay silent after composition', async t => {
+test('silent bases stay silent after composition', { skip: !ffmpeg }, async t => {
   const { ctx, project, store } = await fixture(t);
   const silent = store.rel(project.id, 'silent.mp4');
   ff(['-i', store.abs(project.assets.clips[1].file), '-an', '-c:v', 'copy', store.abs(silent)]);
