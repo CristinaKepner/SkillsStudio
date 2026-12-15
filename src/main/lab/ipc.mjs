@@ -1,6 +1,7 @@
 // IPC surface of the Lab. Registered from main.mjs with the app's shared services.
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseOverlay, overlayKey } from './overlay.mjs';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
 import { motionProvider } from './motion-provider.mjs';
 import { codexBinary } from './motion-codex.mjs';
@@ -201,19 +202,30 @@ export function registerLab(svc) {
   function checkExecutor(p, shot, motion) {
     if (shot.executor !== undefined && !['video', 'remotion'].includes(shot.executor)) throw Error('Use executor "video" or "remotion".');
     const target = route(p, shot);
-    if (target === 'remotion' && !motion) throw Error('Remotion is unavailable. Check the local Codex CLI, Remotion renderer and Chrome or Edge. The plan was not changed.');
+    if ((target === 'remotion' || shot.overlay) && !motion) throw Error('Remotion is unavailable. Check the local Codex CLI, Remotion renderer and Chrome or Edge. The plan was not changed.');
     return target;
   }
 
   function setShot(p, n, fields, motion) {
     const sh = p.plan?.shots.find((x) => x.n === n);
     if (!sh) return false;
-    const allowed = ['act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'skills', 'story', 'state', 'source'];
+    const allowed = ['act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'skills', 'story', 'state', 'source', 'overlay'];
     // Names models tend to use for the picture field.
     const ALIAS = { description: 'what', picture: 'what', action: 'what', 画面: 'what', light: 'lighting', sound: 'sfx', duration: 'seconds' };
     fields = Object.fromEntries(Object.entries(fields || {}).map(([k, v]) => [ALIAS[k] || k, v]));
+    const seconds = 'seconds' in fields ? Math.max(1, Math.min(15, Number(fields.seconds) || sh.seconds)) : sh.seconds;
+    if ('overlay' in fields) {
+      fields.overlay = parseOverlay(fields.overlay, seconds);
+      if (overlayKey(fields.overlay) !== overlayKey(sh.overlay)) {
+        if (p.assets.clips[n]?.base) p.assets.clips[n] = p.assets.clips[n].base;
+        if (!sh.overlayId) sh.overlayId = randomUUID();
+        p.assets.final = null;
+      }
+    }
+    if (!('overlay' in fields) && sh.overlay && seconds !== sh.seconds) parseOverlay(sh.overlay, seconds);
     for (const [k, v] of Object.entries(fields || {})) if (allowed.includes(k)) sh[k] = k === 'seconds' ? Math.max(1, Math.min(15, Number(v) || sh.seconds)) : v;
     if (fields.source !== undefined) Object.assign(sh, clampSource(sh, p.footage));
+    if (sh.overlay) parseOverlay(sh.overlay, sh.seconds);
     if (motion !== undefined) {
       if (fields.executor !== undefined) sh.executor = fields.executor;
       const target = checkExecutor(p, sh, motion);
@@ -221,7 +233,7 @@ export function registerLab(svc) {
     }
     // Anything visual or audible changed: this shot's media must be remade.
     if (Object.keys(fields).some((k) => ['executor', 'what', 'shot_size', 'camera', 'lighting', 'characters', 'setting', 'state', 'source'].includes(k))) delete p.assets.keyframes[n];
-    if (Object.keys(fields).some((k) => k !== 'music_cue' && k !== 'transition')) {
+    if (Object.keys(fields).some((k) => (allowed.includes(k) || k === 'executor') && !['music_cue', 'transition', 'overlay'].includes(k))) {
       if (p.assets.clips[n]?.kind === 'remotion' && route(p, sh) === 'remotion') p.assets.clips[n].stale = true;
       else delete p.assets.clips[n];
     }
@@ -1001,7 +1013,7 @@ export function registerLab(svc) {
   handle('lab:archetypes', (id, { q, character, limit } = {}) => {
     const p = store().get(id);
     const c = character && p.plan?.director?.characters?.find((x) => x.id === character);
-    const query = [q, c?.role, c?.identity, c?.wardrobe, p.brief, p.plan?.director?.style_anchor].filter(Boolean).join(' ');
+    const query = [q, c?.role, c?.identity, c?.wardrobe, p.brief, p.plan?.director?.base_style ?? p.plan?.director?.style_anchor].filter(Boolean).join(' ');
     return rankArchetypes(castLib().items || [], query, Math.min(40, Number(limit) || 16));
   });
   handle('lab:applyArchetype', (id, { character, key } = {}) => {
@@ -1231,9 +1243,12 @@ export function registerLab(svc) {
         for (const sh of fresh.plan?.shots || []) {
           const was = p.plan.shots.find((o) => o.n === sh.n);
           if (was && JSON.stringify({ ...was, music_cue: 0, transition: 0 }) !== JSON.stringify({ ...sh, music_cue: 0, transition: 0 })) {
-            if (acceptedClips[sh.n]?.kind === 'remotion' && acceptedClips[sh.n].stale) fresh.assets.clips[sh.n] = acceptedClips[sh.n];
+            const baseFields = x => JSON.stringify({ ...x, music_cue: 0, transition: 0, overlay: '', overlayId: '' });
+            const overlayOnly = baseFields(was) === baseFields(sh);
+            if (acceptedClips[sh.n] && (overlayOnly || (acceptedClips[sh.n].kind === 'remotion' && acceptedClips[sh.n].stale))) fresh.assets.clips[sh.n] = acceptedClips[sh.n];
             else delete fresh.assets.clips[sh.n];
-            delete fresh.assets.keyframes[sh.n];
+            if (!overlayOnly) delete fresh.assets.keyframes[sh.n];
+            fresh.assets.final = null;
           }
         }
         fresh.usage = x.usage;
@@ -1295,7 +1310,7 @@ export function registerLab(svc) {
     if (!d || typeof d !== 'object' || !Array.isArray(plan.shots) || !plan.shots.length) throw new Error('A plan needs a director object and at least one shot.');
     if (plan.shots.some((x) => !String(x?.what || '').trim())) throw new Error('Every shot needs "what".');
     if (d.forbidVideoModel !== undefined && typeof d.forbidVideoModel !== 'boolean') throw Error('forbidVideoModel must be a boolean.');
-    const needsMotion = d.forbidVideoModel || plan.shots.some(x => x.executor === 'remotion');
+    const needsMotion = d.forbidVideoModel || plan.shots.some(x => x.executor === 'remotion' || x.overlay);
     const motion = needsMotion && await motionReady();
     const s = store();
     const p = s.get(id);

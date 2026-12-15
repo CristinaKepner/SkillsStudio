@@ -37,10 +37,10 @@ export function relaxed(schema) {
 export const INSTRUCTIONS = `SkillsLab is a desktop app for planning and making short AI films. You are the director: you plan, the user approves anything that costs money.
 Typical work: lab_list or lab_create → skills_search / skill_read for techniques → lab_write_plan (the whole plan: director, characters, shots) → lab_check (continuity, gaps, cost) → lab_generate (the app asks the user to approve) → lab_status → lab_look to see the result. Use lab_say to leave a short note the user sees in the app.
 Experiments made from the user's own footage (mode "cut") are edited, not planned: cut_read gives the transcript by sentence id and the pictures by id; cut_write sets the order (and pictures over talk) and cuts, free and local.
-For silent code animation, check skillslab_overview.remotion. Check runtime, codexInstalled (local animation author), rendererInstalled (local Remotion and browser) and authorConfigured (SkillsLab model API or private override). Use skills_search with target="remotion" and lab_add_skill for optional animation skills. Set shots[].executor="remotion" or director.forbidVideoModel=true for all non-footage shots. Use lab_generate with what="clips" and shots=[n] to render selected shots. Never substitute video without permission.
+For silent code animation, check skillslab_overview.remotion. Check runtime, codexInstalled (local animation author), rendererInstalled (local Remotion and browser) and authorConfigured (SkillsLab model API or private override). Use skills_search with target="remotion" and lab_add_skill for optional animation skills. Set shots[].executor="remotion" or director.forbidVideoModel=true for all non-footage shots. To add graphics over an existing video, set shots[].overlay (brief, text, placement, start, end, style, animation) without changing executor or the base shot. Use null to remove the layer and restore the original video. Use lab_generate with what="clips" and shots=[n] to render only the layer when the base already exists. Never substitute video without permission.
 Write the plan in the user's language. Shots: one main action each, 2–15 s, concrete and visible; keep characters' looks, outfits and props consistent from shot to shot.`;
 
-const SHOT_FIELDS = ['executor', 'act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'story', 'state', 'source'];
+const SHOT_FIELDS = ['overlay', 'executor', 'act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'story', 'state', 'source'];
 
 /**
  * deps: { call(name, ...args), catalog(), readSkill(path) → text, confirm({ message, detail }) → bool,
@@ -121,7 +121,7 @@ export function agentTools(deps) {
     {
       name: 'lab_update_shot', title: 'Change one shot',
       description: `Change fields of one shot: ${SHOT_FIELDS.join(', ')}. Its keyframe and clip are made again next time.`,
-      inputSchema: obj({ id: str('Experiment id'), n: int('Shot number'), fields: { type: 'object', description: 'Fields to set', properties: { executor: PLAN_SCHEMA.properties.shots.items.properties.executor }, additionalProperties: true } }, ['id', 'n', 'fields']),
+      inputSchema: obj({ id: str('Experiment id'), n: int('Shot number'), fields: { type: 'object', description: 'Fields to set', properties: { executor: PLAN_SCHEMA.properties.shots.items.properties.executor, overlay: PLAN_SCHEMA.properties.shots.items.properties.overlay }, additionalProperties: true } }, ['id', 'n', 'fields']),
       run: async ({ id, n, fields }) => {
         const clean = Object.fromEntries(Object.entries(fields || {}).filter(([k]) => SHOT_FIELDS.includes(k)));
         if (!Object.keys(clean).length) throw new Error(`No known fields. Use: ${SHOT_FIELDS.join(', ')}`);
