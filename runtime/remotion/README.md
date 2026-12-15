@@ -77,6 +77,36 @@ Keep SkillsLab open and enable the local agent connection in **Settings → Mode
 
 For mixed plans, use `executor: "video"` for ordinary video shots. Set `director.forbidVideoModel` to `true` to route all generated shots to Remotion and disable generated music. Existing footage takes priority. If the local runtime is unavailable, MCP rejects requests for animation instead of substituting video.
 
+## Add animation over an existing video
+
+Open a shot in the Lab and choose **Add Remotion layer**. Enter the graphics, exact text, placement, start and end times, style and motion. Save the brief, then choose **Generate layer**. SkillsLab asks before starting. Use **Original** and **Composite** to compare results. **Remove layer** restores the original video without generating it again.
+
+Over MCP, use `lab_update_shot` instead of replacing the plan:
+
+```json
+{
+  "id": "<id>",
+  "n": 1,
+  "fields": {
+    "overlay": {
+      "brief": "Add a small title without covering the subject",
+      "text": "A new perspective",
+      "placement": "bottom-left",
+      "start": 0.5,
+      "end": 3,
+      "style": "White type with a red accent",
+      "animation": "Fade in, hold, fade out"
+    }
+  }
+}
+```
+
+The end time must not exceed the shot length. Call `lab_generate` with `what: "clips"` and `shots: [1]`. If the base exists, only the foreground is generated. To inspect the composite, pass `clip_at` to `lab_look`. Set `overlay: null` with `lab_update_shot` to remove the layer. The `executor` still controls the base and does not need to change.
+
+The local renderer outputs a transparent ProRes 4444 layer. The host enforces the frame window and FFmpeg composites it over the base while copying the original audio. Revisions always use the clean base, not the previous composite. A pending or failed layer blocks final export until it is generated or removed.
+
+Keep photographic direction in `director.base_style` and animation direction in `director.motion_style` or the shot's overlay. They are separate from the legacy combined `style_anchor` field.
+
 ## Verify without spending model credits
 
 ```sh
