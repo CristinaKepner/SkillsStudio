@@ -26,3 +26,19 @@ jobs:
         run: node scripts/check-public.mjs
       - name: Check the bundled catalog parses
         run: node -e "const c=require('./resources/catalog.json');if(!c.skills.length)throw new Error('empty catalog');console.log(c.skills.length+' skills')"
+
+  codex-cli:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run codex:install
+      - run: node --test tests/codex-cli.test.mjs
+      - name: Launch the pinned native CLI
+        run: node --input-type=module -e "import { codexBinary } from './src/main/codex-cli.mjs'; import { execFileSync } from 'node:child_process'; execFileSync(await codexBinary(), ['--version'], { stdio:'inherit' })"
