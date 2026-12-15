@@ -18,7 +18,7 @@
     "selftest": "SKILLSLAB_SELFTEST=$PWD/tests/electron-selftest.mjs electron .",
     "dist:mac:universal": "electron-builder --mac --universal --publish never",
     "lib:ingest": "node scripts/library/ingest.mjs --download",
-    "lib:reverse": "node scripts/batch-reverse.mjs --manifest $SSLAB_LIBRARY_DIR/sources/reverse-manifest.jsonl --out $SSLAB_LIBRARY_DIR/runs",
+    "lib:reverse": "node scripts/batch-reverse.mjs --library",
     "lib:oss": "node scripts/library/oss-extract.mjs",
     "lib:distill": "node scripts/library/distill-clusters.mjs",
     "lib:classify": "node scripts/library/classify.mjs",
