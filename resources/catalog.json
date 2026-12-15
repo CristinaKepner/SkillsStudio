@@ -751,6 +751,79 @@
       }
     },
     {
+      "id": "wb-flova-10",
+      "pack": "3d-long-video",
+      "name": "wb-flova-10",
+      "path": "skills/3d-long-video/wb-flova-10",
+      "description": "Flova · 余烬星海 全片连续白模轨迹与创作文本（全片 328.12s / 7,875 帧 / 33 段无缝拼接 / 139 镜，完整对话 50 轮，提示词 97 条）：全片 100% 转化为 Blender 5.2.2 L2 白模轨迹，支持并排对比、纯白模、完整原片与 33 段代码/分镜逐段跳转。",
+      "files": 5,
+      "installable": true,
+      "dataset": "flova-whitebox-l2",
+      "title": "Flova · 余烬星海（全片白模）",
+      "blurb": "全片 328.12s 连续 L2 白模 · 33 段 7,875 帧 · 139 镜 · 50 轮对话 · 97 提示词：全片 328.12 秒（7,875 帧，33 段无缝拼接，共 139 镜）L2 连续白模轨迹重建：《余烬星海》。",
+      "labels": {
+        "use": [
+          "叙事短片",
+          "短剧"
+        ],
+        "craft": [
+          "导演规划",
+          "镜头规划",
+          "运镜",
+          "一致性"
+        ],
+        "look": [
+          "3D",
+          "写实电影"
+        ],
+        "pipe": [
+          "视频参考",
+          "多参考"
+        ],
+        "stage": [
+          "director",
+          "shots",
+          "camera",
+          "generate"
+        ]
+      },
+      "level": "进阶",
+      "preview": {
+        "image": "previews/wb-flova-10.jpg",
+        "thumb": "thumbs/wb-flova-10.webp",
+        "video": "previews/wb-flova-10.mp4",
+        "ratio": "16:9",
+        "generated": true
+      },
+      "longform": {
+        "sourceType": "flova",
+        "fullDuration": 328.12,
+        "whiteboxDuration": 328.12,
+        "coverage": "full",
+        "segmentCount": 33,
+        "shotCount": 139,
+        "fps": 24,
+        "tracks": {
+          "compare": "longform/wb-flova-10/full_compare.mp4",
+          "whitebox": "longform/wb-flova-10/full_L2.mp4",
+          "original": "longform/wb-flova-10/full_original.mp4",
+          "sheet": "longform/wb-flova-10/full_contact_sheet.jpg"
+        },
+        "manifest": "longform/wb-flova-10/longform.json",
+        "fullDialogue": "longform/wb-flova-10/dialogue.md",
+        "fullPrompts": "longform/wb-flova-10/prompts.jsonl",
+        "stats": {
+          "turns": 50,
+          "prompts": 97,
+          "conversationComplete": false,
+          "frames": 7875,
+          "resolution": "1920x824"
+        },
+        "dialogueTurns": 50,
+        "promptCount": 97
+      }
+    },
+    {
       "id": "wb-flova-01",
       "pack": "3d-long-video",
       "name": "wb-flova-01",
@@ -821,79 +894,6 @@
         },
         "dialogueTurns": 30,
         "promptCount": 13
-      }
-    },
-    {
-      "id": "wb-flova-10",
-      "pack": "3d-long-video",
-      "name": "wb-flova-10",
-      "path": "skills/3d-long-video/wb-flova-10",
-      "description": "Flova · 余烬星海 白模轨迹与创作文本（原片 328.145s，对话 50 轮，提示词 97 条）：写实科幻动画带有东方武侠气息。广阔的金属平台和高大的舱门笼在烟尘里，铁灰、深蓝的暗部衬出天边炽亮的橙金色弧光。黑衣男子有一双机械小腿，身边伴着一台小巧的悬浮机器人。",
-      "files": 5,
-      "installable": true,
-      "dataset": "flova-whitebox-l2",
-      "title": "Flova · 余烬星海 白模轨迹与创作文本",
-      "blurb": "Flova 328.145s 长片 · 50 轮对话 · 97 提示词 · 4 镜 L2 白模：写实科幻动画带有东方武侠气息。广阔的金属平台和高大的舱门笼在烟尘里，铁灰、深蓝的暗部衬出天边炽亮的橙金色弧光。黑衣男子有一双机械小腿，身边伴着一台小巧的悬浮机器人。",
-      "labels": {
-        "use": [
-          "叙事短片",
-          "短剧"
-        ],
-        "craft": [
-          "导演规划",
-          "镜头规划",
-          "运镜",
-          "一致性"
-        ],
-        "look": [
-          "3D",
-          "写实电影"
-        ],
-        "pipe": [
-          "视频参考",
-          "多参考"
-        ],
-        "stage": [
-          "director",
-          "shots",
-          "camera",
-          "generate"
-        ]
-      },
-      "level": "进阶",
-      "preview": {
-        "image": "previews/wb-flova-10.jpg",
-        "thumb": "thumbs/wb-flova-10.webp",
-        "video": "previews/wb-flova-10.mp4",
-        "ratio": "16:9",
-        "generated": true
-      },
-      "longform": {
-        "sourceType": "flova",
-        "fullDuration": 328.14,
-        "whiteboxDuration": 10.0,
-        "coverage": "excerpt",
-        "segmentCount": 1,
-        "shotCount": 4,
-        "fps": 24,
-        "tracks": {
-          "compare": "previews/wb-flova-10.mp4",
-          "whitebox": "longform/wb-flova-10/excerpt_L2.mp4",
-          "original": "longform/wb-flova-10/full_original.mp4",
-          "sheet": "previews/wb-flova-10.jpg"
-        },
-        "manifest": "longform/wb-flova-10/longform.json",
-        "fullDialogue": "longform/wb-flova-10/dialogue.md",
-        "fullPrompts": "longform/wb-flova-10/prompts.jsonl",
-        "stats": {
-          "turns": 50,
-          "prompts": 97,
-          "conversationComplete": false,
-          "frames": 240,
-          "resolution": "1920x824"
-        },
-        "dialogueTurns": 50,
-        "promptCount": 97
       }
     },
     {
