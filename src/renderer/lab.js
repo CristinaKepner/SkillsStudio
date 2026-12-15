@@ -83,7 +83,7 @@
   function projectState(id) {
     if (!projects.has(id)) projects.set(id, {
       id, project: null, busy: {}, running: false, trace: [], live: null, job: null, lastEvent: 0,
-      stage: null, shot: null, ins: {}, recs: {}, pick: {}, moreOpen: {}, recQ: {}, redoHint: {}, chatOpen: false, tab: 'chat', draft: '',
+      stage: null, shot: null, ins: {}, recs: {}, pick: {}, moreOpen: {}, recQ: {}, redoHint: {}, chatOpen: false, tab: 'chat', draft: '', overlayDrafts: {}, overlayCompare: {},
     });
     return projects.get(id);
   }
@@ -167,7 +167,7 @@
   function est(e) {
     if (!e) return '';
     const a = [];
-    if (e.motionShots) a.push(`${e.motionShots} ${tr('个代码镜头（使用 Claude 额度）', 'Remotion shots (uses Claude credits)')}`);
+    if (e.motionShots) a.push(`${e.motionShots} ${tr('个代码镜头（动画模型 API 费用另计）', 'Remotion shots (animation API billed separately)')}`);
     if (e.images) a.push(`${e.images} ${tr('图', 'img')}`);
     if (e.videoSeconds) a.push(`${e.videoSeconds}s`);
     if (e.cost != null) a.push(`≈${e.cost}`);
@@ -1024,8 +1024,98 @@
         h('div', { class: 'meta' },
           h('span', { title: s.camera }, icon('camera', 13), camWord(s.camera)),
           s.dialogue ? h('span', { class: 'talk', title: s.dialogue }, icon('talk', 13)) : null,
-          s.sfx ? h('span', { class: 'fx', title: s.sfx }, icon('fx', 13)) : null));
+          s.sfx ? h('span', { class: 'fx', title: s.sfx }, icon('fx', 13)) : null,
+          s.overlay || L.overlayDrafts[s.n] ? h('span', { class: `overlay-badge ${overlayStatus(L, s, clip).key}`, title: overlayStatus(L, s, clip).label }, icon('layers', 13), 'Remotion') : null));
     }));
+  }
+
+  const OVERLAY_FIELDS = ['brief', 'text', 'placement', 'start', 'end', 'style', 'animation'];
+  const sameOverlay = (a, b) => !!a && !!b && OVERLAY_FIELDS.every(k => a[k] === b[k]);
+  function overlayStatus(L, s, clip) {
+    if (L.overlayDrafts[s.n]) return { key: 'draft', label: tr('未保存', 'Unsaved') };
+    if (L.running && L.job?.items?.[`clip:${s.n}`]?.status === 'running') return { key: 'running', label: tr('生成中', 'Generating') };
+    if (sameOverlay(s.overlay, clip?.overlayError?.spec)) return { key: 'failed', label: tr('失败，可重试', 'Failed, retry'), error: clip.overlayError.message };
+    if (sameOverlay(s.overlay, clip?.overlay?.spec) && !clip.stale) return { key: 'done', label: tr('已合成', 'Composited') };
+    return { key: 'pending', label: tr('待生成', 'Not generated') };
+  }
+
+  function overlayEditor(S, p, s, clip) {
+    const { h, api, guard } = S;
+    const L = projectState(p.id);
+    const initial = L.overlayDrafts[s.n] || s.overlay;
+    const locked = L.running || !!L.busy.overlay;
+    if (!initial) return h('button', { class: 'chipbtn overlay-add', disabled: locked, onclick: () => {
+      L.overlayDrafts[s.n] = { brief: '', text: '', placement: 'auto', start: 0, end: s.seconds, style: '', animation: '' };
+      renderLab(S, p.id);
+    } }, icon('plus', 14), tr('添加 Remotion 图层', 'Add Remotion layer'));
+    const draft = { ...initial };
+    const status = overlayStatus(L, s, clip);
+    const form = h('form', { class: 'overlay-editor', 'aria-label': tr('Remotion 图层', 'Remotion layer') });
+    const controls = h('fieldset', { disabled: locked });
+    const markDraft = () => {
+      L.overlayDrafts[s.n] = { ...draft };
+      const badge = form.querySelector('.overlay-status');
+      if (badge) { badge.className = 'overlay-status draft'; badge.textContent = tr('未保存', 'Unsaved'); }
+    };
+    const input = (k, label, placeholder, rows = 2) => {
+      const el = h('textarea', { rows, 'aria-label': label, placeholder, maxlength: k === 'brief' ? 4000 : 2000 });
+      el.value = draft[k];
+      el.addEventListener('input', () => { draft[k] = el.value; markDraft(); });
+      return h('label', {}, h('span', {}, label), el);
+    };
+    const placement = h('select', { 'aria-label': tr('图层位置', 'Layer placement') }, [
+      ['auto', '自动避让', 'Auto'], ['top-left', '左上', 'Top left'], ['top-center', '顶部居中', 'Top center'], ['top-right', '右上', 'Top right'],
+      ['center-left', '左侧居中', 'Center left'], ['center', '画面中心', 'Center'], ['center-right', '右侧居中', 'Center right'],
+      ['bottom-left', '左下', 'Bottom left'], ['bottom-center', '底部居中', 'Bottom center'], ['bottom-right', '右下', 'Bottom right'],
+    ].map(([value, zh, en]) => h('option', { value }, tr(zh, en))));
+    placement.value = draft.placement;
+    placement.addEventListener('change', () => { draft.placement = placement.value; markDraft(); });
+    const time = (k, label) => {
+      const el = h('input', { type: 'number', min: 0, max: s.seconds, step: 'any', required: true, 'aria-label': label });
+      el.value = draft[k];
+      el.addEventListener('input', () => { draft[k] = Number(el.value); markDraft(); });
+      return h('label', {}, h('span', {}, label), el);
+    };
+    const save = async () => {
+      L.project = await api['lab:update'](p.id, { shot: { n: s.n, fields: { overlay: { ...draft } } } });
+      delete L.overlayDrafts[s.n];
+      L.overlayCompare[s.n] = 'composite';
+    };
+    const submit = generate => guard(async () => {
+      if (L.running || L.busy.overlay || !form.reportValidity()) return;
+      L.busy.overlay = true;
+      controls.disabled = true;
+      try {
+        await save();
+        if (generate && visible(S, p.id)) {
+          const e = await api['lab:estimate'](p.id, { what: 'clips', shots: [s.n] });
+          if (visible(S, p.id) && confirm(`${tr('生成这一镜的图层', 'Generate this overlay')}? ${est(e)}`)) await api['lab:generate'](p.id, { what: 'clips', shots: [s.n] });
+        }
+      } finally { L.busy.overlay = false; await renderLab(S, p.id); }
+    });
+    form.addEventListener('submit', e => { e.preventDefault(); submit(false); });
+    S.put(controls,
+      h('legend', {}, icon('layers', 15), 'Remotion', h('span', { class: `overlay-status ${status.key}`, role: 'status' }, status.label)),
+      h('p', { class: 'muted' }, tr('在底片上附加透明动画，保留原画面与声音。使用项目中同一个 Remotion agent。', 'Adds transparent animation over the base and keeps its sound. Uses the existing project Remotion agent.')),
+      input('brief', tr('动画内容', 'Animation brief'), tr('想强调什么、添加哪些图形', 'What to emphasize and which graphics to add')),
+      input('text', tr('显示文字', 'On-screen text'), tr('准确文案；纯图形可留空', 'Exact wording; leave blank for graphics only'), 1),
+      h('div', { class: 'overlay-grid' }, h('label', {}, h('span', {}, tr('图层位置', 'Layer placement')), placement), time('start', tr('开始（秒）', 'Start (seconds)')), time('end', tr('结束（秒）', 'End (seconds)'))),
+      h('small', { class: 'muted' }, tr(`时间相对本镜头，范围 0–${s.seconds} 秒。`, `Times are relative to this shot, from 0 to ${s.seconds} seconds.`)),
+      input('style', tr('视觉风格', 'Visual style'), tr('配色、字体与需要避让的区域；可留空', 'Colors, typography and areas to keep clear; optional'), 1),
+      input('animation', tr('动效要求', 'Motion direction'), tr('入场、运动与退场；可交给动画 agent', 'Entrance, motion and exit; optional'), 1),
+      status.error ? h('p', { class: 'overlay-error', role: 'alert' }, status.error) : null,
+      h('div', { class: 'row' },
+        h('button', { class: 'chipbtn', type: 'submit' }, tr('保存需求', 'Save brief')),
+        h('button', { class: 'chipbtn dark', type: 'button', onclick: () => submit(true) }, icon('play', 14), tr(clip?.overlay ? '更新图层' : '生成图层', clip?.overlay ? 'Update layer' : 'Generate layer')),
+        h('div', { class: 'grow' }),
+        h('button', { class: 'chipbtn', type: 'button', onclick: () => guard(async () => {
+          if (s.overlay) await api['lab:update'](p.id, { shot: { n: s.n, fields: { overlay: null } } });
+          delete L.overlayDrafts[s.n];
+          delete L.overlayCompare[s.n];
+          await renderLab(S, p.id);
+        }) }, tr(s.overlay ? '移除图层' : '取消', s.overlay ? 'Remove layer' : 'Cancel'))));
+    form.append(controls);
+    return form;
   }
 
   function shotPanel(S, p) {
@@ -1042,14 +1132,22 @@
       return h('label', { class: 'f' }, icon(ic, 15), ta);
     };
     const gen = (what) => guard(async () => { await api['lab:generate'](p.id, { what, shots: [s.n] }); renderLab(S, p.id); });
+    const basePreview = L.overlayCompare[s.n] === 'base' && clip?.base?.file;
+    const preview = basePreview ? clip.base.file : clip?.file;
+    const compare = clip?.base?.file ? h('div', { class: 'row overlay-compare', role: 'group', 'aria-label': tr('预览对比', 'Preview comparison') },
+      [['composite', '合成结果', 'Composite'], ['base', '原片', 'Original']].map(([value, zh, en]) => h('button', { class: `chipbtn ${!!basePreview === (value === 'base') ? 'dark' : ''}`, 'aria-pressed': String(!!basePreview === (value === 'base')), onclick: () => { L.overlayCompare[s.n] = value; renderLab(S, p.id); } }, tr(zh, en)))) : null;
     return h('div', { class: 'shotpanel' },
       h('div', { class: 'media' },
-        clip?.file ? h('video', { src: ws(clip.file), poster: kf ? ws(kf) : null, controls: true }) : kf ? h('img', { src: ws(kf), alt: '' }) : h('div', { class: 'ph' }, icon('image', 28)),
+        preview ? h('video', { src: ws(preview), poster: kf ? ws(kf) : null, controls: true, 'aria-label': basePreview ? tr('原片', 'Original') : tr('分镜预览', 'Shot preview') }) : kf ? h('img', { src: ws(kf), alt: '' }) : h('div', { class: 'ph' }, icon('image', 28)),
+        compare,
         clip?.qa && clip.qa.score != null ? h('div', { class: `qa ${clip.qa.score <= 3 ? 'low' : ''}` }, h('b', {}, `${clip.qa.score}/5`), (clip.qa.issues || []).slice(0, 2).map((x) => h('span', {}, x))) : null),
       h('div', { class: 'fields' },
-        sourceRow(S, p, s),
-        field('what', 'image', 3), field('camera', 'camera'), field('lighting', 'lighting'),
-        field('dialogue', 'talk', 1), field('sfx', 'fx', 1), field('music_cue', 'music', 1),
+        h('details', { class: 'base-details', open: !s.overlay && !L.overlayDrafts[s.n] },
+          h('summary', {}, icon('film', 14), tr('底片需求', 'Base shot details')),
+          sourceRow(S, p, s),
+          field('what', 'image', 3), field('camera', 'camera'), field('lighting', 'lighting'),
+          field('dialogue', 'talk', 1), field('sfx', 'fx', 1), field('music_cue', 'music', 1)),
+        overlayEditor(S, p, s, clip),
         h('div', { class: 'row' },
           s.executor === 'remotion' && !s.source?.footage ? h('small', { class: 'muted' }, 'Remotion') : h('button', { class: 'chipbtn', disabled: L.running, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframe')),
           h('button', { class: 'chipbtn dark', disabled: L.running, onclick: () => gen('clips') }, icon('play', 14), tr('生成', 'Make')),
@@ -1282,7 +1380,8 @@
       acts.length ? h('div', { class: 'acts' }, acts.map((a, i) => h('span', { class: `act a${i % 4}`, style: `flex:${Math.max(1, a.seconds || 1)}`, title: a.purpose || '' }, `${a.name} ${Math.round(a.seconds || 0)}s`))) : null,
       h('div', { class: 'pcfacts' },
         d.mood_curve ? h('span', { title: tr('情绪曲线', 'Mood') }, icon('fx', 13), d.mood_curve) : null,
-        full && d.style_anchor ? h('span', { title: tr('风格', 'Look') }, icon('image', 13), d.style_anchor) : null,
+        full && (d.base_style || d.style_anchor) ? h('span', { title: tr('底片风格', 'Base look') }, icon('image', 13), d.base_style || d.style_anchor) : null,
+        full && d.motion_style ? h('span', { title: tr('动画风格', 'Motion style') }, icon('layers', 13), d.motion_style) : null,
         full && d.music?.brief ? h('span', { title: 'BGM' }, icon('music', 13), d.music.brief) : null),
       (d.characters || []).length || (d.settings || []).length ? h('div', { class: 'cast' },
         (d.characters || []).map((c) => h('span', { class: 'who', title: `${c.name}：${c.look}` }, h('i', {}, String(c.name || '?').slice(0, 1)), full ? c.name : null)),
