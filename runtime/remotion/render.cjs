@@ -31,7 +31,10 @@ function restrictImports(root) {
 }
 
 async function main() {
-  const [root, browserExecutable, shot, w, h, frames, mode, first = '0', last = frames] = process.argv.slice(2);
+  const [tempDir, browserExecutable, shot, w, h, frames, mode, first = '0', last = frames] = process.argv.slice(2);
+  // Webpack resolves symlinks, including macOS /var -> /private/var.
+  // Compare import contexts against the same physical directory.
+  const root = await fs.realpath(tempDir);
   if (!/^[\da-f-]{36}$/.test(shot)) throw Error('Invalid shot id');
   const overlay = mode === 'overlay';
   const start = Number(first), end = Number(last);
