@@ -185,12 +185,14 @@ export function registerLab(svc) {
   }
 
   async function motionStatus() {
-    const codexInstalled = await codexBinary().then(() => true, () => false);
+    let codexError;
+    try { await codexBinary(); } catch (err) { codexError = err.message; }
+    const codexInstalled = !codexError;
     let rendererError;
     try { localRenderer(); } catch (err) { rendererError = err.message; }
     const override = process.env.SKILLSSTUDIO_MOTION;
     const runtime = override === '1' || (override !== '0' && codexInstalled && !rendererError);
-    return { runtime, codexInstalled, rendererInstalled: !rendererError, rendererError };
+    return { runtime, codexInstalled, codexError, rendererInstalled: !rendererError, rendererError };
   }
   const motionReady = async () => (await motionStatus()).runtime;
 
