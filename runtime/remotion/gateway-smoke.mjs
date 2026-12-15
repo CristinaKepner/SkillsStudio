@@ -10,7 +10,7 @@ import { renderRemotionShot } from '../../src/main/lab/remotion.mjs';
 import { motionProvider } from '../../src/main/lab/motion-provider.mjs';
 import { authorTurn, motionWorkspace } from '../../src/main/lab/motion-codex.mjs';
 
-const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'motion-gateway-'));
+const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'motion 网关 '));
 const work = await motionWorkspace(dir);
 const bundle = { names: ['orbit'], files: { 'orbit/SKILL.md': '---\nname: orbit\ndescription: Draw a moon orbit\n---\nORBIT_BODY_MARKER_419' } };
 const seen = [];
