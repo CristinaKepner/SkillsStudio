@@ -15,7 +15,7 @@
     "motion:install": "npm ci --prefix runtime/remotion/author --include=optional --ignore-scripts && npm ci --prefix runtime/remotion --include=optional --ignore-scripts",
     "motion:check": "node runtime/remotion/gateway-smoke.mjs",
     "dist:mac": "electron-builder --mac --publish never",
-    "selftest": "SKILLSLAB_SELFTEST=$PWD/tests/electron-selftest.mjs electron .",
+    "selftest": "node scripts/electron-selftest.mjs",
     "dist:mac:universal": "electron-builder --mac --universal --publish never",
     "lib:ingest": "node scripts/library/ingest.mjs --download",
     "lib:reverse": "node scripts/batch-reverse.mjs --library",

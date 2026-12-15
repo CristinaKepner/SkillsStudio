@@ -107,6 +107,13 @@ async function phaseDriver(ctx) {
   return r;
 }
 
+async function openPage(win, page) {
+  const tab = ['scout', 'cands', 'skills'].indexOf(page);
+  const nav = tab < 0 ? page : 'learn';
+  await win.webContents.executeJavaScript(`document.querySelector('[data-page="${nav}"]').click()`);
+  if (tab >= 0) await win.webContents.executeJavaScript(`document.querySelectorAll('#subnav .subtab')[${tab}].click()`);
+}
+
 async function phaseUi(ctx) {
   const { win } = ctx;
   const shots = [];
@@ -114,7 +121,7 @@ async function phaseUi(ctx) {
   win.webContents.reload();
   await sleep(1500);
   for (const page of ['scout', 'cands', 'skills', 'library', 'settings']) {
-    await win.webContents.executeJavaScript(`document.querySelector('[data-page="${page}"]').click()`);
+    await openPage(win, page);
     await sleep(900);
     if (page === 'library') {
       await win.webContents.executeJavaScript(`(document.querySelector('.libitem')||{click(){}}).click()`);
@@ -244,7 +251,7 @@ async function phaseShots(ctx) {
   };
   const click = (sel) => win.webContents.executeJavaScript(`(document.querySelector(${JSON.stringify(sel)})||{click(){}}).click()`);
   const scroll = (sel, y) => win.webContents.executeJavaScript(`(document.querySelector(${JSON.stringify(sel)})||{}).scrollTop=${y}`);
-  await click('[data-page="cands"]');
+  await openPage(win, 'cands');
   await sleep(600);
   await click('.item');
   await sleep(2500);
@@ -253,16 +260,16 @@ async function phaseShots(ctx) {
     await scroll('.detail', y);
     await shot(name);
   }
-  await click('[data-page="skills"]');
+  await openPage(win, 'skills');
   await sleep(900);
   await click('.skill details summary');
   await shot('skill');
-  await click('[data-page="library"]');
+  await openPage(win, 'library');
   await sleep(600);
   await click('.libitem');
   await sleep(900);
   await shot('library');
-  await click('[data-page="scout"]');
+  await openPage(win, 'scout');
   await shot('scout');
   return out;
 }
