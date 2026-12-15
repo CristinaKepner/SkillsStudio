@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { codexArgs, codexCandidates, codexEnvironment, resolveCodex } from '../src/main/codex-cli.mjs';
+import { motionRuntimeRoot } from '../src/main/lab/motion-runtime.mjs';
 
 for (const [platform, suffix] of [['win32', 'pc-windows-msvc'], ['darwin', 'apple-darwin'], ['linux', 'unknown-linux-musl']]) {
   for (const [arch, cpu] of [['x64', 'x86_64'], ['arm64', 'aarch64']]) {
@@ -48,4 +49,12 @@ test('Codex ignores unrelated vendor entries and respects explicit overrides and
   } else {
     await assert.rejects(resolveCodex(root, path.join(root, 'codex.cmd')), /\.exe/);
   }
+});
+
+test('packaged runtime lives outside app.asar and an external runtime takes precedence', () => {
+  const resources = path.resolve('App Resources');
+  const external = path.resolve('外部 runtime');
+  assert.equal(motionRuntimeRoot({}, resources, false), path.join(resources, 'runtime', 'remotion'));
+  assert.equal(motionRuntimeRoot({ SKILLSSTUDIO_MOTION_RUNTIME: external }, resources, false), external);
+  assert.equal(path.resolve(motionRuntimeRoot({}, resources, true)), path.resolve('runtime/remotion'));
 });

@@ -2,7 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const runtimeRoot = process.env.SKILLSSTUDIO_MOTION_RUNTIME || fileURLToPath(new URL('../../../runtime/remotion/', import.meta.url));
+// A packaged app runs native helpers outside app.asar. Development uses the source tree.
+export function motionRuntimeRoot(env = process.env, resources = process.resourcesPath, development = process.defaultApp) {
+  if (env.SKILLSSTUDIO_MOTION_RUNTIME) return env.SKILLSSTUDIO_MOTION_RUNTIME;
+  if (resources && !development) return path.join(resources, 'runtime', 'remotion');
+  return fileURLToPath(new URL('../../../runtime/remotion/', import.meta.url));
+}
+
+export const runtimeRoot = motionRuntimeRoot();
 
 function browserCandidates(env) {
   if (env.SKILLSSTUDIO_MOTION_BROWSER) return [env.SKILLSSTUDIO_MOTION_BROWSER];
