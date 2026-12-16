@@ -6,7 +6,7 @@ The animation agent shares the [private Codex CLI](../codex/README.md) with the 
 
 Install Chrome, Edge or Chromium. You also need FFmpeg and tar. Windows uses the system tar.exe. The pinned Windows renderer requires x64.
 
-For a desktop build, the CLI is already included. Install the renderer on the target machine from the repository root:
+The desktop app installs the CLI automatically on launch. Install the renderer on the target machine from the repository root:
 
 ```sh
 npm ci --prefix runtime/remotion --include=optional --ignore-scripts
@@ -16,7 +16,7 @@ Set `SKILLSSTUDIO_MOTION_RUNTIME` to the absolute path of the installed `runtime
 
 For source development, `npm run motion:install` installs both the shared CLI and renderer. Run `npm run motion:check` after installing the main app dependencies to test the animation agent with a local fixture.
 
-The planner checks for the local CLI, renderer dependencies and browser. Set `SKILLSSTUDIO_MOTION=0` to disable animation. Setting it to `1` overrides the planner check for development. It does not install missing dependencies.
+The planner checks whether the CLI is installed or downloadable and whether the renderer and browser are available. Set `SKILLSSTUDIO_MOTION=0` to disable animation. Setting it to `1` overrides the planner check for development. It does not install missing dependencies.
 
 ## Choose the model API
 
@@ -55,7 +55,7 @@ A fork starts a new workspace. Each accepted clip keeps its exact `source.tar` a
 
 Keep SkillsLab open and enable the local agent connection in **Settings → Models & accounts**. Use the following tools from your MCP client. The external agent writes the plan. The animation agent uses the API configuration above.
 
-1. Call `skillslab_overview`. Check `remotion.runtime`, `remotion.codexInstalled`, `remotion.rendererInstalled` and `remotion.authorConfigured`. For detection failures, read `remotion.codexError` or `remotion.rendererError`. These checks do not send a request to the provider.
+1. Call `skillslab_overview`. Check `remotion.runtime`, `remotion.codexInstalled`, `remotion.rendererInstalled` and `remotion.authorConfigured`. When `codexDownloadable` is true, the app handles CLI setup even if `codexInstalled` is still false. For detection failures, read `remotion.codexError` or `remotion.rendererError`. These checks do not send a request to the provider.
 2. Call `lab_create` with `{"brief":"Show the Moon orbiting Earth"}`. Use the returned project `id` below.
 3. Optionally call `skills_search` with `{"target":"remotion"}`. To use the bundled animation skill, call `lab_add_skill` with `{"id":"<id>","skill":"remotion-explainer"}`.
 4. Call `lab_write_plan` with the example below. This replaces the plan and clears existing clips. To change only one generated shot, use `lab_update_shot` with `{"id":"<id>","n":1,"fields":{"executor":"remotion"}}` instead.
