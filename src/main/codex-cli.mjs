@@ -57,11 +57,14 @@ export function codexEnvironment({ home, tmp }, token, bin, parent = process.env
   return env;
 }
 
-export function codexArgs({ model, url, previous, outputSchema, effort }, platform = process.platform) {
-  // A structured Director decision has no durable thread or shell access.
-  const decision = outputSchema ? ['--ephemeral', '--output-schema', outputSchema, '--disable', 'shell_tool',
+export function codexArgs({ model, url, previous, outputSchema, effort, mcpPort }, platform = process.platform) {
+  // Chat resumes a project thread. Structured planning stays ephemeral.
+  const director = outputSchema || mcpPort;
+  const bridge = mcpPort ? ['-c', `mcp_servers.skillslab={url="http://127.0.0.1:${mcpPort}/mcp",bearer_token_env_var="SKILLSLAB_TURN_TOKEN",required=true,default_tools_approval_mode="approve"}`] : [];
+  const decision = outputSchema ? ['--ephemeral', '--output-schema', outputSchema] : [];
+  const restrictions = director ? ['--disable', 'shell_tool',
     '-c', `model_reasoning_effort="${effort || 'medium'}"`] : [];
-  return ['exec', ...decision, '--skip-git-repo-check', '--ignore-user-config', '--ignore-rules', '--sandbox', outputSchema ? 'read-only' : 'workspace-write', '--json', '-m', model,
+  return ['exec', ...decision, ...restrictions, ...bridge, '--skip-git-repo-check', '--ignore-user-config', '--ignore-rules', '--sandbox', director ? 'read-only' : 'workspace-write', '--json', '-m', model,
     '-c', 'approval_policy="never"', '-c', 'web_search="disabled"', '-c', 'shell_environment_policy.inherit="all"', '-c', 'shell_environment_policy.exclude=["SKILLSLAB_TURN_TOKEN"]',
     '-c', 'sandbox_workspace_write.exclude_slash_tmp=true', '-c', 'sandbox_workspace_write.exclude_tmpdir_env_var=true',
     '--disable', 'hooks', '--disable', 'apps', '--disable', 'multi_agent', '--disable', 'skill_mcp_dependency_install',

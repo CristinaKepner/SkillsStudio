@@ -65,3 +65,13 @@ test('packaged runtime lives outside app.asar and an external runtime takes prec
   assert.equal(motionRuntimeRoot({ SKILLSSTUDIO_MOTION_RUNTIME: external }, resources, false), external);
   assert.equal(path.resolve(motionRuntimeRoot({}, resources, true)), path.resolve('runtime/remotion'));
 });
+
+test('Director MCP resumes read-only with a private bridge on all platforms', () => {
+  for (const platform of ['win32', 'darwin', 'linux']) {
+    const args = codexArgs({ previous: 'project-thread', mcpPort: 42123 }, platform);
+    assert.ok(args.includes('resume') && args.includes('shell_tool'));
+    assert.equal(args[args.indexOf('--sandbox') + 1], 'read-only');
+    assert.ok(args.some(arg => arg.includes('127.0.0.1:42123/mcp')));
+    assert.ok(!args.includes('--ephemeral'));
+  }
+});
