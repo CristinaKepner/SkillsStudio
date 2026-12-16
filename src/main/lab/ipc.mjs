@@ -1163,18 +1163,11 @@ export function registerLab(svc) {
       const learned = p.ledger.filter((l) => ledgerBefore.get(l.id) !== `${l.state}|${l.text}`).map((l) => ({ text: l.text, state: l.state }));
       for (const l of learned) if (l.state === '生效') learn('ledger', { text: l.text, project: root });
       const done = [];
-      // No plan yet: plan first, so the agent's shot edits have shots to land on. A director
-      // re-plan redoes every station, so other re-plans in the same turn are dropped.
+      // Apply brief and recipe changes before the first plan. A director re-plan covers every station.
       let replans = turn.edits.filter((e) => e.type === 'replan');
       const needsInitialPlan = !p.plan && ((!stageOpts.mcp && !turn.usedStage) || turn.edits.some(e => e.type === 'replan' || e.type === 'set_shot') || turn.proposals.length > 0);
       if (replans.some((r) => r.stage === 'director') || needsInitialPlan) replans = [{ type: 'replan', stage: 'director', instruction: (replans.find((r) => r.stage === 'director') || {}).instruction || '' }];
       const hadPlan = !!p.plan;
-      if (needsInitialPlan && p.brief) {
-        s.save(p);
-        p = await plan(id, 'director', replans[0].instruction, tr, ac.signal);
-        done.push('做好了完整规划');
-        replans = [];
-      }
       for (const e of turn.edits) {
         if (!hadPlan && (e.type === 'set_shot' || e.type === 'remove_shot')) continue; // it never saw these shots
         let fields = {};
@@ -1185,6 +1178,11 @@ export function registerLab(svc) {
         else if (e.type === 'add_skill') { try { addIngredient(p, fields); done.push(`加入技能 ${fields.id}`); } catch {} }
       }
       s.save(p);
+      if (needsInitialPlan && p.brief) {
+        p = await plan(id, 'director', replans[0].instruction, tr, ac.signal);
+        done.push('做好了完整规划');
+        replans = [];
+      }
       for (const r of replans) {
         p = await plan(id, PLAN_STAGES.includes(r.stage) ? r.stage : 'director', r.instruction, tr, ac.signal);
         done.push(`重做了${{ director: '导演规划', shots: '镜头规划', camera: '运镜', lighting: '光效', sound: '声音' }[r.stage] || '规划'}`);
