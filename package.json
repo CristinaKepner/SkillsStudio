@@ -12,7 +12,7 @@
     "build:catalog": "node scripts/build-catalog.mjs",
     "dist:win": "electron-builder --win --publish never",
     "dist:linux": "electron-builder --linux --publish never",
-    "codex:install": "npm ci --prefix runtime/remotion/author --include=optional --ignore-scripts",
+    "codex:install": "npm ci --prefix runtime/codex --include=optional --ignore-scripts",
     "director:check": "node --test tests/director-codex.test.mjs",
     "motion:install": "npm run codex:install && npm ci --prefix runtime/remotion --include=optional --ignore-scripts",
     "motion:check": "node runtime/remotion/gateway-smoke.mjs",

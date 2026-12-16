@@ -1,38 +1,38 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
 const exec = promisify(execFile);
 
-// Match the native packages in the pinned @openai/codex launcher. Never execute
-// an npm shell shim or an arbitrary first entry under vendor.
-export function codexCandidates(authorRoot, platform = process.platform, arch = process.arch) {
+export function codexRuntimeRoot(resources = process.resourcesPath, development = process.defaultApp) {
+  if (resources && !development) return path.join(resources, 'runtime', 'codex');
+  return fileURLToPath(new URL('../../runtime/codex/', import.meta.url));
+}
+
+// Use the host's path syntax even when staging a different target OS.
+export function codexPath(root, platform = process.platform, arch = process.arch) {
   const cpu = { x64: 'x86_64', arm64: 'aarch64' }[arch];
   const os = { win32: 'pc-windows-msvc', darwin: 'apple-darwin', linux: 'unknown-linux-musl' }[platform];
   if (!cpu || !os) throw Error(`不支持的 Codex 平台：${platform}-${arch}`);
-  const paths = platform === 'win32' ? path.win32 : path.posix;
-  const modules = paths.join(authorRoot, 'node_modules', '@openai');
-  return [`codex-${platform}-${arch}`, 'codex'].map(pkg =>
-    paths.join(modules, pkg, 'vendor', `${cpu}-${os}`, 'bin', platform === 'win32' ? 'codex.exe' : 'codex'));
+  return path.join(root, 'node_modules', '@openai', `codex-${platform}-${arch}`,
+    'vendor', `${cpu}-${os}`, 'bin', platform === 'win32' ? 'codex.exe' : 'codex');
 }
 
-export async function resolveCodex(authorRoot, override = process.env.SKILLSSTUDIO_CODEX_BIN) {
-  const candidates = override ? [override] : codexCandidates(authorRoot);
-  for (const file of candidates) {
-    if (!path.isAbsolute(file)) throw Error('Codex CLI 和运行时目录必须使用绝对路径。');
-    if (process.platform === 'win32' && !/\.exe$/i.test(file)) throw Error('请指定 Codex 原生 .exe 文件。');
-    try {
-      if (!(await fs.stat(file)).isFile()) continue;
+export async function codexBinary() {
+  const file = codexPath(codexRuntimeRoot());
+  try {
+    if ((await fs.lstat(file)).isFile()) {
       await fs.access(file, fs.constants.X_OK);
       return file;
-    } catch (err) {
-      if (err.code === 'EACCES') throw Error('Codex CLI 缺少执行权限。');
-      if (!['ENOENT', 'ENOTDIR'].includes(err.code)) throw err;
     }
+  } catch (err) {
+    if (err.code === 'EACCES') throw Error('Codex CLI 缺少执行权限。');
+    if (!['ENOENT', 'ENOTDIR'].includes(err.code)) throw err;
   }
-  if (override) throw Error('SKILLSSTUDIO_CODEX_BIN 未指向有效的 Codex CLI 文件。');
-  throw Error(`缺少 ${process.platform}-${process.arch} Codex CLI。请运行 npm ci --prefix runtime/remotion/author --include=optional --ignore-scripts 或设置 SKILLSSTUDIO_CODEX_BIN。`);
+  const fix = process.resourcesPath && !process.defaultApp ? '请重新安装应用。' : '请运行 npm run codex:install。';
+  throw Error(`缺少 ${process.platform}-${process.arch} Codex CLI。${fix}`);
 }
 
 export function codexEnvironment({ home, tmp }, token, bin, parent = process.env, platform = process.platform) {

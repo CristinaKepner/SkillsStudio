@@ -1,5 +1,5 @@
 {
-  "name": "skillslab-remotion-author",
+  "name": "skillslab-codex-runtime",
   "private": true,
   "dependencies": {
     "@openai/codex": "0.177.4"

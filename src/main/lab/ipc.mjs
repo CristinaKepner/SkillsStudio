@@ -4,7 +4,7 @@ import path from 'node:path';
 import { parseOverlay, overlayKey } from './overlay.mjs';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
 import { motionProvider } from './motion-provider.mjs';
-import { codexBinary } from './motion-codex.mjs';
+import { codexBinary } from '../codex-cli.mjs';
 import { localRenderer } from './motion-runtime.mjs';
 import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter, normalizeShots, setExecutor } from './plan.mjs';

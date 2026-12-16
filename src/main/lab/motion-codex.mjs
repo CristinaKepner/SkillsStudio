@@ -1,13 +1,10 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { runtimeRoot } from './motion-runtime.mjs';
-import { resolveCodex, runCodex } from '../codex-cli.mjs';
+import { codexBinary, runCodex } from '../codex-cli.mjs';
 import { withMotionProvider } from './motion-proxy.mjs';
 
 const authorTimeoutMs = 15 * 60 * 1000;
 const uuid = /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
-
-export const codexBinary = () => resolveCodex(path.join(runtimeRoot, 'author'));
 
 async function directory(parent, name) {
   const dir = path.join(parent, name);
