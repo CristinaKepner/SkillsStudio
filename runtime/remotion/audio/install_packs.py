@@ -1,0 +1,144 @@
+"""Download pinned CC0 audio only. Run with -I outside the library directory."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import gzip
+import hashlib
+from http.client import IncompleteRead
+import io
+import json
+from pathlib import Path
+import re
+import tempfile
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+from zipfile import ZipFile
+from pedalboard.io import AudioFile
+
+PACKS = {
+    'interface': ('Calinou/kenney-interface-sounds/zip/4596a49eaf5a533948d49a47467f606bcdea70ff', '455fef659eac83c1acc90ec186a04f36fa3235066c8d15745f797801b34b94cc'),
+    'kenney': ('ismetcabbar9-oss/kenney-audio-assets/zip/b7729283e47d38f203d85560cfda5b2c1fd6fc7e', 'e4325a91bc671e925ae975765f6dcf9ec5c22d5f03def5a1f8ad43052e64c161'),
+    'foley': ('constructive-io/media-engine-library-foley/zip/34efd0022ff71510c8c8462722c5673a1f3d8aa3', 'b90ae0d56b346f7ae10b14c3b1bb7accba7d6555a248498d51a3fe576efb16dd'),
+}
+VSCO = 'sgossner/VSCO-2-CE'
+REV = '440300901dfe9275fd84e0b7763af1f8443ae62e'
+ZONES = {'keys/upright': 'Keys/Upright Nr1', 'strings/violin': 'Strings/Violin Section/susVib',
+         'strings/cello-pizz': 'Strings/Cello Section/pizzT', 'strings/harp': 'Strings/Harp',
+         'winds/flute': 'Woodwinds/Flute/susNV', 'brass/trumpet': 'Brass/Trumpet/sus'}
+
+
+def fetch(url):
+    for attempt in range(4):
+        try:
+            request = Request(url, headers={'Accept-Encoding': 'gzip'})
+            with urlopen(request, timeout=35) as response:
+                data = response.read(64 << 20)
+                if int(response.headers.get('Content-Length', len(data))) != len(data):
+                    raise OSError('Truncated asset')
+                return gzip.decompress(data) if response.headers.get('Content-Encoding') == 'gzip' else data
+        except (OSError, IncompleteRead) as error:
+            if attempt == 3:
+                print(url, error, flush=True)
+                raise
+
+
+def install_pack(name):
+    if name == 'voxengo':
+        url = 'https://www.voxengo.com/files/impulses/IMreverbs.zip'
+        checksum = '712e6baeca7a0ed04934d84a1a2cdbb6501c63bd851c33588ad0d3de22390588'
+        target = root / 'ir' / name
+    else:
+        source, checksum = PACKS[name]
+        url = 'https://codeload.github.com/' + source
+        target = root / 'sfx' / name
+    if target.is_dir():
+        return
+    data = fetch(url)
+    if hashlib.sha256(data).hexdigest() != checksum:
+        raise ValueError(f'Unexpected SHA256 for {name}')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(io.BytesIO(data)) as archive, tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+        stage = Path(tmp) / name
+        stage.mkdir()
+        for file in archive.namelist():
+            if name == 'voxengo':
+                assert Path(file).name == file
+                (stage / file).write_bytes(archive.read(file))
+                continue
+            if not file.endswith(('.ogg', '.flac', '.wav')) or 'Jingle sounds' in file:
+                continue
+            label = re.sub(r'[^a-z0-9]+', '-', re.sub(r'([a-z])([A-Z])', r'\1-\2', Path(file).stem).lower())
+            if not label.strip('-'):
+                continue
+            with AudioFile(io.BytesIO(archive.read(file))) as src:
+                with AudioFile(str(stage / (label + '.wav')), 'w', src.samplerate, src.num_channels) as dst:
+                    dst.write(src.read(src.frames))
+        stage.rename(target)
+        print(name, len(list(target.glob('*.wav'))), flush=True)
+
+
+def fetch_blob(blob):
+    data = bytearray()
+    for _ in range(4):
+        headers = {'Accept': 'application/vnd.github.raw+json', 'Range': f'bytes={len(data)}-'}
+        try:
+            with urlopen(Request(blob['url'], headers=headers), timeout=25) as response:
+                if response.status == 200:
+                    data.clear()
+                while chunk := response.read(65536):
+                    data.extend(chunk)
+        except (OSError, IncompleteRead):
+            continue
+        if len(data) == blob['size']:
+            return data
+    raise OSError('Incomplete sample: ' + blob['path'])
+
+
+def install_instruments(starter):
+    tree = json.loads(fetch(f'https://api.github.com/repos/{VSCO}/git/trees/{REV}?recursive=1'))['tree']
+    def sample(item):
+        key, blob = item
+        path = root / 'instruments' / key
+        if path.exists():
+            return
+        data = fetch_blob(blob) if starter else fetch(f'https://cdn.jsdelivr.net/gh/{VSCO}@{REV}/' + quote(blob['path']))
+        if hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest() != blob['sha']:
+            raise ValueError('Sample checksum mismatch: ' + key)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+            temp = Path(tmp) / 'sample.wav'
+            temp.write_bytes(data)
+            temp.rename(path)
+    samples = {}
+    for instrument, folder in ZONES.items():
+        for blob in tree:
+            file = blob['path']
+            match = re.search(r'_([A-G])(#?)(\d)_', file)
+            if not file.startswith(folder + '/') or not file.endswith('.wav') or not match:
+                continue
+            letter, sharp, octave = match.groups()
+            # VSCO piano and harp label middle C as C4. The other sections use C3.
+            offset = 1 if instrument in ('keys/upright', 'strings/harp') else 2
+            midi = (int(octave) + offset) * 12 + 'C D EF G A B'.index(letter) + bool(sharp)
+            if instrument == 'keys/upright' and '_pp_' in file:
+                samples.setdefault(f'keys/soft/{midi}.wav', blob)
+            else:
+                samples.setdefault(f'{instrument}/{midi}.wav', blob)
+    if starter:
+        samples = {k: v for k, v in samples.items() if Path(k).stem in ('48', '60', '72')}
+    with ThreadPoolExecutor(5) as pool:
+        list(pool.map(sample, sorted(samples.items(), key=lambda item: abs(int(Path(item[0]).stem)-60))))
+    print('VSCO', len(samples), flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--library', type=Path, default=Path(__file__).parent / 'library')
+    parser.add_argument('--voxengo', action='store_true', help='Also download IMreverbs under https://www.voxengo.com/impulses/ terms')
+    parser.add_argument('--starter', action='store_true', help='Only fetch central C samples via the GitHub API')
+    args = parser.parse_args()
+    root = args.library.resolve()
+    with ThreadPoolExecutor(5) as pool:
+        jobs = [pool.submit(install_pack, name) for name in [*PACKS, *(['voxengo'] if args.voxengo else [])]]
+        jobs.append(pool.submit(install_instruments, args.starter))
+        for job in jobs:
+            job.result()
