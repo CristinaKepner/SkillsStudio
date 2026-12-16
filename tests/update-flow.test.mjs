@@ -103,7 +103,7 @@ test('macOS bundle: restart and install swaps through the script; busy asks firs
       } else if (tool === 'ditto') fs.cpSync(args[0], args[1], { recursive: true });
       else if (tool === 'PlistBuddy') {
         const k = args[1].replace('Print :', '');
-        if (!fs.existsSync(args[2])) return { stdout: 'studio.skillslab.app\n' }; // the running app's own plist
+        if (args[2] === path.join('/Applications/SkillsLab Studio.app', 'Contents', 'Info.plist')) return { stdout: 'studio.skillslab.app\n' }; // Never read a real installation.
         return { stdout: JSON.parse(fs.readFileSync(args[2], 'utf8'))[k] + '\n' };
       }
       return { stdout: '' };
