@@ -57,15 +57,18 @@ export function codexEnvironment({ home, tmp }, token, bin, parent = process.env
   return env;
 }
 
-export function codexArgs({ model, url, previous }, platform = process.platform) {
-  return ['exec', '--skip-git-repo-check', '--ignore-user-config', '--ignore-rules', '--sandbox', 'workspace-write', '--json', '-m', model,
+export function codexArgs({ model, url, previous, outputSchema, effort }, platform = process.platform) {
+  // A structured Director decision has no durable thread or shell access.
+  const decision = outputSchema ? ['--ephemeral', '--output-schema', outputSchema, '--disable', 'shell_tool',
+    '-c', `model_reasoning_effort="${effort || 'medium'}"`] : [];
+  return ['exec', ...decision, '--skip-git-repo-check', '--ignore-user-config', '--ignore-rules', '--sandbox', outputSchema ? 'read-only' : 'workspace-write', '--json', '-m', model,
     '-c', 'approval_policy="never"', '-c', 'web_search="disabled"', '-c', 'shell_environment_policy.inherit="all"', '-c', 'shell_environment_policy.exclude=["SKILLSLAB_TURN_TOKEN"]',
     '-c', 'sandbox_workspace_write.exclude_slash_tmp=true', '-c', 'sandbox_workspace_write.exclude_tmpdir_env_var=true',
     '--disable', 'hooks', '--disable', 'apps', '--disable', 'multi_agent', '--disable', 'skill_mcp_dependency_install',
     ...(platform === 'win32' ? ['-c', 'windows.sandbox="unelevated"'] : []),
     '-c', 'model_provider="skillslab"',
     '-c', `model_providers.skillslab={name="SkillsLab",base_url="${url}",wire_api="responses",env_key="SKILLSLAB_TURN_TOKEN",stream_max_retries=0,request_max_retries=0}`,
-    ...(previous ? ['resume', previous] : []), '-'];
+    ...(previous && !outputSchema ? ['resume', previous] : []), '-'];
 }
 
 export function runCodex(bin, options) {

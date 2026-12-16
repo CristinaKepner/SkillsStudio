@@ -1,5 +1,6 @@
 // Codex speaks Responses. The Lab's existing gateways speak Messages or Chat Completions.
 import http from 'node:http';
+import { readSse } from '../llm.mjs';
 import { randomUUID } from 'node:crypto';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
@@ -66,8 +67,66 @@ function reply(res, data, body, anthropic) {
   res.end();
 }
 
+// Only the host can run stage operations, share approved frames or propose paid work.
+// Drop the CLI's coding persona, environment metadata and tool declarations.
+function directorRequest(body, protocol, { system, history, images, effort }) {
+  const prompt = body.input.findLast(item => item.type === 'message' && item.role === 'user');
+  const schema = body.text?.format?.schema;
+  if (!prompt || !schema) throw Error('Missing Director prompt or schema');
+  body.tools = [];
+  if (protocol === 'responses') {
+    const input = [...history, { role: 'user', content: prompt.content }];
+    for (const { source } of images) input.at(-1).content.push({ type: 'input_image', image_url: imageURL(source) });
+    return { ...body, instructions: system, tool_choice: 'none', input };
+  }
+  // These adapters do not all implement strict JSON schema output. The host
+  // validates the complete response before applying any edit or tool request.
+  const instructions = system + '\nReturn one JSON object matching this schema:\n' + JSON.stringify(schema);
+  const anthropic = protocol === 'messages';
+  const content = text(prompt.content);
+  const messages = [...history, { role: 'user', content }];
+  if (images.length) {
+    messages.at(-1).content = [{ type: 'text', text: content }, ...images.map(image => anthropic ? image
+      : { type: 'image_url', image_url: { url: imageURL(image.source) } })];
+  }
+  const request = { model: body.model, messages, stream: true, max_tokens: effort === 'high' ? 32000 : 8000 };
+  if (anthropic) request.system = instructions;
+  else messages.unshift({ role: 'system', content: instructions });
+  return request;
+}
+
+const imageURL = source => `data:${source.media_type};base64,${source.data}`;
+
+// Stream text to the UI, but apply decisions only after Codex reports completion.
+async function streamDirector(upstream, res, body, protocol, onText) {
+  const native = protocol === 'responses';
+  let answer = '', finish;
+  if (native) res.writeHead(200, { 'content-type': 'text/event-stream' });
+  await readSse(upstream, event => {
+    let delta;
+    if (native) {
+      if (event.type === 'response.output_text.delta') delta = event.delta;
+      res.write(`event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`);
+    } else if (protocol === 'messages') {
+      if (event.type === 'content_block_delta') delta = event.delta?.text;
+      if (event.type === 'message_delta') finish = event.delta?.stop_reason;
+    } else {
+      const choice = event.choices?.[0];
+      delta = choice?.delta?.content;
+      if (choice?.finish_reason) finish = choice.finish_reason;
+    }
+    if (typeof delta === 'string' && delta) {
+      if (!native) answer += delta;
+      onText(delta);
+    }
+  });
+  if (native) return res.end();
+  if (!['stop', 'end_turn', 'stop_sequence'].includes(finish)) return res.writeHead(422).end('Incomplete Director response.');
+  reply(res, { content: [{ type: 'text', text: answer }] }, body, true);
+}
+
 // A single turn gets a loopback capability, not the upstream provider key.
-export async function withMotionProvider(config, run, signal) {
+export async function withCodexProvider(config, run, signal, director) {
   const token = randomUUID();
   const stop = new AbortController();
   const requestSignal = signal ? AbortSignal.any([stop.signal, signal]) : stop.signal;
@@ -85,14 +144,17 @@ export async function withMotionProvider(config, run, signal) {
       body.model = config.model;
       const native = config.protocol === 'responses';
       const anthropic = config.protocol === 'messages';
-      const request = native ? body : translate(body, anthropic);
+      const request = director ? directorRequest(body, config.protocol, director) : native ? body : translate(body, anthropic);
       while (!res.destroyed) {
-        const upstream = await fetch(config.endpoint, {
+        const upstream = await (director?.fetchImpl || fetch)(config.endpoint, {
           method: 'POST', redirect: 'error', signal: requestSignal,
           headers: { 'content-type': 'application/json', ...config.headers },
           body: JSON.stringify(request),
         });
-        if (!upstream.ok) return res.writeHead(upstream.status).end(`Animation provider HTTP ${upstream.status}`);
+        if (!upstream.ok) return res.writeHead(upstream.status).end(`${director ? 'Director' : 'Animation'} provider HTTP ${upstream.status}`);
+        if (director && (native || upstream.headers.get('content-type')?.includes('text/event-stream'))) {
+          return await streamDirector(upstream, res, body, config.protocol, director.onText);
+        }
         if (native) {
           res.writeHead(200, { 'content-type': 'text/event-stream' });
           await pipeline(Readable.fromWeb(upstream.body), res);
@@ -101,6 +163,7 @@ export async function withMotionProvider(config, run, signal) {
         const data = await upstream.json();
         const truncated = anthropic ? data.stop_reason === 'max_tokens' : data.choices?.[0]?.finish_reason === 'length';
         if (!truncated) return reply(res, data, body, anthropic);
+        if (director) return res.writeHead(422).end('Director response exceeded the output limit.');
         // Discard the entire partial reply. No command from it has reached Codex.
         if (retriedTruncation) {
           const used = anthropic ? data.usage?.output_tokens : data.usage?.completion_tokens;
@@ -112,10 +175,12 @@ export async function withMotionProvider(config, run, signal) {
       }
     } catch {
       if (!res.headersSent) res.writeHead(502);
-      res.end('Animation provider request failed. Check the API endpoint and protocol.');
+      res.end('Model provider request failed. Check the API endpoint and protocol.');
     }
   });
   await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
   try { return await run({ token, url: `http://127.0.0.1:${server.address().port}/v1` }); }
   finally { stop.abort(); server.close(); server.closeAllConnections(); }
 }
+
+export { withCodexProvider as withMotionProvider };
