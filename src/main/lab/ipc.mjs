@@ -16,6 +16,7 @@ import { buildFirstSegment, castFromFrames } from './build3d.mjs';
 import { stageStepLabel, isBuildTool, stagePointer, pointerLabel } from './stage-steps.mjs';
 import { matchTemplate, catalogLines, castPositions, importProblem, isFloorObject, fallbackSpots, settleMove } from './world3d.mjs';
 import { randomUUID } from 'node:crypto';
+import { createDirector } from './director-codex.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
 import { produce, estimate, route } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
@@ -42,6 +43,7 @@ const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题�
  */
 export function registerLab(svc) {
   const { handle, settings } = svc;
+  const decide = svc.decide || createDirector(settings, svc.net);
   let lab = null;
   let labWs = null;
   const store = () => {
@@ -137,7 +139,7 @@ export function registerLab(svc) {
     }, { kind: 'plan', step: steps[0] });
     try {
       const cat = catalog();
-      const args = { client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, resources: svc.resources, persona: persona().digest(cat), motion: await motionReady(), signal, onProgress: w.onProgress };
+      const args = { decide, project: materialize(p), catalog: cat, resources: svc.resources, persona: persona().digest(cat), motion: await motionReady(), signal, onProgress: w.onProgress };
       const next = !p.plan || !stage || stage === 'director' ? await planAll(args) : await replanStage({ ...args, stage, instruction });
       const fresh = s.get(id);
       // Characters cast from the asset library keep their identity, outfit, voice and reference.
@@ -1106,7 +1108,7 @@ export function registerLab(svc) {
       };
       let research = null;
       try {
-        try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, canSearch, signal: ac.signal, onProgress: w.onProgress, ...stageOpts }); } finally { w.end(); }
+        try { turn = await agentTurn({ decide, project: materialize(p), catalog: cat, message: said, persona: mem, canSearch, signal: ac.signal, onProgress: w.onProgress, ...stageOpts }); } finally { w.end(); }
         // The director asked to look something up: search, then let it answer with what came back.
         if (turn.search?.length) {
           trace(id, tr, 'think', 'done', `要查：${turn.search.join('；')}`.slice(0, 80));
@@ -1143,7 +1145,7 @@ export function registerLab(svc) {
           p = fresh;
           trace(id, tr, 'answer', 'running');
           const w2 = watchCall((e) => ev(id, e), { kind: 'agent', step: 'answer' });
-          try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, research, signal: ac.signal, onProgress: w2.onProgress, ...stageOpts }); } finally { w2.end(); }
+          try { turn = await agentTurn({ decide, project: materialize(p), catalog: cat, message: said, persona: mem, research, signal: ac.signal, onProgress: w2.onProgress, ...stageOpts }); } finally { w2.end(); }
           trace(id, tr, 'answer', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : ''].filter(Boolean).join(' · ') || '回答了');
         }
       } finally {
