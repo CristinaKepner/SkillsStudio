@@ -43,6 +43,20 @@ class SoundtrackTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'bank=128, program=99'):
             render_notes(lib, {**track, 'program': 99}, RATE)
 
+    def test_default_packs_render_in_separate_windows_of_one_mix(self):
+        root = Path(__file__).resolve().parents[1] / 'runtime/remotion/audio/library'
+        if not (root / 'instruments/GeneralUser-GS.sf2').is_file() or not (root / 'sfx/editin').is_dir():
+            self.skipTest('Install the default soundtrack packs')
+        score = {'tracks': [
+            {'id': 'keys', 'instrument': 'GeneralUser-GS', 'bank': 0, 'program': 4,
+             'notes': [[1200, 60, 400, 96]]},
+            {'id': 'ui', 'clips': [{'sfx': 'editin/whooshes/swipe-clean', 'peak_sec': 0.4}]},
+        ]}
+        mix = render_score(score, Library(root), None, 2, self.root / 'default.wav')
+        self.assertGreater(np.max(np.abs(mix[:RATE])), 0.01)
+        self.assertFalse(mix[RATE:RATE+9600].any())
+        self.assertGreater(np.max(np.abs(mix[RATE+9600:])), 0.01)
+
     def test_ui_and_transition_queries_find_grouped_one_shots(self):
         for name in ('whooshes/swipe-fast', 'clicks/menu-select', 'risers/drop-short'):
             path = self.root / 'sfx' / 'editin' / (name + '.wav')
