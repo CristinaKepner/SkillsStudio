@@ -124,7 +124,7 @@ Tracing never changes what is sent. Everything stays on your computer. **Export*
 
 From source, on any platform: `git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm start`.
 
-**Lab Director** uses Codex CLI for chat, planning, revisions and 3D tool decisions. Choose the model and API key under **Models & accounts**. Each decision runs in a temporary read-only session with context from the saved project. Paid generation still requires confirmation. The Director alone needs neither Remotion nor a browser.
+**Lab Director** uses Codex CLI for chat, planning, revisions and 3D tool decisions. Choose the model and API key under **Models & accounts**. Each project has a read-only Director thread that resumes across restarts. Forks start a new thread. The Director uses a private MCP connection for project tools, independent of the external agent switch. Select a model endpoint that supports tool calls. Structured planning runs separately. Paid generation still requires confirmation. The Director alone needs neither Remotion nor a browser.
 
 After the main window loads, SkillsLab automatically downloads the [private Codex CLI](runtime/codex/README.md) from the npm registry if needed. The Director and Remotion share the cached installation. Requests made during setup wait for it to finish. Failed downloads retry on the next request or launch. No global installation or Codex login is required. Animation-specific API overrides do not apply to Director conversations.
 
