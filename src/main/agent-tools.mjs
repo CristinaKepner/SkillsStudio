@@ -1,17 +1,12 @@
 // What the user's own agent can do in SkillsLab over the local agent connection. Each tool calls
 // the same Lab handlers the window uses, so the agent and the user change the same projects and
 // see each other's changes. Paid generation is never silent: the app asks the user first.
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
+import { mediaActions } from './lab/project-media.mjs';
 import { PLAN_SCHEMA } from './lab/schema.mjs';
 import { pickText } from './lab/roughcut.mjs';
 import { skillTarget } from './lab/code2anything-skills.mjs';
 import { route } from './lab/produce.mjs';
 
-const execFileP = promisify(execFile);
 const clipState = c => c?.stale ? 'stale' : c?.status || (c?.file ? 'done' : 'none');
 const str = (description) => ({ type: 'string', description });
 const int = (description) => ({ type: 'integer', description });
@@ -35,7 +30,7 @@ export function relaxed(schema) {
 }
 
 export const INSTRUCTIONS = `SkillsLab is a desktop app for planning and making short AI films. You are the director: you plan, the user approves anything that costs money.
-Typical work: lab_list or lab_create → skills_search / skill_read for techniques → lab_write_plan (the whole plan: director, characters, shots) → lab_check (continuity, gaps, cost) → lab_generate (the app asks the user to approve) → lab_status → lab_look to see the result. Use lab_say to leave a short note the user sees in the app.
+Typical work: lab_list or lab_create → skills_search / skill_read for techniques → lab_write_plan (the whole plan: director, characters, shots) → lab_check (continuity, gaps, cost) → lab_generate (the app asks the user to approve) → lab_status → lab_media to inspect the result locally. Use list first, then request a short time range. lab_look and frame/sheet return a local file path only. Do not dump media bytes or base64 into chat. Use lab_say to leave a short note the user sees in the app.
 Experiments made from the user's own footage (mode "cut") are edited, not planned: cut_read gives the transcript by sentence id and the pictures by id; cut_write sets the order (and pictures over talk) and cuts, free and local.
 For silent code animation, check skillslab_overview.remotion. Check runtime, codexInstalled (codexDownloadable means the app can install it automatically), rendererInstalled (local Remotion and browser) and authorConfigured (SkillsLab model API or private override). Use skills_search with target="code2anything" and lab_add_skill for optional animation skills. Set shots[].executor="remotion" or director.forbidVideoModel=true for all non-footage shots. To add graphics over an existing video, set shots[].overlay (brief, text, placement, start, end, style, animation) without changing executor or the base shot. Use null to remove the layer and restore the original video. Use lab_generate with what="clips" and shots=[n] to render only the layer when the base already exists. Never substitute video without permission.
 Write the plan in the user's language. Shots: one main action each, 2–15 s, concrete and visible; keep characters' looks, outfits and props consistent from shot to shot.`;
@@ -53,20 +48,6 @@ export function agentTools(deps) {
   const brief = (p) => ({ id: p.id, title: p.title || p.plan?.director?.title || '', brief: p.brief, duration: p.duration, ratio: p.ratio, version: p.version, shots: p.plan?.shots?.length || 0, film: p.assets?.final?.file ? 'made' : 'none' });
   // An entry of lab:list (a summary without the plan).
   const entry = (x) => ({ id: x.id, title: x.title || '', brief: x.brief, version: x.version, updated: x.updated, film: x.final ? 'made' : 'none' });
-
-  /** A picture the agent can look at: a keyframe or a frame of the film, at most 768 px wide. */
-  async function picture(file, t) {
-    const ff = deps.ffmpeg();
-    if (ff) {
-      const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sslab-look-')), 'frame.jpg');
-      try {
-        await execFileP(ff, ['-v', 'error', '-y', ...(t != null ? ['-ss', String(t)] : []), '-i', file, '-frames:v', '1', '-vf', "scale='min(768,iw)':-2", '-q:v', '4', out]);
-        return { type: 'image', data: fs.readFileSync(out).toString('base64'), mimeType: 'image/jpeg' };
-      } finally { fs.rmSync(path.dirname(out), { recursive: true, force: true }); }
-    }
-    if (/\.(png|jpe?g)$/i.test(file) && fs.statSync(file).size < 4 << 20) return { type: 'image', data: fs.readFileSync(file).toString('base64'), mimeType: /\.png$/i.test(file) ? 'image/png' : 'image/jpeg' };
-    throw new Error('No ffmpeg to read this file; open it in the app instead.');
-  }
 
   return [
     {
@@ -210,14 +191,22 @@ export function agentTools(deps) {
       },
     },
     {
-      name: 'lab_look', title: 'Look at a shot or the film',
-      description: 'Pass n for a keyframe or the middle frame of a rendered Remotion shot. Add clip_at to inspect a specific time in that clip. Use film_at instead for the finished film.',
+      name: 'lab_media', title: 'Inspect local project media',
+      description: 'Text only. List project media IDs, inspect metadata, detect cuts or silence, page through film cues, or save a frame or contact sheet locally. No uploads. Use next as offset.',
+      inputSchema: obj({ id: str('Experiment id'), action: { type: 'string', enum: mediaActions },
+        media: str('ID returned by list, e.g. film, shot:1, ref:1'), start: { type: 'number', minimum: 0, description: 'Start in seconds' },
+        seconds: { type: 'number', exclusiveMinimum: 0, maximum: 30 }, offset: { type: 'integer', minimum: 0 } }, ['id', 'action']),
+      run: async ({ id, ...request }) => text(await call('lab:media', String(id), request)),
+    },
+    {
+      name: 'lab_look', title: 'Get a local frame path',
+      description: 'Returns a local path, not image bytes. Pass n for a keyframe or the middle frame of a rendered Remotion shot. Add clip_at to inspect a specific time in that clip. Use film_at instead for the finished film.',
       inputSchema: obj({ id: str('Experiment id'), n: int('Shot number'), clip_at: { type: 'number', minimum: 0, description: 'Seconds into shot n' }, film_at: { type: 'number', description: 'Seconds into the film' } }, ['id']),
       run: async ({ id, n, clip_at: clipAt, film_at: at }) => {
         const p = await project(id);
         if (at != null) {
           if (!p.assets.final?.file) throw new Error('No film yet.');
-          return { content: [await picture(deps.abs(p.assets.final.file), Number(at)), { type: 'text', text: `Film at ${at}s` }] };
+          return text(await call('lab:media', p.id, { action: 'frame', media: 'film', start: Number(at) }));
         }
         const shot = p.plan?.shots.find(s => s.n === Number(n));
         if (!shot) throw new Error('Pass a valid shot number n or film_at.');
@@ -227,11 +216,11 @@ export function agentTools(deps) {
           if (!clip?.file) throw new Error(`Shot ${n} has no clip yet. Use lab_generate with what="clips".`);
           const time = clipAt ?? shot.seconds / 2;
           if (!Number.isFinite(time) || time < 0 || time >= shot.seconds) throw new Error(`clip_at must be in [0, ${shot.seconds}) seconds.`);
-          return { content: [await picture(deps.abs(clip.file), time), { type: 'text', text: `Shot ${n} at ${time}s: ${shot.what}` }] };
+          return text(await call('lab:media', p.id, { action: 'frame', media: `shot:${shot.n}`, start: time }));
         }
         const rel = p.assets.keyframes[shot.n];
         if (!rel) throw new Error(`Shot ${n} has no keyframe yet.`);
-        return { content: [await picture(deps.abs(rel)), { type: 'text', text: `Shot ${n}: ${shot.what}` }] };
+        return text(await call('lab:media', p.id, { action: 'frame', media: `key:${shot.n}` }));
       },
     },
     {

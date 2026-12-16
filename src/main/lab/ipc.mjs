@@ -7,6 +7,7 @@ import { code2AnythingProvider } from '../codex-provider.mjs';
 import { codexStatus } from '../codex-runtime.mjs';
 import { localRenderer } from './motion-runtime.mjs';
 import { LabStore } from './store.mjs';
+import { projectMedia, inspectMedia } from './project-media.mjs';
 import { planAll, replanStage, staleAfter, normalizeShots, setExecutor } from './plan.mjs';
 import { createStageTools } from './directorx-tools.mjs';
 import { run } from '../media/tools.mjs';
@@ -254,6 +255,27 @@ export function registerLab(svc) {
 
   handle('lab:list', () => store().list());
   handle('lab:get', (id) => store().get(id));
+  function referencesFor(project) {
+    const refs = [];
+    for (const item of project.ingredients || []) {
+      if (!item.candId) continue;
+      try {
+        const candidates = svc.candStore();
+        const root = path.resolve(candidates.candDir(item.candId));
+        const media = candidates.read(item.candId).media?.file;
+        if (!media) continue;
+        const file = path.resolve(root, media);
+        if (file.startsWith(root + path.sep) && fs.existsSync(file)) refs.push({ file, title: item.title, role: item.role });
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+      }
+    }
+    return refs;
+  }
+  handle('lab:media', (id, request) => {
+    const project = store().get(id);
+    return inspectMedia(projectMedia({ project, store: store(), ffmpeg: svc.tools().ffmpeg, references: referencesFor(project) }), request);
+  });
   handle('lab:create', ({ brief, duration, ratio, ingredients, footage, mode, cut } = {}) => {
     const items = (footage || []).map((f) => picked.get(f)).filter(Boolean);
     const p = store().create({ brief: String(brief || ''), duration: Number(duration) || 60, ratio: ratio || (items.length ? ratioFor(items) : '16:9') });
@@ -1283,15 +1305,8 @@ export function registerLab(svc) {
       const code2AnythingSkills = () => code2AnythingSkillFiles(s.get(id).ingredients, catalog(), svc.resources, svc.mineRoot?.());
       const ctx = { get moss() { return moss(); }, renderMotion: svc.renderMotion, code2AnythingSkills, motionIsCurrent, motionReady, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
       try {
-        if (scoring) {
-          const ref = p.ingredients?.find(i => i.candId && i.role === '声音') || p.ingredients?.find(i => i.candId);
-          if (ref) {
-            const candidates = svc.candStore();
-            const media = candidates.read(ref.candId).media?.file;
-            const root = candidates.candDir(ref.candId);
-            if (media && path.resolve(root, media).startsWith(path.resolve(root) + path.sep)) ctx.audioReference = path.resolve(root, media);
-          }
-        }
+        if (scoring || !what || what === 'all' || what === 'clips') ctx.references = referencesFor(p);
+        if (scoring) ctx.audioReference = (ctx.references.find(ref => ref.role === '声音') || ctx.references[0])?.file;
         await traces.run(id, { kind: 'generate', what: what || 'all', shots: shots || [] }, () => produce(ctx, what || 'all', shots));
         const allClips = p.plan.shots.every((x) => p.assets.clips[x.n]?.file);
         p.stages.generate = allClips ? 'done' : 'partial';
