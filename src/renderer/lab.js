@@ -167,11 +167,21 @@
   function est(e) {
     if (!e) return '';
     const a = [];
+    if (e.soundtrack) a.push(tr('配乐与音效（动画模型 API 另计，最多 3 轮）', 'Soundtrack (up to 3 billed author turns)'));
+    if (e.uploadPreview) a.push(tr('上传带原声的预览片至复审模型', 'Upload preview with original audio for review'));
+    if (e.textToSfx) a.push(tr('可调用一次 ElevenLabs 音效 API', 'May use one paid ElevenLabs SFX call'));
     if (e.motionShots) a.push(`${e.motionShots} ${tr('个代码镜头（动画模型 API 费用另计）', 'Remotion shots (animation API billed separately)')}`);
     if (e.images) a.push(`${e.images} ${tr('图', 'img')}`);
     if (e.videoSeconds) a.push(`${e.videoSeconds}s`);
     if (e.cost != null) a.push(`≈${e.cost}`);
     return a.join(' · ');
+  }
+
+  async function scoreFilm(S, p) {
+    const estimate = await S.api['lab:estimate'](p.id, { what: 'soundtrack' });
+    if (!visible(S, p.id) || !confirm(est(estimate))) return;
+    await S.api['lab:generate'](p.id, { what: 'soundtrack' });
+    renderLab(S, p.id);
   }
 
   window.renderLab = renderLab;
@@ -948,6 +958,7 @@
     const tl = p.assets.final?.timeline;
     const prefs = { beats: true, exposure: true, trimHead: true, levels: true, ...(p.editPrefs || {}) };
     const toggle = (k, zh, en, tip) => h('button', { class: `fchip ${prefs[k] ? 'on' : ''}`, 'aria-pressed': String(!!prefs[k]), title: tip, onclick: () => guard(async () => { L.project = await api['lab:update'](p.id, { editPrefs: { [k]: !prefs[k] } }); renderLab(S, p.id); }) }, tr(zh, en));
+    const score = p.assets.final?.soundtrack;
     const m = tl?.music;
     const segs = tl?.segs || [];
     const tot = tl?.total || 1;
@@ -964,7 +975,14 @@
         toggle('trimHead', '去掉起帧', 'Trim settling frames', tr('生成视频开头 0.2 秒常有停顿，有余量时剪掉', 'Generated clips often settle for 0.2 s; trimmed when there is room')),
         toggle('levels', '原声分档', 'Level the sound', tr('有对白的镜头保持清楚，只有环境声的压到音乐下面', 'Speech stays forward; ambience sits under the music'))),
       lane,
-      h('small', { class: 'muted' }, note),
+      h('small', { class: 'muted' }, score ? tr('配乐按剪定画面对齐。重新合成后需重新配乐。', 'Scored to this cut. Re-score after cutting again.') : note),
+      p.assets.final?.file ? h('div', { class: 'row' },
+        h('button', { class: 'chipbtn', disabled: L.running, onclick: () => guard(() => scoreFilm(S, p)) }, icon('music', 14),
+          score ? tr('修改配乐与音效', 'Revise soundtrack') : tr('配乐与音效', 'Score & SFX')),
+        score ? h('small', { class: 'muted' }, `${score.lufs ?? '—'} LUFS · ${score.truePeakDb} dBTP · ${score.passes} ${tr('轮', score.passes === 1 ? 'pass' : 'passes')}`) : null) : null,
+      score ? h('details', {}, h('summary', {}, tr('查看带时间码的有声预览', 'Watch timecoded preview')),
+        h('video', { src: ws(score.preview), controls: true, preload: 'none', style: 'max-width:100%;max-height:280px' }),
+        h('small', { class: 'muted' }, [score.warnings?.join(', '), score.review?.notes].filter(Boolean).join(' · '))) : null,
       segs.length ? h('div', { class: 'cutshots' }, segs.map((x) => h('div', { class: 'cutshot' },
         h('b', {}, String(x.n).padStart(2, '0')), h('small', {}, `${x.dur}s`),
         h('small', { class: x.exposure ? 'okt' : 'muted' }, tr(`亮度 ${x.exposure > 0 ? '+' : ''}${x.exposure || 0}`, `exp ${x.exposure || 0}`)),
@@ -1274,7 +1292,11 @@
   function guide(S, p) {
     const L = projectState(p.id);
     const { api, guard } = S;
-    const run = (what, shots) => () => guard(async () => { await api['lab:generate'](p.id, { what, shots }); renderLab(S, p.id); });
+    const run = (what, shots) => () => guard(async () => {
+      if (what === 'soundtrack') return scoreFilm(S, p);
+      await api['lab:generate'](p.id, { what, shots });
+      renderLab(S, p.id);
+    });
     const last = [...(p.chat || [])].reverse().find((m) => m.role === 'agent');
     const isLast = last && last === p.chat[p.chat.length - 1];
     const stop = { label: tr('停止', 'Stop'), ic: 'stop', fn: () => { if (L.batch) L.batch.stop = true; S.api['lab:cancel'](p.id); } };
@@ -1397,7 +1419,11 @@
   function agentMsg(S, p, m, { latest, last, planned }) {
     const L = projectState(p.id);
     const { h, api, guard } = S;
-    const run = (what, shots) => () => guard(async () => { await api['lab:generate'](p.id, { what, shots }); renderLab(S, p.id); });
+    const run = (what, shots) => () => guard(async () => {
+      if (what === 'soundtrack') return scoreFilm(S, p);
+      await api['lab:generate'](p.id, { what, shots });
+      renderLab(S, p.id);
+    });
     const rows = m.trace || [];
     const total = rows.reduce((a, r) => a + (r.ms || 0), 0);
     return h('div', { class: `amsg ${m.error ? 'err' : ''}` },

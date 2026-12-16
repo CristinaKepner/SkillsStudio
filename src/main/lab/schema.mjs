@@ -86,7 +86,7 @@ export const AGENT_SCHEMA = obj({
     fields: str('for set_shot: JSON object text with any of what, shot_size, camera, lighting, dialogue, sfx, music_cue, seconds, transition, overlay (null removes it; otherwise an object with brief, text, placement, start, end, style, animation; times in shot seconds, 0 <= start < end <= shot.seconds); for set_brief: JSON with brief/duration/ratio; for add_skill: JSON {"id":"<catalog id>","role":"…"}; else ""'),
   })),
   search: arr({ type: 'string' }, '0–3 web search queries when the answer needs facts, real references, trends or anything current you are not sure of; empty otherwise'),
-  proposals: arr(obj({ what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'all'] }, shots: arr({ type: 'integer' }), label: str('button text, e.g. "先出 12 张关键帧"') })),
+  proposals: arr(obj({ what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'soundtrack', 'all'] }, shots: arr({ type: 'integer' }), label: str('button text, e.g. "先出 12 张关键帧"') })),
 });
 
 // Attach the stage loop only when the host provides its project-scoped service.

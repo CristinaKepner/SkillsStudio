@@ -170,13 +170,16 @@ export function agentTools(deps) {
     },
     {
       name: 'lab_generate', title: 'Make pictures, clips, music or the cut',
-      description: 'Start generation: characters (reference sheets), keyframes, clips (including Remotion), bgm, edit (the cut only, free) or all. For a Remotion shot use clips with shots=[n], no keyframe needed. The app asks first. Check lab_status for results.',
-      inputSchema: obj({ id: str('Experiment id'), what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'all'] }, shots: { type: 'array', items: { type: 'integer' }, description: 'Only these shots (optional)' } }, ['id', 'what']),
+      description: 'Start generation: characters (reference sheets), keyframes, clips (including Remotion), bgm, edit (the cut only, free), soundtrack (score music and SFX over an existing final cut with Code2Anything, billed separately), or all (excludes soundtrack). For a Remotion shot use clips with shots=[n], no keyframe needed. The app asks first. Check lab_status for results.',
+      inputSchema: obj({ id: str('Experiment id'), what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'soundtrack', 'all'] }, shots: { type: 'array', items: { type: 'integer' }, description: 'Only these shots (optional)' } }, ['id', 'what']),
       run: async ({ id, what, shots }) => {
         const p = await project(id);
         const est = await call('lab:estimate', p.id, { what, shots });
         if (est.images || est.videoSeconds || est.motionShots || what !== 'edit') {
           const parts = [
+            est.soundtrack ? 'Code2Anything 配乐与音效，最多 3 轮模型 API 费用另计' : '',
+            est.uploadPreview ? '上传有声预览至复审模型' : '',
+            est.textToSfx ? '可能调用一次付费 ElevenLabs 音效 API' : '',
             est.images ? `${est.images} 张图` : '',
             est.videoSeconds ? `${est.videoSeconds} 秒视频` : '',
             est.cost != null && (est.images || est.videoSeconds) ? `约 ${est.cost}` : '',
