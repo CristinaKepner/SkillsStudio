@@ -18,6 +18,37 @@ For source development, `npm run motion:install` installs both the shared CLI an
 
 The planner checks whether the CLI is installed or downloadable and whether the renderer and browser are available. Set `SKILLSSTUDIO_MOTION=0` to disable animation. Setting it to `1` overrides the planner check for development. It does not install missing dependencies.
 
+## Score a finished cut
+
+1. Install Python 3.12, [uv](https://docs.astral.sh/uv/), and FFmpeg 5.1 or later with `libx264` and `drawtext`. On Linux, install the PortAudio headers for PyAudio.
+2. From the repository root, create the audio environment. On macOS and Linux, replace `Scripts/python.exe` with `bin/python`.
+
+   ```sh
+   uv venv --python 3.12 runtime/remotion/audio/.venv
+   uv pip install --python runtime/remotion/audio/.venv/Scripts/python.exe -r runtime/remotion/audio/requirements.txt
+   runtime/remotion/audio/.venv/Scripts/python.exe -I runtime/remotion/audio/install_packs.py
+   ```
+
+   For a smaller download, append `--starter` to the installer command. This selects central C recordings rather than every sampled key.
+
+   The installer downloads [VSCO Community Edition](https://github.com/sgossner/VSCO-2-CE), [Kenney interface sounds](https://github.com/Calinou/kenney-interface-sounds), [Kenney audio](https://github.com/ismetcabbar9-oss/kenney-audio-assets), and [Foley](https://github.com/constructive-io/media-engine-library-foley) under CC0. Rerun it to resume missing files. For Voxengo's modeled spaces, read the [IMreverbs terms](https://www.voxengo.com/impulses/) and add `--voxengo`. Do not redistribute the downloaded library with the app.
+3. In **Lab**, make a film first. Open **Cut**, select **Score & SFX**, and confirm the API charges. Over MCP, call `lab_generate` with `{"id":"<id>","what":"soundtrack"}`. This uses the project's existing Code2Anything thread for up to three author turns. Neither **Make film** nor **Re-cut** runs this step.
+4. Watch the timecoded preview under **Cut**. Export the film for a clean copy. **Revise soundtrack** starts with the previous score and the original cut, including any dialogue and existing BGM. For a new music bed, start from a cut without BGM. Re-cutting replaces the scored film. The editable FCPXML still describes the pre-score cut.
+
+Each run stores `score.json`, `cues.json`, `library.json`, `mix.wav`, `preview.mp4`, `report.json`, and `film.mp4` under `lab/<id>/soundtrack/<run>/`. To rerender a local edit, use the audio environment's Python with `-I runtime/remotion/audio/worker.py render <run-directory> <original-cut.mp4>`. This overwrites that run's mix and videos. The worker reads JSON, never executable code from the author. The limit is five minutes, 24 tracks, and 1,800 track-seconds. Frame timestamps are relative to the first decoded frame. The cut and spectral warnings are estimates, not required hits.
+
+### Add sounds and optional services
+
+Set these environment variables before starting the app. The Codex shell does not receive service credentials.
+
+- `SKILLSSTUDIO_AUDIO_PYTHON` selects a Python executable. `SKILLSSTUDIO_AUDIO_LIBRARY` selects a trusted library directory instead of `runtime/remotion/audio/library`. Use absolute paths. Pass the same `--library` path to the installer.
+- Put mono or stereo one-shots under `sfx/`, WAV impulse responses under `ir/`, and MIDI files under `midi/`. Put SF2 banks or `<instrument>/<MIDI-note>.wav` multisamples under `instruments/`. SF3 needs `fluidsynth` on PATH. SFZ needs `sfizz_render`. Only use trusted local banks. No sample downloads occur in the author turn.
+- Set `SKILLSSTUDIO_AUDIO_OCR` to installed Tesseract languages such as `chi_sim+eng` for text changes. This can be slow. For reference analysis, add a video ingredient. The first sound reference takes priority. `SKILLSSTUDIO_DEMUCS` selects the Demucs executable. Install its `htdemucs` weights first. Demucs yields vocals, drums, bass, and other. It cannot reliably isolate effects from music.
+- To allow one paid three-second effect request per job, set `SKILLSSTUDIO_ALLOW_SFX=1` and `ELEVENLABS_API_KEY`. This sends the authored effect description to ElevenLabs.
+- To send the **preview including original audio** for review, set `SKILLSSTUDIO_AUDIO_REVIEW_URL` to a compatible HTTPS API base, `SKILLSSTUDIO_AUDIO_REVIEW_MODEL` to a model that accepts inline MP4 with audio, and `SKILLSSTUDIO_AUDIO_REVIEW_KEY` to its key. The endpoint must accept `data:video/mp4` in Chat Completions `image_url`. Previews over 24 MiB fail review. Without this configuration the author receives timing, shot descriptions, and acoustic data only. Local analysis does not count as a listening review.
+
+Run `node --test tests/soundtrack.test.mjs` and `runtime/remotion/audio/.venv/Scripts/python.exe -I tests/soundtrack_dsp.py` to check the pipeline without paid API calls.
+
 ## Choose the model API
 
 SkillsLab chooses the first configured source in this order:
