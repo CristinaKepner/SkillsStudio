@@ -891,6 +891,9 @@ dialog.footstart .row > button:not(.iconbtn) { display: inline-flex; align-items
 .spico { width: 32px; height: 32px; border-radius: 10px; background: var(--panel2); display: inline-flex; align-items: center; justify-content: center; }
 .spsec { display: flex; flex-direction: column; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); }
 .spsec:empty { display: none; }
+.music-mode .row { flex-wrap: wrap; gap: 8px; }
+.music-mode .sptitle { margin-right: 6px; }
+.music-mode textarea { width: 100%; min-height: 64px; resize: vertical; padding: 10px 12px; line-height: 1.5; border-radius: 12px; }
 .spsec:has(> .spsug:only-child:empty) { display: none; }
 .sptitle { font-size: 12px; color: var(--muted); letter-spacing: .02em; }
 .spempty { padding: 4px 0; }

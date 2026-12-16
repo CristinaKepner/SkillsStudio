@@ -178,11 +178,53 @@
     return a.join(' · ');
   }
 
-  async function scoreFilm(S, p) {
-    const estimate = await S.api['lab:estimate'](p.id, { what: 'soundtrack' });
-    if (!visible(S, p.id) || !confirm(est(estimate))) return;
-    await S.api['lab:generate'](p.id, { what: 'soundtrack' });
+  async function startGeneration(S, p, what, shots) {
+    const L = projectState(p.id);
+    await L.musicSaving;
+    if (['soundtrack', 'bgm', 'all'].includes(what)) {
+      const e = await S.api['lab:estimate'](p.id, { what, shots });
+      if (!visible(S, p.id)) return;
+      if ((e.soundtrack || e.videoSeconds || e.images || e.motionShots) && !confirm(`${tr('将生成', 'Will generate')} ${est(e)}`)) return;
+    }
+    await S.api['lab:generate'](p.id, { what, shots });
+    if (what === 'all') projectToast(S, p.id, tr('开始出片', 'Making the film'));
     renderLab(S, p.id);
+  }
+
+  function musicControls(S, p) {
+    const { h, api, guard } = S;
+    const L = projectState(p.id);
+    const byPicture = p.musicMode === 'code2anything';
+    const forbidden = p.plan?.director?.forbidVideoModel;
+    const save = (patch) => guard(async () => {
+      const pending = api['lab:update'](p.id, patch);
+      L.musicSaving = pending;
+      try {
+        await pending;
+        if (patch.musicMode) await renderLab(S, p.id);
+      } finally {
+        if (L.musicSaving === pending) L.musicSaving = null;
+      }
+    });
+    const mode = (id, label, selected) => h('button', {
+      class: `fchip${selected ? ' on' : ''}`, 'aria-pressed': String(selected), 'data-music-mode': id,
+      disabled: L.running, onclick: () => !selected && save({ musicMode: id }),
+    }, label);
+    const note = byPicture
+      ? tr('出片时先剪画面，再按切点和提示创作音乐与音效。跳过独立 BGM，保留镜头原声。', 'Make film scores the finished cut using your direction. Skips separate BGM and keeps clip audio.')
+      : forbidden ? tr('此项目禁用了视频模型，不生成新 BGM。可选 Code2Anything 配乐。', 'Video models are disabled. Select Code2Anything to compose music.')
+      : tr('按原流程用视频模型生成独立 BGM，剪辑时混入。已有 BGM 会复用。', 'Use the video model to create a separate music bed for the edit. Existing BGM is reused.');
+    return h('div', { class: 'spsec music-mode' },
+      h('div', { class: 'row', role: 'group', 'aria-label': tr('配乐方式', 'Music mode') },
+        h('small', { class: 'sptitle' }, tr('配乐方式', 'Music mode')),
+        mode('video', tr('原流程 · 视频模型 BGM', 'Original · Video BGM'), !byPicture),
+        mode('code2anything', tr('Code2Anything · 按画面配乐', 'Code2Anything · Score to picture'), byPicture)),
+      h('small', { class: 'muted' }, note),
+      byPicture ? h('textarea', { rows: 2, maxlength: 2000, disabled: L.running, 'aria-label': tr('配乐提示', 'Soundtrack prompt'),
+        placeholder: tr('配乐提示（可选）。例如：电钢琴轻铺底，卡片落定时加轻响，Logo 前留白半秒。', 'Optional direction: soft electric piano, a click when each card lands, half a second of silence before the logo.'),
+        onchange: e => save({ soundtrackPrompt: e.target.value }),
+      }, p.soundtrackPrompt || '') : null,
+      byPicture ? h('small', { class: 'muted' }, tr('整片在本地分析。作曲模型读取分镜和时间数据，不直接接收原视频。', 'The film is analyzed locally. The composer receives shot descriptions and timing data, not the original video.')) : null);
   }
 
   window.renderLab = renderLab;
@@ -784,7 +826,8 @@
     };
 
     // Change it: plan stations redo with the picked skills and a sentence; the others make or cut.
-    const gen = (what) => guard(async () => { await api['lab:generate'](p.id, { what }); renderLab(S, p.id); });
+    const byPicture = p.musicMode === 'code2anything';
+    const gen = (what) => guard(() => startGeneration(S, p, what));
     const drawComposer = () => {
       if (planStage) {
         const chosen = [...picks(L, st).values()];
@@ -811,11 +854,14 @@
       } else if (st === 'generate') {
         S.put(composer, h('div', { class: 'grow muted small' }, tr('花钱的步骤，点了才会做', 'Paid steps run only when you press them')),
           h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframes')),
-          h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('bgm') }, icon('music', 14), 'BGM'),
+          byPicture ? h('button', { class: 'chipbtn', disabled: L.running || !p.assets.final?.file, onclick: () => gen('soundtrack') }, icon('music', 14), tr('按画面配乐', 'Score to picture'))
+            : h('button', { class: 'chipbtn', disabled: L.running || !p.plan || p.plan.director?.forbidVideoModel || !!p.assets.bgm?.file, onclick: () => gen('bgm') }, icon('music', 14), p.assets.bgm?.file ? tr('BGM 已生成', 'BGM ready') : tr('生成 BGM', 'Generate BGM')),
           h('button', { class: 'chipbtn dark', disabled: L.running || !p.plan, onclick: () => gen('clips') }, icon('play', 14), tr('生成镜头', 'Make clips')));
       } else {
         // Re-cut only: uses the clips and BGM already made, never generates (or pays for) anything.
-        S.put(composer, h('div', { class: 'grow muted small' }, tr('只用已生成的镜头和 BGM，不花钱', 'From the clips and BGM already made; costs nothing')),
+        S.put(composer, h('div', { class: 'grow muted small' }, byPicture
+          ? tr('重新合成只剪画面、保留原声，不调用配乐模型。', 'Re-cut uses clip audio only. No scoring charges.')
+          : tr('只用已生成的镜头和 BGM，不花钱', 'From the clips and BGM already made; costs nothing')),
           h('button', { class: 'chipbtn dark', disabled: L.running || !p.plan || !Object.values(p.assets.clips).some((c) => c.file), onclick: () => gen('edit') }, icon('edit', 14), tr('重新合成', 'Re-cut')));
       }
     };
@@ -833,6 +879,7 @@
     return h('section', { class: 'stagepanel sp3', 'aria-label': tr(zh, en) },
       h('div', { class: 'sphead' }, h('span', { class: 'spico' }, icon(st, 18)), h('b', {}, tr(zh, en)), sub ? h('small', { class: 'muted' }, sub) : null, h('div', { class: 'grow' }),
         h('button', { class: 'iconbtn ghostbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.stage = null; renderLab(S, p.id); } }, icon('x', 15))),
+      ['sound', 'generate', 'edit'].includes(st) ? musicControls(S, p) : null,
       h('div', { class: 'spsec' }, h('small', { class: 'sptitle' }, tr('现在', 'Now')), st === 'cast' ? castPanelBody(S, p) : st === 'edit' ? editPanelBody(S, p) : stageNow(S, p, st)),
       st === 'edit' ? null : h('div', { class: 'spsec' },
         ins && st !== 'cast' ? h('div', { class: 'spins' }, h('span', { class: 'botmini', html: botSvg('talk', 22) }), h('span', {}, tr(ins.text, ins.en || ins.text))) : null,
@@ -960,6 +1007,7 @@
     const prefs = { beats: true, exposure: true, trimHead: true, levels: true, ...(p.editPrefs || {}) };
     const toggle = (k, zh, en, tip) => h('button', { class: `fchip ${prefs[k] ? 'on' : ''}`, 'aria-pressed': String(!!prefs[k]), title: tip, onclick: () => guard(async () => { L.project = await api['lab:update'](p.id, { editPrefs: { [k]: !prefs[k] } }); renderLab(S, p.id); }) }, tr(zh, en));
     const score = p.assets.final?.soundtrack;
+    const byPicture = p.musicMode === 'code2anything';
     const m = tl?.music;
     const segs = tl?.segs || [];
     const tot = tl?.total || 1;
@@ -971,15 +1019,15 @@
       : m.synced ? tr(`BGM ${m.bpm} BPM · ${m.onBeat}/${m.cuts} 个切点落在拍上，结尾停在小节线`, `BGM ${m.bpm} BPM · ${m.onBeat}/${m.cuts} cuts on the beat, ending on a bar`)
       : tr(`BGM 没有明显节拍，没卡点（${m.bpm} BPM）`, `The BGM has no clear beat; not cut to it (${m.bpm} BPM)`);
     return h('div', { class: 'editbody' },
-      h('div', { class: 'row' }, toggle('beats', '卡点', 'Cut to the beat', tr('切点落在拍上，结尾停在小节线；有对白的镜头不缩短', 'Cuts on beats, end on a bar; dialogue shots never shortened')),
+      h('div', { class: 'row' }, byPicture ? null : toggle('beats', '卡点', 'Cut to the beat', tr('切点落在拍上，结尾停在小节线；有对白的镜头不缩短', 'Cuts on beats, end on a bar; dialogue shots never shortened')),
         toggle('exposure', '亮度统一', 'Match brightness', tr('每镜亮度向全片中位数靠拢，最多 ±0.35 档', 'Each shot toward the film median, up to ±0.35 stop')),
         toggle('trimHead', '去掉起帧', 'Trim settling frames', tr('生成视频开头 0.2 秒常有停顿，有余量时剪掉', 'Generated clips often settle for 0.2 s; trimmed when there is room')),
         toggle('levels', '原声分档', 'Level the sound', tr('有对白的镜头保持清楚，只有环境声的压到音乐下面', 'Speech stays forward; ambience sits under the music'))),
       lane,
       h('small', { class: 'muted' }, score ? tr('配乐按剪定画面对齐。重新合成后需重新配乐。', 'Scored to this cut. Re-score after cutting again.') : note),
       p.assets.final?.file ? h('div', { class: 'row' },
-        h('button', { class: 'chipbtn', disabled: L.running, onclick: () => guard(() => scoreFilm(S, p)) }, icon('music', 14),
-          score ? tr('修改配乐与音效', 'Revise soundtrack') : tr('配乐与音效', 'Score & SFX')),
+        byPicture ? h('button', { class: 'chipbtn', disabled: L.running, onclick: () => guard(() => startGeneration(S, p, 'soundtrack')) }, icon('music', 14),
+          tl?.bgmFile ? tr('去掉独立 BGM，重剪并配乐', 'Re-cut without BGM and score') : score ? tr('修改配乐与音效', 'Revise soundtrack') : tr('配乐与音效', 'Score & SFX')) : null,
         score ? h('small', { class: 'muted' }, `${score.lufs ?? '—'} LUFS · ${score.truePeakDb} dBTP · ${score.passes} ${tr('轮', score.passes === 1 ? 'pass' : 'passes')}`) : null) : null,
       score ? h('details', {}, h('summary', {}, tr('查看带时间码的有声预览', 'Watch timecoded preview')),
         h('video', { src: ws(score.preview), controls: true, preload: 'none', style: 'max-width:100%;max-height:280px' }),
@@ -1183,20 +1231,19 @@
     const tl = fin?.timeline;
     const lane = (ic, spans, cls) => h('div', { class: 'lane2' }, h('span', { class: 'lico' }, icon(ic, 14)),
       h('div', { class: 'bar' }, tl ? (spans || []).map((x) => h('span', { class: cls, style: `left:${(x.start / tl.total) * 100}%;width:${((x.end - x.start) / tl.total) * 100}%` })) : null));
-    const make = () => guard(async () => {
-      const e = await api['lab:estimate'](p.id, { what: 'all' });
-      if (!visible(S, p.id)) return;
-      if ((e.images || e.videoSeconds || e.motionShots) && !confirm(`${tr('将生成', 'Will generate')} ${est(e)}`)) return;
-      await api['lab:generate'](p.id, { what: 'all' });
-      projectToast(S, p.id, tr('开始出片', 'Making the film'));
-      renderLab(S, p.id);
-    });
+    const make = () => guard(() => startGeneration(S, p, 'all'));
     const firstKf = p.assets.keyframes[p.plan.shots[0]?.n];
     return h('div', { class: `filmcard ${fin?.file ? '' : 'nofilm'}` },
       h('div', { class: 'player' }, fin?.file ? h('video', { src: ws(fin.file), poster: firstKf ? ws(firstKf) : null, controls: true })
         : h('div', { class: 'ph' }, firstKf ? h('img', { src: ws(firstKf), alt: '' }) : null, h('span', { class: 'pmark' }, icon('film', 30)))),
       h('div', { class: 'side' },
-        tl ? [lane('film', tl.shots, 'v'), lane('talk', tl.dialogue, 'd'), lane('fx', tl.sfx, 'f'), lane('music', tl.bgm, 'b')] : null,
+        h('button', { class: 'linkish', 'data-act': 'music-mode', onclick: () => guard(async () => {
+          L.stage = 'edit';
+          await renderLab(S, p.id);
+          if (visible(S, p.id)) document.querySelector('.music-mode')?.scrollIntoView({ block: 'center' });
+        }) },
+          p.musicMode === 'code2anything' ? tr('配乐 · Code2Anything', 'Music · Code2Anything') : tr('配乐 · 原流程', 'Music · Original')),
+        tl ? [lane('film', tl.shots, 'v'), lane('talk', tl.dialogue, 'd'), lane('fx', tl.sfx, 'f'), lane('music', fin.soundtrack ? [{ start: 0, end: tl.total }] : tl.bgm, 'b')] : null,
         h('div', { class: 'row' },
           L.running
             ? h('button', { class: 'chipbtn', onclick: () => guard(async () => { await api['lab:stop'](p.id); renderLab(S, p.id); }) }, icon('stop', 14), tr('停', 'Stop'))
@@ -1293,11 +1340,7 @@
   function guide(S, p) {
     const L = projectState(p.id);
     const { api, guard } = S;
-    const run = (what, shots) => () => guard(async () => {
-      if (what === 'soundtrack') return scoreFilm(S, p);
-      await api['lab:generate'](p.id, { what, shots });
-      renderLab(S, p.id);
-    });
+    const run = (what, shots) => () => guard(() => startGeneration(S, p, what, shots));
     const last = [...(p.chat || [])].reverse().find((m) => m.role === 'agent');
     const isLast = last && last === p.chat[p.chat.length - 1];
     const stop = { label: tr('停止', 'Stop'), ic: 'stop', fn: () => { if (L.batch) L.batch.stop = true; S.api['lab:cancel'](p.id); } };
@@ -1426,11 +1469,7 @@
   function agentMsg(S, p, m, { latest, last, planned }) {
     const L = projectState(p.id);
     const { h, api, guard } = S;
-    const run = (what, shots) => () => guard(async () => {
-      if (what === 'soundtrack') return scoreFilm(S, p);
-      await api['lab:generate'](p.id, { what, shots });
-      renderLab(S, p.id);
-    });
+    const run = (what, shots) => () => guard(() => startGeneration(S, p, what, shots));
     const rows = m.trace || [];
     const total = rows.reduce((a, r) => a + (r.ms || 0), 0);
     return h('div', { class: `amsg ${m.error ? 'err' : ''}` },
