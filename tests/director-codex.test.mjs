@@ -218,3 +218,34 @@ test('Director resumes the same thread after reopening and isolates other projec
   await run(reopened, child, 'new version');
   assert.notEqual(await thread(child), original);
 });
+
+for (const provider of ['anthropic', 'openai']) test(`real Director MCP round trip using streamed ${provider} tools`, { skip }, async t => {
+  const projectDir = await fs.mkdtemp(path.join(os.tmpdir(), 'director-tools '));
+  t.after(() => fs.rm(projectDir, { recursive: true, force: true }));
+  const calls = [];
+  const net = { async fetch(url, init) {
+    calls.push(JSON.parse(init.body));
+    const first = calls.length === 1;
+    if (provider === 'anthropic') return stream(first ? [
+      { type: 'content_block_start', index: 0, content_block: { type: 'tool_use', id: 'tool_1', name: 'lab_open', input: {} } },
+      { type: 'content_block_delta', index: 0, delta: { type: 'input_json_delta', partial_json: '{}' } },
+      { type: 'message_delta', delta: { stop_reason: 'tool_use' } },
+    ] : [
+      { type: 'content_block_delta', index: 0, delta: { text: 'Got it' } },
+      { type: 'message_delta', delta: { stop_reason: 'end_turn' } },
+    ]);
+    const item = first ? { type: 'function_call', name: 'lab_open', arguments: '{}', call_id: 'call_one', id: 'fc_one' }
+      : { type: 'message', role: 'assistant', id: 'msg_reply', content: [{ type: 'output_text', text: 'Got it' }] };
+    const id = 'resp_' + calls.length;
+    return stream([{ type: 'response.created', response: { id } }, { type: 'response.output_item.done', item },
+      { type: 'response.completed', response: { id, status: 'completed' } }]);
+  } };
+  const project = { id: 'project', brief: 'Moon', assets: { keyframes: {}, clips: {} } };
+  const turn = await agentTurn({ project, catalog: { skills: [] }, message: 'Inspect',
+    mcp: { projectDir, settings: settings({ provider }), net } });
+  assert.equal(turn.reply, 'Got it');
+  assert.ok(calls[0].tools.some(t => t.name === 'lab_open'));
+  const receipt = (calls[1].input || calls[1].messages).at(-1);
+  assert.match(JSON.stringify(receipt), /Moon/);
+  assert.doesNotMatch(JSON.stringify(calls), /SKILLSLAB_TURN_TOKEN|app-test-secret|<environment_context>/);
+});
