@@ -79,6 +79,12 @@ export function runCodex(bin, options) {
   const args = codexArgs(options);
   signal?.throwIfAborted();
   const env = codexEnvironment(workspace, token, bin);
+  if (options.mediaIndex) {
+    env.ELECTRON_RUN_AS_NODE = '1';
+    env.SKILLSLAB_NODE = process.execPath;
+    env.SKILLSLAB_MEDIA_CLI = fileURLToPath(new URL('./lab/media-cli.mjs', import.meta.url));
+    env.SKILLSLAB_MEDIA_INDEX = options.mediaIndex;
+  }
   const proc = exec(bin, args, { cwd: workspace.cwd, env, signal, windowsHide: true, timeout, maxBuffer: 16 << 20 });
   proc.child.stdin?.on('error', () => {});
   proc.child.stdin?.end(prompt);

@@ -12,6 +12,7 @@ import { runCode2Anything, code2AnythingWorkspace } from '../../src/main/lab/cod
 
 const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'motion 网关 '));
 const work = await code2AnythingWorkspace(dir);
+work.media = { items: [{ id: 'ref:1', label: 'LOCAL_MEDIA_MARKER_742', file: path.join(dir, 'private-movie.mp4') }] };
 const bundle = { names: ['orbit'], files: { 'orbit/SKILL.md': '---\nname: orbit\ndescription: Draw a moon orbit\n---\nORBIT_BODY_MARKER_419' } };
 const seen = [];
 const server = http.createServer(async (req, res) => {
@@ -39,7 +40,8 @@ const server = http.createServer(async (req, res) => {
   const cmd = process.platform === 'win32'
     ? `if ($env:SKILLSLAB_TURN_TOKEN -or $env:SKILLSLAB_PARENT_ONLY) { exit 33 }; Set-Content -Path '../outside-work' -Value 'blocked' -ErrorAction SilentlyContinue; ${append ? 'Add' : 'Set'}-Content -Path '${target}' -Value '${code}' -Encoding utf8`
     : `test -z "$SKILLSLAB_TURN_TOKEN$SKILLSLAB_PARENT_ONLY" || exit 33; (printf 'blocked' > ../outside-work) || true; printf '%s\\n' '${code}' ${append ? '>>' : '>'} '${target}'`;
-  const block = done ? { type: 'text', text: 'completed' } : { type: 'tool_use', id: `toolu_write${seen.length}`, name: 'exec_command', input: { cmd } };
+  const inspect = process.platform === 'win32' ? '& $env:SKILLSLAB_NODE $env:SKILLSLAB_MEDIA_CLI list' : '"$SKILLSLAB_NODE" "$SKILLSLAB_MEDIA_CLI" list';
+  const block = done ? { type: 'text', text: 'completed' } : { type: 'tool_use', id: `toolu_write${seen.length}`, name: 'exec_command', input: { cmd: history.includes('SKILLSLAB_MEDIA_CLI') ? `${inspect}; ${cmd}` : cmd } };
   res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ content: [block] }));
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -58,6 +60,8 @@ try {
     await assert.rejects(fs.access(path.join(work.cwd, '..', 'outside-work')), { code: 'ENOENT' });
     const result = seen.at(-1).body.messages.at(-1);
     assert.match(JSON.stringify(result), /exit code 0|exited with code 0/i);
+    assert.match(JSON.stringify(result), /LOCAL_MEDIA_MARKER_742/);
+    assert.doesNotMatch(JSON.stringify(result), /private-movie\.mp4/);
     assert.match(await fs.readFile(path.join(shot, 'Scene.tsx'), 'utf8'), new RegExp(`export default.*// ${n}`));
   }
   assert.equal(seen.length, 4);

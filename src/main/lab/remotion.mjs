@@ -8,6 +8,7 @@ import { promisify } from 'node:util';
 import { runCode2Anything, code2AnythingWorkspace } from './code2anything.mjs';
 import { code2AnythingProvider } from '../codex-provider.mjs';
 import { probe } from './footage.mjs';
+import { projectMedia } from './project-media.mjs';
 
 const exec = promisify(execFile);
 const sizes = { '16:9': [1280, 720], '9:16': [720, 1280], '1:1': [720, 720] };
@@ -114,6 +115,7 @@ export async function renderRemotionShot(ctx, shot, layer = null) {
   localRenderer();
   const provider = await code2AnythingProvider(ctx.settings);
   const workspace = await code2AnythingWorkspace(store.dir(project.id), motionId);
+  workspace.media = projectMedia(ctx);
   const entry = `shots/${motionId}/Scene.tsx`;
   const { base_style, motion_style, style_anchor, ...direction } = project.plan.director;
   const spec = { entry, width, height, fps: 24, frames, brief: project.brief, director: { ...direction, motion_style: motion_style ?? style_anchor ?? '' }, storyboard: project.plan.shots.map(s => ({ n: s.n, what: s.what })), currentShot: shot };
