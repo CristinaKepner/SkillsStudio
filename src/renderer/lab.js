@@ -168,6 +168,7 @@
     if (!e) return '';
     const a = [];
     if (e.soundtrack) a.push(tr('配乐与音效（动画模型 API 另计，最多 3 轮）', 'Soundtrack (up to 3 billed author turns)'));
+    if (e.autoDownloadSounds) a.push(tr('缺少音源时自动下载（全套约 54 MB）', 'Missing sounds download automatically (about 54 MB for both packs)'));
     if (e.uploadPreview) a.push(tr('上传带原声的预览片至复审模型', 'Upload preview with original audio for review'));
     if (e.textToSfx) a.push(tr('可调用一次 ElevenLabs 音效 API', 'May use one paid ElevenLabs SFX call'));
     if (e.motionShots) a.push(`${e.motionShots} ${tr('个代码镜头（动画模型 API 费用另计）', 'Remotion shots (animation API billed separately)')}`);
@@ -1329,10 +1330,16 @@
     return base;
   }
   const ITEM = (k) => {
+    if (k === 'soundtrack') return tr('配乐与音效', 'Score & SFX');
     const [kind, n] = String(k).split(':');
     return { ref: tr(`参考图 ${n}`, `Reference ${n}`), kf: tr(`关键帧 ${n}`, `Keyframe ${n}`), clip: tr(`第 ${n} 镜`, `Shot ${n}`), qa: tr(`质检 ${n}`, `QA ${n}`) }[kind] || (k === 'bgm' ? 'BGM' : k === 'edit' ? tr('剪辑合成', 'Cut') : k === 'ffmpeg' ? tr('下载 ffmpeg', 'Get ffmpeg') : k);
   };
-  const NOTE = (n) => ({ queued: tr('排队中', 'queued'), pending: tr('排队中', 'queued'), submitted: tr('已提交', 'submitted'), running: tr('生成中', 'rendering'), processing: tr('生成中', 'rendering'), in_progress: tr('生成中', 'rendering'), succeeded: tr('下载中', 'downloading'), downloading: tr('第一次用，下载中', 'first use, downloading') }[n] || n || '');
+  const NOTE = (n) => ({
+    'check-sounds': tr('检查本地音源', 'Checking installed sounds'),
+    'download:generaluser': tr('下载 GeneralUser GS 音源', 'Downloading GeneralUser GS'),
+    'download:editin': tr('下载 Editin 界面与转场音效', 'Downloading Editin UI and transition effects'),
+    analyze: tr('提取画面锚点与声学特征', 'Analyzing picture and sound'),
+    queued: tr('排队中', 'queued'), pending: tr('排队中', 'queued'), submitted: tr('已提交', 'submitted'), running: tr('生成中', 'rendering'), processing: tr('生成中', 'rendering'), in_progress: tr('生成中', 'rendering'), succeeded: tr('下载中', 'downloading'), downloading: tr('第一次用，下载中', 'first use, downloading') }[n] || n || '');
   function jobLine(L) {
     const items = Object.entries(L.job?.items || {});
     const run = items.filter(([, x]) => x.status === 'running');

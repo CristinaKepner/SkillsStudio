@@ -178,6 +178,7 @@ export function agentTools(deps) {
         if (est.images || est.videoSeconds || est.motionShots || what !== 'edit') {
           const parts = [
             est.soundtrack ? 'Code2Anything 配乐与音效，最多 3 轮模型 API 费用另计' : '',
+            est.autoDownloadSounds ? '缺少音源时自动下载（全套约 54 MB）' : '',
             est.uploadPreview ? '上传有声预览至复审模型' : '',
             est.textToSfx ? '可能调用一次付费 ElevenLabs 音效 API' : '',
             est.images ? `${est.images} 张图` : '',

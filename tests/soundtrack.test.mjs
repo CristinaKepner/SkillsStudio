@@ -20,8 +20,33 @@ test('soundtrack requires a current cut and a separate billing estimate', async 
   await assert.rejects(produce({ project }, 'soundtrack'), /剪辑合成/);
 });
 
+test('a conflicting first-use pack stops before authoring and keeps the cut intact', { skip: !fs.existsSync(python) && 'Install the optional Remotion audio runtime' }, async t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lab sound packs '));
+  const oldEnv = process.env;
+  process.env = { ...oldEnv, SKILLSSTUDIO_AUDIO_LIBRARY: root, SKILLSSTUDIO_AUDIO_DOWNLOAD: '1' };
+  t.after(() => { process.env = oldEnv; fs.rmSync(root, { recursive: true, force: true }); });
+  const store = new LabStore(root);
+  const project = store.create();
+  project.plan = { director: {}, shots: [] };
+  project.assets.final = { file: store.rel(project.id, 'cut.mp4') };
+  fs.writeFileSync(store.abs(project.assets.final.file), 'original');
+  store.save(project);
+  fs.mkdirSync(path.join(root, 'instruments'));
+  const bank = path.join(root, 'instruments/GeneralUser-GS.sf2');
+  fs.writeFileSync(bank, 'custom');
+  const events = [];
+  const authorScore = t.mock.fn();
+  assert.equal(estimate(project, 'soundtrack').autoDownloadSounds, true);
+  await assert.rejects(produce({ store, project, ffmpeg: 'ffmpeg', emit: e => events.push(e), authorScore }, 'soundtrack'), /Refusing to overwrite/);
+  assert.equal(authorScore.mock.callCount(), 0);
+  assert.equal(events.at(-1).status, 'failed');
+  assert.equal(fs.readFileSync(bank, 'utf8'), 'custom');
+  assert.equal(fs.readFileSync(store.abs(store.get(project.id).assets.final.file), 'utf8'), 'original');
+});
+
 test('score a locked cut, then revise from the original, without a video model', { skip: !fs.existsSync(python) && 'Install the optional Remotion audio runtime' }, async t => {
   for (const name of ['AUDIO_REVIEW_URL', 'AUDIO_REVIEW_KEY', 'AUDIO_REVIEW_MODEL', 'AUDIO_OCR', 'ALLOW_SFX']) delete process.env[`SKILLSSTUDIO_${name}`];
+  process.env.SKILLSSTUDIO_AUDIO_DOWNLOAD = '0';
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lab score '));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const store = new LabStore(root);

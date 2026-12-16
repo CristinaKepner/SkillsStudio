@@ -78,10 +78,18 @@ if __name__ == '__main__':
     parser.add_argument('--demucs')
     parser.add_argument('--ocr')
     parser.add_argument('--library', type=Path, default=Path(__file__).parent / 'library')
+    parser.add_argument('--ensure-defaults', action='store_true')
     job = parser.parse_args()
     job.directory = job.directory.resolve()
     job.directory.mkdir(parents=True, exist_ok=True)
     job.target = job.target.resolve()
+    if job.action == 'prepare' and job.ensure_defaults:
+        from install_packs import ensure_defaults
+        try:
+            ensure_defaults(job.library, notify=lambda pack: print('download:' + pack, flush=True))
+        except Exception as error:
+            sys.exit(f'音源准备失败，请检查网络和素材目录后重试。{error}')
+        print('analyze', flush=True)
     try:
         {'prepare': prepare, 'render': render}[job.action](job, Library(job.library))
     except Exception as error:

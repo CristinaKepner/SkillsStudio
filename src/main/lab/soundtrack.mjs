@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
+import { createInterface } from 'node:readline';
 import { askVideo } from '../media/screen.mjs';
 import { authorTurn, motionWorkspace } from './motion-codex.mjs';
 import { motionProvider } from './motion-provider.mjs';
@@ -12,18 +13,31 @@ const exec = promisify(execFile);
 const audio = path.join(runtimeRoot, 'audio');
 const readJSON = async file => JSON.parse((await fs.readFile(file, 'utf8')).replace(/^﻿/, ''));
 
-async function worker(ctx, action, dir, target) {
+async function libraryPath(settings) {
+  if (process.env.SKILLSSTUDIO_AUDIO_LIBRARY) return path.resolve(process.env.SKILLSSTUDIO_AUDIO_LIBRARY);
+  const installed = path.join(audio, 'library');
+  if (!settings?.dir || (await fs.stat(installed).catch(() => null))?.isDirectory()) return installed;
+  return path.join(settings.dir, 'audio-library');
+}
+
+async function worker(ctx, action, dir, target, library, progress) {
   const env = process.env;
   const python = env.SKILLSSTUDIO_AUDIO_PYTHON || path.join(audio, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
-  const args = ['-I', '-X', 'utf8', path.join(audio, 'worker.py'), action, dir, target, '--ffmpeg', ctx.ffmpeg];
-  if (env.SKILLSSTUDIO_AUDIO_LIBRARY) args.push('--library', env.SKILLSSTUDIO_AUDIO_LIBRARY);
+  const args = ['-I', '-X', 'utf8', path.join(audio, 'worker.py'), action, dir, target, '--ffmpeg', ctx.ffmpeg, '--library', library];
   if (action === 'prepare') {
+    if (env.SKILLSSTUDIO_AUDIO_DOWNLOAD !== '0') args.push('--ensure-defaults');
     if (ctx.audioReference) args.push('--reference', ctx.audioReference);
     if (env.SKILLSSTUDIO_AUDIO_OCR) args.push('--ocr', env.SKILLSSTUDIO_AUDIO_OCR);
     if (env.SKILLSSTUDIO_DEMUCS) args.push('--demucs', env.SKILLSSTUDIO_DEMUCS);
   }
   try {
-    await exec(python, args, { signal: ctx.signal, timeout: 900000, windowsHide: true });
+    const run = exec(python, args, { signal: ctx.signal, timeout: 900000, windowsHide: true });
+    if (progress && run.child.stdout) {
+      createInterface({ input: run.child.stdout }).on('line', line => {
+        if (!ctx.signal?.aborted && ['download:generaluser', 'download:editin', 'analyze'].includes(line)) progress(line);
+      });
+    }
+    await run;
   } catch (err) {
     ctx.signal?.throwIfAborted();
     if (err.code === 'ENOENT') throw Error('未安装 Remotion 音频环境。请按 runtime/remotion/README.md 配置 Python。');
@@ -91,13 +105,14 @@ export async function produceSoundtrack(ctx) {
   const target = store.abs(base);
   const event = { stage: 'generate', item: 'soundtrack' };
   const progress = note => ctx.emit({ ...event, status: 'running', note });
-  progress('提取画面锚点与声学特征');
+  progress(process.env.SKILLSSTUDIO_AUDIO_DOWNLOAD === '0' ? 'analyze' : 'check-sounds');
   try {
     const workspace = await motionWorkspace(store.dir(project.id));
     const name = `score-${id}.json`;
     const draft = path.join(workspace.cwd, name);
     const provider = ctx.authorScore ? null : await motionProvider(ctx.settings);
-    await worker(ctx, 'prepare', dir, target);
+    const libraryDir = await libraryPath(ctx.settings);
+    await worker(ctx, 'prepare', dir, target, libraryDir, progress);
     const cues = await readJSON(path.join(dir, 'cues.json'));
     const reference = ctx.audioReference ? await readJSON(path.join(dir, 'reference.json')) : undefined;
     await fs.copyFile(path.join(dir, 'cues.json'), draft + '.cues', fs.constants.COPYFILE_EXCL);
@@ -133,7 +148,7 @@ export async function produceSoundtrack(ctx) {
       }
       progress('合流与声画质检');
       try {
-        await worker(ctx, 'render', dir, target);
+        await worker(ctx, 'render', dir, target, libraryDir);
       } catch (err) {
         if (signal?.aborted || pass === 3) throw err;
         feedback = `\nFix the score and retry: ${err.message}`;

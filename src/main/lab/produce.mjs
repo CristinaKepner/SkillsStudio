@@ -121,6 +121,7 @@ export function estimate(project, what, shots, prices = {}) {
   const plan = project.plan;
   if (!plan) return { images: 0, videoSeconds: 0, cost: null };
   if (what === 'soundtrack') return { images: 0, videoSeconds: 0, cost: null, soundtrack: true,
+    autoDownloadSounds: process.env.SKILLSSTUDIO_AUDIO_DOWNLOAD !== '0',
     uploadPreview: !!process.env.SKILLSSTUDIO_AUDIO_REVIEW_URL, textToSfx: process.env.SKILLSSTUDIO_ALLOW_SFX === '1' && !!process.env.ELEVENLABS_API_KEY };
   // Shots cut from the user's own footage cost nothing.
   const list = plan.shots.filter((s) => (!shots?.length || shots.includes(s.n)) && route(project, s) === 'video');
