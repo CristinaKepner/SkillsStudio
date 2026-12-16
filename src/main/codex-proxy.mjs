@@ -82,9 +82,10 @@ function reply(res, data, body, anthropic, mcp) {
 // for gateways and restore their namespace on the way back to Codex.
 const namespace = 'mcp__skillslab';
 function projectRequest(body, protocol, director) {
-  const group = body.tools.find(t => t.type === 'namespace' && t.name === namespace);
-  body.tools = (group?.tools || []).filter(t => t.type === 'function' && director.names.has(t.name));
-  if (!body.tools.length) throw Error('SkillsLab MCP tools unavailable');
+  // Some models only receive Codex's tool_search declaration. Advertise
+  // the same server registry directly, including for deferred MCP tools.
+  body.tools = director.tools.map(({ name, description, inputSchema }) =>
+    ({ type: 'function', name, description, parameters: inputSchema, strict: false }));
   const start = body.input.findLastIndex(i => i.type === 'message' && i.role === 'user');
   if (start < 0) throw Error('Missing Director prompt');
   // Do not replay environment metadata, past screenshots or stale tool results.
@@ -201,7 +202,7 @@ export async function withCodexProvider(config, run, signal, director) {
       body.model = config.model;
       const native = config.protocol === 'responses';
       const anthropic = config.protocol === 'messages';
-      const mcp = director?.names && namespace;
+      const mcp = director?.tools && namespace;
       const request = mcp ? projectRequest(body, config.protocol, director) : director ? directorRequest(body, config.protocol, director) : native ? body : translate(body, anthropic);
       while (!res.destroyed) {
         director?.onRequest?.();

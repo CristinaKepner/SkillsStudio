@@ -69,7 +69,7 @@ export async function directorChat({ settings, net, projectDir, tools, system, p
   const bin = await ensureCodex(signal);
   let calls = 0;
   const options = {
-    names: new Set(tools.map(t => t.name)), system, fetchImpl: net?.fetch?.bind(net),
+    tools, system, fetchImpl: net?.fetch?.bind(net),
     onText: delta => onProgress?.({ type: 'text', delta }),
     onRequest() {
       signal?.throwIfAborted();
