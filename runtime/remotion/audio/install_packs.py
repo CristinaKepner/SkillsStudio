@@ -1,4 +1,4 @@
-"""Download pinned CC0 audio only. Run with -I outside the library directory."""
+"""Install GeneralUser GS and CC0 effects. Run with -I outside the library directory."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import gzip
@@ -104,6 +104,35 @@ def fetch_blob(blob):
     raise OSError('Incomplete sample: ' + blob['path'])
 
 
+# GeneralUser GS 2.0.3, mrbumpy409/GeneralUser-GS@684543d5e5efaef08d02be50dcda8d552478fa60
+GENERALUSER = (
+    ('GeneralUser-GS.LICENSE.txt', 'f8fc9c58d7574f2b0ce6cea86ff49192540bcc33', 2317,
+     '7b32efefdf95ce38a043799f0659853ddc00fbaa14d8c50f0aca16b9b8b405be'),
+    ('GeneralUser-GS.sf2', '298b552d2e9d1307e03e5c5c99d2c046aaed9ec3', 32319396,
+     '9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe'),
+)
+
+
+def install_generaluser(library):
+    folder = library / 'instruments'
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, blob_id, size, checksum in GENERALUSER:
+        target = folder / name
+        if target.exists():
+            if hashlib.sha256(target.read_bytes()).hexdigest() != checksum:
+                raise ValueError(f'Refusing to overwrite a different file: {target}')
+            continue
+        data = fetch_blob({'url': f'https://api.github.com/repos/mrbumpy409/GeneralUser-GS/git/blobs/{blob_id}',
+                           'size': size, 'path': name})
+        if hashlib.sha256(data).hexdigest() != checksum:
+            raise ValueError(f'Unexpected SHA256 for {name}')
+        with tempfile.TemporaryDirectory(dir=library) as tmp:
+            staged = Path(tmp) / name
+            staged.write_bytes(data)
+            staged.rename(target)
+        print(name, size, flush=True)
+
+
 def install_instruments(starter):
     tree = json.loads(fetch(f'https://api.github.com/repos/{VSCO}/git/trees/{REV}?recursive=1'))['tree']
     def sample(item):
@@ -145,11 +174,23 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--library', type=Path, default=Path(__file__).parent / 'library')
     parser.add_argument('--voxengo', action='store_true', help='Also download IMreverbs under https://www.voxengo.com/impulses/ terms')
-    parser.add_argument('--starter', action='store_true', help='Only fetch central C samples via the GitHub API')
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument('--extras', action='store_true', help='Also fetch Kenney, Foley and VSCO samples')
+    options.add_argument('--starter', action='store_true', help='Like --extras but only central C samples for VSCO')
+    options.add_argument('--pack', choices=['generaluser', *PACKS], help='Install only this pack')
     args = parser.parse_args()
     root = args.library.resolve()
+    if args.pack and args.voxengo:
+        parser.error('--pack cannot be combined with --voxengo')
+    packs = [args.pack] if args.pack else ['generaluser', 'editin']
+    if args.extras or args.starter:
+        packs.extend(name for name in PACKS if name not in packs)
+    if args.voxengo:
+        packs.append('voxengo')
     with ThreadPoolExecutor(5) as pool:
-        jobs = [pool.submit(install_pack, name) for name in [*PACKS, *(['voxengo'] if args.voxengo else [])]]
-        jobs.append(pool.submit(install_instruments, args.starter))
+        jobs = [pool.submit(install_generaluser, root) if name == 'generaluser' else pool.submit(install_pack, name)
+                for name in packs]
+        if args.extras or args.starter:
+            jobs.append(pool.submit(install_instruments, args.starter))
         for job in jobs:
             job.result()
