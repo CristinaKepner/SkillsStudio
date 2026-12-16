@@ -1,6 +1,9 @@
 """Install GeneralUser GS and CC0 effects. Run with -I outside the library directory."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+import os
+import time
 import gzip
 import hashlib
 from http.client import IncompleteRead
@@ -42,6 +45,13 @@ def fetch(url):
                 raise
 
 
+def archive_data(name, url, checksum):
+    data = fetch(url)
+    if hashlib.sha256(data).hexdigest() != checksum:
+        raise ValueError(f'Unexpected SHA256 for {name}')
+    return io.BytesIO(data)
+
+
 def install_pack(name):
     if name == 'voxengo':
         url = 'https://www.voxengo.com/files/impulses/IMreverbs.zip'
@@ -53,24 +63,14 @@ def install_pack(name):
         target = root / 'sfx' / name
     if target.is_dir():
         return
-    data = fetch(url)
-    if hashlib.sha256(data).hexdigest() != checksum:
-        raise ValueError(f'Unexpected SHA256 for {name}')
     target.parent.mkdir(parents=True, exist_ok=True)
-    with ZipFile(io.BytesIO(data)) as archive, tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+    with ZipFile(archive_data(name, url, checksum)) as archive, tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         stage = Path(tmp) / name
         stage.mkdir()
         for file in archive.namelist():
             if name == 'voxengo':
                 assert Path(file).name == file
                 (stage / file).write_bytes(archive.read(file))
-                continue
-            if name == 'editin':
-                match = re.fullmatch(r'[^/]+/sounds/([a-z-]+)/([a-z0-9-]+\.wav)', file)
-                if match:
-                    wav = stage.joinpath(*match.groups())
-                    wav.parent.mkdir(exist_ok=True)
-                    wav.write_bytes(archive.read(file))
                 continue
             if not file.endswith(('.ogg', '.flac', '.wav')) or 'Jingle sounds' in file:
                 continue
@@ -81,7 +81,7 @@ def install_pack(name):
                 with AudioFile(str(stage / (label + '.wav')), 'w', src.samplerate, src.num_channels) as dst:
                     dst.write(src.read(src.frames))
         count = len(list(stage.rglob('*.wav')))
-        if not count or (name == 'editin' and count != 57):
+        if not count:
             raise ValueError(f'Unexpected WAV count for {name}: {count}')
         stage.rename(target)
         print(name, count, flush=True)
@@ -113,24 +113,79 @@ GENERALUSER = (
 )
 
 
-def install_generaluser(library):
-    folder = library / 'instruments'
-    folder.mkdir(parents=True, exist_ok=True)
-    for name, blob_id, size, checksum in GENERALUSER:
-        target = folder / name
-        if target.exists():
-            if hashlib.sha256(target.read_bytes()).hexdigest() != checksum:
-                raise ValueError(f'Refusing to overwrite a different file: {target}')
-            continue
-        data = fetch_blob({'url': f'https://api.github.com/repos/mrbumpy409/GeneralUser-GS/git/blobs/{blob_id}',
-                           'size': size, 'path': name})
-        if hashlib.sha256(data).hexdigest() != checksum:
-            raise ValueError(f'Unexpected SHA256 for {name}')
-        with tempfile.TemporaryDirectory(dir=library) as tmp:
-            staged = Path(tmp) / name
-            staged.write_bytes(data)
-            staged.rename(target)
-        print(name, size, flush=True)
+EDITIN = {name: digest for digest, name in (line.split('  ', 1) for line in
+          Path(__file__).with_name('editin.sha256').read_text(encoding='ascii').splitlines())}
+DEFAULTS = ('generaluser', 'editin')
+
+
+def missing(target, checksum):
+    if not target.exists():
+        return True
+    with target.open('rb') as file:
+        if hashlib.file_digest(file, 'sha256').hexdigest() != checksum:
+            raise ValueError(f'Refusing to overwrite a different file: {target}')
+    return False
+
+
+def publish(library, target, data, checksum):
+    if hashlib.sha256(data).hexdigest() != checksum:
+        raise ValueError(f'Unexpected SHA256 for {target.name}')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # Never expose partially written files to another project's library scan.
+    with tempfile.TemporaryDirectory(dir=library) as tmp:
+        staged = Path(tmp) / target.name
+        staged.write_bytes(data)
+        staged.rename(target)
+
+
+@contextmanager
+def download_lock(library):
+    # Each project has its own Python worker. Closing the file also releases the lock on cancellation.
+    library.mkdir(parents=True, exist_ok=True)
+    with (library / '.download.lock').open('a+b') as file:
+        if os.name == 'nt':
+            import msvcrt
+            deadline = time.monotonic() + 600
+            while True:
+                try:
+                    file.seek(0)
+                    msvcrt.locking(file.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except PermissionError:
+                    if time.monotonic() >= deadline:
+                        raise TimeoutError('Timed out waiting for the sound library')
+                    time.sleep(0.25)
+        else:
+            import fcntl
+            fcntl.flock(file, fcntl.LOCK_EX)
+        yield
+
+
+def ensure_defaults(library, packs=DEFAULTS, notify=lambda name: None):
+    instruments = library / 'instruments'
+    effects = library / 'sfx' / 'editin'
+    def pending():
+        bank = [entry for entry in GENERALUSER if 'generaluser' in packs and missing(instruments / entry[0], entry[3])]
+        wavs = [name for name, checksum in EDITIN.items() if 'editin' in packs and missing(effects / name, checksum)]
+        return bank, wavs
+
+    if not any(pending()):
+        return
+    with download_lock(library):
+        bank, wavs = pending()
+        if bank:
+            notify('generaluser')
+            for name, blob_id, size, checksum in bank:
+                data = fetch_blob({'url': f'https://api.github.com/repos/mrbumpy409/GeneralUser-GS/git/blobs/{blob_id}',
+                                   'size': size, 'path': name})
+                publish(library, instruments / name, data, checksum)
+        if wavs:
+            notify('editin')
+            source, checksum = PACKS['editin']
+            with ZipFile(archive_data('editin', 'https://codeload.github.com/' + source, checksum)) as archive:
+                entries = {file.partition('/sounds/')[2]: file for file in archive.namelist() if '/sounds/' in file}
+                for name in wavs:
+                    publish(library, effects / name, archive.read(entries[name]), EDITIN[name])
 
 
 def install_instruments(starter):
@@ -182,14 +237,14 @@ if __name__ == '__main__':
     root = args.library.resolve()
     if args.pack and args.voxengo:
         parser.error('--pack cannot be combined with --voxengo')
-    packs = [args.pack] if args.pack else ['generaluser', 'editin']
+    packs = [args.pack] if args.pack else list(DEFAULTS)
     if args.extras or args.starter:
         packs.extend(name for name in PACKS if name not in packs)
     if args.voxengo:
         packs.append('voxengo')
+    ensure_defaults(root, packs, notify=lambda name: print('Downloading', name, flush=True))
     with ThreadPoolExecutor(5) as pool:
-        jobs = [pool.submit(install_generaluser, root) if name == 'generaluser' else pool.submit(install_pack, name)
-                for name in packs]
+        jobs = [pool.submit(install_pack, name) for name in packs if name not in DEFAULTS]
         if args.extras or args.starter:
             jobs.append(pool.submit(install_instruments, args.starter))
         for job in jobs:
