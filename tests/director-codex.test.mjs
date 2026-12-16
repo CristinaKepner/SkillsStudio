@@ -249,3 +249,31 @@ for (const provider of ['anthropic', 'openai']) test(`real Director MCP round tr
   assert.match(JSON.stringify(receipt), /Moon/);
   assert.doesNotMatch(JSON.stringify(calls), /SKILLSLAB_TURN_TOKEN|app-test-secret|<environment_context>/);
 });
+
+test('MCP stage returns tool validation errors and withholds unapproved frames', { skip }, async t => {
+  const projectDir = await fs.mkdtemp(path.join(os.tmpdir(), 'stage-mcp '));
+  t.after(() => fs.rm(projectDir, { recursive: true, force: true }));
+  const project = { brief: 'Stage', assets: { keyframes: {}, clips: {} } };
+  let runs = 0;
+  const stage = {
+    listTools: async () => [{ name: 'previs_list', inputSchema: { type: 'object' } }],
+    callTool: async () => {
+      runs++;
+      return { content: [{ type: 'image', mimeType: 'image/png', data: 'aW1hZ2U=' }], structuredContent: { revision: 21 } };
+    },
+  };
+  const calls = [];
+  const net = { async fetch(url, init) {
+    calls.push(JSON.parse(init.body));
+    const input = { action: 'call', name: 'previs_list', args: '{}', offset: 0 };
+    return Response.json({ content: calls.length <= 2 ? [{ type: 'tool_use', id: 'tool_' + calls.length,
+      name: 'stage', input: calls.length === 1 ? { ...input, id: 'other' } : input }] : [{ type: 'text', text: 'Inspected' }] });
+  } };
+  const turn = await agentTurn({ project, catalog: { skills: [] }, message: 'Inspect', stage,
+    confirmStageImages: async () => false, mcp: { projectDir, settings: settings({ provider: 'anthropic' }), net } });
+  assert.equal(turn.usedStage, true);
+  assert.equal(runs, 1);
+  assert.match(JSON.stringify(calls[1].messages.at(-1)), /additional properties/);
+  assert.match(JSON.stringify(calls[2].messages.at(-1)), /imagesWithheld/);
+  assert.doesNotMatch(JSON.stringify(calls), /aW1hZ2U=/);
+});

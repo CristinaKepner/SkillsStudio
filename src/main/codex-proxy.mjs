@@ -91,7 +91,11 @@ function projectRequest(body, protocol, director) {
   // Do not replay environment metadata, past screenshots or stale tool results.
   const history = body.input.slice(0, start).filter(i => i.type === 'message' &&
     (i.role === 'assistant' || (i.role === 'user' && text(i.content).startsWith('## 项目现状'))))
-    .slice(-12).map(i => ({ type: 'message', role: i.role, content: text(i.content).slice(-4000) }));
+    .slice(-12).map(i => {
+      const raw = text(i.content);
+      const content = i.role === 'user' ? raw.split('## 用户这一轮\n').at(-1).split('\n\n## set_shot.overlay')[0] : raw;
+      return { type: 'message', role: i.role, content: content.slice(-4000) };
+    });
   const current = body.input.slice(start).flatMap(item => {
     if (item.type === 'function_call' && item.namespace === namespace) {
       const { namespace: ignored, ...call } = item;
