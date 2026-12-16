@@ -1,4 +1,4 @@
-import { skillTarget } from './motion-skills.mjs';
+import { skillTarget } from './code2anything-skills.mjs';
 import { parseOverlay } from './overlay.mjs';
 import { randomUUID } from 'node:crypto';
 // Planning stations of the Lab: director → shots → camera → lighting → sound.
@@ -32,7 +32,7 @@ const ROLE_HINT = {
 
 /** Text describing one recipe item for the planner: skill text or a reverse card digest. */
 export function ingredientText(ing, resources) {
-  if (skillTarget(ing) === 'remotion') return `动画 agent 可用技能：${ing.title || ing.id}（需要此能力时规划 Remotion 分镜，由动画 agent 执行）。`;
+  if (skillTarget(ing) === 'remotion') return `Code2Anything 可用技能：${ing.title || ing.id}（需要此能力时规划 Remotion 分镜，由 Code2Anything 执行）。`;
   const base = ing.abs || (ing.path ? path.join(resources, ing.path) : null);
   let out = `### [${ing.id}] ${ing.title}（借：${ing.role} — ${ROLE_HINT[ing.role] || 'use what fits'}）\n`;
   if (ing.note) out += `用户说明：${ing.note}\n`;
@@ -77,7 +77,7 @@ function readJson(f) {
 
 // Animation planning requires the local Codex and Remotion runtime.
 export const MOTION_RULE = `科普示意图、动态图解、排版动画或需要精确连续变化的镜头优先用 executor=remotion。它用代码画无声画面，可写标签，不产生配音。写实或需要对白的镜头用 video。用户要求不用视频模型时 director.forbidVideoModel=true，所有非素材镜头用 remotion。
-在原视频、素材或整镜动画上加标题、标注、图形动画时，单独写 shots[].overlay 对象；不需要叠加时写 null。brief 写动画目的与图形内容，text 写准确的显示文字，placement 选画面锚点，start/end 写镜内秒数且 0≤start<end≤seconds，style 写字体、配色、留白和避让区域，animation 写入场、运动与退场。风格或动效没指定时对应字段留空，让动画 agent 设计。overlay 只生成透明前景并本地合成，executor 仍决定底片来源，不要把叠加要求写进 what 或改成整镜 remotion。`;
+在原视频、素材或整镜动画上加标题、标注、图形动画时，单独写 shots[].overlay 对象；不需要叠加时写 null。brief 写动画目的与图形内容，text 写准确的显示文字，placement 选画面锚点，start/end 写镜内秒数且 0≤start<end≤seconds，style 写字体、配色、留白和避让区域，animation 写入场、运动与退场。风格或动效没指定时对应字段留空，让 Code2Anything 设计。overlay 只生成透明前景并本地合成，executor 仍决定底片来源，不要把叠加要求写进 what 或改成整镜 remotion。`;
 
 const SYSTEM = `你是一位 AI 视频导演兼制片，为生成式视频（Seedance 2.5 这类能同步生成对白、音效和环境声的模型）做完整的制作规划。
 规划要能直接拿去生成：每一镜只做一件事，画面写可观察的东西，不写抽象形容词；运镜一镜一种主运镜；光效与相邻镜头保持连续；对白短到能在这一镜说完；BGM 单独生成，镜头里的声音只写对白、音效和环境声。

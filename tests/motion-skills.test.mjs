@@ -5,7 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { mineEntries } from '../src/main/lab/mine.mjs';
 import { ingredientText, skillMenu } from '../src/main/lab/plan.mjs';
-import { motionSkillFiles, skillTarget } from '../src/main/lab/motion-skills.mjs';
+import { code2AnythingSkillFiles, skillTarget } from '../src/main/lab/code2anything-skills.mjs';
 
 test('selected animation skills go to the CLI with their references, not to director planning', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'skill-routing-'));
@@ -21,11 +21,12 @@ test('selected animation skills go to the CLI with their references, not to dire
   const orbit = catalog.skills.find(s => s.name === 'orbit');
   assert.doesNotMatch(menu, /mine-orbit/);
   assert.doesNotMatch(ingredientText(orbit, root), /PRIVATE_orbit/);
-  const bundle = motionSkillFiles(catalog.skills, catalog, root, root);
+  const bundle = code2AnythingSkillFiles(catalog.skills, catalog, root, root);
   assert.deepEqual(bundle.names, ['mine-orbit']);
   assert.match(bundle.files['mine-orbit/SKILL.md'], /PRIVATE_orbit/);
   assert.equal(bundle.files['mine-orbit/rules/sample.md'], 'reference');
-  assert.equal(motionSkillFiles([], catalog, root, root).names.length, 0);
+  assert.equal(code2AnythingSkillFiles([], catalog, root, root).names.length, 0);
+  assert.equal(skillTarget({ name: 'sound-design', target: 'code2anything' }), 'remotion');
   assert.equal(skillTarget({ name: 'remotion-best-practices' }), 'remotion');
   assert.equal(skillTarget({ name: 'animation-storyboarding' }), 'director');
 });

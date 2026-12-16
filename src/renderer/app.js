@@ -847,7 +847,7 @@
         const b = h('button', { class: `chip small ${cur[k].has(v) ? 'on' : ''}`, 'aria-pressed': String(cur[k].has(v)), onclick: () => { if (cur[k].has(v)) cur[k].delete(v); else if (cur[k].size < 4) cur[k].add(v); b.classList.toggle('on', cur[k].has(v)); b.setAttribute('aria-pressed', String(cur[k].has(v))); } }, k === 'stage' && cat.stageNames ? cat.stageNames[v] || v : v);
         return b;
       }))));
-    const target = h('select', { 'aria-label': tr('技能大类', 'Skill category') }, h('option', { value: 'director' }, tr('导演技能', 'Director skills')), h('option', { value: 'remotion' }, tr('Remotion 动画技能', 'Remotion animation skills')));
+    const target = h('select', { 'aria-label': tr('技能大类', 'Skill category') }, h('option', { value: 'director' }, tr('导演技能', 'Director skills')), h('option', { value: 'remotion' }, tr('Code2Anything 技能', 'Code2Anything skills')));
     target.value = x.target || 'director';
     const dlg = h('dialog', { class: 'labeldlg', 'aria-label': tr('改分类', 'Edit labels') },
       h('h3', {}, x.title || x.name), h('label', {}, tr('技能大类', 'Skill category'), target), body,
@@ -920,7 +920,7 @@
       state.libQuery = q.value;
       const pack = state.libPack || 'all';
       const target = state.libTarget || 'all';
-      put(targetRow, [['all', tr('全部技能', 'All skills')], ['director', tr('导演技能', 'Director skills')], ['remotion', tr('Remotion 动画技能', 'Remotion animation skills')]].map(([id, label]) =>
+      put(targetRow, [['all', tr('全部技能', 'All skills')], ['director', tr('导演技能', 'Director skills')], ['remotion', tr('Code2Anything 技能', 'Code2Anything skills')]].map(([id, label]) =>
         h('button', { role: 'tab', 'aria-selected': String(id === target), class: id === target ? 'on' : '', onclick: () => { state.libTarget = id; state.libPack = 'all'; state.libFacet = {}; state.libSel = null; put(detail); limit = 60; draw(); } }, `${label} · ${id === 'all' ? cat.skills.length : cat.skills.filter(s => s.target === id).length}`)));
       const group = cat.skills.filter(s => target === 'all' || s.target === target);
       const counts = { all: group.length };

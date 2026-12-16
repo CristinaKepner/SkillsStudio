@@ -8,7 +8,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { PLAN_SCHEMA } from './lab/schema.mjs';
 import { pickText } from './lab/roughcut.mjs';
-import { skillTarget } from './lab/motion-skills.mjs';
+import { skillTarget } from './lab/code2anything-skills.mjs';
 import { route } from './lab/produce.mjs';
 
 const execFileP = promisify(execFile);
@@ -37,7 +37,7 @@ export function relaxed(schema) {
 export const INSTRUCTIONS = `SkillsLab is a desktop app for planning and making short AI films. You are the director: you plan, the user approves anything that costs money.
 Typical work: lab_list or lab_create → skills_search / skill_read for techniques → lab_write_plan (the whole plan: director, characters, shots) → lab_check (continuity, gaps, cost) → lab_generate (the app asks the user to approve) → lab_status → lab_look to see the result. Use lab_say to leave a short note the user sees in the app.
 Experiments made from the user's own footage (mode "cut") are edited, not planned: cut_read gives the transcript by sentence id and the pictures by id; cut_write sets the order (and pictures over talk) and cuts, free and local.
-For silent code animation, check skillslab_overview.remotion. Check runtime, codexInstalled (codexDownloadable means the app can install it automatically), rendererInstalled (local Remotion and browser) and authorConfigured (SkillsLab model API or private override). Use skills_search with target="remotion" and lab_add_skill for optional animation skills. Set shots[].executor="remotion" or director.forbidVideoModel=true for all non-footage shots. To add graphics over an existing video, set shots[].overlay (brief, text, placement, start, end, style, animation) without changing executor or the base shot. Use null to remove the layer and restore the original video. Use lab_generate with what="clips" and shots=[n] to render only the layer when the base already exists. Never substitute video without permission.
+For silent code animation, check skillslab_overview.remotion. Check runtime, codexInstalled (codexDownloadable means the app can install it automatically), rendererInstalled (local Remotion and browser) and authorConfigured (SkillsLab model API or private override). Use skills_search with target="code2anything" and lab_add_skill for optional animation skills. Set shots[].executor="remotion" or director.forbidVideoModel=true for all non-footage shots. To add graphics over an existing video, set shots[].overlay (brief, text, placement, start, end, style, animation) without changing executor or the base shot. Use null to remove the layer and restore the original video. Use lab_generate with what="clips" and shots=[n] to render only the layer when the base already exists. Never substitute video without permission.
 Write the plan in the user's language. Shots: one main action each, 2–15 s, concrete and visible; keep characters' looks, outfits and props consistent from shot to shot.`;
 
 const SHOT_FIELDS = ['overlay', 'executor', 'act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'story', 'state', 'source'];
@@ -71,7 +71,7 @@ export function agentTools(deps) {
   return [
     {
       name: 'skillslab_overview', title: 'What SkillsLab can do here',
-      description: 'Start here. App version, experiments, media generation key status and Remotion runtime and author configuration.',
+      description: 'Start here. App version, experiments, media generation key status and Remotion runtime and Code2Anything configuration.',
       inputSchema: obj({}),
       run: async () => {
         const list = (await call('lab:list')) || [];
@@ -142,10 +142,11 @@ export function agentTools(deps) {
     {
       name: 'skills_search', title: 'Search the skill library',
       description: 'Search 600+ video-making skills (camera moves, lighting, transitions, genres, reference films reverse-engineered shot by shot). Optional station: director, cast, shots, camera, lighting, sound, generate, edit.',
-      inputSchema: obj({ query: str('Words to look for. Omit to list skills.'), target: { type: 'string', enum: ['director', 'remotion'], description: 'Which agent uses the skill' }, station: str('Optional Lab station'), limit: int('At most this many (default 12)') }),
+      inputSchema: obj({ query: str('Words to look for. Omit to list skills.'), target: { type: 'string', enum: ['director', 'code2anything', 'remotion'], description: 'Use director for planning or code2anything for production. The legacy remotion target is also accepted.' }, station: str('Optional Lab station'), limit: int('At most this many (default 12)') }),
       run: async ({ query, target, station, limit }) => {
         const words = String(query || '').toLowerCase().split(/[\s，。,;；、]+/).filter(Boolean);
-        const hits = deps.catalog().skills.filter((s) => s.installable !== false && (!target || skillTarget(s) === target) && (!station || (s.labels?.stage || []).includes(station)))
+        const filterTarget = target === 'code2anything' ? 'remotion' : target;
+        const hits = deps.catalog().skills.filter((s) => s.installable !== false && (!filterTarget || skillTarget(s) === filterTarget) && (!station || (s.labels?.stage || []).includes(station)))
           .map((s) => { const t = `${s.title || ''} ${s.name || ''} ${s.blurb || ''} ${String(s.description || '').slice(0, 300)}`.toLowerCase(); return [words.reduce((a, w) => a + (t.includes(w) ? 1 : 0), 0), s]; })
           .filter(([n]) => !words.length || n > 0).sort((a, b) => b[0] - a[0]).slice(0, Math.min(40, Number(limit) || 12))
           .map(([, s]) => ({ id: s.id, title: s.title || s.name, target: skillTarget(s), blurb: s.blurb || '', stations: s.labels?.stage || [], pack: s.pack }));
@@ -164,7 +165,7 @@ export function agentTools(deps) {
     },
     {
       name: 'lab_add_skill', title: 'Add a skill to the recipe',
-      description: 'Add a skill to the recipe. Remotion skills go to the animation agent for every Remotion shot. Optional role: 结构 运镜 光效 声音 风格 节奏 题材 表演 转场.',
+      description: 'Add a skill to the recipe. Code2Anything uses selected skills for animation and soundtracks. Optional role: 结构 运镜 光效 声音 风格 节奏 题材 表演 转场.',
       inputSchema: obj({ id: str('Experiment id'), skill: str('Skill id'), role: str('What it lends (optional)') }, ['id', 'skill']),
       run: async ({ id, skill, role }) => text((await call('lab:addIngredient', String(id), { id: skill, role })).ingredients.map((i) => ({ id: i.id, title: i.title, role: i.role, target: skillTarget(i) }))),
     },
@@ -184,7 +185,7 @@ export function agentTools(deps) {
             est.images ? `${est.images} 张图` : '',
             est.videoSeconds ? `${est.videoSeconds} 秒视频` : '',
             est.cost != null && (est.images || est.videoSeconds) ? `约 ${est.cost}` : '',
-            est.motionShots ? `${est.motionShots} 个 Remotion 动画镜头（动画 Agent 的 API 费用另计）` : '',
+            est.motionShots ? `${est.motionShots} 个 Remotion 动画镜头（Code2Anything API 费用另计）` : '',
           ].filter(Boolean).join(' · ') || '不需要新生成';
           const ok = await deps.confirm({ message: `${deps.client()} 想在「${p.title || p.brief.slice(0, 20)}」里生成：${what}${shots?.length ? `（第 ${shots.join('、')} 镜）` : ''}`, detail: `预计：${parts}。允许吗？` });
           if (!ok) return text('The user declined. Ask what they would like changed.');

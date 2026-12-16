@@ -215,7 +215,7 @@ export async function withCodexProvider(config, run, signal, director) {
           headers: { 'content-type': 'application/json', ...config.headers },
           body: JSON.stringify(request),
         });
-        if (!upstream.ok) return res.writeHead(upstream.status).end(`${director ? 'Director' : 'Animation'} provider HTTP ${upstream.status}`);
+        if (!upstream.ok) return res.writeHead(upstream.status).end(`${director ? 'Director' : 'Code2Anything'} provider HTTP ${upstream.status}`);
         if (director && (native || upstream.headers.get('content-type')?.includes('text/event-stream'))) {
           return await streamDirector(upstream, res, body, config.protocol, director.onText, mcp);
         }
@@ -232,7 +232,7 @@ export async function withCodexProvider(config, run, signal, director) {
         if (retriedTruncation) {
           const used = anthropic ? data.usage?.output_tokens : data.usage?.completion_tokens;
           const detail = Number.isInteger(used) ? ` at ${used} output tokens` : '';
-          return res.writeHead(422).end(`Animation provider truncated the response${detail}. Split the scene into smaller edits.`);
+          return res.writeHead(422).end(`Code2Anything provider truncated the response${detail}. Split the task into smaller edits.`);
         }
         retriedTruncation = true;
         request.messages.push({ role: 'user', content: 'Your previous response was truncated. None of its commands ran. Keep earlier successful edits. Send just the next small edit in one tool call under 2000 characters, then wait for the result.' });

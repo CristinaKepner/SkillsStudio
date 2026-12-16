@@ -5,8 +5,8 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { createInterface } from 'node:readline';
 import { askVideo } from '../media/screen.mjs';
-import { authorTurn, motionWorkspace } from './motion-codex.mjs';
-import { motionProvider } from './motion-provider.mjs';
+import { runCode2Anything, code2AnythingWorkspace } from './code2anything.mjs';
+import { code2AnythingProvider } from '../codex-provider.mjs';
 import { runtimeRoot } from './motion-runtime.mjs';
 
 const exec = promisify(execFile);
@@ -107,10 +107,10 @@ export async function produceSoundtrack(ctx) {
   const progress = note => ctx.emit({ ...event, status: 'running', note });
   progress(process.env.SKILLSSTUDIO_AUDIO_DOWNLOAD === '0' ? 'analyze' : 'check-sounds');
   try {
-    const workspace = await motionWorkspace(store.dir(project.id));
+    const workspace = await code2AnythingWorkspace(store.dir(project.id));
     const name = `score-${id}.json`;
     const draft = path.join(workspace.cwd, name);
-    const provider = ctx.authorScore ? null : await motionProvider(ctx.settings);
+    const provider = ctx.authorScore ? null : await code2AnythingProvider(ctx.settings);
     const libraryDir = await libraryPath(ctx.settings);
     await worker(ctx, 'prepare', dir, target, libraryDir, progress);
     const cues = await readJSON(path.join(dir, 'cues.json'));
@@ -129,7 +129,7 @@ export async function produceSoundtrack(ctx) {
     for (let pass = 1; pass <= 3; pass++) {
       progress(`Code2Anything 作曲与混音 ${pass}/3`);
       if (ctx.authorScore) await ctx.authorScore(workspace, prompt + feedback, name);
-      else await authorTurn(workspace, provider, ctx.motionSkills?.(), prompt + feedback, signal);
+      else await runCode2Anything(workspace, provider, ctx.code2AnythingSkills?.(), prompt + feedback, signal);
       signal?.throwIfAborted();
       let score;
       try {

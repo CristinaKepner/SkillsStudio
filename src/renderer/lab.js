@@ -167,11 +167,11 @@
   function est(e) {
     if (!e) return '';
     const a = [];
-    if (e.soundtrack) a.push(tr('配乐与音效（动画模型 API 另计，最多 3 轮）', 'Soundtrack (up to 3 billed author turns)'));
+    if (e.soundtrack) a.push(tr('配乐与音效（Code2Anything API 另计，最多 3 轮）', 'Soundtrack (up to 3 billed Code2Anything turns)'));
     if (e.autoDownloadSounds) a.push(tr('缺少音源时自动下载（全套约 54 MB）', 'Missing sounds download automatically (about 54 MB for both packs)'));
     if (e.uploadPreview) a.push(tr('上传带原声的预览片至复审模型', 'Upload preview with original audio for review'));
     if (e.textToSfx) a.push(tr('可调用一次 ElevenLabs 音效 API', 'May use one paid ElevenLabs SFX call'));
-    if (e.motionShots) a.push(`${e.motionShots} ${tr('个代码镜头（动画模型 API 费用另计）', 'Remotion shots (animation API billed separately)')}`);
+    if (e.motionShots) a.push(`${e.motionShots} ${tr('个代码镜头（Code2Anything API 费用另计）', 'Remotion shots (Code2Anything API billed separately)')}`);
     if (e.images) a.push(`${e.images} ${tr('图', 'img')}`);
     if (e.videoSeconds) a.push(`${e.videoSeconds}s`);
     if (e.cost != null) a.push(`≈${e.cost}`);
@@ -330,7 +330,7 @@
     return h('div', { class: 'tiles' },
       (p.ingredients || []).map((i) => h('div', { class: 'tile' },
         i.preview?.image ? h('img', { src: thumb(i.preview), alt: '' }) : h('div', { class: 'ph' }, icon(i.kind === 'video' ? 'video' : 'lib', 22)),
-        i.target === 'remotion' ? h('span', { class: 'role motion-role', title: tr('交给动画 Agent', 'Used by the animation agent') }, 'Remotion') : h('button', { class: 'role', title: tr(`借${i.role}（点一下换）`, `borrows ${roleName(i.role)} (click to change)`), onclick: () => cycle(i) }, tr(ROLE_CH[i.role] || '·', (ROLE_EN[i.role] || '·').slice(0, 1).toUpperCase())),
+        i.target === 'remotion' ? h('span', { class: 'role motion-role', title: tr('交给 Code2Anything', 'Used by Code2Anything') }, 'Code2Anything') : h('button', { class: 'role', title: tr(`借${i.role}（点一下换）`, `borrows ${roleName(i.role)} (click to change)`), onclick: () => cycle(i) }, tr(ROLE_CH[i.role] || '·', (ROLE_EN[i.role] || '·').slice(0, 1).toUpperCase())),
         h('button', { class: 'rm', 'aria-label': tr('移除', 'Remove'), onclick: () => guard(async () => { await api['lab:removeIngredient'](p.id, i.id); renderLab(S, p.id); }) }, icon('x', 12)),
         h('small', { title: i.title }, i.title))),
       h('button', { class: 'tile add', title: tr('从技能库加', 'From library'), 'aria-label': tr('从技能库加', 'From library'), onclick: () => openPicker(S, p) }, icon('plus', 24)),
@@ -344,7 +344,7 @@
     let cat = await api['lib:catalog']();
     if (!visible(S, p.id)) return;
     const q = h('input', { type: 'search', placeholder: tr('搜', 'Search'), 'aria-label': tr('搜索', 'Search') });
-    const target = h('select', { 'aria-label': tr('技能大类', 'Skill category') }, h('option', { value: 'all' }, tr('全部技能', 'All skills')), h('option', { value: 'director' }, tr('导演技能', 'Director skills')), h('option', { value: 'remotion' }, tr('Remotion 动画技能', 'Remotion animation skills')));
+    const target = h('select', { 'aria-label': tr('技能大类', 'Skill category') }, h('option', { value: 'all' }, tr('全部技能', 'All skills')), h('option', { value: 'director' }, tr('导演技能', 'Director skills')), h('option', { value: 'remotion' }, tr('Code2Anything 技能', 'Code2Anything skills')));
     const grid = h('div', { class: 'pickgrid' });
     const imp = h('button', { class: 'iconbtn', 'aria-label': tr('导入我的技能', 'Import my skills'), title: tr('导入我的技能', 'Import my skills'), onclick: () => guard(async () => {
       const ids = await api['skill:import']({});
@@ -1115,13 +1115,13 @@
     form.addEventListener('submit', e => { e.preventDefault(); submit(false); });
     S.put(controls,
       h('legend', {}, icon('layers', 15), 'Remotion', h('span', { class: `overlay-status ${status.key}`, role: 'status' }, status.label)),
-      h('p', { class: 'muted' }, tr('在底片上附加透明动画，保留原画面与声音。使用项目中同一个 Remotion agent。', 'Adds transparent animation over the base and keeps its sound. Uses the existing project Remotion agent.')),
+      h('p', { class: 'muted' }, tr('在底片上附加透明动画，保留原画面与声音。由项目里的 Code2Anything 制作。', 'Adds transparent animation over the base and keeps its sound. Uses this project’s Code2Anything session.')),
       input('brief', tr('动画内容', 'Animation brief'), tr('想强调什么、添加哪些图形', 'What to emphasize and which graphics to add')),
       input('text', tr('显示文字', 'On-screen text'), tr('准确文案；纯图形可留空', 'Exact wording; leave blank for graphics only'), 1),
       h('div', { class: 'overlay-grid' }, h('label', {}, h('span', {}, tr('图层位置', 'Layer placement')), placement), time('start', tr('开始（秒）', 'Start (seconds)')), time('end', tr('结束（秒）', 'End (seconds)'))),
       h('small', { class: 'muted' }, tr(`时间相对本镜头，范围 0–${s.seconds} 秒。`, `Times are relative to this shot, from 0 to ${s.seconds} seconds.`)),
       input('style', tr('视觉风格', 'Visual style'), tr('配色、字体与需要避让的区域；可留空', 'Colors, typography and areas to keep clear; optional'), 1),
-      input('animation', tr('动效要求', 'Motion direction'), tr('入场、运动与退场；可交给动画 agent', 'Entrance, motion and exit; optional'), 1),
+      input('animation', tr('动效要求', 'Motion direction'), tr('入场、运动与退场；可交给 Code2Anything', 'Entrance, motion and exit; optional'), 1),
       status.error ? h('p', { class: 'overlay-error', role: 'alert' }, status.error) : null,
       h('div', { class: 'row' },
         h('button', { class: 'chipbtn', type: 'submit' }, tr('保存需求', 'Save brief')),

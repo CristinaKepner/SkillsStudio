@@ -2,8 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseOverlay, overlayKey } from './overlay.mjs';
-import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
-import { motionProvider } from '../codex-provider.mjs';
+import { skillTarget, code2AnythingSkillFiles } from './code2anything-skills.mjs';
+import { code2AnythingProvider } from '../codex-provider.mjs';
 import { codexStatus } from '../codex-runtime.mjs';
 import { localRenderer } from './motion-runtime.mjs';
 import { LabStore } from './store.mjs';
@@ -199,7 +199,7 @@ export function registerLab(svc) {
 
   handle('lab:motionStatus', async () => ({
     ...await motionStatus(),
-    authorConfigured: await motionProvider(settings).then(() => true, () => false),
+    authorConfigured: await code2AnythingProvider(settings).then(() => true, () => false),
   }));
 
   function checkExecutor(p, shot, motion) {
@@ -1271,8 +1271,8 @@ export function registerLab(svc) {
         const fresh = s.get(id);
         return fresh.ratio === p.ratio && JSON.stringify(fresh.plan?.shots.find(x => x.n === shot.n)) === JSON.stringify(shot);
       };
-      const motionSkills = () => motionSkillFiles(s.get(id).ingredients, catalog(), svc.resources, svc.mineRoot?.());
-      const ctx = { get moss() { return moss(); }, renderMotion: svc.renderMotion, motionSkills, motionIsCurrent, motionReady, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
+      const code2AnythingSkills = () => code2AnythingSkillFiles(s.get(id).ingredients, catalog(), svc.resources, svc.mineRoot?.());
+      const ctx = { get moss() { return moss(); }, renderMotion: svc.renderMotion, code2AnythingSkills, motionIsCurrent, motionReady, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
       try {
         if (what === 'soundtrack') {
           const ref = p.ingredients?.find(i => i.candId && i.role === '声音') || p.ingredients?.find(i => i.candId);

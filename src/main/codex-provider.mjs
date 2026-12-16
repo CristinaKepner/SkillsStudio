@@ -15,7 +15,7 @@ function fromEnv(env) {
 
 // Choose a complete configuration before reading any of its fields. In particular a key
 // from the system keychain must never be sent to a URL from a different .env file.
-export async function motionProvider(settings, env = process.env, file = repoEnv) {
+export async function code2AnythingProvider(settings, env = process.env, file = repoEnv) {
   const override = env.SKILLSSTUDIO_MOTION_ENV_FILE;
   const apiKey = !override && settings?.apiKey?.();
   let config;
@@ -45,9 +45,9 @@ export function directorProvider(settings) {
   return providerConfig(appConfig(settings, apiKey), '导演');
 }
 
-function providerConfig(config, purpose = '动画') {
+function providerConfig(config, purpose = 'Code2Anything') {
   const { provider, authMode } = config;
-  if (!config.apiKey || !Object.hasOwn(PROVIDERS, provider)) throw Error('请在模型与账户设置 API Key，或配置独立的动画 API。');
+  if (!config.apiKey || !Object.hasOwn(PROVIDERS, provider)) throw Error('请在模型与账户设置 API Key，或配置独立的 Code2Anything API。');
   if (config.baseURL && !config.model) throw Error(`请指定${purpose}网关使用的模型。`);
   let url;
   try { url = new URL(config.baseURL || PROVIDERS[provider].base || (provider === 'anthropic' ? 'https://api.anthropic.com' : '')); }

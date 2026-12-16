@@ -187,7 +187,8 @@ test('MCP exposes animation readiness and the bundled Remotion skill without cre
   assert.equal(overview.remotion.authorConfigured, true);
   assert.equal(typeof overview.remotion.codexInstalled, 'boolean');
   assert.doesNotMatch(JSON.stringify(overview), /test-only-secret/);
-  const hits = await call('skills_search', { target: 'remotion' });
+  const hits = await call('skills_search', { target: 'code2anything' });
+  assert.deepEqual(hits, await call('skills_search', { target: 'remotion' }));
   const skill = hits.find(s => s.id === 'remotion-explainer');
   assert.equal(skill.target, 'remotion');
   assert.ok(hits.every(s => s.target === 'remotion'));
@@ -250,7 +251,7 @@ test('MCP asks before rendering only the selected animation with its recipe skil
   const call = await motionClient(t, {
     confirm: async ({ detail }) => { approvals.push(detail); return approve; },
     renderMotion: async (ctx, shot) => {
-      renders.push([shot.n, shot.motionId, ctx.motionSkills().names]);
+      renders.push([shot.n, shot.motionId, ctx.code2AnythingSkills().names]);
       return { kind: 'remotion', status: 'done', file: 'fixture.mp4' };
     },
   });

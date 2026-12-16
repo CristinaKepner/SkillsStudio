@@ -53,7 +53,7 @@ export async function selftest({ win, settings }) {
   assert.equal(await js(`document.querySelector('.strip .overlay-badge').textContent`), 'Remotion');
   await js(`window.__overlayConfirm='';window.confirm=message=>{window.__overlayConfirm=message;return false;};true;`);
   await clickText('Generate layer');
-  await wait(`window.__overlayConfirm.includes('animation API billed separately')`);
+  await wait(`window.__overlayConfirm.includes('Code2Anything API billed separately')`);
   await wait(`!document.querySelector('.overlay-editor fieldset').disabled`);
   assert.equal(await js(`window.sslab['lab:running'](${JSON.stringify(p.id)})`), false);
   const layerFile = store.rel(p.id, 'layer.mov');

@@ -5,14 +5,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { findTools } from '../../src/main/media/tools.mjs';
 import { renderLocalShot, verifyMotionClip } from '../../src/main/lab/remotion.mjs';
-import { motionWorkspace } from '../../src/main/lab/motion-codex.mjs';
+import { code2AnythingWorkspace } from '../../src/main/lab/code2anything.mjs';
 
 const { ffmpeg } = findTools({ refresh: true });
 if (!ffmpeg) throw Error('Install FFmpeg before running the renderer check.');
 const id = '00000000-0000-4000-8000-000000000001';
 const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'motion-smoke-'));
 try {
-  const { cwd } = await motionWorkspace(dir, id);
+  const { cwd } = await code2AnythingWorkspace(dir, id);
   const scene = path.join(cwd, 'shots', id, 'Scene.tsx');
   await fs.writeFile(path.join(cwd, 'shared', 'palette.ts'), `export const colors = ['red', 'blue'];`);
   await fs.writeFile(scene, `import React from 'react'; import {AbsoluteFill,useCurrentFrame} from 'remotion'; import {colors} from '../../shared/palette'; export default function Scene(){return <AbsoluteFill style={{background:colors[useCurrentFrame()<12?0:1]}}/>}`);

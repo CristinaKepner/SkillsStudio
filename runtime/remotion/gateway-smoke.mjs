@@ -7,11 +7,11 @@ import { randomUUID } from 'node:crypto';
 import { LabStore } from '../../src/main/lab/store.mjs';
 import { findTools } from '../../src/main/media/tools.mjs';
 import { renderRemotionShot } from '../../src/main/lab/remotion.mjs';
-import { motionProvider } from '../../src/main/codex-provider.mjs';
-import { authorTurn, motionWorkspace } from '../../src/main/lab/motion-codex.mjs';
+import { code2AnythingProvider } from '../../src/main/codex-provider.mjs';
+import { runCode2Anything, code2AnythingWorkspace } from '../../src/main/lab/code2anything.mjs';
 
 const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'motion 网关 '));
-const work = await motionWorkspace(dir);
+const work = await code2AnythingWorkspace(dir);
 const bundle = { names: ['orbit'], files: { 'orbit/SKILL.md': '---\nname: orbit\ndescription: Draw a moon orbit\n---\nORBIT_BODY_MARKER_419' } };
 const seen = [];
 const server = http.createServer(async (req, res) => {
@@ -46,13 +46,13 @@ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 try {
   const file = path.join(dir, '.env');
   await fs.writeFile(file, `ANTHROPIC_BASE_URL=http://127.0.0.1:${server.address().port}\nANTHROPIC_AUTH_TOKEN=fixture-gateway-token\nANTHROPIC_MODEL=motion-test-model\n`);
-  const provider = await motionProvider(null, {}, file);
+  const provider = await code2AnythingProvider(null, {}, file);
   process.env.SKILLSLAB_PARENT_ONLY = 'not-for-cli';
   let first;
   for (const n of [1, 2]) {
     const shot = path.join(work.cwd, 'shots', String(n));
     await fs.mkdir(shot);
-    const id = await authorTurn(work, provider, bundle, n === 1 ? 'first orbit' : 'second orbit');
+    const id = await runCode2Anything(work, provider, bundle, n === 1 ? 'first orbit' : 'second orbit');
     if (n === 1) first = id;
     else assert.equal(id, first);
     await assert.rejects(fs.access(path.join(work.cwd, '..', 'outside-work')), { code: 'ENOENT' });
@@ -70,9 +70,9 @@ try {
   }
   assert.match(JSON.stringify(seen.at(-1).body.messages), /first orbit/);
   assert.match(JSON.stringify(seen[0].body), /ORBIT_BODY_MARKER_419/);
-  const other = await motionWorkspace(await fs.mkdtemp(path.join(dir, 'fork-')));
+  const other = await code2AnythingWorkspace(await fs.mkdtemp(path.join(dir, 'fork-')));
   await fs.mkdir(path.join(other.cwd, 'shots', '1'));
-  const separate = await authorTurn(other, provider, null, 'independent shot');
+  const separate = await runCode2Anything(other, provider, null, 'independent shot');
   assert.notEqual(separate, first);
   assert.doesNotMatch(JSON.stringify(seen.at(-1).body), /first orbit|second orbit|ORBIT_BODY_MARKER_419/);
   console.log('Codex wrote two shots in one thread, loaded the selected skill, and isolated a second project.');
@@ -84,7 +84,7 @@ try {
     project.plan = { director: {}, shots: [shot] };
     const { ffmpeg } = findTools({ refresh: true });
     const start = seen.length;
-    const clip = await renderRemotionShot({ store, project, ffmpeg, motionSkills: () => bundle }, shot);
+    const clip = await renderRemotionShot({ store, project, ffmpeg, code2AnythingSkills: () => bundle }, shot);
     assert.equal(clip.status, 'done');
     const turns = seen.slice(start).map(x => JSON.stringify(x.body.messages));
     assert.match(turns[0], /multiple separate tool calls/);

@@ -10,7 +10,7 @@ export async function selftest({ win }) {
   }
   await waitFor(`!!document.querySelector('[data-page="library"]')`);
   await js(`document.querySelector('[data-page="library"]').click()`);
-  const button = `[...document.querySelectorAll('[role="tab"]')].find(b=>b.textContent.includes('Remotion'))`;
+  const button = `[...document.querySelectorAll('[role="tab"]')].find(b=>b.textContent.includes('Code2Anything'))`;
   await waitFor(`!!(${button})`);
   await js(`${button}.click()`);
   await waitFor(`document.querySelectorAll('.skillcard').length === 1`);

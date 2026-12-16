@@ -5,8 +5,8 @@ import { localRenderer, runtimeRoot } from './motion-runtime.mjs';
 import { randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { authorTurn, motionWorkspace } from './motion-codex.mjs';
-import { motionProvider } from '../codex-provider.mjs';
+import { runCode2Anything, code2AnythingWorkspace } from './code2anything.mjs';
+import { code2AnythingProvider } from '../codex-provider.mjs';
 import { probe } from './footage.mjs';
 
 const exec = promisify(execFile);
@@ -112,8 +112,8 @@ export async function renderRemotionShot(ctx, shot, layer = null) {
   const frames = Math.round(24 * shot.seconds);
   if (!Number.isInteger(frames) || frames < 1 || frames > 360) throw Error('动画分镜时长须在 15 秒以内。');
   localRenderer();
-  const provider = await motionProvider(ctx.settings);
-  const workspace = await motionWorkspace(store.dir(project.id), motionId);
+  const provider = await code2AnythingProvider(ctx.settings);
+  const workspace = await code2AnythingWorkspace(store.dir(project.id), motionId);
   const entry = `shots/${motionId}/Scene.tsx`;
   const { base_style, motion_style, style_anchor, ...direction } = project.plan.director;
   const spec = { entry, width, height, fps: 24, frames, brief: project.brief, director: { ...direction, motion_style: motion_style ?? style_anchor ?? '' }, storyboard: project.plan.shots.map(s => ({ n: s.n, what: s.what })), currentShot: shot };
@@ -124,7 +124,7 @@ For a new shot, write a minimal Scene.tsx first. Add the layout, components and 
 For an existing shot or a repair, inspect the files and patch only what needs changing. Preserve completed edits. Check the assembled files before finishing.`;
   let repair;
   for (let attempt = 0; attempt < 2; attempt++) {
-    await authorTurn(workspace, provider, ctx.motionSkills?.(), `${edits}\n${repair || prompt}`, signal);
+    await runCode2Anything(workspace, provider, ctx.code2AnythingSkills?.(), `${edits}\n${repair || prompt}`, signal);
     const rel = store.rel(project.id, 'clips', `motion-${randomUUID()}`);
     const dst = store.abs(rel);
     await fs.mkdir(dst, { recursive: true });

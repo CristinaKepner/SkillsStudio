@@ -5,7 +5,7 @@
 // skill is never unfiled), then the chat model refines it in the background. The result is kept
 // next to the skill as sslab-labels.json; the user can edit it, which pins it.
 import fs from 'node:fs';
-import { skillTarget } from './motion-skills.mjs';
+import { skillTarget } from './code2anything-skills.mjs';
 import path from 'node:path';
 import { TAXONOMY, cleanLabels } from './taxonomy.mjs';
 import { createMessage, baseParams, parseJsonReply } from '../llm.mjs';
