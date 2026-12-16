@@ -171,3 +171,50 @@ test('Director streams Messages and Chat Completions, rejecting truncated decisi
     await assert.rejects(decide(request), /HTTP 422/);
   }
 });
+
+const stream = events => new Response(events.map(e => `data: ${JSON.stringify(e)}\n\n`).join(''), { headers: { 'content-type': 'text/event-stream' } });
+
+test('Director resumes the same thread after reopening and isolates other projects and forks', { skip }, async t => {
+  const workspace = await fs.mkdtemp(path.join(os.tmpdir(), 'director-session '));
+  t.after(() => fs.rm(workspace, { recursive: true, force: true }));
+  const calls = [];
+  function open() {
+    const handlers = new Map();
+    registerLab({
+      handle: (name, fn) => handlers.set(name, fn), emit() {},
+      settings: settings({ workspace, provider: 'gateway', mediaBaseURL: 'http://localhost/v1', webSearch: false }),
+      resources: fileURLToPath(new URL('../resources', import.meta.url)),
+      net: { async fetch(url, init) {
+        calls.push(JSON.parse(init.body));
+        if (calls.length === 3) return stream([
+          { choices: [{ delta: { tool_calls: [{ index: 0, id: 'call_one', function: { name: 'lab_set_brief', arguments: '{"brief":' } }] } }] },
+          { choices: [{ delta: { tool_calls: [{ index: 0, function: { arguments: '"winter"}' } }] }, finish_reason: 'tool_calls' }] },
+        ]);
+        return Response.json({ choices: [{ message: { content: 'plain response ' + calls.length } }] });
+      } },
+    });
+    return Object.fromEntries(handlers);
+  }
+  const first = open();
+  const a = first['lab:create']({ brief: 'Alpha' }), b = first['lab:create']({ brief: 'Beta' });
+  const thread = p => fs.readFile(path.join(workspace, 'lab', p.id, 'director', 'thread'), 'utf8');
+  const run = async (api, p, text) => {
+    const result = await api['lab:chat'](p.id, { text });
+    assert.match(result.chat.at(-1).text, /^plain response/);
+    assert.equal(result.plan, null);
+    return result;
+  };
+  await run(first, a, 'Alpha secret');
+  const original = await thread(a);
+  await run(first, b, 'Beta secret');
+  assert.notEqual(await thread(b), original);
+  assert.doesNotMatch(JSON.stringify(calls[1]), /Alpha secret/);
+  const reopened = open();
+  assert.equal((await run(reopened, a, 'change brief')).brief, 'winter');
+  assert.equal(await thread(a), original);
+  assert.doesNotMatch(JSON.stringify(calls[2]), /Beta secret|environment_context|SKILLSLAB_TURN_TOKEN/);
+  assert.ok(calls[2].messages.some(m => m.role === 'assistant' && m.content === 'plain response 1'));
+  const child = reopened['lab:fork'](a.id);
+  await run(reopened, child, 'new version');
+  assert.notEqual(await thread(child), original);
+});
