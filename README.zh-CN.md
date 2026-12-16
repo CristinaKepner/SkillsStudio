@@ -137,7 +137,7 @@
 
 从源码运行（任何平台）：`git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm start`。
 
-**实验台导演**使用 Codex CLI 处理对话、规划、局部重做与 3D 工具决策。在「模型与账户」配置模型和 API Key。导演使用只读临时会话，从项目读取已有对话和规划。生成仍需点击确认。只使用导演时无需安装 Remotion 或浏览器。
+**实验台导演**使用 Codex CLI 处理对话、规划、局部重做与 3D 工具决策。在「模型与账户」配置模型和 API Key。每个项目有独立的只读导演会话，重启后可以续聊，派生版本会新建会话。导演通过内部 MCP 连接调用当前项目的工具，无需打开外部 Agent 开关。请选择支持工具调用的模型端点。结构化规划单独执行。生成仍需点击确认。只使用导演时无需安装 Remotion 或浏览器。
 
 首次打开应用时，主窗口加载后会自动从 npm 官方仓库下载[独立的 Codex CLI](runtime/codex/README.md)。导演和 Remotion 共用一份私有缓存，下载期间发起的任务会等待安装完成。无需全局安装、登录 Codex 或另配密钥。下载失败时，下次使用或重启会重试。动画专用的 API 配置不会用于导演对话。
 
