@@ -94,11 +94,13 @@ export function castPositions(scene, n, { open = false } = {}) {
   });
 }
 
-/** A readable reason for a failed import (the cloud library needs read access on this computer). */
+/** A readable reason for a failed import. The library arrives through the preview address's links
+ *  (built into released apps); a source run without one, and no OSS read key, cannot reach it. */
 export function importProblem(text) {
   const t = String(text || '');
-  if (/OSS|只读凭据|credential/i.test(t)) return '云布景库还不能读取：在这台 Mac 的终端里运行 python3 scripts/directorx-assets/keychain.py，按提示填入读取密钥后再试';
-  if (/network|fetch failed|ENOTFOUND|ECONN|timeout/i.test(t)) return '下载布景时网络不通';
+  if (/只读凭据|read credentials/i.test(t)) return '云布景库没有下载地址：在「设置 › 生成」里填好预览地址后再试（发布版已内置）';
+  if (/not published|不在已发布/i.test(t)) return '这套布景还没发布到云端';
+  if (/连不上|unreachable|network|fetch failed|ENOTFOUND|ECONN|timeout/i.test(t)) return '下载布景时网络不通，稍后再试';
   return t.replace(/\s+/g, ' ').slice(0, 120);
 }
 

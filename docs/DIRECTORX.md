@@ -9,15 +9,19 @@
 - 在「对象」中，点选卡片可把该对象添加到当前场次原点，再拖动调整位置。道具、建筑、植被、地形、道路、墙体和整屋组合都可以这样放置。需要绘制道路或刷地形时，打开左侧的「地形」工具。
 - 在「场景」中，点选卡片可将整套布景导入为一个新场次，并自动切换到该场次。原场次仍可在顶部场次栏打开。添加对象与导入场次均支持撤销。
 
-首次使用需要能连接上海的阿里云 OSS。导演台会校验下载文件并按需缓存。已放入场次的模型会随实验保存，之后可以离线打开。
+首次使用需要能连上海的阿里云 OSS。导演台会校验每个下载的文件，并按需缓存。已经放进场次的模型会随实验一起保存，之后离线也能打开。
 
-同一台 Mac 的登录钥匙串可供各个实验共用。在新 Mac 上，运行下列命令，按提示输入有指定发布目录读取权限的 OSS 密钥。
+资产库放在私有 OSS 上，用户不需要任何密钥。App 内置的预览地址（`SSLAB_PREVIEW_URL`，也就是预签名的 `skillslab/previews-v1/manifest.json`）里登记了 `directorx/cinemap-<版本>.json`，这份链接表给资产库里每个文件配了一条预签名下载链接。导演台没有 OSS 凭据时就走这些链接；下载的内容仍按固定的 SHA-256 校验，链接只能取回预期的那份文件。从源码运行时，在「设置 › 生成 › 预览地址」里填上同一个地址就行。
+
+链接默认 3 年有效。发布新的资产库版本后，或者链接快到期时，用有读写权限的发布账号（`~/.config/skillslab/oss.json`）重新生成链接表：
 
 ```sh
-python3 scripts/directorx-assets/keychain.py
+node scripts/directorx-assets/publish-links.mjs [--release 8cf146fc4a-v1] [--days 1095]
 ```
 
-Windows、Linux 或短期 STS 会话可在启动程序的环境中设置 `DIRECTORX_OSS_ACCESS_KEY_ID`、`DIRECTORX_OSS_ACCESS_KEY_SECRET`，用 STS 时还需 `DIRECTORX_OSS_SESSION_TOKEN`。部署给其他人时，给客户端配置 `oss:GetObject` 读取权限。OSS 凭据由本机后端读取。Agent 用资产 ID 操作，发送预演或参考画面给对话模型前会请求确认。
+脚本不会重新上传资产，也不改桶的设置，只重写链接表，并把它加进预览清单，清单里已有的条目都保留。`scripts/publish-previews.mjs` 重写预览清单时，同样会保留这些条目。
+
+开发时也可以直接用 OSS 只读密钥：在 Mac 上运行 `python3 scripts/directorx-assets/keychain.py`，把密钥存进钥匙串；或者在启动环境里设置 `DIRECTORX_OSS_ACCESS_KEY_ID`、`DIRECTORX_OSS_ACCESS_KEY_SECRET`，用 STS 时再加上 `DIRECTORX_OSS_SESSION_TOKEN`。有密钥时导演台优先用密钥读取。OSS 凭据只由本机后端读取。Agent 通过资产 ID 操作；把预演或参考画面发给对话模型之前，会先请求确认。
 
 ## 应用与 Agent
 

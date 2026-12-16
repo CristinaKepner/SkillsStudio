@@ -34,8 +34,9 @@ test('the cast stands side by side across the camera view, around what it looks 
 });
 
 test('a library that cannot be read says how to fix it', () => {
-  assert.match(importProblem('请配置云资产库的 OSS 只读凭据 / Configure the DirectorX OSS read credentials.'), /keychain\.py/);
-  assert.equal(importProblem('fetch failed'), '下载布景时网络不通');
+  assert.match(importProblem('请配置云资产库的 OSS 只读凭据 / Configure the DirectorX OSS read credentials.'), /预览地址/);
+  assert.equal(importProblem('fetch failed'), '下载布景时网络不通，稍后再试');
+  assert.match(importProblem('云资产库暂时连不上，请检查网络后重试 / The stage asset library is unreachable (HTTP 403)'), /网络不通/);
 });
 
 test('a placed person is lifted out of the ground, moved out of walls, or kept', async () => {

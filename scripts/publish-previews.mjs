@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
-import { conf, put, presign, setOptions } from './oss-lib.mjs';
+import { conf, getObject, put, presign, setOptions } from './oss-lib.mjs';
 import { zipDir } from '../src/main/distill/distill.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -70,7 +70,13 @@ if (days) {
   if (c.securityToken) console.log('warning: an STS token is configured; presigned links end when it does');
   // The manifest always lists every file in both folders, whichever were uploaded this run.
   const all = ALL_DIRS.flatMap(listDir);
-  const manifest = { kind: 'sslab.previews/1', created: new Date().toISOString(), expires: new Date(Date.now() + days * 864e5).toISOString(), files: Object.fromEntries(all.map((f) => [f, presign(c, `${prefix}${f}`, days)])) };
+  // Entries published by other scripts (long-form tracks, the 3D stage's asset links) stay.
+  let kept = {};
+  try {
+    const old = JSON.parse((await getObject(c, `${prefix}manifest.json`)).toString('utf8'));
+    kept = Object.fromEntries(Object.entries(old.files || {}).filter(([f]) => !ALL_DIRS.includes(f.split('/')[0])));
+  } catch (e) { if (e.status !== 404) throw e; }
+  const manifest = { kind: 'sslab.previews/1', created: new Date().toISOString(), expires: new Date(Date.now() + days * 864e5).toISOString(), files: { ...kept, ...Object.fromEntries(all.map((f) => [f, presign(c, `${prefix}${f}`, days)])) } };
   await put(c, `${prefix}manifest.json`, Buffer.from(JSON.stringify(manifest)), 'application/json');
   console.log(`preview address (presigned manifest, ${days} days): ${presign(c, `${prefix}manifest.json`, days)}`);
 } else console.log(`preview address: ${base}`);

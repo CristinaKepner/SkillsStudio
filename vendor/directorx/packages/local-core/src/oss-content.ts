@@ -1,4 +1,4 @@
-// Only the stage backend can read the private release. Model calls select catalog IDs.
+// Only the stage backend reads the release: with credentials, or through presigned links. Model calls select catalog IDs.
 import { execFile } from "node:child_process";
 import { createHash, createHmac, randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
@@ -34,6 +34,47 @@ async function credentials(): Promise<Credentials> {
   }
   return keychainRequest;
 }
+// Without credentials (every installed app), files come through presigned links that the host
+// app's preview address publishes: its manifest names directorx/cinemap-<release>.json, which maps
+// each release file to a link. The SHA-256 check below still decides what is accepted.
+const linksKey = "directorx/cinemap-" + release + ".json";
+let linkTable: Promise<Record<string,string>> | undefined;
+async function json(url: string) {
+  const response = await fetch(url, {redirect:"error", signal:AbortSignal.timeout(30_000)});
+  if (!response.ok) { await response.body?.cancel(); throw new Error("HTTP " + response.status); }
+  return response.json() as Promise<{kind?: string; release?: string; files?: Record<string,string>}>;
+}
+function links() {
+  const base = String(process.env.DX_STUDIO_PREVIEW_URL || "").replace(/\/+$/, "");
+  if (!/^https:\/\//.test(base)) return undefined;
+  linkTable ??= (async () => {
+    const address = /\/manifest\.json(\?|$)/.test(base) ? (await json(base)).files?.[linksKey] : base + "/" + linksKey;
+    if (!address || !/^https:\/\//.test(address)) throw new Error("not published");
+    const table = await json(address);
+    if (table.kind !== "directorx.cinemap-links/1" || table.release !== release || !table.files) throw new Error("invalid links");
+    return table.files;
+  })().catch(error => {
+    linkTable = undefined;
+    throw new Error("云资产库暂时连不上，请检查网络后重试 / The stage asset library is unreachable (" + (error instanceof Error ? error.message : String(error)) + ")");
+  });
+  return linkTable;
+}
+async function source(key: string, file: string): Promise<{url: string; headers: Record<string,string>}> {
+  let auth: Credentials;
+  try { auth = await credentials(); } catch (error) {
+    const table = links();
+    if (!table) throw error;
+    const url = (await table)[file];
+    if (!url || !/^https:\/\//.test(url)) throw new Error("云资产不在已发布的链接中 / " + file + " is not published");
+    return {url, headers:{}};
+  }
+  const date = new Date().toUTCString();
+  const sts = auth.securityToken ? "x-oss-security-token:" + auth.securityToken + "\n" : "";
+  const signature = createHmac("sha1",auth.accessKeySecret).update("GET\n\n\n" + date + "\n" + sts + "/" + bucket + "/" + key).digest("base64");
+  const headers: Record<string,string> = {Date:date,Authorization:"OSS " + auth.accessKeyId + ":" + signature};
+  if (auth.securityToken) headers["x-oss-security-token"] = auth.securityToken;
+  return {url:"https://" + bucket + ".oss-cn-shanghai.aliyuncs.com/" + key, headers};
+}
 const pending = new Map<string,Promise<Buffer>>();
 function verified(data:Buffer, item:CloudFile) {
   return data.length === item.bytes && createHash("sha256").update(data).digest("hex") === item.sha256;
@@ -42,12 +83,8 @@ async function download(item:CloudFile) {
   const disk = join(cache,item.sha256);
   const cached = await readFile(disk).catch(() => undefined);
   if (cached && verified(cached,item)) return cached;
-  const auth = await credentials(), date = new Date().toUTCString(), key = prefix + "/" + item.file;
-  const sts = auth.securityToken ? "x-oss-security-token:" + auth.securityToken + "\n" : "";
-  const signature = createHmac("sha1",auth.accessKeySecret).update("GET\n\n\n" + date + "\n" + sts + "/" + bucket + "/" + key).digest("base64");
-  const headers: Record<string,string> = {Date:date,Authorization:"OSS " + auth.accessKeyId + ":" + signature};
-  if (auth.securityToken) headers["x-oss-security-token"] = auth.securityToken;
-  const response = await fetch("https://" + bucket + ".oss-cn-shanghai.aliyuncs.com/" + key, {headers,redirect:"error",signal:AbortSignal.timeout(90_000)});
+  const {url, headers} = await source(prefix + "/" + item.file, item.file);
+  const response = await fetch(url, {headers,redirect:"error",signal:AbortSignal.timeout(90_000)});
   if (!response.ok) { await response.body?.cancel(); throw new Error("云资产读取失败 / OSS GET " + response.status); }
   const advertised = response.headers.get("content-length");
   const reader = response.body?.getReader();

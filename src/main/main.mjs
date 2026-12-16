@@ -217,6 +217,7 @@ async function servePreview(rel, req) {
   return serve(cached);
 }
 const previewBase = () => String(settings.get('previewBaseURL') || defaults().previewURL || '').replace(/\/+$/, '');
+function stagePreviewAddress() { const base = previewBase(); if (/^https:\/\//.test(base)) process.env.DX_STUDIO_PREVIEW_URL = base; else delete process.env.DX_STUDIO_PREVIEW_URL; }
 
 /** A preview or long-form clip as a local file (bundled, cached, or downloaded now), for the Lab
  *  to hand to the 3D stage. Long-form clips are otherwise only streamed; this fetches one whole,
@@ -523,6 +524,7 @@ function registerIpc() {
     const r = settings.set(patch);
     if (r.workspace !== before) { await ensureDirectorX?.closeAll(); store = new Store(r.workspace); }
     if (r.updateChannel !== channelBefore) updater.reset();
+    stagePreviewAddress();
     return r;
   });
   handle('settings:setKey', (key) => {
@@ -1098,6 +1100,9 @@ app.whenReady().then(() => {
   registerProtocol();
   updater = createUpdater({ settings, defaults, emit, win: () => win, busy: () => jobs.size > 0 || !!scoutRun || !!lab?.busy() });
   registerIpc();
+  // The 3D stage reads its asset library through links the preview address publishes, so it works
+  // without OSS credentials (scripts/directorx-assets/publish-links.mjs). Stages opened later see a change.
+  stagePreviewAddress();
   ensureDirectorX = createDirectorXRuntime(settings, { window: () => win, onReturn: projectId => emit({type:'directorx:returned', projectId}), onShow: projectId => emit({type:'directorx:show', projectId}), onSelection: (projectId, selection) => emit({type:'directorx:selection', projectId, selection}) });
   handle('lab:openDirectorX', async id => { await ensureDirectorX(id, {focus:true}); return {open:true}; });
   lab = registerLab({

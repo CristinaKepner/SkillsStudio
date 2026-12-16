@@ -115,6 +115,34 @@ async function ossFetch(c, { method, key, query = '', contentType = '', body, ti
   return { res, text };
 }
 
+/** One object's bytes (V1 header signature). */
+export async function getObject(c, key, { timeout = 120000 } = {}) {
+  const url = `${c.endpoint}/${key.split('/').map(encodeURIComponent).join('/')}`;
+  const res = await retry(`GET ${key}`, async () => {
+    const r = await fetch(url, { headers: signV1(c, { method: 'GET', key }), signal: AbortSignal.timeout(timeout) });
+    if (!r.ok) throw httpError('GET', key, r, await r.text());
+    return r;
+  });
+  return Buffer.from(await res.arrayBuffer());
+}
+
+/** Every [key, bytes] under a prefix (ListObjects; prefix and marker are not signed sub-resources). */
+export async function listKeys(c, prefix) {
+  const out = [];
+  for (let marker = ''; ;) {
+    const q = new URLSearchParams({ prefix, 'max-keys': '1000', ...(marker ? { marker } : {}) });
+    const text = await retry(`LIST ${prefix}`, async () => {
+      const r = await fetch(`${c.endpoint}/?${q}`, { headers: signV1(c, { method: 'GET', key: '' }), signal: AbortSignal.timeout(60000) });
+      const t = await r.text();
+      if (!r.ok) throw httpError('LIST', prefix, r, t);
+      return t;
+    });
+    for (const m of text.matchAll(/<Contents>[\s\S]*?<Key>([^<]+)<\/Key>[\s\S]*?<Size>(\d+)<\/Size>[\s\S]*?<\/Contents>/g)) out.push([m[1].replace(/&amp;/g, '&'), Number(m[2])]);
+    if (!/<IsTruncated>true<\/IsTruncated>/.test(text)) return out;
+    marker = text.match(/<NextMarker>([^<]+)<\/NextMarker>/)[1].replace(/&amp;/g, '&');
+  }
+}
+
 /**
  * Upload a file of any size. Large files go up in parts, several at a time, each part retried on
  * its own: one request for a whole installer over a slow, far link (a CI runner abroad to a
