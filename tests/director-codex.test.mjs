@@ -242,7 +242,7 @@ for (const provider of ['anthropic', 'openai']) test(`real Director MCP round tr
   } };
   const project = { id: 'project', brief: 'Moon', assets: { keyframes: {}, clips: {} } };
   const turn = await agentTurn({ project, catalog: { skills: [] }, message: 'Inspect',
-    mcp: { projectDir, settings: settings({ provider }), net } });
+    mcp: { projectDir, settings: settings({ provider, model: 'gpt-5.5' }), net } });
   assert.equal(turn.reply, 'Got it');
   assert.ok(calls[0].tools.some(t => t.name === 'lab_open'));
   const receipt = (calls[1].input || calls[1].messages).at(-1);
