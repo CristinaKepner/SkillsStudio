@@ -122,7 +122,11 @@ Tracing never changes what is sent. Everything stays on your computer. **Export*
 3. Updates: the app checks for a new version a little after it starts and then every few hours, shows what changed, and downloads and installs it when you agree (restart now or when you quit; on macOS it puts the old version back if the new one does not start) (Settings → Updates: channel, automatic checks, check now; **Check for Updates…** in the app menu on macOS).
 4. Optional: yt-dlp for YouTube and Bilibili links (`brew install yt-dlp` on macOS, `winget install yt-dlp` on Windows). ffmpeg is fetched automatically the first time it is needed (about 30 MB), unless one is already installed.
 
-From source, on any platform: `git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm start`.
+From source, on any platform: `git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm run codex:install && npm start`.
+
+**Lab Director** uses Codex CLI for chat, planning, revisions and 3D tool decisions. Choose the model and API key under **Models & accounts**. Each decision runs in a temporary read-only session with context from the saved project. Paid generation still requires confirmation. The Director alone needs neither Remotion nor a browser.
+
+Run `npm run codex:install` for the pinned native CLI and `npm run director:check` to test with local fixtures. Desktop builds exclude the CLI by default. Set `SKILLSSTUDIO_CODEX_BIN` to the absolute path of the native executable before launch or reuse the CLI in the [local animation runtime](runtime/remotion/README.md). Animation-specific API overrides do not apply to Director conversations.
 
 ## What you get
 
