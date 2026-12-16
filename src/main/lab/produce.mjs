@@ -2,6 +2,7 @@
 // BGM bed → edit. Every file is written under the project folder and recorded by its
 // workspace-relative path, so a fork reuses what it did not change.
 import fs from 'node:fs';
+import { randomUUID } from 'node:crypto';
 import { renderRemotionShot, compositeMotionOverlay } from './remotion.mjs';
 import { produceSoundtrack } from './soundtrack.mjs';
 import { overlayPending } from './overlay.mjs';
@@ -110,19 +111,24 @@ function baseInput(file) {
   return file && !/(?:^|\/)(?:keyframes\/\d+\.png|refs\/(?:char|set)-[^/]+\.png)$/i.test(file) ? file : undefined;
 }
 
-function generateMusic(project, what) {
-  if (project.plan.director?.forbidVideoModel) return false;
-  if (what !== 'all') return what === 'bgm';
+export function musicJob(project, what) {
+  if (what === 'soundtrack') return 'soundtrack';
+  if (what !== 'all' && what !== 'bgm') return null;
+  if (project.musicMode === 'code2anything') return 'soundtrack';
+  if (project.plan.director?.forbidVideoModel) return null;
+  if (what === 'bgm') return 'bgm';
   const routes = project.plan.shots.map(s => route(project, s));
-  return !routes.includes('remotion') || routes.includes('video');
+  return !routes.includes('remotion') || routes.includes('video') ? 'bgm' : null;
 }
 
 export function estimate(project, what, shots, prices = {}) {
   const plan = project.plan;
   if (!plan) return { images: 0, videoSeconds: 0, cost: null };
-  if (what === 'soundtrack') return { images: 0, videoSeconds: 0, cost: null, soundtrack: true,
+  const music = musicJob(project, what);
+  const score = music === 'soundtrack' ? { soundtrack: true,
     autoDownloadSounds: process.env.SKILLSSTUDIO_AUDIO_DOWNLOAD !== '0',
-    uploadPreview: !!process.env.SKILLSSTUDIO_AUDIO_REVIEW_URL, textToSfx: process.env.SKILLSSTUDIO_ALLOW_SFX === '1' && !!process.env.ELEVENLABS_API_KEY };
+    uploadPreview: !!process.env.SKILLSSTUDIO_AUDIO_REVIEW_URL, textToSfx: process.env.SKILLSSTUDIO_ALLOW_SFX === '1' && !!process.env.ELEVENLABS_API_KEY } : {};
+  if (score.soundtrack && what !== 'all') return { images: 0, videoSeconds: 0, cost: null, ...score };
   // Shots cut from the user's own footage cost nothing.
   const list = plan.shots.filter((s) => (!shots?.length || shots.includes(s.n)) && route(project, s) === 'video');
   let images = 0;
@@ -131,10 +137,10 @@ export function estimate(project, what, shots, prices = {}) {
   if (want('characters') || want('keyframes')) images += needRefs(project).length;
   if (want('keyframes')) images += list.filter((s) => !baseInput(project.assets.keyframes[s.n])).length;
   if (want('clips')) videoSeconds += list.filter((s) => !project.assets.clips[s.n]?.file).reduce((a, s) => a + clipSeconds(s.seconds), 0);
-  if (generateMusic(project, what) && !project.assets.bgm?.file) videoSeconds += bgmParts(totalSeconds(plan)).reduce((a, b) => a + b, 0);
+  if (music === 'bgm' && !project.assets.bgm?.file) videoSeconds += bgmParts(totalSeconds(plan)).reduce((a, b) => a + b, 0);
   const cost = prices.priceImage || prices.priceVideoSecond ? Math.round((images * (prices.priceImage || 0) + videoSeconds * (prices.priceVideoSecond || 0)) * 100) / 100 : null;
   const motionShots = want('clips') ? plan.shots.filter(s => (!shots?.length || shots.includes(s.n)) && ((route(project, s) === 'remotion' && (!project.assets.clips[s.n]?.file || project.assets.clips[s.n].stale)) || overlayPending(s, project.assets.clips[s.n]))).length : 0;
-  return { images, videoSeconds, cost, ...(motionShots ? { motionShots } : {}) };
+  return { images, videoSeconds, cost, ...score, ...(motionShots ? { motionShots } : {}) };
 }
 
 export const clipSeconds = (s) => Math.max(4, Math.min(15, Math.ceil(Number(s) || 5)));
@@ -157,7 +163,13 @@ export function bgmParts(total) {
 export async function produce(ctx, what, shots) {
   const { project: p } = ctx;
   if (!p.plan) throw new Error('先完成规划。');
-  if (what === 'soundtrack') return produceSoundtrack(ctx);
+  const music = musicJob(p, what);
+  if (music === 'soundtrack' && what !== 'all') {
+    if (p.musicMode === 'code2anything' && p.assets.final?.timeline?.bgmFile) {
+      return scoreNewCut(ctx);
+    }
+    return produceSoundtrack(ctx);
+  }
   const list = p.plan.shots.filter((s) => !shots?.length || shots.includes(s.n));
   const want = (k) => what === k || what === 'all';
   const errors = [];
@@ -222,8 +234,10 @@ export async function produce(ctx, what, shots) {
     ctx.emit({ stage: 'generate', item: `qa:${s.n}`, status: 'done' });
   }));
   if (what === 'bgm' && p.plan.director?.forbidVideoModel) throw Error('项目已禁用视频模型，不能生成 BGM。');
-  if (generateMusic(p, what)) await step(() => makeBgm(ctx));
-  if (want('edit') && !(errors.length && list.some(s => route(p, s) === 'remotion'))) await step(() => edit(ctx));
+  if (music === 'bgm') await step(() => makeBgm(ctx));
+  if (music === 'soundtrack') {
+    if (!errors.length) await step(() => scoreNewCut(ctx));
+  } else if (want('edit') && !(errors.length && list.some(s => route(p, s) === 'remotion'))) await step(() => edit(ctx));
   if (errors.length) throw new Error(`${errors.length} 个步骤出错：${errors[0].message}`.slice(0, 400));
 }
 
@@ -433,6 +447,24 @@ async function hasAudio(ffmpeg, file) {
  * speech, and normalise loudness. Writes final.mp4 and timeline.json.
  */
 export async function edit(ctx) {
+  const final = await renderCut(ctx);
+  ctx.project.assets.final = final;
+  ctx.save(ctx.project);
+  ctx.emit({ stage: 'edit', status: 'done', file: final.file });
+}
+
+async function scoreNewCut(ctx) {
+  const { project: p } = ctx;
+  if (p.plan.shots.some(s => !p.assets.clips[s.n]?.file || p.assets.clips[s.n].stale)) {
+    throw Error('请先生成全部有效镜头，再按画面配乐。');
+  }
+  // Publish only the scored result. A cancelled author turn must not replace the previous film.
+  const cut = await renderCut(ctx);
+  ctx.emit({ stage: 'edit', status: 'done', file: cut.file });
+  return produceSoundtrack(ctx, cut);
+}
+
+async function renderCut(ctx) {
   try {
     return await editInner(ctx);
   } catch (e) {
@@ -453,7 +485,8 @@ async function editInner(ctx) {
   const tmp = store.abs(store.rel(p.id, 'edit'));
   fs.mkdirSync(tmp, { recursive: true });
   const prefs = { beats: true, exposure: true, trimHead: true, levels: true, ...(p.editPrefs || {}) };
-  const bgm = p.assets.bgm?.file && fs.existsSync(store.abs(p.assets.bgm.file)) ? store.abs(p.assets.bgm.file) : null;
+  const byPicture = p.musicMode === 'code2anything';
+  const bgm = !byPicture && p.assets.bgm?.file && fs.existsSync(store.abs(p.assets.bgm.file)) ? store.abs(p.assets.bgm.file) : null;
   // Measure first: each clip's length, brightness and loudness, and the music's beats.
   const info = {};
   for (const s of shots) info[s.n] = await measureClip(ff, store.abs(p.assets.clips[s.n].file));
@@ -532,7 +565,7 @@ async function editInner(ctx) {
     // loudnorm can produce NaNs on short tracks made entirely from anullsrc.
     f += `${a}anull[mix]`;
   }
-  const finalRel = store.rel(p.id, `final-v${p.version || 1}.mp4`);
+  const finalRel = byPicture ? store.rel(p.id, 'edit', `picture-${randomUUID()}.mp4`) : store.rel(p.id, `final-v${p.version || 1}.mp4`);
   await run(ff, ['-v', 'error', '-y', ...inputs, ...(bgm ? ['-i', bgm] : []), '-filter_complex', f.replace(/;$/, ''), '-map', v, '-map', '[mix]',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', store.abs(finalRel)], { maxBuffer: 1 << 24 });
   const timeline = {
@@ -544,12 +577,10 @@ async function editInner(ctx) {
     // What the edit decided, for the Cut station and for exporting the project.
     music: music ? { bpm: music.bpm, synced, confidence: music.confidence, pump: music.pump, onBeat: cut.onBeat, cuts: n, start: ms, beats: music.beats.filter((b) => b >= ms && b <= ms + total).map((b) => Math.round((b - ms) * 1000) / 1000) } : null,
     segs: segs.map((x, i) => ({ n: x.shot.n, file: p.assets.clips[x.shot.n].file, start: x.start, dur: x.dur, at: spans[i].start, clipLen: x.clipLen, exposure: x.exposure, gain: x.gain, fit: x.fit, transition: x.shot.transition || 'cut' })),
-    bgmFile: p.assets.bgm?.file || null,
+    bgmFile: bgm ? p.assets.bgm.file : null,
     prefs,
   };
-  p.assets.final = { file: finalRel, timeline, at: new Date().toISOString(), missing: p.plan.shots.filter((s) => !p.assets.clips[s.n]?.file).map((s) => s.n) };
-  ctx.save(p);
-  ctx.emit({ stage: 'edit', status: 'done', file: finalRel });
+  return { file: finalRel, timeline, at: new Date().toISOString(), missing: p.plan.shots.filter((s) => !p.assets.clips[s.n]?.file).map((s) => s.n) };
 }
 
 /**

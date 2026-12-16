@@ -11,6 +11,22 @@ const python = process.env.SKILLSSTUDIO_AUDIO_PYTHON || path.resolve('runtime/re
 const ff = (...args) => execFileSync('ffmpeg', ['-v', 'error', ...args]);
 const videoHash = file => ff('-i', file, '-map', '0:v', '-c', 'copy', '-f', 'hash', '-').toString();
 
+test('the selected music mode changes the full-film estimate but never bills a re-cut', () => {
+  const p = { plan: { director: {}, shots: [{ n: 1, seconds: 6 }] }, assets: { clips: { 1: { file: 'one.mp4' } }, keyframes: {} } };
+  assert.equal(estimate(p, 'all').videoSeconds, 8);
+  p.musicMode = 'code2anything';
+  const score = estimate(p, 'all');
+  assert.equal(score.videoSeconds, 0);
+  assert.equal(score.soundtrack, true);
+  assert.equal(estimate(p, 'edit').soundtrack, undefined);
+  assert.equal(estimate(p, 'clips').soundtrack, undefined);
+  p.plan.director.forbidVideoModel = true;
+  assert.equal(estimate(p, 'all').soundtrack, true);
+  p.musicMode = 'video';
+  assert.equal(estimate(p, 'all').videoSeconds, 0);
+  assert.equal(estimate(p, 'all').soundtrack, undefined);
+});
+
 test('soundtrack requires a current cut and a separate billing estimate', async () => {
   const project = { plan: { director: { forbidVideoModel: true }, shots: [] }, assets: { clips: {} } };
   assert.equal(estimate(project, 'soundtrack').soundtrack, true);
@@ -42,6 +58,56 @@ test('a conflicting first-use pack stops before authoring and keeps the cut inta
   assert.equal(events.at(-1).status, 'failed');
   assert.equal(fs.readFileSync(bank, 'utf8'), 'custom');
   assert.equal(fs.readFileSync(store.abs(store.get(project.id).assets.final.file), 'utf8'), 'original');
+});
+
+test('Make film switches from generated BGM to picture scoring without mixing both beds', { skip: !fs.existsSync(python) && 'Install the optional Remotion audio runtime' }, async t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'music-choice-'));
+  const oldEnv = process.env;
+  process.env = { ...oldEnv, SKILLSSTUDIO_AUDIO_DOWNLOAD: '0', SKILLSSTUDIO_AUDIO_LIBRARY: path.join(root, 'library') };
+  for (const name of ['AUDIO_REVIEW_URL', 'AUDIO_REVIEW_KEY', 'AUDIO_REVIEW_MODEL', 'AUDIO_OCR', 'ALLOW_SFX']) delete process.env[`SKILLSSTUDIO_${name}`];
+  t.after(() => { process.env = oldEnv; fs.rmSync(root, { recursive: true, force: true }); });
+  const store = new LabStore(root);
+  const project = store.create({ ratio: '1:1' });
+  project.plan = { director: { music: { brief: 'upright piano' } }, shots: [{ n: 1, seconds: 2, executor: 'video' }] };
+  const file = store.rel(project.id, 'clip.mp4');
+  ff('-f', 'lavfi', '-i', 'color=blue:s=180x180:r=30:d=2', '-c:v', 'libx264', store.abs(file));
+  project.assets.keyframes[1] = 'existing.png';
+  project.assets.clips[1] = { file, status: 'done' };
+  store.save(project);
+  const video = t.mock.fn(async opts => {
+    assert.match(opts.prompt, /upright piano/);
+    fs.mkdirSync(path.dirname(opts.file), { recursive: true });
+    ff('-f', 'lavfi', '-i', 'color=black:s=32x32:d=8', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=8', '-c:a', 'aac', opts.file);
+  });
+  const author = t.mock.fn(async ({ cwd }, prompt, name) => {
+    assert.match(prompt, /leave the logo silent/);
+    assert.match(prompt, /"existingBgm":false/);
+    fs.writeFileSync(path.join(cwd, name), JSON.stringify({ tracks: [{ id: 'keys', instrument: 'fm', notes: [[30, 60, 500, 72]] }] }));
+  });
+  const ctx = { store, project, ffmpeg: 'ffmpeg', emit() {}, save: p => store.save(p), settings: { get() {} }, moss: { generateVideo: video }, authorScore: author };
+  await produce(ctx, 'all');
+  const bgm = project.assets.bgm.file;
+  const original = project.assets.final.file;
+  assert.equal(project.assets.final.timeline.bgmFile, bgm);
+  assert.equal(author.mock.callCount(), 0);
+  project.musicMode = 'code2anything';
+  project.soundtrackPrompt = 'leave the logo silent';
+  store.save(project);
+  await produce(ctx, 'all');
+  const scored = store.get(project.id).assets.final;
+  assert.ok(author.mock.callCount() > 0);
+  assert.equal(video.mock.callCount(), 1);
+  assert.equal(scored.timeline.bgmFile, null);
+  assert.notEqual(scored.soundtrack.base, original);
+  assert.equal(project.assets.bgm.file, bgm);
+  const dry = ff('-i', store.abs(scored.soundtrack.base), '-map', '0:a:0', '-f', 's16le', '-');
+  assert.ok(dry.length > 0 && dry.every(byte => byte === 0));
+  const priorCalls = author.mock.callCount();
+  project.musicMode = 'video';
+  await produce(ctx, 'edit');
+  assert.equal(project.assets.final.timeline.bgmFile, bgm);
+  assert.equal(author.mock.callCount(), priorCalls);
+  assert.equal(video.mock.callCount(), 1);
 });
 
 test('score a locked cut, then revise from the original, without a video model', { skip: !fs.existsSync(python) && 'Install the optional Remotion audio runtime' }, async t => {

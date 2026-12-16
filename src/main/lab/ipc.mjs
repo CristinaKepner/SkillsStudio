@@ -18,7 +18,7 @@ import { matchTemplate, catalogLines, castPositions, importProblem, isFloorObjec
 import { randomUUID } from 'node:crypto';
 import { createDirector } from './director-codex.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
-import { produce, estimate, route } from './produce.mjs';
+import { produce, estimate, route, musicJob } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
 import { createMoss } from '../media/moss.mjs';
 import { Persona } from './persona.mjs';
@@ -720,6 +720,14 @@ export function registerLab(svc) {
     if (patch.duration !== undefined) p.duration = Math.max(5, Math.min(600, Number(patch.duration) || p.duration));
     if (patch.ratio && ['16:9', '9:16', '1:1'].includes(patch.ratio)) p.ratio = patch.ratio;
     if (patch.note !== undefined) p.note = String(patch.note);
+    if (patch.musicMode !== undefined || patch.soundtrackPrompt !== undefined) {
+      if (jobs.has(id)) throw Error('请等当前任务结束后再更改配乐设置。');
+      if (patch.musicMode !== undefined) {
+        if (!['video', 'code2anything'].includes(patch.musicMode)) throw Error('无效的配乐模式。');
+        p.musicMode = patch.musicMode;
+      }
+      if (patch.soundtrackPrompt !== undefined) p.soundtrackPrompt = String(patch.soundtrackPrompt).trim().slice(0, 2000);
+    }
     if (patch.shot) setShot(p, Number(patch.shot.n), fields, motion);
     if (patch.director && p.plan) Object.assign(p.plan.director, patch.director);
     if (patch.editPrefs) p.editPrefs = { ...(p.editPrefs || {}), ...Object.fromEntries(Object.entries(patch.editPrefs).filter(([k]) => ['beats', 'exposure', 'trimHead', 'levels'].includes(k)).map(([k, v]) => [k, !!v])) };
@@ -1237,12 +1245,13 @@ export function registerLab(svc) {
       x.chat.push({ role: 'agent', kind: 'job', text, error: !!err && !halted, at: new Date().toISOString() });
       s.save(x);
     };
+    const scoring = p.plan && musicJob(p, what || 'all') === 'soundtrack';
     (async () => {
       // The job owns assets, usage and the generate/edit stations; anything else (plan edits, chat)
       // may change while it runs, so each save merges into the latest copy on disk.
       const save = (x) => {
         const fresh = s.get(id);
-        if (what === 'soundtrack') {
+        if (scoring && what && what !== 'all') {
           if (x.assets.final?.soundtrack && fresh.assets.final?.file === before.final && JSON.stringify(fresh.plan) === JSON.stringify(x.plan)) fresh.assets.final = x.assets.final;
           fresh.stages.generate = x.stages.generate;
           return s.save(fresh);
@@ -1274,7 +1283,7 @@ export function registerLab(svc) {
       const code2AnythingSkills = () => code2AnythingSkillFiles(s.get(id).ingredients, catalog(), svc.resources, svc.mineRoot?.());
       const ctx = { get moss() { return moss(); }, renderMotion: svc.renderMotion, code2AnythingSkills, motionIsCurrent, motionReady, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
       try {
-        if (what === 'soundtrack') {
+        if (scoring) {
           const ref = p.ingredients?.find(i => i.candId && i.role === '声音') || p.ingredients?.find(i => i.candId);
           if (ref) {
             const candidates = svc.candStore();
