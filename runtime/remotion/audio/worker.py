@@ -11,8 +11,8 @@ from instruments import Library
 from mix import render_score
 
 
-def save(file, data):
-    file.write_text(json.dumps(data, ensure_ascii=False, allow_nan=False), encoding='utf8')
+def save(file, data, *, indent=None):
+    file.write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, indent=indent), encoding='utf8')
 
 
 def reference(job):
@@ -39,7 +39,7 @@ def prepare(job, lib):
             ref = {'error': f'Reference analysis failed, {e.cmd[0]} exited {e.returncode}'}
         save(d / 'reference.json', ref)
     catalog = {**lib.list_instruments(), 'sfx': list(lib.search_sfx())}
-    save(d / 'library.json', catalog)
+    save(d / 'library.json', catalog, indent=1)
 
 
 def render(job, lib):

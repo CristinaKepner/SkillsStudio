@@ -27,6 +27,22 @@ class SoundtrackTest(unittest.TestCase):
             wavfile.write(path, RATE, x)
         self.lib = Library(self.root)
 
+    def test_installed_generaluser_catalog_drives_melodic_and_percussion_tracks(self):
+        library = Path(__file__).resolve().parents[1] / 'runtime/remotion/audio/library'
+        if not (library / 'instruments/GeneralUser-GS.sf2').is_file():
+            self.skipTest('Install the optional GeneralUser GS bank')
+        lib = Library(library)
+        presets = lib.list_instruments()['presets']['GeneralUser-GS']
+        for bank, program, name, key in [(0, 4, 'Tine Electric Piano', 60), (128, 25, '808/909', 36)]:
+            self.assertIn({'bank': bank, 'program': program, 'name': name}, presets)
+            track = {'instrument': 'GeneralUser-GS', 'bank': bank, 'program': program,
+                     'notes': [[100, key, 300, 96]]}
+            audio = render_notes(lib, track, RATE)
+            self.assertFalse(audio[:4800].any())
+            self.assertGreater(np.max(np.abs(audio[4800:])), 0.01)
+        with self.assertRaisesRegex(ValueError, 'bank=128, program=99'):
+            render_notes(lib, {**track, 'program': 99}, RATE)
+
     def test_ui_and_transition_queries_find_grouped_one_shots(self):
         for name in ('whooshes/swipe-fast', 'clicks/menu-select', 'risers/drop-short'):
             path = self.root / 'sfx' / 'editin' / (name + '.wav')

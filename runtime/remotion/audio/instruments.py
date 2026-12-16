@@ -45,7 +45,17 @@ class Library:
                 self.multisamples.setdefault(group, {})[int(key)] = file
 
     def list_instruments(self):
-        return {'synth': ['saw', 'pulse', 'fm', 'sub', 'granular'],
+        presets = {}
+        general = self.banks.get('GeneralUser-GS')
+        if general and general.suffix.lower() == '.sf2':
+            synth = Synth(samplerate=RATE)
+            sf = synth.sfload(str(general))
+            presets['GeneralUser-GS'] = [
+                {'bank': bank, 'program': program, 'name': name}
+                for bank in range(129) for program in range(128)
+                if (name := synth.sfpreset_name(sf, bank, program))
+            ]
+        return {'presets': presets, 'synth': ['saw', 'pulse', 'fm', 'sub', 'granular'],
                 'samples': {name: sorted(keys) for name, keys in self.multisamples.items()},
                 'banks': {name: file.suffix for name, file in self.banks.items()},
                 'midi': list(self.midi), 'ir': list(self.ir)}
@@ -133,6 +143,8 @@ def render_bank(path, track, events, n):
     if path.suffix.lower() == '.sf2':
         synth = Synth(samplerate=RATE)
         sf = synth.sfload(str(path))
+        if synth.sfpreset_name(sf, bank, preset) is None:
+            raise ValueError(f'Unknown {path.stem} bank={bank}, program={preset}. Check the preset catalog.')
         output = np.zeros((n, 2), np.float32)
         cursor = 0
         synth.program_select(0, sf, bank, preset)
