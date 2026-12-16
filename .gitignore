@@ -1,4 +1,7 @@
 node_modules/
+runtime/remotion/audio/.venv/
+runtime/remotion/audio/library/
+__pycache__/
 dist/
 .selftest/
 workspace/
