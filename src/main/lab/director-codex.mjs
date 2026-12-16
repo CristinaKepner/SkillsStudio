@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { withDirectorSession, withDirectorBridge } from './director-session.mjs';
 import Ajv from 'ajv';
 import { ensureCodex } from '../codex-runtime.mjs';
 import { runCodex } from '../codex-cli.mjs';
@@ -61,4 +62,37 @@ export function createDirector(settings, net) {
       await fs.rm(root, { recursive: true, force: true, maxRetries: 5 });
     }
   };
+}
+
+export async function directorChat({ settings, net, projectDir, tools, system, prompt, signal, onProgress, onModelCall }) {
+  const provider = directorProvider(settings);
+  const bin = await ensureCodex(signal);
+  let calls = 0;
+  const options = {
+    names: new Set(tools.map(t => t.name)), system, fetchImpl: net?.fetch?.bind(net),
+    onText: delta => onProgress?.({ type: 'text', delta }),
+    onRequest() {
+      signal?.throwIfAborted();
+      if (++calls > 33) throw Error('本轮已达到工具调用上限。');
+      onModelCall?.();
+    },
+  };
+  return withDirectorSession(projectDir, signal, session =>
+    withCodexProvider(provider, ({ token, url }) => withDirectorBridge(token, tools, async mcpPort => {
+      const { stdout } = await runCodex(bin, {
+        ...session, model: provider.model, url, token, signal, timeout, prompt, mcpPort,
+      }).catch(err => {
+        signal?.throwIfAborted();
+        if (calls > 33) throw Error('本轮已达到工具调用上限。');
+        if (err.killed) throw Error('Codex 导演响应超时，请精简需求后重试。');
+        const status = err.stdout?.match(/(?:status |HTTP )(\d{3})/i)?.[1];
+        throw Error(`Codex 导演执行失败${status ? ' (HTTP ' + status + ')' : ''}，请检查模型和工具调用支持。`);
+      });
+      signal?.throwIfAborted();
+      const events = stdout.trim().split(/\r?\n/).map(line => JSON.parse(line));
+      const id = events.find(e => e.type === 'thread.started')?.thread_id;
+      const reply = events.findLast(e => e.type === 'item.completed' && e.item?.type === 'agent_message')?.item.text;
+      if (!reply || !events.some(e => e.type === 'turn.completed')) throw Error('Codex 导演未完成本轮对话。');
+      return { id, result: { reply, calls } };
+    }), signal, options));
 }

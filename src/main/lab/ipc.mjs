@@ -1072,11 +1072,15 @@ export function registerLab(svc) {
       if (mem) trace(id, tr, 'memory', 'done', `用上 ${(mem.match(/^- /gm) || []).length + (/常用技能：/.test(mem) ? 1 : 0)} 条我的偏好`);
       trace(id, tr, 'think', 'running');
       const canSearch = settings.get('webSearch') !== false;
-      const w = watchCall((e) => ev(id, e), { kind: 'agent', step: 'think' });
+      const w = watchCall((e) => ev(id, e), { kind: 'agent', plain: !svc.decide, step: 'think' });
       let turn;
       const stage = svc.ensureDirectorX && createStageTools(svc.ensureDirectorX, id, { signal: ac.signal });
       let stageRow = null, stageShown = false;
       const stageOpts = {
+        mcp: svc.decide ? null : {
+          projectDir: s.dir(id), settings, net: svc.net, readSkill: svc.readSkill, previewShot: setShot,
+          onTool: name => { if (name !== 'stage') trace(id, tr, 'mcp:' + name, 'done', name); },
+        },
         stage,
         onModelCall: () => {
           const current = s.get(id);
@@ -1143,7 +1147,7 @@ export function registerLab(svc) {
           s.save(fresh);
           p = fresh;
           trace(id, tr, 'answer', 'running');
-          const w2 = watchCall((e) => ev(id, e), { kind: 'agent', step: 'answer' });
+          const w2 = watchCall((e) => ev(id, e), { kind: 'agent', plain: !svc.decide, step: 'answer' });
           try { turn = await agentTurn({ decide, project: materialize(p), catalog: cat, message: said, persona: mem, research, signal: ac.signal, onProgress: w2.onProgress, ...stageOpts }); } finally { w2.end(); }
           trace(id, tr, 'answer', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : ''].filter(Boolean).join(' · ') || '回答了');
         }
@@ -1162,7 +1166,7 @@ export function registerLab(svc) {
       // No plan yet: plan first, so the agent's shot edits have shots to land on. A director
       // re-plan redoes every station, so other re-plans in the same turn are dropped.
       let replans = turn.edits.filter((e) => e.type === 'replan');
-      const needsInitialPlan = !p.plan && (!turn.usedStage || turn.edits.some(e => e.type === 'replan' || e.type === 'set_shot') || turn.proposals.length > 0);
+      const needsInitialPlan = !p.plan && ((!stageOpts.mcp && !turn.usedStage) || turn.edits.some(e => e.type === 'replan' || e.type === 'set_shot') || turn.proposals.length > 0);
       if (replans.some((r) => r.stage === 'director') || needsInitialPlan) replans = [{ type: 'replan', stage: 'director', instruction: (replans.find((r) => r.stage === 'director') || {}).instruction || '' }];
       const hadPlan = !!p.plan;
       if (needsInitialPlan && p.brief) {
