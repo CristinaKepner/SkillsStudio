@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseOverlay, overlayKey } from './overlay.mjs';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
-import { motionProvider } from './motion-provider.mjs';
+import { motionProvider } from '../codex-provider.mjs';
 import { codexBinary } from '../codex-cli.mjs';
 import { localRenderer } from './motion-runtime.mjs';
 import { LabStore } from './store.mjs';

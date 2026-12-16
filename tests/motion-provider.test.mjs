@@ -4,8 +4,8 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
-import { motionProvider } from '../src/main/lab/motion-provider.mjs';
-import { withMotionProvider } from '../src/main/lab/motion-proxy.mjs';
+import { motionProvider } from '../src/main/codex-provider.mjs';
+import { withCodexProvider } from '../src/main/codex-proxy.mjs';
 
 const settings = values => ({ get: k => values[k], apiKey: () => 'app-secret' });
 
@@ -77,17 +77,17 @@ test('the per-turn adapter pins the upstream model and key and round-trips Codex
     const result = await fetch(endpoint, { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: JSON.stringify(request) });
     return result.text();
   }
-  const response = await withMotionProvider({ ...config, protocol: 'chat', endpoint: base + '/chat' }, run);
+  const response = await withCodexProvider({ ...config, protocol: 'chat', endpoint: base + '/chat' }, run);
   const item = response.split('\n').filter(s => s.startsWith('data: ')).map(s => JSON.parse(s.slice(6))).find(e => e.item).item;
   assert.deepEqual([item.type, item.call_id, item.name, JSON.parse(item.arguments)], ['function_call', 'call-2', 'exec_command', { cmd: 'pwd' }]);
   assert.equal(calls[0].auth, 'Bearer app-secret');
   assert.deepEqual(calls[0].body.messages.at(-1), { role: 'tool', tool_call_id: 'call-1', content: 'done' });
   assert.equal(calls[0].body.model, 'active');
   assert.equal(calls[0].body.max_tokens, 32000);
-  assert.equal(await withMotionProvider({ ...config, protocol: 'responses', endpoint: base + '/native' }, run), 'data: native-response\n\n');
+  assert.equal(await withCodexProvider({ ...config, protocol: 'responses', endpoint: base + '/native' }, run), 'data: native-response\n\n');
   assert.deepEqual(calls[1].body, { ...request, model: 'active' });
-  assert.equal(await withMotionProvider({ ...config, protocol: 'responses', endpoint: base + '/error' }, run), 'Animation provider HTTP 401');
-  const truncated = await withMotionProvider({ ...config, protocol: 'chat', endpoint: base + '/truncated' }, run);
+  assert.equal(await withCodexProvider({ ...config, protocol: 'responses', endpoint: base + '/error' }, run), 'Animation provider HTTP 401');
+  const truncated = await withCodexProvider({ ...config, protocol: 'chat', endpoint: base + '/truncated' }, run);
   assert.match(truncated, /truncated.*4096/);
   assert.doesNotMatch(truncated, /response.completed|function_call/);
   assert.equal(calls.length, 5);

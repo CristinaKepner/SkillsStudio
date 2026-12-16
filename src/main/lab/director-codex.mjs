@@ -4,8 +4,8 @@ import path from 'node:path';
 import Ajv from 'ajv';
 import { runCodex, codexBinary } from '../codex-cli.mjs';
 import { parseJsonReply } from '../llm.mjs';
-import { directorProvider } from './motion-provider.mjs';
-import { withCodexProvider } from './motion-proxy.mjs';
+import { directorProvider } from '../codex-provider.mjs';
+import { withCodexProvider } from '../codex-proxy.mjs';
 
 const validator = new Ajv();
 const timeout = 10 * 60 * 1000;

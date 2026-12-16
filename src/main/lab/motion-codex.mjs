@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { codexBinary, runCodex } from '../codex-cli.mjs';
-import { withMotionProvider } from './motion-proxy.mjs';
+import { withCodexProvider } from '../codex-proxy.mjs';
 
 const authorTimeoutMs = 15 * 60 * 1000;
 const uuid = /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
@@ -46,7 +46,7 @@ export async function authorTurn(workspace, provider, bundle, prompt, signal) {
   if (previous && !uuid.test(previous)) throw Error('无效的 Codex 动画会话 ID。');
   await installSkills(home, bundle);
   const selected = bundle?.names.map(name => `$${name}`).join(', ');
-  return withMotionProvider(provider, async ({ token, url }) => {
+  return withCodexProvider(provider, async ({ token, url }) => {
     const proc = runCodex(bin, {
       model: provider.model, url, previous,
       workspace, token, signal, timeout: authorTimeoutMs,

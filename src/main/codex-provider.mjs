@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
 import { parseEnv } from 'node:util';
-import { PROVIDERS } from '../llm.mjs';
+import { PROVIDERS } from './llm.mjs';
 
-const repoEnv = new URL('../../../.env', import.meta.url);
+const repoEnv = new URL('../../.env', import.meta.url);
 
 function fromEnv(env) {
   if (env.OPENAI_API_KEY || env.OPENAI_BASE_URL || env.OPENAI_MODEL) {

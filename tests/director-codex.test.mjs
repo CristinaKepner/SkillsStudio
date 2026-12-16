@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { codexArgs, codexBinary } from '../src/main/codex-cli.mjs';
 import { createDirector } from '../src/main/lab/director-codex.mjs';
-import { directorProvider } from '../src/main/lab/motion-provider.mjs';
+import { directorProvider } from '../src/main/codex-provider.mjs';
 import { agentTurn } from '../src/main/lab/agent.mjs';
 import { registerLab } from '../src/main/lab/ipc.mjs';
 import { AGENT_SCHEMA, PLAN_SCHEMA } from '../src/main/lab/schema.mjs';
