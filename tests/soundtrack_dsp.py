@@ -1,0 +1,97 @@
+"""Run with the audio environment's Python and -I. No API or sample downloads."""
+import sys
+from pathlib import Path
+import tempfile
+import unittest
+import mido
+import numpy as np
+from scipy.io import wavfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'runtime/remotion/audio'))
+from analysis import RATE, analyze_reference_audio, diagnose_audio, true_peak
+from instruments import Library, render_notes
+from mix import Timeline, reverse_swell, render_score
+
+
+class SoundtrackTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        x = np.zeros(RATE, dtype=np.float32)
+        x[2400] = 0.1
+        x[37440] = 0.8
+        for name in ('sfx/camera/shutter', 'ir/room', 'instruments/keys/test/60'):
+            path = self.root / (name + '.wav')
+            path.parent.mkdir(parents=True)
+            wavfile.write(path, RATE, x)
+        self.lib = Library(self.root)
+
+    def test_peak_placement_crops_preroll_and_preserves_the_tail_clock(self):
+        self.assertEqual(next(self.lib.search_sfx('camera'))['peak_offset_ms'], 780)
+        score = {'tracks': [{'id': 'fx', 'clips': [{'sfx': 'camera/shutter', 'peak_sec': 0.2}]}]}
+        audio = render_score(score, self.lib, None, 1, self.root / 'mix.wav')
+        self.assertEqual(np.abs(audio[:, 0]).argmax(), 9600)
+        self.assertEqual(len(audio), RATE)
+        self.assertEqual(diagnose_audio(audio, [200, 900])['sync'],
+                         [{'cut_ms': 200, 'error_ms': 0}, {'cut_ms': 900, 'error_ms': None}])
+        self.assertLessEqual(true_peak(audio), 10**(-1/20) + 1e-6)
+
+    def test_sidechain_silence_and_automation(self):
+        bus = Timeline(2)
+        trigger = bus.track('sfx')
+        trigger.audio[24000] = 0.6
+        music = bus.track('music')
+        music.audio[:] = 0.1
+        bus.sidechain('sfx', 'music', -6)
+        self.assertAlmostEqual(music.audio[24600, 0], 0.05, delta=0.002)
+        self.assertAlmostEqual(music.audio[48000, 0], 0.1)
+        music.automate('gain_db', [[0, 0], [1, -6]])
+        self.assertAlmostEqual(music.audio[48000, 0], 0.05, delta=0.001)
+        bus.hard_silence(1.1, 1.5)
+        audio = bus.export(self.root / 'bus.wav')
+        self.assertFalse(audio[52800:72000].any())
+        self.assertGreater(abs(audio[48000, 0]), 0)
+        self.assertGreater(abs(audio[80000, 0]), 0)
+
+    def test_master_lifts_quiet_recordings_past_the_track_gain_limit(self):
+        bus = Timeline(1)
+        audio = bus.track('quiet').audio
+        audio[:] = 0.002 * np.sin(2*np.pi*440*np.arange(RATE)/RATE)[:, None]
+        result = bus.export(self.root / 'quiet.wav')
+        self.assertAlmostEqual(diagnose_audio(result, [])['lufs'], -14, delta=0.1)
+
+    def test_midi_drives_real_sample_and_fx(self):
+        mid = mido.MidiFile(ticks_per_beat=500)
+        track = mid.add_track()
+        track.append(mido.Message('note_on', note=60, time=100))
+        track.append(mido.Message('note_off', note=60, time=880))
+        (self.root / 'midi').mkdir()
+        mid.save(self.root / 'midi' / 'phrase.mid')
+        lib = Library(self.root)
+        spec = {'instrument': 'keys/test', 'midi': 'phrase'}
+        clip = render_notes(lib, spec, RATE)
+        self.assertEqual(np.abs(clip[:, 0]).argmax(), 42240)
+        self.assertAlmostEqual(float(np.max(clip)), 0.8 * 64 / 127, places=5)
+        pad = Timeline(2).track('pad')
+        pad.place(clip, 0)
+        pad.automate('reverb_wet', [[0, 1]], lib.ir['room'])
+        self.assertEqual(np.abs(pad.audio[:, 0]).argmax(), 79680)
+        self.assertEqual(reverse_swell(clip, 1.5).shape, (72000, 2))
+
+    def test_reference_distinguishes_silence_pulse_and_tone(self):
+        silence = np.zeros((RATE*4, 2), np.float32)
+        info = analyze_reference_audio(silence)
+        self.assertIsNone(info['bpm_estimate'])
+        self.assertIsNone(info['key_estimate'])
+        self.assertEqual(info['lufs_per_second'], [None]*4)
+        silence[::24000] = 0.5
+        self.assertEqual(analyze_reference_audio(silence)['bpm_estimate'], 120)
+        tone = np.sin(440 * 2 * np.pi * np.arange(RATE)/RATE)
+        info = analyze_reference_audio(np.stack([tone, tone], axis=1))
+        self.assertAlmostEqual(info['centroid_hz'], 440, delta=2)
+        self.assertIsNone(info['key_estimate'])
+
+
+if __name__ == '__main__':
+    unittest.main()
