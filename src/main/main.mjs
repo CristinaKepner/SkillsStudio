@@ -10,6 +10,7 @@ import { ScoutBrowser, scoutSession } from './scout/driver.mjs';
 import { runScout } from './scout/agent.mjs';
 import { makeClient, MODELS, PROVIDERS } from './llm.mjs';
 import { createDirectorXRuntime } from './lab/directorx-runtime.mjs';
+import { configureCodexRuntime, ensureCodex } from './codex-runtime.mjs';
 import { registerLab } from './lab/ipc.mjs';
 import { findTools, ensureFfmpeg, setToolsDir } from './media/tools.mjs';
 import { fetchVideo, importLocalFile, isXPost, canonicalXUrl } from './media/fetch.mjs';
@@ -1093,6 +1094,11 @@ function buildMenu() {
 app.whenReady().then(() => {
   settings = new Settings();
   setToolsDir(path.join(app.getPath('userData'), 'tools'));
+  configureCodexRuntime({
+    root: path.join(app.getPath('userData'), 'runtime', 'codex'),
+    fetchImpl: (url, init) => net.fetch(url, init),
+    progress: event => emit({ type: 'codex-runtime', ...event }),
+  });
   store = new Store(settings.get('workspace'));
   browser = new ScoutBrowser({ allowedHosts: () => settings.allowedHosts(), confirm, onEvent: (e) => emit({ ...e, scope: 'scout' }) });
   registerProtocol();
@@ -1117,6 +1123,12 @@ app.whenReady().then(() => {
   });
   buildMenu();
   createWindow();
+  // Start after the UI can display progress. Any agent can join this download.
+  if (app.isPackaged || !process.env.SKILLSLAB_SELFTEST) {
+    win.webContents.once('did-finish-load', () => {
+      ensureCodex().catch(err => console.warn('Codex runtime:', err.message));
+    });
+  }
   updater.start();
   syncBridge();
   // Skills that arrived before auto-classification existed, or were only guessed offline.

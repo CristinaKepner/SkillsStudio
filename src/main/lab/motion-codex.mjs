@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { codexBinary, runCodex } from '../codex-cli.mjs';
+import { ensureCodex } from '../codex-runtime.mjs';
+import { runCodex } from '../codex-cli.mjs';
 import { withCodexProvider } from '../codex-proxy.mjs';
 
 const authorTimeoutMs = 15 * 60 * 1000;
@@ -40,7 +41,7 @@ async function installSkills(home, bundle) {
 
 export async function authorTurn(workspace, provider, bundle, prompt, signal) {
   signal?.throwIfAborted();
-  const bin = await codexBinary();
+  const bin = await ensureCodex(signal);
   const { home, session } = workspace;
   const previous = await fs.readFile(session, 'utf8').catch(e => { if (e.code !== 'ENOENT') throw e; });
   if (previous && !uuid.test(previous)) throw Error('无效的 Codex 动画会话 ID。');

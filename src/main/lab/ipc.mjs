@@ -4,7 +4,7 @@ import path from 'node:path';
 import { parseOverlay, overlayKey } from './overlay.mjs';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
 import { motionProvider } from '../codex-provider.mjs';
-import { codexBinary } from '../codex-cli.mjs';
+import { codexStatus } from '../codex-runtime.mjs';
 import { localRenderer } from './motion-runtime.mjs';
 import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter, normalizeShots, setExecutor } from './plan.mjs';
@@ -187,14 +187,13 @@ export function registerLab(svc) {
   }
 
   async function motionStatus() {
-    let codexError;
-    try { await codexBinary(); } catch (err) { codexError = err.message; }
-    const codexInstalled = !codexError;
+    const { codexInstalled, codexDownloadable, codexError } = await codexStatus().catch(err =>
+      ({ codexInstalled: false, codexDownloadable: false, codexError: err.message }));
     let rendererError;
     try { localRenderer(); } catch (err) { rendererError = err.message; }
     const override = process.env.SKILLSSTUDIO_MOTION;
-    const runtime = override === '1' || (override !== '0' && codexInstalled && !rendererError);
-    return { runtime, codexInstalled, codexError, rendererInstalled: !rendererError, rendererError };
+    const runtime = override === '1' || (override !== '0' && (codexInstalled || codexDownloadable) && !rendererError);
+    return { runtime, codexInstalled, codexDownloadable, codexError, rendererInstalled: !rendererError, rendererError };
   }
   const motionReady = async () => (await motionStatus()).runtime;
 

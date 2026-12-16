@@ -3,10 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
-const { stageCodex } = require('./codex.cjs');
-
 exports.default = async function afterPack(ctx) {
-  await stageCodex(ctx);
   if (ctx.electronPlatformName === 'darwin') {
     const lib = path.join(ctx.appOutDir, `${ctx.packager.appInfo.productFilename}.app`, 'Contents', 'Frameworks', 'Electron Framework.framework', 'Versions', 'A', 'Libraries');
     // Local symbols are not needed at run time (exported ones stay); signing happens after this.
