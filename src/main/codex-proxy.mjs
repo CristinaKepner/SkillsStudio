@@ -1,6 +1,6 @@
 // Codex speaks Responses. The Lab's existing gateways speak Messages or Chat Completions.
 import http from 'node:http';
-import { readSse } from '../llm.mjs';
+import { readSse } from './llm.mjs';
 import { randomUUID } from 'node:crypto';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
@@ -182,5 +182,3 @@ export async function withCodexProvider(config, run, signal, director) {
   try { return await run({ token, url: `http://127.0.0.1:${server.address().port}/v1` }); }
   finally { stop.abort(); server.close(); server.closeAllConnections(); }
 }
-
-export { withCodexProvider as withMotionProvider };

@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { authorTurn, motionWorkspace } from './motion-codex.mjs';
-import { motionProvider } from './motion-provider.mjs';
+import { motionProvider } from '../codex-provider.mjs';
 import { probe } from './footage.mjs';
 
 const exec = promisify(execFile);
