@@ -1,22 +1,22 @@
 # Run Remotion shots
 
-Codex CLI writes each project's animation code on the machine running SkillsLab. A separate local process renders it with Remotion and a temporary browser profile. Install this developer runtime separately from the desktop app.
+The animation agent shares the [private Codex CLI](../codex/README.md) with the Lab Director. A separate local process renders each shot with Remotion and a temporary browser profile.
 
-## Install the author and renderer
+## Install the renderer
 
-Install Chrome, Edge or Chromium. From the repository root, install the pinned CLI and the renderer on the machine where you run SkillsLab:
+Install Chrome, Edge or Chromium. You also need FFmpeg and tar. Windows uses the system tar.exe. The pinned Windows renderer requires x64.
+
+The desktop app installs the CLI automatically on launch. Install the renderer on the target machine from the repository root:
 
 ```sh
-npm run motion:install
+npm ci --prefix runtime/remotion --include=optional --ignore-scripts
 ```
 
-Run the install on each target platform with Node matching the app architecture (x64 or arm64). The CLI supports Windows, macOS and Linux on both architectures. The pinned Remotion renderer only includes an x64 compositor for Windows. After installing the main app dependencies, use `npm run motion:check` to test the CLI against a local fixture.
+Set `SKILLSSTUDIO_MOTION_RUNTIME` to the absolute path of the installed `runtime/remotion` directory before launching the desktop app. This setting only locates the renderer. If needed, set `SKILLSSTUDIO_MOTION_BROWSER` to the browser executable.
 
-The default desktop builds still ship without this runtime. Packagers can stage the installed tree under `process.resourcesPath/runtime/remotion` outside `app.asar` before signing. To use an external runtime, set `SKILLSSTUDIO_MOTION_RUNTIME` to the absolute path of the installed `runtime/remotion` directory before launching SkillsLab. If the browser is not in a standard location, set `SKILLSSTUDIO_MOTION_BROWSER` to its executable path.
+For source development, `npm run motion:install` installs both the shared CLI and renderer. Run `npm run motion:check` after installing the main app dependencies to test the animation agent with a local fixture.
 
-The CLI lives under `runtime/remotion/author/node_modules`, separate from the app dependencies. SkillsLab does not search your global PATH for Codex. To use a separate installation, set `SKILLSSTUDIO_CODEX_BIN` to the absolute path of its native executable, not a shell wrapper. You also need FFmpeg and tar. Windows uses the system tar.exe.
-
-The planner checks for the local CLI, renderer dependencies and browser. Set `SKILLSSTUDIO_MOTION=0` to disable animation. Setting it to `1` overrides the planner check for development. It does not install missing dependencies.
+The planner checks whether the CLI is installed or downloadable and whether the renderer and browser are available. Set `SKILLSSTUDIO_MOTION=0` to disable animation. Setting it to `1` overrides the planner check for development. It does not install missing dependencies.
 
 ## Choose the model API
 
@@ -55,7 +55,7 @@ A fork starts a new workspace. Each accepted clip keeps its exact `source.tar` a
 
 Keep SkillsLab open and enable the local agent connection in **Settings → Models & accounts**. Use the following tools from your MCP client. The external agent writes the plan. The animation agent uses the API configuration above.
 
-1. Call `skillslab_overview`. Check `remotion.runtime`, `remotion.codexInstalled`, `remotion.rendererInstalled` and `remotion.authorConfigured`. For detection failures, read `remotion.codexError` or `remotion.rendererError`. These checks do not send a request to the provider.
+1. Call `skillslab_overview`. Check `remotion.runtime`, `remotion.codexInstalled`, `remotion.rendererInstalled` and `remotion.authorConfigured`. When `codexDownloadable` is true, the app handles CLI setup even if `codexInstalled` is still false. For detection failures, read `remotion.codexError` or `remotion.rendererError`. These checks do not send a request to the provider.
 2. Call `lab_create` with `{"brief":"Show the Moon orbiting Earth"}`. Use the returned project `id` below.
 3. Optionally call `skills_search` with `{"target":"remotion"}`. To use the bundled animation skill, call `lab_add_skill` with `{"id":"<id>","skill":"remotion-explainer"}`.
 4. Call `lab_write_plan` with the example below. This replaces the plan and clears existing clips. To change only one generated shot, use `lab_update_shot` with `{"id":"<id>","n":1,"fields":{"executor":"remotion"}}` instead.

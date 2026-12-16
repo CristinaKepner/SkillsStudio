@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { LabStore } from '../../src/main/lab/store.mjs';
 import { findTools } from '../../src/main/media/tools.mjs';
 import { renderRemotionShot } from '../../src/main/lab/remotion.mjs';
-import { motionProvider } from '../../src/main/lab/motion-provider.mjs';
+import { motionProvider } from '../../src/main/codex-provider.mjs';
 import { authorTurn, motionWorkspace } from '../../src/main/lab/motion-codex.mjs';
 
 const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'motion 网关 '));

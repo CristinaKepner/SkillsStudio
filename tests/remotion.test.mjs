@@ -82,10 +82,8 @@ test('without a local animation runtime the planner never routes a shot to Remot
   const shots = [{ n: 1, seconds: 4, what: '数据图', executor: 'remotion' }, { n: 2, seconds: 4, what: '街景', executor: 'video' }];
   const reply = { director: { title: 't', forbidVideoModel: false, acts: [], characters: [], settings: [] }, shots };
   let system = '';
-  const answer = { content: [{ type: 'text', text: JSON.stringify(reply) }], stop_reason: 'end_turn', usage: {} };
-  const api = { create: async (p) => { system = String(p.system); return answer; }, stream: (p) => { system = String(p.system); return { finalMessage: async () => answer, on() { return this; } }; } };
-  const client = { __provider: 'anthropic', __sslabBase: 'fake', messages: api, beta: { messages: api } };
-  const args = { client, model: 'm', project: { brief: 'x', duration: 8, ratio: '16:9', language: '中文', ingredients: [], ledger: [] }, catalog: { skills: [] }, resources: '/nowhere' };
+  const decide = async request => { system = request.system; return reply; };
+  const args = { decide, project: { brief: 'x', duration: 8, ratio: '16:9', language: '中文', ingredients: [], ledger: [] }, catalog: { skills: [] }, resources: '/nowhere' };
   const off = await planAll(args);
   assert.ok(!system.includes(MOTION_RULE));
   assert.deepEqual(off.shots.map((s) => s.executor), ['video', 'video']);

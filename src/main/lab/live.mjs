@@ -59,7 +59,7 @@ export function lastThought(t) {
  * {stage: 'live', kind, step, thinking, text, chars, ms, waitMs, stalled}.
  * Returns {onProgress, end()}.
  */
-export function watchCall(emit, { kind, step }) {
+export function watchCall(emit, { kind, step, plain = false }) {
   const t0 = Date.now();
   let last = t0;
   let think = '';
@@ -69,7 +69,7 @@ export function watchCall(emit, { kind, step }) {
   const snapshot = () => {
     const now = Date.now();
     const e = { stage: 'live', kind, step, ms: now - t0, waitMs: now - last, chars: think.length + out.length, thinking: lastThought(think.slice(-800)), stalled: now - last > STALL_MS };
-    if (kind === 'agent') e.text = partialString(out, 'reply') || '';
+    if (kind === 'agent') e.text = plain ? out : partialString(out, 'reply') || '';
     else if (kind === 'plan') Object.assign(e, planSoFar(out));
     return e;
   };

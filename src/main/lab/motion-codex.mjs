@@ -1,13 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { runtimeRoot } from './motion-runtime.mjs';
-import { resolveCodex, runCodex } from '../codex-cli.mjs';
-import { withMotionProvider } from './motion-proxy.mjs';
+import { ensureCodex } from '../codex-runtime.mjs';
+import { runCodex } from '../codex-cli.mjs';
+import { withCodexProvider } from '../codex-proxy.mjs';
 
 const authorTimeoutMs = 15 * 60 * 1000;
 const uuid = /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
-
-export const codexBinary = () => resolveCodex(path.join(runtimeRoot, 'author'));
 
 async function directory(parent, name) {
   const dir = path.join(parent, name);
@@ -43,13 +41,13 @@ async function installSkills(home, bundle) {
 
 export async function authorTurn(workspace, provider, bundle, prompt, signal) {
   signal?.throwIfAborted();
-  const bin = await codexBinary();
+  const bin = await ensureCodex(signal);
   const { home, session } = workspace;
   const previous = await fs.readFile(session, 'utf8').catch(e => { if (e.code !== 'ENOENT') throw e; });
   if (previous && !uuid.test(previous)) throw Error('无效的 Codex 动画会话 ID。');
   await installSkills(home, bundle);
   const selected = bundle?.names.map(name => `$${name}`).join(', ');
-  return withMotionProvider(provider, async ({ token, url }) => {
+  return withCodexProvider(provider, async ({ token, url }) => {
     const proc = runCodex(bin, {
       model: provider.model, url, previous,
       workspace, token, signal, timeout: authorTimeoutMs,

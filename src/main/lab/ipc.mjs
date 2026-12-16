@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseOverlay, overlayKey } from './overlay.mjs';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
-import { motionProvider } from './motion-provider.mjs';
-import { codexBinary } from './motion-codex.mjs';
+import { motionProvider } from '../codex-provider.mjs';
+import { codexStatus } from '../codex-runtime.mjs';
 import { localRenderer } from './motion-runtime.mjs';
 import { LabStore } from './store.mjs';
 import { planAll, replanStage, staleAfter, normalizeShots, setExecutor } from './plan.mjs';
@@ -16,6 +16,7 @@ import { buildFirstSegment, castFromFrames } from './build3d.mjs';
 import { stageStepLabel, isBuildTool, stagePointer, pointerLabel } from './stage-steps.mjs';
 import { matchTemplate, catalogLines, castPositions, importProblem, isFloorObject, fallbackSpots, settleMove } from './world3d.mjs';
 import { randomUUID } from 'node:crypto';
+import { createDirector } from './director-codex.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
 import { produce, estimate, route } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
@@ -42,6 +43,7 @@ const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题�
  */
 export function registerLab(svc) {
   const { handle, settings } = svc;
+  const decide = svc.decide || createDirector(settings, svc.net);
   let lab = null;
   let labWs = null;
   const store = () => {
@@ -137,7 +139,7 @@ export function registerLab(svc) {
     }, { kind: 'plan', step: steps[0] });
     try {
       const cat = catalog();
-      const args = { client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, resources: svc.resources, persona: persona().digest(cat), motion: await motionReady(), signal, onProgress: w.onProgress };
+      const args = { decide, project: materialize(p), catalog: cat, resources: svc.resources, persona: persona().digest(cat), motion: await motionReady(), signal, onProgress: w.onProgress };
       const next = !p.plan || !stage || stage === 'director' ? await planAll(args) : await replanStage({ ...args, stage, instruction });
       const fresh = s.get(id);
       // Characters cast from the asset library keep their identity, outfit, voice and reference.
@@ -185,14 +187,13 @@ export function registerLab(svc) {
   }
 
   async function motionStatus() {
-    let codexError;
-    try { await codexBinary(); } catch (err) { codexError = err.message; }
-    const codexInstalled = !codexError;
+    const { codexInstalled, codexDownloadable, codexError } = await codexStatus().catch(err =>
+      ({ codexInstalled: false, codexDownloadable: false, codexError: err.message }));
     let rendererError;
     try { localRenderer(); } catch (err) { rendererError = err.message; }
     const override = process.env.SKILLSSTUDIO_MOTION;
-    const runtime = override === '1' || (override !== '0' && codexInstalled && !rendererError);
-    return { runtime, codexInstalled, codexError, rendererInstalled: !rendererError, rendererError };
+    const runtime = override === '1' || (override !== '0' && (codexInstalled || codexDownloadable) && !rendererError);
+    return { runtime, codexInstalled, codexDownloadable, codexError, rendererInstalled: !rendererError, rendererError };
   }
   const motionReady = async () => (await motionStatus()).runtime;
 
@@ -1071,11 +1072,15 @@ export function registerLab(svc) {
       if (mem) trace(id, tr, 'memory', 'done', `用上 ${(mem.match(/^- /gm) || []).length + (/常用技能：/.test(mem) ? 1 : 0)} 条我的偏好`);
       trace(id, tr, 'think', 'running');
       const canSearch = settings.get('webSearch') !== false;
-      const w = watchCall((e) => ev(id, e), { kind: 'agent', step: 'think' });
+      const w = watchCall((e) => ev(id, e), { kind: 'agent', plain: !svc.decide, step: 'think' });
       let turn;
       const stage = svc.ensureDirectorX && createStageTools(svc.ensureDirectorX, id, { signal: ac.signal });
       let stageRow = null, stageShown = false;
       const stageOpts = {
+        mcp: svc.decide ? null : {
+          projectDir: s.dir(id), settings, net: svc.net, readSkill: svc.readSkill, previewShot: setShot,
+          onTool: name => { if (name !== 'stage') trace(id, tr, 'mcp:' + name, 'done', name); },
+        },
         stage,
         onModelCall: () => {
           const current = s.get(id);
@@ -1106,7 +1111,7 @@ export function registerLab(svc) {
       };
       let research = null;
       try {
-        try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, canSearch, signal: ac.signal, onProgress: w.onProgress, ...stageOpts }); } finally { w.end(); }
+        try { turn = await agentTurn({ decide, project: materialize(p), catalog: cat, message: said, persona: mem, canSearch, signal: ac.signal, onProgress: w.onProgress, ...stageOpts }); } finally { w.end(); }
         // The director asked to look something up: search, then let it answer with what came back.
         if (turn.search?.length) {
           trace(id, tr, 'think', 'done', `要查：${turn.search.join('；')}`.slice(0, 80));
@@ -1142,8 +1147,8 @@ export function registerLab(svc) {
           s.save(fresh);
           p = fresh;
           trace(id, tr, 'answer', 'running');
-          const w2 = watchCall((e) => ev(id, e), { kind: 'agent', step: 'answer' });
-          try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, research, signal: ac.signal, onProgress: w2.onProgress, ...stageOpts }); } finally { w2.end(); }
+          const w2 = watchCall((e) => ev(id, e), { kind: 'agent', plain: !svc.decide, step: 'answer' });
+          try { turn = await agentTurn({ decide, project: materialize(p), catalog: cat, message: said, persona: mem, research, signal: ac.signal, onProgress: w2.onProgress, ...stageOpts }); } finally { w2.end(); }
           trace(id, tr, 'answer', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : ''].filter(Boolean).join(' · ') || '回答了');
         }
       } finally {
@@ -1158,18 +1163,11 @@ export function registerLab(svc) {
       const learned = p.ledger.filter((l) => ledgerBefore.get(l.id) !== `${l.state}|${l.text}`).map((l) => ({ text: l.text, state: l.state }));
       for (const l of learned) if (l.state === '生效') learn('ledger', { text: l.text, project: root });
       const done = [];
-      // No plan yet: plan first, so the agent's shot edits have shots to land on. A director
-      // re-plan redoes every station, so other re-plans in the same turn are dropped.
+      // Apply brief and recipe changes before the first plan. A director re-plan covers every station.
       let replans = turn.edits.filter((e) => e.type === 'replan');
-      const needsInitialPlan = !p.plan && (!turn.usedStage || turn.edits.some(e => e.type === 'replan' || e.type === 'set_shot') || turn.proposals.length > 0);
+      const needsInitialPlan = !p.plan && ((!stageOpts.mcp && !turn.usedStage) || turn.edits.some(e => e.type === 'replan' || e.type === 'set_shot') || turn.proposals.length > 0);
       if (replans.some((r) => r.stage === 'director') || needsInitialPlan) replans = [{ type: 'replan', stage: 'director', instruction: (replans.find((r) => r.stage === 'director') || {}).instruction || '' }];
       const hadPlan = !!p.plan;
-      if (needsInitialPlan && p.brief) {
-        s.save(p);
-        p = await plan(id, 'director', replans[0].instruction, tr, ac.signal);
-        done.push('做好了完整规划');
-        replans = [];
-      }
       for (const e of turn.edits) {
         if (!hadPlan && (e.type === 'set_shot' || e.type === 'remove_shot')) continue; // it never saw these shots
         let fields = {};
@@ -1180,6 +1178,11 @@ export function registerLab(svc) {
         else if (e.type === 'add_skill') { try { addIngredient(p, fields); done.push(`加入技能 ${fields.id}`); } catch {} }
       }
       s.save(p);
+      if (needsInitialPlan && p.brief) {
+        p = await plan(id, 'director', replans[0].instruction, tr, ac.signal);
+        done.push('做好了完整规划');
+        replans = [];
+      }
       for (const r of replans) {
         p = await plan(id, PLAN_STAGES.includes(r.stage) ? r.stage : 'director', r.instruction, tr, ac.signal);
         done.push(`重做了${{ director: '导演规划', shots: '镜头规划', camera: '运镜', lighting: '光效', sound: '声音' }[r.stage] || '规划'}`);

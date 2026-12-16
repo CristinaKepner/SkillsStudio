@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
 import { parseEnv } from 'node:util';
-import { PROVIDERS } from '../llm.mjs';
+import { PROVIDERS } from './llm.mjs';
 
-const repoEnv = new URL('../../../.env', import.meta.url);
+const repoEnv = new URL('../../.env', import.meta.url);
 
 function fromEnv(env) {
   if (env.OPENAI_API_KEY || env.OPENAI_BASE_URL || env.OPENAI_MODEL) {
@@ -20,9 +20,7 @@ export async function motionProvider(settings, env = process.env, file = repoEnv
   const apiKey = !override && settings?.apiKey?.();
   let config;
   if (apiKey) {
-    const provider = settings.get('provider');
-    config = { provider, apiKey, model: settings.get('model'), authMode: settings.get('authMode'),
-      baseURL: settings.get('baseURL') || (provider === 'gateway' ? settings.get('mediaBaseURL') : '') };
+    config = appConfig(settings, apiKey);
   } else {
     const text = await fs.readFile(override || file, 'utf8').catch(e => {
       if (override || e.code !== 'ENOENT') throw e;
@@ -31,13 +29,30 @@ export async function motionProvider(settings, env = process.env, file = repoEnv
     const local = parseEnv(text);
     config = fromEnv(override || Object.keys(local).some(k => /^(ANTHROPIC|OPENAI)_/.test(k)) ? local : env);
   }
+  return providerConfig(config);
+}
+
+function appConfig(settings, apiKey) {
+  const provider = settings.get('provider') || 'anthropic';
+  return { provider, apiKey, model: settings.get('model'), authMode: settings.get('authMode'),
+    baseURL: settings.get('baseURL') || (provider === 'gateway' ? settings.get('mediaBaseURL') : '') };
+}
+
+// Director conversations use the selected account, never a private animation override.
+export function directorProvider(settings) {
+  const apiKey = settings.apiKey();
+  if (!apiKey) throw Error('请在模型与账户设置导演使用的 API Key。');
+  return providerConfig(appConfig(settings, apiKey), '导演');
+}
+
+function providerConfig(config, purpose = '动画') {
   const { provider, authMode } = config;
   if (!config.apiKey || !Object.hasOwn(PROVIDERS, provider)) throw Error('请在模型与账户设置 API Key，或配置独立的动画 API。');
-  if (config.baseURL && !config.model) throw Error('请指定动画网关使用的模型。');
+  if (config.baseURL && !config.model) throw Error(`请指定${purpose}网关使用的模型。`);
   let url;
   try { url = new URL(config.baseURL || PROVIDERS[provider].base || (provider === 'anthropic' ? 'https://api.anthropic.com' : '')); }
-  catch { throw Error('动画 API 地址无效。'); }
-  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) throw Error('动画 API 只接受 HTTP(S) 地址及路径。');
+  catch { throw Error(`${purpose} API 地址无效。`); }
+  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) throw Error(`${purpose} API 只接受 HTTP(S) 地址及路径。`);
   const baseURL = url.href.replace(/\/+$/, '');
   const model = config.model || PROVIDERS[provider].model;
   const protocol = config.protocol || (provider === 'anthropic' ? 'messages' : provider === 'openai' && url.hostname === 'api.openai.com' ? 'responses' : 'chat');
