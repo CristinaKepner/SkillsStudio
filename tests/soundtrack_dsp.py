@@ -27,6 +27,17 @@ class SoundtrackTest(unittest.TestCase):
             wavfile.write(path, RATE, x)
         self.lib = Library(self.root)
 
+    def test_ui_and_transition_queries_find_grouped_one_shots(self):
+        for name in ('whooshes/swipe-fast', 'clicks/menu-select', 'risers/drop-short'):
+            path = self.root / 'sfx' / 'editin' / (name + '.wav')
+            path.parent.mkdir(parents=True)
+            path.write_bytes(self.lib.sfx['camera/shutter'].read_bytes())
+        lib = Library(self.root)
+        for term in ('transition', '转场'):
+            self.assertEqual({s['id'] for s in lib.search_sfx(term)},
+                             {'editin/whooshes/swipe-fast', 'editin/risers/drop-short'})
+        self.assertEqual([(s['category'], s['peak_offset_ms']) for s in lib.search_sfx('ui')], [('clicks', 780)])
+
     def test_peak_placement_crops_preroll_and_preserves_the_tail_clock(self):
         self.assertEqual(next(self.lib.search_sfx('camera'))['peak_offset_ms'], 780)
         score = {'tracks': [{'id': 'fx', 'clips': [{'sfx': 'camera/shutter', 'peak_sec': 0.2}]}]}

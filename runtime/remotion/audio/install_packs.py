@@ -15,6 +15,7 @@ from zipfile import ZipFile
 from pedalboard.io import AudioFile
 
 PACKS = {
+    'editin': ('editin-labs/free-sound-effects-for-video/zip/c44b4dd66517521f74b8b5ebb508db2a459239f4', 'fdc1b7d5f154bea819e9c2d18a9adfb16f6a0b89d9c31d90b477bb58471dd956'),
     'interface': ('Calinou/kenney-interface-sounds/zip/4596a49eaf5a533948d49a47467f606bcdea70ff', '455fef659eac83c1acc90ec186a04f36fa3235066c8d15745f797801b34b94cc'),
     'kenney': ('ismetcabbar9-oss/kenney-audio-assets/zip/b7729283e47d38f203d85560cfda5b2c1fd6fc7e', 'e4325a91bc671e925ae975765f6dcf9ec5c22d5f03def5a1f8ad43052e64c161'),
     'foley': ('constructive-io/media-engine-library-foley/zip/34efd0022ff71510c8c8462722c5673a1f3d8aa3', 'b90ae0d56b346f7ae10b14c3b1bb7accba7d6555a248498d51a3fe576efb16dd'),
@@ -64,6 +65,13 @@ def install_pack(name):
                 assert Path(file).name == file
                 (stage / file).write_bytes(archive.read(file))
                 continue
+            if name == 'editin':
+                match = re.fullmatch(r'[^/]+/sounds/([a-z-]+)/([a-z0-9-]+\.wav)', file)
+                if match:
+                    wav = stage.joinpath(*match.groups())
+                    wav.parent.mkdir(exist_ok=True)
+                    wav.write_bytes(archive.read(file))
+                continue
             if not file.endswith(('.ogg', '.flac', '.wav')) or 'Jingle sounds' in file:
                 continue
             label = re.sub(r'[^a-z0-9]+', '-', re.sub(r'([a-z])([A-Z])', r'\1-\2', Path(file).stem).lower())
@@ -72,8 +80,11 @@ def install_pack(name):
             with AudioFile(io.BytesIO(archive.read(file))) as src:
                 with AudioFile(str(stage / (label + '.wav')), 'w', src.samplerate, src.num_channels) as dst:
                     dst.write(src.read(src.frames))
+        count = len(list(stage.rglob('*.wav')))
+        if not count or (name == 'editin' and count != 57):
+            raise ValueError(f'Unexpected WAV count for {name}: {count}')
         stage.rename(target)
-        print(name, len(list(target.glob('*.wav'))), flush=True)
+        print(name, count, flush=True)
 
 
 def fetch_blob(blob):

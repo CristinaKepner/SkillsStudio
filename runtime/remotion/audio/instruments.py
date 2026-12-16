@@ -52,8 +52,10 @@ class Library:
 
     def search_sfx(self, query=''):
         synonyms = {'keyboard': 'typing', 'mouse': 'click', 'paper': 'page-turn card', 'camera': 'shutter',
-                    'swipe': 'whoosh', 'wood': 'knock', 'hit': 'impact', 'ocean': 'sea'}
-        terms = set(re.findall(r'\w+', query.lower()))
+                    'swipe': 'whoosh', 'wood': 'knock', 'hit': 'impact', 'ocean': 'sea',
+                    'transition': 'whoosh swipe riser impact glitch', 'ui': 'interface click notification menu beep pop'}
+        aliases = {'转场': 'transition', '界面': 'ui', '点击': 'click', '滑动': 'swipe', '通知': 'notification'}
+        terms = {aliases.get(term, term) for term in re.findall(r'\w+', query.lower())}
         for term in list(terms):
             terms.update(synonyms.get(term, '').split())
         for name, file in self.sfx.items():
@@ -61,7 +63,8 @@ class Library:
                 continue
             audio = read_sample(file)
             freq, power = spectral(audio)
-            yield {'id': name, 'category': re.sub(r'[-_]?\d+$', '', name.split('/')[-1]),
+            category = file.parent.name if name.startswith('editin/') else re.sub(r'[-_]?\d+$', '', file.stem)
+            yield {'id': name, 'category': category,
                    'duration_ms': round(len(audio) / 48, 2), 'peak_offset_ms': round(peak_index(audio) / 48, 3),
                    'brightness': round(float(power[freq > 3000].sum()), 3)}
 
