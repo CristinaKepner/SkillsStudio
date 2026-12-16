@@ -6,6 +6,8 @@
 // requests and mid-course changes are the norm; misunderstanding (the agent drifted from what was
 // said) and goal drift (the user changed their mind after seeing something) are different, and
 // generation is expensive, so align before spending.
+import { directorTools } from './director-tools.mjs';
+import { directorChat } from './director-codex.mjs';
 import { createStageTurn, STAGE_GUIDE } from './stage-agent.mjs';
 import { STAGE_AGENT_SCHEMA, AGENT_SCHEMA } from './schema.mjs';
 import { estimate, totalSeconds } from './produce.mjs';
@@ -51,13 +53,23 @@ ${own}${threeDigest(p)}配方：${(p.ingredients || []).map((i) => `[${i.id}] ${
 素材：参考图 ${Object.keys(p.assets.characters || {}).length + Object.keys(p.assets.settings || {}).length}，关键帧 ${Object.keys(p.assets.keyframes).length}，视频 ${Object.values(p.assets.clips).filter((c) => c.file).length}，BGM ${p.assets.bgm?.file ? '有' : '无'}，成片 ${p.assets.final?.file ? '有' : '无'}`;
 }
 
-export async function agentTurn({ decide, project, catalog, message, persona = '', research = null, canSearch = false, signal, onProgress, stage, onStage, confirmStageImages, onModelCall }) {
+export async function agentTurn({ decide, mcp, project, catalog, message, persona = '', research = null, canSearch = false, signal, onProgress, stage, onStage, confirmStageImages, onModelCall }) {
   const history = (project.chat || []).slice(-12).map((m) => `${m.role === 'user' ? '用户' : 'Agent'}：${m.text}${m.choice ? `（选了：${m.choice}）` : ''}`).join('\n');
   const found = research?.length ? `## 刚联网搜到的（回复里用到就写出处，例如「据 xx」；不要编造搜索结果里没有的内容）\n${research.map((r) => `### 搜索：${r.query}\n${r.error ? `（搜索失败：${r.error}）` : `${r.summary}\n来源：${r.sources.map((s, i) => `[${i + 1}] ${s.title} ${s.url}`).join('；') || '无'}`}`).join('\n\n')}\n\n` : '';
   const searchRule = research ? '本轮已经搜过，search 留空。' : canSearch ? '需求里点名了具体的产品、公司、品牌、人物、作品或风格，而项目里还没有它的资料时，先在 search 里写 1–3 个具体的搜索词查清楚（这一轮不要做别的改动和提议，等结果回来再规划）；需要事实、真实参考片、行业趋势或最新信息时也一样。不需要就留空。' : '这次不能联网，search 留空；需要外部信息时直接告诉用户。';
   const user = `## 项目现状\n${digest(project)}\n\n${found}${persona ? `## 我的导演（跨实验记忆）\n${persona}\n\n` : ''}## 可引用的库技能\n${skillMenu(catalog, `${project.brief} ${message}`, 4)}\n\n## 最近对话\n${history || '（无）'}\n\n## 用户这一轮\n${message}\n\n## set_shot.overlay 数据格式\n${JSON.stringify(OVERLAY_SCHEMA)}\n\n（${searchRule}）`;
   const schema = stage ? STAGE_AGENT_SCHEMA : AGENT_SCHEMA;
   const system = stage ? SYSTEM + '\n' + STAGE_GUIDE : SYSTEM;
+  if (mcp) {
+    const { tools, turn } = directorTools({ ...mcp, project, catalog, digest, signal, stage, onStage,
+      confirmStageImages, canSearch: canSearch && !research });
+    const instructions = system + `\n通过 SkillsLab MCP 工具执行操作。最终只用自然语言回答用户，不要输出 JSON 或模拟工具调用。
+edits 中的 set_shot、set_brief、add_skill、remove_shot、replan 分别使用 lab_update_shot、lab_set_brief、lab_add_skill、lab_remove_shot、lab_replan。
+新项目用户要求创作时用 lab_replan(stage=director) 制定初始规划。纯咨询直接回答。修改在本轮结束时应用，lab_open 读取本轮开始时的状态。
+提问用 ask，需求用 ledger，生成提议用 proposals。工具失败时根据错误修正参数。不要重复提交成功的操作。搜索后立即结束本轮等待结果。完成 3D 工作后直接回复。`;
+    const result = await directorChat({ ...mcp, tools, system: instructions, prompt: user, signal, onProgress, onModelCall });
+    return { ...turn, ...result };
+  }
   const messages = [{ role: 'user', content: user }];
   const runStage = stage && createStageTurn(stage);
   let out, calls = 0, usedStage = false, shareImages;

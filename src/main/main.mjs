@@ -102,7 +102,7 @@ async function syncBridge(restart = false) {
   const toolList = agentTools({
     call: async (name, ...args) => { if (!labApi[name]) throw new Error(`no ${name}`); return labApi[name](...args); },
     catalog: () => libraryCatalog(JSON.parse(fs.readFileSync(path.join(RESOURCES, 'catalog.json'), 'utf8')), RESOURCES, store.skillsRoot()),
-    readSkill: (rel) => { const p = libPath(rel); if (!p) throw new Error('bad path'); return fs.readFileSync(p, 'utf8'); },
+    readSkill: readAgentSkill,
     confirm: confirmAgent,
     abs: (rel) => path.resolve(settings.get('workspace'), rel),
     ffmpeg: () => tools().ffmpeg,
@@ -1027,6 +1027,12 @@ function defaults() {
 }
 
 // Library paths: "pack/skill" inside the bundled resources, or "mine:<name>" in My skills.
+function readAgentSkill(rel) {
+  const file = libPath(rel);
+  if (!file) throw new Error('bad path');
+  return fs.readFileSync(file, 'utf8');
+}
+
 function libPath(rel) {
   rel = String(rel || '');
   if (rel.startsWith('mine:')) return within(store.skillsRoot(), path.join(store.skillsRoot(), rel.slice(5)));
@@ -1107,7 +1113,7 @@ app.whenReady().then(() => {
   ensureDirectorX = createDirectorXRuntime(settings, { window: () => win, onReturn: projectId => emit({type:'directorx:returned', projectId}), onShow: projectId => emit({type:'directorx:show', projectId}), onSelection: (projectId, selection) => emit({type:'directorx:selection', projectId, selection}) });
   handle('lab:openDirectorX', async id => { await ensureDirectorX(id, {focus:true}); return {open:true}; });
   lab = registerLab({
-    ensureDirectorX, previewFile, readLongform,
+    ensureDirectorX, previewFile, readLongform, readSkill: readAgentSkill,
     handle: (name, fn) => { labApi[name] = fn; handle(name, fn); }, settings, net, emit, client, tools, dialog, shell, resources: RESOURCES, version: app.getVersion(),
     win: () => win,
     candStore: () => store,

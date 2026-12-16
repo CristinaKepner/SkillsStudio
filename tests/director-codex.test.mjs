@@ -45,7 +45,7 @@ test('real Codex drives Lab chat, initial plan and replan without dispatching pa
   const plan = sample(PLAN_SCHEMA);
   plan.director.title = 'Moon';
   plan.shots = [{ ...sample(PLAN_SCHEMA.properties.shots.items), what: 'Moonrise', camera: 'wide' }];
-  const decisions = [{ ...answer, proposals: [{ what: 'clips', label: '生成', shots: [1] }] }, plan,
+  const decisions = [plan,
     { ...plan, shots: [{ ...plan.shots[0], camera: 'close' }] }];
   const handlers = new Map(), calls = [];
   registerLab({
@@ -55,28 +55,37 @@ test('real Codex drives Lab chat, initial plan and replan without dispatching pa
     client: () => assert.fail('Director called the legacy SDK'),
     net: { async fetch(url, init) {
       calls.push({ url, ...init, body: JSON.parse(init.body) });
+      if (calls.length === 1) return Response.json({ choices: [{ message: { tool_calls: [
+        { id: 'call_1', type: 'function', function: { name: 'proposals', arguments: JSON.stringify({ what: 'clips', label: '生成', shots: [1] }) } },
+      ] } }] });
+      if (calls.length === 2) return Response.json({ choices: [{ message: { content: answer.reply } }] });
       return chat(decisions.shift());
     } },
   });
   const created = handlers.get('lab:create')({ brief: 'Moonrise' });
   const result = await handlers.get('lab:chat')(created.id, { text: 'Plan a moonrise' });
   assert.equal(result.chat.at(-1).text, answer.reply);
+  assert.equal(calls[1].body.messages.at(-1).role, 'tool');
+  assert.match(calls[1].body.messages.at(-1).content, /已记录/);
   assert.equal(result.chat.at(-1).proposals[0].what, 'clips');
   assert.deepEqual(result.assets.clips, {});
   assert.equal(result.plan.shots[0].camera, 'wide');
   const revised = await handlers.get('lab:plan')(created.id, { stage: 'camera', instruction: 'go closer' });
   assert.equal(revised.plan.shots[0].camera, 'close');
-  assert.equal(revised.usage.llmCalls, 3);
-  assert.equal(calls.length, 3);
+  assert.equal(revised.usage.llmCalls, 4);
+  assert.equal(calls.length, 4);
   for (const { url, headers, body } of calls) {
     assert.equal(url, 'http://localhost/v1/chat/completions');
     assert.equal(headers.authorization, 'Bearer app-test-secret');
     assert.equal(body.model, 'director-model');
-    assert.equal(body.tools, undefined);
+    if (body.tools) {
+      assert.ok(body.tools.some(t => t.function.name === 'proposals'));
+      assert.ok(!body.tools.some(t => ['lab_generate', 'shell_command', 'apply_patch'].includes(t.function.name)));
+    }
     assert.doesNotMatch(JSON.stringify(body), /app-test-secret|SKILLSLAB_TURN_TOKEN/);
   }
   assert.match(calls[0].body.messages.at(-1).content, /Plan a moonrise/);
-  assert.match(calls[2].body.messages.at(-1).content, /go closer/);
+  assert.match(calls[3].body.messages.at(-1).content, /go closer/);
 });
 
 test('real Codex sees only approved 3D frames and receives the stage receipt on the next step', { skip }, async () => {
