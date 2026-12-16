@@ -1,0 +1,165 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { codexArgs } from '../src/main/codex-cli.mjs';
+import { createDirector } from '../src/main/lab/director-codex.mjs';
+import { directorProvider } from '../src/main/lab/motion-provider.mjs';
+import { codexBinary } from '../src/main/lab/motion-codex.mjs';
+import { agentTurn } from '../src/main/lab/agent.mjs';
+import { registerLab } from '../src/main/lab/ipc.mjs';
+import { AGENT_SCHEMA, PLAN_SCHEMA } from '../src/main/lab/schema.mjs';
+
+const settings = values => ({ apiKey: () => 'app-test-secret', get: key => ({ model: 'director-model', ...values })[key] });
+const answer = { reply: '确认后再生成', ask: null, ledger: [], edits: [], proposals: [], search: [] };
+const request = { system: 'Director', messages: [{ role: 'user', content: 'Greeting' }], schema: AGENT_SCHEMA };
+const chat = value => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] });
+const skip = await codexBinary().then(() => false, err => {
+  if (process.env.npm_lifecycle_event === 'director:check') throw err;
+  return 'Run npm run codex:install for native CLI integration tests';
+});
+
+test('Director uses the app account and ephemeral read-only execution', () => {
+  const provider = directorProvider(settings({ provider: 'gateway', mediaBaseURL: 'http://localhost/v1' }));
+  assert.equal(provider.endpoint, 'http://localhost/v1/chat/completions');
+  assert.equal(provider.headers.authorization, 'Bearer app-test-secret');
+  assert.throws(() => directorProvider({ apiKey: () => '' }), /API Key/);
+  const args = codexArgs({ outputSchema: '/test dir/decision.json', previous: 'motion-thread', model: provider.model });
+  assert.equal(args[args.indexOf('--sandbox') + 1], 'read-only');
+  assert.equal(args[args.indexOf('--output-schema') + 1], '/test dir/decision.json');
+  assert.ok(args.includes('--ephemeral') && args.includes('shell_tool') && !args.includes('resume'));
+});
+
+// Populate every required field in the actual production schema.
+function sample(schema) {
+  if (schema.anyOf) return sample(schema.anyOf[0]);
+  if (schema.enum) return schema.enum[0];
+  if (schema.type === 'object') return Object.fromEntries(Object.entries(schema.properties).map(([k, s]) => [k, sample(s)]));
+  return { string: '', integer: 1, number: 5, boolean: false, array: [], null: null }[schema.type];
+}
+
+test('real Codex drives Lab chat, initial plan and replan without dispatching paid work', { skip }, async t => {
+  const workspace = await fs.mkdtemp(path.join(os.tmpdir(), '导演 test '));
+  t.after(() => fs.rm(workspace, { recursive: true, force: true }));
+  const plan = sample(PLAN_SCHEMA);
+  plan.director.title = 'Moon';
+  plan.shots = [{ ...sample(PLAN_SCHEMA.properties.shots.items), what: 'Moonrise', camera: 'wide' }];
+  const decisions = [{ ...answer, proposals: [{ what: 'clips', label: '生成', shots: [1] }] }, plan,
+    { ...plan, shots: [{ ...plan.shots[0], camera: 'close' }] }];
+  const handlers = new Map(), calls = [];
+  registerLab({
+    handle: (name, fn) => handlers.set(name, fn), emit() {},
+    settings: settings({ workspace, provider: 'gateway', mediaBaseURL: 'http://localhost/v1', webSearch: false }),
+    resources: fileURLToPath(new URL('../resources', import.meta.url)),
+    client: () => assert.fail('Director called the legacy SDK'),
+    net: { async fetch(url, init) {
+      calls.push({ url, ...init, body: JSON.parse(init.body) });
+      return chat(decisions.shift());
+    } },
+  });
+  const created = handlers.get('lab:create')({ brief: 'Moonrise' });
+  const result = await handlers.get('lab:chat')(created.id, { text: 'Plan a moonrise' });
+  assert.equal(result.chat.at(-1).text, answer.reply);
+  assert.equal(result.chat.at(-1).proposals[0].what, 'clips');
+  assert.deepEqual(result.assets.clips, {});
+  assert.equal(result.plan.shots[0].camera, 'wide');
+  const revised = await handlers.get('lab:plan')(created.id, { stage: 'camera', instruction: 'go closer' });
+  assert.equal(revised.plan.shots[0].camera, 'close');
+  assert.equal(revised.usage.llmCalls, 3);
+  assert.equal(calls.length, 3);
+  for (const { url, headers, body } of calls) {
+    assert.equal(url, 'http://localhost/v1/chat/completions');
+    assert.equal(headers.authorization, 'Bearer app-test-secret');
+    assert.equal(body.model, 'director-model');
+    assert.equal(body.tools, undefined);
+    assert.doesNotMatch(JSON.stringify(body), /app-test-secret|SKILLSLAB_TURN_TOKEN/);
+  }
+  assert.match(calls[0].body.messages.at(-1).content, /Plan a moonrise/);
+  assert.match(calls[2].body.messages.at(-1).content, /go closer/);
+});
+
+test('real Codex sees only approved 3D frames and receives the stage receipt on the next step', { skip }, async () => {
+  const stage = {
+    listTools: async () => [{ name: 'previs_list', inputSchema: { type: 'object' } }],
+    callTool: async () => ({ content: [{ type: 'image', mimeType: 'image/png', data: 'example-frame' }], structuredContent: { revision: 19 } }),
+  };
+  const project = { brief: 'Look', assets: { keyframes: {}, clips: {} } };
+  for (const allowed of [false, true]) {
+    const calls = [];
+    const decide = createDirector(settings({ provider: 'anthropic' }), { async fetch(url, init) {
+      calls.push(JSON.parse(init.body));
+      const action = { action: 'call', name: 'previs_list', args: '{}', offset: 0 };
+      return Response.json({ content: [{ type: 'text', text: JSON.stringify({ ...answer, stage: calls.length === 1 ? action : null }) }] });
+    } });
+    const turn = await agentTurn({ decide, project, catalog: { skills: [] }, message: 'Inspect', stage, confirmStageImages: async () => allowed });
+    assert.equal(turn.calls, 2);
+    assert.equal(turn.usedStage, true);
+    const observation = calls[1].messages.at(-1).content;
+    assert.match(JSON.stringify(observation), /revision/);
+    if (allowed) assert.equal(observation[1].source.data, 'example-frame');
+    else assert.doesNotMatch(JSON.stringify(calls), /example-frame/);
+  }
+});
+
+test('real Codex rejects malformed decisions and aborts outstanding provider requests', { skip }, async () => {
+  const app = settings({ provider: 'gateway', mediaBaseURL: 'http://localhost/v1' });
+  const malformed = createDirector(app, { fetch: async () => chat({ edits: [{ type: 'remove_shot' }] }) });
+  await assert.rejects(malformed(request), /数据格式/);
+  const controller = new AbortController();
+  let upstream;
+  const cancel = createDirector(app, { fetch: async (_, init) => {
+    upstream = init.signal;
+    controller.abort();
+    upstream.throwIfAborted();
+  } });
+  await assert.rejects(cancel({ ...request, signal: controller.signal }), { name: 'AbortError' });
+  assert.ok(upstream.aborted);
+});
+
+test('native Responses preserves the CLI schema and streams visible answer text exactly once', { skip }, async () => {
+  const progress = [];
+  const json = JSON.stringify(answer);
+  let sent;
+  const decide = createDirector(settings({ provider: 'openai' }), { fetch: async (_, init) => {
+    sent = JSON.parse(init.body);
+    const events = [
+      { type: 'response.created', response: { id: 'resp_fixture' } },
+      { type: 'response.output_text.delta', delta: json.slice(0, 6) },
+      { type: 'response.output_text.delta', delta: json.slice(6) },
+      { type: 'response.output_item.done', item: { id: 'msg_fixture', type: 'message', role: 'assistant', content: [{ type: 'output_text', text: json }] } },
+      { type: 'response.completed', response: { id: 'resp_fixture', status: 'completed' } },
+    ];
+    return new Response(events.map(e => `data: ${JSON.stringify(e)}\n\n`).join(''), { headers: { 'content-type': 'text/event-stream' } });
+  } });
+  assert.deepEqual(await decide({ ...request, onProgress: e => progress.push(e.delta) }), answer);
+  assert.equal(sent.text.format.type, 'json_schema');
+  assert.deepEqual(sent.text.format.schema, AGENT_SCHEMA);
+  assert.equal(sent.instructions, request.system);
+  assert.deepEqual(sent.tools, []);
+  assert.equal(sent.tool_choice, 'none');
+  assert.deepEqual(progress, [json.slice(0, 6), json.slice(6)]);
+});
+
+test('Director streams Messages and Chat Completions, rejecting truncated decisions', { skip }, async () => {
+  const text = JSON.stringify(answer);
+  for (const provider of ['gateway', 'anthropic']) {
+    const progress = [];
+    let truncated = false;
+    const decide = createDirector(settings({ provider, baseURL: 'http://localhost/v1' }), { fetch: async () => {
+      const events = provider === 'gateway' ? [
+        { choices: [{ delta: { content: text } }] },
+        { choices: [{ finish_reason: truncated ? 'length' : 'stop' }] },
+      ] : [
+        { type: 'content_block_delta', delta: { type: 'text_delta', text } },
+        { type: 'message_delta', delta: { stop_reason: truncated ? 'max_tokens' : 'end_turn' } },
+      ];
+      return new Response(events.map(e => `data: ${JSON.stringify(e)}\n\n`).join(''), { headers: { 'content-type': 'text/event-stream' } });
+    } });
+    assert.deepEqual(await decide({ ...request, onProgress: e => progress.push(e.delta) }), answer);
+    assert.deepEqual(progress, [text]);
+    truncated = true;
+    await assert.rejects(decide(request), /HTTP 422/);
+  }
+});
