@@ -1,0 +1,88 @@
+"""Local audio job. All paths except IDs come from the host, never the authored score."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from analysis import analyze_reference_audio, analyze_video_cues, decode, diagnose_audio, ffmpeg, mux_preview
+from instruments import Library
+from mix import render_score
+
+
+def save(file, data):
+    file.write_text(json.dumps(data, ensure_ascii=False, allow_nan=False), encoding='utf8')
+
+
+def reference(job):
+    data = analyze_reference_audio(decode(job.ffmpeg, job.reference))
+    if job.demucs:
+        wav = job.directory / 'reference.wav'
+        ffmpeg(job.ffmpeg, '-i', job.reference, '-vn', '-t', 300, '-ar', 44100, '-ac', 2, wav)
+        subprocess.run([job.demucs, '-n', 'htdemucs', '-o', job.directory, wav],
+                       check=True, timeout=600, stdout=subprocess.DEVNULL)
+        stems = job.directory / 'htdemucs' / 'reference'
+        data['stems'] = {name: analyze_reference_audio(decode(job.ffmpeg, stems / (name + '.wav')))
+                         for name in ['vocals', 'bass', 'drums', 'other']}
+    return data
+
+
+def prepare(job, lib):
+    d = job.directory
+    cues = analyze_video_cues(job.ffmpeg, job.target, d, job.ocr)
+    save(d / 'cues.json', cues)
+    if job.reference:
+        try:
+            ref = reference(job)
+        except subprocess.CalledProcessError as e:
+            ref = {'error': f'Reference analysis failed, {e.cmd[0]} exited {e.returncode}'}
+        save(d / 'reference.json', ref)
+    catalog = {**lib.list_instruments(), 'sfx': list(lib.search_sfx())}
+    save(d / 'library.json', catalog)
+
+
+def render(job, lib):
+    d = job.directory
+    score = json.loads((d / 'score.json').read_text(encoding='utf-8-sig'))
+    cues = json.loads((d / 'cues.json').read_text(encoding='utf8'))
+    for file in d.glob('generated-*.wav'):
+        lib.sfx[file.stem] = file
+    # Only a missing stream is silence. A corrupt dialogue track must fail the job.
+    probe = subprocess.run([job.ffmpeg, '-nostdin', '-hide_banner', '-i', job.target], stderr=subprocess.PIPE)
+    original = decode(job.ffmpeg, job.target) if b'Audio:' in probe.stderr else None
+    mix = render_score(score, lib, original, cues['duration'], d / 'mix.wav')
+    report = diagnose_audio(mix, cues['cuts_ms'])
+    ceiling = score.get('master', {}).get('true_peak_db', -1)
+    gain_db = 0
+    for _ in range(3):
+        mux_preview(job.ffmpeg, job.target, d / 'mix.wav', d / 'film.mp4', gain_db)
+        encoded = diagnose_audio(decode(job.ffmpeg, d / 'film.mp4'), cues['cuts_ms'])
+        if encoded['true_peak_db'] <= ceiling:
+            break
+        gain_db -= encoded['true_peak_db'] - ceiling + 0.2
+    report['encoded'] = encoded
+    # Preview and delivery must use the exact same AAC packets, including encoder delay.
+    ffmpeg(job.ffmpeg, '-i', d / 'proxy.mp4', '-i', d / 'film.mp4', '-map', '0:v:0', '-map', '1:a:0',
+           '-c', 'copy', '-movflags', '+faststart', d / 'preview.mp4')
+    save(d / 'report.json', report)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('action', choices=['prepare', 'render'])
+    parser.add_argument('directory', type=Path)
+    parser.add_argument('target', type=Path)
+    parser.add_argument('--ffmpeg', default='ffmpeg')
+    parser.add_argument('--reference', type=Path)
+    parser.add_argument('--demucs')
+    parser.add_argument('--ocr')
+    parser.add_argument('--library', type=Path, default=Path(__file__).parent / 'library')
+    job = parser.parse_args()
+    job.directory = job.directory.resolve()
+    job.directory.mkdir(parents=True, exist_ok=True)
+    job.target = job.target.resolve()
+    try:
+        {'prepare': prepare, 'render': render}[job.action](job, Library(job.library))
+    except Exception as error:
+        sys.exit(f'{type(error).__name__}: {error}')
