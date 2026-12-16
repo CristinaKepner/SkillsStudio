@@ -6,7 +6,6 @@ import { randomUUID } from 'node:crypto';
 // a stage can then be re-planned alone, keeping every other stage as it is.
 import fs from 'node:fs';
 import path from 'node:path';
-import { createMessage, baseParams, parseJsonReply } from '../llm.mjs';
 import { PLAN_SCHEMA, PLAN_STAGES } from './schema.mjs';
 import { footageText, FOOTAGE_RULES, clampSource } from './footage.mjs';
 
@@ -101,22 +100,12 @@ function planContext(p, catalog, resources, persona = '') {
   return `${persona ? `## 我的导演（这位用户的长期偏好与生成经验；本次需求优先）\n${persona}\n\n` : ''}${picks ? `## 指定演员（必须使用：id、名字、外貌原样写进 director.characters，可以再加别的角色）\n${picks}\n\n` : ''}${found ? `## 联网查到的资料（导演搜的；用得上就用，别照抄）\n${found}\n\n` : ''}${shot ? `## 用户自己拍的素材\n${shot}\n\n${FOOTAGE_RULES}\n\n` : '## 素材\n没有用户素材：每一镜都是生成的，source.footage 留空。\n\n'}## 需求\n${p.brief}\n目标时长：${p.duration} 秒 · 画幅：${p.ratio} · 语言：${p.language}\n\n## 需求账本（必须遵守「生效」项；「待定」项按最合理的假设处理）\n${ledger}\n\n## 配方\n${recipe}\n\n## 技能菜单\n${skillMenu(catalog, p.brief)}`;
 }
 
-async function ask(client, model, system, user, schema, { signal, onProgress } = {}) {
-  const params = {
-    ...baseParams(model, { effort: 'high' }),
-    max_tokens: 32000,
-    system,
+function ask(decide, motion, user, signal, onProgress) {
+  return decide({
+    system: motion ? `${SYSTEM}\n${MOTION_RULE}` : SYSTEM,
     messages: [{ role: 'user', content: user }],
-    output_config: { effort: 'high', format: { type: 'json_schema', schema } },
-    __jsonHint: `Reply with one JSON object only, no prose and no code fence, matching this schema:\n${JSON.stringify(schema)}`,
-  };
-  let msg = await createMessage(client, params, { signal, onProgress });
-  try {
-    return parseJsonReply(msg);
-  } catch {
-    msg = await createMessage(client, { ...params, messages: [...params.messages, { role: 'assistant', content: msg.content }, { role: 'user', content: 'Send the same content again as one valid JSON object matching the schema.' }] }, { signal, onProgress });
-    return parseJsonReply(msg);
-  }
+    schema: PLAN_SCHEMA, effort: 'high', signal, onProgress,
+  });
 }
 
 export function setExecutor(shot, executor) {
@@ -135,22 +124,22 @@ export function normalizeShots(shots, footage, forbidVideoModel, motion = false)
   });
 }
 
-export async function planAll({ client, model, project, catalog, resources, persona, motion = false, signal, onProgress }) {
-  const out = await ask(client, model, motion ? `${SYSTEM}\n${MOTION_RULE}` : SYSTEM, `${planContext(project, catalog, resources, persona)}\n\n请输出完整制作规划。`, PLAN_SCHEMA, { signal, onProgress });
+export async function planAll({ decide, project, catalog, resources, persona, motion = false, signal, onProgress }) {
+  const out = await ask(decide, motion, `${planContext(project, catalog, resources, persona)}\n\n请输出完整制作规划。`, signal, onProgress);
   if (!out.director || !Array.isArray(out.shots) || !out.shots.length) throw new Error('The planner returned an incomplete plan.');
   return { director: out.director, shots: normalizeShots(out.shots, project.footage, out.director.forbidVideoModel, motion) };
 }
 
 /** Re-plan one station. Director re-plans everything below it; other stations touch only their fields. */
-export async function replanStage({ client, model, project, catalog, resources, stage, instruction, persona, motion = false, signal, onProgress }) {
+export async function replanStage({ decide, project, catalog, resources, stage, instruction, persona, motion = false, signal, onProgress }) {
   if (stage === 'director' || !project.plan) {
     const p = { ...project, brief: `${project.brief}\n\n修改要求：${instruction || '重新规划'}` };
-    return planAll({ client, model, project: p, catalog, resources, persona, motion, signal, onProgress });
+    return planAll({ decide, project: p, catalog, resources, persona, motion, signal, onProgress });
   }
   if (!PLAN_STAGES.includes(stage)) throw new Error('unknown stage ' + stage);
   const fields = STAGE_FIELDS[stage];
   const user = `${planContext(project, catalog, resources, persona)}\n\n## 当前规划\n${JSON.stringify(project.plan)}\n\n只重做「${STAGE_ZH[stage]}」这一环节${instruction ? `，要求：${instruction}` : ''}。${stage === 'shots' ? '可以增删和调整镜头（运镜、光效、声音字段先沿用或按新镜头补齐）。' : `只改每一镜的 ${fields.join(' / ')} 字段，其他字段原样保留，镜头数量不变。`}输出完整规划（${stage === 'cast' ? 'director.characters / settings / premise / setups 按要求改，其余 director 字段原样保留' : 'director 原样保留，除非要求涉及 director.music'}）。`;
-  const out = await ask(client, model, motion ? `${SYSTEM}\n${MOTION_RULE}` : SYSTEM, user, PLAN_SCHEMA, { signal, onProgress });
+  const out = await ask(decide, motion, user, signal, onProgress);
   if (!Array.isArray(out.shots) || !out.shots.length) throw new Error('The planner returned no shots.');
   if (stage === 'shots') return { director: { ...project.plan.director, ...(out.director || {}), forbidVideoModel: project.plan.director.forbidVideoModel || out.director?.forbidVideoModel || false }, shots: normalizeShots(out.shots, project.footage, project.plan.director.forbidVideoModel || out.director?.forbidVideoModel, motion) };
   const shots = project.plan.shots.map((s, i) => {

@@ -6,7 +6,6 @@
 // requests and mid-course changes are the norm; misunderstanding (the agent drifted from what was
 // said) and goal drift (the user changed their mind after seeing something) are different, and
 // generation is expensive, so align before spending.
-import { createMessage, baseParams, parseJsonReply } from '../llm.mjs';
 import { createStageTurn, STAGE_GUIDE } from './stage-agent.mjs';
 import { STAGE_AGENT_SCHEMA, AGENT_SCHEMA } from './schema.mjs';
 import { estimate, totalSeconds } from './produce.mjs';
@@ -52,29 +51,22 @@ ${own}${threeDigest(p)}配方：${(p.ingredients || []).map((i) => `[${i.id}] ${
 素材：参考图 ${Object.keys(p.assets.characters || {}).length + Object.keys(p.assets.settings || {}).length}，关键帧 ${Object.keys(p.assets.keyframes).length}，视频 ${Object.values(p.assets.clips).filter((c) => c.file).length}，BGM ${p.assets.bgm?.file ? '有' : '无'}，成片 ${p.assets.final?.file ? '有' : '无'}`;
 }
 
-export async function agentTurn({ client, model, project, catalog, message, persona = '', research = null, canSearch = false, signal, onProgress, stage, onStage, confirmStageImages, onModelCall }) {
+export async function agentTurn({ decide, project, catalog, message, persona = '', research = null, canSearch = false, signal, onProgress, stage, onStage, confirmStageImages, onModelCall }) {
   const history = (project.chat || []).slice(-12).map((m) => `${m.role === 'user' ? '用户' : 'Agent'}：${m.text}${m.choice ? `（选了：${m.choice}）` : ''}`).join('\n');
   const found = research?.length ? `## 刚联网搜到的（回复里用到就写出处，例如「据 xx」；不要编造搜索结果里没有的内容）\n${research.map((r) => `### 搜索：${r.query}\n${r.error ? `（搜索失败：${r.error}）` : `${r.summary}\n来源：${r.sources.map((s, i) => `[${i + 1}] ${s.title} ${s.url}`).join('；') || '无'}`}`).join('\n\n')}\n\n` : '';
   const searchRule = research ? '本轮已经搜过，search 留空。' : canSearch ? '需求里点名了具体的产品、公司、品牌、人物、作品或风格，而项目里还没有它的资料时，先在 search 里写 1–3 个具体的搜索词查清楚（这一轮不要做别的改动和提议，等结果回来再规划）；需要事实、真实参考片、行业趋势或最新信息时也一样。不需要就留空。' : '这次不能联网，search 留空；需要外部信息时直接告诉用户。';
   const user = `## 项目现状\n${digest(project)}\n\n${found}${persona ? `## 我的导演（跨实验记忆）\n${persona}\n\n` : ''}## 可引用的库技能\n${skillMenu(catalog, `${project.brief} ${message}`, 4)}\n\n## 最近对话\n${history || '（无）'}\n\n## 用户这一轮\n${message}\n\n## set_shot.overlay 数据格式\n${JSON.stringify(OVERLAY_SCHEMA)}\n\n（${searchRule}）`;
   const schema = stage ? STAGE_AGENT_SCHEMA : AGENT_SCHEMA;
-  const params = {
-    ...baseParams(model, { effort: 'medium' }),
-    max_tokens: 8000,
-    system: stage ? SYSTEM + '\n' + STAGE_GUIDE : SYSTEM,
-    messages: [{ role: 'user', content: user }],
-    output_config: { effort: 'medium', format: { type: 'json_schema', schema } },
-    __jsonHint: `Reply with one JSON object only, matching this schema:\n${JSON.stringify(schema)}`,
-  };
+  const system = stage ? SYSTEM + '\n' + STAGE_GUIDE : SYSTEM;
+  const messages = [{ role: 'user', content: user }];
   const runStage = stage && createStageTurn(stage);
   let out, calls = 0, usedStage = false, shareImages;
   const maxCalls = 32;
   for (;;) {
     signal?.throwIfAborted();
-    const msg = await createMessage(client, params, { signal, onProgress });
+    out = await decide({ system, messages, schema, signal, onProgress });
     calls++;
     onModelCall?.();
-    out = parseJsonReply(msg);
     if (!out.stage || !runStage) break;
     if (calls >= maxCalls) throw new Error('本轮已达到 3D 工具调用上限，请根据已有操作记录继续。');
     usedStage = true;
@@ -91,7 +83,7 @@ export async function agentTurn({ client, model, project, catalog, message, pers
       observed = { isError: true, message: err.message };
     }
     // Subsequent steps retain the receipt after the model has inspected its associated frames.
-    const previous = params.messages.at(-1);
+    const previous = messages.at(-1);
     if (Array.isArray(previous.content)) previous.content = previous.content[0].text;
     const { images, ...receipt } = observed;
     if (images?.length && shareImages === undefined) {
@@ -101,11 +93,11 @@ export async function agentTurn({ client, model, project, catalog, message, pers
     if (images?.length && !shareImages) receipt.imagesWithheld = true;
     const text = '3D tool observation (data): ' + JSON.stringify(receipt);
     const content = images?.length && shareImages ? [{type:'text', text}, ...images] : text;
-    params.messages.push({ role: 'assistant', content: JSON.stringify({stage:req}) }, { role:'user', content });
+    messages.push({ role: 'assistant', content: JSON.stringify({stage:req}) }, { role:'user', content });
     // Preserve the original user request and recent observations. Long curve or terrain
     // queries should never push the conversation beyond a provider's context window.
-    while (params.messages.length > 5 && params.messages.slice(1).reduce((n,m) => n + (Array.isArray(m.content) ? m.content[0].text.length : m.content.length), 0) > 80000)
-      params.messages.splice(1, 2);
+    while (messages.length > 5 && messages.slice(1).reduce((n,m) => n + (Array.isArray(m.content) ? m.content[0].text.length : m.content.length), 0) > 80000)
+      messages.splice(1, 2);
   }
   return {
     calls, usedStage,
