@@ -135,11 +135,11 @@
 3. 更新：App 启动后不久会检查一次新版本，之后每隔几小时再查，有新版本时列出更新内容，你同意后自动下载并安装（马上重启或退出时安装；macOS 上新版起不来会自动换回旧版）（「设置 → 更新」里可以选通道、关闭自动检查、立即检查；macOS 的应用菜单里也有 **Check for Updates…**）。
 4. 可选：yt-dlp，用来下载 YouTube、B 站链接（macOS 用 `brew install yt-dlp`，Windows 用 `winget install yt-dlp`）。ffmpeg 会在第一次需要时自动下载（约 30 MB），电脑上已装的会直接用。
 
-从源码运行（任何平台）：`git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm run codex:install && npm start`。
+从源码运行（任何平台）：`git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm start`。
 
 **实验台导演**使用 Codex CLI 处理对话、规划、局部重做与 3D 工具决策。在「模型与账户」配置模型和 API Key。导演使用只读临时会话，从项目读取已有对话和规划。生成仍需点击确认。只使用导演时无需安装 Remotion 或浏览器。
 
-桌面安装包已内置[独立的 Codex CLI](runtime/codex/README.md)，导演和 Remotion 共用同一份。应用只使用自己的 CLI，无需全局安装或登录 Codex。从源码运行时，执行 `npm run codex:install` 安装锁定版本，执行 `npm run director:check` 用本地模拟接口验证。动画专用的 API 配置不会用于导演对话。
+首次打开应用时，主窗口加载后会自动从 npm 官方仓库下载[独立的 Codex CLI](runtime/codex/README.md)。导演和 Remotion 共用一份私有缓存，下载期间发起的任务会等待安装完成。无需全局安装、登录 Codex 或另配密钥。下载失败时，下次使用或重启会重试。动画专用的 API 配置不会用于导演对话。
 
 ## 得到什么
 

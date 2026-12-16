@@ -122,11 +122,11 @@ Tracing never changes what is sent. Everything stays on your computer. **Export*
 3. Updates: the app checks for a new version a little after it starts and then every few hours, shows what changed, and downloads and installs it when you agree (restart now or when you quit; on macOS it puts the old version back if the new one does not start) (Settings → Updates: channel, automatic checks, check now; **Check for Updates…** in the app menu on macOS).
 4. Optional: yt-dlp for YouTube and Bilibili links (`brew install yt-dlp` on macOS, `winget install yt-dlp` on Windows). ffmpeg is fetched automatically the first time it is needed (about 30 MB), unless one is already installed.
 
-From source, on any platform: `git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm run codex:install && npm start`.
+From source, on any platform: `git clone https://github.com/CristinaKepner/SkillsStudio && cd SkillsStudio && npm install && npm start`.
 
 **Lab Director** uses Codex CLI for chat, planning, revisions and 3D tool decisions. Choose the model and API key under **Models & accounts**. Each decision runs in a temporary read-only session with context from the saved project. Paid generation still requires confirmation. The Director alone needs neither Remotion nor a browser.
 
-Desktop builds include one [private Codex CLI](runtime/codex/README.md) shared by the Director and Remotion. No global installation or Codex login is required. For development, run `npm run codex:install` to install the pinned version and `npm run director:check` to test with local fixtures. Animation-specific API overrides do not apply to Director conversations.
+After the main window loads, SkillsLab automatically downloads the [private Codex CLI](runtime/codex/README.md) from the npm registry if needed. The Director and Remotion share the cached installation. Requests made during setup wait for it to finish. Failed downloads retry on the next request or launch. No global installation or Codex login is required. Animation-specific API overrides do not apply to Director conversations.
 
 ## What you get
 
