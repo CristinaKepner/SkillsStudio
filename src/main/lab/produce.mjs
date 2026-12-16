@@ -3,6 +3,7 @@
 // workspace-relative path, so a fork reuses what it did not change.
 import fs from 'node:fs';
 import { renderRemotionShot, compositeMotionOverlay } from './remotion.mjs';
+import { produceSoundtrack } from './soundtrack.mjs';
 import { overlayPending } from './overlay.mjs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
@@ -119,6 +120,8 @@ function generateMusic(project, what) {
 export function estimate(project, what, shots, prices = {}) {
   const plan = project.plan;
   if (!plan) return { images: 0, videoSeconds: 0, cost: null };
+  if (what === 'soundtrack') return { images: 0, videoSeconds: 0, cost: null, soundtrack: true,
+    uploadPreview: !!process.env.SKILLSSTUDIO_AUDIO_REVIEW_URL, textToSfx: process.env.SKILLSSTUDIO_ALLOW_SFX === '1' && !!process.env.ELEVENLABS_API_KEY };
   // Shots cut from the user's own footage cost nothing.
   const list = plan.shots.filter((s) => (!shots?.length || shots.includes(s.n)) && route(project, s) === 'video');
   let images = 0;
@@ -153,6 +156,7 @@ export function bgmParts(total) {
 export async function produce(ctx, what, shots) {
   const { project: p } = ctx;
   if (!p.plan) throw new Error('先完成规划。');
+  if (what === 'soundtrack') return produceSoundtrack(ctx);
   const list = p.plan.shots.filter((s) => !shots?.length || shots.includes(s.n));
   const want = (k) => what === k || what === 'all';
   const errors = [];

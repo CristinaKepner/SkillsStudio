@@ -1242,6 +1242,11 @@ export function registerLab(svc) {
       // may change while it runs, so each save merges into the latest copy on disk.
       const save = (x) => {
         const fresh = s.get(id);
+        if (what === 'soundtrack') {
+          if (x.assets.final?.soundtrack && fresh.assets.final?.file === before.final && JSON.stringify(fresh.plan) === JSON.stringify(x.plan)) fresh.assets.final = x.assets.final;
+          fresh.stages.generate = x.stages.generate;
+          return s.save(fresh);
+        }
         const acceptedClips = fresh.assets.clips;
         fresh.assets = { ...x.assets, keyframes: { ...x.assets.keyframes }, clips: { ...x.assets.clips } };
         // A shot the user edited during the job keeps its invalidation.
@@ -1269,6 +1274,15 @@ export function registerLab(svc) {
       const motionSkills = () => motionSkillFiles(s.get(id).ingredients, catalog(), svc.resources, svc.mineRoot?.());
       const ctx = { get moss() { return moss(); }, renderMotion: svc.renderMotion, motionSkills, motionIsCurrent, motionReady, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
       try {
+        if (what === 'soundtrack') {
+          const ref = p.ingredients?.find(i => i.candId && i.role === '声音') || p.ingredients?.find(i => i.candId);
+          if (ref) {
+            const candidates = svc.candStore();
+            const media = candidates.read(ref.candId).media?.file;
+            const root = candidates.candDir(ref.candId);
+            if (media && path.resolve(root, media).startsWith(path.resolve(root) + path.sep)) ctx.audioReference = path.resolve(root, media);
+          }
+        }
         await traces.run(id, { kind: 'generate', what: what || 'all', shots: shots || [] }, () => produce(ctx, what || 'all', shots));
         const allClips = p.plan.shots.every((x) => p.assets.clips[x.n]?.file);
         p.stages.generate = allClips ? 'done' : 'partial';
