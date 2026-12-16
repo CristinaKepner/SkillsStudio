@@ -8,12 +8,12 @@ import { pipeline } from 'node:stream/promises';
 const text = content => typeof content === 'string' ? content : (content || []).map(part => part.text || '').join('\n');
 const commands = new Set(['exec_command', 'write_stdin', 'shell_command', 'apply_patch']);
 
-function translate(body, anthropic) {
+function translate(body, anthropic, mcp = false) {
   const system = [body.instructions];
   const messages = [];
   const tools = [];
   for (const t of body.tools || []) {
-    if (!commands.has(t.name)) continue;
+    if (!mcp && !commands.has(t.name)) continue;
     const parameters = t.type === 'custom' ? { type: 'object', properties: { patch: { type: 'string' } }, required: ['patch'] } : t.parameters;
     tools.push(anthropic ? { name: t.name, description: t.description, input_schema: parameters }
       : { type: 'function', function: { name: t.name, description: t.description, parameters } });
@@ -31,8 +31,18 @@ function translate(body, anthropic) {
       else messages.push({ role: 'assistant', content: null, tool_calls: [call] });
     } else if (item.type === 'function_call_output' || item.type === 'custom_tool_call_output') {
       const content = text(item.output);
-      messages.push(anthropic ? { role: 'user', content: [{ type: 'tool_result', tool_use_id: item.call_id, content }] }
-        : { role: 'tool', tool_call_id: item.call_id, content });
+      const images = Array.isArray(item.output) ? item.output.filter(p => p.type === 'input_image') : [];
+      if (anthropic) {
+        const blocks = images.map(p => {
+          const [, media_type, data] = /^data:(image\/[^;]+);base64,(.+)$/.exec(p.image_url);
+          return { type: 'image', source: { type: 'base64', media_type, data } };
+        });
+        messages.push({ role: 'user', content: [{ type: 'tool_result', tool_use_id: item.call_id,
+          content: blocks.length ? [{ type: 'text', text: content }, ...blocks] : content }] });
+      } else {
+        messages.push({ role: 'tool', tool_call_id: item.call_id, content });
+        if (images.length) messages.push({ role: 'user', content: images.map(p => ({ type: 'image_url', image_url: { url: p.image_url } })) });
+      }
     }
   }
   const instructions = system.filter(Boolean).join('\n');
@@ -41,7 +51,7 @@ function translate(body, anthropic) {
   return { model: body.model, messages: [{ role: 'system', content: instructions }, ...messages], tools, stream: false, max_tokens };
 }
 
-function reply(res, data, body, anthropic) {
+function reply(res, data, body, anthropic, mcp) {
   const message = data.choices?.[0]?.message;
   const blocks = anthropic ? data.content : [
     { type: 'text', text: message?.content },
@@ -51,9 +61,10 @@ function reply(res, data, body, anthropic) {
   for (const block of blocks || []) {
     if (block.type === 'text' && block.text) items.push({ type: 'message', role: 'assistant', content: [{ type: 'output_text', text: block.text }] });
     if (block.type !== 'tool_use') continue;
-    const tool = body.tools.find(t => t.name === block.name && commands.has(t.name));
-    if (!tool) throw Error('Unexpected animation tool');
+    const tool = body.tools.find(t => t.name === block.name && (mcp || commands.has(t.name)));
+    if (!tool) throw Error('Unexpected model tool');
     const call = { name: block.name, call_id: block.id };
+    if (mcp) call.namespace = mcp;
     items.push(tool.type === 'custom' ? { ...call, type: 'custom_tool_call', input: block.input.patch }
       : { ...call, type: 'function_call', arguments: JSON.stringify(block.input) });
   }
@@ -65,6 +76,32 @@ function reply(res, data, body, anthropic) {
   for (const item of items) send('response.output_item.done', { item: { id: randomUUID(), ...item } });
   send('response.completed', { response: { id, status: 'completed' } });
   res.end();
+}
+
+// The CLI exposes MCP servers as namespaces. Flatten just the project's tools
+// for gateways and restore their namespace on the way back to Codex.
+const namespace = 'mcp__skillslab';
+function projectRequest(body, protocol, director) {
+  const group = body.tools.find(t => t.type === 'namespace' && t.name === namespace);
+  body.tools = (group?.tools || []).filter(t => t.type === 'function' && director.names.has(t.name));
+  if (!body.tools.length) throw Error('SkillsLab MCP tools unavailable');
+  const start = body.input.findLastIndex(i => i.type === 'message' && i.role === 'user');
+  if (start < 0) throw Error('Missing Director prompt');
+  // Do not replay environment metadata, past screenshots or stale tool results.
+  const history = body.input.slice(0, start).filter(i => i.type === 'message' &&
+    (i.role === 'assistant' || (i.role === 'user' && text(i.content).startsWith('## 项目现状'))))
+    .slice(-12).map(i => ({ type: 'message', role: i.role, content: text(i.content).slice(-4000) }));
+  const current = body.input.slice(start).flatMap(item => {
+    if (item.type === 'function_call' && item.namespace === namespace) {
+      const { namespace: ignored, ...call } = item;
+      return [call];
+    }
+    if (item.type === 'function_call_output' || (item.type === 'message' && ['user','assistant'].includes(item.role))) return [item];
+    return [];
+  });
+  const clean = { ...body, instructions: director.system, input: [...history, ...current], parallel_tool_calls: false };
+  if (protocol === 'responses') return clean;
+  return { ...translate(clean, protocol === 'messages', true), stream: true };
 }
 
 // Only the host can run stage operations, share approved frames or propose paid work.
@@ -98,21 +135,39 @@ function directorRequest(body, protocol, { system, history, images, effort }) {
 const imageURL = source => `data:${source.media_type};base64,${source.data}`;
 
 // Stream text to the UI, but apply decisions only after Codex reports completion.
-async function streamDirector(upstream, res, body, protocol, onText) {
+async function streamDirector(upstream, res, body, protocol, onText, mcp) {
   const native = protocol === 'responses';
   let answer = '', finish;
+  const calls = new Map();
   if (native) res.writeHead(200, { 'content-type': 'text/event-stream' });
   await readSse(upstream, event => {
     let delta;
     if (native) {
+      if (mcp && event.item) {
+        if (event.item.type === 'function_call') {
+          if (!body.tools.some(t => t.name === event.item.name)) throw Error('Unexpected Director tool');
+          event.item.namespace = namespace;
+        } else if (!['message', 'reasoning'].includes(event.item.type)) throw Error('Unexpected Director output');
+      }
       if (event.type === 'response.output_text.delta') delta = event.delta;
       res.write(`event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`);
     } else if (protocol === 'messages') {
+      if (mcp && event.content_block?.type === 'tool_use') {
+        const { id, name } = event.content_block;
+        calls.set(event.index, { id, name, args: '' });
+      }
+      if (mcp && event.delta?.partial_json) calls.get(event.index).args += event.delta.partial_json;
       if (event.type === 'content_block_delta') delta = event.delta?.text;
       if (event.type === 'message_delta') finish = event.delta?.stop_reason;
     } else {
       const choice = event.choices?.[0];
       delta = choice?.delta?.content;
+      if (mcp) for (const part of choice?.delta?.tool_calls || []) {
+        const call = calls.get(part.index) || { id: part.id, name: '', args: '' };
+        call.name += part.function?.name || '';
+        call.args += part.function?.arguments || '';
+        calls.set(part.index, call);
+      }
       if (choice?.finish_reason) finish = choice.finish_reason;
     }
     if (typeof delta === 'string' && delta) {
@@ -121,8 +176,10 @@ async function streamDirector(upstream, res, body, protocol, onText) {
     }
   });
   if (native) return res.end();
-  if (!['stop', 'end_turn', 'stop_sequence'].includes(finish)) return res.writeHead(422).end('Incomplete Director response.');
-  reply(res, { content: [{ type: 'text', text: answer }] }, body, true);
+  if (!['stop', 'end_turn', 'stop_sequence'].includes(finish) && !(calls.size && ['tool_use', 'tool_calls'].includes(finish))) return res.writeHead(422).end('Incomplete Director response.');
+  const content = [{ type: 'text', text: answer }];
+  for (const { id, name, args } of calls.values()) content.push({ type: 'tool_use', id, name, input: JSON.parse(args || '{}') });
+  reply(res, { content }, body, true, mcp);
 }
 
 // A single turn gets a loopback capability, not the upstream provider key.
@@ -144,8 +201,10 @@ export async function withCodexProvider(config, run, signal, director) {
       body.model = config.model;
       const native = config.protocol === 'responses';
       const anthropic = config.protocol === 'messages';
-      const request = director ? directorRequest(body, config.protocol, director) : native ? body : translate(body, anthropic);
+      const mcp = director?.names && namespace;
+      const request = mcp ? projectRequest(body, config.protocol, director) : director ? directorRequest(body, config.protocol, director) : native ? body : translate(body, anthropic);
       while (!res.destroyed) {
+        director?.onRequest?.();
         const upstream = await (director?.fetchImpl || fetch)(config.endpoint, {
           method: 'POST', redirect: 'error', signal: requestSignal,
           headers: { 'content-type': 'application/json', ...config.headers },
@@ -153,7 +212,7 @@ export async function withCodexProvider(config, run, signal, director) {
         });
         if (!upstream.ok) return res.writeHead(upstream.status).end(`${director ? 'Director' : 'Animation'} provider HTTP ${upstream.status}`);
         if (director && (native || upstream.headers.get('content-type')?.includes('text/event-stream'))) {
-          return await streamDirector(upstream, res, body, config.protocol, director.onText);
+          return await streamDirector(upstream, res, body, config.protocol, director.onText, mcp);
         }
         if (native) {
           res.writeHead(200, { 'content-type': 'text/event-stream' });
@@ -162,7 +221,7 @@ export async function withCodexProvider(config, run, signal, director) {
         }
         const data = await upstream.json();
         const truncated = anthropic ? data.stop_reason === 'max_tokens' : data.choices?.[0]?.finish_reason === 'length';
-        if (!truncated) return reply(res, data, body, anthropic);
+        if (!truncated) return reply(res, data, body, anthropic, mcp);
         if (director) return res.writeHead(422).end('Director response exceeded the output limit.');
         // Discard the entire partial reply. No command from it has reached Codex.
         if (retriedTruncation) {
