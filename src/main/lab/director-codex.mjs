@@ -2,7 +2,8 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import Ajv from 'ajv';
-import { runCodex, codexBinary } from '../codex-cli.mjs';
+import { ensureCodex } from '../codex-runtime.mjs';
+import { runCodex } from '../codex-cli.mjs';
 import { parseJsonReply } from '../llm.mjs';
 import { directorProvider } from '../codex-provider.mjs';
 import { withCodexProvider } from '../codex-proxy.mjs';
@@ -16,7 +17,7 @@ export function createDirector(settings, net) {
   return async function decide({ system, messages, schema, effort = 'medium', signal, onProgress }) {
     signal?.throwIfAborted();
     const provider = directorProvider(settings);
-    const bin = await codexBinary();
+    const bin = await ensureCodex(signal);
     const validate = validator.compile(schema);
     const history = messages.slice(0, -1);
     const { content } = messages.at(-1);

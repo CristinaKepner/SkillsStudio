@@ -181,6 +181,11 @@
     "beforePack": "build/directorx.cjs",
     "extraResources": [
       {
+        "from": "runtime/codex",
+        "to": "runtime/codex",
+        "filter": ["package-lock.json", "LICENSE"]
+      },
+      {
         "from": "vendor/directorx/apps/desktop/out",
         "to": "directorx",
         "filter": [
