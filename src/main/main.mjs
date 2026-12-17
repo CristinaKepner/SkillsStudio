@@ -496,7 +496,8 @@ function handle(name, fn) {
 }
 
 function registerIpc() {
-  handle('settings:get', () => ({ ...settings.public(), models: MODELS, providers: PROVIDERS, defaultGateway: defaults().gatewayURL || '', previewSource: previewSource() }));
+  handle('settings:get', () => ({ ...settings.public(), models: MODELS, providers: PROVIDERS, defaultGateway: defaults().gatewayURL || '', previewSource: previewSource(),
+    code2AnythingEnvOverride: !!process.env.SKILLSSTUDIO_MOTION_ENV_FILE }));
   // First run: check pasted gateway keys, then set the whole app up from what they can reach.
   handle('settings:onboard', async ({ keys: text, baseURL } = {}) => {
     const base = gatewayBase(baseURL || settings.get('mediaBaseURL') || defaults().gatewayURL);

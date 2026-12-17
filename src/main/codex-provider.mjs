@@ -21,6 +21,7 @@ export async function code2AnythingProvider(settings, env = process.env, file = 
   let config;
   if (apiKey) {
     config = appConfig(settings, apiKey);
+    config.model = String(settings.get('code2AnythingModel') || '').trim() || config.model;
   } else {
     const text = await fs.readFile(override || file, 'utf8').catch(e => {
       if (override || e.code !== 'ENOENT') throw e;

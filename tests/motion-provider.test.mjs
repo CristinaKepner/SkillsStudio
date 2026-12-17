@@ -23,6 +23,15 @@ test('Code2Anything uses the selected provider, API key, endpoint and model as a
   assert.equal(anthropic.headers['x-api-key'], 'app-secret');
 });
 
+test('Code2Anything can choose its own model on the same account or follow the director', async () => {
+  const values = { provider: 'gateway', baseURL: 'https://example.org/v1', model: 'director-model', code2AnythingModel: '  production-model  ' };
+  const cfg = await code2AnythingProvider(settings(values), {});
+  assert.equal(cfg.model, 'production-model');
+  assert.equal(cfg.endpoint, 'https://example.org/v1/chat/completions');
+  assert.equal(cfg.headers.authorization, 'Bearer app-secret');
+  assert.equal((await code2AnythingProvider(settings({ ...values, code2AnythingModel: ' ' }), {})).model, 'director-model');
+});
+
 test('the existing private Code2Anything gateway keeps its host URL and cannot borrow another key', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'motion-api-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));

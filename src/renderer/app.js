@@ -1263,9 +1263,17 @@
           row(I.plug, tr('端口', 'Port'), portBox),
           row(I.key, tr('连接口令', 'Token'), h('button', { class: 'ghost', onclick: () => guard(async () => { if (!confirm(tr('换口令后，已经配好的 Agent 都要重新复制配置。继续？', 'Agents already set up will need the new setup. Continue?'))) return; await api['agent:rotate'](); renderSettings(); }) }, tr('换一个', 'New token')), tr('换口令后，之前配好的 Agent 都要重新复制', 'Earlier setups stop working'))));
     }
+    const privateAuthor = s.code2AnythingEnvOverride || !s.hasApiKey;
+    const authorModel = row(I.chat, tr('Code2Anything 模型（动画、配乐与音效）', 'Code2Anything model (animation and sound)'),
+      h('div', {}, text('code2AnythingModel', {
+        'aria-label': tr('Code2Anything 模型', 'Code2Anything model'), list: 'author-models', disabled: privateAuthor,
+        placeholder: privateAuthor ? tr('由独立 API 配置决定', 'From private API configuration') : tr(`跟随导演模型 · ${s.model}`, `Use director model · ${s.model}`),
+      }), h('datalist', { id: 'author-models' }, [...new Set([s.model, ...(['gateway', 'anthropic'].includes(s.provider) ? s.models.map(m => m.id) : [])])].map(value => h('option', { value })))),
+      privateAuthor ? tr('未使用应用主 Key，请在独立配置中设置 ANTHROPIC_MODEL 或 OPENAI_MODEL。', 'Set ANTHROPIC_MODEL or OPENAI_MODEL in the private configuration when not using the app key.')
+        : tr('使用主账户的接口和 Key。填支持工具调用的模型 ID，留空跟随导演。候选项不代表账户权限。', 'Uses the main account and endpoint. Enter a model ID with tool support or leave blank to follow the director. Suggestions do not guarantee access.'));
     const acctSec = h('section', { class: 'setsec', id: 'set-acct' },
       secHead(I.chat, tr('模型与账户', 'Models & accounts'), tr('导演（规划、对话、看素材）用谁来想。画面和声音在下一节。', 'Who does the director’s thinking (planning, chat, looking at footage). Pictures and sound are in the next section.')),
-      tileRow, h('div', { class: 'card' }, detail));
+      tileRow, h('div', { class: 'card' }, detail, authorModel));
 
     // ---------- 画面和声音 ----------
     const mediaKey = h('textarea', { rows: 1, placeholder: tr('粘贴 Key，每行一个', 'Paste keys, one per line'), autocomplete: 'off', 'aria-label': tr('生成用 Key', 'Generation keys') });

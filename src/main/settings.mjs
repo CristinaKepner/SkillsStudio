@@ -14,6 +14,7 @@ const DEFAULTS = {
   baseURL: '',
   authMode: 'x-api-key',
   model: 'claude-opus-5-5',
+  code2AnythingModel: '',
   scoutEffort: 'medium',
   analysisEffort: 'high',
   language: 'Chinese',
@@ -102,6 +103,7 @@ export class Settings {
     this.values.screenBaseURL = String(this.values.screenBaseURL || '').trim();
     if (!['gateway', 'anthropic', 'openai', 'gemini'].includes(this.values.provider)) this.values.provider = 'anthropic';
     this.values.mediaBaseURL = String(this.values.mediaBaseURL || '').trim();
+    this.values.code2AnythingModel = String(this.values.code2AnythingModel || '').trim();
     this.values.labBudget = clampInt(this.values.labBudget, 0, 100000, 80);
     this.values.priceImage = Math.max(0, Number(this.values.priceImage) || 0);
     this.values.priceVideoSecond = Math.max(0, Number(this.values.priceVideoSecond) || 0);
