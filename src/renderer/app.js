@@ -1451,6 +1451,16 @@
     if (e.type === 'lab' && window.labOnEvent) window.labOnEvent(S, e);
     if ((e.type === 'directorx:returned' || e.type === 'directorx:show' || e.type === 'directorx:selection') && window.labOnEvent) window.labOnEvent(S, e);
     if (e.type === 'persona' && window.personaOnEvent) window.personaOnEvent(e);
+    if (e.type === 'codex-runtime') {
+      const tr = (zh, en) => window.i18n.lang === 'en' ? en : zh;
+      if (e.status === 'downloading' && (!e.got || Date.now() - (state.codexToast || 0) > 4000)) {
+        state.codexToast = Date.now();
+        const size = e.total ? Math.floor(100 * e.got / e.total) + '%' : Math.floor(e.got / 1e6) + ' MB';
+        toast(tr(`正在下载 Codex 运行环境 ${size}`, `Downloading Codex runtime ${size}`));
+      } else if (e.status === 'installing') toast(tr('正在安装 Codex 运行环境', 'Installing Codex runtime'));
+      else if (e.status === 'ready') toast(tr('Codex 运行环境已就绪', 'Codex runtime is ready'));
+      else if (e.status === 'failed') toast(tr('Codex 安装失败，使用时会自动重试', 'Codex installation failed. Will retry on use.'), 'error');
+    }
     if (e.type === 'tools') {
       const tr = (zh, en) => (window.i18n.lang === 'en' ? en : zh);
       if (e.status === 'downloading') { const pct = e.total ? Math.round((e.got / e.total) * 100) : 0; if (Date.now() - (state.ffToast || 0) > 4000 || pct >= 100) { state.ffToast = Date.now(); toast(tr(`第一次用，正在下载 ffmpeg ${pct}%`, `First use: downloading ffmpeg ${pct}%`)); } }

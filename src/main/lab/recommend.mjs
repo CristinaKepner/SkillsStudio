@@ -86,7 +86,7 @@ export function recommend({ catalog, project: p, stage, persona, insight, limit 
   const recipeLabels = new Set(recipe.flatMap((s) => [...(s.labels?.look || []), ...(s.labels?.use || [])]));
   const d = p.plan?.director || {};
   const shotText = (p.plan?.shots || []).map((s) => ({ director: s.what, shots: `${s.shot_size} ${s.what}`, camera: s.camera, lighting: s.lighting, sound: `${s.sfx} ${s.music_cue}`, generate: s.what, edit: s.transition }[stage] || '')).join(' ').slice(0, 800);
-  const query = `${p.brief} ${d.title || ''} ${d.logline || ''} ${d.style_anchor || ''} ${d.mood_curve || ''} ${shotText}`;
+  const query = `${p.brief} ${d.title || ''} ${d.logline || ''} ${d.base_style ?? d.style_anchor ?? ''} ${d.mood_curve || ''} ${shotText}`;
   const want = insight?.want || [];
   const used = persona?.skills || {};
   const taste = persona?.taste || [];

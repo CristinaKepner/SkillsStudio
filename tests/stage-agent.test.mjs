@@ -4,32 +4,32 @@ import { agentTurn } from '../src/main/lab/agent.mjs';
 import { createStageTurn } from '../src/main/lab/stage-agent.mjs';
 
 const project = { id:'one',brief:'A performance', ratio:'16:9',duration:15,assets:{characters:{},settings:{},keyframes:{},clips:{}} };
-const output = (stage, reply='') => ({stage, reply, ask:null, ledger:[], edits:[], proposals:[]});
+const output = (stage, reply='') => ({stage, reply, ask:null, ledger:[], edits:[], proposals:[], search:[]});
 const action = (action, name='', args='{}', offset=0) => ({action,name,args,offset});
 const catalog = { skills:[] };
 function model(responses) {
   const turns = [];
-  const messages = {stream(body) {
-    turns.push(structuredClone(body));
+  const decide = async ({system,messages,schema}) => {
+    turns.push(structuredClone({system,messages,schema}));
     const next = responses.shift();
     if (!next) throw Error('Unexpected model request');
-    return {on(){},finalMessage: async()=>({content:[{type:'text',text:JSON.stringify(next)}]})};
-  }};
-  return { turns, client:{messages,beta:{messages},__sslabBase:'stage-tests'} };
+    return next;
+  };
+  return { turns, decide };
 }
 const tools = [{name:'previs_list',description:'List scenes',inputSchema:{type:'object'}},
   {name:'previs_draw_road',title:'Draw a road',description:'Draw a road using the current scene revision',inputSchema:{type:'object',properties:{points:{type:'array'}}}}];
 
 test('the normal director turn can discover, inspect and execute a project tool, then answer from its receipt', async()=>{
   const call = action('call','previs_draw_road','{"points":[[0,0],[2,3]]}');
-  const {client,turns} = model([output(action('discover','road')),output(action('describe','previs_draw_road')),output(call),output(null,'Road added.')]);
+  const {decide,turns} = model([output(action('discover','road')),output(action('describe','previs_draw_road')),output(call),output(null,'Road added.')]);
   let lists=0;
   const calls=[], trace = [];
   const stage = {
     async listTools(){ lists++; return tools; },
     async callTool(name,args){calls.push({name,args}); return {structuredContent:{data:{revision:19,roadId:'road-fixture'}},content:[{type:'image',data:'example-binary'}]};},
   };
-  const result=await agentTurn({client,stage,project,catalog,model:'claude-stage-test',message:'Add a road to the 3D stage',onStage:(...row)=>trace.push(row)});
+  const result=await agentTurn({decide,stage,project,catalog,message:'Add a road to the 3D stage',onStage:(...row)=>trace.push(row)});
   assert.equal(result.reply,'Road added.');
   assert.equal(result.usedStage,true);
   assert.equal(result.calls,4);
@@ -42,8 +42,8 @@ test('the normal director turn can discover, inspect and execute a project tool,
 });
 
 test('an ordinary planning turn leaves the 3D service unopened',async()=>{
-  const {client}=model([output(null,'Updated the plan.')]);
-  const result=await agentTurn({client,project,catalog,model:'model',message:'Title ideas',stage:{listTools:()=>assert.fail('unexpected 3D startup')}});
+  const {decide}=model([output(null,'Updated the plan.')]);
+  const result=await agentTurn({decide,project,catalog,message:'Title ideas',stage:{listTools:()=>assert.fail('unexpected 3D startup')}});
   assert.equal(result.calls,1);
   assert.equal(result.usedStage,false);
 });
@@ -60,10 +60,10 @@ test('the harness reads a large result in pages and rejects unregistered operati
 });
 
 test('the director cancellation aborts an in-flight stage call and prevents any subsequent step',async()=>{
-  const {client,turns}=model([output(action('call','previs_list')),output(action('call','previs_draw_road'))]);
+  const {decide,turns}=model([output(action('call','previs_list')),output(action('call','previs_draw_road'))]);
   const controller=new AbortController();
   const stage={listTools:async()=>tools,callTool:async(_name,_args,{signal})=>{controller.abort();signal.throwIfAborted();}};
-  await assert.rejects(agentTurn({client,project,catalog,stage,model:'model',message:'Stage',signal:controller.signal}),{name:'AbortError'});
+  await assert.rejects(agentTurn({decide,project,catalog,stage,message:'Stage',signal:controller.signal}),{name:'AbortError'});
   assert.equal(turns.length,1);
 });
 
@@ -79,14 +79,14 @@ test('Lab chat IPC drives cloud asset tools through stdio and persists its trace
   const envKey='DIRECTORX_OSS_TEST_INHERITANCE', before=process.env[envKey];
   process.env[envKey]='dummy-test-setting';
   t.after(()=>{ if (before===undefined) delete process.env[envKey]; else process.env[envKey]=before; });
-  const {client,turns}=model([output(action('discover')),output(action('call','previs_cloud_assets')),
+  const {decide,turns}=model([output(action('discover')),output(action('call','previs_cloud_assets')),
     output(action('call','previs_place_cloud_asset','{"id":"sample"}')),output(null,'Placed sample.')]);
   const handlers=new Map(), events=[], projects=[];
   const mcpPath=fileURLToPath(new URL('./fixtures/stage-mcp.mjs',import.meta.url));
   registerLab({
     handle:(name,cb)=>handlers.set(name,cb),
     settings:{get:key=>({workspace,model:'test-model'})[key]},
-    resources:fileURLToPath(new URL('../resources',import.meta.url)),client:()=>client,emit:e=>events.push(e),
+    resources:fileURLToPath(new URL('../resources',import.meta.url)),decide,emit:e=>events.push(e),
     async ensureDirectorX(id) {
       projects.push(id);
       return {projectDir:path.join(workspace,id,'stage.dxproj'),userData:workspace,runtimeDir:workspace,mcpPath};
@@ -115,10 +115,10 @@ test('Lab chat IPC drives cloud asset tools through stdio and persists its trace
 test('preview and reference images use the host multimodal interface after consent', async()=>{
   const image={type:'image',mimeType:'image/png',data:'test-only-frame'};
   for (const allowed of [true,false]) {
-    const {client,turns}=model([output(action('call','previs_list')),output(action('call','previs_list')),output(null,'Done')]);
+    const {decide,turns}=model([output(action('call','previs_list')),output(action('call','previs_list')),output(null,'Done')]);
     let confirmations=0;
     const stage={listTools:async()=>tools,callTool:async()=>({content:[image],structuredContent:{frame:1}})};
-    const result=await agentTurn({client,project,catalog,stage,model:'model',message:'Review previews',
+    const result=await agentTurn({decide,project,catalog,stage,message:'Review previews',
       confirmStageImages:async()=>{confirmations++;return allowed;}});
     assert.equal(result.calls,3);
     assert.equal(confirmations,1);

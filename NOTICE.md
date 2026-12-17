@@ -24,6 +24,7 @@ Template cards and distilled skills describe technique. They are written to gene
 
 ## Third-party software
 
+- OpenAI Codex CLI (`@openai/codex`, Apache-2.0). The bundled licence is in `runtime/codex/LICENSE`.
 - Electron (MIT) and Chromium (BSD-3-Clause and others)
 - `@anthropic-ai/sdk` (MIT)
 - `ffmpeg-static` (packaging MIT; the ffmpeg binary it fetches is LGPL/GPL — see the FFmpeg project's licence)

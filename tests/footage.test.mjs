@@ -94,7 +94,7 @@ test('shots cut from footage cost nothing in the estimate', () => {
   assert.ok(isFootageShot(p, p.plan.shots[0]));
   const e = estimate(p, 'all', []);
   assert.equal(e.videoSeconds, 5 + 12); // shot 2 and the BGM bed (10 s + 2 s tail), not shot 1
-  assert.equal(e.images, 1); // shot 2's keyframe; the character is in no generated shot
+  assert.equal(e.images, 2); // shot 2's setting reference and keyframe; shot 1 is a local cut
 });
 
 test('footage shots are cut from the source with its sound, and given a poster frame', async (t) => {

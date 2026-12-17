@@ -1,14 +1,33 @@
 # Run Remotion shots
 
-Remotion shots are a developer feature: installers do not include this runtime. The planner routes a shot to Remotion only when Docker has the `skillsstudio-motion:1` image (checked at most once a minute) or `SKILLSSTUDIO_MOTION=1` is set; otherwise every generated shot uses the video model. `SKILLSSTUDIO_MOTION=0` turns it off.
+The animation agent shares the [private Codex CLI](../codex/README.md) with the Lab Director. A separate local process renders each shot with Remotion and a temporary browser profile.
 
-Start Docker Engine with Linux containers. From the repository root, build the local runtime once:
+## Install the renderer
+
+Install Chrome, Edge or Chromium. You also need FFmpeg and tar. Windows uses the system tar.exe. The pinned Windows renderer requires x64.
+
+The desktop app installs the CLI automatically on launch. Install the renderer on the target machine from the repository root:
 
 ```sh
-docker build -t skillsstudio-motion:1 runtime/remotion
+npm ci --prefix runtime/remotion --include=optional --ignore-scripts
 ```
 
-For a Claude-compatible gateway, set these fields in the repository's Git-ignored `.env`, or point `SKILLSSTUDIO_MOTION_ENV_FILE` at a private file outside the checkout:
+Set `SKILLSSTUDIO_MOTION_RUNTIME` to the absolute path of the installed `runtime/remotion` directory before launching the desktop app. This setting only locates the renderer. If needed, set `SKILLSSTUDIO_MOTION_BROWSER` to the browser executable.
+
+For source development, `npm run motion:install` installs both the shared CLI and renderer. Run `npm run motion:check` after installing the main app dependencies to test the animation agent with a local fixture.
+
+The planner checks whether the CLI is installed or downloadable and whether the renderer and browser are available. Set `SKILLSSTUDIO_MOTION=0` to disable animation. Setting it to `1` overrides the planner check for development. It does not install missing dependencies.
+
+## Choose the model API
+
+SkillsLab chooses the first configured source in this order:
+
+1. A private file named by `SKILLSSTUDIO_MOTION_ENV_FILE`.
+2. The provider, API key, model, URL and authentication mode under **Settings → Models & accounts**. A gateway can use the generation endpoint when the model URL is empty.
+3. The repository's Git-ignored `.env` file.
+4. Environment variables inherited by SkillsLab.
+
+The animation author never combines a key from one source with a URL from another. If you use an external MCP director without an app API key, you can keep the existing private animation configuration:
 
 ```dotenv
 ANTHROPIC_BASE_URL=https://gateway.example.com
@@ -16,25 +35,87 @@ ANTHROPIC_AUTH_TOKEN=replace-with-your-token
 ANTHROPIC_MODEL=your-gateway-model-id
 ```
 
-A gateway that uses `x-api-key` can use `ANTHROPIC_API_KEY` instead of `ANTHROPIC_AUTH_TOKEN`. Optional `ANTHROPIC_DEFAULT_{HAIKU,SONNET,OPUS}_MODEL` aliases are supported. Each author invocation refreshes `skillsstudio-runtime.json` on the project's history volume with the URL and model settings. The token is provided separately in the author process environment. The host `.env` is never mounted or copied to either volume. Treat it as a secret and restrict local access. Rotate the token by editing `.env`; no image rebuild or session reset is needed.
+Use `ANTHROPIC_API_KEY` for x-api-key authentication. For a native Responses endpoint, use `OPENAI_BASE_URL` (including the API prefix such as `/v1`), `OPENAI_API_KEY` and `OPENAI_MODEL`. Use one provider per file. Local endpoints keep their host address.
 
-Without a gateway, an `ANTHROPIC_API_KEY` works. A Claude.ai subscription login (`CLAUDE_CODE_OAUTH_TOKEN`) is not used: Anthropic does not allow third-party products to run on Claude.ai login unless approved. The CLI uses text-model credits from the configured account. No video-model key is needed for code shots. Without a working local image, credentials, or Docker engine, generation reports an error instead of switching to a video model.
+The app opens a temporary loopback endpoint for each Codex invocation. It translates Codex requests for Anthropic Messages, Chat Completions and Gemini's OpenAI-compatible interface, or forwards native Responses requests. Only the app sends the provider key upstream. Codex gets a temporary token that its shell commands do not inherit. The model must support tool calls. Animation uses the configured API account, not your personal Codex login or your external director's subscription.
 
-Each project uses its own Docker source and history volumes (`ss-motion-…-src` and `…-history`) and stores the CLI session ID in its project directory. Keep those volumes to resume after a restart. Forked projects start separate sessions. No host directory or Docker socket is mounted. Only the author container receives the chosen credential. It uses Claude Code's noninteractive permission bypass with file tools; rendering runs separately without credentials or an external network. The CLI receives the storyboard, shot brief and director notes. Code shots are silent.
+## Project state
 
-The skill library has separate Director and Remotion categories. Add an animation skill (for example, the bundled 科普示意动画) to the project recipe. Each Remotion author invocation receives those selected skills as a temporary Claude Code plugin. The director sees their names, not their implementation guides. Instruction markdown and example JS/TS(X) files are supported; hooks, binaries, installers and arbitrary executable tools are not mounted. Removing a skill stops offering it on subsequent jobs; it does not erase previous messages in the shared session or change an already-rendered clip.
+Each project stores its own files in `<workspace>/lab/<id>/remotion/`:
 
-For imported skills, set `target-agent: remotion` in `SKILL.md` frontmatter, or select **Remotion animation skills** in **Mine → Edit labels**. Names such as `remotion-best-practices` are recognized automatically. A generic animation or storyboarding skill stays in Director unless explicitly assigned.
+- `work/shots/<motionId>/Scene.tsx` holds the scene. `work/shared/` holds reusable components.
+- `codex-home/` contains the CLI history and selected animation skills. `thread` identifies the session to resume.
+- `tmp/` holds temporary files.
 
-Each accepted clip keeps `clip.mp4` and the exact input `source.tar` together. The app never extracts agent-provided archives on the host. Removing a project does not delete its Docker volumes; remove them separately when the animation workspace is no longer needed.
+Codex runs with the workspace-write sandbox and no interactive approvals. This limits writes but does not provide a separate operating system. Use only trusted skills. Add the bundled 科普示意动画 or use `target-agent: remotion` in an imported skill's frontmatter. SkillsLab refreshes the selected skills before each turn. Removing a skill does not erase earlier messages.
 
-Verify without spending model credits:
+A fork starts a new workspace. Each accepted clip keeps its exact `source.tar` alongside `clip.mp4`. The renderer stages only the current shot and shared files in a temporary directory. Scenes can import React, React DOM, Remotion and relative files from the snapshot. Use trusted code and skills. The local renderer is not a system sandbox.
 
-```sh
-node runtime/remotion/smoke.mjs
-node runtime/remotion/gateway-smoke.mjs
+## Direct a Remotion shot over MCP
+
+Keep SkillsLab open and enable the local agent connection in **Settings → Models & accounts**. Use the following tools from your MCP client. The external agent writes the plan. The animation agent uses the API configuration above.
+
+1. Call `skillslab_overview`. Check `remotion.runtime`, `remotion.codexInstalled`, `remotion.rendererInstalled` and `remotion.authorConfigured`. When `codexDownloadable` is true, the app handles CLI setup even if `codexInstalled` is still false. For detection failures, read `remotion.codexError` or `remotion.rendererError`. These checks do not send a request to the provider.
+2. Call `lab_create` with `{"brief":"Show the Moon orbiting Earth"}`. Use the returned project `id` below.
+3. Optionally call `skills_search` with `{"target":"remotion"}`. To use the bundled animation skill, call `lab_add_skill` with `{"id":"<id>","skill":"remotion-explainer"}`.
+4. Call `lab_write_plan` with the example below. This replaces the plan and clears existing clips. To change only one generated shot, use `lab_update_shot` with `{"id":"<id>","n":1,"fields":{"executor":"remotion"}}` instead.
+
+   ```json
+   {
+     "id": "<id>",
+     "plan": {
+       "director": { "title": "Lunar orbit" },
+       "shots": [
+         { "what": "Hold Earth in the center as the Moon traces one circular orbit.", "seconds": 5, "executor": "remotion" }
+       ]
+     }
+   }
+   ```
+
+5. Call `lab_check` to see `cost.motionShots`. Call `lab_generate` with `{"id":"<id>","what":"clips","shots":[1]}`. Approve the request in SkillsLab. The media estimate excludes animation API charges.
+6. Poll `lab_status` until the job stops. When the clip is `done`, call `lab_look` with `{"id":"<id>","n":1,"clip_at":2}`. Omit `clip_at` for the middle frame. If the clip is `stale`, render it again.
+7. Call `lab_generate` with `{"id":"<id>","what":"edit"}` to cut the film.
+
+For mixed plans, use `executor: "video"` for ordinary video shots. Set `director.forbidVideoModel` to `true` to route all generated shots to Remotion and disable generated music. Existing footage takes priority. If the local runtime is unavailable, MCP rejects requests for animation instead of substituting video.
+
+## Add animation over an existing video
+
+Open a shot in the Lab and choose **Add Remotion layer**. Enter the graphics, exact text, placement, start and end times, style and motion. Save the brief, then choose **Generate layer**. SkillsLab asks before starting. Use **Original** and **Composite** to compare results. **Remove layer** restores the original video without generating it again.
+
+Over MCP, use `lab_update_shot` instead of replacing the plan:
+
+```json
+{
+  "id": "<id>",
+  "n": 1,
+  "fields": {
+    "overlay": {
+      "brief": "Add a small title without covering the subject",
+      "text": "A new perspective",
+      "placement": "bottom-left",
+      "start": 0.5,
+      "end": 3,
+      "style": "White type with a red accent",
+      "animation": "Fade in, hold, fade out"
+    }
+  }
+}
 ```
 
-The first check renders and decodes a TSX scene. The second starts two real Claude CLI processes against a local fixture server, verifies both files and checks that the second model request includes the first turn.
+The end time must not exceed the shot length. Call `lab_generate` with `what: "clips"` and `shots: [1]`. If the base exists, only the foreground is generated. To inspect the composite, pass `clip_at` to `lab_look`. Set `overlay: null` with `lab_update_shot` to remove the layer. The `executor` still controls the base and does not need to change.
+
+The local renderer outputs a transparent ProRes 4444 layer. The host enforces the frame window and FFmpeg composites it over the base while copying the original audio. Revisions always use the clean base, not the previous composite. A pending or failed layer blocks final export until it is generated or removed.
+
+Keep photographic direction in `director.base_style` and animation direction in `director.motion_style` or the shot's overlay. They are separate from the legacy combined `style_anchor` field.
+
+## Verify without spending model credits
+
+```sh
+node runtime/remotion/gateway-smoke.mjs
+node runtime/remotion/smoke.mjs
+node runtime/remotion/gateway-smoke.mjs --render
+```
+
+The first check runs real Codex commands against a local fixture. It checks session continuity, project isolation and skill loading. The second renders a test scene, checks its first and last frames and rejects an import outside the snapshot. The third checks that Codex can repair invalid TSX after the renderer rejects it.
 
 Remotion is subject to the [Remotion License](https://www.remotion.dev/license), not the application's MIT license. Check eligibility before commercial use.

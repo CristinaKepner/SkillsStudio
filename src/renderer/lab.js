@@ -83,7 +83,7 @@
   function projectState(id) {
     if (!projects.has(id)) projects.set(id, {
       id, project: null, busy: {}, running: false, trace: [], live: null, job: null, lastEvent: 0,
-      stage: null, shot: null, ins: {}, recs: {}, pick: {}, moreOpen: {}, recQ: {}, redoHint: {}, chatOpen: false, tab: 'chat', draft: '',
+      stage: null, shot: null, ins: {}, recs: {}, pick: {}, moreOpen: {}, recQ: {}, redoHint: {}, chatOpen: false, tab: 'chat', draft: '', chatQueue: [], overlayDrafts: {}, overlayCompare: {},
     });
     return projects.get(id);
   }
@@ -167,7 +167,7 @@
   function est(e) {
     if (!e) return '';
     const a = [];
-    if (e.motionShots) a.push(`${e.motionShots} ${tr('个代码镜头（使用 Claude 额度）', 'Remotion shots (uses Claude credits)')}`);
+    if (e.motionShots) a.push(`${e.motionShots} ${tr('个代码镜头（动画模型 API 费用另计）', 'Remotion shots (animation API billed separately)')}`);
     if (e.images) a.push(`${e.images} ${tr('图', 'img')}`);
     if (e.videoSeconds) a.push(`${e.videoSeconds}s`);
     if (e.cost != null) a.push(`≈${e.cost}`);
@@ -780,14 +780,19 @@
         const inp = h('input', { placeholder: ins ? tr('说说想怎么改（可以不填）', 'What to change (optional)') : tr('想改什么？', 'What to change?'), 'aria-label': tr('修改要求', 'Instruction') });
         inp.value = L.redoHint[st] || '';
         const run = () => guard(async () => {
+          if (L.busy.agent) return;
           const list = [...picks(L, st).values()];
+          L.busy.agent = Symbol();
           L.busy[st] = true; L.busySince = Date.now(); L.trace = []; L.redoHint[st] = ''; picks(L, st).clear();
           renderLab(S, p.id);
           try {
             for (const x of list) L.project = await api['lab:addIngredient'](p.id, { id: x.id, role: x.role });
             const said = [inp.value.trim(), ...list.map((x) => tr(`用上「${x.title}」`, `use "${x.title}"`))].filter(Boolean).join(tr('；', '; '));
-            await api['lab:plan'](p.id, { stage: st, instruction: said });
-          } finally { L.busy[st] = false; renderLab(S, p.id); }
+            await directorRequest(S, L, 'lab:plan', { stage: st, instruction: said });
+          } finally {
+            L.busy[st] = L.busy.agent = false;
+            drainChat(S, L).catch(() => {});
+          }
         });
         inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) run(); });
         inp.addEventListener('input', () => { L.redoHint[st] = inp.value; });
@@ -796,7 +801,7 @@
           h('div', { class: 'cbox' },
             chosen.map((x) => h('span', { class: 'cchip' }, x.title, h('button', { 'aria-label': tr(`不用「${x.title}」`, `Drop "${x.title}"`), onclick: () => { picks(L, st).delete(x.id); drawSkills(L.recs[st]?.data); drawComposer(); } }, icon('x', 11)))),
             inp),
-          h('button', { class: 'chipbtn dark', 'data-act': 'redo', disabled: !!L.busy[st] || !p.plan && st !== 'director', onclick: run }, icon('redo', 14), label));
+          h('button', { class: 'chipbtn dark', 'data-act': 'redo', disabled: !!L.busy.agent || !!L.busy[st] || !p.plan && st !== 'director', onclick: run }, icon('redo', 14), label));
       } else if (st === 'generate') {
         S.put(composer, h('div', { class: 'grow muted small' }, tr('花钱的步骤，点了才会做', 'Paid steps run only when you press them')),
           h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframes')),
@@ -1024,8 +1029,98 @@
         h('div', { class: 'meta' },
           h('span', { title: s.camera }, icon('camera', 13), camWord(s.camera)),
           s.dialogue ? h('span', { class: 'talk', title: s.dialogue }, icon('talk', 13)) : null,
-          s.sfx ? h('span', { class: 'fx', title: s.sfx }, icon('fx', 13)) : null));
+          s.sfx ? h('span', { class: 'fx', title: s.sfx }, icon('fx', 13)) : null,
+          s.overlay || L.overlayDrafts[s.n] ? h('span', { class: `overlay-badge ${overlayStatus(L, s, clip).key}`, title: overlayStatus(L, s, clip).label }, icon('layers', 13), 'Remotion') : null));
     }));
+  }
+
+  const OVERLAY_FIELDS = ['brief', 'text', 'placement', 'start', 'end', 'style', 'animation'];
+  const sameOverlay = (a, b) => !!a && !!b && OVERLAY_FIELDS.every(k => a[k] === b[k]);
+  function overlayStatus(L, s, clip) {
+    if (L.overlayDrafts[s.n]) return { key: 'draft', label: tr('未保存', 'Unsaved') };
+    if (L.running && L.job?.items?.[`clip:${s.n}`]?.status === 'running') return { key: 'running', label: tr('生成中', 'Generating') };
+    if (sameOverlay(s.overlay, clip?.overlayError?.spec)) return { key: 'failed', label: tr('失败，可重试', 'Failed, retry'), error: clip.overlayError.message };
+    if (sameOverlay(s.overlay, clip?.overlay?.spec) && !clip.stale) return { key: 'done', label: tr('已合成', 'Composited') };
+    return { key: 'pending', label: tr('待生成', 'Not generated') };
+  }
+
+  function overlayEditor(S, p, s, clip) {
+    const { h, api, guard } = S;
+    const L = projectState(p.id);
+    const initial = L.overlayDrafts[s.n] || s.overlay;
+    const locked = L.running || !!L.busy.overlay;
+    if (!initial) return h('button', { class: 'chipbtn overlay-add', disabled: locked, onclick: () => {
+      L.overlayDrafts[s.n] = { brief: '', text: '', placement: 'auto', start: 0, end: s.seconds, style: '', animation: '' };
+      renderLab(S, p.id);
+    } }, icon('plus', 14), tr('添加 Remotion 图层', 'Add Remotion layer'));
+    const draft = { ...initial };
+    const status = overlayStatus(L, s, clip);
+    const form = h('form', { class: 'overlay-editor', 'aria-label': tr('Remotion 图层', 'Remotion layer') });
+    const controls = h('fieldset', { disabled: locked });
+    const markDraft = () => {
+      L.overlayDrafts[s.n] = { ...draft };
+      const badge = form.querySelector('.overlay-status');
+      if (badge) { badge.className = 'overlay-status draft'; badge.textContent = tr('未保存', 'Unsaved'); }
+    };
+    const input = (k, label, placeholder, rows = 2) => {
+      const el = h('textarea', { rows, 'aria-label': label, placeholder, maxlength: k === 'brief' ? 4000 : 2000 });
+      el.value = draft[k];
+      el.addEventListener('input', () => { draft[k] = el.value; markDraft(); });
+      return h('label', {}, h('span', {}, label), el);
+    };
+    const placement = h('select', { 'aria-label': tr('图层位置', 'Layer placement') }, [
+      ['auto', '自动避让', 'Auto'], ['top-left', '左上', 'Top left'], ['top-center', '顶部居中', 'Top center'], ['top-right', '右上', 'Top right'],
+      ['center-left', '左侧居中', 'Center left'], ['center', '画面中心', 'Center'], ['center-right', '右侧居中', 'Center right'],
+      ['bottom-left', '左下', 'Bottom left'], ['bottom-center', '底部居中', 'Bottom center'], ['bottom-right', '右下', 'Bottom right'],
+    ].map(([value, zh, en]) => h('option', { value }, tr(zh, en))));
+    placement.value = draft.placement;
+    placement.addEventListener('change', () => { draft.placement = placement.value; markDraft(); });
+    const time = (k, label) => {
+      const el = h('input', { type: 'number', min: 0, max: s.seconds, step: 'any', required: true, 'aria-label': label });
+      el.value = draft[k];
+      el.addEventListener('input', () => { draft[k] = Number(el.value); markDraft(); });
+      return h('label', {}, h('span', {}, label), el);
+    };
+    const save = async () => {
+      L.project = await api['lab:update'](p.id, { shot: { n: s.n, fields: { overlay: { ...draft } } } });
+      delete L.overlayDrafts[s.n];
+      L.overlayCompare[s.n] = 'composite';
+    };
+    const submit = generate => guard(async () => {
+      if (L.running || L.busy.overlay || !form.reportValidity()) return;
+      L.busy.overlay = true;
+      controls.disabled = true;
+      try {
+        await save();
+        if (generate && visible(S, p.id)) {
+          const e = await api['lab:estimate'](p.id, { what: 'clips', shots: [s.n] });
+          if (visible(S, p.id) && confirm(`${tr('生成这一镜的图层', 'Generate this overlay')}? ${est(e)}`)) await api['lab:generate'](p.id, { what: 'clips', shots: [s.n] });
+        }
+      } finally { L.busy.overlay = false; await renderLab(S, p.id); }
+    });
+    form.addEventListener('submit', e => { e.preventDefault(); submit(false); });
+    S.put(controls,
+      h('legend', {}, icon('layers', 15), 'Remotion', h('span', { class: `overlay-status ${status.key}`, role: 'status' }, status.label)),
+      h('p', { class: 'muted' }, tr('在底片上附加透明动画，保留原画面与声音。使用项目中同一个 Remotion agent。', 'Adds transparent animation over the base and keeps its sound. Uses the existing project Remotion agent.')),
+      input('brief', tr('动画内容', 'Animation brief'), tr('想强调什么、添加哪些图形', 'What to emphasize and which graphics to add')),
+      input('text', tr('显示文字', 'On-screen text'), tr('准确文案；纯图形可留空', 'Exact wording; leave blank for graphics only'), 1),
+      h('div', { class: 'overlay-grid' }, h('label', {}, h('span', {}, tr('图层位置', 'Layer placement')), placement), time('start', tr('开始（秒）', 'Start (seconds)')), time('end', tr('结束（秒）', 'End (seconds)'))),
+      h('small', { class: 'muted' }, tr(`时间相对本镜头，范围 0–${s.seconds} 秒。`, `Times are relative to this shot, from 0 to ${s.seconds} seconds.`)),
+      input('style', tr('视觉风格', 'Visual style'), tr('配色、字体与需要避让的区域；可留空', 'Colors, typography and areas to keep clear; optional'), 1),
+      input('animation', tr('动效要求', 'Motion direction'), tr('入场、运动与退场；可交给动画 agent', 'Entrance, motion and exit; optional'), 1),
+      status.error ? h('p', { class: 'overlay-error', role: 'alert' }, status.error) : null,
+      h('div', { class: 'row' },
+        h('button', { class: 'chipbtn', type: 'submit' }, tr('保存需求', 'Save brief')),
+        h('button', { class: 'chipbtn dark', type: 'button', onclick: () => submit(true) }, icon('play', 14), tr(clip?.overlay ? '更新图层' : '生成图层', clip?.overlay ? 'Update layer' : 'Generate layer')),
+        h('div', { class: 'grow' }),
+        h('button', { class: 'chipbtn', type: 'button', onclick: () => guard(async () => {
+          if (s.overlay) await api['lab:update'](p.id, { shot: { n: s.n, fields: { overlay: null } } });
+          delete L.overlayDrafts[s.n];
+          delete L.overlayCompare[s.n];
+          await renderLab(S, p.id);
+        }) }, tr(s.overlay ? '移除图层' : '取消', s.overlay ? 'Remove layer' : 'Cancel'))));
+    form.append(controls);
+    return form;
   }
 
   function shotPanel(S, p) {
@@ -1042,14 +1137,22 @@
       return h('label', { class: 'f' }, icon(ic, 15), ta);
     };
     const gen = (what) => guard(async () => { await api['lab:generate'](p.id, { what, shots: [s.n] }); renderLab(S, p.id); });
+    const basePreview = L.overlayCompare[s.n] === 'base' && clip?.base?.file;
+    const preview = basePreview ? clip.base.file : clip?.file;
+    const compare = clip?.base?.file ? h('div', { class: 'row overlay-compare', role: 'group', 'aria-label': tr('预览对比', 'Preview comparison') },
+      [['composite', '合成结果', 'Composite'], ['base', '原片', 'Original']].map(([value, zh, en]) => h('button', { class: `chipbtn ${!!basePreview === (value === 'base') ? 'dark' : ''}`, 'aria-pressed': String(!!basePreview === (value === 'base')), onclick: () => { L.overlayCompare[s.n] = value; renderLab(S, p.id); } }, tr(zh, en)))) : null;
     return h('div', { class: 'shotpanel' },
       h('div', { class: 'media' },
-        clip?.file ? h('video', { src: ws(clip.file), poster: kf ? ws(kf) : null, controls: true }) : kf ? h('img', { src: ws(kf), alt: '' }) : h('div', { class: 'ph' }, icon('image', 28)),
+        preview ? h('video', { src: ws(preview), poster: kf ? ws(kf) : null, controls: true, 'aria-label': basePreview ? tr('原片', 'Original') : tr('分镜预览', 'Shot preview') }) : kf ? h('img', { src: ws(kf), alt: '' }) : h('div', { class: 'ph' }, icon('image', 28)),
+        compare,
         clip?.qa && clip.qa.score != null ? h('div', { class: `qa ${clip.qa.score <= 3 ? 'low' : ''}` }, h('b', {}, `${clip.qa.score}/5`), (clip.qa.issues || []).slice(0, 2).map((x) => h('span', {}, x))) : null),
       h('div', { class: 'fields' },
-        sourceRow(S, p, s),
-        field('what', 'image', 3), field('camera', 'camera'), field('lighting', 'lighting'),
-        field('dialogue', 'talk', 1), field('sfx', 'fx', 1), field('music_cue', 'music', 1),
+        h('details', { class: 'base-details', open: !s.overlay && !L.overlayDrafts[s.n] },
+          h('summary', {}, icon('film', 14), tr('底片需求', 'Base shot details')),
+          sourceRow(S, p, s),
+          field('what', 'image', 3), field('camera', 'camera'), field('lighting', 'lighting'),
+          field('dialogue', 'talk', 1), field('sfx', 'fx', 1), field('music_cue', 'music', 1)),
+        overlayEditor(S, p, s, clip),
         h('div', { class: 'row' },
           s.executor === 'remotion' && !s.source?.footage ? h('small', { class: 'muted' }, 'Remotion') : h('button', { class: 'chipbtn', disabled: L.running, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframe')),
           h('button', { class: 'chipbtn dark', disabled: L.running, onclick: () => gen('clips') }, icon('play', 14), tr('生成', 'Make')),
@@ -1089,18 +1192,81 @@
   }
 
   // ---------- guide bot ----------
-  async function sendChat(S, id, text, choice, shown, { stage } = {}) {
+  function sendChat(S, id, text, choice, shown, { stage } = {}) {
     const L = projectState(id);
+    L.chatQueue.push({ target: L.accepting ? L.chatRequest : null, text, choice, ...(shown ? { shown } : {}), ...(stage ? { stage: structuredClone(stage) } : {}) });
+    if (L.turnId) return steerChat(S, L);
+    return drainChat(S, L);
+  }
+
+  // A steer and the end of its turn can cross in IPC. Wait for the receipt
+  // before draining again, so an accepted message never starts a second turn.
+  function steerChat(S, L) {
+    if (L.steering) return renderLab(S, L.id);
+    const turnId = L.turnId;
+    L.steering = (async () => {
+      while (L.turnId === turnId && L.chatQueue.length) {
+        const message = L.chatQueue[0];
+        if (message.target !== L.chatRequest || message.choice || message.shown) break;
+        message.sending = true;
+        renderLab(S, L.id).catch(() => {});
+        try {
+          const accepted = await S.api['lab:steer'](L.id, { turnId, text: message.text, stage: message.stage });
+          if (!accepted) {
+            delete message.sending;
+            message.target = null;
+            if (L.turnId === turnId) { L.turnId = null; L.accepting = false; }
+            break;
+          }
+        } catch (error) {
+          // A transport failure has unknown delivery status. Never replay it automatically.
+          projectToast(S, L.id, error.message, 'err');
+          L.draft = [L.draft, message.text].filter(Boolean).join(' ');
+        }
+        L.chatQueue.shift();
+      }
+    })().finally(() => {
+      L.steering = null;
+      renderLab(S, L.id).catch(() => {});
+    });
+    return L.steering;
+  }
+
+  async function directorRequest(S, L, method, args) {
+    L.chatRequest = crypto.randomUUID();
+    L.accepting = true;
+    L.live = null;
+    try {
+      const reply = S.api[method](L.id, { ...args, requestId: L.chatRequest });
+      renderLab(S, L.id).catch(() => {});
+      await reply;
+    } finally {
+      L.accepting = false;
+      L.chatRequest = null;
+      L.turnId = null;
+      await L.steering;
+    }
+  }
+
+  // Each turn reads the previous turn's saved chat and edits. Builds share the same stop control.
+  async function drainChat(S, L) {
+    const { id } = L;
+    if (L.busy.agent || L.batch || !L.chatQueue.length) return renderLab(S, id);
     const request = Symbol();
     L.busy.agent = request;
-    L.busySince = Date.now();
-    L.trace = [];
-    L.live = null;
-    if (L.project) { L.project.chat.push({ role: 'user', text: choice || shown || text, ...(stage ? { pointed: pointerText(stage) } : {}) }); renderLab(S, id).catch(() => {}); }
-    try { await S.api['lab:chat'](id, { text, choice, ...(shown ? { shown } : {}), ...(stage ? { stage } : {}) }); } catch (e) { projectToast(S, id, e.message, 'err'); }
-    if (L.busy.agent !== request) return;
-    L.busy.agent = false;
-    renderLab(S, id);
+    try {
+      while (L.chatQueue.length && L.busy.agent === request) {
+        const message = L.chatQueue.shift();
+        delete message.target;
+        L.busySince = Date.now();
+        L.trace = [];
+        try { await directorRequest(S, L, 'lab:chat', message); }
+        catch (e) { projectToast(S, id, e.message, 'err'); }
+      }
+    } finally {
+      if (L.busy.agent === request) L.busy.agent = false;
+      renderLab(S, id).catch(() => {});
+    }
   }
 
   /** A replicated case's segment built on the stage without a model call (lab:build3d), shown as a
@@ -1124,7 +1290,7 @@
     try { await S.api[api](id, { shown, ...args }); } catch { ok = false; }
     if (L.busy.agent === request) L.busy.agent = false;
     L.buildingSeg = null;
-    renderLab(S, id).catch(() => {});
+    drainChat(S, L).catch(() => {});
     return ok;
   }
   /** Build every segment not built yet, one after another; 停止 ends the run after the current one is cancelled. */
@@ -1142,7 +1308,7 @@
         const ok = await build3d(S, id, i === 0 ? tr(`搭完剩下的 ${todo.length} 段`, `Build the other ${todo.length} segments`) : null, { segment: n, batch: i < todo.length - 1 });
         if (!ok) break;
       }
-    } finally { L.batch = null; renderLab(S, id).catch(() => {}); }
+    } finally { L.batch = null; drainChat(S, L).catch(() => {}); }
   }
   /** A whole film's segments: built (open it), being built, or still to build (build it); plus 全部搭完. */
   function segStrip(S, p) {
@@ -1282,7 +1448,8 @@
       acts.length ? h('div', { class: 'acts' }, acts.map((a, i) => h('span', { class: `act a${i % 4}`, style: `flex:${Math.max(1, a.seconds || 1)}`, title: a.purpose || '' }, `${a.name} ${Math.round(a.seconds || 0)}s`))) : null,
       h('div', { class: 'pcfacts' },
         d.mood_curve ? h('span', { title: tr('情绪曲线', 'Mood') }, icon('fx', 13), d.mood_curve) : null,
-        full && d.style_anchor ? h('span', { title: tr('风格', 'Look') }, icon('image', 13), d.style_anchor) : null,
+        full && (d.base_style || d.style_anchor) ? h('span', { title: tr('底片风格', 'Base look') }, icon('image', 13), d.base_style || d.style_anchor) : null,
+        full && d.motion_style ? h('span', { title: tr('动画风格', 'Motion style') }, icon('layers', 13), d.motion_style) : null,
         full && d.music?.brief ? h('span', { title: 'BGM' }, icon('music', 13), d.music.brief) : null),
       (d.characters || []).length || (d.settings || []).length ? h('div', { class: 'cast' },
         (d.characters || []).map((c) => h('span', { class: 'who', title: `${c.name}：${c.look}` }, h('i', {}, String(c.name || '?').slice(0, 1)), full ? c.name : null)),
@@ -1327,6 +1494,19 @@
       ? h('div', { class: 'umsg' }, m.pointed ? h('small', { class: 'upoint' }, icon('target', 11), m.pointed) : null, m.text)
       : agentMsg(S, p, m, { latest: i === lastAgent, last: i === chat.length - 1, planned: i === lastPlanned })));
     if (L.busy.agent || Object.values(L.busy).some(Boolean)) body.push(h('div', { class: 'amsg live' }, L.trace.length ? traceRows(S, L.trace, true) : null, liveBox(S, L)));
+    for (const message of L.chatQueue) {
+      const remove = () => {
+        const index = L.chatQueue.indexOf(message);
+        if (index < 0 || message.sending) return;
+        L.chatQueue.splice(index, 1);
+        renderLab(S, p.id);
+      };
+      body.push(h('div', { class: 'umsg queued' },
+        message.sending ? h('small', { class: 'upoint' }, tr('追加中…', 'Sending…')) : h('small', { class: 'upoint' }, tr('排队中', 'Queued'),
+          h('button', { onclick: remove }, tr('撤回', 'Remove'))),
+        message.stage ? h('small', { class: 'upoint' }, icon('target', 11), pointerText(message.stage)) : null,
+        message.choice || message.shown || message.text));
+    }
     if (L.running || (L.job && Date.now() - (L.job.t1 || Date.now()) < 8000)) body.push(jobCard(S, p));
     const strip = segStrip(S, p);
     if (strip) body.unshift(strip);
@@ -1359,10 +1539,10 @@
     const busy = L.busy.agent || Object.values(L.busy).some(Boolean);
     const runRow = L.trace.find((x) => x.status === 'running');
     const tab = L.tab || 'chat';
-    const input = h('input', { placeholder: tr('例如：第 3 镜换推镜', 'e.g. make shot 3 a push-in'), 'aria-label': tr('给导演', 'To the director') });
+    const input = h('input', { placeholder: L.accepting ? tr('给当前任务追加要求', 'Steer the current task') : L.busy.agent ? tr('追加消息，当前任务结束后发送', 'Send after the current task') : tr('例如：第 3 镜换推镜', 'e.g. make shot 3 a push-in'), 'aria-label': tr('给导演', 'To the director') });
     input.value = L.draft || '';
     input.addEventListener('input', () => { L.draft = input.value; });
-    const send = () => { const t = input.value.trim(); if (!t || L.busy.agent) return; input.value = ''; L.draft = ''; L.tab = 'chat'; sendChat(S, p.id, t, undefined, undefined, { stage: pointing(L) }); };
+    const send = () => { const t = input.value.trim(); if (!t) return; L.focusInput = true; input.value = ''; L.draft = ''; L.tab = 'chat'; sendChat(S, p.id, t, undefined, undefined, { stage: pointing(L) }); };
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } });
     const tabs = [['chat', 'talk', tr('对话', 'Chat')], ['plan', 'film', tr('计划', 'Plan')], ['assets', 'layers', tr('资产', 'Assets')], ['mem', 'mem', tr('记住的', 'Memory')]];
     const body = h('div', { class: 'bpbody', role: 'tabpanel' },
@@ -1376,7 +1556,7 @@
         h('button', { class: 'iconbtn ghostbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.chatOpen = false; renderLab(S, p.id); } }, icon('min', 16))),
       body,
       selChip(S, p.id),
-      h('footer', { class: 'bpfoot' }, h('label', { class: 'bpinput' }, input), h('button', { class: 'iconbtn dark', 'aria-label': tr('发送', 'Send'), disabled: !!L.busy.agent, onclick: send }, icon('send', 16))));
+      h('footer', { class: 'bpfoot' }, h('label', { class: 'bpinput' }, input), h('button', { class: 'iconbtn dark', 'aria-label': tr('发送', 'Send'), onclick: send }, icon('send', 16))));
     if (L.focusInput) { L.focusInput = false; setTimeout(() => input.focus(), 0); }
     return panel;
   }
@@ -1464,6 +1644,15 @@
     if (e.type !== 'lab' || !e.id) return;
     const L = projectState(e.id);
     const active = visible(S, e.id);
+    if (e.stage === 'steering') {
+      if (!L.chatRequest || e.requestId !== L.chatRequest) return;
+      L.accepting = !!e.turnId;
+      L.turnId = e.turnId;
+      if (active && document.activeElement?.closest('.bpinput')) L.focusInput = true;
+      if (L.turnId && L.chatQueue.length) steerChat(S, L);
+      else if (active) renderLab(S, e.id).catch(() => {});
+      return;
+    }
     if (e.stage === 'check') L.check = e;
     if (e.stage === 'job') {
       if (e.status === 'running') { L.running = true; L.job = { t0: Date.now(), items: {} }; }

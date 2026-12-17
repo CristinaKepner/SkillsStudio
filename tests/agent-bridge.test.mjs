@@ -142,6 +142,169 @@ test('agent tools: write a plan, check it, and never generate without the user s
   assert.equal(r.properties.director.required, undefined);
 });
 
+async function motionClient(t, { confirm, renderMotion, ffmpeg = null } = {}) {
+  const { registerLab } = await import('../src/main/lab/ipc.mjs');
+  const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'bridge-motion-'));
+  const { libraryCatalog } = await import('../src/main/lab/mine.mjs');
+  const resources = path.join(HERE, '..', 'resources');
+  const catalog = libraryCatalog(JSON.parse(fs.readFileSync(path.join(resources, 'catalog.json'), 'utf8')), resources);
+  const before = { SKILLSSTUDIO_MOTION: process.env.SKILLSSTUDIO_MOTION, SKILLSSTUDIO_MOTION_ENV_FILE: process.env.SKILLSSTUDIO_MOTION_ENV_FILE };
+  t.after(() => {
+    for (const [key, value] of Object.entries(before)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+    fs.rmSync(ws, { recursive: true, force: true });
+  });
+  process.env.SKILLSSTUDIO_MOTION = '1';
+  process.env.SKILLSSTUDIO_MOTION_ENV_FILE = path.join(ws, '.env');
+  fs.writeFileSync(process.env.SKILLSSTUDIO_MOTION_ENV_FILE, 'ANTHROPIC_API_KEY=test-only-secret\n');
+  const H = {};
+  registerLab({
+    handle: (name, fn) => { H[name] = fn; }, resources, emit() {}, client: () => null,
+    settings: { get: k => k === 'workspace' ? ws : undefined, mediaKeys: () => [] }, tools: () => ({ ffmpeg }), renderMotion,
+  });
+  const tools = agentTools({
+    call: async (name, ...args) => H[name](...args), client: () => 'Test', digest: () => '', catalog: () => catalog,
+    canGenerate: () => false, confirm, ffmpeg: () => ffmpeg, abs: rel => path.resolve(ws, rel),
+  });
+  const bridge = await startAgentBridge({ port: 0, token: TOKEN, tools, info: { name: 'skillslab', version: 'test' } });
+  t.after(() => bridge.close());
+  async function call(name, args = {}) {
+    const { body } = await rpc(bridge.port, { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } });
+    const first = body.result.content[0];
+    if (body.result.isError) throw Error(first.text);
+    if (first.type === 'image') return first;
+    try { return JSON.parse(first.text); } catch { return first.text; }
+  }
+  return call;
+}
+
+test('MCP exposes animation readiness and the bundled Remotion skill without credentials', async (t) => {
+  const call = await motionClient(t);
+  const overview = await call('skillslab_overview');
+  assert.equal(overview.remotion.runtime, true);
+  assert.equal(overview.remotion.authorConfigured, true);
+  assert.equal(typeof overview.remotion.codexInstalled, 'boolean');
+  assert.doesNotMatch(JSON.stringify(overview), /test-only-secret/);
+  const hits = await call('skills_search', { target: 'remotion' });
+  const skill = hits.find(s => s.id === 'remotion-explainer');
+  assert.equal(skill.target, 'remotion');
+  assert.ok(hits.every(s => s.target === 'remotion'));
+  const { id } = await call('lab_create', { brief: 'Orbit' });
+  const recipe = await call('lab_add_skill', { id, skill: skill.id });
+  assert.equal(recipe[0].target, 'remotion');
+  process.env.SKILLSSTUDIO_MOTION = '0';
+  fs.writeFileSync(process.env.SKILLSSTUDIO_MOTION_ENV_FILE, 'ANTHROPIC_API_KEY=\n');
+  const unavailable = (await call('skillslab_overview')).remotion;
+  assert.equal(unavailable.runtime, false);
+  assert.equal(unavailable.authorConfigured, false);
+});
+
+test('MCP director selects Remotion for a shot or a whole plan without silent fallback', async (t) => {
+  const call = await motionClient(t);
+  const { id } = await call('lab_create', { brief: 'Orbit' });
+  const plan = { director: {}, shots: [{ what: 'Orbit', executor: 'remotion', seconds: 2, motionId: 'client-supplied' }, { what: 'Sky', seconds: 4 }] };
+  await call('lab_write_plan', { id, plan });
+  const saved = (await call('lab_open', { id })).plan;
+  assert.deepEqual(saved.shots.map(s => s.executor), ['remotion', 'video']);
+  const { motionId } = saved.shots[0];
+  assert.match(motionId, /^[a-f0-9-]{36}$/);
+  const update = fields => call('lab_update_shot', { id, n: 1, fields });
+  assert.equal((await update({ what: 'Orbit faster' })).motionId, motionId);
+  const video = await update({ executor: 'video' });
+  assert.equal(video.executor, 'video');
+  assert.equal(video.motionId, undefined);
+  const switched = await update({ executor: 'remotion' });
+  assert.match(switched.motionId, /^[a-f0-9-]{36}$/);
+  assert.notEqual(switched.motionId, motionId);
+  await assert.rejects(update({ executor: 'typo' }), /executor/);
+  const forced = { director: { forbidVideoModel: true }, shots: [{ what: 'Diagram', seconds: 3 }] };
+  await call('lab_write_plan', { id, plan: forced });
+  const forcedShot = (await call('lab_open', { id })).plan.shots[0];
+  assert.equal(forcedShot.executor, 'remotion');
+  assert.match(forcedShot.motionId, /^[a-f0-9-]{36}$/);
+  process.env.SKILLSSTUDIO_MOTION = '0';
+  await assert.rejects(call('lab_write_plan', { id, plan: { director: {}, shots: [{ what: 'oops', executor: 'typo' }] } }), /executor/);
+  await assert.rejects(call('lab_write_plan', { id, plan }), /Remotion/);
+  await assert.rejects(call('lab_write_plan', { id, plan: forced }), /Remotion/);
+  await assert.rejects(update({ executor: 'remotion', what: 'Rejected' }), /Remotion/);
+  assert.deepEqual((await call('lab_open', { id })).plan.shots[0], forcedShot);
+});
+
+async function waitForJob(call, id) {
+  const deadline = Date.now() + 30000;
+  let status = await call('lab_status', { id });
+  while (status.running && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 100));
+    status = await call('lab_status', { id });
+  }
+  assert.equal(status.running, false, 'generation timed out');
+  return status;
+}
+
+test('MCP asks before rendering only the selected animation with its recipe skills', async (t) => {
+  const renders = [];
+  const approvals = [];
+  let approve = false;
+  const call = await motionClient(t, {
+    confirm: async ({ detail }) => { approvals.push(detail); return approve; },
+    renderMotion: async (ctx, shot) => {
+      renders.push([shot.n, shot.motionId, ctx.motionSkills().names]);
+      return { kind: 'remotion', status: 'done', file: 'fixture.mp4' };
+    },
+  });
+  const { id } = await call('lab_create', { brief: 'Orbit' });
+  await call('lab_add_skill', { id, skill: 'remotion-explainer' });
+  await call('lab_write_plan', { id, plan: { director: {}, shots: [{ what: 'Orbit', executor: 'remotion', seconds: 2 }, { what: 'Sky', seconds: 4 }] } });
+  const { motionId } = (await call('lab_open', { id })).plan.shots[0];
+  assert.equal((await call('lab_check', { id })).cost.motionShots, 1);
+  const clips = { id, what: 'clips', shots: [1] };
+  assert.match(await call('lab_generate', clips), /declined/);
+  assert.match(approvals[0], /1.*Remotion/);
+  assert.deepEqual(renders, []);
+  approve = true;
+  const started = await call('lab_generate', clips);
+  assert.deepEqual(started.estimate, { images: 0, videoSeconds: 0, cost: null, motionShots: 1 });
+  const status = await waitForJob(call, id);
+  assert.deepEqual(renders, [[1, motionId, ['remotion-explainer']]]);
+  assert.deepEqual(status.shots.map(s => [s.executor, s.clip]), [['remotion', 'done'], ['video', 'none']]);
+  await call('lab_update_shot', { id, n: 1, fields: { what: 'Orbit faster' } });
+  assert.equal((await call('lab_status', { id })).shots[0].clip, 'stale');
+  assert.equal((await call('lab_open', { id })).generated.clips[1], 'stale');
+  await call('lab_update_shot', { id, n: 1, fields: { executor: 'video' } });
+  assert.equal((await call('lab_status', { id })).shots[0].clip, 'none');
+});
+
+test('MCP previews a Remotion clip without a keyframe and cuts it into the film', async (t) => {
+  const { findTools } = await import('../src/main/media/tools.mjs');
+  const { execFileSync } = await import('node:child_process');
+  const ffmpeg = findTools({ refresh: true }).ffmpeg;
+  if (!ffmpeg) return t.skip('no ffmpeg on this machine');
+  const call = await motionClient(t, {
+    ffmpeg, confirm: async () => true,
+    renderMotion: async ({ store, project }) => {
+      const file = store.rel(project.id, 'fixture.mp4');
+      execFileSync(ffmpeg, ['-v', 'error', '-f', 'lavfi', '-i', 'color=blue:s=320x180:r=24:d=2', store.abs(file)]);
+      return { kind: 'remotion', status: 'done', file };
+    },
+  });
+  const { id } = await call('lab_create', { brief: 'Blue' });
+  await call('lab_write_plan', { id, plan: { director: {}, shots: [{ what: 'Blue', executor: 'remotion', seconds: 2 }] } });
+  await call('lab_generate', { id, what: 'clips' });
+  await waitForJob(call, id);
+  const preview = await call('lab_look', { id, n: 1 });
+  assert.equal(preview.mimeType, 'image/jpeg');
+  assert.equal(Buffer.from(preview.data, 'base64').readUInt16BE(0), 0xffd8);
+  assert.equal((await call('lab_look', { id, n: 1, clip_at: 0.5 })).mimeType, 'image/jpeg');
+  await call('lab_generate', { id, what: 'edit' });
+  const status = await waitForJob(call, id);
+  assert.match(status.film || '', /\.mp4$/, status.last.join('\n'));
+  assert.equal((await call('lab_look', { id, film_at: 0.5 })).mimeType, 'image/jpeg');
+  await call('lab_update_shot', { id, n: 1, fields: { what: 'Green' } });
+  await assert.rejects(call('lab_look', { id, n: 1 }), /stale/);
+});
+
 test('lab:applyPlan normalises a hand-written plan and lab:say leaves a note', async () => {
   const { registerLab } = await import('../src/main/lab/ipc.mjs');
   const ws = fs.mkdtempSync(path.join(os.tmpdir(), 'bridge-lab-'));

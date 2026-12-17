@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
+import { upgradeOverlay } from './overlay.mjs';
 
 export class LabStore {
   constructor(workspace) {
@@ -41,7 +42,16 @@ export class LabStore {
   }
 
   get(id) {
-    return JSON.parse(fs.readFileSync(path.join(this.dir(id), 'project.json'), 'utf8'));
+    const project = JSON.parse(fs.readFileSync(path.join(this.dir(id), 'project.json'), 'utf8'));
+    for (const shot of project.plan?.shots || []) {
+      if (typeof shot.overlay === 'string') shot.overlay = upgradeOverlay(shot.overlay, shot.seconds);
+      const layer = project.assets.clips[shot.n]?.overlay;
+      if (layer && !layer.spec && typeof layer.brief === 'string') {
+        layer.spec = upgradeOverlay(layer.brief, shot.seconds);
+        delete layer.brief;
+      }
+    }
+    return project;
   }
 
   save(p) {

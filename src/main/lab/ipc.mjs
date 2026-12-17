@@ -1,9 +1,13 @@
 // IPC surface of the Lab. Registered from main.mjs with the app's shared services.
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseOverlay, overlayKey } from './overlay.mjs';
 import { skillTarget, motionSkillFiles } from './motion-skills.mjs';
+import { motionProvider } from '../codex-provider.mjs';
+import { codexStatus } from '../codex-runtime.mjs';
+import { localRenderer } from './motion-runtime.mjs';
 import { LabStore } from './store.mjs';
-import { planAll, replanStage, staleAfter, normalizeShots } from './plan.mjs';
+import { mergePlan, planningContext, STAGE_ZH, staleAfter, normalizeShots, setExecutor } from './plan.mjs';
 import { createStageTools } from './directorx-tools.mjs';
 import { run } from '../media/tools.mjs';
 import { threeSpec, threeKickoff, threeKickoffShown, THREE_PACK, swaps, segmentSeconds } from './three.mjs';
@@ -13,7 +17,7 @@ import { stageStepLabel, isBuildTool, stagePointer, pointerLabel } from './stage
 import { matchTemplate, catalogLines, castPositions, importProblem, isFloorObject, fallbackSpots, settleMove } from './world3d.mjs';
 import { randomUUID } from 'node:crypto';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
-import { produce, estimate } from './produce.mjs';
+import { produce, estimate, route } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
 import { createMoss } from '../media/moss.mjs';
 import { Persona } from './persona.mjs';
@@ -38,6 +42,7 @@ const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题�
  */
 export function registerLab(svc) {
   const { handle, settings } = svc;
+  const { decide } = svc;
   let lab = null;
   let labWs = null;
   const store = () => {
@@ -114,99 +119,97 @@ export function registerLab(svc) {
     };
   }
 
-  async function plan(id, stage, instruction, tr = [], signal) {
-    const s = store();
-    const p = s.get(id);
-    ev(id, { stage: stage || 'director', status: 'running' });
-    const steps = !p.plan || !stage || stage === 'director' ? PLAN_STAGES : [stage];
-    for (const st of steps) trace(id, tr, st, 'running');
-    // Turn the streaming plan into progress on the trace rows: the director's line first, then
-    // each shot as it is written.
-    const status = (st) => tr.find((r) => r.step === st)?.status;
-    const w = watchCall((e) => {
-      ev(id, e);
-      if (e.done || !e.detail) return;
-      if (steps.length > 1) {
-        if (e.at === 'director') trace(id, tr, 'director', 'running', e.detail);
-        else { if (status('director') === 'running') trace(id, tr, 'director', 'done'); trace(id, tr, 'shots', 'running', e.detail); }
-      } else trace(id, tr, steps[0], 'running', e.detail);
-    }, { kind: 'plan', step: steps[0] });
-    try {
-      const cat = catalog();
-      const args = { client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, resources: svc.resources, persona: persona().digest(cat), motion: await motionReady(), signal, onProgress: w.onProgress };
-      const next = !p.plan || !stage || stage === 'director' ? await planAll(args) : await replanStage({ ...args, stage, instruction });
-      const fresh = s.get(id);
-      // Characters cast from the asset library keep their identity, outfit, voice and reference.
-      for (const pick of fresh.castPicks || []) {
-        const cs = next.director.characters || (next.director.characters = []);
-        let c = cs.find((x) => x.id === pick.id) || cs.find((x) => x.name === pick.name);
-        if (!c) { c = { ...pick }; cs.push(c); }
-        Object.assign(c, { name: pick.name, identity: pick.identity, wardrobe: c.wardrobe && stage === 'cast' ? c.wardrobe : pick.wardrobe, voice: pick.voice || c.voice, look: [pick.identity, c.wardrobe || pick.wardrobe].filter(Boolean).join('；'), asset: pick.asset });
-        if (c.id !== pick.id) { for (const sh of next.shots) { sh.characters = (sh.characters || []).map((x) => (x === c.id ? pick.id : x)); for (const st of sh.state || []) if (st.id === c.id) st.id = pick.id; } c.id = pick.id; }
-        if (pick.ref) { fresh.assets.characters[pick.id] = pick.ref; fresh.locks = { ...(fresh.locks || {}), characters: { ...(fresh.locks?.characters || {}), [pick.id]: true } }; }
-      }
-      fresh.plan = next;
-      fresh.title = next.director.title || fresh.title;
-      fresh.usage.llmCalls++;
-      const touched = !stage || stage === 'director' ? PLAN_STAGES : [stage];
-      for (const st of touched) fresh.stages[st] = 'done';
-      for (const st of staleAfter(touched[touched.length - 1])) if (fresh.stages[st] === 'done') fresh.stages[st] = 'stale';
-      if (!stage || stage === 'director' || stage === 'shots') { fresh.assets.keyframes = {}; fresh.assets.clips = {}; fresh.assets.final = null; }
-      // A changed character: its reference sheet is redrawn (unless the user locked it) and the
-      // shots it appears in are made again.
-      const oldChars = new Map((p.plan?.director?.characters || []).map((c) => [c.id, `${c.identity}|${c.wardrobe}|${c.look}`]));
-      for (const c of next.director.characters || []) {
-        if (!oldChars.has(c.id) || oldChars.get(c.id) === `${c.identity}|${c.wardrobe}|${c.look}`) continue;
-        if (!fresh.locks?.characters?.[c.id]) delete fresh.assets.characters[c.id];
-        for (const sh of next.shots) if ((sh.characters || []).includes(c.id)) { delete fresh.assets.keyframes[sh.n]; delete fresh.assets.clips[sh.n]; }
-      }
-      // A camera/lighting change makes keyframes and clips of the changed shots stale; we keep the
-      // files but drop the links so the next generation remakes them.
-      if (['camera', 'lighting'].includes(stage)) { fresh.assets.keyframes = {}; fresh.assets.clips = {}; }
-      if (stage === 'sound') { fresh.assets.clips = {}; fresh.assets.bgm = null; }
-      s.save(fresh);
-      w.end();
-      const det = planDetails(next);
-      for (const st of steps) trace(id, tr, st, 'done', det[st]);
-      ev(id, { stage: stage || 'director', status: 'done' });
-      // Shots from the user's own footage are cut right away: it is local and free.
-      if (next.shots.some((x) => isFootageShot(fresh, x) && !fresh.assets.clips[x.n]?.file) && !jobs.has(id)) { try { generate(id, { what: 'footage' }); } catch {} }
-      return fresh;
-    } catch (e) {
-      w.end();
-      for (const st of steps) if (status(st) !== 'done') trace(id, tr, st, 'failed', signal?.aborted ? '已停止' : String(e.message).slice(0, 80));
-      ev(id, { stage: stage || 'director', status: 'failed', error: e.message });
-      throw e;
+  function savePlan(s, fresh, stage, next, tr) {
+    const id = fresh.id;
+    const steps = stage === 'director' ? PLAN_STAGES : [stage];
+    const previous = fresh.plan;
+    // Characters cast from the asset library keep their identity, outfit, voice and reference.
+    for (const pick of fresh.castPicks || []) {
+      const cs = next.director.characters || (next.director.characters = []);
+      let c = cs.find((x) => x.id === pick.id) || cs.find((x) => x.name === pick.name);
+      if (!c) { c = { ...pick }; cs.push(c); }
+      Object.assign(c, { name: pick.name, identity: pick.identity, wardrobe: c.wardrobe && stage === 'cast' ? c.wardrobe : pick.wardrobe, voice: pick.voice || c.voice, look: [pick.identity, c.wardrobe || pick.wardrobe].filter(Boolean).join('；'), asset: pick.asset });
+      if (c.id !== pick.id) { for (const sh of next.shots) { sh.characters = (sh.characters || []).map((x) => (x === c.id ? pick.id : x)); for (const st of sh.state || []) if (st.id === c.id) st.id = pick.id; } c.id = pick.id; }
+      if (pick.ref) { fresh.assets.characters[pick.id] = pick.ref; fresh.locks = { ...(fresh.locks || {}), characters: { ...(fresh.locks?.characters || {}), [pick.id]: true } }; }
     }
+    fresh.plan = next;
+    fresh.title = next.director.title || fresh.title;
+    for (const st of steps) fresh.stages[st] = 'done';
+    for (const st of staleAfter(steps.at(-1))) if (fresh.stages[st] === 'done') fresh.stages[st] = 'stale';
+    if (stage === 'director' || stage === 'shots') { fresh.assets.keyframes = {}; fresh.assets.clips = {}; fresh.assets.final = null; }
+    // A changed character: its reference sheet is redrawn (unless the user locked it) and the
+    // shots it appears in are made again.
+    const oldChars = new Map((previous?.director?.characters || []).map((c) => [c.id, `${c.identity}|${c.wardrobe}|${c.look}`]));
+    for (const c of next.director.characters || []) {
+      if (!oldChars.has(c.id) || oldChars.get(c.id) === `${c.identity}|${c.wardrobe}|${c.look}`) continue;
+      if (!fresh.locks?.characters?.[c.id]) delete fresh.assets.characters[c.id];
+      for (const sh of next.shots) if ((sh.characters || []).includes(c.id)) { delete fresh.assets.keyframes[sh.n]; delete fresh.assets.clips[sh.n]; }
+    }
+    // A camera/lighting change makes keyframes and clips of the changed shots stale; we keep the
+    // files but drop the links so the next generation remakes them.
+    if (['camera', 'lighting'].includes(stage)) { fresh.assets.keyframes = {}; fresh.assets.clips = {}; fresh.assets.final = null; }
+    if (stage === 'sound') { fresh.assets.clips = {}; fresh.assets.bgm = null; fresh.assets.final = null; }
+    const det = planDetails(next);
+    s.save(fresh);
+    for (const st of steps) trace(id, tr, st, 'done', det[st]);
+    ev(id, { stage: stage || 'director', status: 'done' });
+    // Shots from the user's own footage are cut right away: it is local and free.
+    if (next.shots.some((x) => isFootageShot(fresh, x) && !fresh.assets.clips[x.n]?.file) && !jobs.has(id)) { try { generate(id, { what: 'footage' }); } catch {} }
+    return fresh;
   }
 
-  // Remotion shots need a local animation runtime: Docker with the image built from runtime/remotion
-  // (a developer machine; installers do not carry it), or SKILLSSTUDIO_MOTION=1. Without it the
-  // planner never routes a shot to Remotion. Checked at most once a minute.
-  let motionSeen = { at: 0, ok: false };
-  async function motionReady() {
-    if (process.env.SKILLSSTUDIO_MOTION === '1') return true;
-    if (process.env.SKILLSSTUDIO_MOTION === '0') return false;
-    if (Date.now() - motionSeen.at < 60000) return motionSeen.ok;
-    const { execFile } = await import('node:child_process');
-    const ok = await new Promise((done) => execFile('docker', ['image', 'inspect', 'skillsstudio-motion:1'], { timeout: 8000, windowsHide: true }, (e) => done(!e)));
-    motionSeen = { at: Date.now(), ok };
-    return ok;
+  async function motionStatus() {
+    const { codexInstalled, codexDownloadable, codexError } = await codexStatus().catch(err =>
+      ({ codexInstalled: false, codexDownloadable: false, codexError: err.message }));
+    let rendererError;
+    try { localRenderer(); } catch (err) { rendererError = err.message; }
+    const override = process.env.SKILLSSTUDIO_MOTION;
+    const runtime = override === '1' || (override !== '0' && (codexInstalled || codexDownloadable) && !rendererError);
+    return { runtime, codexInstalled, codexDownloadable, codexError, rendererInstalled: !rendererError, rendererError };
+  }
+  const motionReady = async () => (await motionStatus()).runtime;
+
+  handle('lab:motionStatus', async () => ({
+    ...await motionStatus(),
+    authorConfigured: await motionProvider(settings).then(() => true, () => false),
+  }));
+
+  function checkExecutor(p, shot, motion) {
+    if (shot.executor !== undefined && !['video', 'remotion'].includes(shot.executor)) throw Error('Use executor "video" or "remotion".');
+    const target = route(p, shot);
+    if ((target === 'remotion' || shot.overlay) && !motion) throw Error('Remotion is unavailable. Check the local Codex CLI, Remotion renderer and Chrome or Edge. The plan was not changed.');
+    return target;
   }
 
-  function setShot(p, n, fields) {
+  function setShot(p, n, fields, motion) {
     const sh = p.plan?.shots.find((x) => x.n === n);
     if (!sh) return false;
-    const allowed = ['act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'skills', 'story', 'state', 'source'];
+    const allowed = ['act', 'seconds', 'what', 'shot_size', 'camera', 'lighting', 'dialogue', 'sfx', 'music_cue', 'transition', 'characters', 'setting', 'skills', 'story', 'state', 'source', 'overlay'];
     // Names models tend to use for the picture field.
     const ALIAS = { description: 'what', picture: 'what', action: 'what', 画面: 'what', light: 'lighting', sound: 'sfx', duration: 'seconds' };
     fields = Object.fromEntries(Object.entries(fields || {}).map(([k, v]) => [ALIAS[k] || k, v]));
+    const seconds = 'seconds' in fields ? Math.max(1, Math.min(15, Number(fields.seconds) || sh.seconds)) : sh.seconds;
+    if ('overlay' in fields) {
+      fields.overlay = parseOverlay(fields.overlay, seconds);
+      if (overlayKey(fields.overlay) !== overlayKey(sh.overlay)) {
+        if (p.assets.clips[n]?.base) p.assets.clips[n] = p.assets.clips[n].base;
+        if (!sh.overlayId) sh.overlayId = randomUUID();
+        p.assets.final = null;
+      }
+    }
+    if (!('overlay' in fields) && sh.overlay && seconds !== sh.seconds) parseOverlay(sh.overlay, seconds);
     for (const [k, v] of Object.entries(fields || {})) if (allowed.includes(k)) sh[k] = k === 'seconds' ? Math.max(1, Math.min(15, Number(v) || sh.seconds)) : v;
-    if (fields?.source) Object.assign(sh, clampSource(sh, p.footage));
+    if (fields.source !== undefined) Object.assign(sh, clampSource(sh, p.footage));
+    if (sh.overlay) parseOverlay(sh.overlay, sh.seconds);
+    if (motion !== undefined) {
+      if (fields.executor !== undefined) sh.executor = fields.executor;
+      const target = checkExecutor(p, sh, motion);
+      setExecutor(sh, target === 'remotion' ? 'remotion' : 'video');
+    }
     // Anything visual or audible changed: this shot's media must be remade.
-    if (Object.keys(fields || {}).some((k) => ['what', 'shot_size', 'camera', 'lighting', 'characters', 'setting', 'state', 'source'].includes(k))) delete p.assets.keyframes[n];
-    if (Object.keys(fields || {}).some((k) => k !== 'music_cue' && k !== 'transition')) {
-      if (p.assets.clips[n]?.kind === 'remotion' && !sh.source?.footage) p.assets.clips[n].stale = true;
+    if (Object.keys(fields).some((k) => ['executor', 'what', 'shot_size', 'camera', 'lighting', 'characters', 'setting', 'state', 'source'].includes(k))) delete p.assets.keyframes[n];
+    if (Object.keys(fields).some((k) => (allowed.includes(k) || k === 'executor') && !['music_cue', 'transition', 'overlay'].includes(k))) {
+      if (p.assets.clips[n]?.kind === 'remotion' && route(p, sh) === 'remotion') p.assets.clips[n].stale = true;
       else delete p.assets.clips[n];
     }
     return true;
@@ -681,13 +684,15 @@ export function registerLab(svc) {
     return store().save(p).check;
   });
 
-  handle('lab:update', (id, patch = {}) => {
+  handle('lab:update', async (id, patch = {}) => {
+    const fields = patch.shot?.fields;
+    const motion = fields?.executor !== undefined || fields?.source !== undefined ? await motionReady() : undefined;
     const p = store().get(id);
     if (patch.brief !== undefined) p.brief = String(patch.brief);
     if (patch.duration !== undefined) p.duration = Math.max(5, Math.min(600, Number(patch.duration) || p.duration));
     if (patch.ratio && ['16:9', '9:16', '1:1'].includes(patch.ratio)) p.ratio = patch.ratio;
     if (patch.note !== undefined) p.note = String(patch.note);
-    if (patch.shot) setShot(p, Number(patch.shot.n), patch.shot.fields);
+    if (patch.shot) setShot(p, Number(patch.shot.n), fields, motion);
     if (patch.director && p.plan) Object.assign(p.plan.director, patch.director);
     if (patch.editPrefs) p.editPrefs = { ...(p.editPrefs || {}), ...Object.fromEntries(Object.entries(patch.editPrefs).filter(([k]) => ['beats', 'exposure', 'trimHead', 'levels'].includes(k)).map(([k, v]) => [k, !!v])) };
     return store().save(p);
@@ -811,9 +816,10 @@ export function registerLab(svc) {
     p.ingredients = p.ingredients.filter((x) => x.id !== ingId);
     return store().save(p);
   });
-  handle('lab:plan', traced('plan', (a = {}) => ({ stage: a.stage || 'all', instruction: a.instruction || '' }), async (id, { stage, instruction } = {}) => {
-    const ac = startCall(id);
-    try { return await plan(id, stage, instruction, [], ac.signal); } finally { endCall(id, ac); }
+  handle('lab:plan', traced('plan', (a = {}) => ({ stage: a.stage || 'all', instruction: a.instruction || '' }), async (id, { stage, instruction, requestId } = {}) => {
+    const required = !store().get(id).plan || !stage ? 'director' : stage;
+    if (!PLAN_STAGES.includes(required)) throw Error('未知规划环节。');
+    return runDirector(id, { text: `重做${STAGE_ZH[required]}${instruction ? '：' + instruction : ''}`, requestId }, required);
   }));
   handle('lab:cancel', (id) => { calls.get(id)?.abort(); building.get(id)?.abort(); return true; });
   handle('lab:insights', (id) => insights(store().get(id)));
@@ -983,7 +989,7 @@ export function registerLab(svc) {
   handle('lab:archetypes', (id, { q, character, limit } = {}) => {
     const p = store().get(id);
     const c = character && p.plan?.director?.characters?.find((x) => x.id === character);
-    const query = [q, c?.role, c?.identity, c?.wardrobe, p.brief, p.plan?.director?.style_anchor].filter(Boolean).join(' ');
+    const query = [q, c?.role, c?.identity, c?.wardrobe, p.brief, p.plan?.director?.base_style ?? p.plan?.director?.style_anchor].filter(Boolean).join(' ');
     return rankArchetypes(castLib().items || [], query, Math.min(40, Number(limit) || 16));
   });
   handle('lab:applyArchetype', (id, { character, key } = {}) => {
@@ -1009,7 +1015,73 @@ export function registerLab(svc) {
   handle('persona:reflect', async () => { await persona().reflect({ client: svc.client(), model: settings.get('model') }); return persona().view(); });
   handle('lab:estimate', (id, { what, shots } = {}) => estimate(store().get(id), what, shots, prices()));
 
-  handle('lab:chat', traced('chat', (a = {}) => ({ message: String(a.choice || a.text || '').slice(0, 8000), choice: !!a.choice }), async (id, { text, choice, shown, stage: pointed } = {}) => {
+  function applyEdits(p, edits, done) {
+    const hadPlan = !!p.plan;
+    for (const e of edits) {
+      if (!hadPlan && (e.type === 'set_shot' || e.type === 'remove_shot')) continue; // it never saw these shots
+      let fields = {};
+      try { fields = e.fields ? JSON.parse(e.fields) : {}; } catch {}
+      if (e.type === 'set_shot') { if (setShot(p, e.n, fields)) done.push(`改了第 ${e.n} 镜`); }
+      else if (e.type === 'remove_shot' && p.plan) { p.plan.shots = p.plan.shots.filter((x) => x.n !== e.n).map((x, i) => ({ ...x, n: i + 1 })); p.assets.keyframes = {}; p.assets.clips = {}; done.push(`删了第 ${e.n} 镜`); }
+      else if (e.type === 'set_brief') { if (fields.brief) p.brief = fields.brief; if (fields.duration) p.duration = Number(fields.duration); if (fields.ratio) p.ratio = fields.ratio; done.push('更新了需求'); }
+      else if (e.type === 'add_skill') { try { addIngredient(p, fields); done.push(`加入技能 ${fields.id}`); } catch {} }
+    }
+  }
+
+  // Work on a fresh, detached project. A rejected submission leaves the queued
+  // edits intact for a retry. A successful receipt means the plan is on disk.
+  function directorPlanning({ s, id, cat, tr, signal, required, done }) {
+    function preview(turn, notes) {
+      signal.throwIfAborted();
+      if (s !== store()) throw Error('工作区已切换。');
+      const fresh = s.get(id);
+      applyEdits(fresh, turn.edits, notes);
+      fresh.ledger = applyLedger(fresh.ledger, turn.ledger, fresh.chat.length);
+      return fresh;
+    }
+    return {
+      required,
+      async context(turn) {
+        const motion = await motionReady();
+        return planningContext(materialize(preview(turn, [])), cat, svc.resources, motion);
+      },
+      async submit(turn, stage, plan) {
+        const motion = await motionReady();
+        const notes = [];
+        const fresh = preview(turn, notes);
+        if (required && required !== stage) throw Error('只能重做指定的环节。');
+        if (plan.shots.some((shot, i) => shot.n !== i + 1 || !shot.what.trim())) throw Error('请从 1 开始连续编号并填写每镜画面。');
+        if (stage !== 'director' && stage !== 'shots' && plan.shots.length !== fresh.plan?.shots.length)
+          throw Error('局部重做不能增删镜头。');
+        if (stage === 'director' || stage === 'shots') {
+          const director = stage === 'director' ? plan.director : fresh.plan?.director;
+          if (!director) throw Error('请先提交完整 director 规划。');
+          for (const shot of plan.shots) checkExecutor({ footage: fresh.footage, plan: { director } }, shot, motion);
+        }
+        const next = mergePlan(fresh, stage, plan, motion);
+        const saved = savePlan(s, fresh, stage, next, tr);
+        done.push(...notes, '已保存' + STAGE_ZH[stage]);
+        return materialize(saved);
+      },
+    };
+  }
+
+  const activeTurns = new Map();
+  handle('lab:steer', async (id, { turnId, text, stage } = {}) => {
+    const active = activeTurns.get(id);
+    const typed = String(text || '').trim();
+    if (!active || active.owner !== calls.get(id) || active.turnId !== turnId || !typed || active.store !== store()) return false;
+    const accepted = await active.steer('## 用户追加要求\n' + typed + stagePointer(stage));
+    if (!accepted) return false;
+    const p = active.store.get(id);
+    p.chat.push({ role: 'user', text: typed, ...(stage?.sceneId ? { pointed: pointerLabel(stage) } : {}),
+      steered: true, at: new Date().toISOString() });
+    active.store.save(p);
+    return true;
+  });
+
+  handle('lab:chat', traced('chat', (a = {}) => ({ message: String(a.choice || a.text || '').slice(0, 8000), choice: !!a.choice }), (id, args) => runDirector(id, args)));
+  async function runDirector(id, { text, choice, shown, stage: pointed, requestId } = {}, required) {
     const s = store();
     let p = s.get(id);
     const typed = choice ? `${choice}` : String(text || '').trim();
@@ -1022,6 +1094,7 @@ export function registerLab(svc) {
     s.save(p);
     ev(id, { stage: 'agent', status: 'running' });
     const tr = [];
+    const done = [];
     const ac = startCall(id);
     const root = p.root || p.id;
     learn('turn', { project: root });
@@ -1031,19 +1104,31 @@ export function registerLab(svc) {
     }
     try {
       // First message of an empty project: it is the brief.
-      if (!p.brief) { p.brief = typed; s.save(p); }
+      if (!p.brief && !required) { p.brief = typed; s.save(p); }
       const ings = p.ingredients || [];
       trace(id, tr, 'read', 'done', ings.length ? `${ings.length} 条参考 · 借${[...new Set(ings.map((i) => i.role))].join('、')}` : '没有参考');
       const cat = catalog();
       const mem = persona().digest(cat);
       if (mem) trace(id, tr, 'memory', 'done', `用上 ${(mem.match(/^- /gm) || []).length + (/常用技能：/.test(mem) ? 1 : 0)} 条我的偏好`);
       trace(id, tr, 'think', 'running');
-      const canSearch = settings.get('webSearch') !== false;
-      const w = watchCall((e) => ev(id, e), { kind: 'agent', step: 'think' });
+      const ledgerBefore = new Map((p.ledger || []).map((l) => [l.id, `${l.state}|${l.text}`]));
+      const canSearch = !required && settings.get('webSearch') !== false;
+      const w = watchCall((e) => ev(id, e), { kind: 'agent', plain: !svc.decide, step: 'think' });
       let turn;
-      const stage = svc.ensureDirectorX && createStageTools(svc.ensureDirectorX, id, { signal: ac.signal });
+      const stage = required ? null : svc.ensureDirectorX && createStageTools(svc.ensureDirectorX, id, { signal: ac.signal });
       let stageRow = null, stageShown = false;
       const stageOpts = {
+        mcp: decide && !required ? null : {
+          planning: directorPlanning({ s, id, cat, tr, signal: ac.signal, required, done }),
+          onActive(turn) {
+            if (turn && calls.get(id) === ac) activeTurns.set(id, { ...turn, store: s, owner: ac });
+            else if (!turn && activeTurns.get(id)?.owner === ac) activeTurns.delete(id);
+            else return;
+            ev(id, { stage: 'steering', requestId, turnId: turn?.turnId || null });
+          },
+          projectDir: s.dir(id), settings, net: svc.net, readSkill: svc.readSkill, previewShot: setShot,
+          onTool: name => { if (name !== 'stage') trace(id, tr, 'mcp:' + name, 'done', name); },
+        },
         stage,
         onModelCall: () => {
           const current = s.get(id);
@@ -1074,7 +1159,7 @@ export function registerLab(svc) {
       };
       let research = null;
       try {
-        try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, canSearch, signal: ac.signal, onProgress: w.onProgress, ...stageOpts }); } finally { w.end(); }
+        try { turn = await agentTurn({ decide, project: materialize(p), catalog: cat, message: said, persona: mem, canSearch, signal: ac.signal, onProgress: w.onProgress, ...stageOpts }); } finally { w.end(); }
         // The director asked to look something up: search, then let it answer with what came back.
         if (turn.search?.length) {
           trace(id, tr, 'think', 'done', `要查：${turn.search.join('；')}`.slice(0, 80));
@@ -1110,8 +1195,8 @@ export function registerLab(svc) {
           s.save(fresh);
           p = fresh;
           trace(id, tr, 'answer', 'running');
-          const w2 = watchCall((e) => ev(id, e), { kind: 'agent', step: 'answer' });
-          try { turn = await agentTurn({ client: svc.client(), model: settings.get('model'), project: materialize(p), catalog: cat, message: said, persona: mem, research, signal: ac.signal, onProgress: w2.onProgress, ...stageOpts }); } finally { w2.end(); }
+          const w2 = watchCall((e) => ev(id, e), { kind: 'agent', plain: !svc.decide, step: 'answer' });
+          try { turn = await agentTurn({ decide, project: materialize(p), catalog: cat, message: said, persona: mem, research, signal: ac.signal, onProgress: w2.onProgress, ...stageOpts }); } finally { w2.end(); }
           trace(id, tr, 'answer', 'done', [turn.edits.length ? `${turn.edits.length} 处改动` : '', turn.proposals.length ? `${turn.proposals.length} 个提议` : ''].filter(Boolean).join(' · ') || '回答了');
         }
       } finally {
@@ -1121,39 +1206,11 @@ export function registerLab(svc) {
       // What the director decided this turn, as it came out of the model (the trace's answer).
       traceRecord({ type: 'decision', reply: turn.reply, ask: turn.ask, edits: turn.edits, proposals: turn.proposals, ledger: turn.ledger, search: turn.search, researched: (research || []).map((r) => r.query) });
       p = s.get(id);
-      const ledgerBefore = new Map((p.ledger || []).map((l) => [l.id, `${l.state}|${l.text}`]));
       p.ledger = applyLedger(p.ledger, turn.ledger, p.chat.length);
       const learned = p.ledger.filter((l) => ledgerBefore.get(l.id) !== `${l.state}|${l.text}`).map((l) => ({ text: l.text, state: l.state }));
       for (const l of learned) if (l.state === '生效') learn('ledger', { text: l.text, project: root });
-      const done = [];
-      // No plan yet: plan first, so the agent's shot edits have shots to land on. A director
-      // re-plan redoes every station, so other re-plans in the same turn are dropped.
-      let replans = turn.edits.filter((e) => e.type === 'replan');
-      const needsInitialPlan = !p.plan && (!turn.usedStage || turn.edits.some(e => e.type === 'replan' || e.type === 'set_shot') || turn.proposals.length > 0);
-      if (replans.some((r) => r.stage === 'director') || needsInitialPlan) replans = [{ type: 'replan', stage: 'director', instruction: (replans.find((r) => r.stage === 'director') || {}).instruction || '' }];
-      const hadPlan = !!p.plan;
-      if (needsInitialPlan && p.brief) {
-        s.save(p);
-        p = await plan(id, 'director', replans[0].instruction, tr, ac.signal);
-        done.push('做好了完整规划');
-        replans = [];
-      }
-      for (const e of turn.edits) {
-        if (!hadPlan && (e.type === 'set_shot' || e.type === 'remove_shot')) continue; // it never saw these shots
-        let fields = {};
-        try { fields = e.fields ? JSON.parse(e.fields) : {}; } catch {}
-        if (e.type === 'set_shot') { if (setShot(p, e.n, fields)) done.push(`改了第 ${e.n} 镜`); }
-        else if (e.type === 'remove_shot' && p.plan) { p.plan.shots = p.plan.shots.filter((x) => x.n !== e.n).map((x, i) => ({ ...x, n: i + 1 })); p.assets.keyframes = {}; p.assets.clips = {}; done.push(`删了第 ${e.n} 镜`); }
-        else if (e.type === 'set_brief') { if (fields.brief) p.brief = fields.brief; if (fields.duration) p.duration = Number(fields.duration); if (fields.ratio) p.ratio = fields.ratio; done.push('更新了需求'); }
-        else if (e.type === 'add_skill') { try { addIngredient(p, fields); done.push(`加入技能 ${fields.id}`); } catch {} }
-      }
-      s.save(p);
-      for (const r of replans) {
-        p = await plan(id, PLAN_STAGES.includes(r.stage) ? r.stage : 'director', r.instruction, tr, ac.signal);
-        done.push(`重做了${{ director: '导演规划', shots: '镜头规划', camera: '运镜', lighting: '光效', sound: '声音' }[r.stage] || '规划'}`);
-      }
-      p = s.get(id);
-      const planned = tr.some((r) => PLAN_STAGES.includes(r.step) && r.status === 'done');
+      applyEdits(p, turn.edits, done);
+      const planned = !!turn.planned;
       const sources = (research || []).flatMap((r) => r.sources).filter((x, i, a) => a.findIndex((y) => y.url === x.url) === i).slice(0, 8);
       p.chat.push({ role: 'agent', text: turn.reply, ask: turn.ask, proposals: describeProposals(p, turn.proposals, prices()), done, learned, planned, searched: (research || []).map((r) => r.query), sources, trace: tr.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })), at: new Date().toISOString() });
       s.save(p);
@@ -1163,14 +1220,17 @@ export function registerLab(svc) {
       p = s.get(id);
       const halted = stopped(e, ac);
       for (const r of tr) if (r.status === 'running') Object.assign(r, { status: 'failed', detail: halted ? '已停止' : r.detail });
-      p.chat.push({ role: 'agent', text: halted ? '已停止。改一下要求再发，或者直接再发一次。' : `出错了：${e.message}`, error: !halted, stopped: halted, trace: tr.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })), at: new Date().toISOString() });
+      const planned = tr.some(r => PLAN_STAGES.includes(r.step) && r.status === 'done');
+      const detail = halted ? '已停止。改一下要求再发，或者直接再发一次。' : `出错了：${e.message}`;
+      p.chat.push({ role: 'agent', planned, done, text: planned ? '规划已保存。' + detail : detail, error: !halted, stopped: halted, trace: tr.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })), at: new Date().toISOString() });
       s.save(p);
       ev(id, { stage: 'agent', status: halted ? 'stopped' : 'failed', error: halted ? '' : e.message });
+      if (required) throw e;
       return p;
     } finally {
       endCall(id, ac);
     }
-  }));
+  }
 
   function generate(id, { what, shots } = {}) {
     if (jobs.has(id)) throw new Error('这个实验正在生成，等它结束或先停止。');
@@ -1213,9 +1273,12 @@ export function registerLab(svc) {
         for (const sh of fresh.plan?.shots || []) {
           const was = p.plan.shots.find((o) => o.n === sh.n);
           if (was && JSON.stringify({ ...was, music_cue: 0, transition: 0 }) !== JSON.stringify({ ...sh, music_cue: 0, transition: 0 })) {
-            if (acceptedClips[sh.n]?.kind === 'remotion' && acceptedClips[sh.n].stale) fresh.assets.clips[sh.n] = acceptedClips[sh.n];
+            const baseFields = x => JSON.stringify({ ...x, music_cue: 0, transition: 0, overlay: '', overlayId: '' });
+            const overlayOnly = baseFields(was) === baseFields(sh);
+            if (acceptedClips[sh.n] && (overlayOnly || (acceptedClips[sh.n].kind === 'remotion' && acceptedClips[sh.n].stale))) fresh.assets.clips[sh.n] = acceptedClips[sh.n];
             else delete fresh.assets.clips[sh.n];
-            delete fresh.assets.keyframes[sh.n];
+            if (!overlayOnly) delete fresh.assets.keyframes[sh.n];
+            fresh.assets.final = null;
           }
         }
         fresh.usage = x.usage;
@@ -1229,7 +1292,7 @@ export function registerLab(svc) {
         return fresh.ratio === p.ratio && JSON.stringify(fresh.plan?.shots.find(x => x.n === shot.n)) === JSON.stringify(shot);
       };
       const motionSkills = () => motionSkillFiles(s.get(id).ingredients, catalog(), svc.resources, svc.mineRoot?.());
-      const ctx = { get moss() { return moss(); }, motionSkills, motionIsCurrent, motionReady, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
+      const ctx = { get moss() { return moss(); }, renderMotion: svc.renderMotion, motionSkills, motionIsCurrent, motionReady, store: s, settings, project: p, save, emit: (e) => ev(id, e), signal: ac.signal, ffmpeg: svc.tools().ffmpeg };
       try {
         await traces.run(id, { kind: 'generate', what: what || 'all', shots: shots || [] }, () => produce(ctx, what || 'all', shots));
         const allClips = p.plan.shots.every((x) => p.assets.clips[x.n]?.file);
@@ -1272,14 +1335,18 @@ export function registerLab(svc) {
   });
   // An outside agent (the user's own Claude or ChatGPT, through the local agent connection) writes
   // the whole plan itself instead of calling the app's planner.
-  handle('lab:applyPlan', (id, plan) => {
-    const s = store();
-    const p = s.get(id);
+  handle('lab:applyPlan', async (id, plan) => {
     const d = plan?.director;
     if (!d || typeof d !== 'object' || !Array.isArray(plan.shots) || !plan.shots.length) throw new Error('A plan needs a director object and at least one shot.');
     if (plan.shots.some((x) => !String(x?.what || '').trim())) throw new Error('Every shot needs "what".');
+    if (d.forbidVideoModel !== undefined && typeof d.forbidVideoModel !== 'boolean') throw Error('forbidVideoModel must be a boolean.');
+    const needsMotion = d.forbidVideoModel || plan.shots.some(x => x.executor === 'remotion' || x.overlay);
+    const motion = needsMotion && await motionReady();
+    const s = store();
+    const p = s.get(id);
+    for (const shot of plan.shots) checkExecutor({ footage: p.footage, plan }, shot, motion);
     const director = { acts: [], characters: [], settings: [], setups: [], ...d };
-    const next = { director, shots: normalizeShots(plan.shots, p.footage, director.forbidVideoModel, false) };
+    const next = { director, shots: normalizeShots(plan.shots, p.footage, director.forbidVideoModel, motion) };
     p.plan = next;
     p.title = director.title || p.title;
     for (const st of PLAN_STAGES) p.stages[st] = 'done';

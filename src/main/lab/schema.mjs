@@ -1,3 +1,5 @@
+import { OVERLAY_SCHEMA } from './overlay.mjs';
+
 // JSON shapes of the Lab: the production plan (director → shots → camera → lighting → sound) and
 // the agent's reply. Strict-output friendly: every object lists all keys as required.
 const str = (description) => ({ type: 'string', description });
@@ -10,6 +12,7 @@ export const PLAN_STAGES = ['director', 'cast', 'shots', 'camera', 'lighting', '
 
 const SHOT = obj({
   executor: { type: 'string', enum: ['video', 'remotion'], description: 'For generated pictures: video model or silent programmatic animation. Ignored for existing footage.' },
+  overlay: OVERLAY_SCHEMA,
   n: { type: 'integer' },
   act: str('Which act of the director plan this shot belongs to.'),
   seconds: num('Planned length on the timeline, 2–15.'),
@@ -46,7 +49,8 @@ export const PLAN_SCHEMA = obj({
     logline: str('One sentence.'),
     mood_curve: str('How the feeling moves, e.g. "quiet → anticipation → warmth".'),
     acts: arr(obj({ name: str(''), seconds: num(''), purpose: str('') })),
-    style_anchor: str('Look shared by every shot: medium, lens, grain, palette, era. Reused verbatim in every prompt.'),
+    base_style: str('Look of the underlying camera image only: medium, lens, grain, palette, era. No motion graphics, overlay layout or caption direction.'),
+    motion_style: str('Visual direction for Remotion only: graphics, diagrams, typography, labels and animation. Empty when unused.'),
     premise: str('The story in one or two sentences: who wants what, what stands in the way, how it ends.'),
     characters: arr(obj({
       id: str('short ascii id'),
@@ -79,7 +83,7 @@ export const AGENT_SCHEMA = obj({
     stage: str('for replan: director|cast|shots|camera|lighting|sound; else ""'),
     instruction: str('for replan: what to change; else ""'),
     n: { type: 'integer', description: 'shot number for set_shot/remove_shot, else 0' },
-    fields: str('for set_shot: JSON object text with any of what, shot_size, camera, lighting, dialogue, sfx, music_cue, seconds, transition; for set_brief: JSON with brief/duration/ratio; for add_skill: JSON {"id":"<catalog id>","role":"…"}; else ""'),
+    fields: str('for set_shot: JSON object text with any of what, shot_size, camera, lighting, dialogue, sfx, music_cue, seconds, transition, overlay (null removes it; otherwise an object with brief, text, placement, start, end, style, animation; times in shot seconds, 0 <= start < end <= shot.seconds); for set_brief: JSON with brief/duration/ratio; for add_skill: JSON {"id":"<catalog id>","role":"…"}; else ""'),
   })),
   search: arr({ type: 'string' }, '0–3 web search queries when the answer needs facts, real references, trends or anything current you are not sure of; empty otherwise'),
   proposals: arr(obj({ what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'all'] }, shots: arr({ type: 'integer' }), label: str('button text, e.g. "先出 12 张关键帧"') })),

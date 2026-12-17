@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
+import { fileURLToPath } from 'node:url';
 
 const OUT = process.argv[2] || path.join(process.cwd(), 'build', 'icon.icns');
 const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'icns-'));
@@ -14,7 +15,7 @@ const chunks = [];
 for (const [type, size] of entries) {
   if (!cache.has(size)) {
     const f = path.join(tmp, `${size}.png`);
-    execFileSync(process.execPath, [path.join(path.dirname(new URL(import.meta.url).pathname), 'make-icon.mjs'), f, String(size)], { stdio: 'ignore' });
+    execFileSync(process.execPath, [fileURLToPath(new URL('./make-icon.mjs', import.meta.url)), f, String(size)], { stdio: 'ignore' });
     cache.set(size, fs.readFileSync(f));
   }
   const png = cache.get(size);

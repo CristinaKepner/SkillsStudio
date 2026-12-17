@@ -16,6 +16,11 @@ import { screenVideo, shotsInSegments } from '../src/main/media/screen.mjs';
 import { reverseCandidate, renderSkillDraft } from '../src/main/reverse/reverse.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith('--') ? [...a, [x.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true]] : a), []));
+if (args.library) {
+  const { DIRS } = await import('./library/config.mjs');
+  args.manifest ||= path.join(DIRS.sources, 'reverse-manifest.jsonl');
+  args.out ||= DIRS.runs;
+}
 const OUT = path.resolve(args.out || 'batch-out');
 const CONC = Number(args.concurrency || 6);
 const MODEL = args.model || 'claude-opus-5-5';

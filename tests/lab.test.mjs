@@ -14,7 +14,7 @@ import { createMoss, firstJson } from '../src/main/media/moss.mjs';
 import { cleanLabels } from '../scripts/library/taxonomy.mjs';
 
 const plan = {
-  director: { style_anchor: 'warm film grain', characters: [{ id: 'a', name: 'Mei', look: 'short black hair, green apron' }], settings: [{ id: 'cafe', name: 'café', look: 'wood counter' }], music: { brief: 'piano', bpm: 90 } },
+  director: { base_style: 'warm film grain', motion_style: 'animated engineering diagram', characters: [{ id: 'a', name: 'Mei', look: 'short black hair, green apron' }], settings: [{ id: 'cafe', name: 'café', look: 'wood counter' }], music: { brief: 'piano', bpm: 90 } },
   shots: [
     { n: 1, seconds: 3, what: 'Mei opens the shutter', shot_size: 'MS', camera: 'slow tilt up', lighting: 'blue dawn', dialogue: '', sfx: 'metal shutter', characters: ['a'], setting: 'cafe', transition: 'fade' },
     { n: 2, seconds: 6.5, what: 'A guest enters', shot_size: 'MCU', camera: 'push in', lighting: 'sun through door', dialogue: '早，老样子？', sfx: 'wind chime', characters: ['a'], setting: 'cafe', transition: 'cut' },
@@ -36,7 +36,7 @@ test('clip and bgm lengths respect model limits', () => {
 test('estimate counts only what is missing', () => {
   const p = { plan, assets: { characters: {}, keyframes: { 1: 'x.png' }, clips: { 1: { file: 'a.mp4' } }, bgm: null } };
   const e = estimate(p, 'all', null, {});
-  assert.equal(e.images, 2); // one character + keyframe of shot 2
+  assert.equal(e.images, 3); // character and setting references + keyframe of shot 2
   assert.equal(e.videoSeconds, 7 + bgmParts(9.5)[0]);
   assert.equal(e.cost, null);
   assert.equal(estimate(p, 'clips', [2], { priceVideoSecond: 1 }).cost, 7);

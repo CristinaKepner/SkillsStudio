@@ -5,7 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { mineEntries } from '../src/main/lab/mine.mjs';
 import { ingredientText, skillMenu } from '../src/main/lab/plan.mjs';
-import { motionSkillFiles, motionSkillInvocation, skillTarget } from '../src/main/lab/motion-skills.mjs';
+import { motionSkillFiles, skillTarget } from '../src/main/lab/motion-skills.mjs';
 
 test('selected animation skills go to the CLI with their references, not to director planning', async t => {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'skill-routing-'));
@@ -26,7 +26,6 @@ test('selected animation skills go to the CLI with their references, not to dire
   assert.match(bundle.files['mine-orbit/SKILL.md'], /PRIVATE_orbit/);
   assert.equal(bundle.files['mine-orbit/rules/sample.md'], 'reference');
   assert.equal(motionSkillFiles([], catalog, root, root).names.length, 0);
-  assert.ok(motionSkillInvocation(bundle, ['claude'], 'go').input.includes('motion:mine-orbit'));
   assert.equal(skillTarget({ name: 'remotion-best-practices' }), 'remotion');
   assert.equal(skillTarget({ name: 'animation-storyboarding' }), 'director');
 });

@@ -2,7 +2,8 @@
 // BGM bed → edit. Every file is written under the project folder and recorded by its
 // workspace-relative path, so a fork reuses what it did not change.
 import fs from 'node:fs';
-import { renderRemotionShot } from './remotion.mjs';
+import { renderRemotionShot, compositeMotionOverlay } from './remotion.mjs';
+import { overlayPending } from './overlay.mjs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -46,12 +47,14 @@ export function castLines(plan, shot) {
   }).filter(Boolean);
 }
 
+const baseStyle = director => director.base_style || 'Natural cinematic photography';
+
 export function keyframePrompt(plan, shot, ratio, refNames = []) {
   const d = plan.director;
   const chars = castLines(plan, shot);
   const set = byId(d.settings, shot.setting);
   return [
-    `Opening frame of a film shot, ${ratio}. Style: ${d.style_anchor}.`,
+    `Opening frame of a film shot, ${ratio}. Style: ${baseStyle(d)}.`,
     refNames.length ? `Reference images, in order: ${refNames.join('; ')}. Every character must be the same person as in their reference image: same face, age, hair, build and wardrobe (unless this shot changes the wardrobe below). Keep the setting's look from its reference.` : '',
     set ? `Setting: ${set.name} — ${set.look}.` : '',
     chars.length ? `Characters in this shot: ${chars.join(' | ')}.` : '',
@@ -79,7 +82,7 @@ export function clipPrompt(plan, shot, language) {
     place?.look ? `Setting (the same place in every shot): ${place.name ? `${place.name} — ` : ''}${place.look}.` : '',
     chars.length ? `Characters (keep exactly as described, same people as in the first frame): ${chars.join(' | ')}.` : '',
     `Camera: ${shot.camera}. Shot size ${shot.shot_size}.`,
-    `Lighting: ${shot.lighting}. Style: ${d.style_anchor}.`,
+    `Lighting: ${shot.lighting}. Style: ${baseStyle(d)}.`,
     `Sound: ${sound}`,
     'Natural motion, consistent character appearance, physically plausible.',
     NO_TEXT,
@@ -96,10 +99,14 @@ export function bgmPrompt(plan, seconds, part, parts) {
   ].join(' ');
 }
 
-/** What a generation request would make, for the confirmation line. */
-function route(project, shot) {
+export function route(project, shot) {
   if (isFootageShot(project, shot)) return 'footage';
   return project.plan.director?.forbidVideoModel || shot.executor === 'remotion' ? 'remotion' : 'video';
+}
+
+// Older generated references and first frames may already contain the combined animation style.
+function baseInput(file) {
+  return file && !/(?:^|\/)(?:keyframes\/\d+\.png|refs\/(?:char|set)-[^/]+\.png)$/i.test(file) ? file : undefined;
 }
 
 function generateMusic(project, what) {
@@ -117,12 +124,12 @@ export function estimate(project, what, shots, prices = {}) {
   let images = 0;
   let videoSeconds = 0;
   const want = (k) => what === k || what === 'all';
-  if (want('characters')) images += needRefs(project).filter((x) => x.kind === 'characters').length;
-  if (want('keyframes')) images += list.filter((s) => !project.assets.keyframes[s.n]).length;
+  if (want('characters') || want('keyframes')) images += needRefs(project).length;
+  if (want('keyframes')) images += list.filter((s) => !baseInput(project.assets.keyframes[s.n])).length;
   if (want('clips')) videoSeconds += list.filter((s) => !project.assets.clips[s.n]?.file).reduce((a, s) => a + clipSeconds(s.seconds), 0);
   if (generateMusic(project, what) && !project.assets.bgm?.file) videoSeconds += bgmParts(totalSeconds(plan)).reduce((a, b) => a + b, 0);
   const cost = prices.priceImage || prices.priceVideoSecond ? Math.round((images * (prices.priceImage || 0) + videoSeconds * (prices.priceVideoSecond || 0)) * 100) / 100 : null;
-  const motionShots = want('clips') ? plan.shots.filter(s => (!shots?.length || shots.includes(s.n)) && route(project, s) === 'remotion' && (!project.assets.clips[s.n]?.file || project.assets.clips[s.n].stale)).length : 0;
+  const motionShots = want('clips') ? plan.shots.filter(s => (!shots?.length || shots.includes(s.n)) && ((route(project, s) === 'remotion' && (!project.assets.clips[s.n]?.file || project.assets.clips[s.n].stale)) || overlayPending(s, project.assets.clips[s.n]))).length : 0;
   return { images, videoSeconds, cost, ...(motionShots ? { motionShots } : {}) };
 }
 
@@ -164,7 +171,7 @@ export async function produce(ctx, what, shots) {
         const event = { stage: 'generate', item: `clip:${shot.n}` };
         ctx.emit({ ...event, status: 'running', note: 'Remotion' });
         try {
-          if (ctx.motionReady && !(await ctx.motionReady())) throw Error('这台电脑没有本地动画环境（Docker 里的 Remotion 运行环境），代码动画镜头生成不了；改成普通镜头可以在分镜里重做。');
+          if (ctx.motionReady && !(await ctx.motionReady())) throw Error('本地动画环境不可用，请检查 Codex CLI、本机 Remotion 渲染器和 Chrome 或 Edge。');
           const clip = await (ctx.renderMotion || renderRemotionShot)(ctx, shot);
           ctx.signal?.throwIfAborted();
           if (ctx.motionIsCurrent && !ctx.motionIsCurrent(shot)) throw Error('分镜已修改，本次渲染不再使用。');
@@ -173,6 +180,31 @@ export async function produce(ctx, what, shots) {
           ctx.save(p);
           ctx.emit({ ...event, status: 'done', file: p.assets.clips[shot.n].file });
         } catch (err) {
+          ctx.emit({ ...event, status: 'failed', error: err.message });
+          throw err;
+        }
+      });
+    }
+    for (const shot of list.filter(s => overlayPending(s, p.assets.clips[s.n]))) {
+      await step(async () => {
+        const event = { stage: 'generate', item: `clip:${shot.n}` };
+        ctx.emit({ ...event, status: 'running', note: 'Remotion overlay + FFmpeg' });
+        try {
+          const base = p.assets.clips[shot.n];
+          if (!base?.file || base.stale) throw Error(`第 ${shot.n} 镜需要先生成有效底片。`);
+          if (ctx.motionReady && !(await ctx.motionReady())) throw Error('本地动画环境不可用，请检查 Codex CLI 和 Remotion 渲染器。');
+          const clip = await compositeMotionOverlay(ctx, shot, base);
+          ctx.signal?.throwIfAborted();
+          if (ctx.motionIsCurrent && !ctx.motionIsCurrent(shot)) throw Error('分镜已修改，本次叠加不再使用。');
+          p.assets.clips[shot.n] = clip;
+          p.assets.final = null;
+          ctx.save(p);
+          ctx.emit({ ...event, status: 'done', file: clip.file });
+        } catch (err) {
+          if (p.assets.clips[shot.n]?.file && !ctx.signal?.aborted && (!ctx.motionIsCurrent || ctx.motionIsCurrent(shot))) {
+            p.assets.clips[shot.n].overlayError = { spec: structuredClone(shot.overlay), message: err.message };
+            ctx.save(p);
+          }
           ctx.emit({ ...event, status: 'failed', error: err.message });
           throw err;
         }
@@ -222,7 +254,7 @@ function needRefs(p) {
   const usedC = new Set(gen.flatMap((s) => s.characters || []));
   const usedS = new Set(gen.map((s) => s.setting));
   return [...(p.plan.director.characters || []).map((c) => ({ kind: 'characters', ...c })), ...(p.plan.director.settings || []).map((s) => ({ kind: 'settings', ...s }))]
-    .filter((x) => !(p.assets[x.kind] || {})[x.id])
+    .filter((x) => !baseInput(p.assets[x.kind]?.[x.id]) && !p.locks?.[x.kind]?.[x.id])
     .filter((x) => !selective || (x.kind === 'characters' ? usedC.has(x.id) : usedS.has(x.id)));
 }
 
@@ -253,11 +285,12 @@ async function makeCharacters(ctx) {
   const { project: p, store, settings } = ctx;
   const todo = needRefs(p);
   await pool(todo, 4, async (x) => {
-    const rel = store.rel(p.id, 'refs', `${x.kind === 'characters' ? 'char' : 'set'}-${x.id.replace(/[^a-z0-9_-]/gi, '')}.png`);
+    const rel = store.rel(p.id, 'refs', 'base-v2', `${x.kind === 'characters' ? 'char' : 'set'}-${x.id.replace(/[^a-z0-9_-]/gi, '')}.png`);
     ctx.emit({ stage: 'generate', item: `ref:${x.id}`, status: 'running' });
     const prompt = x.kind === 'characters'
-      ? `Character reference sheet: ${x.name}. ${[x.identity, x.wardrobe].filter(Boolean).join('. ') || x.look}. Full body front view and a close-up portrait side by side, the same person in both, neutral expression, neutral light grey background, even soft light. Style: ${p.plan.director.style_anchor}. ${NO_TEXT}`
-      : `Establishing reference of a location: ${x.name}. ${x.look}. Wide shot, no people. Style: ${p.plan.director.style_anchor}. ${NO_TEXT}`;
+      ? `Character reference sheet: ${x.name}. ${[x.identity, x.wardrobe].filter(Boolean).join('. ') || x.look}. Full body front view and a close-up portrait side by side, the same person in both, neutral expression, neutral light grey background, even soft light. Style: ${baseStyle(p.plan.director)}. ${NO_TEXT}`
+      : `Establishing reference of a location: ${x.name}. ${x.look}. Wide shot, no people. Style: ${baseStyle(p.plan.director)}. ${NO_TEXT}`;
+    fs.mkdirSync(path.dirname(store.abs(rel)), { recursive: true });
     await ctx.moss.generateImage({ prompt, model: settings.get('imageModel'), size: SIZE[p.ratio] || SIZE['16:9'], file: store.abs(rel), signal: ctx.signal });
     p.assets[x.kind][x.id] = rel;
     p.usage.images++;
@@ -268,15 +301,15 @@ async function makeCharacters(ctx) {
 
 async function makeKeyframes(ctx, list) {
   const { project: p, store, settings } = ctx;
-  await pool(list.filter((s) => !p.assets.keyframes[s.n] && !isFootageShot(p, s)), 4, async (s) => {
-    const rel = store.rel(p.id, 'keyframes', `${String(s.n).padStart(2, '0')}.png`);
+  await pool(list.filter((s) => !baseInput(p.assets.keyframes[s.n]) && !isFootageShot(p, s)), 4, async (s) => {
+    const rel = store.rel(p.id, 'keyframes', `base-v2-${String(s.n).padStart(2, '0')}.png`);
     ctx.emit({ stage: 'generate', item: `kf:${s.n}`, status: 'running' });
     // The character sheets (and the setting) go in as reference images, so every shot draws the
     // same people. Without them each keyframe was drawn from text alone and faces drifted.
     const d = p.plan.director;
     const refs = [];
-    for (const id of (s.characters || []).slice(0, 3)) if (p.assets.characters?.[id]) refs.push([byId(d.characters, id)?.name || id, p.assets.characters[id]]);
-    if (s.setting && p.assets.settings?.[s.setting] && refs.length < 4) refs.push([`setting ${byId(d.settings, s.setting)?.name || s.setting}`, p.assets.settings[s.setting]]);
+    for (const id of (s.characters || []).slice(0, 3)) if (baseInput(p.assets.characters?.[id])) refs.push([byId(d.characters, id)?.name || id, p.assets.characters[id]]);
+    if (s.setting && baseInput(p.assets.settings?.[s.setting]) && refs.length < 4) refs.push([`setting ${byId(d.settings, s.setting)?.name || s.setting}`, p.assets.settings[s.setting]]);
     const images = [];
     for (const [, r] of refs) { try { images.push(await refUri(ctx, r)); } catch {} }
     const args = { model: settings.get('imageModel'), size: SIZE[p.ratio] || SIZE['16:9'], file: store.abs(rel), signal: ctx.signal };
@@ -298,7 +331,7 @@ async function makeClips(ctx, list) {
   const { project: p, store, settings } = ctx;
   await pool(list.filter((s) => !p.assets.clips[s.n]?.file && !isFootageShot(p, s)), 4, async (s) => {
     const rel = store.rel(p.id, 'clips', `${String(s.n).padStart(2, '0')}.mp4`);
-    const kf = p.assets.keyframes[s.n];
+    const kf = baseInput(p.assets.keyframes[s.n]);
     const assets = kf ? [{ role: 'first_frame', url: `data:image/png;base64,${fs.readFileSync(store.abs(kf)).toString('base64')}` }] : undefined;
     p.assets.clips[s.n] = { status: 'running', prompt: clipPrompt(p.plan, s, p.language) };
     ctx.save(p);
@@ -406,6 +439,8 @@ export async function edit(ctx) {
 async function editInner(ctx) {
   const { project: p, store } = ctx;
   const ff = ctx.ffmpeg;
+  const pending = p.plan.shots.filter(s => overlayPending(s, p.assets.clips[s.n]));
+  if (pending.length) throw Error(`第 ${pending.map(s => s.n).join('、')} 镜的叠加动画尚未完成，请先生成这些镜头。`);
   const shots = p.plan.shots.filter((s) => p.assets.clips[s.n]?.file);
   if (!shots.length) throw new Error('还没有生成好的镜头。');
   ctx.emit({ stage: 'edit', status: 'running' });
@@ -486,8 +521,11 @@ async function editInner(ctx) {
     f += `[${n}:a]atrim=${ms.toFixed(3)}:${(ms + total).toFixed(3)},asetpts=N/SR/TB,afade=t=in:d=1.5,afade=t=out:st=${Math.max(0, total - 2.5).toFixed(3)}:d=2.5,volume=0.55[bg];`;
     f += `${a}asplit=2[fx][key];[bg][key]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[duck];`;
     f += `[fx][duck]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[mix]`;
-  } else {
+  } else if (shots.some(s => info[s.n].audio)) {
     f += `${a}loudnorm=I=-16:TP=-1.5:LRA=11[mix]`;
+  } else {
+    // loudnorm can produce NaNs on short tracks made entirely from anullsrc.
+    f += `${a}anull[mix]`;
   }
   const finalRel = store.rel(p.id, `final-v${p.version || 1}.mp4`);
   await run(ff, ['-v', 'error', '-y', ...inputs, ...(bgm ? ['-i', bgm] : []), '-filter_complex', f.replace(/;$/, ''), '-map', v, '-map', '[mix]',
