@@ -8,6 +8,8 @@ export async function selftest({ win, settings }) {
   const store = new LabStore(settings.get('workspace'));
   const p = store.create({ brief: '产品展示', duration: 15 });
   p.plan = { director: { title: 'Demo', characters: [], settings: [] }, shots: [{ n: 1, executor: 'video', seconds: 5, what: '产品亮起', characters: [] }] };
+  p.assets.bgm = { file: store.rel(p.id, 'v1-bgm.m4a') };
+  p.assets.final = { file: store.rel(p.id, 'v2-film.mp4'), soundtrack: { mix: store.rel(p.id, 'v2-mix.wav'), preview: store.rel(p.id, 'preview.mp4'), passes: 1 } };
   store.save(p);
   const js = code => win.webContents.executeJavaScript(code);
   async function wait(code) {
@@ -44,6 +46,15 @@ export async function selftest({ win, settings }) {
   await wait(`!document.querySelector('.music-mode textarea')`);
   assert.equal(store.get(p.id).musicMode, 'video');
   assert.equal(store.get(p.id).soundtrackPrompt, '轻快电钢琴，转场跟随卡片滑动，片尾留白。');
+  await js(`document.querySelector('.botface[aria-label="打开导演对话"]').click()`);
+  await wait(`!!document.querySelector('.bptabs button[aria-label="资产"]')`);
+  await js(`document.querySelector('.bptabs button[aria-label="资产"]').click()`);
+  await wait(`!!document.querySelector('.assetstab audio')`);
+  const players = await js(`[...document.querySelectorAll('.assetstab audio')].map(a=>[a.src,a.getAttribute('aria-label')])`);
+  assert.match(players[0][0], /v2-mix\.wav/);
+  assert.match(players[0][1], /Code2Anything/);
+  assert.match(players[1][0], /v1-bgm\.m4a/);
+  assert.match(players[1][1], /未混入/);
   console.log('Music selection persists across Sound, Make, Cut and billing confirmation.');
   app.exit(0);
 }

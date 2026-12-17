@@ -1057,16 +1057,23 @@
       h('div', { class: 'row' }, h('b', {}, x.name), h('div', { class: 'grow' }), x.asset ? h('small', { class: 'okt' }, tr('已在资产库', 'In assets')) : h('button', { class: 'chipbtn sm', onclick: () => guard(async () => { await api['lab:settingToAsset'](p.id, { setting: x.id }); renderLab(S, p.id); }) }, tr('存进资产库', 'Save')))));
     const kfs = shots.filter((s) => p.assets.keyframes[s.n]).map((s) => h('button', { class: 'athumb', title: tr(`第 ${s.n} 镜`, `Shot ${s.n}`), onclick: () => { L.shot = shots.indexOf(s); renderLab(S, p.id); } }, h('img', { src: ws(p.assets.keyframes[s.n]), alt: '' }), h('i', {}, String(s.n).padStart(2, '0'))));
     const clips = shots.filter((s) => p.assets.clips[s.n]?.file).map((s) => h('button', { class: 'athumb', title: tr(`第 ${s.n} 镜`, `Shot ${s.n}`), onclick: () => { L.shot = shots.indexOf(s); renderLab(S, p.id); } }, p.assets.keyframes[s.n] ? h('img', { src: ws(p.assets.keyframes[s.n]), alt: '' }) : h('div', { class: 'ph' }), h('span', { class: 'pm' }, icon('play', 10)), h('i', {}, String(s.n).padStart(2, '0'))));
+    const film = p.assets.final;
+    const mix = film?.soundtrack?.mix;
+    const bgm = p.assets.bgm?.file;
+    const audio = (file, label) => h('div', {}, h('small', { class: 'muted' }, label),
+      h('audio', { src: ws(file), 'aria-label': label, controls: true, preload: 'none' }));
+    const bgmLabel = film?.timeline?.bgmFile === bgm ? tr('原流程 BGM · 已混入成片', 'Original BGM · used in this film')
+      : film?.file ? tr('原流程 BGM · 未混入当前成片', 'Original BGM · not used in this film') : tr('原流程 BGM', 'Original BGM');
     return h('div', { class: 'assetstab' },
       row(tr('角色', 'Characters'), String((d.characters || []).length), h('button', { class: 'chipbtn sm', onclick: () => openAssetPicker(S, p) }, tr('从资产库选', 'From assets')), chars.length ? h('div', { class: 'agrid' }, chars) : h('p', { class: 'muted small' }, tr('还没有角色', 'No characters yet'))),
       sets.length ? row(tr('场景', 'Settings'), String(sets.length), null, h('div', { class: 'agrid' }, sets)) : null,
       row(tr('关键帧', 'Keyframes'), `${kfs.length}/${shots.length}`, null, kfs.length ? thumbs(kfs) : h('p', { class: 'muted small' }, '—')),
       row(tr('镜头', 'Clips'), `${clips.length}/${shots.length}`, null, clips.length ? thumbs(clips) : h('p', { class: 'muted small' }, '—')),
-      row(tr('声音 · 成片', 'Sound · film'), [p.assets.bgm?.file ? 'BGM' : '', p.assets.final?.file ? tr('成片', 'film') : ''].filter(Boolean).join(' · ') || '—',
+      row(tr('声音 · 成片', 'Sound · film'), `v${p.version || 1}`,
         h('button', { class: 'chipbtn sm', onclick: () => api['lab:reveal'](p.id) }, icon('folder', 12), tr('文件夹', 'Folder')),
-        h('div', { class: 'row' },
-          p.assets.bgm?.file ? h('audio', { src: ws(p.assets.bgm.file), controls: true, preload: 'none' }) : null,
-          p.assets.final?.file ? h('button', { class: 'chipbtn sm dark', onclick: () => guard(async () => { if (await api['lab:export'](p.id)) projectToast(S, p.id, tr('已导出', 'Exported')); }) }, icon('download', 12), tr('导出成片', 'Export film')) : null)));
+        [mix ? audio(mix, tr('Code2Anything · 当前混音（含镜头原声）', 'Code2Anything · current mix including clip audio')) : null,
+          bgm ? audio(bgm, bgmLabel) : null,
+          film?.file ? h('button', { class: 'chipbtn sm dark', onclick: () => guard(async () => { if (await api['lab:export'](p.id)) projectToast(S, p.id, tr('已导出', 'Exported')); }) }, icon('download', 12), tr('导出成片', 'Export film')) : null]));
   }
 
   // ---------- filmstrip ----------
