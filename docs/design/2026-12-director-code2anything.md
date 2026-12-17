@@ -1,5 +1,7 @@
 # SkillsLab 的导演与制作分工
 
+> 这是 2026-12-15 的初始设计稿，不是当前操作说明。现在配乐由 Director 统一规划，Code2Anything 是可选生成后端，不再有独立的 Music 交互。内置制作会话通过本地工作区提交产物，MCP 媒体查询只返回文字与本地路径。决策变化、故障复盘和验证证据见 [Code2Anything 迭代记录](code2anything-iterations.md)。
+
 设计方案：每个项目保留两个独立会话。Director 和用户讨论需求、制定计划。**Code2Anything 用同一个会话完成整个项目的动画、音乐和后续修改。** 制作期间，用户可以继续和 Director 对话。
 
 ```mermaid

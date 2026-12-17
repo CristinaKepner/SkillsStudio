@@ -1,5 +1,7 @@
 # Run Code2Anything for animation and sound
 
+For the design history, production issues, and verification results, see the [Code2Anything iteration log (Chinese)](../../docs/design/code2anything-iterations.md).
+
 Code2Anything shares the [private Codex CLI](../codex/README.md) with the Director but uses a separate project session for scenes and scores. A local Remotion process renders animation in a temporary browser profile. The audio worker mixes music and effects.
 
 ## Install the renderer
@@ -28,16 +30,17 @@ The planner checks whether the CLI is installed or downloadable and whether the 
    uv pip install --python runtime/remotion/audio/.venv/Scripts/python.exe -r runtime/remotion/audio/requirements.txt
    ```
 
-   The first confirmed **Score & SFX** job downloads the two missing packs before the author starts. The transfer is about 54 MB for both packs. All projects share the verified files. Starting the app, making a film in the original mode, and re-cutting do not download audio packs. If a download fails, retry the job. A file that differs from the pinned version stays untouched. Move it out of the way before retrying.
+   The first confirmed Code2Anything scoring job downloads the two missing packs before the author starts. The transfer is about 54 MB for both packs. All projects share the verified files. Starting the app, making a film in the original mode, and re-cutting do not download audio packs. If a download fails, retry the job. A file that differs from the pinned version stays untouched. Move it out of the way before retrying.
 
    - [GeneralUser GS 2.0.3](https://github.com/mrbumpy409/GeneralUser-GS) supplies instruments and drums through TinySoundFont. The installer verifies the SF2 and saves its [license](https://github.com/mrbumpy409/GeneralUser-GS/blob/684543d5e5efaef08d02be50dcda8d552478fa60/documentation/LICENSE.txt) alongside it. The license allows commercial music production but notes uncertainty about some sample origins. Use `--pack generaluser` for this bank alone.
    - [Editin's 57 CC0 effects](https://github.com/editin-labs/free-sound-effects-for-video/blob/c44b4dd66517521f74b8b5ebb508db2a459239f4/LICENSE) cover UI and transitions. Use `--pack editin` for this pack alone. Search for `ui`, `transition`, `界面`, or `转场`. Example clip IDs are `editin/clicks/menu-select` and `editin/whooshes/swipe-clean`.
 
    For offline setup on another machine, run `runtime/remotion/audio/.venv/Scripts/python.exe -I runtime/remotion/audio/install_packs.py --library <absolute-directory>` while online. Set `SKILLSSTUDIO_AUDIO_LIBRARY` to the same directory in the app. Add `--extras` for [VSCO Community Edition](https://github.com/sgossner/VSCO-2-CE), [Kenney interface sounds](https://github.com/Calinou/kenney-interface-sounds), [Kenney audio](https://github.com/ismetcabbar9-oss/kenney-audio-assets), and [Foley](https://github.com/constructive-io/media-engine-library-foley) under CC0. Use `--starter` instead for the same extras with fewer VSCO keys. For Voxengo's modeled spaces, read the [IMreverbs terms](https://www.voxengo.com/impulses/) and add `--voxengo`. Do not redistribute the downloaded library with the app.
-3. In **Lab**, open **Sound**, **Make**, or **Cut** and choose the project's music mode. **Original · Video BGM** keeps the existing video-model workflow. **Code2Anything · Score to picture** skips the separate BGM, keeps clip audio, and lets you describe the sound you want. Switching modes does not start a job or remove any BGM file.
-4. Select **Make film** to cut first and score automatically in Code2Anything mode. For an existing cut, select **Score & SFX**. If the cut includes a separate BGM, the app re-cuts from the clips without that track. This does not remove music embedded in the original clips. **Re-cut** alone is always free and never starts a scoring job.
-5. Confirm the API charges. Scoring uses the existing Code2Anything thread for up to three author turns. Over MCP, use `lab_generate` with `what: "all"` to follow the project mode, or `what: "soundtrack"` to score an existing cut.
-6. Watch the timecoded preview under **Cut**. Export the film for a clean copy. **Revise soundtrack** starts with the previous score and the unscored cut. The editable FCPXML still describes the pre-score cut.
+3. In **Settings > Pictures & sound > Music backend**, choose the video model or Code2Anything. Leaving the setting unchanged honors the existing project selection. New projects otherwise use the video model.
+4. Describe the film to the Director. The Director writes `director.music` and each shot's `music_cue`. Use **Make film** and confirm the charges. No separate soundtrack prompt or scoring action is required. Code2Anything scores the finished cut using the same project thread. It skips the old separate BGM, but cannot remove music embedded in clip audio.
+5. Ask the Director for changes in the same chat. Music-only changes keep the existing clips. **Re-cut** is a local edit only and does not call the composer. Over MCP, use `lab_generate` with `what: "all"` to make the film using the selected backend.
+
+The worker measures audio on the actual shot spans. It uses the median loudness of audible dialogue shots as a reference, not a separate speech stem. The default music target is 12 LU below this reference during dialogue and 6 LU below it elsewhere. The mixer preserves relative instrument levels and does not boost effects. With no usable dialogue reference the mixer skips this calibration. `levels.json` contains the input measurements. `report.json` includes the music trim and measurements after AAC encoding.
 
 Each run stores `score.json`, `cues.json`, `library.json`, `mix.wav`, `preview.mp4`, `report.json`, and `film.mp4` under `lab/<id>/soundtrack/<run>/`. To rerender a local edit, use the audio environment's Python with `-I runtime/remotion/audio/worker.py render <run-directory> <original-cut.mp4>`. This overwrites that run's mix and videos. The worker reads JSON, never executable code from the author. The limit is five minutes, 24 tracks, and 1,800 track-seconds. Frame timestamps are relative to the first decoded frame. The cut and spectral warnings are estimates, not required hits.
 
@@ -55,6 +58,8 @@ Set these environment variables before starting the app. The Codex shell does no
 Run `node --test tests/soundtrack.test.mjs` and `runtime/remotion/audio/.venv/Scripts/python.exe -I -m unittest discover -s tests -p 'soundtrack_*.py'` to check the pipeline without paid API calls.
 
 ## Choose the model API
+
+With the app's main API key, set **Settings > Models & accounts > Code2Anything model** to a model ID that supports tool calls. Leave it blank to follow the Director. This changes the model for both animation and scoring without changing the account or endpoint. A private configuration file supplies its own model.
 
 SkillsLab chooses the first configured source in this order:
 
