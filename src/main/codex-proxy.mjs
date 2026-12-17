@@ -1,7 +1,7 @@
 // Codex speaks Responses. The Lab's existing gateways speak Messages or Chat Completions.
 import http from 'node:http';
 import { readSse } from './llm.mjs';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
@@ -187,6 +187,43 @@ async function streamDirector(upstream, res, body, protocol, onText, mcp) {
   reply(res, { content }, body, true, mcp);
 }
 
+async function badRequestDetail(response, config, payload) {
+  // Compare replays without logging prompts, tools or credentials echoed by the gateway.
+  const fingerprint = createHash('sha256').update(payload).digest('hex').slice(0, 20);
+  const parts = [config.protocol, config.model, `sha256=${fingerprint}`];
+  const requestId = response.headers.get('x-request-id') || response.headers.get('request-id') || response.headers.get('x-oneapi-request-id');
+  if (requestId && /^[\w.:-]{1,96}$/.test(requestId)) parts.push(`request_id=${requestId}`);
+  try {
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of response.body) {
+      if ((size += chunk.length) > 32768) break;
+      chunks.push(chunk);
+    }
+    const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    const error = body.error || body;
+    for (const key of ['type', 'code', 'param']) {
+      const value = error[key];
+      if (typeof value === 'string' && /^[\w.:[\]-]{1,80}$/.test(value)) parts.push(`${key}=${value}`);
+    }
+    const message = typeof error === 'string' ? error : error.message || '';
+    const hint = [
+      [/context.{0,20}(length|limit|exceed)|too many (input )?tokens|prompt is too long|上下文超/i, '输入超出上下文限制'],
+      [/max_(completion_|output_)?tokens/i, '输出 token 上限不符合接口要求'],
+      [/tool_calls?|tool_use|tool_result|function calling/i, '请检查模型的工具调用支持及消息格式'],
+      [/model.{0,40}(unknown|not found|not exist|not support|unavailable)|模型不存在/i, '请检查当前账户可用的模型 ID'],
+      [/thinking|reasoning_content/i, '请检查模型的推理参数和历史消息要求'],
+    ].find(([pattern]) => pattern.test(message));
+    if (hint) parts.push(hint[1]);
+  } catch { /* A proxy can return HTML instead of a structured error. */ }
+  let detail = parts.join(' · ');
+  for (const secret of Object.values(config.headers || {})) {
+    const value = secret.replace(/^Bearer /i, '');
+    if (value) detail = detail.replaceAll(value, '[redacted]');
+  }
+  return detail.slice(0, 300);
+}
+
 // A single turn gets a loopback capability, not the upstream provider key.
 export async function withCodexProvider(config, run, signal, director) {
   const token = randomUUID();
@@ -210,12 +247,16 @@ export async function withCodexProvider(config, run, signal, director) {
       const request = mcp ? projectRequest(body, config.protocol, director) : director ? directorRequest(body, config.protocol, director) : native ? body : translate(body, anthropic);
       while (!res.destroyed) {
         director?.onRequest?.();
+        const payload = JSON.stringify(request);
         const upstream = await (director?.fetchImpl || fetch)(config.endpoint, {
           method: 'POST', redirect: 'error', signal: requestSignal,
           headers: { 'content-type': 'application/json', ...config.headers },
-          body: JSON.stringify(request),
+          body: payload,
         });
-        if (!upstream.ok) return res.writeHead(upstream.status).end(`${director ? 'Director' : 'Code2Anything'} provider HTTP ${upstream.status}`);
+        if (!upstream.ok) {
+          const detail = !director && upstream.status === 400 ? ` · ${await badRequestDetail(upstream, config, payload)}` : '';
+          return res.writeHead(upstream.status, { 'content-type': 'text/plain; charset=utf-8' }).end(`${director ? 'Director' : 'Code2Anything'} provider HTTP ${upstream.status}${detail}`);
+        }
         if (director && (native || upstream.headers.get('content-type')?.includes('text/event-stream'))) {
           return await streamDirector(upstream, res, body, config.protocol, director.onText, mcp);
         }

@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
+import { createHash } from 'node:crypto';
 import { code2AnythingProvider } from '../src/main/codex-provider.mjs';
 import { withCodexProvider } from '../src/main/codex-proxy.mjs';
 
@@ -42,6 +43,36 @@ test('the existing private Code2Anything gateway keeps its host URL and cannot b
   const direct = await code2AnythingProvider(app, env);
   assert.equal(direct.endpoint, 'https://proxy.invalid/v1/responses');
   assert.equal(direct.headers.authorization, 'Bearer codex-key');
+});
+
+test('a rejected tool turn reports the invalid field and request ID without exposing the request', async t => {
+  let fingerprint;
+  const server = http.createServer(async (req, res) => {
+    let body = '';
+    for await (const chunk of req) body += chunk;
+    fingerprint = createHash('sha256').update(body).digest('hex').slice(0, 20);
+    res.writeHead(400, { 'x-request-id': 'req-test-42', 'content-type': 'application/json' }).end(JSON.stringify({
+      error: { type: 'invalid_request_error', param: 'messages[2].tool_calls', message: 'Invalid tool_calls: echoed app-secret and private-project-text' },
+    }));
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  const cfg = { model: 'author-model', protocol: 'chat', endpoint: `http://127.0.0.1:${server.address().port}/chat`, headers: { authorization: 'Bearer app-secret' } };
+  const result = await withCodexProvider(cfg, async ({ token, url }) => {
+    const response = await fetch(url + '/responses', { method: 'POST', headers: { authorization: `Bearer ${token}` }, body: JSON.stringify({
+      input: [{ type: 'message', role: 'user', content: 'private-project-text' },
+        { type: 'message', role: 'assistant', content: 'Checking two cues' },
+        ...['a', 'b'].map(call_id => ({ type: 'function_call', name: 'exec_command', call_id, arguments: '{}' })),
+        ...['a', 'b'].map(call_id => ({ type: 'function_call_output', call_id, output: 'ok' }))],
+    }) });
+    assert.equal(response.status, 400);
+    return response.text();
+  });
+  assert.match(result, /messages\[2\]\.tool_calls/);
+  assert.match(result, /req-test-42/);
+  assert.match(result, /author-model/);
+  assert.doesNotMatch(result, /app-secret|private-project-text/);
+  assert.ok(result.includes(`sha256=${fingerprint}`));
 });
 
 test('the per-turn adapter pins the upstream model and key and round-trips Codex tools', async t => {
