@@ -81,6 +81,7 @@ test('Make film switches from generated BGM to picture scoring without mixing bo
   });
   const author = t.mock.fn(async ({ cwd }, prompt, name) => {
     assert.match(prompt, /leave the logo silent/);
+    assert.match(prompt, /"dialogue_proxy_lufs":null/);
     assert.match(prompt, /"existingBgm":false/);
     fs.writeFileSync(path.join(cwd, name), JSON.stringify({ tracks: [{ id: 'keys', instrument: 'fm', notes: [[30, 60, 500, 72]] }] }));
   });

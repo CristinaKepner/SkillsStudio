@@ -103,6 +103,20 @@ def loudness(audio):
     return round(float(value), 2) if np.isfinite(value) else None
 
 
+def measure_source(audio, spans):
+    # The original is one mixed track. A dialogue shot is a proxy, not an isolated vocal stem.
+    rows = []
+    for i, span in enumerate(spans):
+        start = max(span['start'], spans[i-1]['end']) if i else span['start']
+        end = min(span['end'], spans[i+1]['start']) if i+1 < len(spans) else span['end']
+        part = audio[round(start*RATE):round(end*RATE)] if audio is not None else None
+        level = loudness(part) if part is not None else None
+        rows.append({**span, 'lufs': level, 'peak_dbfs': db(peak(part)) if level is not None else None})
+    speech = [r['lufs'] for r in rows if r['dialogue'] and r['lufs'] is not None and r['lufs'] > -50]
+    return {'dialogue_proxy_lufs': round(float(np.median(speech)), 2) if speech else None,
+            'shots': rows}
+
+
 def peak_windows(audio):
     # Overlap the filter at block boundaries. Keep a stereo-linked 10 ms envelope for AAC correction.
     step = 5 * RATE

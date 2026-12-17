@@ -152,7 +152,41 @@ def tame_encoded_peaks(mix, encoded, ceiling_db):
     mix *= np.interp(np.arange(len(mix)), centers, scale)[:, None]
 
 
-def render_score(score, lib, original, duration, output):
+def balance_music(bus, music, source, offset_db=0):
+    reference = source['dialogue_proxy_lufs']
+    if reference is None or not music:
+        return None
+    if not -6 <= offset_db <= 6:
+        raise ValueError('music_offset_db must be between -6 and 6')
+    bed = np.zeros((bus.n, 2), np.float32)
+    for name in music:
+        bed += bus.tracks[name].audio
+    level = loudness(bed)
+    if level is None:
+        return None
+    # One common trim preserves orchestration and relative dynamics across the entire score.
+    trim = float(np.clip(reference - 6 + offset_db - level, -30, 30))
+    duck = np.ones(bus.n, np.float32)
+    for row in source['shots']:
+        if not row['dialogue'] or row['lufs'] is None or row['lufs'] <= -50:
+            continue
+        start, end = min(bus.n, seconds(row['start'])), min(bus.n, seconds(row['end']))
+        attack, release = min(start, round(0.08 * RATE)), min(bus.n-end, round(0.3 * RATE))
+        depth = gain(-6)
+        duck[start:end] = depth
+        for region, low, high in [(duck[start-attack:start], 1, depth), (duck[end:end+release], depth, 1)]:
+            np.minimum(region, np.linspace(low, high, len(region)), out=region)
+    bed.fill(0)
+    for name in music:
+        track = bus.tracks[name].audio
+        track *= 10 ** (trim / 20)
+        track *= duck[:, None]
+        bed += track
+    return {'dialogue_proxy_lufs': reference, 'before_lufs': level, 'after_lufs': loudness(bed),
+            'trim_db': round(trim, 2), 'dialogue_duck_db': -6}
+
+
+def render_score(score, lib, original, duration, output, *, source=None, report=None):
     bus = Timeline(duration)
     tracks = score['tracks']
     if not 1 <= len(tracks) <= 24 or len(tracks)*duration > 1800:
@@ -160,10 +194,16 @@ def render_score(score, lib, original, duration, output):
     if original is not None:
         bus.track('original').place(original, 0)
     audible = False
+    music = []
     for spec in tracks:
         if spec['id'] == 'original':
             raise ValueError('original is reserved')
         track = bus.track(spec['id'])
+        role = spec.get('role', 'music' if 'instrument' in spec and 'peak_sec' not in spec else 'sfx')
+        if role not in ('music', 'sfx'):
+            raise ValueError('Track role must be music or sfx')
+        if role == 'music':
+            music.append(spec['id'])
         if 'instrument' in spec:
             clip = render_notes(lib, spec, bus.n)
             if 'reverse_sec' in spec:
@@ -188,7 +228,14 @@ def render_score(score, lib, original, duration, output):
         audible |= peak(track.audio) > 0
     if not audible:
         raise ValueError('The new tracks are silent')
+    balancing = source and source['dialogue_proxy_lufs'] is not None and original is not None
+    if balancing:
+        balance = balance_music(bus, music, source, score.get('music_offset_db', 0))
+        if report is not None:
+            report['music_balance'] = balance
     for rule in score.get('sidechain', []):
+        if balancing and rule[0] == 'original' and rule[1] in music:
+            continue
         bus.sidechain(*rule)
     for gap in score.get('silence', []):
         bus.hard_silence(*gap)

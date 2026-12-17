@@ -8,9 +8,9 @@ import numpy as np
 from scipy.io import wavfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'runtime/remotion/audio'))
-from analysis import RATE, analyze_reference_audio, diagnose_audio, true_peak
+from analysis import RATE, analyze_reference_audio, diagnose_audio, true_peak, loudness, measure_source
 from instruments import Library, render_notes
-from mix import Timeline, reverse_swell, render_score, tame_encoded_peaks
+from mix import Timeline, reverse_swell, render_score, balance_music, tame_encoded_peaks
 
 
 class SoundtrackTest(unittest.TestCase):
@@ -94,6 +94,29 @@ class SoundtrackTest(unittest.TestCase):
         self.assertFalse(audio[52800:72000].any())
         self.assertGreater(abs(audio[48000, 0]), 0)
         self.assertGreater(abs(audio[80000, 0]), 0)
+
+    def test_dialogue_proxy_balances_music_without_boosting_effects_or_filling_silence(self):
+        bus = Timeline(4)
+        tone = np.sin(440 * 2 * np.pi * np.arange(RATE) / RATE)[:, None]
+        original = bus.track('original').audio
+        original[:RATE] = 0.12 * tone
+        music = bus.track('piano').audio
+        music[:3*RATE] = 0.004 * np.tile(tone, (3, 1))
+        fx = bus.track('hit').audio
+        fx[2*RATE] = 0.5
+        levels = measure_source(original, [{'n': 1, 'start': 0, 'end': 1, 'dialogue': True},
+                                           {'n': 2, 'start': 1, 'end': 4, 'dialogue': False}])
+        reference = levels['dialogue_proxy_lufs']
+        self.assertAlmostEqual(reference, loudness(original[:RATE]), delta=0.1)
+        report = balance_music(bus, ['piano'], levels)
+        self.assertGreater(report['trim_db'], 20)
+        self.assertAlmostEqual(reference - loudness(music[:RATE]), 12, delta=0.5)
+        self.assertAlmostEqual(reference - loudness(music[2*RATE:3*RATE]), 6, delta=0.5)
+        self.assertFalse(music[3*RATE:].any())
+        self.assertEqual(fx[2*RATE, 0], 0.5)
+        silent = measure_source(None, levels['shots'])
+        self.assertIsNone(silent['dialogue_proxy_lufs'])
+        self.assertIsNone(balance_music(bus, ['piano'], silent))
 
     def test_encoder_peak_at_start_does_not_reduce_the_entire_film(self):
         pcm = np.full((RATE, 2), 0.1, np.float32)

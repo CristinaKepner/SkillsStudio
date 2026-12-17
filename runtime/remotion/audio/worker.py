@@ -7,7 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scipy.io import wavfile
-from analysis import RATE, analyze_reference_audio, analyze_video_cues, decode, diagnose_audio, ffmpeg, mux_preview
+from analysis import RATE, analyze_reference_audio, analyze_video_cues, decode, diagnose_audio, ffmpeg, measure_source, mux_preview
 from instruments import Library
 from mix import render_score, tame_encoded_peaks
 
@@ -29,10 +29,20 @@ def reference(job):
     return data
 
 
+def original_audio(job):
+    # Only a missing stream is silence. A corrupt dialogue track must fail the job.
+    probe = subprocess.run([job.ffmpeg, '-nostdin', '-hide_banner', '-i', job.target], stderr=subprocess.PIPE)
+    return decode(job.ffmpeg, job.target) if b'Audio:' in probe.stderr else None
+
+
 def prepare(job, lib):
     d = job.directory
     cues = analyze_video_cues(job.ffmpeg, job.target, d, job.ocr)
     save(d / 'cues.json', cues)
+    spans = d / 'spans.json'
+    if spans.is_file():
+        source = measure_source(original_audio(job), json.loads(spans.read_text(encoding='utf8')))
+        save(d / 'levels.json', source)
     if job.reference:
         try:
             ref = reference(job)
@@ -49,11 +59,10 @@ def render(job, lib):
     cues = json.loads((d / 'cues.json').read_text(encoding='utf8'))
     for file in d.glob('generated-*.wav'):
         lib.sfx[file.stem] = file
-    # Only a missing stream is silence. A corrupt dialogue track must fail the job.
-    probe = subprocess.run([job.ffmpeg, '-nostdin', '-hide_banner', '-i', job.target], stderr=subprocess.PIPE)
-    original = decode(job.ffmpeg, job.target) if b'Audio:' in probe.stderr else None
-    mix = render_score(score, lib, original, cues['duration'], d / 'mix.wav')
+    levels = d / 'levels.json'
+    source = json.loads(levels.read_text(encoding='utf8')) if levels.is_file() else None
     report = {}
+    mix = render_score(score, lib, original_audio(job), cues['duration'], d / 'mix.wav', source=source, report=report)
     ceiling = score.get('master', {}).get('true_peak_db', -1)
     for attempt in range(4):
         mux_preview(job.ffmpeg, job.target, d / 'mix.wav', d / 'film.mp4')
