@@ -10,7 +10,7 @@ from scipy.io import wavfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'runtime/remotion/audio'))
 from analysis import RATE, analyze_reference_audio, diagnose_audio, true_peak
 from instruments import Library, render_notes
-from mix import Timeline, reverse_swell, render_score
+from mix import Timeline, reverse_swell, render_score, tame_encoded_peaks
 
 
 class SoundtrackTest(unittest.TestCase):
@@ -94,6 +94,15 @@ class SoundtrackTest(unittest.TestCase):
         self.assertFalse(audio[52800:72000].any())
         self.assertGreater(abs(audio[48000, 0]), 0)
         self.assertGreater(abs(audio[80000, 0]), 0)
+
+    def test_encoder_peak_at_start_does_not_reduce_the_entire_film(self):
+        pcm = np.full((RATE, 2), 0.1, np.float32)
+        decoded = pcm.copy()
+        decoded[600, 0] = 1.6
+        tame_encoded_peaks(pcm, decoded, -1)
+        self.assertLess(pcm[600, 0], 0.06)
+        self.assertEqual(pcm[600, 0], pcm[600, 1])
+        np.testing.assert_array_equal(pcm[RATE//10:], decoded[RATE//10:])
 
     def test_master_lifts_quiet_recordings_past_the_track_gain_limit(self):
         bus = Timeline(1)

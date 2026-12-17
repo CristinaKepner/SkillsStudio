@@ -6,9 +6,10 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analysis import analyze_reference_audio, analyze_video_cues, decode, diagnose_audio, ffmpeg, mux_preview
+from scipy.io import wavfile
+from analysis import RATE, analyze_reference_audio, analyze_video_cues, decode, diagnose_audio, ffmpeg, mux_preview
 from instruments import Library
-from mix import render_score
+from mix import render_score, tame_encoded_peaks
 
 
 def save(file, data, *, indent=None):
@@ -52,15 +53,19 @@ def render(job, lib):
     probe = subprocess.run([job.ffmpeg, '-nostdin', '-hide_banner', '-i', job.target], stderr=subprocess.PIPE)
     original = decode(job.ffmpeg, job.target) if b'Audio:' in probe.stderr else None
     mix = render_score(score, lib, original, cues['duration'], d / 'mix.wav')
-    report = diagnose_audio(mix, cues['cuts_ms'])
+    report = {}
     ceiling = score.get('master', {}).get('true_peak_db', -1)
-    gain_db = 0
-    for _ in range(3):
-        mux_preview(job.ffmpeg, job.target, d / 'mix.wav', d / 'film.mp4', gain_db)
-        encoded = diagnose_audio(decode(job.ffmpeg, d / 'film.mp4'), cues['cuts_ms'])
+    for attempt in range(4):
+        mux_preview(job.ffmpeg, job.target, d / 'mix.wav', d / 'film.mp4')
+        decoded = decode(job.ffmpeg, d / 'film.mp4')
+        encoded = diagnose_audio(decoded, cues['cuts_ms'])
         if encoded['true_peak_db'] <= ceiling:
             break
-        gain_db -= encoded['true_peak_db'] - ceiling + 0.2
+        if attempt == 3:
+            raise ValueError(f'AAC true peak {encoded["true_peak_db"]} dBTP exceeds {ceiling} dBTP')
+        tame_encoded_peaks(mix, decoded, ceiling)
+        wavfile.write(d / 'mix.wav', RATE, mix)
+    report.update(diagnose_audio(mix, cues['cuts_ms']))
     report['encoded'] = encoded
     # Preview and delivery must use the exact same AAC packets, including encoder delay.
     ffmpeg(job.ffmpeg, '-i', d / 'proxy.mp4', '-i', d / 'film.mp4', '-map', '0:v:0', '-map', '1:a:0',

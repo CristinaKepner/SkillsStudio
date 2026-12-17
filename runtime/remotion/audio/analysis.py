@@ -103,15 +103,20 @@ def loudness(audio):
     return round(float(value), 2) if np.isfinite(value) else None
 
 
-def true_peak(audio):
-    # Include overlaps so the interpolation filter does not see artificial block edges.
+def peak_windows(audio):
+    # Overlap the filter at block boundaries. Keep a stereo-linked 10 ms envelope for AAC correction.
     step = 5 * RATE
-    maximum = 0
+    windows = []
     for i in range(0, len(audio), step):
         guard = min(i, 32)
         block = signal.resample_poly(audio[i-guard:i+step+32], 4, 1, axis=0)
-        maximum = max(maximum, peak(block[guard*4:(guard+step)*4]))
-    return maximum
+        samples = np.max(np.abs(block[guard*4:(guard+step)*4]), axis=1)
+        windows.append(np.maximum.reduceat(samples, np.arange(0, len(samples), 4 * RATE // 100)))
+    return np.concatenate(windows)
+
+
+def true_peak(audio):
+    return float(peak_windows(audio).max())
 
 
 def spectral(audio):

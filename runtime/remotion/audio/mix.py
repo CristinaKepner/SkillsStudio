@@ -3,7 +3,7 @@ import pedalboard as fx
 from scipy import signal, ndimage
 from scipy.io import wavfile
 
-from analysis import RATE, MAX_SECONDS, loudness, peak, true_peak
+from analysis import RATE, MAX_SECONDS, loudness, peak, peak_windows, true_peak
 from instruments import peak_index, read_sample, render_notes
 
 
@@ -138,6 +138,18 @@ class Timeline:
         mix *= min(1, ceiling / true_peak(mix))
         wavfile.write(path, RATE, mix)
         return mix
+
+
+def tame_encoded_peaks(mix, encoded, ceiling_db):
+    peaks = peak_windows(encoded)
+    ceiling = gain(ceiling_db)
+    scale = np.ones(len(peaks))
+    hot = peaks > ceiling
+    scale[hot] = gain(ceiling_db - 0.5) / peaks[hot]
+    # Hold through the offending window, then interpolate in and out across its neighbours.
+    scale = ndimage.minimum_filter1d(scale, 3)
+    centers = (np.arange(len(scale)) + 0.5) * (RATE // 100)
+    mix *= np.interp(np.arange(len(mix)), centers, scale)[:, None]
 
 
 def render_score(score, lib, original, duration, output):
