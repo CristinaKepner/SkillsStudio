@@ -64,14 +64,17 @@ export function codexArgs({ model, url, previous, outputSchema, effort, mcpPort 
   const decision = outputSchema ? ['--ephemeral', '--output-schema', outputSchema] : [];
   const restrictions = director ? ['--disable', 'shell_tool',
     '-c', `model_reasoning_effort="${effort || 'medium'}"`] : [];
-  return ['exec', ...decision, ...restrictions, ...bridge, '--skip-git-repo-check', '--ignore-user-config', '--ignore-rules', '--sandbox', director ? 'read-only' : 'workspace-write', '--json', '-m', model,
+  const command = mcpPort
+    ? ['app-server', '--listen', 'stdio://', '-c', 'sandbox_mode="read-only"']
+    : ['exec', ...decision, '--skip-git-repo-check', '--ignore-user-config', '--ignore-rules', '--sandbox', director ? 'read-only' : 'workspace-write', '--json', '-m', model];
+  return [...command, ...restrictions, ...bridge,
     '-c', 'approval_policy="never"', '-c', 'web_search="disabled"', '-c', 'shell_environment_policy.inherit="all"', '-c', 'shell_environment_policy.exclude=["SKILLSLAB_TURN_TOKEN"]',
     '-c', 'sandbox_workspace_write.exclude_slash_tmp=true', '-c', 'sandbox_workspace_write.exclude_tmpdir_env_var=true',
     '--disable', 'hooks', '--disable', 'apps', '--disable', 'multi_agent', '--disable', 'skill_mcp_dependency_install',
     ...(platform === 'win32' ? ['-c', 'windows.sandbox="unelevated"'] : []),
     '-c', 'model_provider="skillslab"',
     '-c', `model_providers.skillslab={name="SkillsLab",base_url="${url}",wire_api="responses",env_key="SKILLSLAB_TURN_TOKEN",stream_max_retries=0,request_max_retries=0}`,
-    ...(previous && !outputSchema ? ['resume', previous] : []), '-'];
+    ...(mcpPort ? [] : previous && !outputSchema ? ['resume', previous, '-'] : ['-'])];
 }
 
 export function runCodex(bin, options) {

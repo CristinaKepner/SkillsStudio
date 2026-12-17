@@ -25,13 +25,13 @@ export async function withDirectorSession(projectDir, signal, run) {
     const file = path.join(root, 'thread');
     const previous = await fs.readFile(file, 'utf8').catch(e => { if (e.code !== 'ENOENT') throw e; });
     if (previous && !threadId.test(previous)) throw Error('导演会话 ID 无效。');
-    // A cancelled or failed turn may already be in the CLI log. Only resume
-    // completed conversations. The app chat restores context on a fresh start.
-    if (previous) await fs.unlink(file);
-    const { id, result } = await run({ workspace, previous });
+    // App Server records interrupted turns. Keep the thread even on a first-turn stop.
+    const saveThread = async id => {
+      if (!threadId.test(id) || (previous && id !== previous)) throw Error('导演会话不匹配。');
+      if (!previous) await fs.writeFile(file, id, { mode: 0o600, flag: 'wx' });
+    };
+    const { result } = await run({ workspace, previous, saveThread });
     signal?.throwIfAborted();
-    if (!threadId.test(id) || (previous && id !== previous)) throw Error('导演会话不匹配。');
-    await fs.writeFile(file, id, { mode: 0o600, flag: 'wx' });
     return result;
   })();
   active.set(projectDir, work);

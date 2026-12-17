@@ -277,3 +277,58 @@ test('MCP stage returns tool validation errors and withholds unapproved frames',
   assert.match(JSON.stringify(calls[2].messages.at(-1)), /imagesWithheld/);
   assert.doesNotMatch(JSON.stringify(calls), /aW1hZ2U=/);
 });
+
+test('App Server steers after MCP, interrupts and resumes the same Director thread', { skip, timeout: 15000 }, async t => {
+  const workspace = await fs.mkdtemp(path.join(os.tmpdir(), 'director-steer-'));
+  t.after(() => fs.rm(workspace, { recursive: true, force: true, maxRetries: 4 }));
+  const api = {}, calls = [], turns = [];
+  const ready = Promise.withResolvers(), release = Promise.withResolvers(), stopping = Promise.withResolvers();
+  let stop = false;
+  registerLab({
+    handle(name, fn) { api[name] = fn; },
+    emit(e) { if (e.stage === 'steering' && e.turnId) turns.push(e.turnId); },
+    settings: settings({ workspace, provider: 'gateway', mediaBaseURL: 'http://localhost/v1', webSearch: false }),
+    resources: fileURLToPath(new URL('../resources', import.meta.url)),
+    net: { async fetch(url, init) {
+      calls.push(JSON.parse(init.body).messages);
+      if (stop) {
+        stopping.resolve();
+        await new Promise((_, reject) => init.signal.addEventListener('abort', () => reject(init.signal.reason)));
+      }
+      if (calls.length === 1) return Response.json({ choices: [{ message: { tool_calls: [
+        { id: 'read', type: 'function', function: { name: 'lab_open', arguments: '{}' } },
+      ] } }] });
+      if (calls.length === 2) {
+        ready.resolve();
+        await release.promise;
+      }
+      return Response.json({ choices: [{ message: { content: 'answer ' + calls.length } }] });
+    } },
+  });
+  const { id } = api['lab:create']({ brief: 'Moonrise' });
+  const thread = () => fs.readFile(path.join(workspace, 'lab', id, 'director', 'thread'), 'utf8');
+  const first = api['lab:chat'](id, { text: 'Inspect the moon' });
+  await Promise.race([ready.promise, first.then(p => assert.fail(p.chat.at(-1).text))]);
+  const original = await thread();
+  try {
+    assert.equal(await api['lab:steer'](id, { turnId: 'stale', text: 'Ignore this' }), false);
+    assert.equal(await api['lab:steer'](id, { turnId: turns[0], text: 'Focus on shadows' }), true);
+  } finally { release.resolve(); }
+  const p = await first;
+  assert.equal(turns.length, 1);
+  assert.deepEqual(p.chat.map(x => x.text), ['Inspect the moon', 'Focus on shadows', 'answer 3']);
+  assert.equal(calls[2].filter(x => x.role === 'tool').length, 1);
+  assert.match(calls[2].at(-1).content, /Focus on shadows/);
+  assert.doesNotMatch(JSON.stringify(calls), /Ignore this|environment_context|SKILLSLAB_TURN_TOKEN/);
+  assert.equal(await api['lab:steer'](id, { turnId: turns[0], text: 'too late' }), false);
+  stop = true;
+  const second = api['lab:chat'](id, { text: 'Stop me' });
+  await Promise.race([stopping.promise, second.then(r => assert.fail(r.chat.at(-1).text))]);
+  api['lab:cancel'](id);
+  assert.ok((await second).chat.at(-1).stopped);
+  stop = false;
+  const last = await api['lab:chat'](id, { text: 'Continue' });
+  assert.equal(last.chat.at(-1).text, 'answer 5');
+  assert.equal(await thread(), original);
+  assert.equal(calls.at(-1).some(x => x.role === 'tool'), false);
+});

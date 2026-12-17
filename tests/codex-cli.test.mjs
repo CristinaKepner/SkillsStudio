@@ -66,11 +66,12 @@ test('packaged runtime lives outside app.asar and an external runtime takes prec
   assert.equal(path.resolve(motionRuntimeRoot({}, resources, true)), path.resolve('runtime/remotion'));
 });
 
-test('Director MCP resumes read-only with a private bridge on all platforms', () => {
+test('Director App Server runs read-only with a private bridge on all platforms', () => {
   for (const platform of ['win32', 'darwin', 'linux']) {
     const args = codexArgs({ previous: 'project-thread', mcpPort: 42123 }, platform);
-    assert.ok(args.includes('resume') && args.includes('shell_tool'));
-    assert.equal(args[args.indexOf('--sandbox') + 1], 'read-only');
+    assert.deepEqual(args.slice(0, 3), ['app-server', '--listen', 'stdio://']);
+    assert.ok(args.includes('shell_tool') && args.includes('sandbox_mode="read-only"'));
+    assert.ok(!args.includes('resume'));
     assert.ok(args.some(arg => arg.includes('127.0.0.1:42123/mcp')));
     assert.ok(!args.includes('--ephemeral'));
   }

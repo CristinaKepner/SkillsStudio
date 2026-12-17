@@ -86,7 +86,10 @@ function projectRequest(body, protocol, director) {
   // the same server registry directly, including for deferred MCP tools.
   body.tools = director.tools.map(({ name, description, inputSchema }) =>
     ({ type: 'function', name, description, parameters: inputSchema, strict: false }));
-  const start = body.input.findLastIndex(i => i.type === 'message' && i.role === 'user');
+  // A turn can have several user messages. Keep all its tool receipts across
+  // steers, but never replay earlier turns' screenshots or environment data.
+  const start = body.input.findLastIndex(i => i.type === 'message' && i.role === 'user' &&
+    text(i.content) === director.prompt);
   if (start < 0) throw Error('Missing Director prompt');
   // Do not replay environment metadata, past screenshots or stale tool results.
   const history = body.input.slice(0, start).filter(i => i.type === 'message' &&
@@ -96,7 +99,9 @@ function projectRequest(body, protocol, director) {
       const content = i.role === 'user' ? raw.split('## 用户这一轮\n').at(-1).split('\n\n## set_shot.overlay')[0] : raw;
       return { type: 'message', role: i.role, content: content.slice(-4000) };
     });
-  const current = body.input.slice(start).flatMap(item => {
+  const current = body.input.slice(start).flatMap((item, index) => {
+    if (index && item.type === 'message' && item.role === 'user' &&
+        !text(item.content).startsWith('## 用户追加要求\n')) return [];
     if (item.type === 'function_call' && item.namespace === namespace) {
       const { namespace: ignored, ...call } = item;
       return [call];

@@ -11,7 +11,8 @@ import test from 'node:test';
 async function scenario() {
   const projects = ['A', 'B'].map((id, i) => ({ id, root: 'A', brief: id, version: i + 1, chat: [] }));
   const chats = new Map();
-  let delayGet;
+  const sent = [];
+  let delayGet, currentRequest;
   const S = { state: { page: 'lab' }, $view: document.body, guard: fn => fn(), toast: () => {},
     h(tag, attrs, ...kids) {
       const el = document.createElement(tag);
@@ -28,7 +29,17 @@ async function scenario() {
       if (delayGet && id === 'A') await delayGet;
       return structuredClone(projects.find(p => p.id === id));
     }, 'lab:running': async () => false, 'lab:insights': async () => ({}),
-    'lab:chat': id => new Promise(resolve => chats.set(id, resolve)) },
+    'lab:chat': (id, { text, requestId }) => new Promise((resolve, reject) => {
+      currentRequest = requestId;
+      sent.push(text);
+      const project = projects.find(p => p.id === id);
+      project.chat.push({ role: 'user', text });
+      chats.set(id, error => {
+        if (error) return reject(error);
+        project.chat.push({ role: 'agent', text: 'reply to ' + text });
+        resolve(project);
+      });
+    }) },
   };
   const $ = s => document.querySelector(s);
   const settle = () => new Promise(resolve => setTimeout(resolve, 0));
@@ -47,6 +58,15 @@ async function scenario() {
   check($('.bpinput input').value === '', 'B inherited draft A');
   await send('message B'); type('draft B');
   check(chats.has('B'), 'B chat did not start');
+  await send('second B');
+  await send('remove B');
+  type('third B');
+  $('.bpinput input').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+  await settle();
+  check(document.querySelectorAll('.umsg.queued').length === 3, 'missing queued messages');
+  await click(document.querySelectorAll('.umsg.queued button')[1]);
+  check(sent.length === 2, 'sent a concurrent turn');
+  type('draft B');
   event({ stage: 'job', status: 'running' });
   event({ stage: 'generate', item: 'clip:7', status: 'done' });
   event({ stage: 'trace', step: 'think', detail: 'trace A', status: 'running' });
@@ -54,6 +74,7 @@ async function scenario() {
   check(!document.body.textContent.includes('stream A') && !$('.jobcard'), 'A event painted in B');
   await version(1);
   for (const text of ['trace A', 'stream A', 'Shot 7']) check(document.body.textContent.includes(text), `lost background ${text}`);
+  check(!$('.umsg.queued'), 'B queue leaked into A');
   check($('.bpinput input').value === 'draft A', 'lost draft A');
   let release;
   delayGet = new Promise(r => { release = r; });
@@ -61,10 +82,64 @@ async function scenario() {
   await version(2); release(); await stale;
   check($('.bigbrief').value === 'B', 'late A render replaced B');
   chats.get('A')(); await settle(); await window.renderLab(S);
-  check($('.bpfoot button').disabled, 'A completion cleared B busy');
+  check($('.amsg.live') && document.querySelectorAll('.umsg.queued').length === 2, 'A completion cleared B busy or queue');
+  check(!$('.bpfoot button').disabled, 'B cannot accept follow-ups');
   check($('.bpinput input').value === 'draft B', 'lost draft B');
   chats.get('B')(); await settle();
-  check(!$('.bpfoot button').disabled, 'B stayed busy after completion');
+  check(sent.join('|') === 'message A|message B|second B', 'wrong next turn');
+  check(document.body.textContent.includes('reply to message B'), 'previous reply missing');
+  chats.get('B')(); await settle();
+  check(sent.slice(2).join('|') === 'second B|third B', 'wrong order or removed message sent');
+  chats.get('B')(); await settle();
+  check(!$('.amsg.live') && !$('.umsg.queued'), 'B stayed busy after completion');
+  check($('.bpinput input').value === 'draft B', 'draining queue cleared draft');
+
+  await send('failed turn');
+  await send('after failure');
+  chats.get('B')(new Error('IPC failed')); await settle();
+  check(sent.at(-1) === 'after failure', 'failed request blocked the next turn');
+  chats.get('B')(); await settle();
+
+  let finishBuild;
+  S.api['lab:build3d'] = () => new Promise(resolve => { finishBuild = resolve; });
+  const build = window.labHost.build3d(S, 'B', 'build');
+  await settle();
+  await send('after build');
+  check(sent.at(-1) === 'after failure', 'chat overlapped a build');
+  finishBuild(); await build; await settle();
+  check(sent.at(-1) === 'after build', 'build completion did not resume chat');
+  chats.get('B')(); await settle();
+
+  let receipt;
+  const steers = [];
+  S.api['lab:steer'] = (id, message) => new Promise(resolve => {
+    steers.push({ id, ...message });
+    receipt = resolve;
+  });
+  await send('active');
+  await send('during startup');
+  event({ id: 'B', stage: 'steering', requestId: 'obsolete', turnId: 'old' });
+  check(!steers.length, 'stale turn took a queued message');
+  event({ id: 'B', stage: 'steering', requestId: currentRequest, turnId: 'current' });
+  await settle();
+  check(steers[0]?.text === 'during startup', 'startup queue was not steered');
+  await send('while busy');
+  check(steers.length === 1, 'sent simultaneous steers');
+  receipt(true); await settle();
+  check(steers[1]?.text === 'while busy' && steers[1].turnId === 'current', 'missing second steer');
+  chats.get('B')(); await settle();
+  check(sent.at(-1) === 'active', 'replayed before receipt');
+  receipt(true); await settle();
+  check(sent.at(-1) === 'active' && !$('.umsg.queued'), 'replayed accepted steer');
+
+  await send('last turn');
+  event({ id: 'B', stage: 'steering', requestId: currentRequest, turnId: 'ending' });
+  await settle();
+  await send('missed turn');
+  receipt(false); await settle();
+  chats.get('B')(); await settle();
+  check(sent.filter(text => text === 'missed turn').length === 1, 'late steer must start one new turn');
+  chats.get('B')(); await settle();
 
   const plans = new Map();
   S.api['lab:plan'] = id => new Promise(resolve => plans.set(id, resolve));

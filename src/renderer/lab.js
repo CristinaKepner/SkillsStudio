@@ -83,7 +83,7 @@
   function projectState(id) {
     if (!projects.has(id)) projects.set(id, {
       id, project: null, busy: {}, running: false, trace: [], live: null, job: null, lastEvent: 0,
-      stage: null, shot: null, ins: {}, recs: {}, pick: {}, moreOpen: {}, recQ: {}, redoHint: {}, chatOpen: false, tab: 'chat', draft: '', overlayDrafts: {}, overlayCompare: {},
+      stage: null, shot: null, ins: {}, recs: {}, pick: {}, moreOpen: {}, recQ: {}, redoHint: {}, chatOpen: false, tab: 'chat', draft: '', chatQueue: [], overlayDrafts: {}, overlayCompare: {},
     });
     return projects.get(id);
   }
@@ -1187,18 +1187,75 @@
   }
 
   // ---------- guide bot ----------
-  async function sendChat(S, id, text, choice, shown, { stage } = {}) {
+  function sendChat(S, id, text, choice, shown, { stage } = {}) {
     const L = projectState(id);
+    L.chatQueue.push({ target: L.accepting ? L.chatRequest : null, text, choice, ...(shown ? { shown } : {}), ...(stage ? { stage: structuredClone(stage) } : {}) });
+    if (L.turnId) return steerChat(S, L);
+    return drainChat(S, L);
+  }
+
+  // A steer and the end of its turn can cross in IPC. Wait for the receipt
+  // before draining again, so an accepted message never starts a second turn.
+  function steerChat(S, L) {
+    if (L.steering) return renderLab(S, L.id);
+    const turnId = L.turnId;
+    L.steering = (async () => {
+      while (L.turnId === turnId && L.chatQueue.length) {
+        const message = L.chatQueue[0];
+        if (message.target !== L.chatRequest || message.choice || message.shown) break;
+        message.sending = true;
+        renderLab(S, L.id).catch(() => {});
+        try {
+          const accepted = await S.api['lab:steer'](L.id, { turnId, text: message.text, stage: message.stage });
+          if (!accepted) {
+            delete message.sending;
+            message.target = null;
+            if (L.turnId === turnId) { L.turnId = null; L.accepting = false; }
+            break;
+          }
+        } catch (error) {
+          // A transport failure has unknown delivery status. Never replay it automatically.
+          projectToast(S, L.id, error.message, 'err');
+          L.draft = [L.draft, message.text].filter(Boolean).join(' ');
+        }
+        L.chatQueue.shift();
+      }
+    })().finally(() => {
+      L.steering = null;
+      renderLab(S, L.id).catch(() => {});
+    });
+    return L.steering;
+  }
+
+  // Each turn reads the previous turn's saved chat and edits. Builds share the same stop control.
+  async function drainChat(S, L) {
+    const { id } = L;
+    if (L.busy.agent || L.batch || !L.chatQueue.length) return renderLab(S, id);
     const request = Symbol();
     L.busy.agent = request;
-    L.busySince = Date.now();
-    L.trace = [];
-    L.live = null;
-    if (L.project) { L.project.chat.push({ role: 'user', text: choice || shown || text, ...(stage ? { pointed: pointerText(stage) } : {}) }); renderLab(S, id).catch(() => {}); }
-    try { await S.api['lab:chat'](id, { text, choice, ...(shown ? { shown } : {}), ...(stage ? { stage } : {}) }); } catch (e) { projectToast(S, id, e.message, 'err'); }
-    if (L.busy.agent !== request) return;
-    L.busy.agent = false;
-    renderLab(S, id);
+    try {
+      while (L.chatQueue.length && L.busy.agent === request) {
+        const message = L.chatQueue.shift();
+        delete message.target;
+        L.busySince = Date.now();
+        L.trace = [];
+        L.live = null;
+        try {
+          L.chatRequest = crypto.randomUUID();
+          L.accepting = true;
+          const reply = S.api['lab:chat'](id, { ...message, requestId: L.chatRequest });
+          renderLab(S, id).catch(() => {});
+          await reply;
+        } catch (e) { projectToast(S, id, e.message, 'err'); }
+        L.accepting = false;
+        L.chatRequest = null;
+        L.turnId = null;
+        await L.steering;
+      }
+    } finally {
+      if (L.busy.agent === request) L.busy.agent = false;
+      renderLab(S, id).catch(() => {});
+    }
   }
 
   /** A replicated case's segment built on the stage without a model call (lab:build3d), shown as a
@@ -1222,7 +1279,7 @@
     try { await S.api[api](id, { shown, ...args }); } catch { ok = false; }
     if (L.busy.agent === request) L.busy.agent = false;
     L.buildingSeg = null;
-    renderLab(S, id).catch(() => {});
+    drainChat(S, L).catch(() => {});
     return ok;
   }
   /** Build every segment not built yet, one after another; 停止 ends the run after the current one is cancelled. */
@@ -1240,7 +1297,7 @@
         const ok = await build3d(S, id, i === 0 ? tr(`搭完剩下的 ${todo.length} 段`, `Build the other ${todo.length} segments`) : null, { segment: n, batch: i < todo.length - 1 });
         if (!ok) break;
       }
-    } finally { L.batch = null; renderLab(S, id).catch(() => {}); }
+    } finally { L.batch = null; drainChat(S, L).catch(() => {}); }
   }
   /** A whole film's segments: built (open it), being built, or still to build (build it); plus 全部搭完. */
   function segStrip(S, p) {
@@ -1426,6 +1483,19 @@
       ? h('div', { class: 'umsg' }, m.pointed ? h('small', { class: 'upoint' }, icon('target', 11), m.pointed) : null, m.text)
       : agentMsg(S, p, m, { latest: i === lastAgent, last: i === chat.length - 1, planned: i === lastPlanned })));
     if (L.busy.agent || Object.values(L.busy).some(Boolean)) body.push(h('div', { class: 'amsg live' }, L.trace.length ? traceRows(S, L.trace, true) : null, liveBox(S, L)));
+    for (const message of L.chatQueue) {
+      const remove = () => {
+        const index = L.chatQueue.indexOf(message);
+        if (index < 0 || message.sending) return;
+        L.chatQueue.splice(index, 1);
+        renderLab(S, p.id);
+      };
+      body.push(h('div', { class: 'umsg queued' },
+        message.sending ? h('small', { class: 'upoint' }, tr('追加中…', 'Sending…')) : h('small', { class: 'upoint' }, tr('排队中', 'Queued'),
+          h('button', { onclick: remove }, tr('撤回', 'Remove'))),
+        message.stage ? h('small', { class: 'upoint' }, icon('target', 11), pointerText(message.stage)) : null,
+        message.choice || message.shown || message.text));
+    }
     if (L.running || (L.job && Date.now() - (L.job.t1 || Date.now()) < 8000)) body.push(jobCard(S, p));
     const strip = segStrip(S, p);
     if (strip) body.unshift(strip);
@@ -1458,10 +1528,10 @@
     const busy = L.busy.agent || Object.values(L.busy).some(Boolean);
     const runRow = L.trace.find((x) => x.status === 'running');
     const tab = L.tab || 'chat';
-    const input = h('input', { placeholder: tr('例如：第 3 镜换推镜', 'e.g. make shot 3 a push-in'), 'aria-label': tr('给导演', 'To the director') });
+    const input = h('input', { placeholder: L.accepting ? tr('给当前任务追加要求', 'Steer the current task') : L.busy.agent ? tr('追加消息，当前任务结束后发送', 'Send after the current task') : tr('例如：第 3 镜换推镜', 'e.g. make shot 3 a push-in'), 'aria-label': tr('给导演', 'To the director') });
     input.value = L.draft || '';
     input.addEventListener('input', () => { L.draft = input.value; });
-    const send = () => { const t = input.value.trim(); if (!t || L.busy.agent) return; input.value = ''; L.draft = ''; L.tab = 'chat'; sendChat(S, p.id, t, undefined, undefined, { stage: pointing(L) }); };
+    const send = () => { const t = input.value.trim(); if (!t) return; L.focusInput = true; input.value = ''; L.draft = ''; L.tab = 'chat'; sendChat(S, p.id, t, undefined, undefined, { stage: pointing(L) }); };
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } });
     const tabs = [['chat', 'talk', tr('对话', 'Chat')], ['plan', 'film', tr('计划', 'Plan')], ['assets', 'layers', tr('资产', 'Assets')], ['mem', 'mem', tr('记住的', 'Memory')]];
     const body = h('div', { class: 'bpbody', role: 'tabpanel' },
@@ -1475,7 +1545,7 @@
         h('button', { class: 'iconbtn ghostbtn', 'aria-label': tr('收起', 'Close'), onclick: () => { L.chatOpen = false; renderLab(S, p.id); } }, icon('min', 16))),
       body,
       selChip(S, p.id),
-      h('footer', { class: 'bpfoot' }, h('label', { class: 'bpinput' }, input), h('button', { class: 'iconbtn dark', 'aria-label': tr('发送', 'Send'), disabled: !!L.busy.agent, onclick: send }, icon('send', 16))));
+      h('footer', { class: 'bpfoot' }, h('label', { class: 'bpinput' }, input), h('button', { class: 'iconbtn dark', 'aria-label': tr('发送', 'Send'), onclick: send }, icon('send', 16))));
     if (L.focusInput) { L.focusInput = false; setTimeout(() => input.focus(), 0); }
     return panel;
   }
@@ -1563,6 +1633,15 @@
     if (e.type !== 'lab' || !e.id) return;
     const L = projectState(e.id);
     const active = visible(S, e.id);
+    if (e.stage === 'steering') {
+      if (!L.chatRequest || e.requestId !== L.chatRequest) return;
+      L.accepting = !!e.turnId;
+      L.turnId = e.turnId;
+      if (active && document.activeElement?.closest('.bpinput')) L.focusInput = true;
+      if (L.turnId && L.chatQueue.length) steerChat(S, L);
+      else if (active) renderLab(S, e.id).catch(() => {});
+      return;
+    }
     if (e.stage === 'check') L.check = e;
     if (e.stage === 'job') {
       if (e.status === 'running') { L.running = true; L.job = { t0: Date.now(), items: {} }; }

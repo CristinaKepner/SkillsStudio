@@ -1,3 +1,4 @@
+import { runDirectorServer } from './director-server.mjs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -64,12 +65,12 @@ export function createDirector(settings, net) {
   };
 }
 
-export async function directorChat({ settings, net, projectDir, tools, system, prompt, signal, onProgress, onModelCall }) {
+export async function directorChat({ settings, net, projectDir, tools, system, prompt, signal, onProgress, onModelCall, onActive }) {
   const provider = directorProvider(settings);
   const bin = await ensureCodex(signal);
   let calls = 0;
   const options = {
-    tools, system, fetchImpl: net?.fetch?.bind(net),
+    tools, system, prompt, fetchImpl: net?.fetch?.bind(net),
     onText: delta => onProgress?.({ type: 'text', delta }),
     onRequest() {
       signal?.throwIfAborted();
@@ -79,20 +80,13 @@ export async function directorChat({ settings, net, projectDir, tools, system, p
   };
   return withDirectorSession(projectDir, signal, session =>
     withCodexProvider(provider, ({ token, url }) => withDirectorBridge(token, tools, async mcpPort => {
-      const { stdout } = await runCodex(bin, {
-        ...session, model: provider.model, url, token, signal, timeout, prompt, mcpPort,
+      const { id, reply } = await runDirectorServer(bin, {
+        ...session, model: provider.model, url, token, signal, timeout, prompt, mcpPort, onActive,
       }).catch(err => {
         signal?.throwIfAborted();
         if (calls > 33) throw Error('本轮已达到工具调用上限。');
-        if (err.killed) throw Error('Codex 导演响应超时，请精简需求后重试。');
-        const status = err.stdout?.match(/(?:status |HTTP )(\d{3})/i)?.[1];
-        throw Error(`Codex 导演执行失败${status ? ' (HTTP ' + status + ')' : ''}，请检查模型和工具调用支持。`);
+        throw err;
       });
-      signal?.throwIfAborted();
-      const events = stdout.trim().split(/\r?\n/).map(line => JSON.parse(line));
-      const id = events.find(e => e.type === 'thread.started')?.thread_id;
-      const reply = events.findLast(e => e.type === 'item.completed' && e.item?.type === 'agent_message')?.item.text;
-      if (!reply || !events.some(e => e.type === 'turn.completed')) throw Error('Codex 导演未完成本轮对话。');
       return { id, result: { reply, calls } };
     }), signal, options));
 }

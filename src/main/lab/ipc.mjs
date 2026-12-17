@@ -1042,7 +1042,21 @@ export function registerLab(svc) {
   handle('persona:reflect', async () => { await persona().reflect({ client: svc.client(), model: settings.get('model') }); return persona().view(); });
   handle('lab:estimate', (id, { what, shots } = {}) => estimate(store().get(id), what, shots, prices()));
 
-  handle('lab:chat', traced('chat', (a = {}) => ({ message: String(a.choice || a.text || '').slice(0, 8000), choice: !!a.choice }), async (id, { text, choice, shown, stage: pointed } = {}) => {
+  const activeTurns = new Map();
+  handle('lab:steer', async (id, { turnId, text, stage } = {}) => {
+    const active = activeTurns.get(id);
+    const typed = String(text || '').trim();
+    if (!active || active.owner !== calls.get(id) || active.turnId !== turnId || !typed || active.store !== store()) return false;
+    const accepted = await active.steer('## 用户追加要求\n' + typed + stagePointer(stage));
+    if (!accepted) return false;
+    const p = active.store.get(id);
+    p.chat.push({ role: 'user', text: typed, ...(stage?.sceneId ? { pointed: pointerLabel(stage) } : {}),
+      steered: true, at: new Date().toISOString() });
+    active.store.save(p);
+    return true;
+  });
+
+  handle('lab:chat', traced('chat', (a = {}) => ({ message: String(a.choice || a.text || '').slice(0, 8000), choice: !!a.choice }), async (id, { text, choice, shown, stage: pointed, requestId } = {}) => {
     const s = store();
     let p = s.get(id);
     const typed = choice ? `${choice}` : String(text || '').trim();
@@ -1078,6 +1092,12 @@ export function registerLab(svc) {
       let stageRow = null, stageShown = false;
       const stageOpts = {
         mcp: svc.decide ? null : {
+          onActive(turn) {
+            if (turn && calls.get(id) === ac) activeTurns.set(id, { ...turn, store: s, owner: ac });
+            else if (!turn && activeTurns.get(id)?.owner === ac) activeTurns.delete(id);
+            else return;
+            ev(id, { stage: 'steering', requestId, turnId: turn?.turnId || null });
+          },
           projectDir: s.dir(id), settings, net: svc.net, readSkill: svc.readSkill, previewShot: setShot,
           onTool: name => { if (name !== 'stage') trace(id, tr, 'mcp:' + name, 'done', name); },
         },
