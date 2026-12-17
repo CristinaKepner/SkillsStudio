@@ -101,7 +101,8 @@ function projectContext(p, catalog, resources) {
 
 export function planningContext(project, catalog, resources, motion) {
   const guide = motion ? MOTION_RULE : '动画运行环境不可用，使用 video，不要添加 overlay。';
-  return [SYSTEM, guide, projectContext(project, catalog, resources),
+  const format = '提交格式：{"stage":"director","plan":{"director":{...},"shots":[...]}}。stage 只放最外层。director.forbidVideoModel 必填，用户未禁止视频模型时填 false。每镜必须填 executor 和 overlay，无叠加填 null。';
+  return [SYSTEM, guide, format, projectContext(project, catalog, resources),
     project.plan ? '当前规划（提交时只填写工具定义的字段）\n' + JSON.stringify(project.plan) : '首次规划请提交 director。'].join('\n\n');
 }
 

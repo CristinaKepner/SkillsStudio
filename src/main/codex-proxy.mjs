@@ -145,12 +145,16 @@ function directorRequest(body, protocol, { system, history, images, effort }) {
 const imageURL = source => `data:${source.media_type};base64,${source.data}`;
 
 // Stream text to the UI, but apply decisions only after Codex reports completion.
-async function streamDirector(upstream, res, body, protocol, onText, mcp) {
+async function streamDirector(upstream, res, body, protocol, onText, mcp, onActivity) {
   const native = protocol === 'responses';
   let answer = '', finish;
   const calls = new Map();
   if (native) res.writeHead(200, { 'content-type': 'text/event-stream' });
   await readSse(upstream, event => {
+    // A complete plan can take longer than the stall threshold to stream.
+    // Count tool argument chunks as progress without displaying raw JSON.
+    if (event.type === 'response.function_call_arguments.delta' || event.delta?.partial_json ||
+        event.choices?.[0]?.delta?.tool_calls?.length) onActivity?.();
     let delta;
     if (native) {
       if (mcp && event.item) {
@@ -222,7 +226,7 @@ export async function withCodexProvider(config, run, signal, director) {
         });
         if (!upstream.ok) return res.writeHead(upstream.status).end(`${director ? 'Director' : 'Animation'} provider HTTP ${upstream.status}`);
         if (director && (native || upstream.headers.get('content-type')?.includes('text/event-stream'))) {
-          return await streamDirector(upstream, res, body, config.protocol, director.onText, mcp);
+          return await streamDirector(upstream, res, body, config.protocol, director.onText, mcp, director.onActivity);
         }
         if (native) {
           res.writeHead(200, { 'content-type': 'text/event-stream' });

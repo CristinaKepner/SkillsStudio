@@ -37,7 +37,7 @@ export function directorTools({ project, planning, catalog, readSkill, digest, s
     const stages = planning.required ? [planning.required] : PLAN_STAGES;
     add('lab_plan_context', '读取完整规划规则、素材、技能配方、需求账本和当前规划，包含本轮待应用的修改。', object({}),
       () => planning.context(turn));
-    add('lab_submit_plan', '提交并保存完整规划。首次用 director。局部重做也传完整规划，只应用指定环节字段。错误时按反馈修正后重新提交。',
+    add('lab_submit_plan', '提交并保存完整规划。stage 只在最外层，plan 只能包含 director 和 shots。必填 plan.director.forbidVideoModel（布尔值）。首次 stage=director，局部重做也传完整规划，只应用指定环节。',
       object({ stage: { type: 'string', enum: stages }, plan: PLAN_SCHEMA }), async ({ stage, plan }) => {
         const saved = await planning.submit(turn, stage, plan);
         Object.assign(project, saved);
@@ -100,7 +100,7 @@ export function directorTools({ project, planning, catalog, readSkill, digest, s
     const allowed = new Set(['lab_open', 'skills_search', 'skill_read', 'lab_plan_context', 'lab_submit_plan']);
     for (let i = tools.length - 1; i >= 0; i--) if (!allowed.has(tools[i].name)) tools.splice(i, 1);
   }
-  const ajv = new Ajv();
+  const ajv = new Ajv({ allErrors: true });
   let count = 0;
   for (const tool of tools) {
     const run = tool.run;
@@ -110,7 +110,13 @@ export function directorTools({ project, planning, catalog, readSkill, digest, s
       signal?.throwIfAborted();
       if (++count > 32) throw Error('已达到本轮工具调用上限。');
       if (tool.name === 'lab_submit_plan') turn.planRejected = true;
-      if (!validate(args)) throw Error(ajv.errorsText(validate.errors));
+      if (!validate(args)) {
+        const errors = validate.errors.slice(0, 12).map(e => {
+          const field = e.params.additionalProperty;
+          return field === undefined ? ajv.errorsText([e]) : `data${e.instancePath} must NOT have additional properties: remove ${JSON.stringify(field).slice(0, 100)}`;
+        });
+        throw Error(errors.join('\n'));
+      }
       if (turn.search.length || (tool.name === 'search' && (turn.planned || turn.usedStage || turn.edits.length || turn.ledger.length || turn.proposals.length || turn.ask)))
         throw Error('联网检索需要单独执行，请结束当前轮次。');
       const result = await run(args);

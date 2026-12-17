@@ -72,9 +72,11 @@ export async function directorChat({ settings, net, projectDir, tools, system, p
   const options = {
     tools, system, prompt, fetchImpl: net?.fetch?.bind(net),
     onText: delta => onProgress?.({ type: 'text', delta }),
+    onActivity: () => onProgress?.({ type: 'activity', delta: '' }),
     onRequest() {
       signal?.throwIfAborted();
       if (++calls > 33) throw Error('本轮已达到工具调用上限。');
+      onProgress?.({ type: 'activity', delta: '' });
       onModelCall?.();
     },
   };

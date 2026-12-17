@@ -45,13 +45,16 @@ test('one Director thread plans, retries, redoes a station and steers a later ch
   const plan = sample(PLAN_SCHEMA);
   plan.director.title = 'Moon';
   plan.shots = [{ ...sample(PLAN_SCHEMA.properties.shots.items), what: 'Moonrise', camera: 'wide' }];
+  const invalid = structuredClone(plan);
+  invalid.stage = 'director';
+  delete invalid.director.forbidVideoModel;
   const tool = (name, args, id) => Response.json({ choices: [{ message: { tool_calls: [
     { id, type: 'function', function: { name, arguments: JSON.stringify(args) } },
   ] } }] });
   const decisions = [
     tool('lab_set_brief', { brief: 'Moon without narration' }, 'brief'),
     tool('lab_plan_context', {}, 'context'),
-    tool('lab_submit_plan', { stage: 'director', plan: { ...plan, shots: [] } }, 'invalid'),
+    tool('lab_submit_plan', { stage: 'director', plan: invalid }, 'invalid'),
     tool('lab_submit_plan', { stage: 'director', plan }, 'valid'),
     tool('proposals', { what: 'clips', label: '生成', shots: [1] }, 'proposal'),
     Response.json({ choices: [{ message: { content: answer.reply } }] }),
@@ -93,7 +96,8 @@ test('one Director thread plans, retries, redoes a station and steers a later ch
   assert.equal(result.brief, 'Moon without narration');
   assert.equal(result.chat.at(-1).planned, true);
   assert.match(calls[2].body.messages.at(-1).content, /Moon without narration/);
-  assert.match(calls[3].body.messages.at(-1).content, /至少一个镜头/);
+  assert.match(calls[3].body.messages.at(-1).content, /remove "stage"/);
+  assert.match(calls[3].body.messages.at(-1).content, /forbidVideoModel/);
   assert.match(calls[4].body.messages.at(-1).content, /"saved": true/);
   assert.equal(turns.length, 1);
   const thread = () => fs.readFile(path.join(workspace, 'lab', created.id, 'director', 'thread'), 'utf8');
@@ -295,9 +299,14 @@ for (const provider of ['anthropic', 'openai']) test(`real Director MCP round tr
       { type: 'response.completed', response: { id, status: 'completed' } }]);
   } };
   const project = { id: 'project', brief: 'Moon', assets: { keyframes: {}, clips: {} } };
-  const turn = await agentTurn({ project, catalog: { skills: [] }, message: 'Inspect',
+  const events = [];
+  const turn = await agentTurn({ project, catalog: { skills: [] }, message: 'Inspect', onProgress: e => events.push(e),
     mcp: { projectDir, settings: settings({ provider, model: 'gpt-5.5' }), net } });
   assert.equal(turn.reply, 'Got it');
+  if (provider === 'anthropic') {
+    assert.ok(events.filter(e => e.type === 'activity').length > calls.length);
+    assert.equal(events.map(e => e.delta).join(''), 'Got it');
+  }
   assert.ok(calls[0].tools.some(t => t.name === 'lab_open'));
   const receipt = (calls[1].input || calls[1].messages).at(-1);
   assert.match(JSON.stringify(receipt), /Moon/);
