@@ -11,6 +11,33 @@ const python = process.env.SKILLSSTUDIO_AUDIO_PYTHON || path.resolve('runtime/re
 const ff = (...args) => execFileSync('ffmpeg', ['-v', 'error', ...args]);
 const videoHash = file => ff('-i', file, '-map', '0:v', '-c', 'copy', '-f', 'hash', '-').toString();
 
+test('Director music revisions keep the locked picture and follow backend settings without a manual prompt', async t => {
+  const { registerLab } = await import('../src/main/lab/ipc.mjs');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'director-music-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const store = new LabStore(root);
+  const p = store.create({ brief: 'Orbit' });
+  const shot = { n: 1, seconds: 4, what: 'Mars', dialogue: 'Mars', sfx: '', music_cue: 'hold' };
+  p.plan = { director: { music: { brief: 'piano' } }, shots: [shot] };
+  p.assets.clips[1] = { file: 'clip.mp4' };
+  p.assets.final = { file: 'locked.mp4' };
+  store.save(p);
+  const next = { director: { music: { brief: 'strings', bpm: 96, arc: 'rise' } }, shots: [{ ...shot, music_cue: 'swell' }] };
+  const api = {};
+  const values = { workspace: root, model: 'test', musicBackend: 'code2anything' };
+  registerLab({ handle: (key, fn) => { api[key] = fn; }, settings: { get: k => values[k] }, emit() {},
+    resources: path.resolve('resources'), decide: async () => next });
+  const result = await api['lab:plan'](p.id, { stage: 'sound', instruction: 'Replace the music only.' });
+  assert.deepEqual(result.plan.director.music, next.director.music);
+  assert.equal(result.plan.shots[0].music_cue, 'swell');
+  assert.equal(result.assets.clips[1].file, 'clip.mp4');
+  assert.equal(result.assets.final.file, 'locked.mp4');
+  assert.equal(api['lab:estimate'](p.id, { what: 'bgm' }).soundtrack, true);
+  assert.equal(store.get(p.id).musicMode, undefined);
+  values.musicBackend = 'video';
+  assert.equal(api['lab:estimate'](p.id, { what: 'bgm' }).videoSeconds, 8);
+});
+
 test('the selected music mode changes the full-film estimate but never bills a re-cut', () => {
   const p = { plan: { director: {}, shots: [{ n: 1, seconds: 6 }] }, assets: { clips: { 1: { file: 'one.mp4' } }, keyframes: {} } };
   assert.equal(estimate(p, 'all').videoSeconds, 8);
@@ -81,6 +108,7 @@ test('Make film switches from generated BGM to picture scoring without mixing bo
   });
   const author = t.mock.fn(async ({ cwd }, prompt, name) => {
     assert.match(prompt, /leave the logo silent/);
+    assert.doesNotMatch(prompt, /stale manual direction|soundtrackPrompt/);
     assert.match(prompt, /"dialogue_proxy_lufs":null/);
     assert.match(prompt, /"existingBgm":false/);
     fs.writeFileSync(path.join(cwd, name), JSON.stringify({ tracks: [{ id: 'keys', instrument: 'fm', notes: [[30, 60, 500, 72]] }] }));
@@ -92,7 +120,8 @@ test('Make film switches from generated BGM to picture scoring without mixing bo
   assert.equal(project.assets.final.timeline.bgmFile, bgm);
   assert.equal(author.mock.callCount(), 0);
   project.musicMode = 'code2anything';
-  project.soundtrackPrompt = 'leave the logo silent';
+  project.soundtrackPrompt = 'stale manual direction';
+  project.plan.director.music.arc = 'leave the logo silent';
   store.save(project);
   await produce(ctx, 'all');
   const scored = store.get(project.id).assets.final;

@@ -74,7 +74,7 @@ export function agentTools(deps) {
         const p = await project(id);
         const [cont, ins] = await Promise.all([call('lab:continuity', p.id).catch(() => []), call('lab:insights', p.id).catch(() => ({}))]);
         deps.show?.(p.id);
-        return text({ summary: deps.digest(p), plan: p.plan, footage: (p.footage || []).map((f) => ({ id: f.id, name: f.name, seconds: f.duration, seen: f.desc?.summary || null, moments: f.desc?.moments || [] })), generated: { keyframes: Object.keys(p.assets.keyframes || {}).map(Number), clips: Object.fromEntries(Object.entries(p.assets.clips || {}).map(([n, c]) => [n, clipState(c)])), bgm: !!p.assets.bgm?.file, film: p.assets.final?.file || null }, continuity: cont, tips: ins });
+        return text({ summary: deps.digest(p), plan: p.plan, footage: (p.footage || []).map((f) => ({ id: f.id, name: f.name, seconds: f.duration, seen: f.desc?.summary || null, moments: f.desc?.moments || [] })), generated: { keyframes: Object.keys(p.assets.keyframes || {}).map(Number), clips: Object.fromEntries(Object.entries(p.assets.clips || {}).map(([n, c]) => [n, clipState(c)])), bgm: !!(p.assets.final?.soundtrack || p.assets.bgm?.file), film: p.assets.final?.file || null }, continuity: cont, tips: ins });
       },
     },
     {
@@ -152,8 +152,8 @@ export function agentTools(deps) {
     },
     {
       name: 'lab_generate', title: 'Make pictures, clips, music or the cut',
-      description: 'Start generation: characters (reference sheets), keyframes, clips (including Remotion), bgm, edit (the cut only, free), soundtrack (score music and SFX over an existing final cut with Code2Anything, billed separately), or all (includes scoring only when the project uses Code2Anything music). In that mode bgm also runs soundtrack, never video-model BGM. For a Remotion shot use clips with shots=[n], no keyframe needed. The app asks first. Check lab_status for results.',
-      inputSchema: obj({ id: str('Experiment id'), what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'soundtrack', 'all'] }, shots: { type: 'array', items: { type: 'integer' }, description: 'Only these shots (optional)' } }, ['id', 'what']),
+      description: 'Start generation: characters (reference sheets), keyframes, clips (including Remotion), bgm (use the configured music backend), edit (the cut only, free), or all (make the film with its planned music). Write music directions in director.music and shots[].music_cue. For a Remotion shot use clips with shots=[n], no keyframe needed. The app asks first. Check lab_status for results.',
+      inputSchema: obj({ id: str('Experiment id'), what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'all'] }, shots: { type: 'array', items: { type: 'integer' }, description: 'Only these shots (optional)' } }, ['id', 'what']),
       run: async ({ id, what, shots }) => {
         const p = await project(id);
         const est = await call('lab:estimate', p.id, { what, shots });
@@ -187,7 +187,7 @@ export function agentTools(deps) {
           return { n: s.n, executor: route(p, s), keyframe: !!p.assets.keyframes[s.n], clip: clipState(c), qa: c?.qa?.score ?? null, issues: c?.qa?.issues || [] };
         });
         const notes = (p.chat || []).filter((m) => m.kind === 'job').slice(-3).map((m) => m.text);
-        return text({ running, shots, bgm: !!p.assets.bgm?.file, film: p.assets.final?.file ? deps.abs(p.assets.final.file) : null, last: notes });
+        return text({ running, shots, bgm: !!(p.assets.final?.soundtrack || p.assets.bgm?.file), film: p.assets.final?.file ? deps.abs(p.assets.final.file) : null, last: notes });
       },
     },
     {

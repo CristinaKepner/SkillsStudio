@@ -62,7 +62,7 @@ export const PLAN_SCHEMA = obj({
       look: str('identity + wardrobe in one line (used in prompts)'),
     })),
     settings: arr(obj({ id: str('short ascii id'), name: str(''), look: str('Place, time of day, materials, colours.') })),
-    music: obj({ brief: str('Instrumentation, genre, mood; instrumental.'), bpm: { type: 'integer' }, arc: str('How it develops across acts.') }),
+    music: obj({ brief: str('Director-authored instrumental score brief: palette, motif, style and how it supports dialogue.'), bpm: { type: 'integer' }, arc: str('How music develops across acts, including pauses and featured passages.') }),
     setups: arr(obj({ what: str('An object, line or fact the story sets up'), setup_shot: { type: 'integer' }, payoff_shot: { type: 'integer' } }), 'Setups and their payoffs, so nothing introduced is dropped'),
     notes: str('What each recipe item contributes and any assumption you made.'),
   }),
@@ -86,7 +86,7 @@ export const AGENT_SCHEMA = obj({
     fields: str('for set_shot: JSON object text with any of what, shot_size, camera, lighting, dialogue, sfx, music_cue, seconds, transition, overlay (null removes it; otherwise an object with brief, text, placement, start, end, style, animation; times in shot seconds, 0 <= start < end <= shot.seconds); for set_brief: JSON with brief/duration/ratio; for add_skill: JSON {"id":"<catalog id>","role":"…"}; else ""'),
   })),
   search: arr({ type: 'string' }, '0–3 web search queries when the answer needs facts, real references, trends or anything current you are not sure of; empty otherwise'),
-  proposals: arr(obj({ what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'soundtrack', 'all'] }, shots: arr({ type: 'integer' }), label: str('button text, e.g. "先出 12 张关键帧"') })),
+  proposals: arr(obj({ what: { type: 'string', enum: ['characters', 'keyframes', 'clips', 'bgm', 'edit', 'all'] }, shots: arr({ type: 'integer' }), label: str('button text, e.g. "先出 12 张关键帧"') })),
 });
 
 // Attach the stage loop only when the host provides its project-scoped service.

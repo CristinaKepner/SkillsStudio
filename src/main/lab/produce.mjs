@@ -2,7 +2,7 @@
 // BGM bed → edit. Every file is written under the project folder and recorded by its
 // workspace-relative path, so a fork reuses what it did not change.
 import fs from 'node:fs';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { renderRemotionShot, compositeMotionOverlay } from './remotion.mjs';
 import { produceSoundtrack } from './soundtrack.mjs';
 import { overlayPending } from './overlay.mjs';
@@ -165,7 +165,7 @@ export async function produce(ctx, what, shots) {
   if (!p.plan) throw new Error('先完成规划。');
   const music = musicJob(p, what);
   if (music === 'soundtrack' && what !== 'all') {
-    if (p.musicMode === 'code2anything' && p.assets.final?.timeline?.bgmFile) {
+    if (p.musicMode === 'code2anything' && (p.assets.final?.timeline?.bgmFile || (what === 'bgm' && !p.assets.final?.file))) {
       return scoreNewCut(ctx);
     }
     return produceSoundtrack(ctx);
@@ -392,17 +392,18 @@ async function makeBgm(ctx) {
   const { project: p, store, settings } = ctx;
   if (p.assets.bgm?.file) return;
   const parts = bgmParts(totalSeconds(p.plan));
+  const revision = createHash('sha256').update(JSON.stringify([p.plan.director.music, parts, settings.get('videoModel')])).digest('hex').slice(0, 16);
   ctx.emit({ stage: 'generate', item: 'bgm', status: 'running' });
   const files = [];
   await pool(parts.map((sec, i) => ({ sec, i })), 3, async ({ sec, i }) => {
-    const rel = store.rel(p.id, 'bgm', `part${i + 1}.mp4`);
+    const rel = store.rel(p.id, 'bgm', revision, `part${i + 1}.mp4`);
     if (!fs.existsSync(store.abs(rel))) {
       await ctx.moss.generateVideo({ prompt: bgmPrompt(p.plan, sec, i + 1, parts.length), model: settings.get('videoModel'), duration: sec, resolution: '480p', ratio: '16:9', generateAudio: true, file: store.abs(rel), signal: ctx.signal });
       p.usage.videoSeconds += sec;
     }
     files[i] = store.abs(rel);
   });
-  const out = store.rel(p.id, 'bgm', 'bgm.m4a');
+  const out = store.rel(p.id, 'bgm', revision, 'bgm.m4a');
   const ff = ctx.ffmpeg;
   if (files.length === 1) await run(ff, ['-v', 'error', '-y', '-i', files[0], '-vn', '-c:a', 'aac', '-b:a', '192k', store.abs(out)]);
   else {

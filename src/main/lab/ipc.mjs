@@ -170,7 +170,16 @@ export function registerLab(svc) {
       // A camera/lighting change makes keyframes and clips of the changed shots stale; we keep the
       // files but drop the links so the next generation remakes them.
       if (['camera', 'lighting'].includes(stage)) { fresh.assets.keyframes = {}; fresh.assets.clips = {}; }
-      if (stage === 'sound') { fresh.assets.clips = {}; fresh.assets.bgm = null; }
+      if (stage === 'sound' && p.plan) {
+        for (const shot of next.shots) {
+          const before = p.plan.shots.find(s => s.n === shot.n);
+          if (route(fresh, shot) === 'video' && (before?.dialogue !== shot.dialogue || before?.sfx !== shot.sfx)) {
+            delete fresh.assets.clips[shot.n];
+            fresh.assets.final = null;
+          }
+        }
+        if (JSON.stringify(p.plan.director.music) !== JSON.stringify(next.director.music) && productionProject(fresh).musicMode !== 'code2anything') fresh.assets.bgm = null;
+      }
       s.save(fresh);
       w.end();
       const det = planDetails(next);
@@ -254,7 +263,11 @@ export function registerLab(svc) {
   }
 
   handle('lab:list', () => store().list());
-  handle('lab:get', (id) => store().get(id));
+  function productionProject(p) {
+    const backend = settings.get('musicBackend');
+    return ['video', 'code2anything'].includes(backend) ? { ...p, musicMode: backend } : p;
+  }
+  handle('lab:get', (id) => productionProject(store().get(id)));
   function referencesFor(project) {
     const refs = [];
     for (const item of project.ingredients || []) {
@@ -742,14 +755,6 @@ export function registerLab(svc) {
     if (patch.duration !== undefined) p.duration = Math.max(5, Math.min(600, Number(patch.duration) || p.duration));
     if (patch.ratio && ['16:9', '9:16', '1:1'].includes(patch.ratio)) p.ratio = patch.ratio;
     if (patch.note !== undefined) p.note = String(patch.note);
-    if (patch.musicMode !== undefined || patch.soundtrackPrompt !== undefined) {
-      if (jobs.has(id)) throw Error('请等当前任务结束后再更改配乐设置。');
-      if (patch.musicMode !== undefined) {
-        if (!['video', 'code2anything'].includes(patch.musicMode)) throw Error('无效的配乐模式。');
-        p.musicMode = patch.musicMode;
-      }
-      if (patch.soundtrackPrompt !== undefined) p.soundtrackPrompt = String(patch.soundtrackPrompt).trim().slice(0, 2000);
-    }
     if (patch.shot) setShot(p, Number(patch.shot.n), fields, motion);
     if (patch.director && p.plan) Object.assign(p.plan.director, patch.director);
     if (patch.editPrefs) p.editPrefs = { ...(p.editPrefs || {}), ...Object.fromEntries(Object.entries(patch.editPrefs).filter(([k]) => ['beats', 'exposure', 'trimHead', 'levels'].includes(k)).map(([k, v]) => [k, !!v])) };
@@ -1070,7 +1075,7 @@ export function registerLab(svc) {
   handle('persona:set', ({ enabled } = {}) => { persona().setEnabled(enabled); return persona().view(); });
   handle('persona:forget', (which) => { persona().forget(String(which || '')); return persona().view(); });
   handle('persona:reflect', async () => { await persona().reflect({ client: svc.client(), model: settings.get('model') }); return persona().view(); });
-  handle('lab:estimate', (id, { what, shots } = {}) => estimate(store().get(id), what, shots, prices()));
+  handle('lab:estimate', (id, { what, shots } = {}) => estimate(productionProject(store().get(id)), what, shots, prices()));
 
   handle('lab:chat', traced('chat', (a = {}) => ({ message: String(a.choice || a.text || '').slice(0, 8000), choice: !!a.choice }), async (id, { text, choice, shown, stage: pointed } = {}) => {
     const s = store();
@@ -1220,7 +1225,7 @@ export function registerLab(svc) {
       p = s.get(id);
       const planned = tr.some((r) => PLAN_STAGES.includes(r.step) && r.status === 'done');
       const sources = (research || []).flatMap((r) => r.sources).filter((x, i, a) => a.findIndex((y) => y.url === x.url) === i).slice(0, 8);
-      p.chat.push({ role: 'agent', text: turn.reply, ask: turn.ask, proposals: describeProposals(p, turn.proposals, prices()), done, learned, planned, searched: (research || []).map((r) => r.query), sources, trace: tr.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })), at: new Date().toISOString() });
+      p.chat.push({ role: 'agent', text: turn.reply, ask: turn.ask, proposals: describeProposals(productionProject(p), turn.proposals, prices()), done, learned, planned, searched: (research || []).map((r) => r.query), sources, trace: tr.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })), at: new Date().toISOString() });
       s.save(p);
       ev(id, { stage: 'agent', status: 'done' });
       return p;
@@ -1250,9 +1255,10 @@ export function registerLab(svc) {
     const ac = new AbortController();
     jobs.set(id, ac);
     const s = store();
-    const p = s.get(id);
-    p.stages.generate = 'running';
-    s.save(p);
+    const saved = s.get(id);
+    saved.stages.generate = 'running';
+    s.save(saved);
+    const p = productionProject(saved);
     ev(id, { stage: 'job', status: 'running', what: what || 'all' });
     const before = { kf: Object.keys(p.assets.keyframes).length, clips: Object.values(p.assets.clips).filter((c) => c.file).length, bgm: !!p.assets.bgm?.file, final: p.assets.final?.file || null };
     // One line in the chat when a job ends, so the outcome stays visible after the live view.

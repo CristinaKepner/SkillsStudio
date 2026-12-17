@@ -1302,6 +1302,9 @@
         row(I.image, tr('图像', 'Images'), modelPick('imageModel', /image|seedream|banana|imagen|flux/i)),
         row(I.video, tr('视频', 'Video'), modelPick('videoModel', /seedance|video|veo|kling|wan|hailuo|sora/i), tr('带原生对白和音效', 'With native dialogue and sound')),
         row(I.frame, tr('清晰度', 'Resolution'), segk('videoResolution', [['480p', '480p'], ['720p', '720p'], ['1080p', '1080p']], tr('视频分辨率', 'Video resolution'))),
+        row(I.ear, tr('配乐生成后端', 'Music backend'), segk('musicBackend', [
+          ['', tr('沿用', 'Inherit')], ['video', tr('视频模型', 'Video model')], ['code2anything', 'Code2Anything'],
+        ], tr('配乐生成后端', 'Music backend')), tr('导演统一编写配乐要求。沿用保留旧项目设置，新项目使用视频模型。', 'The director writes the music brief. Inherit keeps existing choices and uses the video model for new projects.')),
         row(I.ear, tr('听音', 'Listening'), modelPick('listenModel', /gemini|audio/i), tr('检查生成的声音，也给自己拍的素材写字幕', 'Checks generated sound and transcribes your footage')),
         row(I.globe, tr('联网搜索', 'Web search'), swk('webSearch', tr('导演可以联网搜索', 'The director may search the web'), true), tr('查参考片、事实、趋势', 'References, facts, trends')),
         more(tr('地址、预览和预算', 'Address, previews and budget'),
