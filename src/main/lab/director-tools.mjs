@@ -12,8 +12,8 @@ const n = { type: 'integer', minimum: 1 };
 const fields = AGENT_SCHEMA.properties;
 
 // Bind the project on the host. The model cannot choose an experiment, run
-// generation, or call arbitrary Lab IPC. Commit queued edits after a good turn.
-export function directorTools({ project, catalog, readSkill, digest, signal, stage, onStage,
+// generation, or call arbitrary Lab IPC. Plan submissions commit their pending edits before returning a receipt.
+export function directorTools({ project, planning, catalog, readSkill, digest, signal, stage, onStage,
   confirmStageImages, canSearch, onTool, previewShot }) {
   const turn = { ask: null, ledger: [], edits: [], proposals: [], search: [], usedStage: false };
   const common = agentTools({
@@ -33,8 +33,22 @@ export function directorTools({ project, catalog, readSkill, digest, signal, sta
     turn.edits.push({ type, ...data });
     return '本轮结束时应用。';
   };
-  add('lab_replan', '首次制定规划或重新规划指定环节。', object({ stage: { enum: PLAN_STAGES, type: 'string' }, instruction: string }),
-    args => queue('replan', args));
+  if (planning) {
+    const stages = planning.required ? [planning.required] : PLAN_STAGES;
+    add('lab_plan_context', '读取完整规划规则、素材、技能配方、需求账本和当前规划，包含本轮待应用的修改。', object({}),
+      () => planning.context(turn));
+    add('lab_submit_plan', '提交并保存完整规划。首次用 director。局部重做也传完整规划，只应用指定环节字段。错误时按反馈修正后重新提交。',
+      object({ stage: { type: 'string', enum: stages }, plan: PLAN_SCHEMA }), async ({ stage, plan }) => {
+        const saved = await planning.submit(turn, stage, plan);
+        Object.assign(project, saved);
+        turn.edits.length = 0;
+        turn.ledger.length = 0;
+        turn.planRejected = false;
+        turn.planned = true;
+        return { saved: true, stage, title: saved.title, shots: saved.plan.shots.length,
+          seconds: saved.plan.shots.reduce((sum, shot) => sum + shot.seconds, 0) };
+      });
+  }
   add('lab_set_brief', '更新需求、时长（秒）或画幅。', { ...object({ brief: string, duration: { type: 'number', minimum: 1 }, ratio: string }, []), minProperties: 1 },
     args => queue('set_brief', { fields: JSON.stringify(args) }));
   add('lab_add_skill', '将技能库中的技能加入项目。', object({ id: string, role: string }, ['id']), args => {
@@ -42,7 +56,7 @@ export function directorTools({ project, catalog, readSkill, digest, signal, sta
     return queue('add_skill', { fields: JSON.stringify(args) });
   });
   const { n: number, executor, ...shot } = PLAN_SCHEMA.properties.shots.items.properties;
-  add('lab_update_shot', '修改已有分镜的指定字段。变更生成方式请用 lab_replan。',
+  add('lab_update_shot', '修改已有分镜的指定字段。变更生成方式请用 lab_submit_plan。',
     object({ n, fields: { ...object(shot, []), minProperties: 1 } }), args => {
       if (!previewShot(structuredClone(project), args.n, args.fields)) throw Error('镜头不存在。');
       return queue('set_shot', { n: args.n, fields: JSON.stringify(args.fields) });
@@ -53,7 +67,10 @@ export function directorTools({ project, catalog, readSkill, digest, signal, sta
   });
   add('ledger', '记录一条需求变化。', fields.ledger.items, args => { turn.ledger.push(args); });
   add('ask', '显示问题和选项。', fields.ask.anyOf[1], args => { turn.ask = args; });
-  add('proposals', '添加一个生成确认按钮，不执行生成。', fields.proposals.items, args => { turn.proposals.push(args); });
+  add('proposals', '添加一个生成确认按钮，不执行生成。', fields.proposals.items, args => {
+    if (planning && !project.plan) throw Error('请先用 lab_submit_plan 提交完整规划，再提议生成。');
+    turn.proposals.push(args);
+  });
   if (canSearch) add('search', '仅发起搜索，宿主取回结果后继续本轮。', object({ queries: { ...fields.search, minItems: 1, maxItems: 3 } }),
     ({ queries }) => { turn.search = queries; });
   if (stage) {
@@ -78,6 +95,11 @@ export function directorTools({ project, catalog, readSkill, digest, signal, sta
       }
     });
   }
+  if (planning?.required) {
+    // Station buttons authorize edits to the selected station only.
+    const allowed = new Set(['lab_open', 'skills_search', 'skill_read', 'lab_plan_context', 'lab_submit_plan']);
+    for (let i = tools.length - 1; i >= 0; i--) if (!allowed.has(tools[i].name)) tools.splice(i, 1);
+  }
   const ajv = new Ajv();
   let count = 0;
   for (const tool of tools) {
@@ -87,11 +109,13 @@ export function directorTools({ project, catalog, readSkill, digest, signal, sta
     tool.run = async args => {
       signal?.throwIfAborted();
       if (++count > 32) throw Error('已达到本轮工具调用上限。');
+      if (tool.name === 'lab_submit_plan') turn.planRejected = true;
       if (!validate(args)) throw Error(ajv.errorsText(validate.errors));
-      if (turn.search.length || (tool.name === 'search' && (turn.usedStage || turn.edits.length || turn.ledger.length || turn.proposals.length || turn.ask)))
+      if (turn.search.length || (tool.name === 'search' && (turn.planned || turn.usedStage || turn.edits.length || turn.ledger.length || turn.proposals.length || turn.ask)))
         throw Error('联网检索需要单独执行，请结束当前轮次。');
+      const result = await run(args);
       onTool?.(tool.name);
-      return (await run(args)) ?? '已记录。';
+      return result ?? '已记录。';
     };
   }
   return { turn, tools };

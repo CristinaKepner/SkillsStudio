@@ -142,7 +142,10 @@ async function scenario() {
   chats.get('B')(); await settle();
 
   const plans = new Map();
-  S.api['lab:plan'] = id => new Promise(resolve => plans.set(id, resolve));
+  S.api['lab:plan'] = (id, { requestId }) => new Promise(resolve => {
+    plans.set(id, resolve);
+    event({ id, stage: 'steering', requestId, turnId: 'plan-' + id });
+  });
   S.api['lab:recommend'] = async id => ({ items: [{ id, tags: [], title: `skill ${id}` }] });
   S.api['lab:insights'] = async id => ({ director: { text: `tip ${id}` } });
   projects.forEach(p => { p.assets = {}; });
@@ -155,6 +158,10 @@ async function scenario() {
     await click($('[data-act="redo"]'));
     check(plans.has(id), `plan ${id} did not start`);
   }
+  await open();
+  await send('keep the original light');
+  check(steers.at(-1).turnId === 'plan-B', 'station replan did not receive chat steering');
+  receipt(true); await settle();
   plans.get('A')(); await settle(); await window.renderLab(S);
   check($('[data-act="redo"]').disabled, 'A plan completion cleared B station');
   plans.get('B')(); await settle();

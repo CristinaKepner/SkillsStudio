@@ -6,17 +6,16 @@ import { randomUUID } from 'node:crypto';
 // a stage can then be re-planned alone, keeping every other stage as it is.
 import fs from 'node:fs';
 import path from 'node:path';
-import { PLAN_SCHEMA, PLAN_STAGES } from './schema.mjs';
+import { PLAN_STAGES } from './schema.mjs';
 import { footageText, FOOTAGE_RULES, clampSource } from './footage.mjs';
 
 const STAGE_FIELDS = {
   cast: ['characters', 'state'],
-  shots: ['act', 'seconds', 'what', 'shot_size', 'transition', 'characters', 'setting', 'skills', 'source', 'story', 'state'],
   camera: ['camera'],
   lighting: ['lighting'],
   sound: ['dialogue', 'sfx', 'music_cue'],
 };
-const STAGE_ZH = { director: '导演规划', cast: '角色与连续性（人物设定、每一镜的人物状态）', shots: '镜头规划', camera: '运镜规划', lighting: '光效', sound: '声音（对白、音效、BGM）' };
+export const STAGE_ZH = { director: '导演规划', cast: '角色与连续性（人物设定、每一镜的人物状态）', shots: '镜头规划', camera: '运镜规划', lighting: '光效', sound: '声音（对白、音效、BGM）' };
 
 const ROLE_HINT = {
   结构: 'borrow its beat structure, act lengths and pacing',
@@ -91,21 +90,19 @@ const SYSTEM = `你是一位 AI 视频导演兼制片，为生成式视频（See
 每一镜的 state 给出这一镜每个出场角色开场时的状态：服装（默认与上一次出场相同，换装必须有剧情原因并写在 story 里）、情绪、手里拿的东西（上一镜拿着的东西不能凭空消失或出现）、位置与动作（接上一镜结束时的位置）。同一场景里时间、天气、光线不要跳。
 用与需求相同的语言写所有可读内容。`;
 
-function planContext(p, catalog, resources, persona = '') {
+function projectContext(p, catalog, resources) {
   const recipe = (p.ingredients || []).map((i) => ingredientText(i, resources)).join('\n\n') || '（没有配方，按需求自由规划）';
   const ledger = (p.ledger || []).filter((l) => l.state !== '已作废').map((l) => `- [${l.state}] ${l.text}`).join('\n') || '（暂无）';
   const found = (p.research || []).slice(-3).map((r) => `- 搜「${r.query}」：${String(r.summary).slice(0, 500)}`).join('\n');
   const shot = footageText(p.footage);
   const picks = (p.castPicks || []).map((c) => `- [${c.id}] ${c.name}${c.role ? `（${c.role}）` : ''}：外貌 ${c.identity}；默认服装 ${c.wardrobe}${c.voice ? `；声音 ${c.voice}` : ''}`).join('\n');
-  return `${persona ? `## 我的导演（这位用户的长期偏好与生成经验；本次需求优先）\n${persona}\n\n` : ''}${picks ? `## 指定演员（必须使用：id、名字、外貌原样写进 director.characters，可以再加别的角色）\n${picks}\n\n` : ''}${found ? `## 联网查到的资料（导演搜的；用得上就用，别照抄）\n${found}\n\n` : ''}${shot ? `## 用户自己拍的素材\n${shot}\n\n${FOOTAGE_RULES}\n\n` : '## 素材\n没有用户素材：每一镜都是生成的，source.footage 留空。\n\n'}## 需求\n${p.brief}\n目标时长：${p.duration} 秒 · 画幅：${p.ratio} · 语言：${p.language}\n\n## 需求账本（必须遵守「生效」项；「待定」项按最合理的假设处理）\n${ledger}\n\n## 配方\n${recipe}\n\n## 技能菜单\n${skillMenu(catalog, p.brief)}`;
+  return `${picks ? `## 指定演员（必须使用：id、名字、外貌原样写进 director.characters，可以再加别的角色）\n${picks}\n\n` : ''}${found ? `## 联网查到的资料（导演搜的；用得上就用，别照抄）\n${found}\n\n` : ''}${shot ? `## 用户自己拍的素材\n${shot}\n\n${FOOTAGE_RULES}\n\n` : '## 素材\n没有用户素材：每一镜都是生成的，source.footage 留空。\n\n'}## 需求\n${p.brief}\n目标时长：${p.duration} 秒 · 画幅：${p.ratio} · 语言：${p.language}\n\n## 需求账本（必须遵守「生效」项；「待定」项按最合理的假设处理）\n${ledger}\n\n## 配方\n${recipe}\n\n## 技能菜单\n${skillMenu(catalog, p.brief)}`;
 }
 
-function ask(decide, motion, user, signal, onProgress) {
-  return decide({
-    system: motion ? `${SYSTEM}\n${MOTION_RULE}` : SYSTEM,
-    messages: [{ role: 'user', content: user }],
-    schema: PLAN_SCHEMA, effort: 'high', signal, onProgress,
-  });
+export function planningContext(project, catalog, resources, motion) {
+  const guide = motion ? MOTION_RULE : '动画运行环境不可用，使用 video，不要添加 overlay。';
+  return [SYSTEM, guide, projectContext(project, catalog, resources),
+    project.plan ? '当前规划（提交时只填写工具定义的字段）\n' + JSON.stringify(project.plan) : '首次规划请提交 director。'].join('\n\n');
 }
 
 export function setExecutor(shot, executor) {
@@ -124,24 +121,13 @@ export function normalizeShots(shots, footage, forbidVideoModel, motion = false)
   });
 }
 
-export async function planAll({ decide, project, catalog, resources, persona, motion = false, signal, onProgress }) {
-  const out = await ask(decide, motion, `${planContext(project, catalog, resources, persona)}\n\n请输出完整制作规划。`, signal, onProgress);
-  if (!out.director || !Array.isArray(out.shots) || !out.shots.length) throw new Error('The planner returned an incomplete plan.');
-  return { director: out.director, shots: normalizeShots(out.shots, project.footage, out.director.forbidVideoModel, motion) };
-}
-
-/** Re-plan one station. Director re-plans everything below it; other stations touch only their fields. */
-export async function replanStage({ decide, project, catalog, resources, stage, instruction, persona, motion = false, signal, onProgress }) {
-  if (stage === 'director' || !project.plan) {
-    const p = { ...project, brief: `${project.brief}\n\n修改要求：${instruction || '重新规划'}` };
-    return planAll({ decide, project: p, catalog, resources, persona, motion, signal, onProgress });
-  }
-  if (!PLAN_STAGES.includes(stage)) throw new Error('unknown stage ' + stage);
+// Keep normalization and the field allowlist identical for all planning entry points.
+export function mergePlan(project, stage, out, motion) {
+  if (!out.director || !Array.isArray(out.shots) || !out.shots.length) throw Error('规划需要导演方案和至少一个镜头。');
+  if (stage === 'director') return { director: out.director, shots: normalizeShots(out.shots, project.footage, out.director.forbidVideoModel, motion) };
+  if (!project.plan || !PLAN_STAGES.includes(stage)) throw Error('请先提交完整 director 规划。');
+  if (stage === 'shots') return { director: project.plan.director, shots: normalizeShots(out.shots, project.footage, project.plan.director.forbidVideoModel, motion) };
   const fields = STAGE_FIELDS[stage];
-  const user = `${planContext(project, catalog, resources, persona)}\n\n## 当前规划\n${JSON.stringify(project.plan)}\n\n只重做「${STAGE_ZH[stage]}」这一环节${instruction ? `，要求：${instruction}` : ''}。${stage === 'shots' ? '可以增删和调整镜头（运镜、光效、声音字段先沿用或按新镜头补齐）。' : `只改每一镜的 ${fields.join(' / ')} 字段，其他字段原样保留，镜头数量不变。`}输出完整规划（${stage === 'cast' ? 'director.characters / settings / premise / setups 按要求改，其余 director 字段原样保留' : 'director 原样保留，除非要求涉及 director.music'}）。`;
-  const out = await ask(decide, motion, user, signal, onProgress);
-  if (!Array.isArray(out.shots) || !out.shots.length) throw new Error('The planner returned no shots.');
-  if (stage === 'shots') return { director: { ...project.plan.director, ...(out.director || {}), forbidVideoModel: project.plan.director.forbidVideoModel || out.director?.forbidVideoModel || false }, shots: normalizeShots(out.shots, project.footage, project.plan.director.forbidVideoModel || out.director?.forbidVideoModel, motion) };
   const shots = project.plan.shots.map((s, i) => {
     const o = out.shots.find((x) => x.n === s.n) || out.shots[i] || {};
     const patch = {};

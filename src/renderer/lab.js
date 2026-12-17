@@ -780,14 +780,19 @@
         const inp = h('input', { placeholder: ins ? tr('说说想怎么改（可以不填）', 'What to change (optional)') : tr('想改什么？', 'What to change?'), 'aria-label': tr('修改要求', 'Instruction') });
         inp.value = L.redoHint[st] || '';
         const run = () => guard(async () => {
+          if (L.busy.agent) return;
           const list = [...picks(L, st).values()];
+          L.busy.agent = Symbol();
           L.busy[st] = true; L.busySince = Date.now(); L.trace = []; L.redoHint[st] = ''; picks(L, st).clear();
           renderLab(S, p.id);
           try {
             for (const x of list) L.project = await api['lab:addIngredient'](p.id, { id: x.id, role: x.role });
             const said = [inp.value.trim(), ...list.map((x) => tr(`用上「${x.title}」`, `use "${x.title}"`))].filter(Boolean).join(tr('；', '; '));
-            await api['lab:plan'](p.id, { stage: st, instruction: said });
-          } finally { L.busy[st] = false; renderLab(S, p.id); }
+            await directorRequest(S, L, 'lab:plan', { stage: st, instruction: said });
+          } finally {
+            L.busy[st] = L.busy.agent = false;
+            drainChat(S, L).catch(() => {});
+          }
         });
         inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) run(); });
         inp.addEventListener('input', () => { L.redoHint[st] = inp.value; });
@@ -796,7 +801,7 @@
           h('div', { class: 'cbox' },
             chosen.map((x) => h('span', { class: 'cchip' }, x.title, h('button', { 'aria-label': tr(`不用「${x.title}」`, `Drop "${x.title}"`), onclick: () => { picks(L, st).delete(x.id); drawSkills(L.recs[st]?.data); drawComposer(); } }, icon('x', 11)))),
             inp),
-          h('button', { class: 'chipbtn dark', 'data-act': 'redo', disabled: !!L.busy[st] || !p.plan && st !== 'director', onclick: run }, icon('redo', 14), label));
+          h('button', { class: 'chipbtn dark', 'data-act': 'redo', disabled: !!L.busy.agent || !!L.busy[st] || !p.plan && st !== 'director', onclick: run }, icon('redo', 14), label));
       } else if (st === 'generate') {
         S.put(composer, h('div', { class: 'grow muted small' }, tr('花钱的步骤，点了才会做', 'Paid steps run only when you press them')),
           h('button', { class: 'chipbtn', disabled: L.running || !p.plan, onclick: () => gen('keyframes') }, icon('image', 14), tr('关键帧', 'Keyframes')),
@@ -1227,6 +1232,22 @@
     return L.steering;
   }
 
+  async function directorRequest(S, L, method, args) {
+    L.chatRequest = crypto.randomUUID();
+    L.accepting = true;
+    L.live = null;
+    try {
+      const reply = S.api[method](L.id, { ...args, requestId: L.chatRequest });
+      renderLab(S, L.id).catch(() => {});
+      await reply;
+    } finally {
+      L.accepting = false;
+      L.chatRequest = null;
+      L.turnId = null;
+      await L.steering;
+    }
+  }
+
   // Each turn reads the previous turn's saved chat and edits. Builds share the same stop control.
   async function drainChat(S, L) {
     const { id } = L;
@@ -1239,18 +1260,8 @@
         delete message.target;
         L.busySince = Date.now();
         L.trace = [];
-        L.live = null;
-        try {
-          L.chatRequest = crypto.randomUUID();
-          L.accepting = true;
-          const reply = S.api['lab:chat'](id, { ...message, requestId: L.chatRequest });
-          renderLab(S, id).catch(() => {});
-          await reply;
-        } catch (e) { projectToast(S, id, e.message, 'err'); }
-        L.accepting = false;
-        L.chatRequest = null;
-        L.turnId = null;
-        await L.steering;
+        try { await directorRequest(S, L, 'lab:chat', message); }
+        catch (e) { projectToast(S, id, e.message, 'err'); }
       }
     } finally {
       if (L.busy.agent === request) L.busy.agent = false;

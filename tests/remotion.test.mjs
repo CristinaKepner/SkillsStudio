@@ -78,17 +78,16 @@ test('existing footage takes precedence over animation and never inherits a clie
 });
 
 test('without a local animation runtime the planner never routes a shot to Remotion', async () => {
-  const { planAll, MOTION_RULE } = await import('../src/main/lab/plan.mjs');
+  const { mergePlan, planningContext, MOTION_RULE } = await import('../src/main/lab/plan.mjs');
   const shots = [{ n: 1, seconds: 4, what: '数据图', executor: 'remotion' }, { n: 2, seconds: 4, what: '街景', executor: 'video' }];
   const reply = { director: { title: 't', forbidVideoModel: false, acts: [], characters: [], settings: [] }, shots };
-  let system = '';
-  const decide = async request => { system = request.system; return reply; };
-  const args = { decide, project: { brief: 'x', duration: 8, ratio: '16:9', language: '中文', ingredients: [], ledger: [] }, catalog: { skills: [] }, resources: '/nowhere' };
-  const off = await planAll(args);
-  assert.ok(!system.includes(MOTION_RULE));
+  const project = { brief: 'x', duration: 8, ratio: '16:9', language: '中文', ingredients: [], ledger: [] };
+  const context = motion => planningContext(project, { skills: [] }, '/nowhere', motion);
+  const off = mergePlan(project, 'director', reply, false);
+  assert.ok(!context(false).includes(MOTION_RULE));
   assert.deepEqual(off.shots.map((s) => s.executor), ['video', 'video']);
-  const on = await planAll({ ...args, motion: true });
-  assert.ok(system.includes(MOTION_RULE));
+  const on = mergePlan(project, 'director', reply, true);
+  assert.ok(context(true).includes(MOTION_RULE));
   assert.deepEqual(on.shots.map((s) => s.executor), ['remotion', 'video']);
   assert.ok(on.shots[0].motionId);
 });

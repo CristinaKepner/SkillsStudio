@@ -39,53 +39,107 @@ function sample(schema) {
   return { string: '', integer: 1, number: 5, boolean: false, array: [], null: null }[schema.type];
 }
 
-test('real Codex drives Lab chat, initial plan and replan without dispatching paid work', { skip }, async t => {
+test('one Director thread plans, retries, redoes a station and steers a later chat replan', { skip, timeout: 15000 }, async t => {
   const workspace = await fs.mkdtemp(path.join(os.tmpdir(), '导演 test '));
   t.after(() => fs.rm(workspace, { recursive: true, force: true }));
   const plan = sample(PLAN_SCHEMA);
   plan.director.title = 'Moon';
   plan.shots = [{ ...sample(PLAN_SCHEMA.properties.shots.items), what: 'Moonrise', camera: 'wide' }];
-  const decisions = [plan,
-    { ...plan, shots: [{ ...plan.shots[0], camera: 'close' }] }];
+  const tool = (name, args, id) => Response.json({ choices: [{ message: { tool_calls: [
+    { id, type: 'function', function: { name, arguments: JSON.stringify(args) } },
+  ] } }] });
+  const decisions = [
+    tool('lab_set_brief', { brief: 'Moon without narration' }, 'brief'),
+    tool('lab_plan_context', {}, 'context'),
+    tool('lab_submit_plan', { stage: 'director', plan: { ...plan, shots: [] } }, 'invalid'),
+    tool('lab_submit_plan', { stage: 'director', plan }, 'valid'),
+    tool('proposals', { what: 'clips', label: '生成', shots: [1] }, 'proposal'),
+    Response.json({ choices: [{ message: { content: answer.reply } }] }),
+    tool('lab_plan_context', {}, 'context2'),
+    tool('lab_submit_plan', { stage: 'director', plan }, 'wrong-stage'),
+    tool('lab_submit_plan', { stage: 'camera', plan: { ...plan, shots: [{ ...plan.shots[0], camera: 'close', what: 'unrelated change' }] } }, 'camera'),
+    Response.json({ choices: [{ message: { content: 'camera updated' } }] }),
+  ];
+  const turns = [];
+  const ready = Promise.withResolvers(), release = Promise.withResolvers();
   const handlers = new Map(), calls = [];
   registerLab({
-    handle: (name, fn) => handlers.set(name, fn), emit() {},
+    handle: (name, fn) => handlers.set(name, fn),
+    emit(e) { if (e.stage === 'steering' && e.turnId) turns.push(e.turnId); },
     settings: settings({ workspace, provider: 'gateway', mediaBaseURL: 'http://localhost/v1', webSearch: false }),
     resources: fileURLToPath(new URL('../resources', import.meta.url)),
     client: () => assert.fail('Director called the legacy SDK'),
     net: { async fetch(url, init) {
       calls.push({ url, ...init, body: JSON.parse(init.body) });
-      if (calls.length === 1) return Response.json({ choices: [{ message: { tool_calls: [
-        { id: 'call_1', type: 'function', function: { name: 'proposals', arguments: JSON.stringify({ what: 'clips', label: '生成', shots: [1] }) } },
-      ] } }] });
-      if (calls.length === 2) return Response.json({ choices: [{ message: { content: answer.reply } }] });
-      return chat(decisions.shift());
+      if (decisions.length) return decisions.shift();
+      const messages = calls.at(-1).body.messages;
+      const last = messages.at(-1).content;
+      if (calls.length === 11) return tool('lab_plan_context', {}, 'later');
+      if (calls.length === 12) {
+        ready.resolve();
+        await release.promise;
+        return Response.json({ choices: [{ message: { content: 'Reviewing the new brief' } }] });
+      }
+      if (last.includes('## 用户追加要求')) {
+        const next = { ...plan, shots: [{ ...plan.shots[0], what: 'Sunset', dialogue: last.includes('全片不要旁白') ? '' : 'Narration' }] };
+        return tool('lab_submit_plan', { stage: 'director', plan: next }, 'redraft');
+      }
+      return Response.json({ choices: [{ message: { content: 'Revised' } }] });
     } },
   });
   const created = handlers.get('lab:create')({ brief: 'Moonrise' });
   const result = await handlers.get('lab:chat')(created.id, { text: 'Plan a moonrise' });
   assert.equal(result.chat.at(-1).text, answer.reply);
-  assert.equal(calls[1].body.messages.at(-1).role, 'tool');
-  assert.match(calls[1].body.messages.at(-1).content, /已记录/);
+  assert.equal(result.brief, 'Moon without narration');
+  assert.equal(result.chat.at(-1).planned, true);
+  assert.match(calls[2].body.messages.at(-1).content, /Moon without narration/);
+  assert.match(calls[3].body.messages.at(-1).content, /至少一个镜头/);
+  assert.match(calls[4].body.messages.at(-1).content, /"saved": true/);
+  assert.equal(turns.length, 1);
+  const thread = () => fs.readFile(path.join(workspace, 'lab', created.id, 'director', 'thread'), 'utf8');
+  const firstThread = await thread();
   assert.equal(result.chat.at(-1).proposals[0].what, 'clips');
   assert.deepEqual(result.assets.clips, {});
   assert.equal(result.plan.shots[0].camera, 'wide');
   const revised = await handlers.get('lab:plan')(created.id, { stage: 'camera', instruction: 'go closer' });
   assert.equal(revised.plan.shots[0].camera, 'close');
-  assert.equal(revised.usage.llmCalls, 4);
-  assert.equal(calls.length, 4);
+  assert.equal(revised.plan.shots[0].what, 'Moonrise');
+  assert.equal(revised.usage.llmCalls, 10);
+  assert.equal(calls.length, 10);
+  assert.equal(turns.length, 2);
+  assert.equal(await thread(), firstThread);
+  assert.match(calls[8].body.messages.at(-1).content, /allowed values/);
+  assert.ok(calls[6].body.messages.some(m => m.role === 'assistant' && m.content === answer.reply));
+  assert.ok(calls.every(c => c.body.tools.some(t => t.function.name === 'lab_submit_plan')));
+  assert.ok(calls.every(c => !c.body.tools.some(t => t.function.name === 'lab_replan')));
+  assert.ok(calls[0].body.tools.some(t => t.function.name === 'proposals'));
+  assert.ok(!calls[6].body.tools.some(t => t.function.name === 'proposals'));
+  const later = handlers.get('lab:chat')(created.id, { text: '改成日落，重新规划' });
+  await Promise.race([ready.promise, later.then(r => assert.fail(r.chat.at(-1).text))]);
+  try {
+    assert.equal(await handlers.get('lab:steer')(created.id, { turnId: turns.at(-1), text: '全片不要旁白' }), true);
+  } finally { release.resolve(); }
+  const updated = await later;
+  assert.equal(await thread(), firstThread);
+  assert.equal(turns.length, 3);
+  assert.match(calls[11].body.messages.at(-1).content, /"camera":"close"/);
+  assert.match(calls[12].body.messages.at(-1).content, /全片不要旁白/);
+  assert.match(calls[13].body.messages.at(-1).content, /"saved": true/);
+  assert.equal(updated.plan.shots[0].what, 'Sunset');
+  assert.equal(updated.plan.shots[0].dialogue, '');
+  assert.equal(updated.chat.at(-1).text, 'Revised');
+  assert.equal(updated.chat.at(-2).steered, true);
   for (const { url, headers, body } of calls) {
     assert.equal(url, 'http://localhost/v1/chat/completions');
     assert.equal(headers.authorization, 'Bearer app-test-secret');
     assert.equal(body.model, 'director-model');
     if (body.tools) {
-      assert.ok(body.tools.some(t => t.function.name === 'proposals'));
       assert.ok(!body.tools.some(t => ['lab_generate', 'shell_command', 'apply_patch'].includes(t.function.name)));
     }
     assert.doesNotMatch(JSON.stringify(body), /app-test-secret|SKILLSLAB_TURN_TOKEN/);
   }
   assert.match(calls[0].body.messages.at(-1).content, /Plan a moonrise/);
-  assert.match(calls[3].body.messages.at(-1).content, /go closer/);
+  assert.match(calls[6].body.messages.at(-1).content, /go closer/);
 });
 
 test('real Codex sees only approved 3D frames and receives the stage receipt on the next step', { skip }, async () => {

@@ -63,11 +63,15 @@ export async function agentTurn({ decide, mcp, project, catalog, message, person
   if (mcp) {
     const { tools, turn } = directorTools({ ...mcp, project, catalog, digest, signal, stage, onStage,
       confirmStageImages, canSearch: canSearch && !research });
-    const instructions = system + `\n通过 SkillsLab MCP 工具执行操作。最终只用自然语言回答用户，不要输出 JSON 或模拟工具调用。
-edits 中的 set_shot、set_brief、add_skill、remove_shot、replan 分别使用 lab_update_shot、lab_set_brief、lab_add_skill、lab_remove_shot、lab_replan。
-新项目用户要求创作时用 lab_replan(stage=director) 制定初始规划。纯咨询直接回答。修改在本轮结束时应用，lab_open 读取本轮开始时的状态。
+    const instructions = mcp.planning?.required
+      ? `你是视频导演。本轮仅重做 ${mcp.planning.required} 环节。先用 lab_plan_context 读取规划规则和项目资料，按用户要求亲自编写并调用 lab_submit_plan，必须保留无关字段。提交失败时根据反馈修正重试。保存成功后用自然语言简述结果。`
+      : system + `\n通过 SkillsLab MCP 工具执行操作。最终只用自然语言回答用户，不要输出 JSON 或模拟工具调用。
+set_shot、set_brief、add_skill、remove_shot 分别使用 lab_update_shot、lab_set_brief、lab_add_skill、lab_remove_shot。纯咨询直接回答。
+首次创作和 replan 由你亲自完成。先调用 lab_plan_context 获取规则与最新需求，再根据用户原话和本轮追加要求编写完整方案并调用 lab_submit_plan。首次或全片重做用 director，局部重做只提交指定环节。无需把创作任务转交给其他模型。
+lab_submit_plan 校验成功时立即保存规划和此前暂存的修改，lab_open 可核对已保存结果。校验失败时按错误修正并重试，收到 saved=true 后才可宣布已规划并提议生成。其余暂存修改在本轮结束后应用。
 提问用 ask，需求用 ledger，生成提议用 proposals。工具失败时根据错误修正参数。不要重复提交成功的操作。搜索后立即结束本轮等待结果。完成 3D 工作后直接回复。`;
     const result = await directorChat({ ...mcp, tools, system: instructions, prompt: user, signal, onProgress, onModelCall });
+    if (turn.planRejected || (mcp.planning?.required && !turn.planned)) throw Error('本次规划未通过校验，请重新提交。');
     return { ...turn, ...result };
   }
   const messages = [{ role: 'user', content: user }];

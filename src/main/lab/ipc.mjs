@@ -7,7 +7,7 @@ import { motionProvider } from '../codex-provider.mjs';
 import { codexStatus } from '../codex-runtime.mjs';
 import { localRenderer } from './motion-runtime.mjs';
 import { LabStore } from './store.mjs';
-import { planAll, replanStage, staleAfter, normalizeShots, setExecutor } from './plan.mjs';
+import { mergePlan, planningContext, STAGE_ZH, staleAfter, normalizeShots, setExecutor } from './plan.mjs';
 import { createStageTools } from './directorx-tools.mjs';
 import { run } from '../media/tools.mjs';
 import { threeSpec, threeKickoff, threeKickoffShown, THREE_PACK, swaps, segmentSeconds } from './three.mjs';
@@ -16,7 +16,6 @@ import { buildFirstSegment, castFromFrames } from './build3d.mjs';
 import { stageStepLabel, isBuildTool, stagePointer, pointerLabel } from './stage-steps.mjs';
 import { matchTemplate, catalogLines, castPositions, importProblem, isFloorObject, fallbackSpots, settleMove } from './world3d.mjs';
 import { randomUUID } from 'node:crypto';
-import { createDirector } from './director-codex.mjs';
 import { agentTurn, applyLedger, describeProposals } from './agent.mjs';
 import { produce, estimate, route } from './produce.mjs';
 import { PLAN_STAGES } from './schema.mjs';
@@ -43,7 +42,7 @@ const ROLES = ['结构', '运镜', '光效', '声音', '风格', '节奏', '题�
  */
 export function registerLab(svc) {
   const { handle, settings } = svc;
-  const decide = svc.decide || createDirector(settings, svc.net);
+  const { decide } = svc;
   let lab = null;
   let labWs = null;
   const store = () => {
@@ -120,70 +119,43 @@ export function registerLab(svc) {
     };
   }
 
-  async function plan(id, stage, instruction, tr = [], signal) {
-    const s = store();
-    const p = s.get(id);
-    ev(id, { stage: stage || 'director', status: 'running' });
-    const steps = !p.plan || !stage || stage === 'director' ? PLAN_STAGES : [stage];
-    for (const st of steps) trace(id, tr, st, 'running');
-    // Turn the streaming plan into progress on the trace rows: the director's line first, then
-    // each shot as it is written.
-    const status = (st) => tr.find((r) => r.step === st)?.status;
-    const w = watchCall((e) => {
-      ev(id, e);
-      if (e.done || !e.detail) return;
-      if (steps.length > 1) {
-        if (e.at === 'director') trace(id, tr, 'director', 'running', e.detail);
-        else { if (status('director') === 'running') trace(id, tr, 'director', 'done'); trace(id, tr, 'shots', 'running', e.detail); }
-      } else trace(id, tr, steps[0], 'running', e.detail);
-    }, { kind: 'plan', step: steps[0] });
-    try {
-      const cat = catalog();
-      const args = { decide, project: materialize(p), catalog: cat, resources: svc.resources, persona: persona().digest(cat), motion: await motionReady(), signal, onProgress: w.onProgress };
-      const next = !p.plan || !stage || stage === 'director' ? await planAll(args) : await replanStage({ ...args, stage, instruction });
-      const fresh = s.get(id);
-      // Characters cast from the asset library keep their identity, outfit, voice and reference.
-      for (const pick of fresh.castPicks || []) {
-        const cs = next.director.characters || (next.director.characters = []);
-        let c = cs.find((x) => x.id === pick.id) || cs.find((x) => x.name === pick.name);
-        if (!c) { c = { ...pick }; cs.push(c); }
-        Object.assign(c, { name: pick.name, identity: pick.identity, wardrobe: c.wardrobe && stage === 'cast' ? c.wardrobe : pick.wardrobe, voice: pick.voice || c.voice, look: [pick.identity, c.wardrobe || pick.wardrobe].filter(Boolean).join('；'), asset: pick.asset });
-        if (c.id !== pick.id) { for (const sh of next.shots) { sh.characters = (sh.characters || []).map((x) => (x === c.id ? pick.id : x)); for (const st of sh.state || []) if (st.id === c.id) st.id = pick.id; } c.id = pick.id; }
-        if (pick.ref) { fresh.assets.characters[pick.id] = pick.ref; fresh.locks = { ...(fresh.locks || {}), characters: { ...(fresh.locks?.characters || {}), [pick.id]: true } }; }
-      }
-      fresh.plan = next;
-      fresh.title = next.director.title || fresh.title;
-      fresh.usage.llmCalls++;
-      const touched = !stage || stage === 'director' ? PLAN_STAGES : [stage];
-      for (const st of touched) fresh.stages[st] = 'done';
-      for (const st of staleAfter(touched[touched.length - 1])) if (fresh.stages[st] === 'done') fresh.stages[st] = 'stale';
-      if (!stage || stage === 'director' || stage === 'shots') { fresh.assets.keyframes = {}; fresh.assets.clips = {}; fresh.assets.final = null; }
-      // A changed character: its reference sheet is redrawn (unless the user locked it) and the
-      // shots it appears in are made again.
-      const oldChars = new Map((p.plan?.director?.characters || []).map((c) => [c.id, `${c.identity}|${c.wardrobe}|${c.look}`]));
-      for (const c of next.director.characters || []) {
-        if (!oldChars.has(c.id) || oldChars.get(c.id) === `${c.identity}|${c.wardrobe}|${c.look}`) continue;
-        if (!fresh.locks?.characters?.[c.id]) delete fresh.assets.characters[c.id];
-        for (const sh of next.shots) if ((sh.characters || []).includes(c.id)) { delete fresh.assets.keyframes[sh.n]; delete fresh.assets.clips[sh.n]; }
-      }
-      // A camera/lighting change makes keyframes and clips of the changed shots stale; we keep the
-      // files but drop the links so the next generation remakes them.
-      if (['camera', 'lighting'].includes(stage)) { fresh.assets.keyframes = {}; fresh.assets.clips = {}; }
-      if (stage === 'sound') { fresh.assets.clips = {}; fresh.assets.bgm = null; }
-      s.save(fresh);
-      w.end();
-      const det = planDetails(next);
-      for (const st of steps) trace(id, tr, st, 'done', det[st]);
-      ev(id, { stage: stage || 'director', status: 'done' });
-      // Shots from the user's own footage are cut right away: it is local and free.
-      if (next.shots.some((x) => isFootageShot(fresh, x) && !fresh.assets.clips[x.n]?.file) && !jobs.has(id)) { try { generate(id, { what: 'footage' }); } catch {} }
-      return fresh;
-    } catch (e) {
-      w.end();
-      for (const st of steps) if (status(st) !== 'done') trace(id, tr, st, 'failed', signal?.aborted ? '已停止' : String(e.message).slice(0, 80));
-      ev(id, { stage: stage || 'director', status: 'failed', error: e.message });
-      throw e;
+  function savePlan(s, fresh, stage, next, tr) {
+    const id = fresh.id;
+    const steps = stage === 'director' ? PLAN_STAGES : [stage];
+    const previous = fresh.plan;
+    // Characters cast from the asset library keep their identity, outfit, voice and reference.
+    for (const pick of fresh.castPicks || []) {
+      const cs = next.director.characters || (next.director.characters = []);
+      let c = cs.find((x) => x.id === pick.id) || cs.find((x) => x.name === pick.name);
+      if (!c) { c = { ...pick }; cs.push(c); }
+      Object.assign(c, { name: pick.name, identity: pick.identity, wardrobe: c.wardrobe && stage === 'cast' ? c.wardrobe : pick.wardrobe, voice: pick.voice || c.voice, look: [pick.identity, c.wardrobe || pick.wardrobe].filter(Boolean).join('；'), asset: pick.asset });
+      if (c.id !== pick.id) { for (const sh of next.shots) { sh.characters = (sh.characters || []).map((x) => (x === c.id ? pick.id : x)); for (const st of sh.state || []) if (st.id === c.id) st.id = pick.id; } c.id = pick.id; }
+      if (pick.ref) { fresh.assets.characters[pick.id] = pick.ref; fresh.locks = { ...(fresh.locks || {}), characters: { ...(fresh.locks?.characters || {}), [pick.id]: true } }; }
     }
+    fresh.plan = next;
+    fresh.title = next.director.title || fresh.title;
+    for (const st of steps) fresh.stages[st] = 'done';
+    for (const st of staleAfter(steps.at(-1))) if (fresh.stages[st] === 'done') fresh.stages[st] = 'stale';
+    if (stage === 'director' || stage === 'shots') { fresh.assets.keyframes = {}; fresh.assets.clips = {}; fresh.assets.final = null; }
+    // A changed character: its reference sheet is redrawn (unless the user locked it) and the
+    // shots it appears in are made again.
+    const oldChars = new Map((previous?.director?.characters || []).map((c) => [c.id, `${c.identity}|${c.wardrobe}|${c.look}`]));
+    for (const c of next.director.characters || []) {
+      if (!oldChars.has(c.id) || oldChars.get(c.id) === `${c.identity}|${c.wardrobe}|${c.look}`) continue;
+      if (!fresh.locks?.characters?.[c.id]) delete fresh.assets.characters[c.id];
+      for (const sh of next.shots) if ((sh.characters || []).includes(c.id)) { delete fresh.assets.keyframes[sh.n]; delete fresh.assets.clips[sh.n]; }
+    }
+    // A camera/lighting change makes keyframes and clips of the changed shots stale; we keep the
+    // files but drop the links so the next generation remakes them.
+    if (['camera', 'lighting'].includes(stage)) { fresh.assets.keyframes = {}; fresh.assets.clips = {}; fresh.assets.final = null; }
+    if (stage === 'sound') { fresh.assets.clips = {}; fresh.assets.bgm = null; fresh.assets.final = null; }
+    const det = planDetails(next);
+    s.save(fresh);
+    for (const st of steps) trace(id, tr, st, 'done', det[st]);
+    ev(id, { stage: stage || 'director', status: 'done' });
+    // Shots from the user's own footage are cut right away: it is local and free.
+    if (next.shots.some((x) => isFootageShot(fresh, x) && !fresh.assets.clips[x.n]?.file) && !jobs.has(id)) { try { generate(id, { what: 'footage' }); } catch {} }
+    return fresh;
   }
 
   async function motionStatus() {
@@ -844,9 +816,10 @@ export function registerLab(svc) {
     p.ingredients = p.ingredients.filter((x) => x.id !== ingId);
     return store().save(p);
   });
-  handle('lab:plan', traced('plan', (a = {}) => ({ stage: a.stage || 'all', instruction: a.instruction || '' }), async (id, { stage, instruction } = {}) => {
-    const ac = startCall(id);
-    try { return await plan(id, stage, instruction, [], ac.signal); } finally { endCall(id, ac); }
+  handle('lab:plan', traced('plan', (a = {}) => ({ stage: a.stage || 'all', instruction: a.instruction || '' }), async (id, { stage, instruction, requestId } = {}) => {
+    const required = !store().get(id).plan || !stage ? 'director' : stage;
+    if (!PLAN_STAGES.includes(required)) throw Error('未知规划环节。');
+    return runDirector(id, { text: `重做${STAGE_ZH[required]}${instruction ? '：' + instruction : ''}`, requestId }, required);
   }));
   handle('lab:cancel', (id) => { calls.get(id)?.abort(); building.get(id)?.abort(); return true; });
   handle('lab:insights', (id) => insights(store().get(id)));
@@ -1042,6 +1015,57 @@ export function registerLab(svc) {
   handle('persona:reflect', async () => { await persona().reflect({ client: svc.client(), model: settings.get('model') }); return persona().view(); });
   handle('lab:estimate', (id, { what, shots } = {}) => estimate(store().get(id), what, shots, prices()));
 
+  function applyEdits(p, edits, done) {
+    const hadPlan = !!p.plan;
+    for (const e of edits) {
+      if (!hadPlan && (e.type === 'set_shot' || e.type === 'remove_shot')) continue; // it never saw these shots
+      let fields = {};
+      try { fields = e.fields ? JSON.parse(e.fields) : {}; } catch {}
+      if (e.type === 'set_shot') { if (setShot(p, e.n, fields)) done.push(`改了第 ${e.n} 镜`); }
+      else if (e.type === 'remove_shot' && p.plan) { p.plan.shots = p.plan.shots.filter((x) => x.n !== e.n).map((x, i) => ({ ...x, n: i + 1 })); p.assets.keyframes = {}; p.assets.clips = {}; done.push(`删了第 ${e.n} 镜`); }
+      else if (e.type === 'set_brief') { if (fields.brief) p.brief = fields.brief; if (fields.duration) p.duration = Number(fields.duration); if (fields.ratio) p.ratio = fields.ratio; done.push('更新了需求'); }
+      else if (e.type === 'add_skill') { try { addIngredient(p, fields); done.push(`加入技能 ${fields.id}`); } catch {} }
+    }
+  }
+
+  // Work on a fresh, detached project. A rejected submission leaves the queued
+  // edits intact for a retry. A successful receipt means the plan is on disk.
+  function directorPlanning({ s, id, cat, tr, signal, required, done }) {
+    function preview(turn, notes) {
+      signal.throwIfAborted();
+      if (s !== store()) throw Error('工作区已切换。');
+      const fresh = s.get(id);
+      applyEdits(fresh, turn.edits, notes);
+      fresh.ledger = applyLedger(fresh.ledger, turn.ledger, fresh.chat.length);
+      return fresh;
+    }
+    return {
+      required,
+      async context(turn) {
+        const motion = await motionReady();
+        return planningContext(materialize(preview(turn, [])), cat, svc.resources, motion);
+      },
+      async submit(turn, stage, plan) {
+        const motion = await motionReady();
+        const notes = [];
+        const fresh = preview(turn, notes);
+        if (required && required !== stage) throw Error('只能重做指定的环节。');
+        if (plan.shots.some((shot, i) => shot.n !== i + 1 || !shot.what.trim())) throw Error('请从 1 开始连续编号并填写每镜画面。');
+        if (stage !== 'director' && stage !== 'shots' && plan.shots.length !== fresh.plan?.shots.length)
+          throw Error('局部重做不能增删镜头。');
+        if (stage === 'director' || stage === 'shots') {
+          const director = stage === 'director' ? plan.director : fresh.plan?.director;
+          if (!director) throw Error('请先提交完整 director 规划。');
+          for (const shot of plan.shots) checkExecutor({ footage: fresh.footage, plan: { director } }, shot, motion);
+        }
+        const next = mergePlan(fresh, stage, plan, motion);
+        const saved = savePlan(s, fresh, stage, next, tr);
+        done.push(...notes, '已保存' + STAGE_ZH[stage]);
+        return materialize(saved);
+      },
+    };
+  }
+
   const activeTurns = new Map();
   handle('lab:steer', async (id, { turnId, text, stage } = {}) => {
     const active = activeTurns.get(id);
@@ -1056,7 +1080,8 @@ export function registerLab(svc) {
     return true;
   });
 
-  handle('lab:chat', traced('chat', (a = {}) => ({ message: String(a.choice || a.text || '').slice(0, 8000), choice: !!a.choice }), async (id, { text, choice, shown, stage: pointed, requestId } = {}) => {
+  handle('lab:chat', traced('chat', (a = {}) => ({ message: String(a.choice || a.text || '').slice(0, 8000), choice: !!a.choice }), (id, args) => runDirector(id, args)));
+  async function runDirector(id, { text, choice, shown, stage: pointed, requestId } = {}, required) {
     const s = store();
     let p = s.get(id);
     const typed = choice ? `${choice}` : String(text || '').trim();
@@ -1069,6 +1094,7 @@ export function registerLab(svc) {
     s.save(p);
     ev(id, { stage: 'agent', status: 'running' });
     const tr = [];
+    const done = [];
     const ac = startCall(id);
     const root = p.root || p.id;
     learn('turn', { project: root });
@@ -1078,20 +1104,22 @@ export function registerLab(svc) {
     }
     try {
       // First message of an empty project: it is the brief.
-      if (!p.brief) { p.brief = typed; s.save(p); }
+      if (!p.brief && !required) { p.brief = typed; s.save(p); }
       const ings = p.ingredients || [];
       trace(id, tr, 'read', 'done', ings.length ? `${ings.length} 条参考 · 借${[...new Set(ings.map((i) => i.role))].join('、')}` : '没有参考');
       const cat = catalog();
       const mem = persona().digest(cat);
       if (mem) trace(id, tr, 'memory', 'done', `用上 ${(mem.match(/^- /gm) || []).length + (/常用技能：/.test(mem) ? 1 : 0)} 条我的偏好`);
       trace(id, tr, 'think', 'running');
-      const canSearch = settings.get('webSearch') !== false;
+      const ledgerBefore = new Map((p.ledger || []).map((l) => [l.id, `${l.state}|${l.text}`]));
+      const canSearch = !required && settings.get('webSearch') !== false;
       const w = watchCall((e) => ev(id, e), { kind: 'agent', plain: !svc.decide, step: 'think' });
       let turn;
-      const stage = svc.ensureDirectorX && createStageTools(svc.ensureDirectorX, id, { signal: ac.signal });
+      const stage = required ? null : svc.ensureDirectorX && createStageTools(svc.ensureDirectorX, id, { signal: ac.signal });
       let stageRow = null, stageShown = false;
       const stageOpts = {
-        mcp: svc.decide ? null : {
+        mcp: decide && !required ? null : {
+          planning: directorPlanning({ s, id, cat, tr, signal: ac.signal, required, done }),
           onActive(turn) {
             if (turn && calls.get(id) === ac) activeTurns.set(id, { ...turn, store: s, owner: ac });
             else if (!turn && activeTurns.get(id)?.owner === ac) activeTurns.delete(id);
@@ -1178,37 +1206,11 @@ export function registerLab(svc) {
       // What the director decided this turn, as it came out of the model (the trace's answer).
       traceRecord({ type: 'decision', reply: turn.reply, ask: turn.ask, edits: turn.edits, proposals: turn.proposals, ledger: turn.ledger, search: turn.search, researched: (research || []).map((r) => r.query) });
       p = s.get(id);
-      const ledgerBefore = new Map((p.ledger || []).map((l) => [l.id, `${l.state}|${l.text}`]));
       p.ledger = applyLedger(p.ledger, turn.ledger, p.chat.length);
       const learned = p.ledger.filter((l) => ledgerBefore.get(l.id) !== `${l.state}|${l.text}`).map((l) => ({ text: l.text, state: l.state }));
       for (const l of learned) if (l.state === '生效') learn('ledger', { text: l.text, project: root });
-      const done = [];
-      // Apply brief and recipe changes before the first plan. A director re-plan covers every station.
-      let replans = turn.edits.filter((e) => e.type === 'replan');
-      const needsInitialPlan = !p.plan && ((!stageOpts.mcp && !turn.usedStage) || turn.edits.some(e => e.type === 'replan' || e.type === 'set_shot') || turn.proposals.length > 0);
-      if (replans.some((r) => r.stage === 'director') || needsInitialPlan) replans = [{ type: 'replan', stage: 'director', instruction: (replans.find((r) => r.stage === 'director') || {}).instruction || '' }];
-      const hadPlan = !!p.plan;
-      for (const e of turn.edits) {
-        if (!hadPlan && (e.type === 'set_shot' || e.type === 'remove_shot')) continue; // it never saw these shots
-        let fields = {};
-        try { fields = e.fields ? JSON.parse(e.fields) : {}; } catch {}
-        if (e.type === 'set_shot') { if (setShot(p, e.n, fields)) done.push(`改了第 ${e.n} 镜`); }
-        else if (e.type === 'remove_shot' && p.plan) { p.plan.shots = p.plan.shots.filter((x) => x.n !== e.n).map((x, i) => ({ ...x, n: i + 1 })); p.assets.keyframes = {}; p.assets.clips = {}; done.push(`删了第 ${e.n} 镜`); }
-        else if (e.type === 'set_brief') { if (fields.brief) p.brief = fields.brief; if (fields.duration) p.duration = Number(fields.duration); if (fields.ratio) p.ratio = fields.ratio; done.push('更新了需求'); }
-        else if (e.type === 'add_skill') { try { addIngredient(p, fields); done.push(`加入技能 ${fields.id}`); } catch {} }
-      }
-      s.save(p);
-      if (needsInitialPlan && p.brief) {
-        p = await plan(id, 'director', replans[0].instruction, tr, ac.signal);
-        done.push('做好了完整规划');
-        replans = [];
-      }
-      for (const r of replans) {
-        p = await plan(id, PLAN_STAGES.includes(r.stage) ? r.stage : 'director', r.instruction, tr, ac.signal);
-        done.push(`重做了${{ director: '导演规划', shots: '镜头规划', camera: '运镜', lighting: '光效', sound: '声音' }[r.stage] || '规划'}`);
-      }
-      p = s.get(id);
-      const planned = tr.some((r) => PLAN_STAGES.includes(r.step) && r.status === 'done');
+      applyEdits(p, turn.edits, done);
+      const planned = !!turn.planned;
       const sources = (research || []).flatMap((r) => r.sources).filter((x, i, a) => a.findIndex((y) => y.url === x.url) === i).slice(0, 8);
       p.chat.push({ role: 'agent', text: turn.reply, ask: turn.ask, proposals: describeProposals(p, turn.proposals, prices()), done, learned, planned, searched: (research || []).map((r) => r.query), sources, trace: tr.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })), at: new Date().toISOString() });
       s.save(p);
@@ -1218,14 +1220,17 @@ export function registerLab(svc) {
       p = s.get(id);
       const halted = stopped(e, ac);
       for (const r of tr) if (r.status === 'running') Object.assign(r, { status: 'failed', detail: halted ? '已停止' : r.detail });
-      p.chat.push({ role: 'agent', text: halted ? '已停止。改一下要求再发，或者直接再发一次。' : `出错了：${e.message}`, error: !halted, stopped: halted, trace: tr.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })), at: new Date().toISOString() });
+      const planned = tr.some(r => PLAN_STAGES.includes(r.step) && r.status === 'done');
+      const detail = halted ? '已停止。改一下要求再发，或者直接再发一次。' : `出错了：${e.message}`;
+      p.chat.push({ role: 'agent', planned, done, text: planned ? '规划已保存。' + detail : detail, error: !halted, stopped: halted, trace: tr.map(({ step, status, detail, ms }) => ({ step, status, detail, ms })), at: new Date().toISOString() });
       s.save(p);
       ev(id, { stage: 'agent', status: halted ? 'stopped' : 'failed', error: halted ? '' : e.message });
+      if (required) throw e;
       return p;
     } finally {
       endCall(id, ac);
     }
-  }));
+  }
 
   function generate(id, { what, shots } = {}) {
     if (jobs.has(id)) throw new Error('这个实验正在生成，等它结束或先停止。');
