@@ -169,6 +169,58 @@ test('opt-in reconstruction with generated footage and offline model stubs', { s
     assert.ok(validateProgram(out).ok);
   });
 
+  await t.test('persists dense MAIN scenery within its cut and masks only replaced automatic proxies', async () => {
+    const p = draft(2);
+    const scene = p.scenes[0];
+    const obj = { kind: 'box', name: 'mass', position: [1, 1, 0], size: [1, 2, 1] };
+    const manual = { ...obj, id: 'manual', source: 'provided' };
+    scene.objects.push(manual, { ...obj, id: 'bg', source: 'edge-layout' });
+    for (const shot of scene.shots) scene.objects.push({
+      ...obj, id: shot.id + '-motion', source: 'motion-residual', keys: [
+        { t: shot.start, position: obj.position, visible: true },
+        { t: shot.end, position: obj.position, visible: false },
+      ],
+    });
+    const types = ['shelf', 'cabinet', 'monitor', 'lamp', 'rug', 'stairs', 'plant', 'table', 'chair'];
+    const client = mock(content => {
+      const targets = content.filter(x => x.type === 'text').slice(1).map(x => JSON.parse(x.text));
+      assert.deepEqual(targets.map(x => x.mode), ['TRACK', 'MAIN', 'TRACK', 'TRACK', 'MAIN', 'TRACK']);
+      return reply(1, 6, i => i >= 3 ? [] : [
+        actor(.3), { ...actor(.7), id: 2 }, ...(i !== 1 ? [] : types.map((type, j) => ({
+          id: j + 3, type, box_2d: [300, j * 100, 900, j * 100 + 95], c: .8, layer: 'far',
+        }))),
+      ]);
+    });
+    const out = await refineWhitebox(p, { ...opts, client });
+    const objects = out.scenes[0].objects;
+    assert.deepEqual(out.scenes[0].shots, scene.shots);
+    assert.deepEqual(objects.find(o => o.id === manual.id), manual);
+    assert.deepEqual(objects.find(o => o.id === 'bg').keys.map(k => k.visible), [false, true]);
+    assert.deepEqual(objects.filter(o => o.source === 'motion-residual').map(o => o.id), ['shot-1-motion']);
+    const actors = objects.filter(o => o.kind === 'person');
+    assert.notEqual(actors[0].color, actors[1].color);
+    for (const role of types) {
+      const o = objects.find(o => o.role === role);
+      assert.deepEqual(o.keys.map(k => [k.t, k.visible]), [[0, true], [1, false]]);
+      assert.equal(o.observations.length, 1);
+    }
+    assert.ok(validateProgram(out).ok);
+  });
+
+  await t.test('keeps previous batches and unprocessed proxies on a later provider failure', async () => {
+    const p = draft(5);
+    let calls = 0;
+    const client = mock(() => {
+      if (++calls > 1) throw new Error('private-error');
+      return reply(1, 12, () => [actor(.5)]);
+    });
+    const out = await refineWhitebox(p, { ...opts, client });
+    assert.equal(out.scenes[0].objects.filter(o => o.source === 'vision').length, 4);
+    assert.equal(out.provenance.vision.batches[1].failed, true);
+    assert.doesNotMatch(JSON.stringify(out), /private-error/);
+    assert.equal(calls, 2);
+  });
+
   await t.test('handles cancellation, decode failure and provider errors without automatic HTTP retries', async () => {
     const ac = new AbortController();
     const client = mock((_, opts) => {
