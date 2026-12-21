@@ -11,7 +11,7 @@ import { runScout } from './scout/agent.mjs';
 import { makeClient, MODELS, PROVIDERS } from './llm.mjs';
 import { createDirectorXRuntime } from './lab/directorx-runtime.mjs';
 import { reconstructVideo, reconstructObservations } from './reconstruction/agent.mjs';
-import { refineWhitebox } from './whitebox-vision.mjs';
+import { desktopVisionConfig, runVision, visionDialog, visionReason } from './vision-route.mjs';
 import { addLocalActors } from './reconstruction/actors.mjs';
 import { whiteboxFiles } from './whitebox.mjs';
 import { registerLab } from './lab/ipc.mjs';
@@ -42,42 +42,30 @@ const whitebox = whiteboxFiles({
 });
 
 async function enhanceWhitebox(program, options) {
-  async function local() {
-    const root = app.isPackaged ? path.join(process.resourcesPath, 'directorx')
-      : path.join(ROOT, 'vendor', 'directorx', 'apps', 'desktop', 'out');
-    const result = await addLocalActors(program, {
-      ...options, worker: path.join(root, 'reference-inference-worker.cjs'),
-    });
-    if (result.provenance?.actors?.tracks) {
-      result.provenance.label += ' · 估算人偶';
-      result.provenance.labelEn += ' · estimated actors';
-    }
-    return result;
-  }
-  const n = program.scenes.reduce((sum, s) => sum + s.shots.length, 0);
-  if (n > 12 || program.duration > 120 || !settings.hasApiKey()) return local();
-  const model = settings.get('model');
   const en = options.language === 'en';
-  const { response } = await dialog.showMessageBox(win, {
-    type: 'question', defaultId: 0, cancelId: 0,
-    buttons: en ? ['Keep local draft', 'Send frames and refine'] : ['使用本地草稿', '发送画面并细化'],
-    message: en ? 'Refine the actors and set with ' + model + '?' : '用 ' + model + ' 细化人物与布景？',
-    detail: en
-      ? 'The configured service receives up to ' + n * 3 + ' distinct frames and anonymous geometry. Reference frames and retries count toward a maximum of 80 images across 6 requests. Charges may apply.'
-      : '将向设置中的模型服务发送最多 ' + n * 3 + ' 张不同画面及匿名几何信息。含参考帧复用和重试，合计最多 80 张次、6 次请求，可能计费。',
+  const result = await runVision(program, {
+    ...options, config: desktopVisionConfig(settings), send: (url, init) => net.fetch(url, init),
+    authorize: async info => (await dialog.showMessageBox(win, visionDialog(info, en))).response === 1,
   });
-  if (response !== 1) return local();
-  options.signal.throwIfAborted();
-  try {
-    const result = await refineWhitebox(program, { ...options, client: client(), model });
-    result.provenance = { ...result.provenance, label: '视频 · 视觉模型辅助', labelEn: 'Video · vision assisted' };
+  const { status, reason, model, httpStatus } = result.provenance.visionStatus;
+  if (status === 'enhanced') {
+    result.provenance.label = '视觉细化 · ' + model;
+    result.provenance.labelEn = 'Vision assisted · ' + model;
     return result;
-  } catch (err) {
-    options.signal.throwIfAborted();
-    await dialog.showMessageBox(win, { type: 'warning',
-      message: en ? 'Refinement failed. Opening the local draft.' : '视觉细化失败，将打开本地草稿。' });
-    return local();
   }
+  if (reason === 'failed' || reason === 'empty') {
+    await dialog.showMessageBox(win, { type: 'warning', message: visionReason(reason, en, httpStatus),
+      detail: en ? 'Opening the local draft.' : '将打开本地草稿。' });
+  }
+  const root = app.isPackaged ? path.join(process.resourcesPath, 'directorx')
+    : path.join(ROOT, 'vendor', 'directorx', 'apps', 'desktop', 'out');
+  const draft = await addLocalActors(result, {
+    ...options, worker: path.join(root, 'reference-inference-worker.cjs'),
+  });
+  const actors = draft.provenance.actors?.tracks;
+  draft.provenance.label = (actors ? '本地草稿含估算人偶' : '本地草稿') + ' · ' + visionReason(reason, false, httpStatus);
+  draft.provenance.labelEn = (actors ? 'Local draft with estimated actors' : 'Local draft') + ' · ' + visionReason(reason, true, httpStatus);
+  return draft;
 }
 
 // Developer/test switches. Normal users rely on the macOS system proxy, which Chromium reads.
@@ -559,10 +547,10 @@ function registerIpc() {
     const results = await probeKeys({ base, keys, fetchImpl: (u, i) => net.fetch(u, i) });
     const plan = planSetup(results, keys, { imageModel: settings.get('imageModel'), videoModel: settings.get('videoModel'), listenModel: settings.get('listenModel') });
     if (plan.ok) {
+      settings.set({ provider: 'gateway', accountMode: 'gateway', baseURL: base, mediaBaseURL: base, onboarded: true,
+        ...(plan.model ? { model: plan.model } : {}), ...(plan.imageModel ? { imageModel: plan.imageModel } : {}), ...(plan.videoModel ? { videoModel: plan.videoModel } : {}), ...(plan.listenModel ? { listenModel: plan.listenModel } : {}) });
       settings.setApiKey(plan.mainKey);
       settings.setMediaKey(plan.goodKeys.join('\n'));
-      settings.set({ provider: 'gateway', baseURL: base, mediaBaseURL: base, onboarded: true,
-        ...(plan.model ? { model: plan.model } : {}), ...(plan.imageModel ? { imageModel: plan.imageModel } : {}), ...(plan.videoModel ? { videoModel: plan.videoModel } : {}), ...(plan.listenModel ? { listenModel: plan.listenModel } : {}) });
     }
     const { mainKey, goodKeys, ...shown } = plan; // keys never go back to the renderer
     return { ...shown, base, settings: { ...settings.public(), models: MODELS, providers: PROVIDERS, defaultGateway: defaults().gatewayURL || '' } };

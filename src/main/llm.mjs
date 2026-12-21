@@ -37,6 +37,7 @@ export function makeClient(cfg) {
     return c;
   }
   const opts = { maxRetries: 3, timeout: 10 * 60 * 1000 };
+  if (cfg.privateRequest) Object.assign(opts, { logLevel: 'off', openTelemetry: false, maxRetries: 0 });
   if (cfg.baseURL) opts.baseURL = cfg.baseURL.replace(/\/+$/, '').replace(/\/v1$/, '');
   if (cfg.apiKey) {
     if (cfg.authMode === 'bearer') {

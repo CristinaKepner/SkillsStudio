@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { app, safeStorage } from 'electron';
+import { PROVIDERS } from './llm.mjs';
 import { DEFAULT_ALLOWED_HOSTS } from './scout/policy.mjs';
 
 const DEFAULTS = {
@@ -14,6 +15,7 @@ const DEFAULTS = {
   baseURL: '',
   authMode: 'x-api-key',
   model: 'claude-opus-5-5',
+  visionModel: '', // Empty follows the chat model on the same account.
   scoutEffort: 'medium',
   analysisEffort: 'high',
   language: 'Chinese',
@@ -60,6 +62,13 @@ const DEFAULTS = {
   lastUpdateCheck: '',
 };
 
+// Bind the saved main key to the endpoint that was selected when it was
+// saved. Keep its file and encryption format compatible with older releases.
+function keyService({ provider, baseURL, mediaBaseURL }) {
+  const base = baseURL || PROVIDERS[provider]?.base || (provider === 'gateway' ? mediaBaseURL : 'https://api.anthropic.com');
+  return crypto.createHash('sha256').update(provider + '\n' + String(base).trim().replace(/\/+$/, '')).digest('hex');
+}
+
 export class Settings {
   constructor() {
     this.dir = app.getPath('userData');
@@ -73,6 +82,9 @@ export class Settings {
       Object.assign(this.values, JSON.parse(fs.readFileSync(this.file, 'utf8')));
     } catch {}
     if (!this.values.workspace) this.values.workspace = path.join(this.dir, 'workspace');
+    // Older installations have a single key and no binding yet.
+    this.keyService = this.values._keyService || keyService(this.values);
+    delete this.values._keyService;
     // Test/CI overrides, never persisted.
     if (process.env.SKILLSLAB_BASE_URL) this.values.baseURL = process.env.SKILLSLAB_BASE_URL;
     if (process.env.SKILLSLAB_WORKSPACE) this.values.workspace = process.env.SKILLSLAB_WORKSPACE;
@@ -88,6 +100,7 @@ export class Settings {
   }
 
   set(patch) {
+    const previous = keyService(this.values);
     const allowed = Object.keys(DEFAULTS);
     for (const [k, v] of Object.entries(patch || {})) {
       if (!allowed.includes(k)) continue;
@@ -102,6 +115,8 @@ export class Settings {
     this.values.screenBaseURL = String(this.values.screenBaseURL || '').trim();
     if (!['gateway', 'anthropic', 'openai', 'gemini'].includes(this.values.provider)) this.values.provider = 'anthropic';
     this.values.mediaBaseURL = String(this.values.mediaBaseURL || '').trim();
+    if (previous !== keyService(this.values) && !Object.hasOwn(patch, 'visionModel')) this.values.visionModel = '';
+    this.values.visionModel = String(this.values.visionModel || '').trim();
     this.values.labBudget = clampInt(this.values.labBudget, 0, 100000, 80);
     this.values.priceImage = Math.max(0, Number(this.values.priceImage) || 0);
     this.values.priceVideoSecond = Math.max(0, Number(this.values.priceVideoSecond) || 0);
@@ -110,9 +125,13 @@ export class Settings {
     this.values.skippedVersion = String(this.values.skippedVersion || '').slice(0, 40);
     this.values.lastUpdateCheck = String(this.values.lastUpdateCheck || '').slice(0, 40);
     this.values.extraHosts = (this.values.extraHosts || []).map((h) => String(h).trim().toLowerCase()).filter((h) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h));
-    fs.mkdirSync(this.dir, { recursive: true });
-    fs.writeFileSync(this.file, JSON.stringify(this.values, null, 2));
+    this.persist();
     return this.public();
+  }
+
+  persist() {
+    fs.mkdirSync(this.dir, { recursive: true });
+    fs.writeFileSync(this.file, JSON.stringify({ ...this.values, _keyService: this.keyService }, null, 2));
   }
 
   allowedHosts() {
@@ -120,31 +139,29 @@ export class Settings {
   }
 
   setApiKey(key) {
-    fs.mkdirSync(this.dir, { recursive: true });
-    if (!key) {
-      fs.rmSync(this.secretFile, { force: true });
-      return;
-    }
-    if (safeStorage.isEncryptionAvailable()) {
-      fs.writeFileSync(this.secretFile, safeStorage.encryptString(key), { mode: 0o600 });
-    } else {
-      fs.writeFileSync(this.secretFile, Buffer.from('plain:' + key), { mode: 0o600 });
-    }
+    this.writeSecret(this.secretFile, key);
+    this.keyService = keyService(this.values);
+    this.persist();
   }
 
-  apiKey() {
+  apiKey({ vision = false } = {}) {
     if (process.env.SKILLSLAB_API_KEY_FILE) {
+      // CI may choose a service after launch, before opening its first clip.
+      // Never reuse that override for a second service in the same session.
+      if (vision) {
+        this.visionFileService ??= keyService(this.values);
+        if (this.visionFileService !== keyService(this.values)) return '';
+      }
       try {
         return fs.readFileSync(process.env.SKILLSLAB_API_KEY_FILE, 'utf8').trim();
-      } catch {}
+      } catch { return ''; }
     }
-    try {
-      const buf = fs.readFileSync(this.secretFile);
-      if (buf.subarray(0, 6).toString() === 'plain:') return buf.subarray(6).toString();
-      return safeStorage.decryptString(buf);
-    } catch {
-      return process.env.ANTHROPIC_API_KEY || '';
+    if (fs.existsSync(this.secretFile)) {
+      return this.keyService === keyService(this.values) ? this.readSecret(this.secretFile) : '';
     }
+    // Never forward an ambient Anthropic credential to a custom host.
+    if (keyService(this.values) === keyService(DEFAULTS)) return process.env.ANTHROPIC_API_KEY || '';
+    return '';
   }
 
   writeSecret(file, key) {
@@ -221,6 +238,7 @@ export class Settings {
 
   keySource() {
     if (process.env.SKILLSLAB_API_KEY_FILE) return 'env-file';
+    if (!this.hasApiKey()) return 'none';
     if (fs.existsSync(this.secretFile)) return 'keychain';
     if (process.env.ANTHROPIC_API_KEY) return 'env';
     return 'none';

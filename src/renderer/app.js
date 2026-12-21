@@ -1144,7 +1144,7 @@
     const save1 = (k, v, again) => guard(async () => { state.settings = await api['settings:set']({ [k]: v }); toast(t('common.saved')); if (again) renderSettings(); });
     const swk = (k, label, again) => sw(s[k], (v) => save1(k, v, again), label);
     const segk = (k, opts, label) => seg(s[k], opts, (v) => save1(k, v), label);
-    const text = (k, attrs = {}) => { const el = h('input', { type: 'text', 'aria-label': k, ...attrs }); el.value = s[k] ?? ''; el.addEventListener('change', () => save1(k, el.value.trim())); return el; };
+    const text = (k, attrs = {}) => { const el = h('input', { type: 'text', 'aria-label': k, ...attrs }); el.value = s[k] ?? ''; el.addEventListener('change', () => save1(k, el.value.trim(), k === 'baseURL')); return el; };
     const num = (k, attrs = {}) => { const el = h('input', { type: 'number', class: 'numin', 'aria-label': k, ...attrs }); el.value = s[k] ?? 0; el.addEventListener('change', () => save1(k, Number(el.value) || 0)); return el; };
     const stepper = (k, min, max, step = 1) => {
       const n = h('input', { type: 'number', class: 'stepin', min: String(min), max: String(max), step: String(step), 'aria-label': k });
@@ -1265,7 +1265,18 @@
     }
     const acctSec = h('section', { class: 'setsec', id: 'set-acct' },
       secHead(I.chat, tr('模型与账户', 'Models & accounts'), tr('导演（规划、对话、看素材）用谁来想。画面和声音在下一节。', 'Who does the director’s thinking (planning, chat, looking at footage). Pictures and sound are in the next section.')),
-      tileRow, h('div', { class: 'card' }, detail));
+      tileRow, h('div', { class: 'card' }, detail),
+      h('div', { class: 'card slist' },
+        row(I.eye, tr('重建视觉模型', 'Reconstruction vision model'), [
+          text('visionModel', { list: 'vision-models', maxlength: '200', placeholder: s.model || tr('跟随对话模型', 'Use chat model') }),
+          h('datalist', { id: 'vision-models' }, [...new Set([s.model, s.visionModel,
+            ...(s.provider === 'anthropic' || s.provider === 'gateway' ? (s.models || []).map(m => m.id) : []),
+            ...(s.provider === 'gemini' || s.provider === 'gateway' ? ['gemini-3.1-pro-preview', 'gemini-3.8-flash'] : []),
+            ...(s.provider === 'openai' || s.provider === 'gateway' ? ['gpt-6.1-sol', 'gpt-4o'] : []),
+          ].filter(Boolean))].map(m => h('option', { value: m }))),
+        ], mode === 'agent' || !(mode === 'gateway' ? mossOk : keyOk)
+          ? tr('请先连接网关或配置自己的 API Key。切换服务或地址后需为该服务保存 Key。', 'Connect a gateway or configure your API key. Save a key for the selected service and address.')
+          : tr('使用 ' + short(s.providers?.[s.provider]?.label) + ' 的主 Key。选择或填写支持多图的模型，留空跟随对话模型。每个视频单独询问。', 'Uses the main key for ' + short(s.providers?.[s.provider]?.label) + '. Choose or enter a multi-image model. Leave blank to use the chat model. Each video requires approval.'))));
 
     // ---------- 画面和声音 ----------
     const mediaKey = h('textarea', { rows: 1, placeholder: tr('粘贴 Key，每行一个', 'Paste keys, one per line'), autocomplete: 'off', 'aria-label': tr('生成用 Key', 'Generation keys') });
