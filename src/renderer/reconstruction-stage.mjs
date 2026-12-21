@@ -64,18 +64,26 @@ function buildGuide() {
   const group = new THREE.Group()
   const camera = new THREE.Group()
   const cone = new THREE.Group()
-  const edges = new THREE.BufferGeometry().setFromPoints([
-    [-1,-1,-1],[1,-1,-1], [1,-1,-1],[1,1,-1], [1,1,-1],[-1,1,-1], [-1,1,-1],[-1,-1,-1],
-    ...[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1]].flatMap(p => [[0,0,0],p])
-  ].map(vec))
+  const corners = new THREE.Float32BufferAttribute(new Float32Array(8*3), 3)
+  const edges = new THREE.BufferGeometry().setAttribute('position', corners)
+  edges.setIndex([4,5,5,6,6,7,7,4, 0,4,1,5,2,6,3,7, 0,1,1,2,2,3,3,0])
   cone.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: accent })))
-  const glass = new THREE.BufferGeometry().setFromPoints([
-    [0,0,0],[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1]
-  ].map(vec))
-  glass.setIndex([0,1,2,0,2,3,0,3,4,0,4,1])
+  const glass = new THREE.BufferGeometry().setAttribute('position', corners)
+  glass.setIndex([0,4,5,0,5,1,1,5,6,1,6,2,2,6,7,2,7,3,3,7,4,3,4,0])
   cone.add(new THREE.Mesh(glass, new THREE.MeshBasicMaterial({
     color: accent, transparent: true, opacity: .075, side: THREE.DoubleSide, depthWrite: false
   })))
+  for (const mesh of cone.children) mesh.frustumCulled = false
+  function setGate(key, aspect) {
+    const [x,y] = key.gateOffset ?? [0,0]
+    for (let i = 0; i < 4; ++i) {
+      const u = (i === 0 || i === 3 ? -1 : 1) + 2*x/aspect
+      const v = (i < 2 ? -1 : 1) + 2*y
+      corners.setXYZ(i, key.orthoHeight ? u : 0, key.orthoHeight ? v : 0, 0)
+      corners.setXYZ(i+4, u, v, -1)
+    }
+    corners.needsUpdate = true
+  }
   const body = new THREE.Mesh(new THREE.BoxGeometry(.75,.52,.77), new THREE.MeshStandardMaterial({ color: ink }))
   body.position.z = .54
   const lens = new THREE.Mesh(new THREE.CylinderGeometry(.24,.2,.31,20), new THREE.MeshBasicMaterial({ color: accent }))
@@ -87,7 +95,28 @@ function buildGuide() {
   const points = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: accent, size: 5, sizeAttenuation: false }))
   const axis = new THREE.ArrowHelper(new THREE.Vector3(0,0,-1), zero, 1, accent)
   group.add(cone, camera, path, points, axis)
-  return { group, cone, camera, path, points, axis }
+  return { group, cone, camera, path, points, axis, setGate }
+}
+
+// Gate offsets are positive right/up, measured in units of frame height.
+export function projectLens(cam, key, aspect) {
+  const [dx, dy] = key.gateOffset ?? [0,0]
+  if (cam.isOrthographicCamera) {
+    const h = key.orthoHeight
+    cam.left = h * (dx - aspect / 2)
+    cam.right = h * (dx + aspect / 2)
+    cam.bottom = h * (dy - .5)
+    cam.top = h * (dy + .5)
+  } else {
+    cam.aspect = aspect
+    cam.fov = key.fov
+  }
+  cam.updateProjectionMatrix()
+  if (cam.isPerspectiveCamera && (dx || dy)) {
+    cam.projectionMatrix.elements[8] += 2 * dx / aspect
+    cam.projectionMatrix.elements[9] += 2 * dy
+    cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()
+  }
 }
 
 export function makeStage(canvas, aspect) {
@@ -97,7 +126,7 @@ export function makeStage(canvas, aspect) {
   const world = new THREE.Scene()
   world.background = new THREE.Color('#d7dee5')
   const view = new THREE.PerspectiveCamera(43, aspect, .015, 500)
-  const shotCam = view.clone()
+  const perspective = view.clone(), ortho = new THREE.OrthographicCamera()
   const sun = new THREE.DirectionalLight(0xfff4df, 2.1)
   sun.castShadow = true
   sun.shadow.mapSize.set(1024,1024)
@@ -219,13 +248,13 @@ export function makeStage(canvas, aspect) {
     if (changed || shotRef !== shot) setShot(shot, preserve)
     const c = cameraAt(shot, t)
     const target = vec(c.target)
+    const shotCam = c.orthoHeight ? ortho : perspective
     shotCam.position.fromArray(c.position)
     shotCam.up.fromArray(c.up)
     shotCam.lookAt(target)
-    shotCam.fov = c.fov
     shotCam.near = Math.max(.005, Math.min(.03, extent / 500))
     shotCam.far = Math.max(500, extent * 125)
-    shotCam.updateProjectionMatrix()
+    projectLens(shotCam, c, aspect)
     const fly = ramp(intro, .18, .96)
     if (director) {
       const ratio = canvas.width / canvas.height
@@ -238,7 +267,8 @@ export function makeStage(canvas, aspect) {
       view.lookAt(target.clone().lerp(focus, fly))
       const startFov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(rad(c.fov / 2)) * Math.max(1, aspect / ratio)))
       view.fov = THREE.MathUtils.lerp(startFov, Math.max(43, THREE.MathUtils.radToDeg(2 * Math.atan(.4/ratio))), fly)
-      view.updateProjectionMatrix()
+      const gateOffset = c.gateOffset?.map(v => v * (1 - fly) * Math.min(1, ratio / aspect))
+      projectLens(view, { fov: view.fov, gateOffset }, ratio)
     }
     const active = director ? view : shotCam
     floor.visible = true
@@ -247,7 +277,8 @@ export function makeStage(canvas, aspect) {
     if (g.group.visible) {
       const d = Math.max(.1, shotCam.position.distanceTo(target))
       const depth = Math.min(d*.82, extent*.91) * ramp(intro,.18,.59)
-      const h = Math.tan(rad(c.fov / 2))*depth
+      const h = c.orthoHeight ? c.orthoHeight * .5 : Math.tan(rad(c.fov / 2))*depth
+      g.setGate(c, aspect)
       for (const item of [g.camera, g.cone]) {
         item.position.copy(shotCam.position)
         item.quaternion.copy(shotCam.quaternion)

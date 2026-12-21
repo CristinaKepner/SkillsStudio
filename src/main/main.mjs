@@ -10,6 +10,10 @@ import { ScoutBrowser, scoutSession } from './scout/driver.mjs';
 import { runScout } from './scout/agent.mjs';
 import { makeClient, MODELS, PROVIDERS } from './llm.mjs';
 import { createDirectorXRuntime } from './lab/directorx-runtime.mjs';
+import { reconstructVideo, reconstructObservations } from './reconstruction/agent.mjs';
+import { refineWhitebox } from './whitebox-vision.mjs';
+import { addLocalActors } from './reconstruction/actors.mjs';
+import { whiteboxFiles } from './whitebox.mjs';
 import { registerLab } from './lab/ipc.mjs';
 import { findTools, ensureFfmpeg, setToolsDir } from './media/tools.mjs';
 import { fetchVideo, importLocalFile, isXPost, canonicalXUrl } from './media/fetch.mjs';
@@ -30,6 +34,51 @@ import { isServablePreview, isLongformStream, isLongformText, remoteUrlFor, stre
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
 const RESOURCES = path.join(ROOT, 'resources');
+const whitebox = whiteboxFiles({
+  dialog, win: () => win, resources: RESOURCES, needFfmpeg, emit,
+  reconstruct: reconstructVideo, fromMarks: reconstructObservations, enhance: enhanceWhitebox,
+  hasTrack: rel => !!previewBase() || fs.existsSync(path.join(RESOURCES, rel))
+    || fs.existsSync(path.join(app.getPath('userData'), 'preview-cache', rel)),
+});
+
+async function enhanceWhitebox(program, options) {
+  async function local() {
+    const root = app.isPackaged ? path.join(process.resourcesPath, 'directorx')
+      : path.join(ROOT, 'vendor', 'directorx', 'apps', 'desktop', 'out');
+    const result = await addLocalActors(program, {
+      ...options, worker: path.join(root, 'reference-inference-worker.cjs'),
+    });
+    if (result.provenance?.actors?.tracks) {
+      result.provenance.label += ' · 估算人偶';
+      result.provenance.labelEn += ' · estimated actors';
+    }
+    return result;
+  }
+  const n = program.scenes.reduce((sum, s) => sum + s.shots.length, 0);
+  if (n > 12 || program.duration > 120 || !settings.hasApiKey()) return local();
+  const model = settings.get('model');
+  const en = options.language === 'en';
+  const { response } = await dialog.showMessageBox(win, {
+    type: 'question', defaultId: 0, cancelId: 0,
+    buttons: en ? ['Keep local draft', 'Send frames and refine'] : ['使用本地草稿', '发送画面并细化'],
+    message: en ? 'Refine the actors and set with ' + model + '?' : '用 ' + model + ' 细化人物与布景？',
+    detail: en
+      ? 'The configured service receives up to ' + n * 3 + ' distinct frames and anonymous geometry. Reference frames and retries count toward a maximum of 80 images across 6 requests. Charges may apply.'
+      : '将向设置中的模型服务发送最多 ' + n * 3 + ' 张不同画面及匿名几何信息。含参考帧复用和重试，合计最多 80 张次、6 次请求，可能计费。',
+  });
+  if (response !== 1) return local();
+  options.signal.throwIfAborted();
+  try {
+    const result = await refineWhitebox(program, { ...options, client: client(), model });
+    result.provenance = { ...result.provenance, label: '视频 · 视觉模型辅助', labelEn: 'Video · vision assisted' };
+    return result;
+  } catch (err) {
+    options.signal.throwIfAborted();
+    await dialog.showMessageBox(win, { type: 'warning',
+      message: en ? 'Refinement failed. Opening the local draft.' : '视觉细化失败，将打开本地草稿。' });
+    return local();
+  }
+}
 
 // Developer/test switches. Normal users rely on the macOS system proxy, which Chromium reads.
 if (process.env.SKILLSLAB_NO_PROXY) app.commandLine.appendSwitch('no-proxy-server');
@@ -159,6 +208,7 @@ function registerProtocol() {
     const u = new URL(req.url);
     const rel = decodeURIComponent(u.pathname).replace(/^\/+/, '');
     if (u.hostname === 'pv') return servePreview(rel, req);
+    if (u.hostname === 'recon') return whitebox.media(rel, req.headers);
     const base = u.hostname === 'ws' ? settings.get('workspace') : u.hostname === 'res' ? RESOURCES : null;
     const file = base && within(base, path.join(base, rel));
     if (!file || !fs.existsSync(file)) return new Response('not found', { status: 404 });
@@ -320,6 +370,7 @@ function createWindow() {
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.loadFile(path.join(HERE, '..', 'renderer', 'index.html'));
   win.on('closed', () => {
+    whitebox.close();
     win = null;
   });
 }
@@ -495,6 +546,9 @@ function handle(name, fn) {
 }
 
 function registerIpc() {
+  handle('recon:open', whitebox.open);
+  handle('recon:save', whitebox.save);
+  handle('recon:close', whitebox.close);
   handle('settings:get', () => ({ ...settings.public(), models: MODELS, providers: PROVIDERS, defaultGateway: defaults().gatewayURL || '', previewSource: previewSource() }));
   // First run: check pasted gateway keys, then set the whole app up from what they can reach.
   handle('settings:onboard', async ({ keys: text, baseURL } = {}) => {
@@ -1098,7 +1152,7 @@ app.whenReady().then(() => {
   store = new Store(settings.get('workspace'));
   browser = new ScoutBrowser({ allowedHosts: () => settings.allowedHosts(), confirm, onEvent: (e) => emit({ ...e, scope: 'scout' }) });
   registerProtocol();
-  updater = createUpdater({ settings, defaults, emit, win: () => win, busy: () => jobs.size > 0 || !!scoutRun || !!lab?.busy() });
+  updater = createUpdater({ settings, defaults, emit, win: () => win, busy: () => jobs.size > 0 || !!scoutRun || !!lab?.busy() || whitebox.busy() });
   registerIpc();
   // The 3D stage reads its asset library through links the preview address publishes, so it works
   // without OSS credentials (scripts/directorx-assets/publish-links.mjs). Stages opened later see a change.

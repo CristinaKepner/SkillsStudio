@@ -178,6 +178,8 @@
     const count = h('span', { class: 'lf-count' });
     const side = h('aside', { class: 'lf-side' },
       h('div', { class: 'lf-sidehead' }, h('b', {}, tr('长片目录', 'Long-form catalogue')), count),
+      h('button', { class: 'wb-local', title: tr('可同时选择一个视频和一个机位 JSON', 'You can select a video and a camera JSON together'), onclick: () => guard(() => window.openWhitebox(S, tr)) },
+        tr('＋ 从视频重建 / 打开 4D', '+ Reconstruct video / Open 4D')),
       local, pills, list);
     const stage = h('section', { class: 'lf-stage', 'aria-live': 'polite' });
     const el = h('div', { class: 'lf' }, side, stage);
@@ -284,7 +286,10 @@
             res ? h('span', { class: 'lf-pill mono' }, res) : null,
             x.preview && x.preview.ratio ? h('span', { class: 'lf-pill mono' }, x.preview.ratio) : null)),
         h('div', { class: 'lf-actions' },
-          h('button', { class: 'primary small', onclick: () => guard(async () => { toast(await window.labAdd(S, x)); }) }, tr('放进实验台', 'Add to Lab')),
+          h('button', { class: 'primary small wb-explore', onclick: () => guard(() =>
+            window.openWhitebox(S, tr, x, video?.currentTime || 0, cur.track === 'original' && !isFull(x))) },
+            isFull(x) ? tr('进入 3D 导演台', 'Explore in 3D') : tr('探索 10 秒白模', 'Explore 10 s in 3D')),
+          h('button', { class: 'small', onclick: () => guard(async () => { toast(await window.labAdd(S, x)); }) }, tr('放进实验台', 'Add to Lab')),
           inst.has(x.name) ? h('span', { class: 'installed' }, '✓ ' + tr('已装到 Claude Code', 'In Claude Code'))
             : h('button', { class: 'small', onclick: (e) => guard(async () => { await api['lib:install'](x.path); inst.add(x.name); e.target.replaceWith(h('span', { class: 'installed' }, '✓ ' + tr('已装到 Claude Code', 'In Claude Code'))); toast(tr('已安装到 Claude Code', 'Installed to Claude Code')); }) }, tr('安装到 Claude Code', 'Install to Claude Code')),
           h('button', { class: 'ghost small', onclick: () => guard(async () => { await api['lib:fork'](x.path); toast(tr('已复制到我的技能', 'Copied to My skills')); }) }, tr('复制到我的技能', 'Copy to My skills'))));

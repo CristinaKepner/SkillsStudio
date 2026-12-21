@@ -2,6 +2,10 @@ import * as THREE from '../../node_modules/three/build/three.module.js'
 import { cameraAt, objectAt, cutsOf, cutAt, replaceTrack, transferMove, setKey, vec, clamp, animateObject, visibleAt, frameTime } from './reconstruction-model.mjs'
 import { makeStage } from './reconstruction-stage.mjs'
 import { renderVideo } from './reconstruction-video.mjs'
+import { whiteboxAssets } from '../whitebox-assets.mjs'
+
+// Camera-only clipboard, shared across successive projects in this window.
+let copiedMove
 
 const icons = {
   cube:'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10',
@@ -75,11 +79,13 @@ function markup(t) {
       </div>
       <div class="rc-fields">
         <div class="rc-line"><b>${t('编辑对象','Selection')}</b>${button('add','plus',t('添加人偶','Add actor'))}</div>
+        <div class="rc-props"><select data-el="asset" aria-label="${t('白模类型','Prop type')}"></select>${button('addProp','plus',t('添加道具','Add prop'))}</div>
         <select data-el="objects" aria-label="${t('编辑对象','Selection')}"></select>
         ${triple('position', t('位置 · 米','Position · m'))}
         <div data-el="cameraTools">
           ${triple('target', t('注视点 · 米','Target · m'))}
-          <label>${t('垂直视角','FOV')} °<input data-field="fov" type="number" min="1" max="175" step="any"></label>
+          <label data-el="lensField">${t('垂直视角','FOV')} °<input data-field="fov" type="number" min="1" max="175" step="any"></label>
+          <label data-el="heightField">${t('正交高度','Ortho height')} m<input data-field="orthoHeight" type="number" min="0.001" step="any"></label>
           ${button('capture','camera',t('用当前视角设机位','Use director view'))}
         </div>
         <div data-el="objectTools">
@@ -88,6 +94,7 @@ function markup(t) {
           <label>${t('颜色','Color')}<input type="color" data-el="color"></label>
           ${button('frame','focus',t('聚焦所选物体','Frame selection'))}
           ${button('key','plus',t('插入关键帧','Insert keyframe'))}
+          ${button('remove','close',t('从本场移除','Remove from scene'))}
         </div>
         <p data-el="note"></p>
       </div>
@@ -96,6 +103,12 @@ function markup(t) {
         <select data-el="destination" aria-label="${t('目标镜头','Destination')}"></select>
         ${button('transfer','arrow',t('替换目标运镜','Replace move'))}
         <p>${t('保留目标首帧构图，按镜长缩放时间。','Keep the opening frame and fit the new duration.')}</p>
+      </div>
+      <div class="rc-fields">
+        <b>${t('跨项目迁移','Across projects')}</b>
+        ${button('copyMove','camera',t('复制本镜运镜','Copy camera move'))}
+        ${button('pasteMove','arrow',t('应用到本镜','Apply to this shot'))}
+        <p data-el="clipboard"></p>
       </div>
     </aside>
   </div>
@@ -120,6 +133,14 @@ function markup(t) {
     </section>
     <p data-el="settings"></p><progress max="1" hidden></progress>
     <p data-el="exportStatus" role="status"></p>
+  </dialog>
+  <dialog class="rc-export" data-el="discard">
+    <h3>${t('还有未保存的修改','Unsaved changes')}</h3>
+    <section>
+      ${button('saveExit','cube',t('保存 JSON 并关闭','Save JSON and close'))}
+      ${button('stay','camera',t('继续编辑','Keep editing'))}
+      ${button('leave','close',t('放弃修改','Discard changes'))}
+    </section>
   </dialog>`
 }
 
@@ -141,6 +162,7 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
   let stage, observer, closed = false, raf, timer, playing = false, playStart, introStart, drag, exportJob
   let didChange = false, videoReady = false, lastVisible, lastTip
   const history = []
+  let savedProgram = program
   const cut = () => cuts[index]
   const scene = () => program.scenes[cut().s]
   const shot = () => scene().shots[cut().k]
@@ -179,8 +201,26 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
   }
   document.body.appendChild(root)
   root.showModal()
-  act('close').onclick = close
-  root.oncancel = event => { event.preventDefault(); close() }
+  function requestClose() {
+    if (program === savedProgram) return close()
+    pause()
+    el.discard.showModal()
+  }
+  act('close').onclick = requestClose
+  root.oncancel = event => { event.preventDefault(); requestClose() }
+  act('stay').onclick = () => el.discard.close()
+  act('leave').onclick = close
+  act('saveExit').onclick = async () => {
+    act('saveExit').disabled = true
+    try {
+      if (await window.sslab['recon:save']('json', JSON.stringify(program))) close()
+    } catch {
+      el.discard.close()
+      toast(tr('保存失败，请检查机位或保存位置。','Save failed. Check camera poses and destination.'))
+    } finally {
+      act('saveExit').disabled = false
+    }
+  }
   el.title.textContent = program?.title ?? ''
   const provenance = program?.provenance
   el.source.textContent = tr(provenance?.label || '', provenance?.labelEn || '') || provenance?.label || provenance?.labelEn || ''
@@ -219,6 +259,7 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
     el.destination.replaceChildren(...dest)
     el.cuts.replaceChildren(...rows)
     el.moves.hidden = cuts.length < 2
+    updateClipboard()
     el.total.textContent = cuts.length
     el.time.max = duration
     el.length.textContent = '/ '+clock(duration)
@@ -259,6 +300,8 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
     el.objects.value = selected
     const isCam = selected < 0
     el.cameraTools.hidden = !isCam
+    el.lensField.hidden = !!c.orthoHeight
+    el.heightField.hidden = !c.orthoHeight
     el.objectTools.hidden = isCam
     const p = isCam ? c : objectAt(object(), time)
     if (!isCam) {
@@ -272,7 +315,7 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
     for (const input of root.querySelectorAll('[data-field]')) {
       const field = input.dataset.field
       if (input === document.activeElement || p[field] == null) continue
-      const raw = field === 'fov' ? p.fov : p[field][Number(input.dataset.i)]
+      const raw = typeof p[field] === 'number' ? p[field] : p[field][Number(input.dataset.i)]
       const value = String(+raw.toFixed(3))
       if (value !== input.value) input.value = value
     }
@@ -346,7 +389,7 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
         : tr('空格播放  ·  左右键逐帧','Space to play  ·  Arrow keys to step')
     if (tip !== lastTip) el.tip.textContent = lastTip = tip
     const c = cameraAt(shot(), time)
-    el.lens.textContent = 'FOV '+c.fov.toFixed(1)+'°'
+    el.lens.textContent = c.orthoHeight ? tr('正交 ','Ortho ')+c.orthoHeight.toFixed(2)+' m' : 'FOV '+c.fov.toFixed(1)+'°'
     el.time.value = time
     el.tc.textContent = el.at.textContent = clock(time)
     const poses = posesAt(scene(),time)
@@ -425,8 +468,9 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
   }
   function writeCamera(c) {
     const p = { ...cameraAt(shot(),time), ...c, t:time }
-    if (vec(p.position).distanceTo(vec(p.target)) < .001) {
-      toast(tr('机位和注视点不能重合。','Camera and target must differ.'))
+    const dir = vec(p.target).sub(vec(p.position))
+    if (dir.length() < .001 || dir.normalize().cross(vec(p.up)).length() < 1e-6) {
+      toast(tr('请检查机位、注视点和向上方向。','Check the camera, target and up direction.'))
       return refresh()
     }
     change(replaceTrack(program,cut().s,'shots',cut().k,{ ...shot(), camera:setKey(shot().camera,p) }))
@@ -436,12 +480,12 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
     const i = Number(input.dataset.i)
     const value = input.valueAsNumber
     if (!Number.isFinite(value) || Math.abs(value) > 1e6 || (field === 'size' && value <= 0)
-      || (field === 'fov' && (value < 1 || value > 175))) {
+      || (field === 'orthoHeight' && value < .001) || (field === 'fov' && (value < 1 || value > 175))) {
       toast(tr('请输入有效数值，尺寸需为正，视角为 1–175°。','Use positive sizes and a 1–175° field of view.'))
       return refresh()
     }
     const p = selected < 0 ? cameraAt(shot(),time) : objectAt(object(),time)
-    if (field === 'fov') p.fov = value
+    if (field === 'fov' || field === 'orthoHeight') p[field] = value
     else if (field === 'rotation') {
       const angles = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().fromArray(p.rotation),'YXZ')
       angles[['x','y','z'][i]] = THREE.MathUtils.degToRad(value)
@@ -462,14 +506,26 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
     writePose(objectAt(object(),time))
     toast(tr('已插入关键帧','Keyframe inserted')+' · '+clock(time))
   }
-  act('add').onclick = () => {
+  const assetTitle = a => tr(a.name, a.id[0].toUpperCase()+a.id.slice(1))
+  for (const a of whiteboxAssets) if (a.kind !== 'person') el.asset.add(new Option(assetTitle(a), a.id))
+  act('add').onclick = () => addObject(whiteboxAssets.find(a => a.kind === 'person'))
+  act('addProp').onclick = () => addObject(whiteboxAssets.find(a => a.id === el.asset.value))
+  act('remove').onclick = () => {
+    if (selected < 0) return
+    const scenes = program.scenes.slice()
+    scenes[cut().s] = { ...scene(), objects:scene().objects.filter((_,i) => i !== selected) }
+    change({ ...program, scenes }, -1)
+    toast(tr('已从本场移除，可撤销。','Removed from this scene. Undo is available.'))
+  }
+  function addObject(asset) {
     const items = scene().objects ?? []
+    if (items.length >= 4096) return toast(tr('本场已达物体上限。','Scene object limit reached.'))
     const c = cameraAt(shot(),time)
     const position = vec(c.target)
     const people = items.filter(o => o.kind === 'person')
     const floor = items.filter(o => o.kind === 'plane').map(o => objectAt(o,time)).find(p => p.visible)
     const nearby = people.map(o => objectAt(o,time)).find(p => p.visible)
-    position.y = .875 + (floor ? floor.position[1]+floor.size[1]/2 : nearby ? nearby.position[1]-nearby.size[1]/2 : 0)
+    position.y = asset.size[1]/2 + (floor ? floor.position[1]+floor.size[1]/2 : nearby ? nearby.position[1]-nearby.size[1]/2 : 0)
     const side = vec(c.target).sub(vec(c.position)).cross(new THREE.Vector3(0,1,0)).normalize()
     for (let k=0; k<=people.length; k++) {
       if (people.every(o => {
@@ -479,12 +535,13 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
       position.addScaledVector(side,.68)
     }
     const yaw = Math.atan2(c.position[0]-position.x,c.position[2]-position.z)
-    const actor = {
-      id:'actor-'+crypto.randomUUID(), kind:'person', name:tr('人偶 ','Actor ')+(people.length+1),
-      size:[.57,1.75,.32], position:position.toArray(), color:'#f6f4ee',
+    const added = {
+      id:asset.id+'-'+crypto.randomUUID(), kind:asset.kind,
+      name:assetTitle(asset)+' '+(items.filter(o => o.kind === asset.kind).length+1),
+      size:asset.size.slice(), position:position.toArray(), color:'#f6f4ee',
       rotation:new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),yaw).toArray()
     }
-    change(replaceTrack(program,cut().s,'objects',items.length,actor),items.length)
+    change(replaceTrack(program,cut().s,'objects',items.length,added),items.length)
   }
   act('undo').onclick = () => {
     if (!history.length) return
@@ -521,8 +578,30 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
   el.objects.onchange = () => { selected = Number(el.objects.value); seek(time) }
   act('capture').onclick = () => {
     if (introStart != null) seek(time)
-    writeCamera(stage.camera())
+    const view = stage.camera()
+    // Blender binds one projection type to a shot. Match the current view at
+    // its focus plane when posing an orthographic camera from the director.
+    if (cameraAt(shot(),time).orthoHeight) {
+      const depth = vec(view.position).distanceTo(vec(view.target))
+      view.orthoHeight = 2 * depth * Math.tan(THREE.MathUtils.degToRad(view.fov / 2))
+    }
+    writeCamera({...view, gateOffset:undefined})
     switchMode('shot')
+  }
+  function updateClipboard() {
+    act('pasteMove').disabled = !copiedMove
+    el.clipboard.textContent = copiedMove?.name ?? tr('复制后可在其他场景或视频中应用。','Copy a move to use in another scene or video.')
+  }
+  act('copyMove').onclick = () => {
+    const {start, end, camera} = shot()
+    copiedMove = { start, end, camera:structuredClone(camera), name:program.title+' · '+shotTitle(index) }
+    updateClipboard()
+    toast(tr('已复制运镜，打开另一个项目后仍可应用。','Move copied. Open another project to reuse it.'))
+  }
+  act('pasteMove').onclick = () => {
+    if (!copiedMove) return
+    change(replaceTrack(program,cut().s,'shots',cut().k,{...shot(),camera:transferMove(copiedMove,shot())}),-1)
+    toast(tr('已应用运镜，可撤销。','Move applied. Undo is available.'))
   }
   act('transfer').onclick = () => {
     const dest = Number(el.destination.value), c = cuts[dest]
@@ -554,7 +633,7 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
   el.scenes.onchange = () => seek(cuts[Number(el.scenes.value)].start)
   el.time.oninput = () => seek(el.time.valueAsNumber)
   root.onkeydown = event => {
-    if (modal.open || event.isComposing || (!el.failure.hidden) || (event.target !== el.time && /INPUT|SELECT/.test(event.target.tagName))) return
+    if (modal.open || el.discard.open || event.isComposing || (!el.failure.hidden) || (event.target !== el.time && /INPUT|SELECT/.test(event.target.tagName))) return
     if (event.code === 'Space') { event.preventDefault(); togglePlay() }
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault()
@@ -658,6 +737,7 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
       act('cancel').disabled = true
       const saved = await window.sslab['recon:save'](kind,data)
       if (saved) {
+        if (kind === 'json') savedProgram = program
         modal.close()
         toast(tr('已保存 ','Saved ')+kind.toUpperCase())
       } else status(tr('未保存。','Not saved.'))

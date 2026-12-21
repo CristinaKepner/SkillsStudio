@@ -126,7 +126,7 @@ function associate(frames) {
 function mannequin(track, shot, sceneStart, frames, aspect, id, name) {
   const keys = track.points.map(p => {
     const camera = cameraAt(shot.camera, p.t);
-    const depth = FACE_HEIGHT / (2 * p.h * Math.tan(camera.fov * Math.PI / 360));
+    const depth = camera.orthoHeight ? 5 : FACE_HEIGHT / (2 * p.h * Math.tan(camera.fov * Math.PI / 360));
     const position = lift(camera, aspect, p.x, p.y, depth);
     // Object origin is the body centre. Keep the estimated face at the
     // observed image location, without assuming a known floor contact.

@@ -182,6 +182,7 @@
             await create(S, { mode: 'world', story });
           })),
           h('div', { class: 'l3d-ways' },
+            way('camera', tr('从视频重建 · 打开 4D', 'Reconstruct video · Open 4D'), tr('选本地视频或可编辑的白模程序', 'Choose a local video or editable program'), () => guard(() => window.openWhitebox(S, tr))),
             way('replay', tr('复刻长视频', 'Replicate'), tr(`${list.length} 条案例 · 动作和运镜照原片，换角色、场景、画风`, `${list.length} cases · motion and camera kept`), () => go(S, { view: 'replicate', caseId: null })),
             way('globe', tr('搭世界', 'Build a world'), tr('列地点、人物、设定 · 每个地点一个场次', 'Places, people, settings · one scene per place'), () => go(S, { view: 'world' })))),
         h('div', { class: 'l3d-reel' }, reel)),
@@ -231,6 +232,9 @@
       h('div', { class: 'l3d-split' },
         h('div', { class: 'l3d-main' },
           player(S, pv(lf ? lf.tracks.compare : s.preview?.video), pv(lf?.tracks?.sheet || s.preview?.image)),
+          h('button', { class: 'primary wb-explore', onclick: () => S.guard(() =>
+            window.openWhitebox(S, tr, s, $view.querySelector('.l3d-player video')?.currentTime || 0)) },
+            lf ? tr('进入 3D 导演台', 'Explore in 3D') : tr('探索 10 秒白模', 'Explore 10 s in 3D')),
           segs.length
             ? h('div', { class: 'l3d-shots', title: tr(`${segs.length} 段 · ${lf.shotCount} 镜`, `${segs.length} segments · ${lf.shotCount} shots`) }, segs.map((x) => h('div', { class: 'l3d-shot', style: `flex:${Math.max(1, x.duration_s / total * 20)} 1 0`, title: plain(x.shots?.[0]?.description) },
               h('b', {}, String(x.seg_index)), h('small', {}, tr(`${(x.shots || []).length} 镜`, `${(x.shots || []).length} sh`)))))

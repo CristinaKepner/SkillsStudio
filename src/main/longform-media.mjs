@@ -96,7 +96,8 @@ export function streamHeaders(upstream, rel) {
 export function contentTypeOf(rel) {
   const ext = String(rel || '').split('.').pop().toLowerCase();
   return {
-    mp4: 'video/mp4', jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
+    mp4: 'video/mp4', m4v: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime', mkv: 'video/x-matroska',
+    jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp',
     json: 'application/json; charset=utf-8', jsonl: 'application/x-ndjson; charset=utf-8',
     md: 'text/markdown; charset=utf-8', py: 'text/x-python; charset=utf-8',
   }[ext] || 'application/octet-stream';

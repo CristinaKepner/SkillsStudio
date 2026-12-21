@@ -74,7 +74,16 @@ export async function renderVideo(canvas, fps, duration, draw, progress, signal)
   const { width, height } = canvas
   const writer = webmWriter(width, height, fps, duration)
   let failure
-  const encoder = new VideoEncoder({ output: writer.push, error: e => { failure = e } })
+  let packetBytes = 0
+  const encoder = new VideoEncoder({ output: packet => {
+    if (failure) return
+    packetBytes += packet.byteLength
+    if (packetBytes > 510 * 1024 * 1024) {
+      failure = new RangeError('Render exceeds the in-memory WebM limit')
+      return
+    }
+    writer.push(packet)
+  }, error: e => { failure = e } })
   const count = frameCount(duration, fps)
   const stamp = i => Math.round(Math.min(duration, i / fps) * 1e6)
   try {

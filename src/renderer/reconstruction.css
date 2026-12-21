@@ -48,6 +48,9 @@ dialog.rc {
 .rc nav [aria-current] { background:#fff0ea; box-shadow:inset 3px 0 var(--rc-hot) }
 .rc nav [aria-current] small:first-child { color:#bf3b21; font-weight:bold }
 .rc .rc-fields { border-top:1px solid var(--rc-line); display:grid; gap:11px; padding:14px }
+.rc .rc-props { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:center }
+.rc .rc-fields [data-act=remove] { color:#a53d27 }
+.rc [data-el=clipboard] { overflow-wrap:anywhere }
 .rc .rc-fields label { display:flex; gap:6px; align-items:center; white-space:nowrap; color:var(--rc-sub); font-size:12px }
 .rc input[type=text],.rc input[type=number],.rc select,.rc input[type=color] {
   height:32px; min-width:0; border-radius:6px; color:var(--rc-ink); border:1px solid var(--rc-line);

@@ -35,12 +35,14 @@ export function cameraAt(shot, t) {
   return {
     t, position: lerp(a.position, b.position, u), target: lerp(a.target, b.target, u),
     fov: THREE.MathUtils.lerp(a.fov, b.fov, u),
+    ...((a.gateOffset || b.gateOffset) && {gateOffset: lerp(a.gateOffset ?? [0,0], b.gateOffset ?? [0,0], u)}),
+    ...(a.orthoHeight && {orthoHeight: THREE.MathUtils.lerp(a.orthoHeight, b.orthoHeight ?? a.orthoHeight, u)}),
     up: up.lengthSq() > 1e-9 ? up.normalize().toArray() : vertical.slice()
   }
 }
 
 export function objectAt(obj, t) {
-  if (!obj.keys?.length) return { position: obj.position, rotation: obj.rotation ?? identity, size: obj.size, visible: true }
+  if (!obj.keys?.length) return { position: obj.position, rotation: obj.rotation ?? identity, size: obj.size, visible: obj.visible !== false }
   const [a, b, u] = segment(obj.keys, t)
   const qa = a.rotation ?? obj.rotation ?? identity
   const qb = b.rotation ?? obj.rotation ?? identity
@@ -49,13 +51,13 @@ export function objectAt(obj, t) {
   return {
     position: lerp(a.position, b.position, u), rotation,
     size: lerp(a.size ?? obj.size, b.size ?? obj.size, u),
-    visible: a.visible !== false
+    visible: (a.visible ?? obj.visible) !== false
   }
 }
 
 export function visibleAt(obj, t) {
   const keys = obj.keys
-  return !keys?.length || keys[Math.max(0, floorIndex(keys, 't', t))].visible !== false
+  return ((keys?.length ? keys[Math.max(0, floorIndex(keys, 't', t))].visible : undefined) ?? obj.visible) !== false
 }
 
 export function frameTime(t) {
@@ -89,6 +91,9 @@ export function transferMove(src, dest) {
       t: t === src.end ? dest.end : dest.start + (t - src.start) / (src.end - src.start) * (dest.end - dest.start),
       position: point(c, 'position'), target: point(c, 'target'),
       up: vec(c.up).applyQuaternion(rotation).normalize().toArray(),
+      ...((b.gateOffset || c.gateOffset || a.gateOffset) && {gateOffset: [0,1].map(i =>
+        (b.gateOffset?.[i] ?? 0) + (c.gateOffset?.[i] ?? 0) - (a.gateOffset?.[i] ?? 0))}),
+      ...(b.orthoHeight && {orthoHeight: b.orthoHeight * (c.orthoHeight ?? 1) / (a.orthoHeight ?? 1)}),
       fov: clamp(b.fov + c.fov - a.fov, 1, 175)
     }
   })

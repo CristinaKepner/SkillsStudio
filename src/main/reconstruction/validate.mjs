@@ -20,6 +20,9 @@ export function validateProgram(program) {
       check(vec(k?.position), p, 'invalid position');
       if (camera) {
         check(positive(k?.fov) && k.fov < 180, p, 'invalid vertical fov');
+        if (k?.gateOffset !== undefined) check(vec(k.gateOffset, 2), p, 'invalid lens shift');
+        if (k?.orthoHeight !== undefined) check(positive(k.orthoHeight), p, 'invalid orthographic height');
+        check((k?.orthoHeight === undefined) === (list[0]?.orthoHeight === undefined), p, 'projection type changes within a shot');
         if (!vec(k?.target) || !vec(k?.position) || coincident(k.target, k.position)) check(false, p, 'invalid view direction');
         else check(vec(k.up ?? [0, 1, 0]) && !parallel(forward(k), k.up ?? [0, 1, 0]), p, 'degenerate camera up');
       } else attributes(k, p);

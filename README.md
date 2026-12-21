@@ -15,6 +15,8 @@ Learn techniques from great videos, then combine them into your own film, or cut
 
 Each Lab experiment has an editable 3D stage. Open it from the experiment toolbar, or ask the Lab director to place assets, move cameras or edit its timeline. [3D director and private asset setup](docs/DIRECTORX.md)
 
+**[Reconstruction Agent](docs/RECONSTRUCTION.md)** turns footage or recorded camera tracks into an editable 4D scene. In the 3D long-form library, explore a shot, compare it with the source, transfer its camera move, or render the edited sequence. The source branch includes ten film excerpts and ten complete long-form whitebox timelines.
+
 ## Five places
 
 | | |

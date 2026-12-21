@@ -167,11 +167,11 @@ function estimate(frame, item, aspect) {
   const camera = cameraAt(frame.shot.camera, frame.t);
   const person = kind === 'person';
   const h = person && ['sit', 'bend'].includes(action) ? 1.2 : prior;
-  const depth = clamp(h / ((b - t) * span(camera)), .6, 30);
+  const depth = camera.orthoHeight ? 5 : clamp(h / ((b - t) * span(camera)), .6, 30);
   const x = (l + r) / 2, y = (t + b) / 2;
   const position = lift(camera, aspect, x, y, depth);
   if (!vec(position)) throw new Error('Degenerate interpolated camera');
-  const width = clamp((r - l) * aspect * depth * span(camera), .03, 30);
+  const width = clamp((r - l) * aspect * (camera.orthoHeight ?? depth * span(camera)), .03, 30);
   const size = person ? [.5, h, .36] : kind === 'sphere' ? [h, h, h]
     : [width, h, kind === 'cylinder' ? width : ['door', 'wall', 'window', 'phone'].includes(type) ? .1 : Math.min(width, h)];
   return { frame, item, x, y, camera, position, size };
@@ -184,7 +184,7 @@ function residual(point, fitted, aspect) {
   const offset = minus(fitted.position, camera.position);
   const d = forward(camera).reduce((sum, v, i) => sum + v * offset[i], 0);
   if (d <= 0) return 1;
-  const scale = d * span(camera);
+  const scale = camera.orthoHeight ?? d * span(camera);
   const centerError = distance(lift(camera, aspect, x, y, d), fitted.position) / scale;
   const heightError = Math.abs(fitted.size[1] / scale - (item.box[3] - item.box[1]));
   return round(Math.min(1, Math.max(centerError, heightError)));

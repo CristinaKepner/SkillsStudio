@@ -68,6 +68,8 @@ function restoreCamera(raw, slot, repairs, index) {
     if (key.t < slot.start || key.t > slot.end) fix('t', clamp(key.t, slot.start, slot.end));
     if (key.fov <= 0 || key.fov >= 180) fix('fov', clamp(key.fov, 5, 150));
     if (coincident(key.position, key.target)) fix('target', [key.position[0], key.position[1], key.position[2] - 1]);
+    if (k.gateOffset != null) key.gateOffset = k.gateOffset;
+    if (k.orthoHeight != null) key.orthoHeight = k.orthoHeight;
     if (k.up != null) key.up = k.up;
     else if (Number.isFinite(k.rollDeg)) key.up = rolledUp(key, k.rollDeg);
     if (!vec(key.up ?? [0, 1, 0])) throw new Error('Invalid camera up');

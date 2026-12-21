@@ -34,6 +34,8 @@ export function cameraAt(camera, t) {
   const a = camera[lo], b = camera[hi], f = (t - a.t) / (b.t - a.t);
   const lerp = (u, v) => add(mul(u, 1 - f), mul(v, f));
   return { t, position: lerp(a.position, b.position), target: lerp(a.target, b.target),
+    ...((a.gateOffset || b.gateOffset) && { gateOffset: lerp(a.gateOffset ?? [0, 0], b.gateOffset ?? [0, 0]) }),
+    ...(a.orthoHeight && { orthoHeight: a.orthoHeight + ((b.orthoHeight ?? a.orthoHeight) - a.orthoHeight) * f }),
     up: lerp(a.up ?? Y, b.up ?? Y), fov: a.fov + (b.fov - a.fov) * f };
 }
 
@@ -41,8 +43,9 @@ export function cameraAt(camera, t) {
 export function lift(k, aspect, x, y, depth) {
   const dir = forward(k);
   const right = unit(cross(dir, k.up ?? Y)), up = cross(right, dir);
-  const scale = 2 * depth * tangent(k.fov);
-  const offset = add(mul(right, (x - .5) * scale * aspect), mul(up, (.5 - y) * scale));
+  const scale = k.orthoHeight ?? 2 * depth * tangent(k.fov);
+  const [dx, dy] = k.gateOffset ?? [0, 0];
+  const offset = add(mul(right, ((x - .5) * aspect + dx) * scale), mul(up, (.5 - y + dy) * scale));
   return add(add(k.position, mul(dir, depth)), offset).map(round);
 }
 
@@ -56,9 +59,10 @@ export function cameraError(camera, samples, aspect) {
     for (const p of samples[i].heldOut) {
       const point = lift(a, aspect, .5 + p.x / W, .5 + p.y / H, 5);
       const ray = sub(point, b.position);
-      const height = 2 * dot(ray, dir) * tangent(b.fov);
-      if (!(height > 0)) { behind++; continue; }
-      const x = dot(ray, right) * W / (aspect * height), y = -dot(ray, up) * H / height;
+      const depth = dot(ray, dir), height = b.orthoHeight ?? 2 * depth * tangent(b.fov);
+      if (!(depth > 0 && height > 0)) { behind++; continue; }
+      const [dx, dy] = b.gateOffset ?? [0, 0];
+      const x = (dot(ray, right) / height - dx) * W / aspect, y = (dy - dot(ray, up) / height) * H;
       if (!Number.isFinite(x + y)) { behind++; continue; }
       count++;
       fixed += Math.hypot(p.dx, p.dy);
@@ -116,7 +120,7 @@ export function motionObjects(shot, samples, aspect) {
   return tracks(samples).map(({ points }, i) => {
     const keys = points.map(p => {
       const k = cameraAt(shot.camera, p.t);
-      const depth = 3.5, scale = 2 * depth * tangent(k.fov);
+      const depth = 3.5, scale = k.orthoHeight ?? 2 * depth * tangent(k.fov);
       return { t: p.t, position: lift(k, aspect, p.x, p.y, depth),
         size: [Math.max(.12, p.w * scale * aspect), Math.max(.12, p.h * scale), .32], visible: true };
     });
@@ -156,7 +160,7 @@ export function environment(shot, layout, aspect) {
   const objects = [];
   for (const p of layout) {
     const depth = 7 + p.luma / 128;
-    const span = depth * 2 * tangent(k.fov);
+    const span = k.orthoHeight ?? depth * 2 * tangent(k.fov);
     const position = lift(k, aspect, p.x, .5, depth);
     const h = Math.max(1, span * (1 - p.edgeY * .68));
     position[1] = h / 2;
@@ -192,7 +196,7 @@ export function actorFromMark(mark, shot, aspect) {
     else {
       const k = cameraAt(shot.camera, t);
       const h = root.height ?? mark.height;
-      const d = root.depthM ?? (h > 0 ? height / (2 * h * tangent(k.fov)) : 5);
+      const d = root.depthM ?? (h > 0 && !k.orthoHeight ? height / (2 * h * tangent(k.fov)) : 5);
       const x = root.x ?? mark.x;
       if (!Number.isFinite(x)) throw new Error('Actor requires x or an observed world position');
       position = lift(k, aspect, x, root.y ?? mark.y ?? .5, d);

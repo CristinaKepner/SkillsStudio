@@ -2,12 +2,41 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { cutsOf, cutAt, cameraAt, objectAt, setKey, animateObject, replaceTrack, transferMove, frameTime, visibleAt } from '../src/renderer/reconstruction-model.mjs'
 import { frameCount, webmWriter } from '../src/renderer/reconstruction-video.mjs'
-import { unitGeometries } from '../src/renderer/reconstruction-stage.mjs'
+import { unitGeometries, projectLens } from '../src/renderer/reconstruction-stage.mjs'
+import { OrthographicCamera, PerspectiveCamera, Vector3 } from 'three'
+import { lift } from '../src/main/reconstruction/geometry.mjs'
 
 const key = (t,x) => ({t,position:[x,1,4],target:[0,1,0],fov:40+x})
 const first = { start:0,end:3,camera:[key(.5,0),key(2.5,2)] }
 const second = { start:3,end:9,camera:[{ t:3,position:[8,1,0],target:[0,1,0],fov:26 }] }
 const actor = { kind:'person',position:[0,1,0],size:[.6,2,.3] }
+
+test('shifted and orthographic shots retain the frame across depth, edits and camera switches', () => {
+  const aspect = 16/9
+  for (const ortho of [true,false]) {
+    const cam = ortho ? new OrthographicCamera() : new PerspectiveCamera()
+    const a = { ...key(0,0), gateOffset:[.2,-.3], ...(ortho && {orthoHeight:6}) }
+    const b = { ...a, t:2, gateOffset:[.4,.1], ...(ortho && {orthoHeight:2}) }
+    const shot = { start:0, end:2, camera:[a,b] }
+    const pose = cameraAt(shot,1)
+    cam.position.fromArray(pose.position)
+    cam.lookAt(...pose.target)
+    cam.updateMatrixWorld()
+    for (const lens of [pose, {...pose, gateOffset:undefined}, pose]) {
+      projectLens(cam,lens,aspect)
+      for (const d of [2,5,23]) for (const [x,y] of [[0,0],[1,1],[.5,.5],[.1,.75]]) {
+        const xyz = new Vector3().fromArray(lift(lens,aspect,x,y,d))
+        const ndc = xyz.clone().project(cam)
+        assert.ok(Math.abs(ndc.x - (x*2-1)) < 1e-6)
+        assert.ok(Math.abs(ndc.y - (1-y*2)) < 1e-6)
+        assert.ok(ndc.unproject(cam).distanceTo(xyz) < 1e-7)
+      }
+    }
+    const applied = transferMove(first,shot)
+    assert.deepEqual(applied[0].gateOffset,a.gateOffset)
+    assert.equal(applied[0].orthoHeight,a.orthoHeight)
+  }
+})
 
 test('cuts use absolute seconds, skip empty scenes and switch on the exact cut', () => {
   assert.deepEqual(cutsOf(null),[])
