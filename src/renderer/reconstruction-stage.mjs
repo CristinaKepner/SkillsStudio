@@ -1,5 +1,7 @@
 import * as THREE from '../../node_modules/three/build/three.module.js'
 import { cameraAt, vec, clamp } from './reconstruction-model.mjs'
+import { createPartLibrary, unitGeometries } from './reconstruction-geometry.mjs'
+export { unitGeometries }
 
 const rad = THREE.MathUtils.degToRad
 const ramp = THREE.MathUtils.smoothstep
@@ -52,13 +54,6 @@ function mannequin() {
   return parts
 }
 const figure = mannequin()
-
-export function unitGeometries() {
-  return {
-    box: new THREE.BoxGeometry(), tube: new THREE.CylinderGeometry(.5,.5,1,24),
-    ball: new THREE.SphereGeometry(.5,20,14), limb: new THREE.CylinderGeometry(.5,.345,1,16)
-  }
-}
 
 function buildGuide() {
   const group = new THREE.Group()
@@ -156,11 +151,12 @@ export function makeStage(canvas, aspect) {
   const g = buildGuide()
   world.add(floor, grid, g.group, outline)
   const geometries = unitGeometries()
+  const partsFor = createPartLibrary(geometries)
   const surface = new THREE.MeshStandardMaterial({ roughness: .71, metalness: .045 })
   const batches = {}
   const matrix = new THREE.Matrix4(), sub = new THREE.Matrix4(), tint = new THREE.Color()
   const ray = new THREE.Raycaster()
-  let sceneRef, shotRef, colors, poses, lengths, center, extent, distance, yaw, pitch, focus, floorY
+  let sceneRef, shotRef, colors, models, poses, lengths, center, extent, distance, yaw, pitch, focus, floorY
   const calcEye = () => new THREE.Vector3().setFromSphericalCoords(distance, pitch, yaw).add(focus)
   function home() {
     focus = center.clone()
@@ -174,16 +170,17 @@ export function makeStage(canvas, aspect) {
     sceneRef = scene
     colors = objects.map(o => /^#[0-9a-f]{6}$/i.test(o.color) ? new THREE.Color(o.color)
       : o.kind === 'person' ? white : new THREE.Color(o.kind === 'plane' ? '#bdc6cc' : '#dde2e6'))
-    const counts = { box: 0, tube: 0, ball: 0, limb: 0 }
-    for (const obj of objects) {
-      if (obj.kind === 'person') for (const part of figure) counts[part.type]++
+    models = objects.map(o => partsFor(o) ?? (o.kind === 'person' ? figure : null))
+    const counts = Object.fromEntries(Object.keys(geometries).map(type => [type, 0]))
+    for (const [i, obj] of objects.entries()) {
+      if (models[i]) for (const part of models[i]) counts[part.type]++
       else counts[kind(obj)]++
     }
     for (const [key, n] of Object.entries(counts)) {
       const prev = batches[key]
-      if (prev && prev.instanceMatrix.count >= n) continue
+      if (!n || (prev && prev.instanceMatrix.count >= n)) continue
       if (prev) { world.remove(prev); prev.dispose() }
-      const mesh = new THREE.InstancedMesh(geometries[key], surface, Math.max(1, n))
+      const mesh = new THREE.InstancedMesh(geometries[key], surface, n)
       mesh.castShadow = mesh.receiveShadow = true
       mesh.frustumCulled = false
       mesh.userData.ids = []
@@ -316,8 +313,8 @@ export function makeStage(canvas, aspect) {
         outline.quaternion.copy(q)
         outline.scale.copy(size).multiplyScalar(1.015)
       }
-      if (obj.kind === 'person') {
-        for (const part of figure) put(part.type, sub.multiplyMatrices(matrix, part.matrix), tint.copy(colors[i]).multiplyScalar(part.shade), i)
+      if (models[i]) {
+        for (const part of models[i]) put(part.type, sub.multiplyMatrices(matrix, part.matrix), tint.copy(colors[i]).multiplyScalar(part.shade), i)
       } else put(kind(obj), matrix, colors[i], i)
     }
     for (const mesh of Object.values(batches)) {
