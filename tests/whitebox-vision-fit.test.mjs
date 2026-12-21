@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { decode } from '../src/main/reconstruction/vision-observations.mjs';
-import { fit, backdrop } from '../src/main/reconstruction/vision-fit.mjs';
+import { fit, backdrop, shiftCamera } from '../src/main/reconstruction/vision-fit.mjs';
+import { centerPortrait } from '../src/main/reconstruction/framing.mjs';
 import { lift } from '../src/main/reconstruction/geometry.mjs';
 
 const camera = { t: 0, position: [0, 1.6, 5], target: [0, 1.6, 0], fov: 45 };
@@ -15,6 +16,41 @@ const run = (rows, samples = frames(rows.length)) =>
   fit(decode(JSON.stringify({ frames: rows }), samples, new Map()), 16 / 9);
 const point = (result, id) => result.tracks.get('0/' + id)[0];
 const close = (a, b) => assert.ok(Math.abs(a - b) < .00001, a + ' != ' + b);
+
+test('flow travel is calibrated at the foreground depth without altering supplied camera tracks', () => {
+  for (const auto of [false, true]) {
+    const samples = frames(2, camera, auto);
+    const shot = samples[0].shot;
+    shot.camera.push({ ...camera, t: 2, position: [1, 1.6, 5], target: [1, 1.6, 0] });
+    const original = structuredClone(shot.camera);
+    const actor = { ...person, action: 'sit', crop: 'waist', facing: 'left', box_2d: [120, 240, 1000, 650] };
+    const result = run([row(1, [actor]), row(2, [actor])], samples);
+    assert.deepEqual(shot.camera, original);
+    if (!auto) {
+      assert.equal(result.offsets.size, 0);
+      continue;
+    }
+    const track = shot.camera.map(k => shiftCamera(k, result.offsets.get(shot)));
+    const end = track[1];
+    close(end.position[0], point(result, 1).depth / 5);
+    close(end.position[0], end.target[0]);
+    assert.equal(end.fov, camera.fov);
+  }
+});
+
+test('a clipped seated profile is centred on the visible torso without moving the floor or the lens', () => {
+  const subject = {
+    pose: 'sit', item: { type: 'actor', box: [.25, .08, .75, 1] }, extent: { crop: 'waist' },
+    position: [0, .625, 4.1], size: [.55, 1.25, .78], camera: { ...camera, position: [0, 1, 5], target: [0, 1, 0] },
+    depth: .9, rotation: [0, -Math.SQRT1_2, 0, Math.SQRT1_2],
+  };
+  centerPortrait(subject, 16 / 9);
+  assert.ok(subject.position[0] < -.05 && subject.position[0] >= -.4);
+  assert.deepEqual(subject.position.slice(1), [.625, 4.1]);
+  const mirrored = { ...subject, position: [0, .625, 4.1], rotation: [0, Math.SQRT1_2, 0, Math.SQRT1_2] };
+  centerPortrait(mirrored, 16 / 9);
+  assert.ok(Math.abs(mirrored.position[0] + subject.position[0]) < .02);
+});
 
 test('normalizes Gemini ordering and optional types, strips unknown text, recovers completed rows', () => {
   const samples = frames(3);

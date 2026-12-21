@@ -7,7 +7,7 @@ import { animateObject, objectAt, visibleAt, editablePose, changePose } from '..
 const geometries = unitGeometries()
 const partsFor = createPartLibrary(geometries)
 const obj = (role, pose) => ({ source:'vision', role, pose, kind:role === 'actor' ? 'person' : 'box' })
-const roles = ['sofa','chair','bed','table','wall','window','column','door','shelf','cabinet',
+const roles = ['sofa','chair','bed','table','wall','window','column','door','shelf','cabinet','bookcase','fridge','bowl','stool',
   'monitor','lamp','rug','stairs','plant','tree','vehicle','bag','cup','bottle','phone','prop','set']
 const poses = ['stand','walk','sit','crouch','run','lie']
 
@@ -36,6 +36,13 @@ test('vision templates are centered on actual surfaces, bounded in cost and shar
       assert.ok(Math.abs(max[axis]-.5) < 1e-6,object.role)
     }
   }
+})
+
+test('holding changes arm posture without mutating the shared resting figure', () => {
+  const person = obj('actor','sit')
+  const rest = partsFor(person)
+  assert.notDeepEqual(partsFor({...person, holding:true}),rest)
+  assert.equal(partsFor(person),rest)
 })
 
 test('only explicitly supported vision roles override the v1 render path', () => {

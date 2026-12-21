@@ -107,7 +107,8 @@ export async function runVision(program, { file, ffmpeg, signal, onProgress, con
     const existing = new Set(program.scenes.flatMap(s => s.objects.map(o => o.id)));
     const added = result.scenes.reduce((n, s) => n + s.objects.filter(o => o.source === 'vision' && !existing.has(o.id)).length, 0);
     if (!added) return local('empty');
-    result.provenance.visionStatus = { status: 'enhanced', provider, model, added };
+    result.provenance.visionStatus = { status: 'enhanced', provider, model, added,
+      shots, enhancedShots: result.provenance.vision.enhancedShots };
     return result;
   } catch {
     signal?.throwIfAborted();

@@ -49,8 +49,10 @@ async function enhanceWhitebox(program, options) {
   });
   const { status, reason, model, httpStatus } = result.provenance.visionStatus;
   if (status === 'enhanced') {
-    result.provenance.label = '视觉细化 · ' + model;
-    result.provenance.labelEn = 'Vision assisted · ' + model;
+    const { shots, enhancedShots } = result.provenance.visionStatus;
+    const coverage = enhancedShots + '/' + shots;
+    result.provenance.label = '视觉细化 ' + coverage + ' 镜 · ' + model;
+    result.provenance.labelEn = 'Vision assisted · ' + coverage + ' shots · ' + model;
     return result;
   }
   if (reason === 'failed' || reason === 'empty') {

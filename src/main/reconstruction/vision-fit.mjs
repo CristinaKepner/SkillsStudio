@@ -1,5 +1,6 @@
 import { cameraAt, clamp, forward, lift, round, vec } from './geometry.mjs';
 import { types, overlap } from './vision-observations.mjs';
+import { centerPortrait } from './framing.mjs';
 
 const span = camera => 2 * Math.tan(camera.fov * Math.PI / 360);
 const minus = (a, b) => a.map((v, i) => v - b[i]);
@@ -22,11 +23,11 @@ function body(type, pose) {
 const angles = { front: 0, 'front-right': 45, right: 90, 'back-right': 135,
   back: 180, 'back-left': -135, left: -90, 'front-left': -45 };
 const thickness = {
-  phone: .02, wall: .1, door: .08, window: .06, monitor: .16, shelf: .35, cabinet: .5,
+  phone: .02, wall: .1, door: .08, window: .06, monitor: .16, shelf: .35, bookcase: .35, fridge: .68, cabinet: .5,
   table: .8, sofa: .88, bed: 1.9, chair: .55, stairs: 2, vehicle: 1.8, bag: .18, set: .42,
 };
 const architecture = new Set(['wall', 'door', 'window']);
-const furniture = new Set(['chair', 'sofa', 'table', 'bed', 'cabinet', 'shelf', 'stairs', 'column', 'tree', 'plant', 'vehicle']);
+const furniture = new Set(['chair', 'stool', 'sofa', 'table', 'bed', 'cabinet', 'shelf', 'bookcase', 'fridge', 'stairs', 'column', 'tree', 'plant', 'vehicle']);
 
 // Reconnect a one-frame ID drift only for unambiguous near-identical detections.
 // IDs seen together, repeated IDs and identities from earlier batches win.
@@ -78,7 +79,11 @@ function personExtent(item, aspect, pose) {
   let height = (b - t) / Math.min(1, fraction * (pose === 'sit' && crop !== 'legs' ? 1.32 : 1));
   // A wide shoulder span is often stronger evidence of a tight close-up than
   // "waist" vs "chest", especially when hands or furniture mask the torso.
-  if (['knees', 'waist', 'chest'].includes(crop) && pose !== 'lie') {
+  if (pose === 'sit' && crop === 'knees' && b < .95) {
+    // Seated knees project beside the torso. Their horizontal spread does not
+    // imply a close-up when the lower body is hidden behind foreground props.
+    height = (b - t) / .87;
+  } else if (['knees', 'waist', 'chest'].includes(crop) && pose !== 'lie') {
     const shoulderHeight = (r - l) * aspect * poses[pose][1] / .50;
     height += .8 * (clamp(shoulderHeight, height * .92, height * 2.1) - height);
   }
@@ -119,8 +124,10 @@ function elevation(points, aspect) {
   return selected.length ? round(clamp(median(selected.map(p => p.offset)), -1.3, 1.6)) : 0;
 }
 
-export function shiftCamera(camera, dy) {
-  const move = ([x, y, z]) => [x, round(y + dy), z];
+export function shiftCamera(camera, { dy, origin, ratio }) {
+  // Translate aim and eye together so the lens and direction are invariant.
+  const delta = camera.position.map((v, i) => (v - origin[i]) * (ratio - 1) + (i === 1 ? dy : 0));
+  const move = xyz => xyz.map((v, i) => round(v + delta[i]));
   return { ...camera, position: move(camera.position), target: move(camera.target) };
 }
 
@@ -143,8 +150,9 @@ function place(p, aspect, depth, auto, support) {
   const position = lift(camera, aspect, x, y, depth);
   if (!vec(position)) throw new Error('Degenerate interpolated camera');
   const ground = auto || item.layer || item.crop || ['sit', 'crouch', 'lie'].includes(pose);
-  const floorSet = type === 'set' && (b - t > .5 || item.layer === 'back' && t < .1);
-  if (type === 'rug' || (ground && !support && (pose && item.action !== 'jump' || furniture.has(type) || type === 'door' || floorSet))) {
+  const floorSet = type === 'set' && (b - t > .5 || b > .82);
+  const mounted = ['shelf','cabinet'].includes(type) && b < .45 && t < .1;
+  if (type === 'rug' || (ground && !support && (pose && item.action !== 'jump' || furniture.has(type) && !mounted || type === 'door' || floorSet))) {
     // Keep a crop's visible anchor when an explicit camera has a different floor.
     const delta = size[1] / 2 - position[1];
     if (auto && pose && ['head', 'chest', 'waist', 'knees'].includes(extent.crop)) {
@@ -183,7 +191,7 @@ function layout(points, aspect, auto) {
     if (layer === 'near' && (mids.length || !p.pose)) d = Math.min(d, reference * .78);
     if (layer === 'far' && (mids.length || !p.pose)) d = clamp(d, reference * 1.25 + .32, rear + 5);
     if (layer === 'back' && !p.pose) d = clamp(d, rear + 1.2, rear + 6);
-    if (layer === 'back' && ['shelf', 'cabinet', 'set'].includes(type)) d = rear + 1.6;
+    if (layer === 'back' && ['shelf', 'bookcase', 'fridge', 'cabinet', 'set'].includes(type)) d = rear + 1.6;
     if (!p.pose && layer === 'mid') d = clamp(d, reference * .78, Math.max(2, reference * 1.2));
     if (architecture.has(type) && (layer || people.length) && layer !== 'near') {
       d = boundary + (type === 'wall' ? .18 : 0);
@@ -198,15 +206,16 @@ function layout(points, aspect, auto) {
       if (floorDepth > d * .64 && floorDepth < d * 1.5 && (layer !== 'near' || floorDepth < reference)) d = floorDepth;
     }
     place(p, aspect, d, auto);
+    if (auto) centerPortrait(p, aspect);
   }
   for (const p of points) {
     const support = points.find(q => q.item.id === p.item.on);
     if (!support) continue;
-    if (p.pose === 'sit' && ['chair', 'bed', 'sofa'].includes(support.item.type)) {
+    if (p.pose === 'sit' && ['chair', 'stool', 'bed', 'sofa'].includes(support.item.type)) {
       // The chair back is behind the torso, even when its visible box is tiny.
-      const inset = thickness[support.item.type] / 2 - .1;
+      const inset = support.item.type === 'stool' ? 0 : thickness[support.item.type] / 2 - .1;
       place(support, aspect, p.depth + inset, auto);
-      support.size[2] = thickness[support.item.type];
+      support.size[2] = thickness[support.item.type] ?? support.size[0];
       // The visible sliver beside a seated person is not the whole chair.
       support.size[0] = Math.max(support.size[0], .52);
       if (support.item.type === 'chair') {
@@ -218,6 +227,7 @@ function layout(points, aspect, auto) {
       support.size[1] = types[support.item.type][2];
       support.position[1] = support.size[1] / 2;
     } else if (!p.pose) {
+      if (support.item.type === 'actor') support.holding = true;
       place(p, aspect, Math.max(.25, support.depth - (support.pose ? .27 : .03)), auto, support);
     }
   }
@@ -246,11 +256,21 @@ export function fit(candidate, aspect, catalog = new Map()) {
     associate(rows, catalog);
     const frames = rows.map(({ frame, items }) => items.map(item => estimate(frame, item, aspect)));
     const auto = rows[0].frame.auto;
-    const dy = auto && elevation(frames.flat(), aspect);
-    if (dy) offsets.set(shot, dy);
+    if (auto) {
+      // Flow uses a five metre reference plane. At portrait distances the same
+      // pixel motion requires a much smaller displacement in world space.
+      const points = frames.flat();
+      const depths = points.filter(p => p.pose && p.item.layer !== 'back' && p.item.layer !== 'far')
+        .map(p => p.depth);
+      const ratio = depths.length ? clamp(median(depths) / 5, .08, 2) : 1;
+      const shift = { dy: 0, origin: shot.camera[0].position, ratio };
+      const scaled = points.map(p => ({ ...p, camera: shiftCamera(p.camera, shift) }));
+      shift.dy = elevation(scaled, aspect);
+      if (ratio !== 1 || shift.dy) offsets.set(shot, shift);
+    }
     for (const points of frames) {
       for (const p of points) {
-        if (dy) p.camera = shiftCamera(p.camera, dy);
+        if (offsets.has(shot)) p.camera = shiftCamera(p.camera, offsets.get(shot));
         const key = p.frame.index + '/' + p.item.id;
         if (!tracks.has(key)) tracks.set(key, []);
         tracks.get(key).push(p);
@@ -297,7 +317,7 @@ export function fit(candidate, aspect, catalog = new Map()) {
 // observed geometry, and separate from measured tracks and reference images.
 export function backdrop(shot, objects, aspect, id, start) {
   if (objects.some(o => ['wall', 'tree', 'vehicle'].includes(o.role)) ||
-      !objects.some(o => ['sofa', 'shelf', 'cabinet', 'bed'].includes(o.role))) return;
+      !objects.some(o => ['sofa', 'shelf', 'bookcase', 'fridge', 'cabinet', 'bed'].includes(o.role))) return;
   const camera = cameraAt(shot.camera, (shot.start + shot.end) / 2);
   const depth = Math.max(4, ...objects.map(o => depthOf(camera, o.position) + o.size[2] / 2 + .15));
   const scale = depth * span(camera);

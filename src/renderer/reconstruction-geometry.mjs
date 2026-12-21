@@ -109,7 +109,7 @@ const postures = {
   lie: { lean:0, legs:[[.47,.015,.87,0]], arms:[[.075,-.035,-.17,.05]] }
 }
 
-function person({ part, parts, link }, pose) {
+function person({ part, parts, link }, pose, holding) {
   const { lean, legs, arms } = postures[pose]
   // Keep the head level as the torso leans forward.
   const sy = Math.cos(lean), sz = Math.sin(lean)
@@ -132,8 +132,8 @@ function person({ part, parts, link }, pose) {
     part('ball', s*.033,h+.002,z+.099, .026,.012,.01, .095, 0,s*.41)
     part('ball', s*.034,h+.023,z+.096, .043,.009,.012, .18, 0,s*.43,-s*.09)
 
-    const [ey,ez,wy,wz] = arms[i] ?? arms[0]
-    const shoulder = [s*.206,.38*sy,.38*sz], elbow = [s*.246,ey,ez], wrist = [s*.257,wy,wz]
+    const [ey,ez,wy,wz] = holding ? [.105,.09,.26,.275] : arms[i] ?? arms[0]
+    const shoulder = [s*.206,.38*sy,.38*sz], elbow = [s*.246,ey,ez], wrist = [s*(holding ? .124 : .257),wy,wz]
     part('ball', ...shoulder, .14,.149,.151, .81)
     link(elbow, shoulder, .126,.134, .8)
     part('ball', ...elbow, .094,.096,.099, .7)
@@ -216,6 +216,29 @@ function feet(part, x, z, h, width, shade = .56) {
 }
 
 const fixtures = {
+  stool({ part }) {
+    part('tube', 0,.92,0, 1,.16,1)
+    part('tube', 0,.46,0, .13,.84,.13, .61)
+    part('tube', 0,.05,0, .89,.1,.89, .52)
+    part('tube', 0,.3,0, .56,.045,.56, .78)
+  },
+  fridge({ part }) {
+    part('soft', 0,.5,-.066, .995,1,.868, .68)
+    for (const [y,h] of [[.34,.65],[.836,.319]]) {
+      part('soft', 0,y,.386, 1,h,.134, 1.06)
+      part('soft', -.393,y,.464, .051,h*.59,.071, .48)
+    }
+  },
+  bookcase(model) {
+    fixtures.shelf(model)
+    for (let row=0; row<4; row++) {
+      for (let i=0; i<9; i++) {
+        const h = .13 + ((3*row+i*7)%9)*.008
+        const x = -.4 + i*.089 + (i>4 ? .055 : 0)
+        model.part('box', x,.036+row*.241+h/2,.036, .08,h,.7, .44 + ((i*3+row)%5)*.128)
+      }
+    }
+  },
   chair({ part }) {
     feet(part, .425,.412,.38,.094)
     part('box', 0,.364,0, 1,.064,1, .74)
@@ -330,6 +353,12 @@ const fixtures = {
 }
 
 const props = {
+  bowl({ part }) {
+    part('tube', 0,.1,0, .52,.2,.52, .7)
+    part('limb', 0,.51,0, .94,.77,.94)
+    part('tube', 0,.934,0, 1,.132,1, 1.1)
+    part('tube', 0,.998,0, .92,.014,.92, .55)
+  },
   vehicle({ part }) {
     part('soft', 0,.418,0, 1,.475,.945, .85)
     part('soft', -.045,.715,0, .568,.531,.842, .26)
@@ -414,7 +443,8 @@ function templateKey(object) {
   if (object.source !== 'vision' || typeof object.role !== 'string') return null
   const role = object.role === 'person' ? 'actor' : object.role
   const pose = editablePose(object)
-  if (pose) return role + '/' + pose
+  if (pose) return role + '/' + pose +
+    (role === 'actor' && object.holding === true && ['sit','stand'].includes(pose) ? '/hold' : '')
   return Object.hasOwn(models, role) ? role : null
 }
 
@@ -424,8 +454,8 @@ export function visionParts(object, geometries) {
   const key = templateKey(object)
   if (!key) return null
   const model = builder()
-  const [role, pose] = key.split('/')
-  if (role === 'actor') person(model, pose)
+  const [role, pose, gesture] = key.split('/')
+  if (role === 'actor') person(model, pose, gesture === 'hold')
   else if (role === 'cat' || role === 'dog') pet(model, role, pose)
   else models[role](model)
   return fit(model.parts, geometries)

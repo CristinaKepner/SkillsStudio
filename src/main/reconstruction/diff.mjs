@@ -4,6 +4,7 @@ import { stat, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { BoxGeometry, CylinderGeometry, SphereGeometry, Matrix4, Quaternion, Vector3 } from 'three';
 import { objectAt } from '../../renderer/reconstruction-model.mjs';
+import { createPartLibrary, unitGeometries } from '../../renderer/reconstruction-geometry.mjs';
 import { cameraAt, lift, round } from './geometry.mjs';
 import { validateProgram } from './validate.mjs';
 
@@ -12,6 +13,8 @@ const box = new BoxGeometry();
 const sphere = new SphereGeometry(.5, 16, 10);
 const cylinder = new CylinderGeometry(.5, .5, 1, 20);
 const shapes = { box, plane: box, sphere, cylinder };
+const templates = unitGeometries();
+const partsFor = createPartLibrary(templates);
 // Normalized standing proxy in the object's coordinate system.
 const person = [
   [sphere, [0,.427,0], [.42,.146,.76]],
@@ -80,10 +83,12 @@ function raster(objects, camera, w, h) {
   }
   for (const [i, obj] of objects.entries()) {
     const world = new Matrix4().compose(vec(obj.position), new Quaternion(...obj.rotation), vec(obj.size));
-    const parts = obj.kind === 'person' ? person : [[shapes[obj.kind]]];
+    const parts = partsFor(obj)?.map(p => [templates[p.type], null, null, p.matrix])
+      ?? (obj.kind === 'person' ? person : [[shapes[obj.kind]]]);
     const base = obj.kind === 'person' ? [255,229,194] : obj.kind === 'plane' ? [119,141,161] : [221,230,240];
-    for (const [mesh, center, size] of parts) {
-      const matrix = center ? world.clone().multiply(new Matrix4().compose(vec(center), new Quaternion(), vec(size))) : world;
+    for (const [mesh, center, size, transform] of parts) {
+      const local = transform ?? (center && new Matrix4().compose(vec(center), new Quaternion(), vec(size)));
+      const matrix = local ? world.clone().multiply(local) : world;
       const attr = mesh.attributes.position;
       const points = Array.from({ length: attr.count }, (_, j) =>
         view(new Vector3().fromBufferAttribute(attr, j).applyMatrix4(matrix)));
@@ -233,7 +238,7 @@ export async function render_and_diff(program, { file, ffmpeg, t, output }) {
   const scene = program.scenes.find(s => s.shots.some(contains));
   const shot = scene.shots.find(contains);
   const camera = cameraAt(shot.camera,t);
-  const objects = scene.objects.map(o => ({ kind: o.kind, ...objectAt(o,t) })).filter(o => o.visible);
+  const objects = scene.objects.map(o => ({ ...o, ...objectAt(o,t) })).filter(o => o.visible);
   const scale = 640 / Math.max(program.width, program.height);
   const w = Math.max(1,Math.round(program.width*scale)), h = Math.max(1,Math.round(program.height*scale));
   // Seek to the nominal frame containing t, including the final frame.

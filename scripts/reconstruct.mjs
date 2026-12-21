@@ -96,7 +96,8 @@ async function main() {
         authorize: () => values.vision,
       });
       const { status, added, reason, httpStatus } = program.provenance.visionStatus;
-      const detail = status === 'enhanced' ? provider + ', ' + added + ' new objects'
+      const { enhancedShots, shots } = program.provenance.visionStatus;
+      const detail = status === 'enhanced' ? provider + ', ' + added + ' new objects, ' + enhancedShots + '/' + shots + ' shots'
         : reason === 'config' ? 'Check SKILLSLAB_VISION_KEY, --vision-provider, --vision-base-url and --vision-model'
         : visionReason(reason, true, httpStatus);
       console.error('vision: ' + status + ' · ' + detail);

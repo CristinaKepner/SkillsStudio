@@ -10,6 +10,8 @@ export const types = {
   wall: ['墙', 'box', 3, true], door: ['门', 'box', 2.1, true], window: ['窗', 'box', 1.4, true],
   column: ['柱', 'cylinder', 3, true], tree: ['树', 'cylinder', 4, true], set: ['布景', 'box', 2, true],
   shelf: ['置物架', 'box', 1.9, true], cabinet: ['柜子', 'box', 1.2, true],
+  bookcase: ['书柜', 'box', 1.9, true], fridge: ['冰箱', 'box', 1.8, true],
+  bowl: ['碗', 'cylinder', .09], stool: ['凳子', 'cylinder', .58, true],
   monitor: ['显示器', 'box', .48, true], lamp: ['灯', 'cylinder', .6, true],
   rug: ['地毯', 'box', .025, true], stairs: ['楼梯', 'box', 1.6, true], plant: ['绿植', 'cylinder', .85, true],
 };
@@ -23,6 +25,7 @@ One row per target f (use target number exactly), no references. [] if empty. Fi
 MAIN in each shot: survey left to right, foreground to background. Include each visible performer (also partially hidden or cropped), their handheld objects, separate furniture, fixtures, openings, vegetation and architectural features. Up to 18 distinct meaningful items, often 8-15 in a detailed room. Choose specific types. Group small clutter. No duplicate parts, shadows, reflections, people on screens, floor or imaginary items. Never put a solid wall over an opening; use separate visible sections.
 Outdoors include visible dogs, cats, vehicles, benches (chair), paths of steps, trees and separated architecture. For dog/cat report action (stand/walk/run/sit/lie/crouch) and facing like an actor.
 TRACK frames: up to 8, prioritize the same actors, held or moving objects and newly visible things. Omit unchanged scenery, which persists automatically.
+Use bookcase only if books are visible, shelf for open shelving, cabinet for closed doors. Distinguish overhead cabinets from the counter below. Include small dishes people handle and mark their support with on.
 Type: ${Object.keys(types).join(', ')}. Keep integer id 1..9999 and type across images, including cuts when visually supported. Use references and known IDs. New objects get unused IDs. Follow clothing, shape and motion even when they cross.
 box_2d is TIGHT VISIBLE [ymin,xmin,ymax,xmax] as INTEGERS in 0..1000 from top left. Use this format for ALL boxes. c is confidence 0..1. layer: near (occluding foreground), mid (main action), far (behind it), back (room boundary). Respect overlaps and perspective. For held props set on to holder id, for seated people to seat id, for supported items to surface id.
 Actors: action ${actions.join('/')}, prioritize posture. crop describes visible extent ${crops.join('/')} (head ONLY if just the face/head is visible; if shoulders or torso are present use chest or waist even when clipped on the sides, waist for upper body, knees for head through knees, legs for lower half only). Account for occlusion by furniture and frame edges. Skip isolated hands. facing ${facing.join('/')} relative to image, front looks at camera. Omit irrelevant fields. For unchanged id, type may be omitted on subsequent TRACK frames. On correction recheck flagged items against images and return the COMPLETE batch, preserving sound observations.`;

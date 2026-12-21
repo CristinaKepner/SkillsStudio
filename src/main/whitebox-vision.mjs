@@ -148,6 +148,7 @@ function makeObject(points, frames, sceneStart, id) {
   if (previous) key(shot.end, previous, false);
   return {
     id, name: label + ' ' + item.id, kind, position, size, rotation, ...(pose && { pose }), keys, source: 'vision', trackId: item.id, role: item.type,
+    ...(points.some(p => p.holding) && { holding: true }),
     color: kind === 'person' ? palette[(item.id - 1) % palette.length] : types[item.type][3] ? '#cccccc' : '#b0cadd',
     observations: points.map(({ frame, item: { id, type, ...fields }, error }) =>
       ({ t: frame.t, ...fields, projectionError: error })),
@@ -205,6 +206,7 @@ async function solve(frames, references, catalog, aspect, opts, trace) {
   const attempts = [];
   for (let pass = 0; pass < 2; pass++) {
     opts.onProgress?.({ stage: pass ? 'vision-repair' : 'vision-track',
+      batch: trace.batches.length + 1, batches: trace.totalBatches,
       progress: .3 + .65 * (trace.batches.length + pass / 2) / trace.totalBatches });
     opts.signal?.throwIfAborted();
     const content = prompt(frames, references, catalog, correction);
@@ -254,7 +256,7 @@ export async function refineWhitebox(program, { file, ffmpeg, client, model, sig
     totalBatches: Math.ceil((frames.at(-1).index + 1) / batchSize),
     assumptions: [
       'Sampled observations and cross-cut identities are model estimates. Confidence is self-reported.',
-      'Depth uses assumed sizes, visible body segments, supports and relative layers. Only inferred cameras may shift vertically.',
+      'Depth uses assumed sizes, visible body segments, supports and relative layers. Only estimated cameras may change elevation and translation scale.',
       'Projection error compares inferred centres and apparent heights, in image heights. It is not ground truth.',
     ],
   };
@@ -274,7 +276,7 @@ export async function refineWhitebox(program, { file, ffmpeg, client, model, sig
       if (!error.message.startsWith('Invalid vision observations')) break;
       continue;
     }
-    for (const [shot, dy] of result.offsets) shot.camera = shot.camera.map(k => shiftCamera(k, dy));
+    for (const [shot, shift] of result.offsets) shot.camera = shot.camera.map(k => shiftCamera(k, shift));
     catalog = result.known;
     references = selectReferences([...result.observations].reverse().concat(references));
     for (const points of result.tracks.values()) {
@@ -298,6 +300,7 @@ export async function refineWhitebox(program, { file, ffmpeg, client, model, sig
     if (wall) { objects.push(wall); ids.add(id); }
   }
   for (const scene of out.scenes) mergeTracks(scene, additions, out.provenance?.trace);
+  trace.enhancedShots = additions.size;
   out.provenance = { ...out.provenance, vision: trace };
   out.provenance.validation = validateProgram(out);
   if (!out.provenance.validation.ok) throw new Error('Invalid refined whitebox');
