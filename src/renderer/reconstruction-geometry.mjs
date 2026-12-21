@@ -1,4 +1,5 @@
 import * as THREE from '../../node_modules/three/build/three.module.js'
+import { editablePose } from './reconstruction-model.mjs'
 
 const sides = [-1, 1]
 const up = new THREE.Vector3(0, 1, 0)
@@ -412,10 +413,8 @@ const models = { ...fixtures, ...props }
 function templateKey(object) {
   if (object.source !== 'vision' || typeof object.role !== 'string') return null
   const role = object.role === 'person' ? 'actor' : object.role
-  if (role === 'actor' || role === 'dog' || role === 'cat') {
-    const pose = typeof object.pose === 'string' && Object.hasOwn(postures, object.pose) ? object.pose : 'stand'
-    return role + '/' + pose
-  }
+  const pose = editablePose(object)
+  if (pose) return role + '/' + pose
   return Object.hasOwn(models, role) ? role : null
 }
 

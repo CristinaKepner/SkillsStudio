@@ -1,5 +1,5 @@
 import * as THREE from '../../node_modules/three/build/three.module.js'
-import { cameraAt, objectAt, cutsOf, cutAt, replaceTrack, transferMove, setKey, vec, clamp, animateObject, visibleAt, frameTime } from './reconstruction-model.mjs'
+import { cameraAt, objectAt, cutsOf, cutAt, replaceTrack, transferMove, setKey, vec, clamp, animateObject, visibleAt, frameTime, editablePose, changePose } from './reconstruction-model.mjs'
 import { makeStage } from './reconstruction-stage.mjs'
 import { renderVideo } from './reconstruction-video.mjs'
 import { whiteboxAssets } from '../whitebox-assets.mjs'
@@ -89,6 +89,16 @@ function markup(t) {
           ${button('capture','camera',t('用当前视角设机位','Use director view'))}
         </div>
         <div data-el="objectTools">
+          <label data-el="poseField" hidden>${t('姿势 · 整条轨迹','Pose · full track')}
+            <select data-el="pose">
+              <option value="stand">${t('站立','Stand')}</option>
+              <option value="sit">${t('坐下','Sit')}</option>
+              <option value="walk">${t('行走','Walk')}</option>
+              <option value="run">${t('奔跑','Run')}</option>
+              <option value="crouch">${t('蹲伏','Crouch')}</option>
+              <option value="lie">${t('躺卧','Lie down')}</option>
+            </select>
+          </label>
           ${triple('size', t('尺寸 · 米','Size · m'))}
           ${triple('rotation', t('旋转 · 度','Rotation · °'))}
           <label>${t('颜色','Color')}<input type="color" data-el="color"></label>
@@ -303,6 +313,9 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
     el.lensField.hidden = !!c.orthoHeight
     el.heightField.hidden = !c.orthoHeight
     el.objectTools.hidden = isCam
+    const pose = editablePose(object())
+    el.poseField.hidden = !pose
+    if (pose && el.pose.value !== pose) el.pose.value = pose
     const p = isCam ? c : objectAt(object(), time)
     if (!isCam) {
       p.rotation = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().fromArray(p.rotation),'YXZ')
@@ -575,6 +588,11 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
     input.onkeydown = event => { if (event.key === 'Enter') input.blur() }
   }
   el.color.onchange = () => change(replaceTrack(program,cut().s,'objects',selected,{...object(),color:el.color.value}))
+  el.pose.onfocus = () => { pause(); introStart = null }
+  el.pose.onchange = () => {
+    const next = changePose(object(),el.pose.value)
+    if (next !== object()) change(replaceTrack(program,cut().s,'objects',selected,next))
+  }
   el.objects.onchange = () => { selected = Number(el.objects.value); seek(time) }
   act('capture').onclick = () => {
     if (introStart != null) seek(time)

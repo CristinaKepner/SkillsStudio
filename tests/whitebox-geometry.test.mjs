@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Box3, Matrix4, Mesh, Quaternion, Raycaster, Vector3 } from 'three'
 import { unitGeometries, createPartLibrary, visionParts } from '../src/renderer/reconstruction-geometry.mjs'
-import { animateObject, objectAt, visibleAt } from '../src/renderer/reconstruction-model.mjs'
+import { animateObject, objectAt, visibleAt, editablePose, changePose } from '../src/renderer/reconstruction-model.mjs'
 
 const geometries = unitGeometries()
 const partsFor = createPartLibrary(geometries)
@@ -93,4 +93,56 @@ test('a single editable track moves, scales, rotates and hides the whole templat
   const box = bounds(partsFor(changed),root)
   assert.ok(box.getCenter(new Vector3()).distanceTo(new Vector3(2,2,1)) < 1e-6)
   assert.ok(box.getSize(new Vector3()).distanceTo(new Vector3(.9,3,.75)) < 1e-6)
+})
+
+test('the inspector only edits vision actors and pets and ignores invalid choices', () => {
+  for (const item of [undefined, obj('chair'), { ...obj('actor'), source:'manual' }, { kind:'person' }]) {
+    assert.equal(editablePose(item),null)
+    assert.equal(changePose(item,'sit'),item)
+  }
+  const actor = { ...obj('actor'), position:[1,.86,2], size:[.5,1.72,.36] }
+  assert.equal(editablePose(actor),'stand')
+  for (const pose of ['stand','constructor','',null]) assert.equal(changePose(actor,pose),actor)
+  const seated = changePose(actor,'sit')
+  assert.equal(seated.pose,'sit')
+  assert.deepEqual(seated.size,[.55,1.25,.78])
+  assert.deepEqual(seated.position,[1,.625,2])
+  assert.equal(seated.keys,undefined)
+})
+
+test('a pose edit preserves ground, scale, visibility and timing on every key without mutating undo state', () => {
+  const tilt = new Quaternion().setFromAxisAngle(new Vector3(1,0,0),.53).toArray()
+  const bottom = row => {
+    const matrix = new Matrix4().compose(new Vector3(...row.position),new Quaternion(...row.rotation),new Vector3(...row.size))
+    return new Box3(new Vector3(-.5,-.5,-.5),new Vector3(.5,.5,.5)).applyMatrix4(matrix).min.y
+  }
+  for (const role of ['actor','cat','dog']) {
+    const base = { ...obj(role,'stand'), position:[3,1,2], size:[.7,1.8,.4], rotation:[0,1,0,0], keys:[
+      {t:0, position:[1,2,3], visible:false},
+      {t:1, position:[1,3,4], size:[1,2,.8], visible:true},
+      {t:2, position:[3,4,7], rotation:tilt, size:[.5,.6,1]}
+    ] }
+    const original = structuredClone(base)
+    for (const pose of poses) {
+      const edited = changePose(base,pose)
+      assert.equal(editablePose(edited),pose)
+      assert.equal(edited.keys[0].size,undefined)
+      assert.equal(edited.keys[0].visible,false)
+      const restored = changePose(edited,'stand')
+      for (const [i,k] of base.keys.entries()) {
+        assert.equal(edited.keys[i].t,k.t)
+        const a = objectAt(base,k.t), b = objectAt(edited,k.t), c = objectAt(restored,k.t)
+        assert.deepEqual(b.rotation,a.rotation)
+        assert.ok(Math.abs(bottom(a)-bottom(b)) < 1e-8)
+        assert.equal(b.visible,a.visible)
+        assert.ok(new Vector3(...a.size).distanceTo(new Vector3(...c.size)) < 1e-8)
+        assert.ok(new Vector3(...a.position).distanceTo(new Vector3(...c.position)) < 1e-8)
+      }
+    }
+    assert.deepEqual(base,original)
+    if (role !== 'actor') {
+      assert.equal(changePose(base,'sit').keys[1].size[2],.8*.75)
+      assert.equal(changePose(base,'lie').keys[1].size[1],2*.6)
+    }
+  }
 })

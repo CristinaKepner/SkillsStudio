@@ -104,6 +104,41 @@ export function animateObject(obj, start, time, pose) {
   return { ...obj, keys:setKey(keys,{ ...pose,t:time }) }
 }
 
+// Full local extents used by the vision fit. Only ratios are applied, so
+// custom proportions and independently scaled keyframes survive pose edits.
+const actorSize = {
+  stand:[.5,1.72,.36], sit:[.55,1.25,.78], walk:[.52,1.72,.65],
+  run:[.55,1.6,1.02], crouch:[.58,1.05,.8], lie:[.58,.38,1.75]
+}
+const validPose = pose => typeof pose === 'string' && Object.hasOwn(actorSize,pose)
+export function editablePose(obj) {
+  if (obj?.source !== 'vision' || !['actor','person','dog','cat'].includes(obj.role)) return null
+  return validPose(obj.pose) ? obj.pose : 'stand'
+}
+
+export function changePose(obj, pose) {
+  const current = editablePose(obj)
+  if (!current || !validPose(pose) || current === pose) return obj
+  const animal = obj.role === 'cat' || obj.role === 'dog'
+  const dimensions = p => animal
+    ? [1, p === 'lie' ? .6 : p === 'crouch' ? .75 : 1, p === 'sit' ? .75 : 1]
+    : actorSize[p]
+  const from = dimensions(current)
+  const ratio = dimensions(pose).map((v,i) => v / from[i])
+  function resize(frame) {
+    const before = frame.size ?? obj.size
+    const size = before.map((v,i) => v * ratio[i])
+    // Project all three half-extents onto world Y to support tilted tracks.
+    const rotation = new THREE.Quaternion().fromArray(frame.rotation ?? obj.rotation ?? identity)
+    const axis = vec(vertical).applyQuaternion(rotation.invert()).toArray()
+    const dy = axis.reduce((sum,v,i) => sum + Math.abs(v)*(size[i]-before[i])/2, 0)
+    const position = frame.position.slice()
+    position[1] += dy
+    return { ...frame, position, ...(frame.size && { size }) }
+  }
+  return { ...resize(obj), pose, ...(obj.keys && { keys:obj.keys.map(resize) }) }
+}
+
 // Reuse every untouched scene, object and shot, including their animation arrays.
 export function replaceTrack(program, s, field, index, value) {
   const scenes = program.scenes.slice()
