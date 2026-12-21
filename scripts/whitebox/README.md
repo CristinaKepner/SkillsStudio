@@ -35,3 +35,16 @@ blender -b --factory-startup --disable-autoexec -t 1 --python-exit-code 1 \
 ```
 
 The projection check needs a clip with an active master camera and at least one unshifted perspective shot. It checks cut frames and compares projected points against Blender's camera coordinates.
+
+## Open a Studio v1 program in Blender
+
+Run in a fresh background process. The destination must be a new `.blend` file. The optional second command reopens it and checks the camera gates, timeline cuts, visibility and mesh transforms against the JSON.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
+  -P scripts/whitebox/import_program.py -- program.json studio.blend
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
+  -P scripts/whitebox/check_import.py -- program.json studio.blend
+```
+
+The importer creates one collection per scene, one camera per shot with a bound timeline marker, and individually editable meshes. Time zero maps to frame 1. Transform and lens keys use linear interpolation on the nearest frame. People are simple unrigged mannequins. Projection type must remain fixed within each shot. Both Studio optical targets and raw bake `axis` / `originalPosition` are supported, with `gateOffset` measured in gate heights. The JSON is read only as data. Tested in Blender 5.2.2 using APIs shared with Blender 4.x.
