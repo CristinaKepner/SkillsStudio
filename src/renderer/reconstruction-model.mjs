@@ -1,0 +1,110 @@
+import * as THREE from '../../node_modules/three/build/three.module.js'
+
+export const clamp = THREE.MathUtils.clamp
+export const vec = a => new THREE.Vector3().fromArray(a)
+const identity = [0, 0, 0, 1]
+const vertical = [0, 1, 0]
+const lerp = (a, b, u) => a.map((v, i) => THREE.MathUtils.lerp(v, b[i], u))
+
+// Last timestamp <= t. Used for both half-open cuts and keyframe segments.
+function floorIndex(rows, key, t) {
+  let lo = 0, hi = rows.length
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1
+    if (rows[mid][key] <= t) lo = mid + 1
+    else hi = mid
+  }
+  return lo - 1
+}
+
+export function cutsOf(program) {
+  return (program?.scenes ?? []).flatMap((scene, s) =>
+    (scene.shots ?? []).flatMap((shot, k) => shot.end > shot.start && shot.camera?.length
+      ? [{ s, k, start: shot.start, end: shot.end }] : []))
+}
+export const cutAt = (cuts, t) => Math.max(0, floorIndex(cuts, 'start', t))
+function segment(rows, t) {
+  const i = Math.max(0, floorIndex(rows, 't', t))
+  const a = rows[i], b = rows[i + 1] || a
+  return [a, b, b === a ? 0 : clamp((t - a.t) / (b.t - a.t), 0, 1)]
+}
+
+export function cameraAt(shot, t) {
+  const [a, b, u] = segment(shot.camera, clamp(t, shot.start, shot.end))
+  const up = vec(lerp(a.up ?? vertical, b.up ?? vertical, u))
+  return {
+    t, position: lerp(a.position, b.position, u), target: lerp(a.target, b.target, u),
+    fov: THREE.MathUtils.lerp(a.fov, b.fov, u),
+    up: up.lengthSq() > 1e-9 ? up.normalize().toArray() : vertical.slice()
+  }
+}
+
+export function objectAt(obj, t) {
+  if (!obj.keys?.length) return { position: obj.position, rotation: obj.rotation ?? identity, size: obj.size, visible: true }
+  const [a, b, u] = segment(obj.keys, t)
+  const qa = a.rotation ?? obj.rotation ?? identity
+  const qb = b.rotation ?? obj.rotation ?? identity
+  const rotation = qa === qb ? qa : new THREE.Quaternion().fromArray(qa)
+    .slerp(new THREE.Quaternion().fromArray(qb), u).normalize().toArray()
+  return {
+    position: lerp(a.position, b.position, u), rotation,
+    size: lerp(a.size ?? obj.size, b.size ?? obj.size, u),
+    visible: a.visible !== false
+  }
+}
+
+export function visibleAt(obj, t) {
+  const keys = obj.keys
+  return !keys?.length || keys[Math.max(0, floorIndex(keys, 't', t))].visible !== false
+}
+
+export function frameTime(t) {
+  return Math.round(t * 1e7) / 1e7
+}
+
+export function setKey(rows, key) {
+  const index = floorIndex(rows, 't', key.t + 1e-6)
+  const copy = rows.slice()
+  if (index >= 0 && Math.abs(rows[index].t - key.t) <= 1e-6) {
+    copy[index] = { ...rows[index], ...key, t: rows[index].t }
+  } else copy.splice(index + 1, 0, key)
+  return copy
+}
+
+// Move the source dolly, aim and roll into the destination's opening camera frame.
+// Preserve opening composition, scaling travel by the new focus distance.
+export function transferMove(src, dest) {
+  const a = cameraAt(src, src.start), b = cameraAt(dest, dest.start)
+  const frame = c => new THREE.Quaternion().setFromRotationMatrix(
+    new THREE.Matrix4().lookAt(vec(c.position), vec(c.target), vec(c.up)))
+  const rotation = frame(b).multiply(frame(a).invert())
+  const distance = c => Math.max(0.01, vec(c.position).distanceTo(vec(c.target)))
+  const factor = distance(b) / distance(a)
+  const point = (key, field) => vec(key[field]).sub(vec(a[field]))
+    .multiplyScalar(factor).applyQuaternion(rotation).add(vec(b[field])).toArray()
+  const times = [src.start, ...src.camera.filter(c => c.t > src.start && c.t < src.end).map(c => c.t), src.end]
+  return times.map(t => {
+    const c = cameraAt(src, t)
+    return {
+      t: t === src.end ? dest.end : dest.start + (t - src.start) / (src.end - src.start) * (dest.end - dest.start),
+      position: point(c, 'position'), target: point(c, 'target'),
+      up: vec(c.up).applyQuaternion(rotation).normalize().toArray(),
+      fov: clamp(b.fov + c.fov - a.fov, 1, 175)
+    }
+  })
+}
+
+export function animateObject(obj, start, time, pose) {
+  const keys = obj.keys?.length ? obj.keys : [{ t:start, ...objectAt(obj,start) }]
+  return { ...obj, keys:setKey(keys,{ ...pose,t:time }) }
+}
+
+// Reuse every untouched scene, object and shot, including their animation arrays.
+export function replaceTrack(program, s, field, index, value) {
+  const scenes = program.scenes.slice()
+  const scene = scenes[s]
+  const rows = scene[field]?.slice() ?? []
+  rows[index] = value
+  scenes[s] = { ...scene, [field]: rows }
+  return { ...program, scenes }
+}
