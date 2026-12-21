@@ -1,0 +1,189 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { makeClient } from '../src/main/llm.mjs';
+import { findTools } from '../src/main/media/tools.mjs';
+import { validateProgram } from '../src/main/reconstruction/validate.mjs';
+import { traceScope } from '../src/main/trace.mjs';
+import { refineWhitebox } from '../src/main/whitebox-vision.mjs';
+
+const ffmpeg = findTools().ffmpeg;
+const model = 'mock-model';
+const camera = t => ({ t, position: [0, 1, 5], target: [0, 1, 0], fov: 90 });
+function draft(n = 1, length = 1) {
+  const shots = Array.from({ length: n }, (_, i) => ({
+    id: 'shot-' + i, name: 'cut', start: i * length, end: (i + 1) * length, camera: [camera(i * length)],
+  }));
+  return {
+    version: 1, title: 'private-title', width: 160, height: 120, duration: n * length, fps: 12,
+    scenes: [{ id: 'scene', name: 'set', shots, objects: [
+      { id: 'vision-1-1', name: 'keep', kind: 'plane', position: [0, 0, 0], size: [10, .1, 12] },
+    ] }], provenance: { mode: 'video' },
+  };
+}
+
+const actor = x => ({ id: 1, type: 'actor', box: [x - .1, .25, x + .1, .75], action: 'walk', confidence: .8 });
+const reply = (start, count, items) => JSON.stringify({
+  frames: Array.from({ length: count }, (_, i) => ({ f: start + i, items: items(i) })),
+});
+const mock = complete => ({ messages: { create: async (params, opts) => ({
+  content: [{ type: 'text', text: await complete(params.messages[0].content, opts) }],
+}) } });
+
+test('vision requires an explicit client, a local file and a short valid timeline', async () => {
+  const client = mock(() => assert.fail('unexpected request'));
+  await assert.rejects(refineWhitebox(draft(), { model }), /Configure/);
+  await assert.rejects(refineWhitebox(draft(), { client, model, file: 'relative' }), /local video/);
+  await assert.rejects(refineWhitebox(draft(13), { client, model }), /12 shots/);
+  await assert.rejects(refineWhitebox(draft(1, 121), { client, model }), /120 seconds/);
+  await assert.rejects(refineWhitebox(draft(), { client, model, signal: AbortSignal.abort() }), { name: 'AbortError' });
+});
+
+test('opt-in reconstruction with generated footage and offline model stubs', { skip: !ffmpeg }, async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'vision-test-'));
+  t.after(() => rm(dir, { force: true, recursive: true }));
+  const file = join(dir, 'private-clip.mp4');
+  execFileSync(ffmpeg, ['-nostdin', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=160x120:r=12:d=12',
+    '-threads', '1', '-c:v', 'mpeg4', file]);
+  const opts = { ffmpeg, model, file };
+
+  await t.test('uses the configured adapter, camera interpolation and absolute keys without disclosing text', async () => {
+    const p = draft(2);
+    p.scenes[0].shots[0].camera.push({ ...camera(1), position: [1, 1, 5], target: [1, 1, 0] });
+    const before = structuredClone(p);
+    const requests = [], traces = [], progress = [];
+    const client = makeClient({ provider: 'openai', fetchImpl: async (_, { body }) => {
+      requests.push(body);
+      const content = reply(1, 6, i => i === 1 ? [] : [
+        { ...actor(.5), raw: 'discard-me' }, { id: 2, type: 'ball', confidence: .6, box: [.2, .4, .3, .5] },
+      ]);
+      return Response.json({ choices: [{ message: { content } }] });
+    } });
+    const out = await traceScope.run(e => traces.push(e), () =>
+      refineWhitebox(p, { ...opts, client, onProgress: e => progress.push(e.progress) }));
+    assert.deepEqual(p, before);
+    assert.deepEqual(out.scenes[0].shots, before.scenes[0].shots);
+    assert.ok(validateProgram(out).ok);
+    assert.equal(out.provenance.mode, 'video');
+    assert.equal(requests.length, 1);
+    assert.doesNotMatch(requests[0], /private-clip|private-title/);
+    const images = JSON.parse(requests[0]).messages[1].content.filter(x => x.type === 'image_url');
+    assert.equal(images.length, 6);
+    assert.ok(images.every(x => x.image_url.url.startsWith('data:image/jpeg;base64,/9j/')));
+    assert.deepEqual(traces, []);
+    assert.doesNotMatch(JSON.stringify(out), /discard-me|private-clip|base64|mock-model/);
+    assert.equal(progress.at(-1), 1);
+    const [floor, a, ball, b] = out.scenes[0].objects;
+    assert.equal(floor.name, 'keep');
+    assert.equal(ball.kind, 'sphere');
+    assert.equal(a.kind, 'person');
+    assert.equal(a.trackId, b.trackId);
+    assert.notEqual(a.id, b.id);
+    assert.equal(a.observations[0].action, 'walk');
+    assert.deepEqual(a.position, [.166667, 1, 3.28]);
+    assert.equal(a.keys.at(-1).t, 1);
+    assert.ok(a.keys.some(k => !k.visible && k.t < .5));
+    assert.equal(b.keys[0].visible, false);
+    assert.equal(b.keys[1].t, 1);
+  });
+
+  await t.test('checks static reprojection, supplies numerical feedback and prefers the corrected track', async () => {
+    const calls = [];
+    const client = mock(content => {
+      calls.push(JSON.parse(content[0].text));
+      return reply(1, 3, i => [{ ...actor(calls.length === 1 && i === 1 ? .8 : .3), type: 'door', action: 'still' }]);
+    });
+    const out = await refineWhitebox(draft(), { ...opts, client });
+    assert.equal(calls.length, 2);
+    assert.equal(calls[1].correction.issues[0].code, 'projection-error');
+    assert.ok(calls[1].correction.issues[0].fractionOfHeight > .6);
+    const batch = out.provenance.vision.batches[0];
+    assert.equal(batch.selected, 1);
+    assert.equal(batch.attempts[1].meanError, 0);
+    assert.equal(out.scenes[0].objects[1].role, 'door');
+  });
+
+  await t.test('keeps a valid first fit if correction is malformed, rejects two invalid replies', async () => {
+    let calls = 0;
+    const client = mock(() => ++calls === 1 ? reply(1, 3, i => [actor(i === 1 ? .9 : .1)])
+      : 'not JSON');
+    const out = await refineWhitebox(draft(1, .25), { ...opts, client });
+    assert.equal(calls, 2);
+    assert.equal(out.provenance.vision.batches[0].selected, 0);
+    const bad = mock(() => {
+      calls++;
+      return reply(1, 3, () => [{ ...actor(.5), type: 'not-an-allowed-type' }]);
+    });
+    await assert.rejects(refineWhitebox(draft(), { ...opts, client: bad }), /Invalid vision observations/);
+    assert.equal(calls, 4);
+  });
+
+  await t.test('falls back on failed repair, but never swallows cancellation during repair', async () => {
+    for (const cancel of [false, true]) {
+      const ac = new AbortController();
+      let calls = 0;
+      const client = mock(() => {
+        if (++calls === 1) return reply(1, 3, i => [actor(i === 1 ? .9 : .1)]);
+        if (cancel) ac.abort();
+        throw new Error('private-error');
+      });
+      const job = refineWhitebox(draft(1, .25), { ...opts, client, signal: ac.signal });
+      if (cancel) await assert.rejects(job, { name: 'AbortError' });
+      else {
+        const out = await job;
+        const batch = out.provenance.vision.batches[0];
+        assert.equal(batch.selected, 0);
+        assert.equal(batch.attempts[1].issues[0].code, 'correction-request-failed');
+        assert.doesNotMatch(JSON.stringify(out), /private-error/);
+      }
+      assert.equal(calls, 2);
+    }
+  });
+
+  await t.test('bounds all batches, reused reference images and retries across scene cuts', async () => {
+    const p = draft(12);
+    p.scenes.push({ id: 'next', name: 'next', objects: [], shots: p.scenes[0].shots.splice(4) });
+    let calls = 0, images = 0;
+    const contexts = [];
+    const client = mock(content => {
+      contexts.push(JSON.parse(content[0].text));
+      images += content.filter(b => b.type === 'image').length;
+      const batch = Math.floor(calls++ / 2);
+      return reply(batch * 12 + 1, 12, i => {
+        const item = { ...actor(.5), id: 1 + (i % 2) };
+        return calls % 2 === 1 ? [item, item] : [item];
+      });
+    });
+    const out = await refineWhitebox(p, { ...opts, client });
+    assert.equal(images, 80);
+    assert.equal(calls, 6);
+    assert.equal(out.provenance.vision.frames, 36);
+    assert.equal(out.provenance.vision.requests, calls);
+    assert.equal(out.provenance.vision.imagesSent, images);
+    assert.equal(contexts[2].known[1], 'actor');
+    assert.equal(contexts[5].correction.issues[0].code, 'invalid-or-duplicate-id');
+    assert.equal(out.scenes[1].objects[0].trackId, 1);
+    assert.ok(validateProgram(out).ok);
+  });
+
+  await t.test('handles cancellation, decode failure and provider errors without automatic HTTP retries', async () => {
+    const ac = new AbortController();
+    const client = mock((_, opts) => {
+      ac.abort();
+      opts.signal.throwIfAborted();
+    });
+    await assert.rejects(refineWhitebox(draft(), { ...opts, client, signal: ac.signal }), { name: 'AbortError' });
+    await assert.rejects(refineWhitebox(draft(), { ...opts, client, ffmpeg: join(dir, 'missing') }), /extract video frame/);
+    let calls = 0;
+    const broken = makeClient({ provider: 'openai', fetchImpl: async () => {
+      calls++;
+      return new Response('private-error', { status: 503 });
+    } });
+    await assert.rejects(refineWhitebox(draft(), { ...opts, client: broken }), err =>
+      /Vision request failed/.test(err.message) && !err.message.includes('private-error'));
+    assert.equal(calls, 1);
+  });
+});
