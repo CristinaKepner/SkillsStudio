@@ -32,7 +32,7 @@ Actors: action ${actions.join('/')}, prioritize posture. crop describes visible 
 
 const aliases = new Map(Object.entries({
   puppy: 'dog', kitten: 'cat', bench: 'chair', car: 'vehicle', person: 'actor', human: 'actor', couch: 'sofa', desk: 'table', screen: 'monitor', tv: 'monitor',
-  bookshelf: 'shelf', bookcase: 'shelf', carpet: 'rug', staircase: 'stairs', potted_plant: 'plant',
+  bookshelf: 'bookcase', refrigerator: 'fridge', carpet: 'rug', staircase: 'stairs', potted_plant: 'plant',
   standing: 'stand', seated: 'sit', sitting: 'sit', crouching: 'crouch', lying: 'lie', walking: 'walk',
   running: 'run', face: 'head', bust: 'chest', upper: 'waist', upper_body: 'waist', full_body: 'full',
   foreground: 'near', background: 'far', middle: 'mid',

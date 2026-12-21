@@ -153,8 +153,17 @@ test('a supported interior can gain a rear wall while exteriors and measured wal
 });
 
 test('floor constraints on a repeated visible fixture alone do not cause a paid repair', () => {
+  const bookcase = { id: 6, type: 'bookcase', layer: 'back', box_2d: [0, 100, 280, 400] };
+  const result = run([row(1, [bookcase]), row(2, [bookcase]), row(3, [bookcase])]);
+  assert.ok(result.meanError > .12);
+  assert.deepEqual(result.issues, []);
+});
+
+test('overhead cabinets stay above the counter and match the observed image height', () => {
   const cabinet = { id: 6, type: 'cabinet', layer: 'back', box_2d: [0, 100, 280, 400] };
   const result = run([row(1, [cabinet]), row(2, [cabinet]), row(3, [cabinet])]);
-  assert.ok(result.meanError > .12);
+  const item = point(result, 6);
+  assert.ok(item.position[1] - item.size[1] / 2 > 1);
+  assert.ok(result.meanError < .01);
   assert.deepEqual(result.issues, []);
 });
