@@ -20,6 +20,7 @@
         <strong id="listName" hidden>拍摄清单</strong>
         <button id="newStory" data-glyph="compose" aria-label="新建清单" hidden></button>
         <button id="savePlan" data-glyph="save" aria-label="保存清单" hidden></button>
+        <button id="daylight" aria-label="切换昼夜"></button>
         <button id="projectMenu" data-glyph="folder" aria-label="工程菜单"></button>
         <button id="connect" data-glyph="profile" aria-label="连接 ChatGPT"></button>
       </div>
@@ -34,7 +35,7 @@
             <div id="shine"></div>
           </div>
           <div class="filmHud" hidden>
-            <div class="filmName"><span data-glyph="camera"></span>日落画室</div>
+            <div class="filmName"><span data-glyph="camera"></span><span id="studioName">日落画室</span></div>
             <div class="format" role="group" aria-label="示例展示">
               <button id="photoView" aria-pressed="true">原图</button>
               <button id="spaceView" aria-pressed="false">3D</button>
@@ -117,6 +118,7 @@
     <button id="toList" data-icon="back" aria-label="返回拍摄清单"></button>
     <h1>导演台</h1><small id="origin">示例</small>
     <button id="add" data-icon="xAdd" aria-label="导入视频"></button>
+    <button id="stageLight" aria-label="切换昼夜"></button>
     <button id="more" data-icon="more" aria-label="项目菜单" aria-haspopup="dialog" aria-controls="sheet"></button>
   </header>
   <main id="stage">

@@ -1,6 +1,6 @@
 // The demonstration and editor share the same renderer and the same editable
 // scene. The preview owns it only while there is no project on the stage.
-import { atelierProgram } from './atelier.mjs'
+import { atelierProgram, setAtelierNight } from './atelier.mjs'
 const $=id=>document.getElementById(id)
 const unit=x=>Math.min(1,Math.max(0,x))
 const smooth=x=>unit(x)**2*(3-2*unit(x))
@@ -135,7 +135,18 @@ export function livingPoster(stage,occupied,open) {
     if(drag&&drag.moved)run(false,progress>.37?1:0)
     drag=null
   })
+  const night=()=>document.documentElement.dataset.mode==='night'
+  setAtelierNight(scene,night())
+  document.addEventListener('studio-appearance',()=>{
+    setAtelierNight(scene,night())
+    if(active && visible())paint(progress)
+  })
   const original=$('studio').onclick
-  $('studio').onclick=()=>occupied()?original():open(atelierProgram())
+  $('studio').onclick=()=>{
+    if(occupied())return original()
+    const example=atelierProgram()
+    setAtelierNight(example.scenes[0],night())
+    open(example)
+  }
   sync()
 }

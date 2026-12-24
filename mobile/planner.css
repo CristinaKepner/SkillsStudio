@@ -1,6 +1,6 @@
 /* Full-height viewfinder and contact prints */
 #planner{
-  --paper:#101116;--ink:#fcfbf7;--sub:#b1b5c1;--accent:#ffa15a;
+  --paper:#0a1020;--ink:#fcfbf7;--sub:#b1b5c1;--accent:#a9c6ff;
   --edge:clamp(16px,5.2vw,28px);--space:clamp(18px,2.9dvh,30px);
   --top:env(safe-area-inset-top,0px);
   grid-row:1/-1;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;
@@ -19,7 +19,7 @@ body:has(#planner:not([hidden]) #storyList:not([hidden])) #toast{top:auto;bottom
 [data-view=brief] .brandRow{position:absolute;inset:0 0 auto;gap:5px;color:#fff;height:calc(var(--top) + 84px);padding-right:var(--edge)}
 #brand,#listName{margin-right:auto;white-space:nowrap}
 #brand{font:700 27px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-1px;display:flex;align-items:center;text-shadow:0 1px 12px #00122240}
-#studioIris{width:39px;height:39px;border-radius:50%;margin-right:6px;clip-path:circle(44%);object-fit:cover}
+#studioIris{width:39px;height:39px;border-radius:26%;margin-right:8px;box-shadow:0 2px 12px #0002;object-fit:cover}
 @media(prefers-reduced-motion:no-preference){#studioIris{animation:startLens .78s cubic-bezier(.17,.78,.18,1)}}
 [data-view=brief] .brandRow:has(#newStory:not([hidden])) #brand{font-size:clamp(16px,5vw,23px)}
 .brandRow button{width:44px;padding:0;border-radius:50%}
@@ -69,7 +69,7 @@ body:has(#planner:not([hidden]) #storyList:not([hidden])) #toast{top:auto;bottom
 #inspire{gap:5px;color:#c0c6ce;border-radius:25px;padding:0 7px}
 #inspire svg{width:18px}
 #assistantActions,#busy{margin-left:auto}
-#planner button.primary{background:linear-gradient(130deg,#ffbf75,#ff8438);color:#151518;text-shadow:none;border-radius:28px;font-size:15px;font-weight:600;padding:0 18px;gap:8px}
+#planner button.primary{background:linear-gradient(130deg,#b2efff,#9caeff);color:#151518;text-shadow:none;border-radius:28px;font-size:15px;font-weight:600;padding:0 18px;gap:8px}
 #planner #assistantActions svg{--ice:#222;--fire:#222;stroke-width:2.1;width:19px}
 #busy{gap:9px;color:var(--sub)}
 #busy:before{content:"";width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite}
@@ -191,9 +191,9 @@ body:has(#planner:not([hidden]) #storyList:not([hidden])) #toast{top:auto;bottom
 /* Full bleed viewfinder. Keep actions clear of the stage's hit area. */
 #living,#modelPlate,#modelFrame,#shine,#sunFlares{position:absolute;inset:0;pointer-events:none}
 #living{z-index:-3;overflow:hidden}
-#modelPlate{background:radial-gradient(ellipse 80% 60% at 50% 44%,#584236,#292526 46%,#0a0c12 88%);clip-path:inset(0 100% 0 0)}
+#modelPlate{background:radial-gradient(ellipse 80% 60% at 50% 44%,#384d75,#172544 46%,#090e1b 88%);clip-path:inset(0 100% 0 0)}
 #modelFrame{width:100%;height:100%}
-#shine{opacity:0;width:2px;background:#fffde5;box-shadow:0 0 20px 6px #ffdf8e,0 0 60px 14px #ffc7796e}
+#shine{opacity:0;width:2px;background:#f3ffff;box-shadow:0 0 20px 6px #bceeff,0 0 60px 14px #7b9fff6e}
 #sunFlares{inset:50% auto auto 50%;transform:translate(-50%,-50%);mix-blend-mode:screen}
 #sunFlares i{position:absolute;width:1.6%;height:.18%;opacity:.2;border-radius:80%;background:#fffada;box-shadow:0 0 5px #ffd784;transform:scale(0)}
 #feature.hasProject :is(#living,.filmHud),#feature:has(+ #dismissIdeas:not([hidden])) #living{display:none}
@@ -203,7 +203,7 @@ body:has(#planner:not([hidden]) #storyList:not([hidden])) #toast{top:auto;bottom
 .filmName svg{width:18px;height:18px}
 .format,#againView,.entry{border:1px solid #ffffff3b;background:#171b2099;-webkit-backdrop-filter:blur(23px) saturate(1.22);backdrop-filter:blur(23px) saturate(1.22);box-shadow:inset 0 1px 2px #fff1,0 4px 20px #1c0c0826}
 .format{display:flex;position:relative;border-radius:28px;isolation:isolate}
-.format:before{content:"";position:absolute;inset:4px 50% 4px 4px;border-radius:30px;background:linear-gradient(135deg,#ffc276,#ff792b);z-index:-1}
+.format:before{content:"";position:absolute;inset:4px 50% 4px 4px;border-radius:30px;background:linear-gradient(135deg,#acf4ff,#a8b4ff);z-index:-1}
 .inSpace .format:before{transform:translateX(calc(100% + 1px))}
 .format button{width:52px;font-size:13px;font-weight:650;border-radius:26px}
 .format [aria-pressed=true]{color:#1a1715}
@@ -213,13 +213,13 @@ body:has(#planner:not([hidden]) #storyList:not([hidden])) #toast{top:auto;bottom
 .entry svg{width:27px;height:27px}
 #planner .entry :is(#openIdeas,#studio){padding-top:6px;gap:8px}
 #planner #importVideo{font-weight:650;gap:6px}
-.apertureAction{width:64px;height:64px;border-radius:50%;background:radial-gradient(#15161a 58%,#3f4044 69%,#19191d 70%);color:white;box-shadow:0 0 0 1px #fff6,0 0 0 4px #0005,0 3px 18px #ff732c57;position:relative}
-.entry .apertureAction svg{width:100%;height:100%}
+.apertureAction{width:62px;height:58px;border-radius:32%;background:linear-gradient(148deg,#f2ffff 0%,#9af3ff 30%,#88b0ff 67%,#ceb5ff);color:#0c2450;box-shadow:inset 0 2px 2px #fff9,inset 0 -2px 4px #8280f573,0 6px 22px #718aff45;position:relative}
+.entry .apertureAction svg{width:63%;height:63%}
 #planner .entry button:active{background:transparent}
 #planner #importVideo:active .apertureAction{transform:scale(.91)}
 #develop{display:flex;position:relative;overflow:hidden;gap:5px;margin:18px 0 2px;border-radius:13px}
 #develop canvas{display:block;min-width:0;flex:1;aspect-ratio:1;object-fit:cover;background:#e8e9e6}
-#develop:after{content:"";position:absolute;inset:0 auto 0 0;width:1.5px;background:white;box-shadow:0 0 9px 3px #ff9a5970}
+#develop:after{content:"";position:absolute;inset:0 auto 0 0;width:1.5px;background:white;box-shadow:0 0 9px 3px #a0ebff70}
 @media(min-width:760px) and (orientation:landscape){
   #posters .shot0 img{object-position:50% 56%}
   #planner .entry,.filmHud{max-width:430px}
@@ -253,14 +253,12 @@ body:has(#planner:not([hidden]) #storyList:not([hidden])) #toast{top:auto;bottom
   #steps li:nth-child(n+3),#strip button:nth-child(n+3){animation-delay:145ms}
   #steps p{animation:arrive .28s ease-out}
   .done[aria-checked=true] svg{animation:clickIn .3s}
-  .apertureAction:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #fffde5;animation:echo 2.8s ease-out 3}
   #develop:after{animation:develop 1.8s ease-in-out infinite alternate}
   @media(orientation:landscape) and (max-height:540px){.entry,#sheet[open]{animation:appear .4s}}
 }
 @keyframes appear{from{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(45px)}}
 @keyframes arrive{from{opacity:0;translate:0 14px}}
-@keyframes echo{0%,30%{opacity:0}35%{opacity:.75}85%,100%{transform:scale(1.44);opacity:0}}
 @keyframes clickIn{50%{transform:scale(1.24)}}
 @keyframes gleam{0%,45%,100%{opacity:0;transform:scaleX(0)}65%{opacity:.95;transform:scaleX(1.15)}}
 @keyframes develop{to{left:100%}}
@@ -268,19 +266,58 @@ body:has(#planner:not([hidden]) #storyList:not([hidden])) #toast{top:auto;bottom
 /* The gate metadata describes the embedded 36 mm portrait camera. */
 #living:after{content:"";position:absolute;inset:calc(var(--top) + 90px) var(--edge) calc(205px + var(--bottom));opacity:.67;--rule:linear-gradient(#fff,#fff);background:var(--rule) top left,var(--rule) top right,var(--rule) bottom left,var(--rule) bottom right,var(--rule) top left,var(--rule) top right,var(--rule) bottom left,var(--rule) bottom right;background-size:15px 1px,15px 1px,15px 1px,15px 1px,1px 15px,1px 15px,1px 15px,1px 15px;background-repeat:no-repeat}
 .readout{position:absolute;z-index:1;inset:calc(var(--top) + 103px) auto auto calc(var(--edge) + 13px);display:flex;align-items:center;gap:8px;font:600 10px/1.4 ui-monospace,SFMono-Regular,monospace;letter-spacing:.06em;color:white;text-shadow:0 1px 4px #0009}
-.readout:before{content:"";width:5px;height:5px;background:#ff923a;box-shadow:0 0 8px #ff9b65;border-radius:50%}
+.readout:before{content:"";width:5px;height:5px;background:#91f2ff;box-shadow:0 0 8px #8ee2ff;border-radius:50%}
 .readout span+span{opacity:.86;border-left:1px solid #ffffff88;padding-left:8px}
 #feature:not(.hasProject):has(+ #dismissIdeas[hidden]) #posters .photo{opacity:0}
 #feature:not(.hasProject):has(+ #dismissIdeas[hidden]) #posters .shot0{opacity:1}
 #planner #importVideo{padding-top:2px}
-#planner #importVideo .apertureAction:after{left:0;right:0;top:0;bottom:0;animation-duration:3.5s}
 #planner .entry{padding-top:11px}
 #planner .entry button:is(#studio,#openIdeas){padding-top:17px;gap:10px}
 #planner .brandRow button svg.optic{height:25px;width:25px}
 #planner .brandRow button svg.optic-profile{height:26px;width:26px}
-#planner .optic{--fire:#ff9749;--ice:#90e4ef}
 @media(max-height:724px){#living:after,.readout{display:none}}
 @media(orientation:landscape) and (max-height:540px){
   #planner .entry button:is(#studio,#openIdeas){padding-top:1px;gap:3px}
   #planner .entry{padding:8px 2px;gap:10px}
+}
+
+/* The imagery stays full bleed. Only the demo has two lighting presets. */
+.moonArt{opacity:0}
+:root[data-mode=night] .moonArt{opacity:1}
+:root[data-mode=night] #sunFlares i{background:#d2efff;box-shadow:0 0 6px #cff3ff}
+:root[data-mode=night] #feature::before{background:linear-gradient(#070e233f,transparent 25%,transparent 57%,#07112a99 88%,#060e21d6)}
+:root[data-mode=night] .entry{background:linear-gradient(140deg,#34477799,#0e1837bf)}
+:root[data-mode=day]{color-scheme:light;--base:#f3f6fc;--a:#374fbe;--muted:#54627b;--line:#cad4e4;color:#142039}
+:root[data-mode=day] #planner{color-scheme:light;--paper:var(--base);--ink:#12203a;--sub:#52617a;--accent:var(--a)}
+:root[data-mode=day] #feature:after{content:"";position:absolute;inset:0 0 auto;height:calc(var(--top) * 1.32);background:linear-gradient(#f6faffd9,#f6faff99 57%,transparent);pointer-events:none}
+:root[data-mode=day] #modelPlate,:root[data-mode=day] #stage.orbit{background:radial-gradient(ellipse 83% 65% at 50% 40%,#fffbef,#d4e3f5 54%,#a5b3d0)}
+:root[data-mode=day] .orbit::after{background:none}
+:root[data-mode=day] #stage{color:white;--a:#9dd7ff}
+:root[data-mode=day] .ideas{background:linear-gradient(130deg,#fefeffef,#edf3ffed)}
+:root[data-mode=day] :is(.model,#inspire,#summary,#steps p,#panel small,dialog p,#consent:not([hidden])+#cancel){color:var(--muted)}
+:root[data-mode=day] #note::placeholder{color:#63708a}
+:root[data-mode=day] .entry{background:linear-gradient(120deg,#fffef8f0,#edf3ffe0);border-color:#ffffff9c;box-shadow:inset 0 1px 1px #fffa,0 8px 22px #141d3822}
+:root[data-mode=day] .entry button{color:#102246;text-shadow:none}
+:root[data-mode=day] .entry .optic{--ice:#3c57b8;stroke:#274077;stroke-width:1.7}
+:root[data-mode=day] .entry .facetLight{stroke:none}
+:root[data-mode=day] .inSpace .readout{color:#142b56;text-shadow:0 0 4px #fff}
+:root[data-mode=day] .inSpace .readout:before{background:#3553c8}
+:root[data-mode=day] .composer{background:white;border-color:var(--line)}
+:root[data-mode=day] #planMeter span:not(.complete){background:#d4def2}
+:root[data-mode=day] .moveGuide{background:linear-gradient(130deg,#def3ff,#d8dcff);color:var(--a)}
+:root[data-mode=day] .done[aria-checked=true] svg,:root[data-mode=day] #strip [aria-current] b{color:white}
+:root[data-mode=day] :is(#steps p,.listNav button:not(.primary),#details,#panel>button,.axes div,#cancel,#localOnly,#tryout button:not(.primary),#origin){background:#e1e9f7;color:#192e53}
+:root[data-mode=day] :is(#sheet,.sheetHead,dialog,#tryout,#editor header){background:var(--base)}
+:root[data-mode=day] #close{background:radial-gradient(circle,#dce4f5 15px,transparent 16px)}
+:root[data-mode=day] #panel .warning{color:#a34113}
+:root[data-mode=day] .optic{--glint:#6576e1;--ice:#4061cd}
+:root[data-mode=day] #feature .filmHud .optic,:root[data-mode=day] #stage .optic{--glint:#aec4ff;--ice:#9be6ff}
+@media(max-width:370px){
+  [data-view=brief] .brandRow:has(#newStory:not([hidden])) #brand{font-size:0}
+  #listName{font-size:13px;letter-spacing:0}
+  #origin{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .moonArt{transition:opacity .75s cubic-bezier(.22,.61,.36,1)}
+  #editor header,#editor footer,#planner,.brandRow{transition:background-color .36s,color .3s}
 }

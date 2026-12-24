@@ -1,3 +1,5 @@
+import { installAppearance } from './appearance.mjs'
+import { setAtelierNight } from './atelier.mjs'
 import { optics } from './optics.mjs'
 import { livingPoster, quiet } from './living.mjs'
 import { createStage } from './stage.mjs'
@@ -970,6 +972,16 @@ $('job').addEventListener('close',()=>{
     cell.classList.remove('filled')
   }
 })
+installAppearance({iphone,icon,onChange(night){
+  if (!sample || !program) return
+  for (const sc of program.scenes) {
+    if(sc.id!=='atelier') continue
+    setAtelierNight(sc,night)
+    refresh(sc)
+  }
+  if (!$('editor').hidden) { thumbs(); draw() }
+  if (!$('planner').hidden && !$('storyList').hidden) planner.show()
+}})
 try {
   stage=createStage(world)
   new ResizeObserver(layout).observe($('screens'))

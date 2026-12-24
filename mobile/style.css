@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{color-scheme:dark;--a:#ffa15a;--base:#101116;--line:#37373d;--muted:#a7a8b3;--pad:clamp(14px,4vw,28px);--bottom:env(safe-area-inset-bottom,0px);--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;color:#fcfbf7;background:var(--base);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:root{color-scheme:dark;--a:#a9c6ff;--base:#0a1020;--line:#37373d;--muted:#a7a8b3;--pad:clamp(14px,4vw,28px);--bottom:env(safe-area-inset-bottom,0px);--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;color:#fcfbf7;background:var(--base);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 [hidden]{display:none!important}
 body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;overscroll-behavior:none;padding:env(safe-area-inset-top) var(--right) 0 var(--left)}
 button{font:inherit;border:none;color:inherit;background:none;min-height:40px;min-width:40px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:0 8px;border-radius:12px;touch-action:manipulation}
@@ -10,7 +10,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 h1,h2{margin:0;font-size:18px;font-weight:650;letter-spacing:.03em}
 .logo{display:grid;color:var(--a)}
 .logo svg{width:27px;height:27px;stroke-width:2}
-.primary{margin-left:auto;background:#ff9d56;color:#101116;font-weight:650;min-height:36px;padding:0 12px;font-size:13px}
+.primary{margin-left:auto;background:#a9ceff;color:#101116;font-weight:650;min-height:36px;padding:0 12px;font-size:13px}
 .primary svg{width:17px;stroke-width:2.2}
 #editor button,#sheet button{min-width:44px;min-height:44px}
 #editor :focus-visible,#sheet :focus-visible{outline-offset:-2px}
@@ -22,7 +22,7 @@ h1,h2{margin:0;font-size:18px;font-weight:650;letter-spacing:.03em}
 #add{margin-left:auto}
 #add svg,#toList svg{width:22px;height:22px}
 #more svg{stroke-width:3.5}
-#stage{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 47% 44%,#564335,#272327 61%,#101116)}
+#stage{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 47% 44%,#35476a,#14223d 61%,#0a1020)}
 #screens{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 #world{touch-action:none;cursor:grab;display:block}
 #world:active{cursor:grabbing}
@@ -46,7 +46,7 @@ strong,h2,#shotName,#strip span{overflow:hidden;white-space:nowrap;text-overflow
 #modes{top:10px;right:var(--pad);padding:2px}
 #stage:not(.orbit) #modes{top:5px;right:50%;transform:translateX(50%)}
 #modes button,#tools button{padding:0;color:#e2e6ec;border-radius:50%}
-#modes [aria-pressed=true]{background:#46372a;color:white;box-shadow:inset 0 0 0 1px #ff9b508a}
+#modes [aria-pressed=true]{background:#394c79;color:white;box-shadow:inset 0 0 0 1px #88baffbb}
 #tools [aria-pressed=true]{color:var(--a)}
 #tools{right:var(--pad);bottom:14px;flex-direction:column;padding:2px}
 #tools:before{content:"";position:absolute;top:50%;height:1px;width:24px;background:#ffffff24;pointer-events:none}
@@ -54,10 +54,10 @@ strong,h2,#shotName,#strip span{overflow:hidden;white-space:nowrap;text-overflow
 #pins button:before{content:"";position:absolute;inset:6px 0;z-index:-1;border:1px solid #ffffff59;border-radius:11px;box-shadow:0 4px 12px #222c333b;background:#191c20f0}
 #pins button svg{width:15px}
 #pins button[aria-pressed=true]{z-index:1;color:#11151c}
-#pins button[aria-pressed=true]:before{background:var(--a);border-color:#ffbc70}
+#pins button[aria-pressed=true]:before{background:var(--a);border-color:#abdbff}
 #editor footer{border-top:1px solid var(--line);padding:12px var(--pad) calc(12px + var(--bottom));background:var(--base)}
 .transport{gap:7px;min-width:0}
-#play{background:#ffa15a;color:#11151b;border-radius:50%}
+#play{background:#a9ceff;color:#11151b;border-radius:50%}
 #play svg{fill:currentColor;width:17px}
 .timecode{display:grid;gap:3px;padding-left:4px;white-space:nowrap}
 #time{font-size:15px}
@@ -67,7 +67,7 @@ strong,h2,#shotName,#strip span{overflow:hidden;white-space:nowrap;text-overflow
 #details svg{width:17px;display:block}
 .seek{position:relative;height:44px;display:flex;align-items:center}
 #seek{appearance:none;-webkit-appearance:none;margin:0;width:100%;height:44px;background:linear-gradient(to right,var(--a) var(--done),#3d4149 var(--done)) center / 100% 3px no-repeat;cursor:pointer;z-index:1;accent-color:var(--a);touch-action:none}
-#seek::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:var(--a);border-radius:50%;box-shadow:0 0 0 4px #e84c2c22}
+#seek::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:var(--a);border-radius:50%;box-shadow:0 0 0 4px #588efe22}
 #ticks{position:absolute;inset:12px 7px;background:repeating-linear-gradient(90deg,#6a6d72 0 1px,transparent 1px 8px) top / 100% 3px no-repeat}
 #ticks i{position:absolute;top:0;height:20px;width:1px;background:#888}
 #strip{display:flex;gap:6px;overflow:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
@@ -181,7 +181,7 @@ body{grid-template-columns:minmax(0,1fr)}
 #editor:has(#tryout:not([hidden])) #modes:not(:has(#compare:not([hidden]))){display:none}
 #editor:has(#tryout:not([hidden])) main:has(#compare[hidden]) #screens{inset:0}
 #tryout button{background:#282a31;border-radius:24px;padding:0 12px}
-#tryout #apply{background:#ffa15a;font-size:14px;padding:0 16px}
+#tryout #apply{background:#a9ceff;font-size:14px;padding:0 16px}
 #tryout #discard{background:none}
 @media(max-width:370px){
   #tryout>div{gap:5px}
@@ -194,46 +194,38 @@ body{grid-template-columns:minmax(0,1fr)}
   #tryout>div:last-child{margin-top:0}
 }
 
-/* Optical glyphs for camera modes and the project dock. */
-.optic{--fire:#e05317;--ice:#127180;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
-[data-view=brief] :is(.brandRow,#feature) .optic,#editor .optic{--fire:#ff9a45;--ice:#83f4fb}
+/* Recessed glass buttons share the same silhouette at both toolbar sizes. */
+.optic{--ice:#9be6ff;--glint:#aec4ff;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .optic .facet{fill:currentColor;fill-opacity:.12}
-.optic .bracket,.optic .orbitCool{stroke:var(--ice)}
-.optic .pilot,.optic .roof,.optic .star{fill:var(--fire);stroke:none}
-.optic .pilot,.optic .star{filter:drop-shadow(0 0 2px #ff983fba)}
-.optic .blade{fill:currentColor;stroke:none}
-.optic .blade:nth-child(2n){fill:var(--fire)}
-.optic .core{stroke:none;fill:currentColor}
-.optic .ruler{stroke:currentColor;stroke-width:.45}
-.optic .minor{opacity:.6}
-.optic .shutter{fill:var(--fire);stroke:#15151a;stroke-width:.65}
-.optic .shutter:nth-child(2n){fill:#ffd08d}
-.optic .lens{fill:#ff883a;stroke:#ffd699;stroke-width:.62}
-.optic .plus{stroke:#181514;stroke-width:1.75}
-.optic .gyro{stroke-width:1.65}
-.optic .moduleBase{stroke:var(--ice)}
-.optic .iris,.optic .gyro,.optic .ruler{transform-origin:20px 20px}
-#feature .entry .optic-cube,#feature .entry .optic-spark{width:44px;height:44px}
-#editor #modes .optic,#editor #tools .optic{width:25px;height:25px}
+.optic .bracket{stroke:var(--ice)}
+.optic .pilot,.optic .roof{fill:var(--glint);stroke:none}
+.optic .core{fill:currentColor;stroke:none}
+.optic .opal,.optic .pane{stroke-width:1.45}
+.optic .pane{fill-opacity:.62}
+.optic .sideLeft{fill:#62ccee;fill-opacity:.86;stroke-width:1.3}
+.optic .sideRight{fill:#8e86ff;fill-opacity:.72;stroke-width:1.3}
+.optic .inset{fill:#f0feff77;stroke-width:.9}
+.optic .ridge{stroke-width:1.6}
+.optic .facetLight{fill:#fff9;stroke:none}
+.optic .sparks{stroke:var(--ice);stroke-width:2.7}
+.optic .gate{stroke-width:2.2;opacity:.76}
+.optic .bridge{stroke-width:3.7}
+#feature .entry .optic-cube,#feature .entry .optic-spark{width:43px;height:43px;filter:drop-shadow(0 4px 8px #639cff55)}
+#editor #modes .optic,#editor #tools .optic,#stageLight svg{width:25px;height:25px}
 #editor #inventory .optic{color:white}
 #editor #pins .optic{width:17px;height:17px}
-#editor #pins [aria-pressed=true] .optic{--fire:#181a1c}
-#editor #more,#editor #add{color:#ffd3ad}
+#editor #pins [aria-pressed=true] .optic{--glint:#181a1c}
+#editor #more,#editor #add{color:var(--a)}
 @media(max-height:670px){
   #feature .entry .optic-cube,#feature .entry .optic-spark{width:34px;height:34px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .entry .ruler{animation:spinDial 16s linear infinite}
-  .entry .gyro{animation:spinDial 18s linear infinite}
-  .entry .star{animation:sparkle 2.8s ease-in-out infinite alternate;transform-origin:20px 20px}
+  .entry .bloom{animation:sparkle 4.7s ease-in-out infinite;transform-origin:17px 21px}
   .entry .moduleCap{animation:levitate 2.8s ease-in-out infinite alternate}
-  .entry .iris,#brand .iris{transition:transform .55s cubic-bezier(.12,.92,.18,1)}
-  #importVideo:active .iris{transform:rotate(78deg) scale(.79)}
-  #studio:active .moduleBase{transform:translateY(3px)}
-  #brand .iris{animation:startLens .9s ease-out}
-  #guides[aria-pressed=true] .optic{animation:startLens .55s ease-out;transform-origin:50% 50%}
+  .entry .portal{transition:transform .38s ease;transform-origin:20px 20px}
+  #importVideo:active .portal{transform:scale(.8)}
+  #daylight .optic,#stageLight .optic,#guides[aria-pressed=true] .optic{animation:startLens .55s ease-out;transform-origin:50% 50%}
 }
-@keyframes spinDial{to{transform:rotate(360deg)}}
-@keyframes startLens{from{transform:rotate(-110deg) scale(.64)}}
+@keyframes startLens{from{transform:rotate(-50deg) scale(.66);opacity:.2}}
 @keyframes levitate{0%,15%{transform:translateY(1.3px)}80%,100%{transform:translateY(-2px)}}
-@keyframes sparkle{to{transform:scale(.78) rotate(90deg);filter:drop-shadow(0 0 4px #ffa333)}}
+@keyframes sparkle{0%,25%{transform:none}47%{transform:scale(.76) rotate(35deg)}68%,100%{transform:rotate(90deg)}}

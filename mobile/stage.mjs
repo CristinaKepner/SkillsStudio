@@ -3,7 +3,7 @@ import { projectLens } from '../src/renderer/reconstruction-stage.mjs'
 import { createPartLibrary, unitGeometries } from '../src/renderer/reconstruction-geometry.mjs'
 import { vec, cameraAt, objectAt, clamp } from '../src/renderer/reconstruction-model.mjs'
 
-const accent = 0xff8239
+const accent = 0x709bff
 const xyz = () => new T.Vector3()
 const simple = color => new T.MeshBasicMaterial({color})
 const box = (o, t) => {
@@ -33,13 +33,16 @@ export function createStage(canvas) {
   sun.shadow.radius = 3
   const fill = new T.DirectionalLight(0xc1dfff, .78)
   fill.position.set(2,3,-4)
-  world.add(sun, sun.target, fill, new T.HemisphereLight(0xfff9ef,0xcec2ae,1.48))
+  const sky = new T.HemisphereLight(0xfff9ef,0xcec2ae,1.48)
+  const lamp = new T.PointLight(0xffb663,0,3.6,2)
+  lamp.position.set(.5953,1.63,1.5281)
+  world.add(sun, sun.target, fill, sky, lamp)
   const coords=[], tones=[]
   for (let i=-22;i<22;i++) for (let j=-22;j<22;j++) {
     for (const [a,b] of [[i+1,j],[i,j+1]]) {
       for (const [x,z] of [[i,j],[a,b]]) {
         coords.push(x/2,0,z/2)
-        tones.push(.6,.48,.36,.24*(1-T.MathUtils.smoothstep(Math.hypot(x,z),5,22)))
+        tones.push(.31,.44,.65,.24*(1-T.MathUtils.smoothstep(Math.hypot(x,z),5,22)))
       }
     }
   }
@@ -82,9 +85,19 @@ export function createStage(canvas) {
   const ray = new T.Raycaster()
   const batches = new Map()
   let scene, models, center, span, corners, yaw, pitch, zoom, offset, active
+  let moonlit
   function prepare(next) {
-    if (scene === next) return
+    const night = next.id==='atelier' && next.night===true
+    if (scene === next && night === moonlit) return
     scene = next
+    moonlit = night
+    sun.color.setHex(night ? 0x9dbbff : 0xffefdf)
+    sun.intensity = night ? .65 : 2.65
+    fill.intensity = night ? 1.05 : .78
+    sky.color.setHex(night ? 0x99b6ff : 0xfff9ef)
+    sky.groundColor.setHex(night ? 0x797496 : 0xcec2ae)
+    sky.intensity = night ? .72 : 1.48
+    lamp.intensity = night ? 2.4 : 0
     const counts = {}
     models = scene.objects.map(o=>{
       const type = o.kind === 'sphere' ? 'ball' : o.kind === 'cylinder' ? 'tube' : 'box'

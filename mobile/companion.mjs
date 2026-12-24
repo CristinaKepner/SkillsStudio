@@ -39,7 +39,7 @@ function icon(node,name) {
 
 const sheetStyle = `
   dialog.companion {
-    --accent:#ffa15a;
+    --accent:#a9ceff;
     position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     margin:auto;width:min(390px,92vw);max-width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
     max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
@@ -72,6 +72,10 @@ const sheetStyle = `
     user-select:text;-webkit-user-select:text;touch-action:auto;
   }
   .companion textarea::placeholder {color:#a9acb5}
+  :root[data-mode=day] dialog.companion {color:#142039;--accent:#374fbe}
+  :root[data-mode=day] .companion :is(button:not(.close),.close svg,textarea) {background:#e1e9f7}
+  :root[data-mode=day] .companion .logout {color:#ae2826}
+  :root[data-mode=day] .companion textarea::placeholder {color:#54627b}
   .companion :focus-visible {outline:2px solid var(--accent);outline-offset:1px}
 `
 

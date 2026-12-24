@@ -3,12 +3,20 @@ import WebKit
 
 @main
 struct SceneStudioApp: App {
+    @AppStorage("studioAppearance") private var appearance = ""
+    private var preferred: ColorScheme? {
+        switch appearance {
+        case "day": return .light
+        case "night": return .dark
+        default: return nil
+        }
+    }
     var body: some Scene {
         WindowGroup {
             StudioHost()
                 .ignoresSafeArea(.container, edges: .vertical)
                 .background(Color(.systemBackground).ignoresSafeArea())
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(preferred)
         }
     }
 }
@@ -33,6 +41,11 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
         config.mediaTypesRequiringUserActionForPlayback = []
         config.preferences.javaScriptCanOpenWindowsAutomatically = false
         config.websiteDataStore = .nonPersistent()
+        if let mode = UserDefaults.standard.string(forKey: "studioAppearance"), mode == "night" || mode == "day" {
+            config.userContentController.addUserScript(WKUserScript(
+                source: "window.studioAppearance = '\(mode)'",
+                injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         // Leave the file input panel to WebKit for both Photos and Files.
         return WKWebView(frame: .zero, configuration: config)
     }()
@@ -45,7 +58,7 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-        view.tintColor = UIColor(red: 1, green: 0.58, blue: 0.27, alpha: 1)
+        view.tintColor = .systemIndigo
         browser.navigationDelegate = self
         browser.uiDelegate = self
         browser.configuration.userContentController.add(self, name: "studio")
@@ -184,6 +197,9 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
         guard message.name == "studio", message.webView === browser, trusted(message.frameInfo),
               let body = message.body as? [String: Any], let action = body["action"] as? String else { return }
         switch action {
+        case "appearance":
+            guard let mode = body["mode"] as? String, mode == "night" || mode == "day" else { return }
+            UserDefaults.standard.set(mode, forKey: "studioAppearance")
         case "save":
             guard let json = body["json"] as? String, saveTask == nil else {
                 didSave(false)

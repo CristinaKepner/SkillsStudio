@@ -84,8 +84,7 @@ struct ProjectLibrary: View {
                 Text(failure ?? "")
             }
         }
-        .preferredColorScheme(.dark)
-        .tint(Color(red: 1, green: 0.58, blue: 0.27))
+        .tint(Color(uiColor: .systemIndigo))
         .interactiveDismissDisabled(busy)
     }
 

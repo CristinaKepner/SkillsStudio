@@ -1,4 +1,5 @@
 import iris from './iris.webp'
+import moon from './moon.webp'
 import cover from './atelier.webp'
 import moments from './moments.webp'
 
@@ -51,6 +52,13 @@ export function plannerControls({ screen, goals, icon, element, choose }) {
     img.alt = ''
     img.draggable = false
     img.src = i ? moments : cover
+    if(!i){
+      const night=element('img','',slot)
+      night.className='moonArt'
+      night.alt=''
+      night.draggable=false
+      night.src=moon
+    }
     return slot
   }
   goals.forEach((name,i) => {

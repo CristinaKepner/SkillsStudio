@@ -11,51 +11,52 @@ const path=(el,d,c='')=>add(el,'path',{d,class:c})
 const disc=(el,cx,cy,r,c='')=>add(el,'circle',{cx,cy,r,class:c})
 const layer=(el,c)=>add(el,'g',{class:c})
 
+let sequence=0
+function glass(svg) {
+  const id='glass-'+(++sequence)
+  const gradient=add(add(svg,'defs',{}),'linearGradient',{id,x1:'8%',y1:'0%',x2:'84%',y2:'100%'})
+  for (const [offset,color] of [['0%','#f4ffff'],['41%','#70e9ff'],['78%','#829dff'],['100%','#d3bbff']])
+    add(gradient,'stop',{offset,'stop-color':color})
+  return 'url(#'+id+')'
+}
 const marks={
+  sun(svg){
+    const rays=layer(svg,'rays')
+    for(let i=0;i<8;i++)path(rays,'M20 3V7').setAttribute('transform','rotate('+45*i+' 20 20)')
+    disc(svg,20,20,8.2,'opal').setAttribute('fill',glass(svg))
+  },
+  moon(svg){
+    path(svg,'M18 4C10 18 22 28 35 22A15.6 15.6 0 1 1 18 4Z','opal').setAttribute('fill',glass(svg))
+    path(svg,'M29 3Q29 10 35 10 29 10 29 17 29 10 23 10 29 10 29 3Z','core')
+  },
   addVideo(svg){
-    const ticks=layer(svg,'ruler')
-    for(let i=0;i<60;i++){
-      const tick=path(ticks,'M20 1.1V'+(i%5===0?'2.65':'1.85'),i%5===0?'major':'minor')
-      tick.setAttribute('transform','rotate('+i*6+' 20 20)')
-    }
-    const blades=layer(svg,'iris')
-    for(let i=0;i<8;i++){
-      const leaf=path(blades,'M11.1 5.84A16.65 16.65 0 0 1 23.4 3.7L15.3 11.8H7.8Z','shutter')
-      leaf.setAttribute('transform','rotate('+i*45+' 20 20)')
-    }
-    disc(svg,20,20,10.2,'lens')
-    path(svg,'M20 14.6v10.8M14.6 20h10.8','plus')
-    disc(svg,20,1.85,.85,'pilot')
+    const faces=layer(svg,'portal')
+    path(faces,'M15 2.7H9a6.3 6.3 0 0 0-6.3 6.3v6M25 2.7h6A6.3 6.3 0 0 1 37.3 9v6M2.7 25v6A6.3 6.3 0 0 0 9 37.3h6M37.3 25v6a6.3 6.3 0 0 1-6.3 6.3h-6','gate')
+    path(svg,'M20 12v16M12 20h16','bridge')
   },
   spark(svg){
-    const orbit=layer(svg,'gyro')
-    for(const angle of [-36,36]){
-      add(orbit,'ellipse',{cx:20,cy:20,rx:18,ry:8.3,transform:'rotate('+angle+' 20 20)',class:angle<0?'orbitHot':'orbitCool'})
-    }
-    disc(orbit,33.6,10.4,2.25,'pilot')
-    disc(orbit,6.2,29.5,1.65,'core')
-    path(svg,'M20 10.3C21.3 17 23 18.6 29.7 20 23 21.4 21.3 23 20 29.7 18.7 23 17 21.4 10.3 20 17 18.6 18.7 17 20 10.3Z','star')
+    path(svg,'M29 3v8m-4-4h8M7 26v7m-3-3.5h6','sparks')
+    const petals=layer(svg,'bloom')
+    path(petals,'M17 5C19 5 19 14 25 17C31 20 34 19 34 21S26 23 23 26S20 37 17 37 15 28 12 26 2 23 2 21 9 19 12 16 14 5 17 5Z','opal').setAttribute('fill',glass(svg))
+    path(petals,'M17 6Q17 20 32 21Q17 22 17 36Q17 21 2 21Q17 20 17 6','facetLight')
   },
   cube(svg){
-    path(svg,'M4 12V7l6-3m20 0 6 3v5M4 28v5l6 3m20 0 6-3v-5','bracket')
-    const base=layer(svg,'moduleBase')
-    path(base,'M7 20l13 7 13-7v7l-13 7-13-7Z','facet')
-    path(base,'M20 27v7M7 20l4-2m18 0 4 2')
-    const cap=layer(svg,'moduleCap')
-    path(cap,'M7 13l13-7 13 7-13 7Z','roof')
-    path(cap,'M7 13v5l13 7 13-7v-5M20 20v5')
-    disc(svg,36,7,1.55,'pilot')
+    const plane=layer(svg,'moduleCap')
+    const silver=glass(svg)
+    path(plane,'M4 12l16-9 16 9-16 9Z','opal').setAttribute('fill',silver)
+    path(plane,'M4 12v16l16 9V21Z','sideLeft')
+    path(plane,'M36 12v16l-16 9V21Z','sideRight')
+    path(plane,'M4 12l16 9 16-9M20 21v16','ridge')
+    path(plane,'M14 10l11 5v10l-11-5Z','inset')
   },
   folder(svg){
-    path(svg,'M4 28V9l3-3h10l5 5h11l3 3v16l-3 3H7l-3-3Z','facet')
-    path(svg,'M4 18h12l4-3h16M24 27h6','bracket')
-    path(svg,'M10 11h4')
+    path(svg,'M4 23V10Q4 6 9 6H16L21 11H31Q36 11 36 16V22')
+    path(svg,'M4 29V18Q4 15 8 15H32Q36 15 36 18V29Q36 34 31 34H9Q4 34 4 29Z','pane').setAttribute('fill',glass(svg))
   },
   profile(svg){
-    path(svg,'M5 14V9l4-4h5m12 0h5l4 4v5M5 26v5l4 4h5m12 0h5l4-4v-5')
-    disc(svg,20,15,5.6,'facet')
-    path(svg,'M10.5 30c.5-9 18.5-9 19 0','avatar')
-    disc(svg,35,9,2,'pilot')
+    disc(svg,20,20,16.5)
+    disc(svg,20,15,6,'pane').setAttribute('fill',glass(svg))
+    path(svg,'M8.5 31Q9 24 20 24T31.5 31A16 16 0 0 1 8.5 31Z','pane').setAttribute('fill',glass(svg))
   },
   camera(svg){
     path(svg,'M4 13l4-4h16l3 3v16l-3 3H8l-4-4ZM27 17l9-5v16l-9-5')

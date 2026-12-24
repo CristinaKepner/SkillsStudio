@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
-    <linearGradient id="blade" x2=".7" y2="1">
-      <stop stop-color="#ffcb73"/><stop offset=".54" stop-color="#ff8418"/><stop offset="1" stop-color="#ad3500"/>
+    <radialGradient id="sky">
+      <stop stop-color="#153460"/><stop offset="1" stop-color="#04091c"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1=".2" x2=".7" y2="1">
+      <stop stop-color="#acbaff"/><stop offset=".22" stop-color="#c5faff"/>
+      <stop offset=".47" stop-color="#7494d9"/><stop offset=".7" stop-color="#e4fdff"/>
+      <stop offset="1" stop-color="#9b8cdf"/>
     </linearGradient>
-    <path id="leaf" fill="url(#blade)" stroke="#511700" stroke-width=".65" d="M64 17a47 47 0 0 1 40.7 23.5C78 28 51 42 42 64c-2-18 9-37 22-47Z"/>
+    <path id="play" d="M33 42 Q33 17 55 29 L94 52 Q116 64 94 76 L55 99 Q33 111 33 86 Z"/>
   </defs>
-  <path fill="#101116" d="M0 0h128v128H0Z"/>
-  <circle cx="64" cy="64" r="51" stroke="#b6b9bb" stroke-width="3" fill="#19212b"/>
-  <g><use href="#leaf" transform="rotate(0 64 64)"/>
-    <use href="#leaf" transform="rotate(60 64 64)"/>
-    <use href="#leaf" transform="rotate(120 64 64)"/>
-    <use href="#leaf" transform="rotate(180 64 64)"/>
-    <use href="#leaf" transform="rotate(240 64 64)"/>
-    <use href="#leaf" transform="rotate(300 64 64)"/></g>
-  <path fill="#b5f8ff" d="m64 50 13 7.5L64 65l-13-7.5Z"/>
-  <path fill="#28c5ed" d="m51 57.5 13 7.5v14l-13-7.5Z"/>
-  <path fill="#6eebff" d="M77 57.5 64 65v14l13-7.5Z"/>
+  <rect width="128" height="128" rx="26" fill="url(#sky)"/>
+  <g fill="none" stroke-linejoin="round" stroke="url(#glass)">
+    <use href="#play" stroke-width="15"/>
+    <use href="#play" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" transform="translate(5 5) scale(.92)"/>
+    <use href="#play" stroke-width="18" transform="translate(31 34) scale(.47)"/>
+  </g>
 </svg>
