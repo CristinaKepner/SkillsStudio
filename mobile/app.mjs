@@ -542,6 +542,11 @@ function enterList() {
   planner.show()
 }
 const planner=createStoryScreen({
+  thumbnail:(sc,item,canvas)=>{
+    if (!stage || !program || !$('editor').hidden || !program.scenes.includes(sc)) return
+    stage.thumbnail(sc,item,aspect,canvas)
+    canvas.hidden=false
+  },
   current:()=>({program:program??null,story:snapshot()?.story,sample}),
   change,preview,enterStage,toast,icon,element
 })

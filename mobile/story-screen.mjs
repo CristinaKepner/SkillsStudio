@@ -1,3 +1,5 @@
+import cover from './coast.webp'
+import { plannerControls } from './planner-ui.mjs'
 import { goals, moves, makePlan } from './story.mjs'
 import { askGPT, openConnection } from './companion.mjs'
 
@@ -29,49 +31,47 @@ export function readStory(value, program) {
   return { goal, note, title, summary, steps, checked, source }
 }
 
-export function createStoryScreen({ current, change, preview, enterStage, toast, icon, element }) {
+export function createStoryScreen({ current, change, preview, enterStage, toast, icon, element, thumbnail }) {
   const screen = $('planner')
   let goal = goals[0], task
   const input = () => ({ goal, note: $('note').value.trim() })
   const editing = () => !$('brief').hidden
 
+  const ui = plannerControls({ screen, goals, icon, element, choose })
+  $('cover').src = cover
   function choose(value) {
     goal = value
-    for (const button of $('goals').children) {
-      button.setAttribute('aria-pressed', button.textContent === goal)
-    }
+    ui.select(value)
   }
-  const icons = ['sun', 'album', 'heart', 'share', 'smile']
-  goals.forEach((name, i) => {
-    const button = element('button', name, $('goals'))
-    icon(button, icons[i])
-    button.onclick = () => choose(name)
-  })
   choose(goal)
-  if (!globalThis.webkit?.messageHandlers?.studioGPT) {
-    $('connect').textContent='如何使用'
-    $('localHint').textContent='本机规划无需登录。网页可复制要求到 ChatGPT，再粘贴方案。'
-  }
 
   function counts(plan, sample) {
     const matched = plan.steps.filter(s => s.shotId !== null).length
     const missing = plan.steps.length - matched
-    $('matchCount').textContent = sample ? '示例 · 可预演 ' + matched + ' 镜'
-      : !current().program ? '出发前 · ' + missing + ' 镜待拍'
-      : '匹配 ' + matched + ' 镜 · ' + (missing ? '待补拍 ' + missing + ' 镜' : '镜头已配齐')
-    $('doneCount').textContent = '已勾选 ' + plan.checked.filter(Boolean).length + ' / ' + plan.steps.length
+    $('matchCount').textContent = sample ? '示例 · ' + matched + ' 镜'
+      : !current().program ? '待拍 ' + plan.checked.filter(v => !v).length + ' 镜'
+      : missing ? '已配 ' + matched + ' 镜 · 待补 ' + missing + ' 镜' : '已配齐 ' + matched + ' 镜'
+    const done = plan.checked.filter(Boolean).length
+    $('doneCount').textContent = done + ' / ' + plan.steps.length
+    $('doneCount').setAttribute('aria-label','已勾选 ' + done + ' 镜，共 ' + plan.steps.length + ' 镜')
+    icon($('doneCount'),'check')
   }
 
   function list(plan, sample) {
-    $('planMeta').textContent = (sample ? '示例布景  /  ' : '') + plan.goal + '  /  ' + sources[plan.source]
-    $('planTitle').textContent = plan.title
-    $('summary').textContent = sample ? '在示例布景里试试机位，导入自己的视频后再匹配。' : plan.summary
+    $('aboutPlan').open = false
+    $('planMeta').textContent = plan.goal + '  ·  ' + sources[plan.source]
+    $('planTitle').textContent = plan.source === 'local' ?
+      plan.note || (sample ? '午后客厅' : current().program?.title || plan.title) : plan.title
+    $('summary').textContent = sample ? '示例布景。导入自己的视频后重新匹配。' : plan.summary
     counts(plan, sample)
-    const n = plan.steps.filter(s=>s.shotId!==null).length
-    $('previewPlan').hidden = n === 0 && !!current().program
-    $('previewPlan').textContent = n ? '预演整片 · 调整 ' + n + ' 镜' : '用示例场景预演我的清单'
+    const shots = new Map(current().program?.scenes.flatMap(scene =>
+      scene.shots.map(shot => [shot.id,{scene,shot}])))
+    const frames = []
+    const matched = plan.steps.some(s => s.shotId !== null)
+    $('previewPlan').hidden = !matched && !!current().program
+    $('previewPlan').textContent = matched ? '预演整片' : '示例预演'
     icon($('previewPlan'), 'play')
-    $('previewPlan').onclick = () => n ? preview(null) : enterStage(true)
+    $('previewPlan').onclick = () => matched ? preview(null) : enterStage(true)
     $('steps').replaceChildren()
     plan.steps.forEach((step, i) => {
       const row = element('li', '', $('steps'))
@@ -87,23 +87,57 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
         change(plan)
         counts(plan, sample)
       }
-      const matched = step.shotId !== null
-      const detail = element(matched ? 'button' : 'div', '', row)
+      const {scene,shot} = shots.get(step.shotId) || {}
+      const detail = element('button', '', row)
       detail.className = 'step'
       const label = element('span', '', detail)
       element('small', pad(i+1), label)
       element('b', step.title, label)
-      element('span', step.tip, detail)
       const foot = element('span', '', detail)
-      element('small', moves[step.move], foot)
-      if (matched) {
-        element('em', sample ? '预演示例' : '预演本镜', foot)
-        icon(foot, 'play')
+      ui.glyph(foot, step.move)
+      element('span', moves[step.move], foot)
+      element('span', shot ? +(shot.end-shot.start).toFixed(1) + ' 秒'
+        : current().program ? '待补拍' : '待拍', foot)
+      const toggle = element('button', '', row)
+      toggle.className = 'expandTip'
+      ui.glyph(toggle, 'down')
+      const tip = element('p', step.tip, row)
+      tip.id = 'tip-' + i
+      tip.hidden = true
+      const reveal = () => {
+        tip.hidden = !tip.hidden
+        toggle.setAttribute('aria-expanded', !tip.hidden)
+        if (!shot) detail.setAttribute('aria-expanded', !tip.hidden)
+      }
+      toggle.setAttribute('aria-label', '拍摄建议 · ' + step.title)
+      toggle.setAttribute('aria-expanded', false)
+      toggle.setAttribute('aria-controls', tip.id)
+      toggle.onclick = reveal
+      if (shot) {
+        const play = element('span','',detail)
+        play.className = 'playOne'
+        icon(play,'play')
+        const canvas = element('canvas','',play)
+        canvas.hidden = true
+        frames.push({scene,shot,canvas})
+        detail.setAttribute('aria-label', '预演第 ' + (i+1) + ' 镜 · ' + step.title + ' · ' + foot.textContent)
         detail.onclick = () => preview(step, i)
       } else {
-        element('em', current().program ? '待补拍' : '待拍', foot)
+        detail.setAttribute('aria-controls', tip.id)
+        detail.setAttribute('aria-expanded', false)
+        detail.onclick = reveal
       }
     })
+    // Reuse the hidden director's renderer, at most one frame per paint.
+    // Opening a different project, leaving the list or entering preview cancels the queue.
+    function drawNext() {
+      const item = frames.shift()
+      if (screen.hidden || $('storyList').hidden || !item?.canvas.isConnected) return
+      try { thumbnail(item.scene,item.shot,item.canvas) }
+      catch { /* The play button works without an image. */ }
+      if (frames.length) requestAnimationFrame(drawNext)
+    }
+    if (frames.length) requestAnimationFrame(drawNext)
   }
 
   function show(edit = false) {
@@ -111,21 +145,20 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
     const brief = edit || !story
     $('editor').hidden = true
     screen.hidden = false
-    $('brief').hidden = !brief
-    $('storyList').hidden = brief
+    for (const id of ['brief','brand','connect']) $(id).hidden = !brief
+    for (const id of ['storyList','listName','editBrief','savePlan']) $(id).hidden = brief
     $('resumeList').hidden = !story
     $('newStory').hidden = !(program || story)
-    $('newStory').textContent = sample ? '退出示例' : '新建空白清单'
+    $('newStory').setAttribute('aria-label',sample ? '退出示例' : '新建清单')
+    ui.glyph($('newStory'),sample ? 'close' : 'compose')
     $('quickStage').textContent = program ? '导演台' : '导入视频'
-    icon($('quickStage'), program ? 'cube' : 'video')
-    $('savePlan').textContent = program ? '保存工程' : '保存清单'
-    icon($('savePlan'), 'save')
-    $('plan').textContent = program ? '按素材规划镜头' : '生成拍摄清单'
-    icon($('plan'), 'list')
-    $('studioLabel').textContent = program ? '回到导演台' : '看 3D 示例'
-    element('small', !program ? '体验导演台' : sample ? '示例布景' : '查看当前素材', $('studioLabel'))
+    ui.glyph($('quickStage'), program ? 'cube' : 'film')
+    $('addClip').hidden = !program
+    $('savePlan').setAttribute('aria-label',program ? '保存工程' : '保存清单')
+    $('stageInfo').textContent = program && !sample ? program.scenes.length + ' 场' : '示例'
     if (story) restore(story)
-    if (!brief) list(story, sample)
+    if (brief) ui.refresh()
+    else list(story, sample)
     screen.scrollTop = 0
   }
 
@@ -160,7 +193,7 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
     task = job
     $('busy').hidden = !job
     $('assistantActions').hidden = !!job
-    for (const node of screen.querySelectorAll('button, textarea')) {
+    for (const node of screen.querySelectorAll('button, textarea, select')) {
       if (node !== $('cancelPlan')) node.disabled = !!job
     }
   }
@@ -199,6 +232,7 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
   $('editBrief').onclick = () => show(true)
   $('resumeList').onclick = () => show()
   $('quickStage').onclick = () => current().program ? enterStage() : $('importVideo').click()
+  $('addClip').onclick = () => $('importVideo').click()
   $('studio').onclick = () => enterStage()
   return {
     show, cancel, local, match, restore,

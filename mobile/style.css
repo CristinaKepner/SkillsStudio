@@ -169,77 +169,9 @@ progress{accent-color:var(--a);width:100%;margin-top:12px}
   #sheet[data-panel=menu] #panel>button{padding-block:9px}
 }
 
-/* Personal Agent */
+/* Director and preview */
 #editor{display:contents}
-#planner{grid-row:1/-1;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse 75% 360px at 90% 0,#32262a,transparent);padding:0 var(--pad) calc(18px + var(--bottom));scroll-padding:20px}
 body{grid-template-columns:minmax(0,1fr)}
-.plannerWrap{max-width:520px;margin:auto;--gap:clamp(12px,2.5dvh,22px)}
-.brandRow,.listNav,.tally,#busy,#tryout>div,.entryRow,#assistantActions{display:flex;align-items:center;justify-content:space-between}
-.brandRow{gap:8px;padding:clamp(6px,2dvh,19px) 0}
-.brandRow .logo svg{width:24px;height:24px}
-.brand{font-size:15px;letter-spacing:-.02em;font-weight:650}
-.brand span{font-weight:450;color:#cec9c6}
-#projectMenu{margin:0 -6px 0 auto}
-#projectMenu svg{stroke-width:3.5}
-.postcard{isolation:isolate;position:relative;background:#412d32;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-left:6.3%;height:clamp(110px,19dvh,187px);max-height:40vw}
-.postcard svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;stroke:none}
-.postcard h1{font-size:clamp(21px,6.3vw,32px);font-weight:700;letter-spacing:.005em}
-.postcard div{font-size:13px;color:#ffead6;margin-top:6px}
-#goals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.5vw,9px);margin:var(--gap) 0}
-#goals button{flex-direction:column;border-radius:15px;min-height:clamp(58px,9dvh,80px);font-size:clamp(12px,3.25vw,14px);padding:6px 0;color:#ddd9d7;background:#25262a;border:1px solid #ffffff0a}
-#goals svg{width:23px;height:23px;color:#c3bfc1}
-#goals [aria-pressed=true]{border-color:var(--a);background:#402d23;color:#ffb380;font-weight:600}
-#goals [aria-pressed=true] svg{color:var(--a)}
-.noteField{padding:13px 15px 10px;border:1px solid #3c3c41;background:#202125;border-radius:16px}
-.noteField:focus-within{border-color:var(--a)}
-.noteField label{font-size:14px;font-weight:600}
-.noteField small{font-weight:400;color:var(--muted);margin-left:4px}
-#note{display:block;color:inherit;width:100%;margin:7px 0 0;background:none;padding:0;font:inherit;font-size:16px;resize:none;user-select:text;-webkit-user-select:text;border:0;outline:none;min-height:clamp(47px,8.5dvh,88px)}
-#note::placeholder{opacity:1;color:#a4a3a7}
-#plan{width:100%;min-height:clamp(45px,6.6dvh,54px);border-radius:15px;font-size:16px;margin-top:var(--gap);gap:9px;background:linear-gradient(100deg,#ffb27c,#ff9554)}
-#plan svg{width:20px}
-#assistantActions,#busy{margin-top:12px;gap:6px}
-#gpt,#busy{border:1px solid #48454a;background:#28262b;border-radius:14px;min-height:46px;color:#f3e7de}
-#gpt{flex:1;font-size:14px;font-weight:550}
-#gpt svg{color:#ffc197}
-#connect,#resumeList,#newStory{color:#d6d2d0;font-size:13px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#79777a}
-#busy{padding:0 12px;justify-content:flex-start}
-#busy:before{content:"";width:14px;height:14px;border:2px solid var(--a);border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(1turn)}}
-#cancelPlan{margin-left:auto;color:var(--a)}
-.entryRow{gap:10px;border-top:1px solid var(--line);margin-top:var(--gap);padding-top:var(--gap)}
-.entryRow button{flex:1;justify-content:flex-start;text-align:left;min-height:clamp(62px,9dvh,82px);background:#242528;border-radius:16px;gap:10px;padding:8px 12px;font-size:15px;font-weight:600}
-.entryRow small{display:block;font-weight:400;color:#b6b5b7;font-size:12px;margin-top:2px}
-.entryRow svg{color:#ffc29c;width:24px;height:24px}
-#localHint{font-size:12px;color:#aeabad;text-align:center;margin:18px auto 0}
-#storyList:not([hidden])~#localHint{display:none}
-#resumeList,#newStory{width:100%;margin-top:6px}
-.listNav{margin:-5px -6px 12px}
-.listNav button{color:#e0dcda;font-size:13px}
-.listNav svg{width:17px}
-#savePlan{background:#303035;padding:0 12px}
-#planMeta{color:#ffb784;font-size:13px}
-#planTitle,#summary,.step{white-space:normal;overflow-wrap:anywhere}
-#planTitle{font-size:22px;letter-spacing:0;margin:4px 0}
-#summary{font-size:13px;line-height:1.6;color:#c8c6c6}
-.tally{margin:16px 0 9px;font-size:13px}
-#doneCount{font-size:12px;color:#bfbec1}
-#steps{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-#previewPlan{width:100%;min-height:46px;margin:11px 0 13px;font-size:15px;gap:8px}
-#steps li{display:flex;align-items:flex-start;background:#232427;border-radius:16px;border:1px solid #ffffff0e}
-.done{min-width:44px;min-height:44px}
-.done svg{width:21px;height:21px;border:1.5px solid #8c8c90;stroke:transparent;border-radius:50%}
-.done[aria-checked=true] svg{border-color:var(--a);background:var(--a);stroke:#231914;stroke-width:2.5}
-.done[aria-checked=true]+.step b{color:var(--muted);text-decoration:line-through}
-.step{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:5px;min-width:0;padding:11px 14px 12px 0;flex:1;font-size:13px;color:#d1cfd0;line-height:1.6}
-.step>span:first-child,.step>span:last-child{display:flex;align-items:center;gap:8px}
-.step b{color:#faf7ef;font-size:15px;line-height:1.45}
-.step small{font:600 13px ui-monospace,monospace;color:var(--a)}
-.step>span:last-child{margin-top:2px}
-.step>span:last-child small{font:inherit;font-size:12px;background:#36373b;color:#ecebea;padding:1px 7px;border-radius:6px}
-.step em{margin-left:auto;font-weight:550;font-style:normal;color:#c2c1c3}
-button.step em,.step svg{color:#ffb684}
-.step svg{width:14px;height:14px;order:1;fill:currentColor}
 #editor:has(#tryout:not([hidden])) :is(header,footer,#tools,.info,#pins,#orbit){display:none}
 #editor:has(#tryout:not([hidden])) main{grid-row:1/3}
 #tryout{position:relative;padding:12px var(--pad) calc(12px + var(--bottom));background:#1d1e20}
@@ -262,58 +194,4 @@ button.step em,.step svg{color:#ffb684}
   #tryout{display:flex;align-items:center;gap:12px;padding:6px 12px calc(6px + var(--bottom))}
   #tryout>div:nth-child(2){min-width:0;flex:1}
   #tryout>div:last-child{margin-top:0}
-}
-@media(max-width:370px){
-  .brand{font-size:12px;white-space:nowrap}
-  .brandRow{gap:4px}
-  .brandRow .logo svg{width:20px;height:20px}
-  .listNav button{font-size:12px;gap:3px;padding:0 5px}
-  #goals button{font-size:11.5px;gap:4px}
-  .entryRow{gap:6px}
-  .entryRow button{padding:7px;gap:6px;font-size:14px}
-  .entryRow small{font-size:11px}
-  .entryRow svg{width:19px}
-  #gpt,#connect{padding:0 5px;font-size:12px}
-}
-@media(max-height:650px) {
-  .plannerWrap{--gap:11px}
-  #localHint{margin-top:8px}
-  .brandRow{padding:3px 0 6px}
-  .postcard{height:105px}
-  .noteField{padding:8px 12px}
-  #note{margin-top:4px}
-  #assistantActions{margin-top:7px}
-}
-@media(orientation:landscape) and (max-height:540px){
-  #localHint{display:none}
-  .plannerWrap{max-width:930px}
-  .plannerBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,1fr);gap:9px 18px;align-content:start}
-  #brief{display:contents}
-  .postcard,#goals,#storyList{grid-column:1}
-  .postcard{height:114px}
-  .postcard h1{font-size:23px}
-  #goals{margin:0;gap:4px}
-  #goals button{font-size:11px}
-  .noteField,#plan,#assistantActions,#busy,#resumeList,#newStory{grid-column:2;margin:0}
-  .noteField{grid-row:1}
-  #plan{grid-row:2;align-self:center}
-  #assistantActions,#busy{grid-row:3}
-  .entryRow{grid-column:1;grid-row:3;margin:0;padding:0;border:none;gap:6px}
-  .entryRow button{min-height:46px;font-size:13px;padding:5px;justify-content:center;gap:4px}
-  .entryRow small{display:none}
-  .entryRow svg{width:19px}
-  #gpt,#connect{font-size:12px;padding:0 4px}
-  .plannerBody:has(#storyList:not([hidden])){grid-template-rows:auto auto auto 1fr}
-  #storyList{grid-row:1/5}
-  .plannerBody:has(#storyList:not([hidden])) .entryRow{grid-column:2;grid-row:1}
-  .plannerBody:has(#storyList:not([hidden])) :is(#assistantActions,#busy){grid-row:2}
-}
-@media(orientation:landscape) and (max-height:540px) and (max-width:650px){
-  .plannerBody{gap:7px 9px;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .postcard h1{font-size:18px}
-  .postcard div{font-size:12px}
-  #goals button{font-size:10px}
-  #gpt svg{display:none}
-  .listNav button{padding:0 5px;gap:3px;font-size:12px}
-  .listNav svg{width:14px}
 }

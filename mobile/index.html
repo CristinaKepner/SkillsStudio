@@ -15,71 +15,73 @@
   <section id="planner" aria-label="Personal Agent">
     <div class="plannerWrap">
       <div class="brandRow">
-        <span class="logo" data-icon="space"></span>
-        <div class="brand">SkillsLab Studio <span>· Personal Agent</span></div>
-        <button id="projectMenu" data-icon="more" aria-label="项目菜单"></button>
+        <div id="brand"><span data-glyph="aperture"></span>SkillsLab <span>Studio</span></div>
+        <button id="editBrief" data-icon="back" aria-label="修改想法" hidden></button>
+        <strong id="listName" hidden>拍摄清单</strong>
+        <button id="newStory" data-glyph="compose" aria-label="新建清单" hidden></button>
+        <button id="savePlan" data-glyph="save" aria-label="保存清单" hidden></button>
+        <button id="projectMenu" data-glyph="folder" aria-label="工程菜单"></button>
+        <button id="connect" data-glyph="profile" aria-label="连接 ChatGPT"></button>
       </div>
-      <div class="plannerBody">
-        <div id="brief">
-          <div class="postcard">
-            <svg viewBox="0 0 360 140" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="sky" x2="0" y2="1">
-                  <stop stop-color="#63536b"/><stop offset=".47" stop-color="#eb8c63"/><stop offset=".72" stop-color="#ffd086"/><stop offset="1" stop-color="#693d43"/>
-                </linearGradient>
-                <linearGradient id="shade" x2=".85" y2=".2">
-                  <stop stop-color="#211c24" stop-opacity=".93"/><stop offset=".55" stop-color="#311f29" stop-opacity=".67"/><stop offset="1" stop-color="#451e2f" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <path fill="url(#sky)" d="M0 0h360v140H0z"/>
-              <circle cx="275" cy="65" r="29" fill="#ffe7a7"/>
-              <path fill="#cc6e51" d="M0 95V80L90 55l102 24 31-14 18 5 21 15 15 1 33-11 50-33v55z"/>
-              <path fill="#81434b" d="M0 96V54l94-26 39 20 30-4 71 37 18 3 24 10 21-6 33-17 30-3v29z"/>
-              <path fill="#442f40" d="M0 97V33l71 22 28-8 47 27 30-6 28 15 53 14zm288 0 27-9 45-10v20z"/>
-              <path stroke="#ffe5a0" d="M256 99h33m-26 2h35m-28 3h13m-28 3h19m3 0h8m-17 5h21m-32 5h10" opacity=".8"/>
-              <path fill="#282330" d="M0 57l105 30 17-10 72 25 45 8 23 11-60 19H0zm195 83 89-22 28-1 48-16v39z"/>
-              <path stroke="#3a2231" stroke-width="1.6" stroke-linecap="round" d="M308 32q5-2 8 2 1-5 7-6m-26 13q3-2 6 1 1-3 5-4"/>
-              <path fill="url(#shade)" d="M0 0h360v140H0z"/>
-              <path stroke="#fff5de" stroke-width="1.6" opacity=".8" d="M14 26V14h12m308 0h12v12m0 88v12h-12m-308 0H14v-12"/>
-            </svg>
-            <h1>这次想记录什么？</h1>
-            <div>选个方向，拆成 3–5 个镜头</div>
+      <div id="brief">
+        <button id="importVideo">
+          <img id="cover" alt="">
+          <canvas id="coverFrame" hidden aria-hidden="true"></canvas>
+          <span class="importPill"><span data-icon="plus"></span><span id="importLabel">导入视频</span></span>
+        </button>
+        <div class="ideas">
+          <div class="ideaHead">
+            <h1>想拍什么？</h1>
+            <button id="resumeList" data-icon="list" hidden>返回清单</button>
           </div>
-          <div id="goals" role="group" aria-label="拍摄目的"></div>
-          <div class="noteField">
-            <label for="note">说说你的想法 <small>选填</small></label>
-            <textarea id="note" rows="2" maxlength="500" placeholder="比如，拍奶奶包饺子的手部特写。"></textarea>
+          <div id="goals" role="group" aria-label="创作动机"></div>
+          <div class="composer">
+            <textarea id="note" rows="2" maxlength="500" aria-label="拍摄想法，选填"></textarea>
+            <div id="assistantActions">
+              <label class="model">
+                <span id="modelIcon" data-glyph="device"></span>
+                <span id="modelName" aria-hidden="true">本机</span>
+                <span data-glyph="down"></span>
+                <select id="model" aria-label="规划方式">
+                  <option value="local">本机</option>
+                  <option value="gpt">GPT 6.3 Astra</option>
+                </select>
+              </label>
+              <button id="plan" class="primary" data-icon="spark">生成清单</button>
+              <button id="gpt" class="primary" data-icon="spark" hidden>生成清单</button>
+            </div>
+            <div id="busy" hidden>
+              <span role="status">规划中…</span>
+              <button id="cancelPlan">取消</button>
+            </div>
           </div>
-          <button id="plan" data-icon="list" class="primary">生成拍摄清单</button>
-          <button id="resumeList" hidden>返回已有清单</button>
         </div>
-        <div id="storyList" hidden>
-          <div class="listNav">
-            <button id="editBrief" data-icon="back">修改想法</button>
-            <button id="quickStage" data-icon="cube">导演台</button>
-            <button id="savePlan" data-icon="save">保存清单</button>
-          </div>
-          <div id="planMeta"></div>
-          <h2 id="planTitle"></h2>
+        <button id="studio">
+          <span class="stageIcon" data-glyph="studio"></span>
+          <span id="studioLabel">3D 导演台</span>
+          <span id="stageInfo">示例</span>
+          <span data-glyph="forward"></span>
+        </button>
+      </div>
+      <div id="storyList" hidden>
+        <details id="aboutPlan">
+          <summary>
+            <span id="planMeta"></span>
+            <span id="planTitle"></span>
+            <span data-glyph="down"></span>
+          </summary>
           <p id="summary"></p>
-          <div class="tally"><b id="matchCount"></b><span id="doneCount" aria-live="polite"></span></div>
+        </details>
+        <div class="tally">
+          <span id="matchCount"></span>
+          <span id="doneCount" aria-live="polite"></span>
+        </div>
+        <ol id="steps"></ol>
+        <div class="listNav">
+          <button id="quickStage" data-icon="cube"></button>
+          <button id="addClip" data-glyph="film" aria-label="导入视频"></button>
           <button id="previewPlan" class="primary" hidden>预演整片</button>
-          <ol id="steps"></ol>
         </div>
-        <div id="assistantActions">
-          <button id="gpt" data-icon="spark">用 GPT 6.3 Astra 规划</button>
-          <button id="connect">连接 ChatGPT</button>
-        </div>
-        <div id="busy" hidden>
-          <span role="status">正在规划镜头…</span>
-          <button id="cancelPlan">取消</button>
-        </div>
-        <div class="entryRow">
-          <button id="importVideo" data-icon="video"><span>导入视频<small>匹配镜头 · 查漏补拍</small></span></button>
-          <button id="studio" data-icon="cube"><span id="studioLabel">看 3D 示例<small>体验导演台</small></span></button>
-        </div>
-        <p id="localHint">本机规划无需登录，使用 GPT 前会请你确认。</p>
-        <button id="newStory" hidden>新建空白清单</button>
       </div>
     </div>
   </section>

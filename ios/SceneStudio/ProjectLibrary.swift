@@ -19,7 +19,7 @@ struct ProjectLibrary: View {
                         Label("暂无工程", systemImage: "folder")
                             .symbolRenderingMode(.hierarchical)
                     } description: {
-                        Text("在项目菜单中选“存到本机工程”。原视频不会复制。")
+                        Text("在工程菜单中选“保存到本机”。原视频不会复制。")
                     }
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)

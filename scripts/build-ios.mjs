@@ -14,6 +14,7 @@ const sample = JSON.parse(await read('example.json'))
 const policyText = await readFile(join(root,'ios/Privacy.md'),'utf8')
 if (!validateProgram(sample).ok) throw new Error('Invalid mobile example')
 const bundle = await build({
+  loader:{'.webp':'dataurl'},
   entryPoints:[join(root,'mobile/app.mjs')], bundle:true, platform:'browser', format:'iife',
   minify:true, legalComments:'inline', target:'safari17', write:false,
   define:{__ROOM_REPLAY__:'false',__IPHONE_EDITOR__:'true',__IPHONE_PRIVACY__:JSON.stringify(policyText)},
@@ -23,7 +24,7 @@ if (/\/api\/vision|SCENE_VISION_|<\/script[\s>]/i.test(js)) throw new Error('Une
 const digest = createHash('sha256').update(js).digest('base64')
 const policy = "default-src 'none'; script-src 'sha256-" + digest +
   "'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"
-const css = await read('style.css')
+const css = (await read('style.css')) + '\n' + (await read('planner.css'))
 const html = (await read('index.html'))
   .replace(/^\s*<link .*?>\s*$/gm,'')
   .replace(/<script type="module"[^>]*><\/script>/,'')
