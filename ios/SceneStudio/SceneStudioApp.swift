@@ -23,6 +23,7 @@ private struct StudioHost: UIViewControllerRepresentable {
 
 private final class StudioController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
     private let store = ProjectStore()
+    private let planner = StudioPlanner()
     private let entry = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Web")
     private let browser: WKWebView = {
         let config = WKWebViewConfiguration()
@@ -46,6 +47,11 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
         browser.navigationDelegate = self
         browser.uiDelegate = self
         browser.configuration.userContentController.add(self, name: "studio")
+        planner.windowForMessage = { [weak self] message in
+            guard let self, message.webView === self.browser, self.trusted(message.frameInfo) else { return nil }
+            return self.view.window
+        }
+        browser.configuration.userContentController.addScriptMessageHandler(planner, contentWorld: .page, name: "studioGPT")
         browser.isOpaque = false
         browser.backgroundColor = .black
         browser.scrollView.contentInsetAdjustmentBehavior = .never
@@ -78,6 +84,8 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
         finishConfirm(false)
         saveTask?.cancel()
         browser.configuration.userContentController.removeScriptMessageHandler(forName: "studio")
+        planner.stop()
+        browser.configuration.userContentController.removeScriptMessageHandler(forName: "studioGPT", contentWorld: .page)
         browser.navigationDelegate = nil
         browser.uiDelegate = nil
         browser.stopLoading()
@@ -94,6 +102,7 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
     }
 
     private func showRetry(_ reason: String) {
+        planner.stop()
         finishConfirm(false)
         saveTask?.cancel()
         saveTask = nil

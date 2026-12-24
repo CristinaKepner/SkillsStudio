@@ -21,7 +21,7 @@ final class ChatGPTLogin: NSObject {
     func accounts() -> [[String: String]] {
         guard let vault = try? Self.loadProfiles() else { return [] }
         return vault.profiles.enumerated().map { index, profile in
-            let active = !Self.blocked && Self.logout == nil && vault.active == profile.id && profile.session != nil
+            let active = !Self.blocked && Self.logout == nil && vault.active == profile.id && profile.session?.enabled == true
             let label = profile.email ?? "ChatGPT"
             return ["id": profile.id, "label": "\(label) · \(index + 1)", "active": active ? "1" : "0"]
         }

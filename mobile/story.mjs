@@ -220,7 +220,7 @@ export function compilePlan(program,plan,{shotId}={}) {
   const text = value => typeof value === 'string' && value.length <= 2000
   if (!list(plan?.steps,5) || plan.steps.length < 3 || !goals.includes(plan.goal) ||
     ![plan.note,plan.title,plan.summary].every(text) ||
-    (plan.source !== undefined && !['local','gpt-6.3-astra'].includes(plan.source)) ||
+    (plan.source !== undefined && !['local','gpt-6.3-astra','imported','policy'].includes(plan.source)) ||
     (plan.checked !== undefined && (!Array.isArray(plan.checked) || plan.checked.length > plan.steps.length ||
       !plan.checked.every(v => typeof v === 'boolean')))) throw new Error('创作计划格式无效。')
   for (const step of plan.steps) {

@@ -19,7 +19,7 @@ function validPlan(plan) {
   const text = s => typeof s === 'string' && s.length <= 2000
   if (!goals.includes(plan?.goal) || ![plan.note,plan.title,plan.summary].every(text) ||
       !Array.isArray(plan.steps) || plan.steps.length < 3 || plan.steps.length > 5 ||
-      (plan.source !== undefined && !['local','gpt-6.3-astra'].includes(plan.source)) ||
+      (plan.source !== undefined && !['local','gpt-6.3-astra','imported','policy'].includes(plan.source)) ||
       (plan.checked !== undefined && (!Array.isArray(plan.checked) || plan.checked.length > plan.steps.length ||
         !plan.checked.every(v => typeof v === 'boolean')))) return false
   const seen = new Set()

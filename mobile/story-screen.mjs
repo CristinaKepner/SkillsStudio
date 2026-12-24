@@ -10,12 +10,12 @@ const sources = { local: '本机规划', 'gpt-6.3-astra': 'GPT 6.3 Astra', impor
 // and never let a restored step address a camera in a different program.
 export function readStory(value, program) {
   if (!value || !goals.includes(value.goal) || !text(value.note, 1000) ||
-      !text(value.title, 500) || !value.title.trim() || !text(value.summary, 3000) ||
+      !text(value.title, 500) || !value.title.trim() || !text(value.summary, 2000) ||
       !Array.isArray(value.steps) || value.steps.length < 3 || value.steps.length > 5) return null
   const ids = new Set(program?.scenes.flatMap(sc => sc.shots.map(s => s.id)))
   const steps = []
   for (const step of value.steps) {
-    if (!step || !text(step.title, 500) || !step.title.trim() || !text(step.tip, 3000) ||
+    if (!step || !text(step.title, 500) || !step.title.trim() || !text(step.tip, 2000) ||
         typeof step.move !== 'string' || !Object.hasOwn(moves, step.move) ||
         !Number.isFinite(step.strength) || step.strength < .1 || step.strength > 1 ||
         (step.shotId !== null && !ids.has(step.shotId))) return null
@@ -48,6 +48,10 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
     button.onclick = () => choose(name)
   })
   choose(goal)
+  if (!globalThis.webkit?.messageHandlers?.studioGPT) {
+    $('connect').textContent='如何使用'
+    $('localHint').textContent='本机规划无需登录。网页可复制要求到 ChatGPT，再粘贴方案。'
+  }
 
   function counts(plan, sample) {
     const matched = plan.steps.filter(s => s.shotId !== null).length
