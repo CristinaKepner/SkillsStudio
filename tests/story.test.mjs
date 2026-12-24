@@ -155,6 +155,23 @@ test('overhead shifted orthographic cameras keep their up and shift; push change
   }
 })
 
+test('a close foreground subject limits travel even with a distant virtual aim point', () => {
+  const p=clip(4)
+  const shot=first(p)
+  shot.camera[0].target=[0,1,-30]
+  const obj={id:'cup',name:'cup',kind:'box',position:[0,1,3.6],size:[.1,.1,.1]}
+  p.scenes[0].objects.push(obj)
+  for(const move of ['push','pull']) {
+    const plan=makePlan(p,{note:move})
+    plan.steps[0].strength=1
+    const output=compilePlan(p,plan)
+    assert.ok(first(output).camera.every(k=>k.position[2]>3.8))
+    assert.ok(distance(first(output).camera[0].position,[0,1,4])>.1)
+  }
+  obj.visible=false
+  assert.ok(first(compilePlan(p,makePlan(p,{note:'pull'}))).camera[0].position[2]<3)
+})
+
 test('adopting the same plan after save and reopen does not drift the cameras', () => {
   for (const move of Object.keys(moves)) {
     const plan=makePlan(example)

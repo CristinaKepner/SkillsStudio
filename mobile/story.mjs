@@ -1,5 +1,7 @@
 // Offline rules drawn from resources/skills/craft (camera, timing, composition,
 // transition) and director (cozy-ai-vlog-creator, urban-memory-narrative-short).
+import { Box3, Quaternion, Ray, Vector3 } from '../node_modules/three/build/three.module.js'
+import { objectAt, vec } from '../src/renderer/reconstruction-model.mjs'
 export const goals = Object.freeze(['记录生活', '保存记忆', '表达感受', '分享经历', '娱乐大众'])
 export const moves = Object.freeze({ hold:'固定', push:'推近', pull:'拉远', left:'左移', right:'右移', orbit:'环绕' })
 
@@ -181,15 +183,49 @@ export function makePlan(program, {goal=goals[0],note=''}={}) {
   return {goal,note,title:note ? goal+' · '+note.slice(0,24) : goal+' · '+opening[0],summary,steps,source:'local'}
 }
 
+// Reconstruction may aim at a virtual point metres behind a nearby subject.
+// Bound both ends of the dolly by visible boxes in front and walls behind.
+function dollyLimit(objects,shot,base,radius,aspect) {
+  const eye=vec(base.position), front=vec(base.target).sub(eye).normalize()
+  const side=front.clone().cross(vec(base.up??up)).normalize(), vertical=side.clone().cross(front)
+  const span=Math.tan(base.fov*Math.PI/360)
+  const probes=[[0,0],[.42,0],[-.42,0],[0,.42],[0,-.42]].map(([x,y])=>
+    front.clone().addScaledVector(side,x*span*aspect).addScaledVector(vertical,y*span).normalize())
+  probes.push(front.clone().negate())
+  const box=new Box3(), ray=new Ray(), hit=new Vector3(), inverse=new Quaternion()
+  let travel=.21*radius
+  for (const obj of objects) {
+    if (!vector(obj.position)||!vector(obj.size)) continue
+    const times=obj.keys?.length?[shot.start,(shot.start+shot.end)/2,shot.end-(shot.end-shot.start)*1e-6]:[shot.start]
+    for (const t of times) {
+      const pose=objectAt(obj,t)
+      if (!pose.visible) continue
+      inverse.fromArray(pose.rotation).normalize().invert()
+      ray.origin.copy(eye).sub(vec(pose.position)).applyQuaternion(inverse)
+      box.max.fromArray(pose.size).multiplyScalar(.5)
+      box.min.copy(box.max).negate()
+      if (box.containsPoint(ray.origin)) continue
+      for (const direction of probes) {
+        ray.direction.copy(direction).applyQuaternion(inverse)
+        if (!ray.intersectBox(box,hit)) continue
+        const depth=hit.distanceTo(ray.origin)*Math.abs(direction.dot(front))
+        travel=Math.min(travel,depth*.38)
+      }
+    }
+  }
+  return travel/radius
+}
+
 // The player interpolates linearly, so sample smoothstep in absolute seconds.
 // Centre the new move around the original pose, also changing the opening view.
-function track(shot,{move,strength}) {
+function track(shot,{move,strength},objects,aspect) {
   // Reopening an adopted plan must not move its starting point again. A camera
   // calibration also moves this key, so the next plan inherits the correction.
   const base = shot.camera.find(k=>k.storyPivot===true) ?? shot.camera[0]
   const axis = diff(base.position,base.target)
   const side = cross(base.up ?? up,axis)
   const radius = length(axis), width = length(side), right = side.map(x => x/width)
+  const spanScale = move==='push'||move==='pull' ? 2*dollyLimit(objects,shot,base,radius,aspect) : 0
   const keys = []
   for (let i=0;i<=8;i++) {
     const u = i/8, t = i === 8 ? shot.end : shot.start + (shot.end-shot.start)*u
@@ -203,9 +239,9 @@ function track(shot,{move,strength}) {
     }
     const delta = (u*u*(3-2*u)-.5)*strength
     if (move === 'push' || move === 'pull') {
-      const scale = (move === 'push' ? -1 : 1)*delta*.42
+      const scale = (move === 'push' ? -1 : 1)*delta*spanScale
       key.position = add(base.position,axis,scale)
-      if (base.orthoHeight) key.orthoHeight *= 1+scale
+      if (base.orthoHeight) key.orthoHeight *= 1+(move==='push'?-1:1)*delta*.42
     } else if (move === 'orbit') {
       const angle = delta*.66
       key.position = add(add(base.target,axis,Math.cos(angle)),right,radius*Math.sin(angle))
@@ -242,7 +278,9 @@ export function compilePlan(program,plan,{shotId}={}) {
   if (shotId !== undefined && !edits.has(shotId)) throw new Error('请选择计划中已有的镜头。')
   const result = structuredClone({...program,story:plan})
   for (const scene of result.scenes) for (const shot of scene.shots) {
-    if (edits.has(shot.id) && (shotId === undefined || shot.id === shotId)) shot.camera = track(shot,edits.get(shot.id))
+    if (edits.has(shot.id) && (shotId === undefined || shot.id === shotId)) {
+      shot.camera=track(shot,edits.get(shot.id),scene.objects,result.width/result.height)
+    }
   }
   return result
 }
