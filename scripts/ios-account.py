@@ -1,4 +1,5 @@
 """Read-only altool checks. Never write provider responses or Apple credentials to CI logs."""
+import hashlib
 import json
 import os
 import re
@@ -6,6 +7,7 @@ import subprocess
 import sys
 
 BUNDLE = 'studio.skillslab.scene'
+APP_ID = '6851607773'
 
 
 def rows(value):
@@ -34,6 +36,10 @@ def app_state(value):
     records = list(rows(value))
     if any(BUNDLE in (r.get('bundleid'), r.get('bundleidentifier')) for r in records):
         return 'found'
+    if any(any(str(r.get(k)) == APP_ID for k in ('id','adamid','appleid','appappleid','appitemid','appid')) for r in records):
+        return 'found-by-id'
+    if BUNDLE in json.dumps(value):
+        return 'unknown-bundle-format'
     if any(isinstance(r.get('apps'),list) or isinstance(r.get('applications'),list) or
            'bundleid' in r or 'bundleidentifier' in r for r in records) or value == []:
         return 'not-listed'
@@ -73,6 +79,11 @@ def query(action, *options):
 def main():
     if not all(os.environ.get(k) for k in ('APPLE_TEAM_ID','APPLE_ID','APPLE_APP_SPECIFIC_PASSWORD')):
         return 'missing-account'
+    expected = os.environ.get('SCENE_TEAM_CHECK')
+    if expected:
+        if hashlib.sha256(os.environ['APPLE_TEAM_ID'].encode()).hexdigest() != expected:
+            return 'portal-team-conflict'
+        print('Apple Developer portal matched.')
     _, info, extra = invoke('--help')
     help_text = info + extra
     status, providers = query('--list-providers')
@@ -90,7 +101,10 @@ def main():
     elif kind == 'multiple':
         return 'app-lookup-ambiguous'
     status, apps = query('--list-apps', *provider_args)
-    return 'app-' + (app_state(apps) if status == 'ok' else status)
+    outcome = app_state(apps) if status == 'ok' else status
+    if outcome == 'not-listed' and not any('bundleid' in r or 'bundleidentifier' in r for r in rows(apps)):
+        return 'app-no-bundle-fields'
+    return 'app-' + outcome
 
 
 if __name__ == '__main__':
@@ -99,4 +113,4 @@ if __name__ == '__main__':
     except Exception:
         outcome = 'tool-unavailable'
     print('Apple check:', outcome)
-    sys.exit(0 if outcome == 'app-found' else 1)
+    sys.exit(0 if outcome in ('app-found','app-found-by-id') else 1)
