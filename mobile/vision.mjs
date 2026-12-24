@@ -47,6 +47,24 @@ async function extractFrames(frames, { signal, video, canvas, context, seek, rel
   release();
 }
 
+// A dismissed prompt may never resolve. Cancellation must still free the
+// local video, and a late approval must never resume an abandoned job.
+async function consent(authorize, info) {
+  const { signal } = info;
+  if (!signal) return authorize(info);
+  signal.throwIfAborted();
+  let abort;
+  try {
+    return await new Promise((resolve, reject) => {
+      abort = () => reject(signal.reason);
+      signal.addEventListener('abort', abort, { once: true });
+      Promise.resolve(authorize(info)).then(resolve, reject);
+    });
+  } finally {
+    signal.removeEventListener('abort', abort);
+  }
+}
+
 export async function tryVision(draft, options) {
   const { signal, notify, authorize } = options;
   const timeline = draft.scenes.flatMap(scene => scene.shots);
@@ -59,7 +77,7 @@ export async function tryVision(draft, options) {
   const tick = t => Math.ceil(t * draft.fps - 1e-6);
   const frames = timeline.reduce((n, s) => n + Math.max(1, Math.min(3, tick(s.end) - tick(s.start))), 0);
   try {
-    const approved = await authorize({ shots, frames, duration: draft.duration, signal });
+    const approved = await consent(authorize, { shots, frames, duration: draft.duration, signal });
     signal?.throwIfAborted();
     if (approved !== true) return local('declined');
     function onProgress({ stage, progress, batch, batches }) {

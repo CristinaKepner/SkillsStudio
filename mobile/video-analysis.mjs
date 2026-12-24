@@ -222,7 +222,11 @@ export function createAnalysis(info) {
     let index = 0;
     for (const scene of program.scenes) {
       const { regions, layout } = shots[index];
-      fitSurfaces(scene, regions, info.width / info.height, layout);
+      // A partially enhanced scene may contain both observed and empty
+      // shots. Its shared props already define the set for all those views.
+      if (!scene.objects.some(o => o.source === 'vision')) {
+        fitSurfaces(scene, regions, info.width / info.height, layout);
+      }
       index += scene.shots.length;
     }
     return program;
