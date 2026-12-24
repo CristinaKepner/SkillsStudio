@@ -19,6 +19,8 @@
 
 **[手机空间分镜](docs/RECONSTRUCTION.md#在手机上试用)** 支持从相册导入短片，在同一场景切换机位、移动共享道具、对照原片。用 `npm run build:mobile` 构建本机版。配置了登录保护和模型网关的私有版可逐片授权 Gemini 增强布景，最长 120 秒、最多 12 镜。自动重建不识别人物。
 
+**[iPhone 工程](docs/IPHONE.md)** 支持离线导入视频、重建场景、保存多个工程快照，再用系统分享 JSON。先运行 `npm run build:ios`，然后在 Xcode 中打开 `ios/SceneStudio.xcodeproj`。
+
 ## 五个地方
 
 | | |
