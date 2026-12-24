@@ -17,6 +17,8 @@ Each Lab experiment has an editable 3D stage. Open it from the experiment toolba
 
 **[Reconstruction Agent](docs/RECONSTRUCTION.md)** turns footage or recorded camera tracks into an editable 4D scene. In the 3D long-form library, explore a shot, compare it with the source, transfer its camera move, or render the edited sequence. The source branch includes ten film excerpts and ten complete long-form whitebox timelines.
 
+**[Mobile scene editor](docs/RECONSTRUCTION.md#在手机上试用)** runs in a WebGL 2 browser. Use `npm run build:mobile` and serve `dist/mobile` over HTTPS. Import a clip on-device or open a desktop scene JSON, inspect all cameras in one set, move a shared prop, and calibrate a single camera. Automatic reconstruction omits people. The desktop app retains previously authored figures.
+
 ## Five places
 
 | | |

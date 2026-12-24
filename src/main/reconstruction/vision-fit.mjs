@@ -85,15 +85,20 @@ function place(p, aspect, depth, auto, support) {
   else if (type === 'rug') size = [width, nominal, clamp(height * 2.5, .45, 9)];
   else {
     // Very broad objects in the rear must not extend all the way to the camera.
-    const z = kind === 'cylinder' ? width : thickness[type] ?? Math.min(width, height);
+    // Back-layer props suspended well above the floor often describe wall
+    // decoration. Use a shallow relief rather than an extruded cube.
+    const relief = type === 'prop' && item.layer === 'back' && !item.on && b < .7;
+    const z = kind === 'cylinder' ? width : relief ? .06 : thickness[type] ?? Math.min(width, height);
     size = [width, height, clamp(z, .015, Math.max(.025, depth * .45))];
   }
   const position = lift(camera, aspect, x, y, depth);
   if (!vec(position)) throw new Error('Degenerate interpolated camera');
   const ground = auto || item.layer;
   const floorSet = type === 'set' && (b - t > .5 || b > .82);
+  const standingLamp = type === 'lamp' && height > 1 && height > width * 2 &&
+    b > .64 && t > .02 && !item.on && auto;
   const mounted = ['shelf','cabinet'].includes(type) && b < .45 && t < .1;
-  if (type === 'rug' || (ground && !support && (furniture.has(type) && !mounted || type === 'door' || floorSet))) {
+  if (type === 'rug' || (ground && !support && (furniture.has(type) && !mounted || type === 'door' || floorSet || standingLamp))) {
     // Keep a crop's visible anchor when an explicit camera has a different floor.
     const delta = size[1] / 2 - position[1];
     if (type === 'rug' || Math.abs(delta) < scale * .105) {

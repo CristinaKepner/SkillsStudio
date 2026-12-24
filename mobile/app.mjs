@@ -1,4 +1,6 @@
 import { createStage } from './stage.mjs'
+import { validateProgram } from '../src/main/reconstruction/validate.mjs'
+const hasReplay = typeof __ROOM_REPLAY__ !== 'undefined' && __ROOM_REPLAY__
 import { cameraAt, cutsOf, cutAt, clamp, objectAt } from '../src/renderer/reconstruction-model.mjs'
 
 const $ = id=>document.getElementById(id)
@@ -48,57 +50,10 @@ function toast(text) {
   toastTimer=setTimeout(()=>$('toast').hidden=true,3800)
 }
 
-// The desktop validator imports Node video tooling. Check the v1 fields consumed
-// here without normalizing or dropping manual assets, tracks or extension data.
 function check(p) {
-  const positive=x=>Number.isFinite(x)&&x>0
-  const vec=(v,n=3)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite)
-  const ids=new Set()
-  function require(ok) { if (!ok) throw new Error('需要有效的 v1 场景 JSON 文件') }
-  function identify(o) {
-    require(typeof o?.id==='string'&&o.id&&!ids.has(o.id)&&typeof o.name==='string')
-    ids.add(o.id)
-  }
-  function pose(o) {
-    require(vec(o.position)&&(!('rotation' in o)||vec(o.rotation,4)&&Math.abs(Math.hypot(...o.rotation)-1)<1e-5))
-    require(!('size' in o)||vec(o.size)&&o.size.every(positive))
-    require(!('visible' in o)||typeof o.visible==='boolean')
-  }
-  function track(list,start,end,cam) {
-    require(Array.isArray(list)&&list.length)
-    let last=-Infinity
-    for (const k of list) {
-      require(Number.isFinite(k?.t)&&k.t>=start&&k.t<=end&&k.t>last)
-      last=k.t
-      if (!cam) { pose(k); continue }
-      require(vec(k.position)&&vec(k.target)&&positive(k.fov)&&k.fov<180)
-      require((k.up==null||vec(k.up))&&(k.gateOffset===undefined||vec(k.gateOffset,2)))
-      require(list[0].orthoHeight===undefined ? k.orthoHeight===undefined : positive(k.orthoHeight))
-      const [x,y,z]=k.target.map((v,i)=>v-k.position[i]), [a,b,c]=k.up??[0,1,0]
-      require(Math.hypot(x,y,z)>=1e-7&&Math.hypot(y*c-z*b,z*a-x*c,x*b-y*a)>=1e-7)
-    }
-  }
-  require(p?.version===1&&typeof p.title==='string'&&[p.width,p.height,p.duration,p.fps].every(positive)&&Array.isArray(p.scenes))
-  let t=0
-  for (const s of p.scenes) {
-    identify(s)
-    require(Array.isArray(s.shots)&&s.shots.length&&Array.isArray(s.objects))
-    const start=t
-    for (const h of s.shots) {
-      identify(h)
-      require(h.start===t&&Number.isFinite(h.end)&&h.end>t)
-      track(h.camera,t,h.end,true)
-      t=h.end
-    }
-    for (const o of s.objects) {
-      identify(o)
-      require(['box','sphere','cylinder','person','plane'].includes(o.kind)&&vec(o.size))
-      require(o.color===undefined||typeof o.color==='string'&&/^#[a-f0-9]{6}$/i.test(o.color))
-      pose(o)
-      if (o.keys!==undefined) track(o.keys,start,t,false)
-    }
-  }
-  require(t===p.duration)
+  if (!Array.isArray(p?.scenes) || p.scenes.length > 10000 ||
+      !p.scenes.every(s=>s?.objects?.length<=4096 && s.shots?.length<=10000) ||
+      !validateProgram(p).ok) throw new Error('需要有效的 v1 场景 JSON 文件')
 }
 
 function draw() {
@@ -121,7 +76,7 @@ function draw() {
     }
     const x=clamp((point.x+1)*w/2,31,w-31)
     const y=clamp((1-point.y)*h/2+30,22,h-23)
-    const target=[y,y-60,y+40,y-100].find(v=>{
+    const target=[y,y+40,y+80,y-60,y-100].find(v=>{
       if (v<22||v>h-22) return false
       if (v<75 && (x<175 || x>w-190)) return false
       if (v>h-105 && x>w-78) return false
@@ -491,6 +446,7 @@ function load(p,origin,file) {
   videoURL=file&&URL.createObjectURL(file)
   if (videoURL) video.src=videoURL
   $('compare').hidden=!videoURL
+  $('videoTag').textContent=origin==='视觉样片'?'原创样片':'本机视频'
   $('origin').textContent=origin
   changes.length=0
   dirty=false
@@ -534,10 +490,32 @@ async function example() {
     }
   }
 }
+// Optional read-only sample files. Never reuse the user's video or upload
+// an import. Both resources are served with the app, on the same origin.
+async function replay() {
+  if (!replaceOK()) return
+  controller?.abort()
+  const job=controller=new AbortController()
+  close()
+  toast('正在载入视觉重建样片…')
+  try {
+    const [programFile,videoFile]=await Promise.all(['./replay.json','./replay.mp4'].map(path=>
+      fetch(path,{signal:job.signal,mode:'same-origin'})))
+    if (!programFile.ok||!videoFile.ok) throw new Error()
+    const [p,file]=await Promise.all([programFile.json(),videoFile.blob()])
+    if (controller!==job) return
+    load(p,'视觉样片',file)
+    setMode('compare')
+    $('toast').hidden=true
+  } catch {
+    if (controller===job) toast('样片载入失败，请稍后重试')
+  }
+}
 $('more').onclick=()=>{
   open('menu',program?.title||'项目')
   if (program) action('导出场景 JSON',save)
   action('导入场景 JSON',()=>$('jsonFile').click())
+  if (hasReplay) action('看视觉重建样片',replay)
   action('打开内置示例',example)
 }
 $('add').onclick=()=>{ pause(); $('videoFile').click() }
@@ -548,6 +526,7 @@ $('jsonFile').onchange=async e=>{
   controller?.abort()
   const job=controller=new AbortController()
   try {
+    if (file.size>96*1024*1024) throw new Error()
     const p=JSON.parse(await file.text())
     if (controller===job) load(p,'JSON')
   } catch { close(); draw(); toast('导入失败，请选择有效的 v1 场景 JSON') }
@@ -582,7 +561,8 @@ $('videoFile').onchange=async e=>{
 try {
   stage=createStage(world)
   new ResizeObserver(layout).observe($('screens'))
-  example()
+  if (hasReplay && location.hash==='#replay') replay()
+  else example()
 } catch {
   $('sceneName').textContent='请使用支持 WebGL 2 的浏览器'
 }

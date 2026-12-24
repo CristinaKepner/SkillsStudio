@@ -123,6 +123,7 @@ export function createStage(canvas) {
     const bounds = new T.Box3().setFromPoints(corners)
     const radius = Math.max(2,bounds.getSize(xyz()).length())
     for (const o of next.objects) {
+      if (o.source==='assumed' && o.kind==='plane') continue
       if (o.visible === false && !o.keys) continue
       const matrix = box(o,o.keys?.find(k=>k.visible!==false)?.t ?? start)
       if (Math.max(...o.size)>radius*3 || vec(o.position).distanceTo(vec(first.target))>radius*3) continue
@@ -171,7 +172,16 @@ export function createStage(canvas) {
         const normal = xyz().setComponent(axis,1).applyQuaternion(q)
         if (free.position.clone().sub(pos).dot(normal)*center.clone().sub(pos).dot(normal)<0) return
       }
-      m.compose(pos,q,vec(p.size))
+      // Frame the set on its plinth in orbit mode. The full reference floor
+      // remains intact for every camera view, export and explicit selection.
+      const size = vec(p.size)
+      if (director && selected!==i && o.source==='assumed' && o.kind==='plane') {
+        const footprint = new T.Box3().setFromPoints(corners)
+        const extents = footprint.getSize(xyz())
+        size.x = Math.min(size.x, extents.x+.45+2*Math.abs(pos.x-center.x))
+        size.z = Math.min(size.z, extents.z+.45+2*Math.abs(pos.z-center.z))
+      }
+      m.compose(pos,q,size)
       if (director && selected===i) {
         outline.visible=true
         m.decompose(outline.position,outline.quaternion,outline.scale)
