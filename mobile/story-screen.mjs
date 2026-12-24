@@ -67,6 +67,11 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
     $('planTitle').textContent = plan.title
     $('summary').textContent = sample ? '在示例布景里试试机位，导入自己的视频后再匹配。' : plan.summary
     counts(plan, sample)
+    const n = plan.steps.filter(s=>s.shotId!==null).length
+    $('previewPlan').hidden = n === 0 && !!current().program
+    $('previewPlan').textContent = n ? '预演整片 · 调整 ' + n + ' 镜' : '用示例场景预演我的清单'
+    icon($('previewPlan'), 'play')
+    $('previewPlan').onclick = () => n ? preview(null) : enterStage(true)
     $('steps').replaceChildren()
     plan.steps.forEach((step, i) => {
       const row = element('li', '', $('steps'))
@@ -194,7 +199,7 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
   $('editBrief').onclick = () => show(true)
   $('resumeList').onclick = () => show()
   $('quickStage').onclick = () => current().program ? enterStage() : $('importVideo').click()
-  $('studio').onclick = enterStage
+  $('studio').onclick = () => enterStage()
   return {
     show, cancel, local, match, restore,
     reset() { choose(goals[0]); $('note').value = '' }

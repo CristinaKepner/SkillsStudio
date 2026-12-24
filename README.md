@@ -21,7 +21,7 @@ Each Lab experiment has an editable 3D stage. Open it from the experiment toolba
 
 The optional private build (`npm run build:mobile:service`) can use Gemini to reconstruct sets and props after per-clip consent. It supports clips up to 120 seconds and 12 shots. Configure owner-only access and the server-side model gateway before deploying. See the [deployment guide](docs/RECONSTRUCTION.md#部署选项).
 
-**[iPhone project](docs/IPHONE.md)** bundles the offline editor with a SwiftUI project library and native JSON sharing. Run `npm ci --ignore-scripts` and `npm run build:ios`, then open `ios/SceneStudio.xcodeproj` in Xcode 26. The app targets iOS 17 and later.
+**[Personal Agent on iPhone](docs/IPHONE.md)** turns a goal and a short note into a shooting list. Rehearse a shot or the entire plan in 3D, compare camera moves, adopt them and undo them together. The locally built app offers optional ChatGPT authorization for GPT-6.3 Astra. The [Blender lab](docs/STORY-LAB.md) renders the same scene format, verifies camera motion and can train a small local move policy. Run `npm ci --ignore-scripts` and `npm run build:ios`, then open `ios/SceneStudio.xcodeproj` in Xcode 26. The app targets iOS 17 and later.
 
 ## Five places
 

@@ -155,6 +155,16 @@ test('overhead shifted orthographic cameras keep their up and shift; push change
   }
 })
 
+test('adopting the same plan after save and reopen does not drift the cameras', () => {
+  for (const move of Object.keys(moves)) {
+    const plan=makePlan(example)
+    plan.steps[0].move=move
+    const once=compilePlan(example,plan)
+    const reopened=JSON.parse(JSON.stringify(once))
+    assert.deepEqual(compilePlan(reopened,reopened.story),reopened)
+  }
+})
+
 test('reject stale or malformed plans, duplicate targets and invalid tracks before editing', () => {
   const plan = makePlan(example)
   assert.throws(() => compilePlan(example,plan,{shotId:'unknown'}),/镜头/)

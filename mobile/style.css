@@ -232,6 +232,7 @@ body{grid-template-columns:minmax(0,1fr)}
 .tally{margin:16px 0 9px;font-size:13px}
 #doneCount{font-size:12px;color:#bfbec1}
 #steps{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+#previewPlan{width:100%;min-height:46px;margin:11px 0 13px;font-size:15px;gap:8px}
 #steps li{display:flex;align-items:flex-start;background:#232427;border-radius:16px;border:1px solid #ffffff0e}
 .done{min-width:44px;min-height:44px}
 .done svg{width:21px;height:21px;border:1.5px solid #8c8c90;stroke:transparent;border-radius:50%}

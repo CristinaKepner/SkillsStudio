@@ -184,7 +184,9 @@ export function makePlan(program, {goal=goals[0],note=''}={}) {
 // The player interpolates linearly, so sample smoothstep in absolute seconds.
 // Centre the new move around the original pose, also changing the opening view.
 function track(shot,{move,strength}) {
-  const base = shot.camera[0]
+  // Reopening an adopted plan must not move its starting point again. A camera
+  // calibration also moves this key, so the next plan inherits the correction.
+  const base = shot.camera.find(k=>k.storyPivot===true) ?? shot.camera[0]
   const axis = diff(base.position,base.target)
   const side = cross(base.up ?? up,axis)
   const radius = length(axis), width = length(side), right = side.map(x => x/width)
@@ -193,6 +195,12 @@ function track(shot,{move,strength}) {
     const u = i/8, t = i === 8 ? shot.end : shot.start + (shot.end-shot.start)*u
     if (t <= keys.at(-1)?.t) continue
     const key = {...structuredClone(base),t}
+    delete key.storyPivot
+    if (i===4 && move!=='hold') {
+      key.storyPivot=true
+      keys.push(key)
+      continue
+    }
     const delta = (u*u*(3-2*u)-.5)*strength
     if (move === 'push' || move === 'pull') {
       const scale = (move === 'push' ? -1 : 1)*delta*.42

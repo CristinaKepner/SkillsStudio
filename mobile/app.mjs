@@ -75,7 +75,7 @@ function check(p) {
 function draw() {
   if (!program || $('editor').hidden) return
   const item=shot()
-  const lens=trial && !trial.original && item===trial.item ? trial.lens : item
+  const lens=trial && !trial.original ? trial.tracks.get(item)?.lens ?? item : item
   const labels=stage.draw(scene(),lens,time,aspect,director(),show,selected)
   const w=world.clientWidth, h=world.clientHeight
   const occupied=[]
@@ -198,6 +198,12 @@ function update(t) {
     $('takeProgress').style.transform='scaleX('+clamp((time-start)/(end-start),0,1)+')'
   }
   const next=cutAt(cuts,time)
+  if (trial?.move==='整片' && (index!==next || time===0)) {
+    const {s,k}=cuts[next], item=program.scenes[s].shots[k]
+    const step=program.story.steps.find(step=>step.shotId===item.id)
+    $('takeName').textContent=(sample?'示例 · ':'')+pad(next+1)+' '+(step?.title||item.name)
+    $('takeState').textContent=!trial.original&&step?'预演 · '+moves[step.move]:'原机位'
+  }
   if (next!==index) {
     if (cuts[index]?.s!==cuts[next].s) {
       close()
@@ -418,6 +424,16 @@ function inspect(i) {
 function undo() {
   if (!changes.length) return
   const entry=changes.pop(), reopen=openPanel==='item'||openPanel==='camera'
+  if (entry.tracks) {
+    for (const {item,camera,sc} of entry.tracks) {
+      item.camera=camera
+      refresh(sc,item)
+    }
+    dirty=true
+    $('undo').disabled=!changes.length
+    seek(time)
+    return
+  }
   if (entry.item) entry.item.camera=entry.camera
   else entry.o.position=entry.position
   dirty=true
@@ -476,8 +492,8 @@ function change(story) {
   dirty=true
 }
 
-function enterStage() {
-  if (!program) return example()
+function enterStage(rehearse=false) {
+  if (!program) return example(rehearse)
   $('toast').hidden=true
   close()
   $('planner').hidden=true
@@ -500,12 +516,19 @@ $('toList').onclick=enterList
 // the temporary track, so saving or replacing a project cannot leak a preview.
 function preview(step,i) {
   try {
-    const next=compilePlan(program,program.story,{shotId:step.shotId})
+    const next=compilePlan(program,program.story,{shotId:step?.shotId})
     check(next)
-    const {s,k}=cuts.find(({s,k})=>program.scenes[s].shots[k].id===step.shotId)
-    const item=program.scenes[s].shots[k], lens=next.scenes[s].shots[k]
-    trial={item,lens,move:moves[step.move],original:false}
-    $('takeName').textContent=(sample?'示例 · ':'')+pad(i+1)+' '+step.title
+    const tracks=new Map()
+    const ids=new Set((step ? [step] : program.story.steps).map(entry=>entry.shotId))
+    for (const {s,k} of cuts) {
+      const sc=program.scenes[s], item=sc.shots[k]
+      if (ids.has(item.id)) tracks.set(item,{sc,item,lens:next.scenes[s].shots[k]})
+    }
+    if (!tracks.size) throw new Error('请先匹配素材')
+    const item=step?tracks.keys().next().value:{start:0,end:program.duration}
+    trial={item,tracks,move:step ? moves[step.move] : '整片',original:false}
+    $('takeName').textContent=(sample?'示例 · ':'')+(step?pad(i+1)+' '+step.title:program.story.title)
+    $('apply').textContent=step?'采用运镜':'采用 '+tracks.size+' 镜'
     $('tryout').hidden=false
     mode='lens'
     enterStage()
@@ -537,14 +560,16 @@ $('again').onclick=playTrial
 $('swap').onclick=()=>{ trial.original=!trial.original; playTrial() }
 $('discard').onclick=()=>{ stopTrial(); enterList() }
 $('apply').onclick=()=>{
-  const {item,lens:{camera}}=trial
+  const {tracks}=trial
   stopTrial()
-  remember({item,camera:item.camera})
-  item.camera=camera
-  adjusted.add(camera)
-  refresh(scene(),item)
+  remember({tracks:Array.from(tracks.values(),({item,sc})=>({item,sc,camera:item.camera}))})
+  for (const {item,sc,lens} of tracks.values()) {
+    item.camera=lens.camera
+    adjusted.add(item.camera)
+    refresh(sc,item)
+  }
   layout()
-  toast('已采用本镜运镜，可点 ↶ 撤销')
+  toast('已采用 '+tracks.size+' 镜，可点 ↶ 一起撤销')
 }
 
 function clearProject() {
@@ -666,13 +691,20 @@ function endRead(job) {
   dialog.close()
   controller=null
 }
-async function example() {
+async function example(rehearse=false) {
   if (program&&!replaceOK()) return
   const job=beginRead('正在载入示例')
   try {
     const p=iphone ? JSON.parse(document.getElementById('starter').textContent)
       : await (await fetch('./example.json',{signal:job.signal})).json()
-    if (controller===job) load(p,'示例')
+    if (controller===job) {
+      if (rehearse===true && draft?.story) {
+        const shots=p.scenes.flatMap(sc=>sc.shots)
+        p.story={...structuredClone(draft.story),steps:draft.story.steps.map((step,i)=>({...step,shotId:shots[i]?.id??null}))}
+        load(p,'示例')
+        preview(null)
+      } else load(p,'示例')
+    }
   } catch {
     if (controller===job) {
       if (!program) $('sceneName').textContent='示例加载失败'
