@@ -6,20 +6,30 @@ derived="$RUNNER_TEMP/DerivedData"
 test -s ios/Web/index.html
 plutil -lint ios/Info.plist ios/PrivacyInfo.xcprivacy
 
-build_app() {
-  local configuration="$1" sdk="$2" destination="$3"
-  shift 3
-  xcodebuild -quiet -project ios/SceneStudio.xcodeproj -scheme SceneStudio \
-    -derivedDataPath "$derived" -configuration "$configuration" \
-    -sdk "$sdk" -destination "$destination" "$@" build
-  local app="$derived/Build/Products/$configuration-$sdk/SceneStudio.app"
+verify_app() {
+  local app="$1"
   test -x "$app/SceneStudio"
   cmp ios/Web/index.html "$app/Web/index.html"
   plutil -lint "$app/PrivacyInfo.xcprivacy"
   test -s "$app/Assets.car"
 }
 
-build_app Release iphoneos 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO
+step="${1:-all}"
+case "$step" in
+  all|archive|simulator|launch) ;;
+  *) echo 'Expected archive, simulator, launch or all' >&2; exit 2 ;;
+esac
+if [[ "$step" == archive || "$step" == all ]]; then
+  # Check the actual archive layout without reading any team's signing state.
+  archive="$RUNNER_TEMP/SceneStudio.xcarchive"
+  xcodebuild -quiet -project ios/SceneStudio.xcodeproj -scheme SceneStudio \
+    -derivedDataPath "$derived" -configuration Release -sdk iphoneos \
+    -destination 'generic/platform=iOS' -archivePath "$archive" \
+    CODE_SIGNING_ALLOWED=NO archive
+  verify_app "$archive/Products/Applications/SceneStudio.app"
+  test -s "$archive/Info.plist"
+  if [[ "$step" == archive ]]; then exit 0; fi
+fi
 
 # Choose an installed runtime. Never download another simulator in CI.
 udid=$(xcrun simctl list devices available --json | python3 -c '
@@ -35,8 +45,14 @@ for runtime in sorted(devices, key=lambda s: tuple(map(int, re.findall(r"\d+", s
 sys.exit("No iOS 26 iPhone simulator installed")
 ')
 # The simulator uses Xcode's local ad-hoc signature without a development team.
-build_app Debug iphonesimulator "platform=iOS Simulator,id=$udid"
 sim_app="$derived/Build/Products/Debug-iphonesimulator/SceneStudio.app"
+if [[ "$step" == simulator || "$step" == all ]]; then
+  xcodebuild -quiet -project ios/SceneStudio.xcodeproj -scheme SceneStudio \
+    -derivedDataPath "$derived" -configuration Debug -sdk iphonesimulator \
+    -destination "platform=iOS Simulator,id=$udid" build
+  verify_app "$sim_app"
+  if [[ "$step" == simulator ]]; then exit 0; fi
+fi
 bundle_id=$(plutil -extract CFBundleIdentifier raw -o - "$sim_app/Info.plist")
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl install "$udid" "$sim_app"
