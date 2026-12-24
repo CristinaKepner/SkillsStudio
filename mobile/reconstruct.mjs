@@ -2,6 +2,7 @@ import { W, H } from '../src/main/reconstruction/vision-core.mjs';
 import { validateProgram } from '../src/main/reconstruction/validate.mjs';
 import { shareSceneSpace } from '../src/main/reconstruction/shared-space.mjs';
 import { createAnalysis, toRaster } from './video-analysis.mjs';
+import { tryVision } from './vision.mjs';
 
 const abortReason = signal => signal.reason ?? new DOMException('已取消重建', 'AbortError');
 
@@ -33,7 +34,7 @@ function waitFor(video, event, signal, action) {
   });
 }
 
-async function decode(file, signal, notify) {
+async function decode(file, signal, notify, authorize) {
   const video = document.createElement('video');
   video.muted = true;
   video.playsInline = true;
@@ -45,6 +46,19 @@ async function decode(file, signal, notify) {
   if (!context) throw new Error('浏览器无法读取画面');
   context.imageSmoothingQuality = 'high';
   const url = URL.createObjectURL(file);
+  let released = false;
+  function release() {
+    if (released) return;
+    released = true;
+    try {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    } finally {
+      URL.revokeObjectURL(url);
+      canvas.width = canvas.height = 0;
+    }
+  }
   try {
     await waitFor(video, 'loadedmetadata', signal, () => { video.src = url; });
     const { videoWidth: width, videoHeight: height, duration } = video;
@@ -56,33 +70,36 @@ async function decode(file, signal, notify) {
     // Bound decode requests even on long videos. Seek while paused so no
     // playback permission or real-time rendering callback is needed.
     const count = Math.min(480, Math.ceil(duration * 6));
+    const end = authorize && duration <= 120 ? .45 : .88;
+    const seek = time => waitFor(video, 'seeked', signal, () => { video.currentTime = time; });
     for (let i = 0; i < count; i++) {
       const t = i * duration / count;
       // Trigger decoding even when a mobile browser preloads metadata only.
       const time = i ? t : Math.min(.001, duration / 2);
-      await waitFor(video, 'seeked', signal, () => { video.currentTime = time; });
+      await seek(time);
       check(signal);
       context.drawImage(video, 0, 0, canvas.width, canvas.height);
       analysis.push(t, toRaster(context.getImageData(0, 0, canvas.width, canvas.height).data));
-      notify('analyze', .03 + .85 * (i + 1) / count);
+      notify('analyze', .03 + (end - .03) * (i + 1) / count);
     }
-    return analysis;
+    notify('build', end + .02);
+    const draft = analysis.finish();
+    const { result, visionStatus } = await tryVision(draft, {
+      authorize, signal, notify, video, canvas, context, seek, release, refine: analysis.refine,
+    });
+    check(signal);
+    const program = result ?? analysis.refine(shareSceneSpace(draft));
+    program.provenance.visionStatus = visionStatus;
+    return program;
   } finally {
-    try {
-      video.pause();
-      video.removeAttribute('src');
-      video.load();
-    } finally {
-      URL.revokeObjectURL(url);
-      canvas.width = canvas.height = 0;
-    }
+    release();
   }
 }
 
-export async function reconstructVideo(file, { signal, onProgress } = {}) {
-  function notify(stage, progress) {
+export async function reconstructVideo(file, { signal, onProgress, authorize } = {}) {
+  function notify(stage, progress, detail) {
     check(signal);
-    onProgress?.({ stage, progress });
+    onProgress?.({ stage, progress, ...detail });
     check(signal);
   }
   notify('probe', 0);
@@ -91,9 +108,7 @@ export async function reconstructVideo(file, { signal, onProgress } = {}) {
   if (/mpegurl|dash\+xml/i.test(file.type) || /\.(m3u8?|mpd)$/i.test(file.name) ||
     /^\s*#EXTM3U/i.test(await file.slice(0, 64).text())) throw new Error('请选择本机视频文件，不能使用播放列表');
   check(signal);
-  const analysis = await decode(file, signal, notify);
-  notify('build', .9);
-  const program = analysis.refine(shareSceneSpace(analysis.finish()));
+  const program = await decode(file, signal, notify, authorize);
   notify('validate', .98);
   const validation = validateProgram(program);
   if (!validation.ok) throw new Error('重建数据无效，无法生成连续的场次与相机轨迹');
