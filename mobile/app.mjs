@@ -1,6 +1,8 @@
 import { createStage } from './stage.mjs'
 import { validateProgram } from '../src/main/reconstruction/validate.mjs'
 import { connectProjects } from './ios-projects.mjs'
+import { compilePlan, moves } from './story.mjs'
+import { createStoryScreen, readStory } from './story-screen.mjs'
 const iphone=typeof __IPHONE_EDITOR__!=='undefined' && __IPHONE_EDITOR__
 const hasReplay = typeof __ROOM_REPLAY__ !== 'undefined' && __ROOM_REPLAY__
 import { cameraAt, cutsOf, cutAt, clamp, objectAt } from '../src/renderer/reconstruction-model.mjs'
@@ -8,6 +10,16 @@ import { cameraAt, cutsOf, cutAt, clamp, objectAt } from '../src/renderer/recons
 const $ = id=>document.getElementById(id)
 const visionEnabled=!iphone && document.querySelector('meta[name=scene-vision]')?.content==='enabled'
 const paths = {
+  list:'M3 6l2 2 3-4m3 2h10M3 13l2 2 3-4m3 2h10M3 20l2 2 3-4m3 2h10',
+  sun:'M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+  album:'M7 3h14v14H7zM3 7v14h14M7 14l5-5 4 4 2-2 3 3M16 7h.2',
+  heart:'M12 21 4 13C-2 6 7 0 12 7c5-7 14-1 8 6Z',
+  share:'M3 18v-2Q3 8 13 8V3l9 9-9 8v-5q-7-2-10 3Z',
+  smile:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 14q4 5 8 0M9 9v1m6-1v1',
+  video:'M3 6h18v15H3zM12 17V9m-3 3 3-3 3 3M6 3h12',
+  check:'M5 12l5 5 9-10',back:'M14 5l-7 7 7 7',
+  save:'M4 3h13l4 4v14H4zM8 3v6h8V3M8 21v-7h9v7',
+  spark:'M10 4q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9ZM19 2v6m-3-3h6',
   space:'M12 2 22 7.5 12 13 2 7.5Z M2 8v9l10 5 10-5V8 M12 13v9 M7 5l10 5.5v4',
   plus:'M12 4v16M4 12h16',more:'M4 12h.5m7.25 0h.5m7.25 0h.5',
   cube:'M3 7l9-5 9 5v10l-9 5-9-5Z M3 7l9 5 9-5 M12 12v10',
@@ -39,6 +51,7 @@ function element(tag,text,parent) {
 const pad=n=>String(n).padStart(2,'0')
 const clock=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60))+'.'+Math.floor(t*10%10)
 const world=$('world'), video=$('source'), strip=$('strip'), sheet=$('sheet'), panel=$('panel')
+let draft, sample=false, trial, beforeDemo
 let stage, program, cuts, index, aspect, time, mode='orbit', show=true, selected=-1, playing=false
 let controller, videoURL, toastTimer, previous, openPanel, dirty=false, thumbFrame, playFrame
 const changes=[], pins=new Map(), pending=new Set()
@@ -60,8 +73,10 @@ function check(p) {
 }
 
 function draw() {
-  if (!program) return
-  const labels=stage.draw(scene(),shot(),time,aspect,director(),show,selected)
+  if (!program || $('editor').hidden) return
+  const item=shot()
+  const lens=trial && !trial.original && item===trial.item ? trial.lens : item
+  const labels=stage.draw(scene(),lens,time,aspect,director(),show,selected)
   const w=world.clientWidth, h=world.clientHeight
   const occupied=[]
   labels.sort((a,b)=>Number(b.s===shot())-Number(a.s===shot()))
@@ -94,6 +109,7 @@ function draw() {
   }
 }
 function layout() {
+  if (!program || $('editor').hidden) return
   const compare=mode==='compare'
   video.hidden=!compare
   $('stage').className=mode
@@ -122,10 +138,10 @@ function setMode(id) {
   syncVideo()
 }
 function thumbs() {
-  if (thumbFrame || !pending.size || playing) return
+  if (thumbFrame || !pending.size || playing || $('editor').hidden || trial) return
   thumbFrame=requestAnimationFrame(()=>{
     thumbFrame=0
-    if (playing || !pending.size) return
+    if (playing || !pending.size || $('editor').hidden || trial) return
     const thumb=pending.values().next().value
     pending.delete(thumb)
     const {s,k}=cuts[thumb.dataset.index], sc=program.scenes[s]
@@ -177,6 +193,10 @@ function timeline() {
 }
 function update(t) {
   time=clamp(t,0,program.duration)
+  if (trial) {
+    const {start,end}=trial.item
+    $('takeProgress').style.transform='scaleX('+clamp((time-start)/(end-start),0,1)+')'
+  }
   const next=cutAt(cuts,time)
   if (next!==index) {
     if (cuts[index]?.s!==cuts[next].s) {
@@ -230,7 +250,13 @@ function seek(t) {
 function tick(now) {
   if (!playing) return
   const useVideo=videoURL&&!video.hidden&&!video.ended
-  update(useVideo?video.currentTime:time+(now-previous)/1000)
+  const next=useVideo?video.currentTime:time+(now-previous)/1000
+  if (trial && next>=trial.item.end) {
+    update(Math.max(trial.item.start,trial.item.end-.001))
+    pause()
+    return
+  }
+  update(next)
   previous=now
   if (time>=program.duration) pause()
   else playFrame=requestAnimationFrame(tick)
@@ -276,7 +302,9 @@ function action(text,fn) {
   return btn
 }
 $('close').onclick=()=>{ close(); draw() }
-document.addEventListener('keydown',e=>{ if (e.key==='Escape') $('close').click() })
+document.addEventListener('keydown',e=>{
+  if (e.key==='Escape' && !document.querySelector('dialog[open]')) $(trial?'discard':'close').click()
+})
 // Use a single rigid transform for the whole track. Translation follows the
 // opening camera's horizontal axes, yaw pivots at the opening lens position.
 function moveCamera(track,axis,sign) {
@@ -406,7 +434,7 @@ $('undo').onclick=undo
 const pointers=new Map()
 let start, dragged
 world.onpointerdown=e=>{
-  if (!program) return
+  if (!program || trial) return
   world.setPointerCapture(e.pointerId)
   pointers.set(e.pointerId,e)
   start=e
@@ -435,27 +463,137 @@ world.onpointerup=e=>{
   else inspect(i)
 }
 world.onwheel=e=>{
-  if (!program||!director()) return
+  if (!program||!director()||trial) return
   e.preventDefault()
   stage.zoom(Math.exp(e.deltaY*.001))
   draw()
 }
 let visionSummary=''
-function load(p,origin,file,summary='') {
-  check(p)
-  visionSummary=summary
-  $('origin').classList.toggle('hasSummary',Boolean(summary))
+const snapshot=()=>program || draft
+function change(story) {
+  if (program) program.story=story
+  else draft={version:1, kind:'shooting-list', title:story.title, story}
+  dirty=true
+}
+
+function enterStage() {
+  if (!program) return example()
   $('toast').hidden=true
+  close()
+  $('planner').hidden=true
+  $('editor').hidden=false
+  layout()
+  thumbs()
+}
+function enterList() {
+  pause()
+  close()
+  planner.show()
+}
+const planner=createStoryScreen({
+  current:()=>({program:program??null,story:snapshot()?.story,sample}),
+  change,preview,enterStage,toast,icon,element
+})
+$('toList').onclick=enterList
+
+// Keep the real program untouched until adoption. Only the stage reads
+// the temporary track, so saving or replacing a project cannot leak a preview.
+function preview(step,i) {
+  try {
+    const next=compilePlan(program,program.story,{shotId:step.shotId})
+    check(next)
+    const {s,k}=cuts.find(({s,k})=>program.scenes[s].shots[k].id===step.shotId)
+    const item=program.scenes[s].shots[k], lens=next.scenes[s].shots[k]
+    trial={item,lens,move:moves[step.move],original:false}
+    $('takeName').textContent=(sample?'示例 · ':'')+pad(i+1)+' '+step.title
+    $('tryout').hidden=false
+    mode='lens'
+    enterStage()
+    playTrial()
+  } catch (error) {
+    trial=null
+    $('tryout').hidden=true
+    enterList()
+    toast(error.message || '这个机位暂时无法预演')
+  }
+}
+function playTrial() {
+  $('swap').textContent=trial.original?'看方案':'看原镜'
+  $('takeState').textContent=trial.original?'原机位':'预演 · '+trial.move
+  $('apply').disabled=trial.original
+  $('modelTag').textContent=trial.original?'原机位':'方案'
+  seek(trial.item.start)
+  $('play').click()
+}
+function stopTrial() {
+  if (!trial) return
+  pause()
+  trial=null
+  $('tryout').hidden=true
+  thumbs()
+  $('modelTag').textContent='原机位'
+}
+$('again').onclick=playTrial
+$('swap').onclick=()=>{ trial.original=!trial.original; playTrial() }
+$('discard').onclick=()=>{ stopTrial(); enterList() }
+$('apply').onclick=()=>{
+  const {item,lens:{camera}}=trial
+  stopTrial()
+  remember({item,camera:item.camera})
+  item.camera=camera
+  adjusted.add(camera)
+  refresh(scene(),item)
+  layout()
+  toast('已采用本镜运镜，可点 ↶ 撤销')
+}
+
+function clearProject() {
+  planner.cancel()
+  stopTrial()
   pause()
   close()
   if (videoURL) { video.removeAttribute('src'); video.load(); URL.revokeObjectURL(videoURL) }
+  videoURL=null
+  observer.disconnect()
+  pending.clear()
+  pointers.clear()
+  pins.clear()
+  $('pins').replaceChildren()
+  strip.replaceChildren()
+  changes.length=0
+  program=draft=undefined
+  sample=dirty=false
+  visionSummary=''
+}
+function load(p,origin,file,summary='') {
+  check(p)
+  if (!stage) throw new Error('请使用支持 WebGL 2 的浏览器')
+  const demo=origin==='示例'||origin==='视觉样片'||p.provenance?.mode==='example'||p.storySample===true
+  const saved=readStory(p.story,p)
+  const invalid=p.story!==undefined&&!saved
+  const fromVideo=origin!=='视觉样片' && !!file
+  let story=saved
+  const matchDraft=!p.story && !!draft && !demo
+  if (!story && (fromVideo||demo||matchDraft)) {
+    const old=sample ? beforeDemo?.draft?.story : snapshot()?.story
+    try { story=demo ? planner.local(p,null) : planner.match(p,old??null) }
+    catch { /* The scene may still be editable manually. */ }
+  }
+  beforeDemo=demo ? (program ? beforeDemo : {draft,dirty}) : null
+  clearProject()
+  sample=demo
+  if (demo) p.storySample=true
+  if (story) { p.story=story; planner.restore(story) }
+  else { delete p.story; planner.reset() }
+  visionSummary=summary
+  $('origin').classList.toggle('hasSummary',Boolean(summary))
+  $('toast').hidden=true
   videoURL=file&&URL.createObjectURL(file)
   if (videoURL) video.src=videoURL
   $('compare').hidden=!videoURL
   $('videoTag').textContent=origin==='视觉样片'?'原创样片':'本机视频'
-  $('origin').textContent=origin
-  changes.length=0
-  dirty=false
+  $('origin').textContent=demo?'示例':origin
+  dirty=(fromVideo||matchDraft) && !!story
   $('undo').disabled=true
   index=-1
   aspect=p.width/p.height
@@ -465,13 +603,32 @@ function load(p,origin,file,summary='') {
   mode='orbit'
   show=true
   $('guides').setAttribute('aria-pressed',true)
+  $('editor').hidden=false
+  $('planner').hidden=true
   update(0)
   layout()
+  if (story && (saved || !demo)) enterList()
+  if (invalid) toast('清单格式无效，已忽略')
+  else if (fromVideo && story && story.source!=='local') toast('已按顺序匹配素材，请预演核对')
+}
+function openProject(p,origin) {
+  if (p?.version===1 && p.kind==='shooting-list' && !p.scenes) {
+    const story=readStory(p.story,null)
+    if (!story) throw new Error('无效清单')
+    clearProject()
+    beforeDemo=null
+    change(story)
+    dirty=false
+    planner.show()
+  } else load(p,origin)
 }
 function save() {
+  const value=snapshot()
+  if (!value) return
+  if (projects) { close(); projects.save(); return }
   const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(program)],{type:'application/json'}))
-  a.download=(program.title||'场景')+'.json'
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(value)],{type:'application/json'}))
+  a.download=(value.title||'场景')+'.json'
   a.click()
   dirty=false
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
@@ -479,24 +636,39 @@ function save() {
   draw()
 }
 function replaceOK() {
-  return !dirty || confirm('当前修改尚未保存，确定替换场景？')
+  return !dirty || confirm('当前修改尚未保存，确定替换工程？')
 }
 const projects=iphone && connectProjects(window,{
-  current:()=>program,
+  current:snapshot,
   saved:()=>{ dirty=false },
   replaceOK,
   open(p) {
-    check(p)
     controller?.abort()
     controller=null
-    load(p,'工程')
+    openProject(p,'工程')
   },
   toast
 })
-async function example() {
-  if (!replaceOK()) return
+function beginRead(title) {
   controller?.abort()
   const job=controller=new AbortController()
+  close()
+  $('status').textContent=title
+  $('jobNote').textContent=''
+  $('progress').removeAttribute('value')
+  $('cancel').textContent='取消'
+  job.signal.addEventListener('abort',()=>endRead(job),{once:true})
+  dialog.showModal()
+  return job
+}
+function endRead(job) {
+  if (controller!==job) return
+  dialog.close()
+  controller=null
+}
+async function example() {
+  if (program&&!replaceOK()) return
+  const job=beginRead('正在载入示例')
   try {
     const p=iphone ? JSON.parse(document.getElementById('starter').textContent)
       : await (await fetch('./example.json',{signal:job.signal})).json()
@@ -506,16 +678,13 @@ async function example() {
       if (!program) $('sceneName').textContent='示例加载失败'
       toast('示例未能加载，请从菜单导入 JSON')
     }
-  }
+  } finally { endRead(job) }
 }
 // Optional read-only sample files. Never reuse the user's video or upload
 // an import. Both resources are served with the app, on the same origin.
 async function replay() {
-  if (!replaceOK()) return
-  controller?.abort()
-  const job=controller=new AbortController()
-  close()
-  toast('正在载入视觉重建样片…')
+  if (program&&!replaceOK()) return
+  const job=beginRead('正在载入视觉重建样片')
   try {
     const [programFile,videoFile]=await Promise.all(['./replay.json','./replay.mp4'].map(path=>
       fetch(path,{signal:job.signal,mode:'same-origin'})))
@@ -527,17 +696,17 @@ async function replay() {
     $('toast').hidden=true
   } catch {
     if (controller===job) toast('样片载入失败，请稍后重试')
-  }
+  } finally { endRead(job) }
 }
 $('more').onclick=()=>{
-  open('menu',program?.title||'项目')
+  open('menu',snapshot()?.title||'项目')
   if (visionSummary) element('p',visionSummary,panel)
   if (projects) {
-    if (program) action('存到本机工程',()=>{ close(); projects.save() })
+    if (snapshot()) action('存到本机工程',save)
     action('我的工程',()=>{ close(); projects.library() })
-    element('p','工程保存在本机，包含布景和机位。可在「我的工程」分享 JSON。原视频不会随工程保存。',panel)
-  } else if (program) action('导出场景 JSON',save)
-  action('导入场景 JSON',()=>$('jsonFile').click())
+    element('p','清单和场景保存在本机，可在「我的工程」分享 JSON。原视频不会随工程保存。',panel)
+  } else if (snapshot()) action(program?'导出场景 JSON':'导出清单 JSON',save)
+  action('导入场景或清单 JSON',()=>$('jsonFile').click())
   if (hasReplay) action('看视觉重建样片',replay)
   action('打开内置示例',example)
   if (iphone) action('隐私政策',()=>{
@@ -546,20 +715,34 @@ $('more').onclick=()=>{
     sheet.scrollTop=0
   })
 }
-$('add').onclick=()=>{ pause(); $('videoFile').click() }
+$('projectMenu').onclick=$('more').onclick
+$('savePlan').onclick=save
+$('newStory').onclick=()=>{
+  if (!replaceOK()) return
+  controller?.abort()
+  controller=null
+  clearProject()
+  if (beforeDemo) {
+    draft=beforeDemo.draft
+    dirty=beforeDemo.dirty
+    beforeDemo=null
+  }
+  planner.reset()
+  planner.show()
+}
+$('importVideo').onclick=$('add').onclick=()=>{ pause(); $('videoFile').click() }
 $('jsonFile').onchange=async e=>{
   const file=e.target.files[0]
   e.target.value=''
   if (!file||!replaceOK()) return
-  controller?.abort()
-  const job=controller=new AbortController()
+  const job=beginRead('正在打开工程')
   try {
     if (file.size>96*1024*1024) throw new Error()
     const p=JSON.parse(await file.text())
-    if (controller===job) load(p,'JSON')
+    if (controller===job) openProject(p,'JSON')
   } catch {
-    if (controller===job) { close(); draw(); toast('导入失败，请选择有效的 v1 场景 JSON') }
-  }
+    if (controller===job) toast('导入失败，请选择有效的 v1 场景或清单 JSON')
+  } finally { endRead(job) }
 }
 const stages={
   probe:'读取视频',analyze:'本机分析镜头',build:'构建共享空间',validate:'检查场景',done:'重建完成',
@@ -620,7 +803,7 @@ dialog.oncancel=e=>{ e.preventDefault(); controller?.abort() }
 $('videoFile').onchange=async e=>{
   const file=e.target.files[0]
   e.target.value=''
-  if (!file||!replaceOK()) return
+  if (!file||(program&&!replaceOK())) return
   controller?.abort()
   const job=controller=new AbortController()
   const {signal}=job
@@ -632,6 +815,7 @@ $('videoFile').onchange=async e=>{
     $('progress').value=progress
   }
   $('toast').hidden=true
+  $('cancel').textContent='取消重建'
   $('jobNote').textContent=visionEnabled?'先在本机分析，授权后才发送抽样画面':'视频只在本机处理'
   onProgress({stage:'读取视频',progress:0})
   signal.addEventListener('abort',()=>dialog.close(),{once:true})
@@ -656,7 +840,6 @@ try {
   stage=createStage(world)
   new ResizeObserver(layout).observe($('screens'))
   if (hasReplay && location.hash==='#replay') replay()
-  else example()
 } catch {
-  $('sceneName').textContent='请使用支持 WebGL 2 的浏览器'
+  toast('3D 预览需要 WebGL 2，仍可使用拍摄清单')
 }
