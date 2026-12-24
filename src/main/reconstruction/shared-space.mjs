@@ -104,11 +104,23 @@ function projection(anchor, position, fit) {
 }
 
 function stable(o) {
-  if (!staticRoles.has(o.role) || o.visible === false || o.holding) return false;
+  return staticRoles.has(o.role) && stationary(o);
+}
+function stationary(o) {
+  if (o.visible === false || o.holding) return false;
   if (o.observations?.some(p => ['move','walk','run','jump'].includes(p.action))) return false;
   return !o.keys?.some(k => Math.hypot(...sub(k.position, o.position)) > .001 ||
     k.size?.some((v, i) => Math.abs(v - o.size[i]) > .001) ||
     k.rotation && Math.abs(dot(k.rotation, o.rotation ?? [0,0,0,1])) < .99999);
+}
+
+// Large decor may be labelled as a generic prop. It cannot vote on the
+// camera, and needs independent spatial agreement after registration.
+function decor(o) {
+  return o.role === 'prop' && o.trackId != null && Math.min(o.size[0],o.size[1]) > .6 &&
+    stationary(o) && o.observations?.length && o.observations.every(r =>
+      r.layer === 'back' && r.on == null && r.confidence >= .85 &&
+      (!r.action || r.action === 'unknown' || r.action === 'still'));
 }
 
 function reliable(o) {
@@ -120,6 +132,7 @@ function reliable(o) {
 function links(local, world) {
   const pairs = [];
   for (const a of local) for (const b of world) {
+    if (a.support != null || b.support != null) continue;
     const x = a.object, y = b.object;
     if (x.kind !== y.kind || x.role !== y.role || !!a.strip !== !!b.strip) continue;
     let cost = 0, tracked = false;
@@ -212,6 +225,149 @@ function pan(p, q) {
   return { yaw: 0, scale: 1, translation: [dx,0,0] };
 }
 
+// For supported props the independent single-frame depth estimate can jump
+// with the support. Test for motion in support-relative image coordinates.
+function supportOf(o, objects) {
+  const rows = o.observations;
+  if (!['prop','cup','bowl','bottle'].includes(o.role) || o.holding || o.visible === false ||
+      o.trackId == null || !rows || rows.length < 3 || rows[0].on == null) return;
+  const support = objects.find(s => s.trackId === rows[0].on && stable(s) && reliable(s));
+  if (!support) return;
+  if (o.keys?.some(k => k.visible !== false && !rows.some(r => r.t === k.t) &&
+      Math.hypot(...sub(k.position,o.position)) > .001)) return;
+  const offsets = [];
+  for (const r of rows) {
+    const base = support.observations?.find(s => s.t === r.t)?.box;
+    if (!base || !r.box || r.on !== support.trackId || !(r.confidence >= .8) ||
+        r.action && !['still','unknown'].includes(r.action)) return;
+    offsets.push([0,1].map(i => (r.box[i] + r.box[i+2] - base[i] - base[i+2]) /
+      (2 * (base[i+2] - base[i]))));
+  }
+  if (offsets.every(p => p.every(Number.isFinite) &&
+      offsets.every(q => Math.hypot(...sub(p,q)) < .105))) return support.trackId;
+}
+
+// Resection for level perspective cameras. A partly visible landmark often
+// has a good bearing but an unreliable reconstructed distance. Fit the known
+// world landmarks directly to their observed bearings and apparent sizes.
+function resection(frame, world, initial) {
+  if (frame.layout || frame.locked || !frame.shot.camera.every(k => !k.up && !k.orthoHeight &&
+      k.target[2] < k.position[2] && k.target[0] === k.position[0] && k.target[1] === k.position[1])) return;
+  const rows = [];
+  for (const a of frame.anchors) {
+    const x = a.object;
+    if (x.trackId == null || !a.samples.length || median(x.observations.map(r => r.confidence ?? 0)) < .8) continue;
+    const b = world.find(w => w.object.trackId === x.trackId && w.object.role === x.role &&
+      w.object.kind === x.kind && w.support === a.support && w.samples?.length &&
+      median(w.object.observations.map(r => r.confidence ?? 0)) >= .8);
+    if (!b || rows.some(p => p.b === b)) continue;
+    const { k, box: [l,t,r,d] } = a.samples[a.samples.length >> 1];
+    if (!(r > l && d > t)) continue;
+    const [dx,dy] = k.gateOffset ?? [0,0], f = 1 / span(k,1);
+    const [w,h,z] = b.object.size;
+    rows.push({ a,b,tracked:true, from:x.position, to:b.object.position, k, f, w,h,z,
+      u: ((l+r-1)/2*a.aspect + dx), v: (.5-(t+d)/2 + dy),
+      width:(r-l)*a.aspect, height:d-t, left:l<.015, right:r>.985, top:t<.015, bottom:d>.985 });
+  }
+  const fixed = rows.filter(p => p.a.support == null);
+  if (fixed.length < 3 || Math.max(...fixed.map(p => p.u)) - Math.min(...fixed.map(p => p.u)) < .28) return;
+  const origin = frame.shot.camera[frame.shot.camera.length >> 1].position;
+  if (!(origin[1] > 0)) return;
+  // Hypothesis parameters are the camera centre and yaw at the middle key.
+  // During refinement all other keys follow the same similarity.
+  function residual(p, [cx,cy,cz,yaw]) {
+    const c = Math.cos(yaw), s = Math.sin(yaw);
+    const x = p.to[0]-cx, z = p.to[2]-cz;
+    const scale = cy / origin[1];
+    const depth = -s*x - c*z + (p.k.position[2]-origin[2])*scale;
+    if (depth < .08) return 4;
+    const factor = p.f / depth;
+    const u = (c*x-s*z-(p.k.position[0]-origin[0])*scale)*factor;
+    const v = (p.to[1]-p.k.position[1]*scale)*factor;
+    const width = (Math.abs(c)*p.w + Math.abs(s)*p.z)*factor, height = p.h*factor;
+    // A clipped edge supplies a one-sided constraint, not a silhouette centre.
+    const dx = u-p.u, dy = v-p.v;
+    const eX = (p.left && dx<0 || p.right && dx>0) ? Math.max(0,Math.abs(dx)-width*.45) : dx;
+    const eY = (p.top && dy>0 || p.bottom && dy<0) ? Math.max(0,Math.abs(dy)-height*.45) : dy;
+    const dw = Math.log(width/p.width), dh = Math.log(height/p.height);
+    return Math.hypot(eX, eY*.8, p.left || p.right ? Math.min(dw,0)*.14 : dw*.15,
+      p.top || p.bottom ? Math.min(dh,0)*.12 : dh*.12);
+  }
+  function loss(pose) {
+    if (pose[1] < origin[1]*.65 || pose[1] > origin[1]*1.65) return Infinity;
+    let cost = 0;
+    for (const p of rows) {
+      const e = residual(p,pose);
+      cost += Math.log1p((e/.12)**2) * (p.a.support == null ? 1 : .7);
+    }
+    return cost;
+  }
+  const starts = [];
+  if (initial) starts.push([...point(origin,initial.fit),initial.fit.yaw]);
+  for (let i = 0; i < 24; i++) {
+    const yaw = i*Math.PI/12, c = Math.cos(yaw), s = Math.sin(yaw);
+    let best, min = Infinity;
+    for (const p of rows) {
+      const width = Math.abs(c)*p.w + Math.abs(s)*p.z;
+      const depth = p.f * (p.left || p.right ? p.h/p.height : width/p.width);
+      const x = p.u*depth/p.f;
+      const pose = [p.to[0]-c*x+s*depth,origin[1],p.to[2]+s*x+c*depth,yaw];
+      const cost = loss(pose);
+      if (cost < min) { best = pose; min = cost; }
+    }
+    if (best) starts.push(best);
+  }
+  const candidates = starts.map(pose => ({pose, cost:loss(pose)})).sort((a,b) => a.cost-b.cost).slice(0,6);
+  // Bounded pattern search in camera coordinates and around the centre of
+  // interest. Orbit steps couple yaw and lateral travel under tight framing.
+  for (const candidate of candidates) {
+    for (let step = .32; step >= .002; step /= 2) for (let iter = 0; iter < 5; iter++) {
+      const before = candidate.cost;
+      for (let axis = 0; axis < 5; axis++) for (const sign of [-1,1]) {
+        const [x,y,z,yaw] = candidate.pose;
+        const c = Math.cos(yaw), s = Math.sin(yaw), delta = step*sign;
+        const pose = [x,y,z,yaw];
+        if (axis === 0) { pose[0] += c*delta; pose[2] -= s*delta; }
+        if (axis === 1) { pose[0] += s*delta; pose[2] += c*delta; }
+        if (axis === 2) pose[1] += delta*.4;
+        if (axis === 3) pose[3] += delta*.5;
+        if (axis === 4) {
+          const range = median(rows.map(p => (x-p.to[0])*s + (z-p.to[2])*c));
+          pose[3] += delta;
+          pose[0] += range*(Math.sin(pose[3])-s);
+          pose[2] += range*(Math.cos(pose[3])-c);
+        }
+        const cost = loss(pose);
+        if (cost < candidate.cost) Object.assign(candidate,{pose,cost});
+      }
+      if (before === candidate.cost) break;
+    }
+  }
+  const best = candidates.sort((a,b) => a.cost-b.cost)[0];
+  if (!best) return;
+  // Prefer the geometric estimate when it already explains the same landmarks.
+  if (initial && initial.assigned.length >= rows.length &&
+      best.cost >= .9 * loss(starts[0])) return;
+  const [x,y,z,yaw] = best.pose, scale = y / origin[1];
+  const fit = { yaw,scale,translation:sub([x,y,z],mul(rotate(origin,yaw),scale)) };
+  const inliers = fixed.filter(p => residual(p,best.pose) < .26);
+  if (inliers.length < 3 || inliers.length < fixed.length*.6 ||
+      median(inliers.map(p => residual(p,best.pose))) > .19) return;
+  const accepted = [];
+  for (const p of rows) {
+    const error = horizontal(sub(point(p.from,fit),p.to));
+    const imageError = projection(p.a,p.to,fit);
+    if (!Number.isFinite(imageError) || residual(p,best.pose) > (p.a.support == null ? .55 : .32)) continue;
+    accepted.push({...p,error,imageError});
+  }
+  // A support-relative observation cannot validate the support itself.
+  const assigned = accepted.filter(p => p.a.support == null ||
+    accepted.some(q => q.a.object.trackId === p.a.support));
+  if (assigned.filter(p => p.a.support == null).length < 3 ||
+      initial && assigned.length < initial.assigned.length) return;
+  return { fit,assigned,method:'anchors', reprojected:true };
+}
+
 function register(frame, world) {
   const pairs = links(frame.anchors, world);
   if (frame.locked) {
@@ -293,6 +449,11 @@ function prepare(scene, traces, aspect, ids) {
     }
   }
   const vision = frames.some(f => f.objects.some(o => o.source !== 'motion-residual'));
+  const supported = new Map();
+  for (const f of frames) for (const o of f.objects) {
+    const id = supportOf(o,f.objects);
+    if (id != null) supported.set(o,id);
+  }
   const supplied = scene.objects.some(o => o.source === 'provided' || o.source === 'manual');
   for (const f of frames) {
     const { shot, trace } = f;
@@ -304,14 +465,19 @@ function prepare(scene, traces, aspect, ids) {
     f.locked = shot.cameraProvided === true || (cameraSource == null ? !prior :
       !['flow','fixed-prior','estimated','auto'].includes(cameraSource));
     for (const object of f.objects) {
-      if (!stable(object) || !reliable(object)) continue;
+      const support = supported.get(object);
+      if (support != null) {
+        const same = frames.flatMap(v => v.objects).filter(o => o.trackId === object.trackId && o.role === object.role);
+        if (same.length < 2 || same.some(o => supported.get(o) !== support)) continue;
+      } else if (!stable(object)) continue;
+      if (!reliable(object)) continue;
       const samples = [];
       for (const obs of object.observations ?? []) {
         if (!Array.isArray(obs.box) || obs.box.length !== 4 || !obs.box.every(Number.isFinite)) continue;
         const k = sample(shot.camera, obs.t);
         samples.push({ k, ...basis(k), box: obs.box });
       }
-      const a = { object, samples, aspect };
+      const a = { object, samples, aspect, support };
       a.imageError = projection(a, object.position, identity);
       if (a.imageError == null || a.imageError < .75) f.anchors.push(a);
     }
@@ -338,6 +504,7 @@ function diagnostic(frame, result) {
   const image = assigned.map(p => p.imageError).filter(Number.isFinite);
   return {
     shotId: frame.shot.id, method, anchorCount: frame.anchors.length,
+    ...(result.reprojected && { reprojected:true }),
     ...(method === 'local' && { reason: frame.anchors.length < 2 ? 'insufficient-anchors' : 'no-consensus' }),
     matches: assigned.map(p => ({ from: p.a.object.id, to: p.b.object.id,
       evidence: p.tracked ? 'track' : p.a.strip ? 'layout' : 'geometry', error: round(p.error) })),
@@ -360,8 +527,7 @@ function localRepeats(frame, world) {
   return evaluate(identity, candidates).assigned;
 }
 
-function absorb(match, shot, remove, remap) {
-  const o = match.a.object, kept = match.b.object;
+function absorb(o, kept, shot, remove, remap) {
   kept.sourceShots.push(shot.id);
   if (o.observations) kept.observations = [...(kept.observations ?? []), ...o.observations]
     .sort((a,b) => a.t - b.t);
@@ -407,6 +573,7 @@ function solve(scene, traces, aspect, ids) {
     if (o.source === 'edge-layout' && o.shared && !o.manual && !o.edited) remove.add(o);
   }
   const remap = new Map();
+  const decorations = new Map();
   const pending = new Set(frames);
   // Seed the coordinate system with calibrated shots or the most complete
   // view. Try deferred cuts again once a bridging shot contributes landmarks.
@@ -425,11 +592,21 @@ function solve(scene, traces, aspect, ids) {
         if (o.keys) o.keys = o.keys.map(k => pose(k, fit));
       }
     }
+    for (const o of objects.filter(decor)) {
+      const prior = decorations.get(o.trackId), kept = prior?.object;
+      if (!kept) decorations.set(o.trackId,{object:o,shot});
+      else if (assigned.length >= 3 && prior.shot !== shot && kept.kind === o.kind &&
+          Math.hypot(...sub(kept.position,o.position)) < .35 * Math.max(...kept.size) &&
+          kept.size.every((v,i) => ratio(v,o.size[i]) < 1.5)) {
+        if (!kept.shared) share(kept,[prior.shot.id]);
+        absorb(o, kept, shot, remove, remap);
+      }
+    }
     for (const a of anchors) {
       const o = a.object;
       const match = assigned.find(p => p.a === a);
       if (match) {
-        absorb(match, shot, remove, remap);
+        absorb(o, match.b.object, shot, remove, remap);
         continue;
       }
       if (a.strip) {
@@ -443,6 +620,8 @@ function solve(scene, traces, aspect, ids) {
         // Same ID failed consensus. Preserve the local object and its keys.
         continue;
       }
+      // Keep animation until another registered view confirms a stationary prop.
+      if (a.support != null) a.pendingKeys = o.keys;
       share(o, [shot.id]);
       world.push(a);
     }
@@ -451,14 +630,20 @@ function solve(scene, traces, aspect, ids) {
   while (pending.size && world.length) {
     const before = pending.size;
     for (const f of pending) {
-      const result = register(f, world);
+      const spatial = register(f, world);
+      const result = resection(f,world,spatial) ?? spatial;
       if (result) apply(f, result);
     }
     if (pending.size === before) break;
   }
+  for (const a of world) if (a.support != null && a.object.sourceShots.length === 1) {
+    delete a.object.shared;
+    delete a.object.sourceShots;
+    if (a.pendingKeys) a.object.keys = a.pendingKeys;
+  }
   for (const f of pending) {
     const assigned = localRepeats(f, world);
-    for (const match of assigned) absorb(match, f.shot, remove, remap);
+    for (const match of assigned) absorb(match.a.object, match.b.object, f.shot, remove, remap);
     f.diagnostic = diagnostic(f, { fit: identity, assigned, method: 'local' });
   }
   // Some v1 producers only supply a shot ID or observation times. A failed
@@ -470,7 +655,8 @@ function solve(scene, traces, aspect, ids) {
     if (start > frames[0].shot.start) o.keys.unshift({ t: frames[0].shot.start, position: o.position, visible: false });
   }
   const order = new Map(frames.map((f,i) => [f.shot.id, i]));
-  for (const a of world) a.object.sourceShots.sort((a,b) => order.get(a) - order.get(b));
+  for (const a of world) a.object.sourceShots?.sort((a,b) => order.get(a) - order.get(b));
+  for (const { object } of decorations.values()) object.sourceShots?.sort((a,b) => order.get(a) - order.get(b));
 
   const all = [...order.keys()];
   if (floors.length) share(floors[0], all.slice());

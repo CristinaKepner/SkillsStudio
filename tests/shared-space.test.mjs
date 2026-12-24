@@ -243,3 +243,81 @@ test('vision refinement can supersede a solved draft once without overwriting la
   scene.shots[1].camera[0].position[1] = 2;
   assert.deepEqual(shareSceneSpace(result), result);
 });
+
+// Generate boxes from a known second camera, then deliberately replace each
+// reconstructed depth independently. No single similarity can repair the points.
+function croppedRoom() {
+  const p = program();
+  const scene = p.scenes[0];
+  const layout = [
+    ['chair',-1.7,1.2,.55], ['sofa',-.1,-.35,.9], ['table',0,1,.75],
+    ['lamp',1.1,.5,.5], ['shelf',-1.3,-.6,.85], ['cup',.08,1,.13],
+  ];
+  for (const t of [0,1]) {
+    scene.shots[t].camera = [camera(t)];
+    const yaw = t ? .47 : 0, c = Math.cos(yaw), s = Math.sin(yaw);
+    for (const [n,[role,x,z,size]] of layout.entries()) {
+      const y = role === 'cup' ? .815 : size/2;
+      const dx = x-(t ? 1.5 : 0), dz = z-(t ? 3.2 : 5);
+      const depth = -s*dx-c*dz, h = 2*depth*Math.tan(Math.PI/8);
+      const u = .5+(c*dx-s*dz)/h*9/16, v = .5-(y-1)/h;
+      const w = size*(Math.abs(c)+Math.abs(s))/h*9/16;
+      const box = [u-w/2,v-size/h/2,u+w/2,v+size/h/2].map(a => Math.min(1,Math.max(0,a)));
+      const factor = t ? [.42,1.4,.9,1.7,.65,1.2][n] : 1;
+      const o = asset(t,n+1,role,(c*dx-s*dz)*factor,5-depth*factor,size*factor);
+      o.position[1] = 1+(y-1)*factor;
+      o.observations = [.1,.5,.9].map(dt => ({ t:t+dt, confidence:.92,box:box.slice(),
+        ...(role === 'cup' && { on:3 }) }));
+      scene.objects.push(o);
+    }
+  }
+  return p;
+}
+
+test('image resection resolves conflicting depths and tracks a stationary supported prop', () => {
+  const p = croppedRoom();
+  const s = solve(p);
+  const report = s.space.shots[1];
+  assert.equal(report.reprojected, true);
+  assert.ok(Math.abs(report.transform.yaw - .47) < .12);
+  assert.ok(report.meanImageError < .06);
+  assert.equal(report.matches.length,6);
+  assert.equal(s.objects.length,6);
+  assert.deepEqual(s.objects.find(o => o.role === 'cup').sourceShots,['s0','s1']);
+});
+
+test('moving a prop relative to its support keeps both local tracks and their visibility', () => {
+  const p = croppedRoom();
+  const cup = p.scenes[0].objects.at(-1);
+  cup.observations[2].box[0] += .17;
+  cup.observations[2].box[2] += .17;
+  cup.keys.splice(2,0,{ t:1.9,position:[.5,.8,1],visible:true });
+  const s = solve(p);
+  const cups = s.objects.filter(o => o.role === 'cup');
+  assert.equal(cups.length,2);
+  assert.ok(cups.every(o => !o.shared && o.keys.length));
+  assert.equal(visibleAt(cups[1],.5),false);
+  assert.equal(visibleAt(cups[1],1.5),true);
+});
+
+test('image resection respects provided cameras and does not solve from props alone', () => {
+  const p = croppedRoom();
+  p.provenance.trace[1].camera = 'provided';
+  assert.deepEqual(solve(p).shots[1],p.scenes[0].shots[1]);
+  p.provenance.trace[1].camera = 'flow';
+  p.scenes[0].objects = p.scenes[0].objects.filter(o => ['table','cup'].includes(o.role));
+  const scene = solve(p);
+  assert.equal(scene.space.shots[1].method,'local');
+  assert.equal(scene.objects.filter(o => o.role === 'cup' && !o.shared).length,2);
+});
+
+test('large background decor requires independent agreement in world space', () => {
+  const p = reverse();
+  const a = asset(0,17,'prop',-1,-1,1.4);
+  const b = asset(1,17,'prop',1,1,.7);
+  for (const o of [a,b]) o.observations[0].layer = 'back';
+  p.scenes[0].objects.push(a,b);
+  assert.deepEqual(solve(p).objects.find(o => o.id === a.id).sourceShots,['s0','s1']);
+  b.position[0] += 2;
+  assert.equal(solve(p).objects.filter(o => o.role === 'prop').length,2);
+});
