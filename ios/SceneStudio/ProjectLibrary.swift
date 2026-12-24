@@ -5,6 +5,7 @@ struct ProjectLibrary: View {
     let open: (String) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var projects: [SavedProject] = []
     @State private var busy = true
     @State private var pendingDeletion: SavedProject?
@@ -13,6 +14,16 @@ struct ProjectLibrary: View {
     var body: some View {
         NavigationStack {
             List {
+                if !busy && projects.isEmpty {
+                    ContentUnavailableView {
+                        Label("暂无工程", systemImage: "folder")
+                            .symbolRenderingMode(.hierarchical)
+                    } description: {
+                        Text("在项目菜单中选“存到本机工程”。原视频不会复制。")
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                }
                 Section {
                     ForEach(projects) { project in
                         row(project)
@@ -23,7 +34,7 @@ struct ProjectLibrary: View {
                     }
                 } footer: {
                     if !projects.isEmpty {
-                        Text("每次保存都会保留一份独立的工程。分享的 JSON 包含场景和机位，不含原视频。")
+                        Text("每次另存一份。分享的 JSON 含场景和机位，可能含原文件名，不含视频。")
                     }
                 }
             }
@@ -34,19 +45,20 @@ struct ProjectLibrary: View {
             .overlay {
                 if busy {
                     ProgressView()
-                } else if projects.isEmpty {
-                    ContentUnavailableView {
-                        Label("还没有本机工程", systemImage: "folder")
-                    } description: {
-                        Text("在项目菜单中选择“存到本机工程”，即可在这里重新打开或分享场景。原视频不会复制。")
-                    }
+                        .accessibilityLabel("正在处理工程")
                 }
             }
             .navigationTitle("我的工程")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("完成") { dismiss() }.disabled(busy)
+                    Button { dismiss() } label: {
+                        Label("完成", systemImage: "checkmark")
+                            .labelStyle(.iconOnly)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .disabled(busy)
                 }
             }
             .task {
@@ -61,7 +73,7 @@ struct ProjectLibrary: View {
                 Button("删除", role: .destructive) { remove(project) }
                 Button("取消", role: .cancel) {}
             } message: { project in
-                Text("“\(project.title)”这份工程将永久删除。原视频不受影响。")
+                Text("将永久删除“\(project.title)”（\(project.savedAt.formatted(date: .numeric, time: .standard))）。原视频不受影响。")
             }
             .alert("操作失败", isPresented: Binding(
                 get: { failure != nil },
@@ -73,42 +85,54 @@ struct ProjectLibrary: View {
             }
         }
         .preferredColorScheme(.dark)
-        .tint(Color(red: 1, green: 0.6, blue: 0.36))
+        .tint(Color(red: 1, green: 151 / 255, blue: 80 / 255))
         .interactiveDismissDisabled(busy)
     }
 
     private func row(_ project: SavedProject) -> some View {
-        HStack(spacing: 0) {
+        let layout = typeSize >= .xxLarge
+            ? AnyLayout(VStackLayout(alignment: .trailing, spacing: 0))
+            : AnyLayout(HStackLayout(spacing: 0))
+        let date = project.savedAt.formatted(date: .numeric, time: .standard)
+        return layout {
             Button {
                 load(project)
             } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: "film.stack")
-                        .font(.title2)
-                        .foregroundStyle(.tint)
+                HStack(spacing: 10) {
+                    if !typeSize.isAccessibilitySize {
+                        Image(systemName: "film.stack")
+                            .font(.title3.weight(.regular))
+                            .foregroundStyle(.tint)
+                            .accessibilityHidden(true)
+                    }
                     VStack(alignment: .leading, spacing: 5) {
                         Text(project.title)
                             .font(.headline)
-                            .lineLimit(2)
-                        Text("\(project.savedAt.formatted(date: .numeric, time: .standard)) · \(ByteCountFormatter.string(fromByteCount: project.size, countStyle: .file))")
+                            .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                        Text("\(date) · \(ByteCountFormatter.string(fromByteCount: project.size, countStyle: .file))")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityHint("打开工程")
-            ShareLink(item: project.url) {
-                Image(systemName: "square.and.arrow.up").frame(width: 44, height: 44)
+            HStack(spacing: 4) {
+                ShareLink(item: project.url) {
+                    Label("分享", systemImage: "square.and.arrow.up")
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel("分享 \(project.title) 的 JSON，\(date)")
+                .accessibilityHint("可能含原文件名，不含视频")
+                deleteButton(project)
+                    .accessibilityLabel("删除 \(project.title)，\(date)")
             }
+            .labelStyle(.iconOnly)
             .buttonStyle(.borderless)
-            .accessibilityLabel("分享 \(project.title) 的 JSON")
-            deleteButton(project)
-                .labelStyle(.iconOnly)
-                .buttonStyle(.borderless)
-                .accessibilityLabel("删除 \(project.title)")
         }
     }
 
@@ -116,7 +140,9 @@ struct ProjectLibrary: View {
         Button(role: .destructive) {
             pendingDeletion = project
         } label: {
-            Label("删除", systemImage: "trash").frame(minWidth: 44, minHeight: 44)
+            Label("删除", systemImage: "trash")
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
         }
     }
 
