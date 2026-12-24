@@ -1,0 +1,166 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { shareSceneSpace } from '../src/main/reconstruction/shared-space.mjs';
+import { validateProgram } from '../src/main/reconstruction/validate.mjs';
+import { objectAt, visibleAt } from '../src/renderer/reconstruction-model.mjs';
+
+const camera = (t, x = 0) => ({ t, position: [x, 1, 5], target: [x, 1, 0], fov: 45 });
+function program(n = 2) {
+  const shots = Array.from({ length: n }, (_, i) => ({
+    id: 's' + i, name: 'shot', start: i, end: i+1, camera: [camera(i), camera(i+.9,.5)],
+  }));
+  return { version: 1, width: 1280, height: 720, fps: 24, title: 'Set', duration: n,
+    scenes: [{ id: 'room', name: 'room', objects: [], shots }],
+    provenance: { trace: shots.map(s => ({ shotId: s.id, camera: 'flow', similarity: .9 })) } };
+}
+
+function asset(t, trackId, role, x, z, scale = 1) {
+  const position = [x,.5*scale,z], id = t + '-' + trackId;
+  return { id, name: id, trackId, role, kind: 'box', position, size: [scale,scale,scale],
+    source: 'vision', observations: [{ t: t+.5, confidence: .9 }], keys: [
+      ...(t ? [{ t: 0, position, visible: false }] : []),
+      { t, position, visible: true }, { t: t+1, position, visible: false },
+    ] };
+}
+
+function solve(p) {
+  const original = structuredClone(p);
+  const result = shareSceneSpace(p);
+  assert.deepEqual(p, original);
+  assert.notEqual(p.scenes[0], result.scenes[0]);
+  assert.deepEqual(validateProgram(result), { ok: true, issues: [] });
+  assert.deepEqual(shareSceneSpace(result), result);
+  return result.scenes[0];
+}
+
+function close(a,b) {
+  assert.equal(a.length,b.length);
+  assert.ok(a.every((x,i) => Math.abs(x-b[i]) < 1e-6), a + ' vs ' + b);
+}
+
+function reverse() {
+  const p = program();
+  const s = p.scenes[0];
+  // World = rotateY(pi) * local * 2 + [1,0,1].
+  s.objects = [
+    asset(0,1,'chair',-1,0), asset(0,2,'chair',1,0), asset(0,3,'lamp',2,2),
+    asset(1,1,'chair',1,.5,.5), asset(1,2,'chair',0,.5,.5), asset(1,3,'lamp',-.5,-.5,.5),
+  ];
+  return p;
+}
+
+test('reverse angle, two identical chairs, complete camera path and animated props', () => {
+  const p = reverse(), s = p.scenes[0];
+  const prop = asset(1,4,'prop',0,.5,.5);
+  prop.keys.splice(2, 0, { t: 1.6, position: [.5,1,.5], size: [.1,.2,.3], rotation: [0,0,0,1] });
+  s.objects.push(prop);
+  for (const k of s.shots[1].camera) Object.assign(k, { up: [.6,.8,0], gateOffset: [.1,.05], orthoHeight: 2 });
+  p.provenance.trace[1].tracks = ['1-1','1-2','1-3','1-4'];
+  const result = shareSceneSpace(p);
+  assert.deepEqual(result.provenance.trace[1].tracks, ['0-1','0-2','0-3','1-4']);
+  const { objects, shots, space } = solve(p);
+  assert.equal(space.shots[1].method, 'anchors');
+  assert.equal(space.shots[1].matches.length, 3);
+  assert.equal(space.shots[1].rmsXZ, 0);
+  assert.equal(objects.filter(o => o.role === 'chair').length, 2);
+  close(shots[1].camera[0].position,[1,2,-9]);
+  close(shots[1].camera[1].position,[0,2,-9]);
+  close(shots[1].camera[1].target,[0,2,1]);
+  close(shots[1].camera[1].up,[-.6,.8,0]);
+  assert.equal(shots[1].camera[1].orthoHeight, 4);
+  assert.deepEqual(shots[1].camera[1].gateOffset,[.1,.05]);
+  const moving = objects.find(o => o.id === prop.id);
+  close(moving.position,[1,.5,0]);
+  close(moving.keys[2].position,[0,2,0]);
+  close(moving.keys[2].size,[.2,.4,.6]);
+  assert.ok(Math.abs(moving.keys[2].rotation[1]) > .999);
+  assert.deepEqual(moving.keys.map(k => [k.t,k.visible]), prop.keys.map(k => [k.t,k.visible]));
+  assert.equal(visibleAt(moving,.5), false);
+  assert.equal(visibleAt(moving,1.3), true);
+  const chair = objects.find(o => o.id === '0-1');
+  assert.equal(chair.shared, true);
+  assert.equal('keys' in chair, false);
+  assert.deepEqual(chair.sourceShots,['s0','s1']);
+  assert.equal(chair.observations.length, 2);
+  chair.position[0] += 3;
+  for (const time of [.5,1.5]) close(objectAt(chair,time).position,[2,.5,0]);
+  assert.equal(shareSceneSpace(result).scenes[0].objects.length, objects.length);
+});
+
+test('inconsistent track is excluded from alignment and retained as a local estimate', () => {
+  const p = reverse();
+  p.scenes[0].objects.push(asset(0,9,'desk',0,2), asset(1,9,'desk',8,4,.5));
+  for (const o of p.scenes[0].objects.filter(o => o.trackId === 9)) o.role = 'table';
+  const { space, objects } = solve(p);
+  assert.equal(space.shots[1].matches.length, 3);
+  assert.equal(objects.filter(o => o.role === 'table').length, 2);
+  assert.equal(visibleAt(objects.find(o => o.id === '1-9'), .5), false);
+});
+
+test('a geometrically consistent constellation can recover renumbered tracks', () => {
+  const p = reverse();
+  for (const o of p.scenes[0].objects.slice(3)) o.trackId += 20;
+  const { objects, space } = solve(p);
+  assert.equal(objects.length, 3);
+  assert.ok(space.shots[1].matches.every(p => p.evidence === 'geometry'));
+});
+
+test('one anchor, low confidence or no match leaves an independent shot local', () => {
+  const p = reverse(), scene = p.scenes[0];
+  scene.objects[4].observations[0].confidence = .2;
+  scene.objects[5].observations[0].projectionError = 1;
+  const result = solve(p);
+  assert.deepEqual(result.shots[1],scene.shots[1]);
+  assert.deepEqual(result.objects.slice(3),scene.objects.slice(3));
+  assert.equal(result.space.shots[1].method, 'local');
+  assert.equal(result.space.shots[1].transform, null);
+  assert.equal(result.space.shots[1].rmsXZ, null);
+});
+
+test('provided extrinsics, manual assets and distinct scenes are preserved', () => {
+  const p = reverse(), s = p.scenes[0];
+  p.provenance.trace.forEach(row => row.camera = 'provided');
+  const manual = { ...asset(1,7,'chair',0,0), source: 'provided', model: { ref: 'chair' } };
+  s.objects.push(manual);
+  p.duration = 3;
+  p.scenes.push({ id: 'room2', name: 'room2', objects: [asset(2,1,'chair',-1,0)],
+    shots: [{ id: 's2', name: 'new', start: 2, end: 3, camera: [camera(2)] }] });
+  p.scenes[1].objects[0].keys.shift();
+  const result = solve(p);
+  assert.deepEqual(result.shots, s.shots);
+  assert.deepEqual(result.objects.find(o => o.id === manual.id),manual);
+  assert.equal(result.objects.filter(o => o.trackId === 1).length,2);
+  assert.deepEqual(shareSceneSpace(p).scenes[1].objects[0].sourceShots,['s2']);
+});
+
+test('mobile layout and desktop proxies agree, bad cuts fall back, only one reference floor remains', () => {
+  const p = program(3);
+  const layout = [
+    { x: .2, w: .2, edgeY: .1, luma: 50 },
+    { x: .4, w: .2, edgeY: .5, luma: 110 },
+    { x: .8, w: .3, edgeY: .8, luma: 190 },
+  ];
+  p.provenance.trace.forEach((row,i) => {
+    row.layout = layout.map(a => ({ ...a, x: a.x - .1*i }));
+    if (i === 2) row.similarity = .35;
+  });
+  p.scenes[0].objects = ['floor','floor-2'].map(id => ({ id, name: id, kind: 'plane',
+    source: 'assumed', position: [0,-.025,0], size: [20,.05,20] }));
+  const { space, objects, shots } = solve(p);
+  assert.deepEqual(space.shots.map(s => s.method),['reference','layout','local']);
+  assert.equal(objects.length,4);
+  assert.equal(objects.filter(o => o.shared && !o.keys).length,4);
+  assert.ok(shots[1].camera[0].position[0] > .8);
+  assert.deepEqual(shots[2],p.scenes[0].shots[2]);
+  p.scenes[0].objects.push(...objects.slice(1).map(({ shared, sourceShots, ...o }) => o));
+  const desktop = solve(p);
+  assert.deepEqual(desktop.shots, shots);
+  assert.deepEqual(desktop.objects, objects);
+});
+
+test('old supplied programs are readable without generating scenery', () => {
+  const p = program();
+  p.scenes[0].objects.push({ ...asset(0,1,'chair',0,0), source: 'provided' });
+  assert.deepEqual(solve(p), p.scenes[0]);
+  assert.throws(() => shareSceneSpace({ version: 2 }), /v1/);
+});
