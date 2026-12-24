@@ -10,7 +10,7 @@ const hasReplay = typeof __ROOM_REPLAY__ !== 'undefined' && __ROOM_REPLAY__
 import { cameraAt, cutsOf, cutAt, clamp, objectAt } from '../src/renderer/reconstruction-model.mjs'
 
 const $ = id=>document.getElementById(id)
-const nativeVision=iphone && globalThis.webkit?.messageHandlers?.studioVision
+const nativeVision=iphone ? globalThis.webkit?.messageHandlers?.studioVision : null
 const visionEnabled=iphone ? !!nativeVision : document.querySelector('meta[name=scene-vision]')?.content==='enabled'
 const paths = {
   xAdd:'M6 4h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V7q0-3 3-3ZM8 12h8m-4-4v8',
