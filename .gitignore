@@ -6,4 +6,13 @@ workspace/
 *.log
 .env
 resources/defaults.json
+/ios/Web/
+/ios/DerivedData/
+xcuserdata/
+*.xcuserstate
+*.mobileprovision
+*.p12
+*.p8
+*.ipa
+*.xcarchive/
 __pycache__/

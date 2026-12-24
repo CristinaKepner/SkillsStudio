@@ -84,9 +84,12 @@ async function decode(file, signal, notify, authorize) {
     }
     notify('build', end + .02);
     const draft = analysis.finish();
-    const { result, visionStatus } = await tryVision(draft, {
-      authorize, signal, notify, video, canvas, context, seek, release, refine: analysis.refine,
-    });
+    // The standalone iPhone bundle runs on-device without a network adapter.
+    const { result, visionStatus } = typeof __IPHONE_EDITOR__ !== 'undefined' && __IPHONE_EDITOR__
+      ? { visionStatus: { status: 'local', shots: draft.scenes.reduce((n,s)=>n+s.shots.length,0), enhancedShots: 0 } }
+      : await tryVision(draft, {
+        authorize, signal, notify, video, canvas, context, seek, release, refine: analysis.refine,
+      });
     check(signal);
     const program = result ?? analysis.refine(shareSceneSpace(draft));
     program.provenance.visionStatus = visionStatus;

@@ -1,10 +1,12 @@
 import { createStage } from './stage.mjs'
 import { validateProgram } from '../src/main/reconstruction/validate.mjs'
+import { connectProjects } from './ios-projects.mjs'
+const iphone=typeof __IPHONE_EDITOR__!=='undefined' && __IPHONE_EDITOR__
 const hasReplay = typeof __ROOM_REPLAY__ !== 'undefined' && __ROOM_REPLAY__
 import { cameraAt, cutsOf, cutAt, clamp, objectAt } from '../src/renderer/reconstruction-model.mjs'
 
 const $ = id=>document.getElementById(id)
-const visionEnabled=document.querySelector('meta[name=scene-vision]')?.content==='enabled'
+const visionEnabled=!iphone && document.querySelector('meta[name=scene-vision]')?.content==='enabled'
 const paths = {
   space:'M12 2 22 7.5 12 13 2 7.5Z M2 8v9l10 5 10-5V8 M12 13v9 M7 5l10 5.5v4',
   plus:'M12 4v16M4 12h16',more:'M4 12h.5m7.25 0h.5m7.25 0h.5',
@@ -477,15 +479,27 @@ function save() {
   draw()
 }
 function replaceOK() {
-  return !dirty || confirm('当前移动尚未导出，确定替换场景？')
+  return !dirty || confirm('当前修改尚未保存，确定替换场景？')
 }
+const projects=iphone && connectProjects(window,{
+  current:()=>program,
+  saved:()=>{ dirty=false },
+  replaceOK,
+  open(p) {
+    check(p)
+    controller?.abort()
+    controller=null
+    load(p,'工程')
+  },
+  toast
+})
 async function example() {
   if (!replaceOK()) return
   controller?.abort()
   const job=controller=new AbortController()
   try {
-    const data=await fetch('./example.json',{signal:job.signal})
-    const p=await data.json()
+    const p=iphone ? JSON.parse(document.getElementById('starter').textContent)
+      : await (await fetch('./example.json',{signal:job.signal})).json()
     if (controller===job) load(p,'示例')
   } catch {
     if (controller===job) {
@@ -518,7 +532,11 @@ async function replay() {
 $('more').onclick=()=>{
   open('menu',program?.title||'项目')
   if (visionSummary) element('p',visionSummary,panel)
-  if (program) action('导出场景 JSON',save)
+  if (projects) {
+    if (program) action('存到本机工程',()=>{ close(); projects.save() })
+    action('我的工程',()=>{ close(); projects.library() })
+    element('p','工程保存在本机，包含布景和机位。可在「我的工程」分享 JSON。原视频不会随工程保存。',panel)
+  } else if (program) action('导出场景 JSON',save)
   action('导入场景 JSON',()=>$('jsonFile').click())
   if (hasReplay) action('看视觉重建样片',replay)
   action('打开内置示例',example)

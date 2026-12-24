@@ -1,0 +1,62 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { connectProjects } from '../mobile/ios-projects.mjs'
+import { validateProgram } from '../src/main/reconstruction/validate.mjs'
+
+test('iOS has a complete local editor with matching CSP and no private service adapter', async t => {
+  const dir = await mkdtemp(join(tmpdir(),'iphone-editor-'))
+  t.after(()=>rm(dir,{recursive:true,force:true}))
+  execFileSync(process.execPath,['scripts/build-ios.mjs',dir])
+  const html = await readFile(join(dir,'index.html'),'utf8')
+  const source = html.match(/<script>([\s\S]+?)<\/script>/)[1]
+  const hash = createHash('sha256').update(source).digest('base64')
+  assert.ok(html.includes("script-src 'sha256-"+hash+"'"))
+  assert.match(html,/connect-src 'none'/)
+  assert.doesNotMatch(html, /SCENE_VISION_|\/api\/vision|<script [^>]*src=|<link [^>]*href=/)
+  assert.match(source,/studioOpenProject/)
+  const sample = JSON.parse(html.match(/id="starter" type="application\/json">(.+?)<\/script>/)[1])
+  assert.ok(validateProgram(sample).ok)
+  assert.equal(sample.scenes[0].shots.length,3)
+  assert.match(await readFile(join(dir,'three-license.txt'),'utf8'),/MIT License/i)
+})
+
+test('iPhone project messages preserve edits made while a save is pending',()=>{
+  let saved=0, active={title:'客厅',revision:1}, allow=false
+  const messages=[], notes=[]
+  assert.equal(connectProjects({},{}),null)
+  const host={webkit:{messageHandlers:{studio:{postMessage:value=>messages.push(value)}}}}
+  const project=connectProjects(host,{
+    current:()=>active, replaceOK:()=>allow, saved:()=>saved++,
+    open:p=>{ if(!p?.title) throw Error('bad program'); active=p },
+    toast:value=>notes.push(value)
+  })
+  project.save()
+  project.save()
+  assert.deepEqual(messages,[{action:'save',json:JSON.stringify(active)}])
+  active.revision++
+  host.studioDidSave(true)
+  assert.equal(saved,0)
+  project.save()
+  host.studioDidSave(false)
+  assert.equal(saved,0)
+  project.save()
+  host.studioDidSave(true)
+  assert.equal(saved,1)
+  project.library()
+  assert.equal(messages.length,3)
+  allow=true
+  project.library()
+  assert.deepEqual(messages.at(-1),{action:'library'})
+  assert.equal(host.studioOpenProject('{'),false)
+  assert.equal(host.studioOpenProject('{}'),false)
+  assert.equal(active.revision,2)
+  assert.equal(host.studioOpenProject(messages[0].json),true)
+  assert.equal(active.revision,1)
+  host.studioDidSave(true)
+  assert.equal(saved,1)
+})
