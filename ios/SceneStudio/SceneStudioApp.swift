@@ -24,6 +24,7 @@ private struct StudioHost: UIViewControllerRepresentable {
 private final class StudioController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
     private let store = ProjectStore()
     private let planner = StudioPlanner()
+    private lazy var vision = StudioVision(planner: planner)
     private let entry = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Web")
     private let browser: WKWebView = {
         let config = WKWebViewConfiguration()
@@ -52,6 +53,12 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
             return self.view.window
         }
         browser.configuration.userContentController.addScriptMessageHandler(planner, contentWorld: .page, name: "studioGPT")
+        vision.presenterForMessage = { [weak self] message in
+            guard let self, message.webView === self.browser, self.trusted(message.frameInfo),
+                  self.viewIfLoaded?.window != nil else { return nil }
+            return self
+        }
+        browser.configuration.userContentController.addScriptMessageHandler(vision, contentWorld: .page, name: "studioVision")
         browser.isOpaque = false
         browser.backgroundColor = .black
         browser.scrollView.contentInsetAdjustmentBehavior = .never
@@ -84,6 +91,8 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
         finishConfirm(false)
         saveTask?.cancel()
         browser.configuration.userContentController.removeScriptMessageHandler(forName: "studio")
+        vision.shutdown()
+        browser.configuration.userContentController.removeScriptMessageHandler(forName: "studioVision", contentWorld: .page)
         planner.stop()
         browser.configuration.userContentController.removeScriptMessageHandler(forName: "studioGPT", contentWorld: .page)
         browser.navigationDelegate = nil
@@ -102,6 +111,7 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
     }
 
     private func showRetry(_ reason: String) {
+        vision.shutdown()
         planner.stop()
         finishConfirm(false)
         saveTask?.cancel()
@@ -123,6 +133,7 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
 
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
         let allowed = action.targetFrame?.isMainFrame == true && isEntry(action.request.url)
+        if allowed { vision.shutdown() }
         return allowed ? .allow : .cancel
     }
 
