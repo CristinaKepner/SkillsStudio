@@ -48,6 +48,89 @@ const themes = [
   [/孤独|想念|离别|难过|安静/, '让空处占大半个画面，等最后一点动静消失。'],
 ]
 
+// Use the brief alone for staging. Match specific settings before broad
+// subjects, so a sunset outdoors doesn't call for a window, for example.
+const vignettes = [
+  [/旧照|老照|旧相片|老相片|旧相册|老相册|翻到.*照片/, [
+    ['翻出那张旧照', '从上方拍，让翻照片的手指也入画。'],
+    ['指尖停在画里', '点一下照片上最想细看的地方，手指别挡住它。'],
+    ['再看整张照片', '把手移开，留出照片四周的边。'],
+  ]],
+  [/山[里中间].*(?:醒|清晨)|清晨.*山[里中间]/, [
+    ['醒来第一眼', '躺着拍刚睁眼的视角，画面下沿留一点被角。'],
+    ['晨光照在手上', '把手伸到晨光里，拍光从指缝透过来。'],
+    ['抬眼看群山', '把山脊放在画面下半部，多留一些天空。'],
+  ]],
+  [/狗.*兜风|兜风.*狗/, [
+    ['车窗边露出耳朵', '停车后从后座拍，画面下沿只露一点狗耳朵。'],
+    ['窗边的小狗侧脸', '把镜头降到宠物视线高度，在鼻尖前留些空。'],
+    ['小狗和窗外风景', '从车内拍全小狗和车窗，让窗框围住风景。'],
+  ]],
+  [/饺子|包饺|水饺/, [
+    ['摊开一张饺子皮', '从手心上方拍，把整张圆皮拍全。'],
+    ['放馅捏合饺子皮', '从侧面拍，等两边的皮在指尖合拢。'],
+    ['饺子排成一行', '贴着案板拍，把刚包好的饺子放在队尾。'],
+  ]],
+  [/咖啡|手冲|拿铁/, [
+    ['咖啡杯放上桌', '从桌面斜上方拍，给杯子落下的位置留空。'],
+    ['杯里泛起波纹', '对焦杯沿，轻轻晃一下杯子拍咖啡表面。'],
+    ['端起第一口咖啡', '从侧面拍，等杯子离开画面再停。'],
+  ]],
+  [/手作|手工|编织|陶艺|做陶|刺绣|折纸|木工/, [
+    ['铺开手边材料', '从正上方拍，把要用的材料摊在桌上。'],
+    ['手里的材料成形', '从手边拍近景，拍清材料在指尖的变化。'],
+    ['托起做好的作品', '用手托着成品，慢慢转到最满意的一面。'],
+  ]],
+  [/露营|野营|扎营|帐篷/, [
+    ['选好扎营的地方', '拍一片空地，把背包放到准备扎营的位置。'],
+    ['撑起帐篷一角', '贴近地面拍，等帐篷布从松到紧。'],
+    ['从帐篷里看出去', '坐在帐篷里，用门帘两边框住营地。'],
+  ]],
+  [/雨.*(?:灯|夜|晚)|(?:夜|晚|灯).*雨/, [
+    ['雨里的街灯', '把街灯放在画面上方，带上灯下的一段路。'],
+    ['灯下的雨丝', '对准灯旁较暗的地方，让雨丝从亮处划过。'],
+    ['雨点打散倒影', '从路边低处拍，等雨点打散水里的灯光。'],
+  ]],
+  [/月[光亮].*窗|窗.*月[光亮]/, [
+    ['窗框里的夜色', '从屋里拍，留一侧窗框和一小片夜空。'],
+    ['月光照上窗台', '贴着窗台拍，把亮处和阴影的分界放在中间。'],
+    ['手影掠过月光', '让手影慢慢划过窗台，移开后再留一拍。'],
+  ]],
+  [/窗.*(?:落日|日落|夕阳|晚霞|黄昏)|(?:落日|日落|夕阳|晚霞|黄昏).*窗/, [
+    ['窗框里的落日', '从屋里拍，用窗框一角围住落日。'],
+    ['余晖落在窗台', '贴着窗台拍，让斜照进来的光占半幅。'],
+    ['暮色里的窗影', '回到开头的位置，拍天色变暗后的窗框轮廓。'],
+  ]],
+  [/日落|落日|晚霞|夕阳|黄昏/, [
+    ['天边的夕阳', '把地平线放低，让晚霞铺满画面。'],
+    ['逆光里的剪影', '对着天空调低曝光，拍清前景的轮廓。'],
+    ['日落后的余晖', '等太阳落下，回到开头的角度再拍一次天空。'],
+  ]],
+  [/旅行|旅游|出游|旅途|徒步|爬山|自驾|远足|出远门/, [
+    ['迈出第一步', '对着脚下拍，让鞋尖从画面下方走进来。'],
+    ['沿途的一处路标', '从路旁拍，让路标和它指的方向一起入画。'],
+    ['抵达时的风景', '到达后拍一段远景，让来时的路留在画面下方。'],
+  ]],
+]
+
+const petOpenings = {
+  记录生活: ['侧面拍它全身', '从侧面拍全身，带一点它常待的地方。'],
+  保存记忆: ['正面拍张大头照', '拍一张正面近景，把头顶和下巴都留在画里。'],
+  表达感受: ['从背后拍它的身影', '从它身后拍，给它望着的方向多留一点空。'],
+  分享经历: ['它脚下的路', '蹲到它身旁，把它和前面的路一起拍进来。'],
+  娱乐大众: ['只露半张小脸', '用画面边缘挡住半张脸，先留一点悬念。'],
+}
+
+function shotIdeas(note,goal) {
+  const match = vignettes.find(([pattern]) => pattern.test(note))
+  if (match) return match[1]
+  if (/宠物|(?:^|[^熊])猫|狗(?!尾草)|小犬|汪星人|喵星人/.test(note)) return [
+    petOpenings[goal],
+    ['等它转过头来', '把手机降到宠物视线高度，对焦眼睛，等它转头。'],
+    ['它望向的地方', '拍全它和它看向的地方，多等一拍再停。'],
+  ]
+}
+
 function intentions(note) {
   const tokens = /固定|定机位|不动|静止|推近|推进|推镜|[慢缓轻快前]推|靠近|拉远|拉镜|[慢缓快]拉|后拉(?!远|镜)|左移|向左|往左|右移|向右|往右|环绕|绕拍|绕着|\b(?:push|pull|left|right|orbit|hold)\b/gi
   const wanted = [], banned = new Set()
@@ -132,7 +215,10 @@ export function makePlan(program, {goal=goals[0],note=''}={}) {
   if (!goals.includes(goal) || typeof note !== 'string') throw new Error('请选择创作目标并填写文字想法。')
   note = note.trim().slice(0,1000)
   const rows = program == null ? [] : inventory(program)
-  const [opening,action,ending] = beats[goal]
+  const ideas = shotIdeas(note,goal)
+  const [opening,action,ending] = ideas
+    ? ideas.map(([title,tip],i) => [title,tip,beats[goal][i][2]])
+    : beats[goal]
   const {wanted,banned,ending:lastMove} = intentions(note)
   const theme = themes.find(([pattern]) => pattern.test(note))?.[1]
   const first = rows[0], last = rows.length > 1 ? rows.at(-1) : null
@@ -170,11 +256,13 @@ export function makePlan(program, {goal=goals[0],note=''}={}) {
     if (title === action[0]) {
       const prop = row && propFor(row)
       if (program && !middle) detail += rows.length > 2 ? '中间的短切不足 1.5 秒。' : '还缺独立的过程镜头。'
-      if (theme) tip = theme
-      else if (note && !wanted.length && !banned.size && !lastMove) detail += `选一个能让人想到「${note.slice(0,18)}」的细节。`
+      if (!ideas && theme) tip = theme
+      else if (!ideas && note && !wanted.length && !banned.size && !lastMove) detail += `选一个能让人想到「${note.slice(0,18)}」的细节。`
       if (prop) detail += `可用白模里的「${prop.name.trim().slice(0,20)}」定位。`
     }
-    return {title,tip:prefix + (short ? '短切只留一个落点。' : tip) + detail + technique[move],
+    const advice = ideas && !program ? '拍 3–5 秒，' + tip :
+      prefix + (short ? '短切只留一个落点。' : tip) + detail + technique[move]
+    return {title,tip:advice,
       shotId:row?.shot.id ?? null,move,strength}
   })
   const missing = steps.filter(s => s.shotId === null).length
