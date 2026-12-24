@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 import { findTools } from '../src/main/media/tools.mjs';
 import { readProgram, checkProgram } from '../src/main/whitebox.mjs';
 import { reconstructVideo, reconstructObservations } from '../src/main/reconstruction/agent.mjs';
+import { shareSceneSpace } from '../src/main/reconstruction/shared-space.mjs';
 
 const usage = `4D reconstruction (local by default)
 
@@ -81,7 +82,7 @@ async function main() {
     if (values.observations) options.observations = await loadData(values.observations);
     const data = options.observations;
     const preserveProgram = data?.version === 1 && Array.isArray(data.scenes);
-    program = preserveProgram ? checkProgram(data) : await reconstructVideo(file, options);
+    program = preserveProgram ? checkProgram(data) : await reconstructVideo(file, { ...options, deferSpace:true });
     if (values.vision) {
       const { runVision, visionReason } = await import('../src/main/vision-route.mjs');
       const { PROVIDERS } = await import('../src/main/llm.mjs');
@@ -99,6 +100,7 @@ async function main() {
         : visionReason(reason, true, httpStatus);
       console.error('vision: ' + status + ' · ' + detail);
     }
+    if (!preserveProgram) program = checkProgram(shareSceneSpace(program));
   }
   if (values.title) program.title = values.title;
   if (values.plan) {
@@ -110,7 +112,10 @@ async function main() {
     program = result.program;
     if (result.directory) console.error('Diagnostics: ' + result.directory);
   }
-  if (values.report) await writeFile(values.report, encode(program.provenance ?? {}));
+  if (values.report) await writeFile(values.report, encode({
+    ...program.provenance,
+    spaces: program.scenes.filter(s => s.space).map(s => ({ sceneId:s.id, ...s.space })),
+  }));
   // Full programs can be too large to reopen when written with indentation.
   const output = JSON.stringify(program) + '\n';
   if (values.out) await writeFile(values.out, output);

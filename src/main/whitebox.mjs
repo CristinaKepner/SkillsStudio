@@ -8,6 +8,7 @@ import { promisify } from 'node:util';
 import { brotliDecompress } from 'node:zlib';
 import { serveFileRange } from './longform-media.mjs';
 import { validateProgram } from './reconstruction/validate.mjs';
+import { shareSceneSpace } from './reconstruction/shared-space.mjs';
 
 const unpack = promisify(brotliDecompress);
 const MAX_JSON = 96 * 1024 * 1024;
@@ -103,12 +104,14 @@ export function whiteboxFiles({ dialog, win, resources, needFfmpeg, reconstruct,
       const ffmpeg = await needFfmpeg();
       signal.throwIfAborted();
       const onProgress = (progress) => emit({ type: 'reconstruction', progress });
-      let program = checkProgram(await reconstruct(file, { ffmpeg, signal, onProgress, observations }));
+      let program = checkProgram(await reconstruct(file, { ffmpeg, signal, onProgress, observations, deferSpace:true }));
       signal.throwIfAborted();
       program.provenance = { ...program.provenance, label: '本地视频 · 单目估算', labelEn: 'Local video · estimated' };
       if (observations) Object.assign(program.provenance, { label: '视频 + 参考机位或分镜', labelEn: 'Video + reference tracks' });
       if (enhance) program = checkProgram(await enhance(program, { file, ffmpeg, signal, onProgress, language }));
       signal.throwIfAborted();
+      onProgress({ stage:'space' });
+      program = checkProgram(shareSceneSpace(program));
       source = { key: randomUUID() + '.' + ext, file };
       return { program, videoUrl: 'sslab://recon/' + source.key };
     } catch (error) {

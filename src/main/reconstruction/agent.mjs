@@ -5,6 +5,7 @@ import { W, H, inspect, analyze } from './vision.mjs';
 import { actorFromMark, cameraError, cameraFromFlow, clamp, coincident, environment, floorFor,
   forward, limitVisibility, parallel, rolledUp, round, vec } from './geometry.mjs';
 import { validateProgram } from './validate.mjs';
+import { shareSceneSpace } from './shared-space.mjs';
 export { validateProgram };
 
 const seconds = us => Number.isFinite(us) ? us / 1e6 : undefined;
@@ -112,7 +113,7 @@ function metrics(samples) {
     fittedPx: matches ? round(after / matches) : null };
 }
 
-function build(info, schedule, analysis, title, repairs, notify, signal, explicitScenes) {
+function build(info, schedule, analysis, title, repairs, notify, signal, explicitScenes, deferSpace = false) {
   const aspect = info.width / info.height;
   const scenes = [], trace = [];
   const ids = new Set();
@@ -186,11 +187,14 @@ function build(info, schedule, analysis, title, repairs, notify, signal, explici
       error: 'flowError measures the image fit on training matches, capped at 3 raster pixels. heldOut measures uncapped mean endpoint error on every fifth match using the output camera and a 5 m plane. Neither measures true 3D accuracy.' } }),
     trace, repairs,
   };
-  const program = { version: 1, title, ...info, scenes, provenance };
+  let program = { version: 1, title, ...info, scenes, provenance };
+  // Visual observations are in the original per-shot frame. Only register
+  // after the last estimator, so transformed cameras aren't fitted twice.
+  if (!deferSpace && analysis) program = shareSceneSpace(program);
   notify('validate', .97);
   const result = validateProgram(program);
   if (!result.ok) throw new Error('Invalid program. ' + JSON.stringify(result.issues.slice(0, 5)));
-  provenance.validation = result;
+  program.provenance.validation = result;
   signal?.throwIfAborted();
   notify('done', 1);
   return program;
@@ -206,7 +210,7 @@ export function reconstructObservations(input, { title, onProgress, signal } = {
     Array.isArray(input.scenes));
 }
 
-export async function reconstructVideo(file, { ffmpeg, signal, onProgress, observations: input, title } = {}) {
+export async function reconstructVideo(file, { ffmpeg, signal, onProgress, observations: input, title, deferSpace = false } = {}) {
   signal?.throwIfAborted();
   const notify = (stage, progress) => onProgress?.({ stage, progress });
   notify('probe', 0);
@@ -219,5 +223,5 @@ export async function reconstructVideo(file, { ffmpeg, signal, onProgress, obser
   const analysis = await analyze(ffmpeg, file, info, slots, signal, f => notify('analyze', .03 + .85 * f));
   notify('build', .9);
   return build(info, slots, analysis, nameOf(title ?? input?.title, basename(file)), repairs, notify, signal,
-    Array.isArray(input?.scenes));
+    Array.isArray(input?.scenes), deferSpace);
 }
