@@ -50,6 +50,7 @@
               <span data-glyph="addVideo" class="apertureAction"></span>
               <span id="importLabel">导入视频</span>
             </button>
+            <button id="openMovie" aria-label="剪成片"><span data-glyph="movie"></span><span>剪成片</span></button>
             <button id="studio" aria-label="打开 3D 导演台">
               <span data-glyph="cube"></span>
               <span id="studioLabel">3D 导演台</span>
@@ -59,8 +60,8 @@
         </div>
         <button id="dismissIdeas" hidden aria-label="收起拍摄灵感" tabindex="-1"></button>
         <section id="ideaPanel" class="ideas" aria-label="拍摄灵感" hidden>
-          <button id="foldIdeas" data-glyph="down" aria-label="收起拍摄灵感"></button>
           <div class="ideaHead">
+            <button id="foldIdeas" data-icon="close" aria-label="收起拍摄灵感"></button>
             <h1>想拍什么？</h1>
             <button id="resumeList" data-icon="list" hidden>清单</button>
             <label class="model">
@@ -73,11 +74,15 @@
               </select>
             </label>
           </div>
+          <div class="inspiration">
+            <button id="useIdea" aria-label="使用这个灵感"><strong id="seed"></strong><span data-glyph="forward"></span></button>
+            <button id="inspire" data-glyph="shuffle" aria-label="换一个灵感"></button>
+          </div>
           <div id="goals" role="group" aria-label="创作动机"></div>
           <div class="composer">
             <textarea id="note" rows="2" maxlength="500" aria-label="拍摄想法，选填"></textarea>
             <div class="composerRow">
-              <button id="inspire" data-glyph="shuffle" aria-label="换一个灵感">换灵感</button>
+              <span id="goalName"></span>
               <div id="assistantActions">
                 <button id="plan" class="primary" data-icon="spark">生成清单</button>
                 <button id="gpt" class="primary" data-icon="spark" hidden>生成清单</button>
@@ -93,6 +98,7 @@
       <div id="storyList" hidden>
         <details id="aboutPlan">
           <summary>
+            <span id="storyArt" aria-hidden="true"></span>
             <span id="planMeta"></span>
             <span id="planTitle"></span>
             <span data-glyph="down"></span>
@@ -107,6 +113,7 @@
         <ol id="steps"></ol>
         <div class="listNav">
           <button id="quickStage" data-icon="cube"></button>
+          <button id="cutPlan" data-glyph="movie" aria-label="剪成片">剪成片</button>
           <button id="addClip" data-glyph="film" aria-label="导入视频"></button>
           <button id="previewPlan" class="primary" hidden>预演整片</button>
         </div>
@@ -191,6 +198,64 @@
       </div>
     </div>
     <button id="cancel">取消重建</button>
+  </dialog>
+  <dialog id="movie" aria-label="剪成片">
+    <div class="movieHead">
+      <button id="movieBack" data-icon="back" aria-label="返回"></button>
+      <strong>剪成片</strong>
+      <button id="movieUndo" data-icon="undo" aria-label="撤销剪辑"></button>
+      <button id="movieAdd" data-icon="xAdd" aria-label="添加视频"></button>
+      <button id="movieExport" data-icon="xExport" class="primary">导出</button>
+    </div>
+    <div id="movieViewer">
+      <canvas id="movieCanvas" width="720" height="1280" aria-label="成片预览"></canvas>
+      <div id="movieEmpty">
+        <span data-icon="movie"></span><b>把片段连成故事</b>
+        <button id="chooseMovie" class="primary" data-icon="plus">选择视频</button>
+        <small>可多选 · 本机剪辑 · 静音</small>
+      </div>
+    </div>
+    <div id="movieTools" hidden>
+      <div class="scrubber">
+        <button id="moviePlay" data-icon="play" aria-label="播放"></button>
+        <input type="range" id="movieTime" min="0" max="1" step=".01" value="0" aria-label="成片进度">
+        <output id="movieTC"></output>
+        <button id="movieRatio" aria-label="切换画幅"></button>
+      </div>
+      <div id="clips" role="group" aria-label="剪辑顺序"></div>
+      <div class="movieSettings">
+        <button id="movieTrim" data-icon="xSliders">精剪</button>
+        <button id="movieStyle" aria-label="动效风格"></button>
+        <button id="movieFX" aria-label="转场"></button>
+        <button id="movieCC" aria-pressed="true">字幕</button>
+      </div>
+      <form id="direction">
+        <button type="button" id="movieModel" aria-pressed="false" hidden>本机</button>
+        <input id="movieNote" maxlength="320" placeholder="横屏，片名《海风》，节奏快点" aria-label="剪辑指令">
+        <button id="direct" data-icon="xUp" aria-label="应用指令"></button>
+      </form>
+    </div>
+    <div id="movieNotice" role="status" hidden></div>
+    <button id="movieStop" hidden>取消</button>
+    <input type="file" accept="video/*" multiple id="movieFiles" hidden>
+  </dialog>
+  <dialog id="trim" aria-label="精剪">
+    <form id="trimForm">
+      <div class="movieHead"><button type="button" id="noTrim" data-icon="close" aria-label="取消"></button>
+        <strong id="editName"></strong><button class="primary">完成</button></div>
+      <label>片名<input id="movieTitle" maxlength="80"></label>
+      <label>字幕<input id="movieCaption" maxlength="80"></label>
+      <div class="trimPair">
+        <label>起点（秒）<input id="movieIn" type="number" inputmode="decimal" required min="0" step="any"></label>
+        <label>终点（秒）<input id="movieOut" type="number" inputmode="decimal" required min="0" step="any"></label>
+      </div>
+      <div id="trimError" role="alert"></div>
+      <div class="movieSettings">
+        <button type="button" id="earlier" data-icon="xLeft">前移</button>
+        <button type="button" id="later" data-icon="xRight">后移</button>
+        <button type="button" id="dropClip">移除</button>
+      </div>
+    </form>
   </dialog>
   <input id="videoFile" type="file" accept="video/*" hidden>
   <input id="jsonFile" type="file" accept=".json,application/json" hidden>

@@ -71,6 +71,12 @@ export function directEdit(project, instruction) {
   const clauses = label(instruction).match(/(?:《[^》]*》|「[^」]*」|“[^”]*”|"[^"]*"|[^，,。；;、\n])+/g) || []
   for (const clause of clauses) {
     let text = clause.trim()
+    if (/^(?:把|将)?(?:片名|标题)(?:放在|放到|移到|移至|移向|靠|往|居)/.test(text)) {
+      if (/上方|顶部|上面|靠上/.test(text)) edit.titleY = .23
+      else if (/底部|下方|下面|靠下/.test(text)) edit.titleY = .67
+      else if (/居中|中间|中央/.test(text)) edit.titleY = .5
+      continue
+    }
     const title = text.match(/(?:片名|标题)\s*(?:改成|改为|换成|设为|叫做?|为|[:：])?\s*(《[^》]*》|「[^」]*」|“[^”]*”|"[^"]*"|.+$)/)
     if (title && !text.slice(0, title.index).includes('字幕')) {
       if (!/别|不要|不用|不改/.test(text.slice(0, title.index))) edit.title = unquote(title[1])
@@ -86,6 +92,7 @@ export function directEdit(project, instruction) {
       const caption = text.match(/字幕\s*(?:改成|换成|改为|设为|写成|写上|[:：])\s*(.+)$/)
       if (caption) {
         clip.caption = unquote(caption[1])
+        edit.captions = true
         continue
       }
       if (/去掉|删除|删掉|移除/.test(command) && !command.includes('字幕')) {
@@ -132,7 +139,7 @@ function linesFor(ctx, text, width) {
   return rows
 }
 
-function lettering(ctx, text, style, title, alpha, enter) {
+function lettering(ctx, text, style, title, alpha, enter, position) {
   if (!alpha || !text) return
   const { width: w, height: h } = ctx.canvas
   const unit = Math.min(w, h)
@@ -147,7 +154,7 @@ function lettering(ctx, text, style, title, alpha, enter) {
   const rows = linesFor(ctx, text, width)
   const leading = size * 1.32
   const x = clean ? w * .1 : w / 2
-  const y = (title ? h * (clean ? .56 : .45) : h * .84 - (rows.length - 1) * leading / 2)
+  const y = (title ? h * (position ?? (clean ? .56 : .45)) : h * .84 - (rows.length - 1) * leading / 2)
     + size * (1 - enter) * (pop ? .85 : .32)
   const top = y - (rows.length - 1) * leading / 2
   if (pop) {
@@ -196,7 +203,7 @@ export function drawMotion(ctx, source, project, index, elapsed, { quiet = false
       const alpha = quiet ? 1 : enter * clamp((opening - t) / (opening * .22))
       ctx.fillStyle = 'rgba(10,12,20,' + (.22 * alpha) + ')'
       ctx.fillRect(0, 0, w, h)
-      lettering(ctx, project.title, style, true, alpha, enter)
+      lettering(ctx, project.title, style, true, alpha, enter, project.titleY)
     }
     if (project.captions && clip.caption) {
       const edge = Math.min(.24, duration * .22)

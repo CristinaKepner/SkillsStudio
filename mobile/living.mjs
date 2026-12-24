@@ -16,7 +16,7 @@ export function livingPoster(stage,occupied,open) {
   label.textContent=focal+' MM'
   let angle=.53,tilt=.46,last=0
   const visible=()=>!$('planner').hidden && !$('brief').hidden && !occupied() &&
-    $('ideaPanel').hidden && !$('job').open && !$('sheet').open && !document.hidden
+    $('ideaPanel').hidden && !$('job').open && !$('sheet').open && !$('movie').open && !document.hidden
   for(let n=0;n<24;n++){
     const point=document.createElement('i')
     const j=(n*37%23)/23
@@ -101,7 +101,7 @@ export function livingPoster(stage,occupied,open) {
   $('spaceView').onclick=()=>run(false,1)
   $('againView').onclick=()=>run(true,quiet.matches?1:0)
   const obs=new MutationObserver(sync)
-  for(const id of ['planner','brief','ideaPanel','sheet','job'])
+  for(const id of ['planner','brief','ideaPanel','sheet','job','movie'])
     obs.observe($(id),{attributes:true,attributeFilter:['hidden','open']})
   document.addEventListener('visibilitychange',sync)
   quiet.addEventListener('change',()=>{if(active&&quiet.matches)run(false,0)})

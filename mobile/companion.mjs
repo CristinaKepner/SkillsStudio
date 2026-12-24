@@ -256,3 +256,25 @@ export async function askGPT(program,plan,{signal}={}) {
     signal?.removeEventListener('abort',cancel)
   }
 }
+
+export async function askEditor(project,instruction,signal){
+  const { editPrompt, readEdit }=await import('./movie-actions.mjs')
+  let state=await native('accounts')
+  if(!state.accounts.some(a=>a.active==='1')){
+    await openConnection()
+    state=await native('accounts')
+  }
+  signal.throwIfAborted()
+  const active=state.accounts.find(a=>a.active==='1')
+  if(!active || !confirm('使用 '+active.label+' 的 GPT‑6.3 Astra 剪辑？\n\n将向 OpenAI 发送片名、字幕、片段顺序和时长、版式与下列要求。不会发送视频、声音或文件名。发送后无法撤回。\n\n'+instruction))
+    throw new DOMException('取消','AbortError')
+  const id=crypto.randomUUID()
+  const cancel=()=>native('cancel',{id}).catch(()=>{})
+  signal.addEventListener('abort',cancel,{once:true})
+  try{
+    const prompt=editPrompt(project,instruction)
+    const {text}=await native('plan',{id,prompt,account:active.id})
+    signal.throwIfAborted()
+    return readEdit(text,project)
+  }finally{signal.removeEventListener('abort',cancel)}
+}

@@ -5,6 +5,11 @@ import moments from './moments.webp'
 
 // Decorative symbols. Names of actions live on the containing buttons.
 const marks = {
+  sunbeam:'M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0',
+  memory:'M6 6h15v15H6zM3 16V3h14M8 17l4-4 3 3 2-2 2 2M15 10h.1',
+  feeling:'M12 21C8 18 2 14 2 8.5a5.4 5.4 0 0 1 10-2.8 5.4 5.4 0 0 1 10 2.8C22 14 16 18 12 21z',
+  trip:'M21 3 3 10l8 3 3 8Z M11 13 21 3',
+  smile:'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0m6-3v1m8-1v1m-8 5q4 5 8 0',
   shuffle:'M3 7h2c6 0 8 10 14 10h2m-3-3 3 3-3 3M3 17h2c2 0 3.3-1.3 4.6-2.9M14.4 9.9C16 8 17 7 19 7h2m-3-3 3 3-3 3',
   film:'M3 6q0-2 2-2h9q2 0 2 2v12q0 2-2 2H5q-2 0-2-2ZM16 10l5-3v10l-5-3M6 12h7m-3.5-3.5v7',
   compose:'M12 4H6q-3 0-3 3v11q0 3 3 3h11q3 0 3-3v-6M10 10l8-8q1-1 2 0l2 2q1 1 0 2l-8 8-5 1Z',
@@ -35,11 +40,11 @@ export function plannerControls({ screen, goals, icon, element, choose }) {
   $('studioIris').src=iris
   const captions = ['日常','回忆','心情','分享','趣味']
   const suggestions = [
-    ['从窗外的落日，慢慢拉远到画室', '记录从磨豆到第一口咖啡的早晨', '晚饭出锅，慢慢推近升起的热气'],
-    ['翻一遍旧相册，停在最喜欢的那页', '记住搬家前，光落在墙上的样子', '奶奶包饺子时，拍一拍她手上的面粉'],
-    ['拍雨滴滑过车窗，最后拉远到街灯', '下班路上的风，和天色变暗的几分钟', '用一束光拍出周末的安静'],
-    ['从搭帐篷到日出，分享第一次露营', '跟着街边的香味，找到一家小店', '记录一段骑行，最后拉远到山谷'],
-    ['小狗兜风时，耳朵被风吹起来了', '猫咪偷坐我的椅子，假装什么都没发生', '把一次手忙脚乱的早餐拍成喜剧'],
+    ['把落日留在窗边', '记录从磨豆到第一口咖啡的早晨', '晚饭出锅，慢慢推近升起的热气'],
+    ['翻到那张旧照片', '记住搬家前，光落在墙上的样子', '奶奶包饺子时，拍一拍她手上的面粉'],
+    ['下班路上，雨把街灯晕开', '下班路上的风，和天色变暗的几分钟', '用一束光拍出周末的安静'],
+    ['第一次在山里醒来', '跟着街边的香味，找到一家小店', '记录一段骑行，最后拉远到山谷'],
+    ['小狗的兜风日记', '猫咪偷坐我的椅子，假装什么都没发生', '把一次手忙脚乱的早餐拍成喜剧'],
   ]
   // The four square scenes share one texture. CSS crops the same quadrant
   // in both the viewfinder and the smaller contact print.
@@ -68,23 +73,42 @@ export function plannerControls({ screen, goals, icon, element, choose }) {
     const button = element('button','',$('goals'))
     button.setAttribute('aria-label',name)
     button.dataset.goal = name
-    photo(i,button)
+    glyph(button,['sunbeam','memory','feeling','trip','smile'][i])
     element('span',captions[i],button)
     button.onclick = () => choose(name)
   })
   const note = $('note')
   let index = 0, generated = false, suggestion = 0
-  $('inspire').onclick = () => {
-    if (!generated && note.value.trim()) return
-    const lines = suggestions[index]
-    note.value = lines[suggestion++ % lines.length]
-    generated = true
+  function showSeed(){
+    const night=!index && !suggestion && document.documentElement.dataset.mode==='night'
+    const seed=night?'月光落在窗边':suggestions[index][suggestion]
+    $('seed').textContent=seed
+    $('goalName').textContent=goals[index]
+    if(generated) note.value=seed
+    note.placeholder='写下自己的想法…'
+    $('useIdea').hidden=!generated && !!note.value.trim()
+    $('useIdea').setAttribute('aria-label','使用灵感，'+seed)
   }
+  $('inspire').onclick = () => {
+    suggestion=(suggestion+1)%suggestions[index].length
+    showSeed()
+  }
+  function useSeed(){
+    if(!generated && note.value.trim())return
+    generated=true
+    note.value=$('seed').textContent
+  }
+  $('useIdea').onclick=useSeed
+  document.addEventListener('studio-appearance',showSeed)
   note.oninput = () => {
     generated = false
-    $('inspire').hidden = !!note.value.trim()
+    $('inspire').hidden=$('useIdea').hidden=!!note.value.trim()
   }
   const panel=$('ideaPanel')
+  const viewport=globalThis.visualViewport
+  const size=()=>{if(viewport)panel.style.setProperty('--keyboard-height',viewport.height+'px')}
+  viewport?.addEventListener('resize',size)
+  size()
   function ideas(open) {
     if (!open) note.blur()
     $('openIdeas').setAttribute('aria-expanded',String(open))
@@ -144,7 +168,22 @@ export function plannerControls({ screen, goals, icon, element, choose }) {
   source.addEventListener('emptied',resetFrame)
   source.addEventListener('loadeddata',drawFrame)
   return {
-    glyph,ideas,
+    glyph,ideas,useSeed,
+    storyArt(goal,program){
+      const art=$('storyArt')
+      art.replaceChildren()
+      if(program && source.hasAttribute('src') && source.readyState>=2){
+        drawFrame()
+        if (!frame.hidden){
+          const c=element('canvas','',art)
+          c.width=frame.width
+          c.height=frame.height
+          c.getContext('2d').drawImage(frame,0,0)
+          return
+        }
+      }
+      if(!program || program.scenes[0]?.id==='atelier')photo(program?0:goals.indexOf(goal),art)
+    },
     select(name) {
       for (const button of $('goals').children) {
         button.setAttribute('aria-pressed',button.dataset.goal === name)
@@ -152,10 +191,10 @@ export function plannerControls({ screen, goals, icon, element, choose }) {
       const next = goals.indexOf(name)
       if (next !== index) {
         suggestion = 0
-        if (generated) note.value = suggestions[next][suggestion++]
+
       }
       index = next
-      note.placeholder = '比如，' + suggestions[index][0]
+      showSeed()
       posters.forEach((p,i)=>p.classList.toggle('current',i===index))
     },
     setNote(value) {

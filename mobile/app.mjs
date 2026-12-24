@@ -1,3 +1,4 @@
+import { installMovie } from './movie.mjs'
 import { installAppearance } from './appearance.mjs'
 import { setAtelierNight } from './atelier.mjs'
 import { optics } from './optics.mjs'
@@ -641,6 +642,7 @@ $('apply').onclick=()=>{
 }
 
 function clearProject() {
+  resetMovie()
   planner.cancel()
   stopTrial()
   pause()
@@ -972,6 +974,7 @@ $('job').addEventListener('close',()=>{
     cell.classList.remove('filled')
   }
 })
+const resetMovie=installMovie({iphone,icon,current:()=>({program,story:snapshot()?.story,url:videoURL})})
 installAppearance({iphone,icon,onChange(night){
   if (!sample || !program) return
   for (const sc of program.scenes) {

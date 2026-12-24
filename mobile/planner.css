@@ -59,9 +59,6 @@ body:has(#planner:not([hidden]) #storyList:not([hidden])) #toast{top:auto;bottom
 #goals button{padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;color:var(--sub);font-size:14px}
 #goals button:active{background:none}
 #goals button[aria-pressed=true]{color:var(--ink);font-weight:650}
-#goals .photo{width:100%;height:clamp(62px,min(20vw,10.2dvh),103px);border-radius:15px;background:#e2e2df}
-#goals [aria-pressed=true] .photo{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
-#goals .shot0 img{object-position:50% 66%}
 .composer{border-radius:24px;background:#101216a8;padding:16px 11px 11px;border:1px solid #fff3;box-shadow:0 3px 14px #262a3506,0 1px 2px #0b101104;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(7px,1.8dvh,19px)}
 .composer:focus-within{border-color:#909191}
 #note{display:block;width:100%;padding:0 6px;outline:0;border:0;background:transparent;font:inherit;font-size:16px;line-height:1.5;resize:none;user-select:text;-webkit-user-select:text;color:var(--ink)}
@@ -137,8 +134,7 @@ body:has(#planner:not([hidden]) #storyList:not([hidden])) #toast{top:auto;bottom
   .ideaHead h1{font-size:20px}
   #resumeList{font-size:0;gap:0}
   #goals{gap:10px}
-  #goals .photo{border-radius:12px}
-  #steps .step{gap:5px 10px}
+    #steps .step{gap:5px 10px}
   .step b{font-size:15px}
   .playOne{width:28vw;min-height:70px}
   #planner .listNav button,#planner .listNav #previewPlan{padding:0 7px;font-size:14px;gap:5px}
@@ -148,8 +144,7 @@ body:has(#planner:not([hidden]) #storyList:not([hidden])) #toast{top:auto;bottom
   #planner{--space:14px}
   [data-view=brief] .brandRow{height:calc(62px + var(--top))}
   #goals button{gap:6px;font-size:13px}
-  #goals .photo{height:clamp(50px,9.8dvh,66px)}
-  .composer{padding:10px;gap:2px}
+    .composer{padding:10px;gap:2px}
   #steps li{padding-block:12px}
   #aboutPlan{padding-block:5px 14px}
   .listNav{padding-top:10px}
@@ -157,8 +152,7 @@ body:has(#planner:not([hidden]) #storyList:not([hidden])) #toast{top:auto;bottom
 @media(min-width:760px), (orientation:landscape) and (max-height:540px) and (min-width:500px){
   #planner{--edge:clamp(15px,3vw,46px)}
   #goals{gap:clamp(10px,1.4vw,20px)}
-  #goals .photo{height:clamp(58px,9vw,134px)}
-  .ideas{inset:auto 0 0 auto;width:min(54%,520px);padding-bottom:calc(var(--bottom) + 20px);border-bottom-left-radius:0}
+    .ideas{inset:auto 0 0 auto;width:min(54%,520px);padding-bottom:calc(var(--bottom) + 20px);border-bottom-left-radius:0}
   #storyList{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1.45fr);gap:8px 34px;grid-template-rows:auto auto auto 1fr;align-content:start}
   [data-view=list].plannerWrap{max-width:1100px}
   #steps{grid-row:1/5;grid-column:2}
@@ -294,7 +288,7 @@ body:has(#planner:not([hidden]) #storyList:not([hidden])) #toast{top:auto;bottom
 :root[data-mode=day] .orbit::after{background:none}
 :root[data-mode=day] #stage{color:white;--a:#9dd7ff}
 :root[data-mode=day] .ideas{background:linear-gradient(130deg,#fefeffef,#edf3ffed)}
-:root[data-mode=day] :is(.model,#inspire,#summary,#steps p,#panel small,dialog p,#consent:not([hidden])+#cancel){color:var(--muted)}
+:root[data-mode=day] :is(#summary,#steps p,#panel small,dialog p,#consent:not([hidden])+#cancel){color:var(--muted)}
 :root[data-mode=day] #note::placeholder{color:#63708a}
 :root[data-mode=day] .entry{background:linear-gradient(120deg,#fffef8f0,#edf3ffe0);border-color:#ffffff9c;box-shadow:inset 0 1px 1px #fffa,0 8px 22px #141d3822}
 :root[data-mode=day] .entry button{color:#102246;text-shadow:none}
@@ -321,3 +315,112 @@ body:has(#planner:not([hidden]) #storyList:not([hidden])) #toast{top:auto;bottom
   .moonArt{transition:opacity .75s cubic-bezier(.22,.61,.36,1)}
   #editor header,#editor footer,#planner,.brandRow{transition:background-color .36s,color .3s}
 }
+
+/* Inspiration stays on top of the active contact print. */
+#planner .entry{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-inline:4px}
+#planner .entry button:is(#openMovie,#studio,#openIdeas){padding-top:8px;gap:10px}
+#feature .entry .optic-movie{width:42px;height:42px}
+#planner .entry #importVideo{padding-top:0}
+#planner .apertureAction{width:55px;height:51px}
+#planner:has(#ideaPanel:not([hidden])) :is(.brandRow,#feature .entry,#feature .filmHud){visibility:hidden}
+#planner #dismissIdeas{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(180deg,#060d2440,transparent 42%,#07153177 67%,#080f20cc)}
+#planner #ideaPanel{position:absolute;inset:0;width:100%;max-height:none;display:flex;flex-direction:column;gap:16px;padding:calc(10px + var(--top)) var(--edge) calc(24px + var(--bottom));color:#fff;border:0;box-shadow:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+#ideaPanel>*{pointer-events:auto;flex:none;width:min(100%,550px);align-self:center}
+#ideaPanel .ideaHead{gap:10px;margin-bottom:auto}
+#planner #foldIdeas{height:44px;width:44px;margin:0;border-radius:50%}
+#ideaPanel h1{font-size:20px;text-shadow:0 1px 12px #081c37aa}
+#ideaPanel :is(#inspire,.model,#resumeList,#foldIdeas){border:1px solid #ffffff3b;background:#0a172d75;color:white;border-radius:24px;margin-block:0;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#ideaPanel #resumeList{font-size:0;gap:0}
+#ideaPanel .model{padding:0 12px;gap:6px}
+.inspiration{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+#useIdea{white-space:normal;text-align:left;justify-content:flex-start;min-width:0;padding:0;color:white;text-shadow:0 2px 12px #070e2177;font-size:clamp(24px,7vw,36px);font-weight:560;line-height:1.34;letter-spacing:.015em}
+#useIdea strong{font-weight:inherit;text-wrap:balance}
+#useIdea svg{width:22px;opacity:.85}
+#inspire{flex:none}
+#goals{padding:6px;gap:3px;border-radius:27px;background:linear-gradient(130deg,#182b3d80,#101427ab);border:1px solid #ffffff38;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+#goals button{color:#eef4ff;border-radius:21px;gap:5px;justify-items:center;padding-block:10px;font-size:13px}
+#goals svg{width:22px;height:22px}
+#goals button[aria-pressed=true]{background:linear-gradient(135deg,#c6faff,#a7b5ff);color:#102451}
+#ideaPanel .composer{color:var(--ink);padding:14px 13px 12px;gap:10px;background:var(--paper);border-color:#ffffff4d;box-shadow:0 8px 40px #0713292b}
+#goalName{display:inline-flex;align-items:center;color:var(--sub);font-size:13px;padding-left:6px;gap:7px}
+#goalName:before{content:"";width:7px;height:7px;border-radius:50%;background:#759aff;box-shadow:0 0 8px #739fff8c}
+#note{height:48px}
+#planner #ideaPanel .composer:focus-within{border-color:#93b9fc}
+#planner #ideaPanel:has(#note:focus) .inspiration{display:none}
+#planner #ideaPanel:has(#note:focus) .composer{flex-shrink:0}
+#planner #ideaPanel:has(#note:focus){max-height:var(--keyboard-height,100dvh)}
+#planner #ideaPanel:has(#note:focus) .ideaHead{margin-bottom:auto}
+#planner #ideaPanel:has(#note:focus) #goals button{padding-block:5px}
+#planner .model:focus-within{outline-color:white}
+
+/* Plan cover and numbered take rail */
+#aboutPlan{padding:5px 0 18px}
+#aboutPlan summary{position:relative;isolation:isolate;overflow:hidden;grid-template-rows:1fr auto;align-items:end;padding:18px 17px;min-height:clamp(138px,22dvh,214px);border-radius:24px;background:linear-gradient(135deg,#48688a,#273352 68%);color:white}
+#storyArt,#storyArt:after,#storyArt>.photo,#storyArt canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#storyArt{z-index:-1}
+#storyArt:after{content:"";background:linear-gradient(0deg,#060d20e6,transparent 95%)}
+#storyArt .shot0 img{object-position:50% 62%}
+#planMeta{color:#f1f6ff;text-shadow:0 1px 4px #0008;font-size:12px;letter-spacing:.05em}
+#planTitle{font-size:clamp(20px,5.9vw,27px);text-shadow:0 1px 5px #0005}
+#aboutPlan summary [data-glyph=down]{align-self:center;display:grid;place-content:center;width:28px;height:28px;background:#ffffff26;border-radius:50%}
+#steps{position:relative}
+#steps li{padding:13px 0;border:none;grid-template-columns:minmax(0,1fr) 44px 44px}
+#steps li:not(:last-child):before{content:"";position:absolute;background:var(--line);width:1px;left:38px;top:calc(50% + 20px);bottom:-23px}
+#steps .step{padding-right:6px}
+#steps .step>span:first-child{flex-wrap:nowrap}
+#steps .step b{font-size:16px;line-height:1.4}
+#steps .step small{font-size:11px;font-weight:600}
+#steps .step .moveGuide{position:relative;isolation:isolate;width:76px;height:68px;border-radius:17px;background:radial-gradient(circle at 73% 15%,#7aa8ee,#3d548e 65%,#243560);color:white}
+#steps li:nth-child(3n+2) .moveGuide{background:radial-gradient(circle at 65% 15%,#6abac6,#285a74 70%,#273863)}
+#steps li:nth-child(3n) .moveGuide{background:radial-gradient(circle at 75% 15%,#a791dd,#584887 70%,#383063)}
+#steps .moveGuide:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 8px,#d4f3ff30 9px,transparent 10px 11px)}
+#steps .moveGuide svg{filter:drop-shadow(0 2px 3px #08162a85)}
+#steps .done{margin-top:-10px}
+#steps .expandTip{margin-bottom:-10px}
+#steps .nextTake .done svg{border:2px solid var(--accent);box-shadow:0 0 0 4px #82b3ff24}
+#steps .nextTake .step>span:nth-child(2){color:var(--accent);font-weight:550}
+#steps .done[aria-checked=true]+.step :is(.moveGuide,.playOne){opacity:.62}
+#steps .done[aria-checked=true]+.step b{text-decoration:none}
+#steps p{margin:11px 0 0;position:relative}
+#planner .listNav{gap:6px}
+#planner .listNav button{min-height:48px;padding:0 9px;font-size:14px;gap:5px}
+#planner .listNav #cutPlan{color:#152240;background:linear-gradient(135deg,#c1f4ff,#b7bbff)}
+#planner .listNav #cutPlan svg{width:21px}
+#planner .listNav:has(#addClip:not([hidden])) #quickStage{font-size:0;gap:0;flex:0 0 48px}
+#planner .listNav #addClip{flex:0 0 44px}
+#planner .listNav #previewPlan{background:var(--base);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:370px){
+  #planner #ideaPanel{gap:10px;padding-bottom:calc(14px + var(--bottom))}
+  #planner #ideaPanel .ideaHead{gap:5px}
+  #ideaPanel h1{font-size:17px}
+  #planner .listNav button{font-size:12px;padding:0 6px}
+  #steps .step b{font-size:14px}
+  #planner .entry button{font-size:12px}
+  #feature .entry .optic-movie{width:34px;height:34px}
+}
+@media(orientation:landscape) and (max-height:540px){
+  #planner .entry{grid-template-columns:1fr;padding:6px 3px;gap:4px;margin-bottom:0}
+  #planner .entry button:is(#openMovie,#studio,#openIdeas){padding:0;gap:1px;font-size:11px}
+  #planner .entry .optic-movie,#planner #feature .entry button .optic{width:30px;height:30px}
+  #planner .apertureAction{width:40px;height:38px}
+  #planner #ideaPanel{display:grid;grid-template-columns:1fr minmax(250px,48%);grid-template-rows:auto 1fr auto;gap:9px 14px;padding-block:calc(6px + var(--top)) calc(10px + var(--bottom))}
+  #ideaPanel .ideaHead{grid-column:1/-1}
+  #ideaPanel .inspiration{grid-row:3;align-self:end}
+  #ideaPanel #useIdea{font-size:20px}
+  #ideaPanel :is(.composer,#goals){grid-column:2}
+  #ideaPanel #goals{align-self:end}
+  #ideaPanel #goals button{padding-block:6px;font-size:12px}
+  #ideaPanel .composer{padding:8px;gap:5px}
+  #ideaPanel #goalName{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #goals button{transition:background-color .3s,color .28s}
+  #goals [aria-pressed=true] svg{animation:clickIn .4s}
+  #steps .nextTake .moveGuide svg{animation:cameraCue 1.9s ease-in-out 3}
+  #steps .nextTake [data-move=left] svg{--nudge:-9px}
+  #steps .nextTake [data-move=right] svg{--nudge:9px}
+  #steps .nextTake [data-move=pull] svg{--scale:.76}
+  #steps .nextTake [data-move=push] svg{--scale:1.27}
+  #steps .nextTake [data-move=orbit] svg{--tilt:22deg}
+}
+@keyframes cameraCue{50%{transform:translateX(var(--nudge,0)) scale(var(--scale,1)) rotate(var(--tilt,0deg))}}

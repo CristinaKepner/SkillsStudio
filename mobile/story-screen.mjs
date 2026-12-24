@@ -54,6 +54,8 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
     $('doneCount').setAttribute('aria-label','已勾选 ' + done + ' 镜，共 ' + plan.steps.length + ' 镜')
     icon($('doneCount'),'check')
     $('planMeter').replaceChildren()
+    const next=plan.checked.indexOf(false)
+    for (const row of $('steps').children) row.classList.toggle('nextTake',row=== $('steps').children[next])
     for (const complete of plan.checked) {
       const part = element('span','',$('planMeter'))
       part.classList.toggle('complete',complete)
@@ -62,6 +64,7 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
 
   function list(plan, sample) {
     $('aboutPlan').open = false
+    ui.storyArt(plan.goal,current().program)
     $('planMeta').textContent = plan.goal + '  ·  ' + sources[plan.source]
     const vision = current().program?.provenance?.visionStatus
     if (vision?.status === 'enhanced' && Number.isInteger(vision.enhancedShots) && vision.enhancedShots > 0) {
@@ -71,7 +74,6 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
     $('planTitle').textContent = plan.source === 'local' ?
       plan.note || current().program?.title || plan.title : plan.title
     $('summary').textContent = sample ? '示例布景。导入自己的视频后重新匹配。' : plan.summary
-    counts(plan, sample)
     const shots = new Map(current().program?.scenes.flatMap(scene =>
       scene.shots.map(shot => [shot.id,{scene,shot}])))
     const frames = []
@@ -110,6 +112,7 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
       if (!shot) {
         const guide = element('span','',detail)
         guide.className='moveGuide'
+        guide.dataset.move=step.move
         ui.glyph(guide,step.move)
       }
       const toggle = element('button', '', row)
@@ -142,12 +145,21 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
         detail.onclick = reveal
       }
     })
+    counts(plan, sample)
     // Reuse the hidden director's renderer, at most one frame per paint.
     // Opening a different project, leaving the list or entering preview cancels the queue.
     function drawNext() {
       const item = frames.shift()
       if (screen.hidden || $('storyList').hidden || !item?.canvas.isConnected) return
-      try { thumbnail(item.scene,item.shot,item.canvas) }
+      try {
+        thumbnail(item.scene,item.shot,item.canvas)
+        if(!$('storyArt').childElementCount && !item.canvas.hidden){
+          const poster=element('canvas','',$('storyArt'))
+          poster.width=item.canvas.width
+          poster.height=item.canvas.height
+          poster.getContext('2d').drawImage(item.canvas,0,0)
+        }
+      }
       catch { /* The play button works without an image. */ }
       if (frames.length) requestAnimationFrame(drawNext)
     }
@@ -168,6 +180,7 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
     $('newStory').setAttribute('aria-label',sample ? '退出示例' : '新建清单')
     ui.glyph($('newStory'),sample ? 'close' : 'compose')
     $('quickStage').textContent = program ? '3D 导演台' : '导入视频'
+    $('quickStage').setAttribute('aria-label',$('quickStage').textContent)
     ui.glyph($('quickStage'), program ? 'cube' : 'film')
     $('addClip').hidden = !program
     $('savePlan').setAttribute('aria-label',program ? '保存工程' : '保存清单')
@@ -227,6 +240,7 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
     const job = new AbortController()
     busy(job)
     try {
+      if (editing() && !$('note').value.trim()) ui.useSeed()
       const { program, story } = current()
       const base = editing() ? local(program) : story
       const result = await askGPT(program, base, { signal: job.signal })
@@ -243,6 +257,7 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
     }
   }
   $('plan').onclick = () => {
+    if (!$('note').value.trim()) ui.useSeed()
     try { change(local(current().program)); show() }
     catch (error) { toast(error.message) }
   }

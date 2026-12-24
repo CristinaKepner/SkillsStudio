@@ -58,6 +58,13 @@ const marks={
     disc(svg,20,15,6,'pane').setAttribute('fill',glass(svg))
     path(svg,'M8.5 31Q9 24 20 24T31.5 31A16 16 0 0 1 8.5 31Z','pane').setAttribute('fill',glass(svg))
   },
+  movie(svg){
+    const fill=glass(svg)
+    path(svg,'M4 15h32v14q0 6-6 6H10q-6 0-6-6Z','pane').setAttribute('fill',fill)
+    path(svg,'M4 15 2 9q-.5-2 3-3L31 2q3-.4 3.5 2l1 5z','opal').setAttribute('fill',fill)
+    path(svg,'M8 6l6 7m6-9 6 7')
+    path(svg,'M17 20v10l9-5z','core')
+  },
   camera(svg){
     path(svg,'M4 13l4-4h16l3 3v16l-3 3H8l-4-4ZM27 17l9-5v16l-9-5')
     disc(svg,15,20,5.2,'facet')
