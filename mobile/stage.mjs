@@ -3,7 +3,7 @@ import { projectLens } from '../src/renderer/reconstruction-stage.mjs'
 import { createPartLibrary, unitGeometries } from '../src/renderer/reconstruction-geometry.mjs'
 import { vec, cameraAt, objectAt, clamp } from '../src/renderer/reconstruction-model.mjs'
 
-const accent = 0xff9256
+const accent = 0xf84927
 const xyz = () => new T.Vector3()
 const simple = color => new T.MeshBasicMaterial({color})
 const box = (o, t) => {
@@ -39,7 +39,7 @@ export function createStage(canvas) {
     for (const [a,b] of [[i+1,j],[i,j+1]]) {
       for (const [x,z] of [[i,j],[a,b]]) {
         coords.push(x/2,0,z/2)
-        tones.push(.19,.19,.2,.25*(1-T.MathUtils.smoothstep(Math.hypot(x,z),5,22)))
+        tones.push(.14,.15,.16,.19*(1-T.MathUtils.smoothstep(Math.hypot(x,z),5,22)))
       }
     }
   }
@@ -47,7 +47,7 @@ export function createStage(canvas) {
   lattice.setAttribute('position',new T.Float32BufferAttribute(coords,3))
   lattice.setAttribute('color',new T.Float32BufferAttribute(tones,4))
   const grid = new T.LineSegments(lattice,new T.LineBasicMaterial({vertexColors:true,transparent:true,depthWrite:false}))
-  world.fog = new T.FogExp2(0x202124, .025)
+  world.fog = new T.FogExp2(0xe4e7e5, .025)
   const shapes = unitGeometries(), parts = createPartLibrary(shapes)
   const surface = new T.MeshStandardMaterial({roughness:.83})
   const outline = new T.LineSegments(new T.EdgesGeometry(shapes.box), new T.LineBasicMaterial({color:accent,depthTest:false,transparent:true}))
@@ -57,7 +57,7 @@ export function createStage(canvas) {
   const cameraBody = simple(0x353537), hot = simple(accent), neutral = simple(0xfff6e5)
   const pyramid = new T.ConeGeometry(1,1,4,1,true).rotateY(Math.PI/4).scale(Math.SQRT2,1,Math.SQRT2).translate(0,-.5,0).rotateX(Math.PI/2)
   const frustum = new T.EdgesGeometry(pyramid)
-  const wires = [0xfff6e5,accent].map((color,i)=>new T.LineBasicMaterial({color,transparent:true,opacity:i ? .98 : .55}))
+  const wires = [0x465058,accent].map((color,i)=>new T.LineBasicMaterial({color,transparent:true,opacity:i ? .98 : .55}))
   const glass = new T.MeshBasicMaterial({color:accent,transparent:true,opacity:.095,side:T.DoubleSide,depthWrite:false})
   function newGuide() {
     const group = new T.Group()

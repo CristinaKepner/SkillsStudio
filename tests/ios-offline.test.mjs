@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { connectProjects } from '../mobile/ios-projects.mjs'
+import { system } from '../src/main/reconstruction/vision-observations.mjs'
 import { validateProgram } from '../src/main/reconstruction/validate.mjs'
 
 test('iOS has a complete local editor with matching CSP and no private service adapter', async t => {
@@ -19,7 +20,13 @@ test('iOS has a complete local editor with matching CSP and no private service a
   assert.match(html,/connect-src 'none'/)
   assert.doesNotMatch(html, /SCENE_VISION_|\/api\/vision|<script [^>]*src=|<link [^>]*href=/)
   assert.match(source,/studioOpenProject/)
-  assert.ok(source.includes('data:image/webp;base64,'), 'the cover is available offline')
+  assert.match(source,/studioVision/)
+  assert.ok(source.includes('data:image/webp;base64,'))
+  assert.match(html,/id="posters"/)
+  assert.match(html,/id="inspire"/)
+  const native = await readFile(new URL('../ios/SceneStudio/VisionBudget.swift',import.meta.url),'utf8')
+  const digest = createHash('sha256').update(system).digest('hex')
+  assert.ok(native.includes('"'+digest+'"'), 'update VisionBudget.instructions after reviewing a prompt change')
   assert.ok(html.includes('#goals button[aria-pressed=true]'))
   assert.match(html, /id="model" aria-label="规划方式"/)
   assert.match(html, /id="connect"[^>]*aria-label="连接 ChatGPT"/)

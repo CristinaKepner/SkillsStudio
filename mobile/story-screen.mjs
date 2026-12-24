@@ -1,4 +1,3 @@
-import cover from './coast.webp'
 import { plannerControls } from './planner-ui.mjs'
 import { goals, moves, makePlan } from './story.mjs'
 import { askGPT, openConnection } from './companion.mjs'
@@ -38,7 +37,6 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
   const editing = () => !$('brief').hidden
 
   const ui = plannerControls({ screen, goals, icon, element, choose })
-  $('cover').src = cover
   function choose(value) {
     goal = value
     ui.select(value)
@@ -55,6 +53,11 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
     $('doneCount').textContent = done + ' / ' + plan.steps.length
     $('doneCount').setAttribute('aria-label','已勾选 ' + done + ' 镜，共 ' + plan.steps.length + ' 镜')
     icon($('doneCount'),'check')
+    $('planMeter').replaceChildren()
+    for (const complete of plan.checked) {
+      const part = element('span','',$('planMeter'))
+      part.classList.toggle('complete',complete)
+    }
   }
 
   function list(plan, sample) {
@@ -95,14 +98,20 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
       const {scene,shot} = shots.get(step.shotId) || {}
       const detail = element('button', '', row)
       detail.className = 'step'
+      row.classList.toggle('withShot',!!shot)
       const label = element('span', '', detail)
       element('small', pad(i+1), label)
       element('b', step.title, label)
       const foot = element('span', '', detail)
-      ui.glyph(foot, step.move)
+      if (shot) ui.glyph(foot, step.move)
       element('span', moves[step.move], foot)
       element('span', shot ? +(shot.end-shot.start).toFixed(1) + ' 秒'
         : current().program ? '待补拍' : '待拍', foot)
+      if (!shot) {
+        const guide = element('span','',detail)
+        guide.className='moveGuide'
+        ui.glyph(guide,step.move)
+      }
       const toggle = element('button', '', row)
       toggle.className = 'expandTip'
       ui.glyph(toggle, 'down')
@@ -150,13 +159,14 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
     const brief = edit || !story
     $('editor').hidden = true
     screen.hidden = false
+    screen.firstElementChild.dataset.view = brief ? 'brief' : 'list'
     for (const id of ['brief','brand','connect']) $(id).hidden = !brief
     for (const id of ['storyList','listName','editBrief','savePlan']) $(id).hidden = brief
     $('resumeList').hidden = !story
     $('newStory').hidden = !(program || story)
     $('newStory').setAttribute('aria-label',sample ? '退出示例' : '新建清单')
     ui.glyph($('newStory'),sample ? 'close' : 'compose')
-    $('quickStage').textContent = program ? '导演台' : '导入视频'
+    $('quickStage').textContent = program ? '3D 导演台' : '导入视频'
     ui.glyph($('quickStage'), program ? 'cube' : 'film')
     $('addClip').hidden = !program
     $('savePlan').setAttribute('aria-label',program ? '保存工程' : '保存清单')
@@ -169,7 +179,7 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
 
   function restore(story) {
     choose(story.goal)
-    $('note').value = story.note
+    ui.setNote(story.note)
   }
 
   function local(program, old = current().story) {
@@ -241,6 +251,6 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
   $('studio').onclick = () => enterStage()
   return {
     show, cancel, local, match, restore,
-    reset() { choose(goals[0]); $('note').value = '' }
+    reset() { choose(goals[0]); ui.setNote('') }
   }
 }

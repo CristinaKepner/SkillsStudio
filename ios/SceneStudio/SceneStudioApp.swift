@@ -6,8 +6,9 @@ struct SceneStudioApp: App {
     var body: some Scene {
         WindowGroup {
             StudioHost()
-                .background(Color.black.ignoresSafeArea())
-                .preferredColorScheme(.dark)
+                .ignoresSafeArea(.container, edges: .vertical)
+                .background(Color(.systemBackground).ignoresSafeArea())
+                .preferredColorScheme(.light)
         }
     }
 }
@@ -43,8 +44,8 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .black
-        view.tintColor = UIColor(red: 1, green: 0.6, blue: 0.36, alpha: 1)
+        view.backgroundColor = .systemBackground
+        view.tintColor = UIColor(red: 0.85, green: 0.25, blue: 0.14, alpha: 1)
         browser.navigationDelegate = self
         browser.uiDelegate = self
         browser.configuration.userContentController.add(self, name: "studio")
@@ -60,7 +61,7 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
         }
         browser.configuration.userContentController.addScriptMessageHandler(vision, contentWorld: .page, name: "studioVision")
         browser.isOpaque = false
-        browser.backgroundColor = .black
+        browser.backgroundColor = .systemBackground
         browser.scrollView.contentInsetAdjustmentBehavior = .never
         browser.scrollView.bounces = false
         browser.allowsLinkPreview = false
@@ -77,8 +78,8 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
         NSLayoutConstraint.activate([
             browser.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
             browser.trailingAnchor.constraint(equalTo: safe.trailingAnchor),
-            browser.topAnchor.constraint(equalTo: safe.topAnchor),
-            browser.bottomAnchor.constraint(equalTo: safe.bottomAnchor),
+            browser.topAnchor.constraint(equalTo: view.topAnchor),
+            browser.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             retryButton.centerXAnchor.constraint(equalTo: safe.centerXAnchor),
             retryButton.centerYAnchor.constraint(equalTo: safe.centerYAnchor),
             retryButton.widthAnchor.constraint(lessThanOrEqualTo: safe.widthAnchor, constant: -32)

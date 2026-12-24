@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#141517">
+  <meta name="theme-color" content="#f7f7f4">
   <meta name="description" content="从想法到拍摄清单，导入视频匹配镜头，在 3D 导演台预演运镜。">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -13,9 +13,9 @@
 </head>
 <body>
   <section id="planner" aria-label="Personal Agent">
-    <div class="plannerWrap">
+    <div class="plannerWrap" data-view="brief">
       <div class="brandRow">
-        <div id="brand"><span data-glyph="aperture"></span>SkillsLab <span>Studio</span></div>
+        <div id="brand"><span data-glyph="aperture"></span>SkillsLab<span>Studio</span></div>
         <button id="editBrief" data-icon="back" aria-label="修改想法" hidden></button>
         <strong id="listName" hidden>拍摄清单</strong>
         <button id="newStory" data-glyph="compose" aria-label="新建清单" hidden></button>
@@ -24,44 +24,51 @@
         <button id="connect" data-glyph="profile" aria-label="连接 ChatGPT"></button>
       </div>
       <div id="brief">
-        <button id="importVideo">
-          <img id="cover" alt="">
+        <div class="viewfinder" id="feature">
+          <div id="posters" aria-hidden="true"></div>
           <canvas id="coverFrame" hidden aria-hidden="true"></canvas>
-          <span class="importPill"><span data-icon="plus"></span><span id="importLabel">导入视频</span></span>
-        </button>
-        <div class="ideas">
+          <div class="entry">
+            <button id="importVideo">
+              <span data-glyph="addVideo"></span>
+              <span id="importLabel">导入视频</span>
+            </button>
+            <button id="studio" aria-label="打开 3D 导演台">
+              <span data-glyph="cube"></span>
+              <span id="studioLabel">3D 导演台</span>
+              <span id="stageInfo" hidden></span>
+            </button>
+          </div>
+        </div>
+        <section class="ideas" aria-label="拍摄灵感">
           <div class="ideaHead">
             <h1>想拍什么？</h1>
-            <button id="resumeList" data-icon="list" hidden>返回清单</button>
+            <button id="resumeList" data-icon="list" hidden>清单</button>
+            <label class="model">
+              <span id="modelIcon" data-glyph="device"></span>
+              <span id="modelName" aria-hidden="true">本机</span>
+              <span data-glyph="down"></span>
+              <select id="model" aria-label="规划方式">
+                <option value="local">本机</option>
+                <option value="gpt">GPT 6.3 Astra</option>
+              </select>
+            </label>
           </div>
           <div id="goals" role="group" aria-label="创作动机"></div>
           <div class="composer">
             <textarea id="note" rows="2" maxlength="500" aria-label="拍摄想法，选填"></textarea>
-            <div id="assistantActions">
-              <label class="model">
-                <span id="modelIcon" data-glyph="device"></span>
-                <span id="modelName" aria-hidden="true">本机</span>
-                <span data-glyph="down"></span>
-                <select id="model" aria-label="规划方式">
-                  <option value="local">本机</option>
-                  <option value="gpt">GPT 6.3 Astra</option>
-                </select>
-              </label>
-              <button id="plan" class="primary" data-icon="spark">生成清单</button>
-              <button id="gpt" class="primary" data-icon="spark" hidden>生成清单</button>
-            </div>
-            <div id="busy" hidden>
-              <span role="status">规划中…</span>
-              <button id="cancelPlan">取消</button>
+            <div class="composerRow">
+              <button id="inspire" data-glyph="shuffle" aria-label="换一个灵感">换灵感</button>
+              <div id="assistantActions">
+                <button id="plan" class="primary" data-icon="spark">生成清单</button>
+                <button id="gpt" class="primary" data-icon="spark" hidden>生成清单</button>
+              </div>
+              <div id="busy" hidden>
+                <span role="status">规划中…</span>
+                <button id="cancelPlan">取消</button>
+              </div>
             </div>
           </div>
-        </div>
-        <button id="studio">
-          <span class="stageIcon" data-glyph="studio"></span>
-          <span id="studioLabel">3D 导演台</span>
-          <span id="stageInfo">示例</span>
-          <span data-glyph="forward"></span>
-        </button>
+        </section>
       </div>
       <div id="storyList" hidden>
         <details id="aboutPlan">
@@ -72,6 +79,7 @@
           </summary>
           <p id="summary"></p>
         </details>
+        <div id="planMeter" aria-hidden="true"></div>
         <div class="tally">
           <span id="matchCount"></span>
           <span id="doneCount" aria-live="polite"></span>
@@ -87,7 +95,7 @@
   </section>
   <div id="editor" hidden>
   <header>
-    <button id="toList" data-icon="list" aria-label="返回拍摄清单"></button>
+    <button id="toList" data-icon="back" aria-label="返回拍摄清单"></button>
     <h1>导演台</h1><small id="origin">示例</small>
     <button id="add" data-icon="xAdd" aria-label="导入视频"></button>
     <button id="more" data-icon="more" aria-label="项目菜单" aria-haspopup="dialog" aria-controls="sheet"></button>

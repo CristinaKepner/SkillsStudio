@@ -27,7 +27,7 @@ struct ProjectLibrary: View {
                 Section {
                     ForEach(projects) { project in
                         row(project)
-                            .listRowBackground(Color.black)
+                            .listRowBackground(Color(.systemBackground))
                             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                                 deleteButton(project)
                             }
@@ -40,7 +40,7 @@ struct ProjectLibrary: View {
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
-            .background(Color.black)
+            .background(Color(.systemBackground))
             .disabled(busy)
             .overlay {
                 if busy {
@@ -84,8 +84,8 @@ struct ProjectLibrary: View {
                 Text(failure ?? "")
             }
         }
-        .preferredColorScheme(.dark)
-        .tint(Color(red: 1, green: 151 / 255, blue: 80 / 255))
+        .preferredColorScheme(.light)
+        .tint(Color(red: 0.85, green: 0.25, blue: 0.14))
         .interactiveDismissDisabled(busy)
     }
 
