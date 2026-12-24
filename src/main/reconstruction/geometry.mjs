@@ -1,4 +1,4 @@
-import { W, H } from './vision.mjs';
+import { W, H } from './vision-core.mjs';
 
 export const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 export const round = x => Math.round(x * 1e6) / 1e6;

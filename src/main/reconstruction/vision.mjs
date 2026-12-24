@@ -50,46 +50,6 @@ async function* frames(ffmpeg, file, rate, signal) {
   }
 }
 
-// Components of changed pixels after compensating the camera. Keep the current
-// high-contrast footprint where possible, rather than the vacated silhouette.
-function foreground(a, b, { dx, dy, zoom }) {
-  const cols = W / 4, rows = H / 4;
-  const counts = new Uint8Array(cols * rows);
-  const edges = new Uint8Array(counts.length);
-  for (let y = 1; y < H - 1; y++) {
-    const py = Math.round((y - H / 2 - dy) / (1 + zoom) + H / 2);
-    if (py < 0 || py >= H) continue;
-    for (let x = 1; x < W - 1; x++) {
-      const px = Math.round((x - W / 2 - dx) / (1 + zoom) + W / 2);
-      const i = y * W + x;
-      if (px < 0 || px >= W || Math.abs(a[py * W + px] - b[i]) < 24) continue;
-      const cell = (y >> 2) * cols + (x >> 2);
-      counts[cell]++;
-      if (Math.abs(b[i + 1] - b[i - 1]) + Math.abs(b[i + W] - b[i - W]) > 20) edges[cell]++;
-    }
-  }
-  const boxes = [];
-  for (let k = 0; k < counts.length; k++) {
-    if (counts[k] < 4) continue;
-    const queue = [k];
-    counts[k] = 0;
-    let left = cols, right = 0, top = rows, bottom = 0, contrast = 0;
-    for (const c of queue) {
-      const x = c % cols, y = Math.floor(c / cols);
-      left = Math.min(left, x); top = Math.min(top, y);
-      right = Math.max(right, x + 1); bottom = Math.max(bottom, y + 1);
-      contrast += edges[c];
-      for (const n of [c - 1, c + 1, c - cols, c + cols]) {
-        if (counts[n] >= 4 && Math.abs(n % cols - x) <= 1) { queue.push(n); counts[n] = 0; }
-      }
-    }
-    if (queue.length < 3 || right - left > cols * .75 || bottom - top > rows * .9) continue;
-    boxes.push({ x: (left + right) / (2 * cols), y: (top + bottom) / (2 * rows),
-      w: (right - left) / cols, h: (bottom - top) / rows, score: queue.length + contrast });
-  }
-  return boxes.sort((a, b) => b.score - a.score).slice(0, 4);
-}
-
 export async function analyze(ffmpeg, file, info, schedule, signal, progress) {
   const rate = Math.min(info.fps, 30);
   const step = Math.max(1, Math.round(rate / 6));
@@ -118,8 +78,7 @@ export async function analyze(ffmpeg, file, info, schedule, signal, progress) {
     }
     if (!last.samples.length || index % step === 0) {
       const motion = fit(anchor === frame ? [] : flow(anchor, frame));
-      const boxes = anchor === frame ? [] : foreground(anchor, frame, motion);
-      last.samples.push({ t, ...motion, boxes });
+      last.samples.push({ t, ...motion });
       anchor = frame;
     }
     previous = frame;

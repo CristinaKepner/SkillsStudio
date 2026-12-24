@@ -287,7 +287,12 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
     if (Number(el.destination.value) === index || !el.destination.value) el.destination.value = (index+1) % cuts.length
     el.sceneName.value = scene().name ?? ''
     el.shotName.value = shot().name ?? ''
-    el.description.textContent = shot().description ?? ''
+    const registration = Array.isArray(scene().space?.shots)
+      ? scene().space.shots.find(row => row?.shotId === shot().id) : null
+    const explanation = registration?.method === 'local'
+      ? tr('共同参照物不足，已保留估算机位，可手动校准。','Too few landmarks. Check and adjust this estimated camera.')
+      : ''
+    el.description.textContent = [shot().description, explanation].filter(Boolean).join(' · ')
     el.current.textContent = sceneTitle(s)+'   /   '+shotTitle(index)
     el.slate.textContent = tr('场 ','SC ')+pad(s+1)+'   /   '+tr('镜 ','SH ')+pad(index+1)
     act('prev').disabled = index === 0

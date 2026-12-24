@@ -114,7 +114,9 @@ async function main() {
   }
   if (values.report) await writeFile(values.report, encode({
     ...program.provenance,
-    spaces: program.scenes.filter(s => s.space).map(s => ({ sceneId:s.id, ...s.space })),
+    ...(program.scenes.some(s => s.space) && {
+      spaces: program.scenes.filter(s => s.space).map(s => ({ sceneId:s.id, ...s.space })),
+    }),
   }));
   // Full programs can be too large to reopen when written with indentation.
   const output = JSON.stringify(program) + '\n';

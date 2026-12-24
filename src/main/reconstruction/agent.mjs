@@ -169,7 +169,7 @@ function build(info, schedule, analysis, title, repairs, notify, signal, explici
       tracks: objects.map(o => o.id), ...(visual && {
         similarity: visual.similarity, boundary: visual.boundary, layout: visual.layout,
         flowError: metrics(samples), heldOut: cameraError(camera, samples, aspect),
-        samples: samples.map(({ boxes, heldOut, ...s }) => ({ ...s, regions: boxes.length, checkCount: heldOut.length })),
+        samples: samples.map(({ heldOut, ...s }) => ({ ...s, checkCount: heldOut.length })),
       }) });
     if (!explicit && (i + 1 === slots.length || (schedule ? slots[i + 1].group !== group : slots[i + 1].similarity < .6))) {
       scene.objects.unshift({ id: identify(null, scene.id + '-floor'), ...floorFor(scene.shots) });
