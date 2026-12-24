@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#141517">
+  <title>空间分镜 · SkillsLab Studio</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header>
+    <span class="logo" data-icon="space"></span><h1>空间分镜</h1><small id="origin">示例</small>
+    <button id="add" class="primary" data-icon="plus">导入视频</button>
+    <button id="more" data-icon="more" aria-label="项目菜单"></button>
+  </header>
+  <main id="stage">
+    <div id="screens">
+      <canvas id="world" aria-label="场景模型，可旋转、缩放和点选"></canvas>
+      <video id="source" playsinline muted preload="auto" hidden></video>
+      <span id="modelTag">原机位</span>
+      <span id="videoTag">本机视频</span>
+    </div>
+    <div id="pins"></div>
+    <section class="info">
+      <div><b id="sceneNumber"></b><strong id="sceneName">正在准备场景…</strong></div>
+      <button id="inventory" data-icon="layers"></button>
+    </section>
+    <div id="modes">
+      <button id="orbit" aria-pressed="true" data-icon="cube">全景</button>
+      <button id="lens" aria-pressed="false" data-icon="camera">原机位</button>
+      <button id="compare" aria-pressed="false" hidden>对照</button>
+    </div>
+    <div id="tools">
+      <button id="guides" data-icon="camera" aria-label="显示机位" aria-pressed="true"></button>
+      <button id="home" data-icon="home" aria-label="恢复全景"></button>
+    </div>
+    <span id="gesture" data-icon="hand">单指旋转 · 双指缩放 · 点选物件</span>
+    <div id="toast" role="status" hidden></div>
+  </main>
+  <footer>
+    <div class="transport">
+      <button id="play" data-icon="play" aria-label="播放"></button>
+      <time id="time"></time><time id="duration"></time>
+      <button id="undo" data-icon="undo" disabled aria-label="撤销移动"></button>
+      <button id="details"><b id="shotNumber"></b><span id="shotName"></span><span data-icon="up"></span></button>
+    </div>
+    <div class="seek"><div id="ticks"></div><input id="seek" aria-label="播放进度" type="range" min="0" step="any" value="0"></div>
+    <div id="strip" aria-label="镜头时间线"></div>
+  </footer>
+  <aside id="sheet" aria-label="详情" hidden>
+    <div class="sheetHead"><h2 id="heading"></h2><button id="close" aria-label="关闭" data-icon="close"></button></div>
+    <div id="panel"></div>
+  </aside>
+  <dialog id="job">
+    <h2 id="status"></h2><progress id="progress" max="1"></progress>
+    <p>视频只在本机处理</p><button id="cancel">取消重建</button>
+  </dialog>
+  <input id="videoFile" type="file" accept="video/*" hidden>
+  <input id="jsonFile" type="file" accept=".json,application/json" hidden>
+</body>
+</html>

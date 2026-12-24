@@ -1,0 +1,517 @@
+import { createStage } from './stage.mjs'
+import { cameraAt, cutsOf, cutAt, clamp, objectAt } from '../src/renderer/reconstruction-model.mjs'
+
+const $ = id=>document.getElementById(id)
+const paths = {
+  space:'M12 2 22 7.5 12 13 2 7.5Z M2 8v9l10 5 10-5V8 M12 13v9 M7 5l10 5.5v4',
+  plus:'M12 4v16M4 12h16',more:'M4 12h.5m7.25 0h.5m7.25 0h.5',
+  cube:'M3 7l9-5 9 5v10l-9 5-9-5Z M3 7l9 5 9-5 M12 12v10',
+  layers:'M2 7l10-5 10 5-10 5Z M2 12l10 5 10-5 M2 17l10 5 10-5',
+  home:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5 M8 12h8m-4-4v8',
+  hand:'M7 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v7q0 7-6 7-4 0-6-3l-4-6q0-3 4 0Z',
+  camera:'M3 6h12v12H3z M15 10l6-4v12l-6-4Z',
+  play:'M6 3l14 9-14 9z',pause:'M6 4h4v16H6z M14 4h4v16h-4z',
+  undo:'M8 4 3 9l5 5 M3 9h12a6 6 0 0 1 0 12h-3',
+  up:'M6 15l6-6 6 6',close:'M5 5l14 14M5 19 19 5'
+}
+function icon(node,name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('viewBox','0 0 24 24')
+  svg.setAttribute('aria-hidden','true')
+  const path = document.createElementNS(svg.namespaceURI,'path')
+  path.setAttribute('d',paths[name])
+  svg.append(path)
+  node.querySelector('svg')?.remove()
+  node.prepend(svg)
+}
+document.querySelectorAll('[data-icon]').forEach(node=>icon(node,node.dataset.icon))
+function element(tag,text,parent) {
+  const node=document.createElement(tag)
+  node.textContent=text
+  parent.append(node)
+  return node
+}
+const pad=n=>String(n).padStart(2,'0')
+const clock=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60))+'.'+Math.floor(t*10%10)
+const world=$('world'), video=$('source'), strip=$('strip'), sheet=$('sheet'), panel=$('panel')
+let stage, program, cuts, index, aspect, time, mode='orbit', show=true, selected=-1, playing=false
+let controller, videoURL, toastTimer, previous, openPanel, dirty=false, thumbFrame, playFrame
+const changes=[], pins=new Map(), pending=new Set()
+const scene=()=>program.scenes[cuts[index].s]
+const shot=()=>scene().shots[cuts[index].k]
+const director=()=>mode==='orbit'
+function toast(text) {
+  $('toast').textContent=text
+  $('toast').hidden=false
+  clearTimeout(toastTimer)
+  toastTimer=setTimeout(()=>$('toast').hidden=true,3800)
+}
+
+// The desktop validator imports Node video tooling. Check the v1 fields consumed
+// here without normalizing or dropping manual assets, tracks or extension data.
+function check(p) {
+  const positive=x=>Number.isFinite(x)&&x>0
+  const vec=(v,n=3)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite)
+  const ids=new Set()
+  function require(ok) { if (!ok) throw new Error('需要有效的 v1 场景 JSON 文件') }
+  function identify(o) {
+    require(typeof o?.id==='string'&&o.id&&!ids.has(o.id)&&typeof o.name==='string')
+    ids.add(o.id)
+  }
+  function pose(o) {
+    require(vec(o.position)&&(!('rotation' in o)||vec(o.rotation,4)&&Math.abs(Math.hypot(...o.rotation)-1)<1e-5))
+    require(!('size' in o)||vec(o.size)&&o.size.every(positive))
+    require(!('visible' in o)||typeof o.visible==='boolean')
+  }
+  function track(list,start,end,cam) {
+    require(Array.isArray(list)&&list.length)
+    let last=-Infinity
+    for (const k of list) {
+      require(Number.isFinite(k?.t)&&k.t>=start&&k.t<=end&&k.t>last)
+      last=k.t
+      if (!cam) { pose(k); continue }
+      require(vec(k.position)&&vec(k.target)&&positive(k.fov)&&k.fov<180)
+      require((k.up==null||vec(k.up))&&(k.gateOffset===undefined||vec(k.gateOffset,2)))
+      require(list[0].orthoHeight===undefined ? k.orthoHeight===undefined : positive(k.orthoHeight))
+      const [x,y,z]=k.target.map((v,i)=>v-k.position[i]), [a,b,c]=k.up??[0,1,0]
+      require(Math.hypot(x,y,z)>=1e-7&&Math.hypot(y*c-z*b,z*a-x*c,x*b-y*a)>=1e-7)
+    }
+  }
+  require(p?.version===1&&typeof p.title==='string'&&[p.width,p.height,p.duration,p.fps].every(positive)&&Array.isArray(p.scenes))
+  let t=0
+  for (const s of p.scenes) {
+    identify(s)
+    require(Array.isArray(s.shots)&&s.shots.length&&Array.isArray(s.objects))
+    const start=t
+    for (const h of s.shots) {
+      identify(h)
+      require(h.start===t&&Number.isFinite(h.end)&&h.end>t)
+      track(h.camera,t,h.end,true)
+      t=h.end
+    }
+    for (const o of s.objects) {
+      identify(o)
+      require(['box','sphere','cylinder','person','plane'].includes(o.kind)&&vec(o.size))
+      require(o.color===undefined||typeof o.color==='string'&&/^#[a-f0-9]{6}$/i.test(o.color))
+      pose(o)
+      if (o.keys!==undefined) track(o.keys,start,t,false)
+    }
+  }
+  require(t===p.duration)
+}
+
+function draw() {
+  if (!program) return
+  const labels=stage.draw(scene(),shot(),time,aspect,director(),show,selected)
+  const w=world.clientWidth, h=world.clientHeight
+  const occupied=[]
+  labels.sort((a,b)=>Number(b.s===shot())-Number(a.s===shot()))
+  for (const pin of pins.values()) pin.hidden=true
+  for (const {s,point} of labels) {
+    if (Math.max(Math.abs(point.x),Math.abs(point.y),Math.abs(point.z))>1) continue
+    let pin=pins.get(s)
+    if (!pin) {
+      const k=scene().shots.indexOf(s)
+      pin=element('button',pad(k+1),$('pins'))
+      pin.ariaLabel='机位 '+(k+1)+' '+s.name
+      icon(pin,'camera')
+      pin.onclick=()=>seek(s.start)
+      pins.set(s,pin)
+    }
+    const x=clamp((point.x+1)*w/2,31,w-31)
+    const y=clamp((1-point.y)*h/2+30,22,h-23)
+    const target=[y,y-60,y+40,y-100].find(v=>v>=22&&v<=h-22&&!occupied.some(([a,b])=>Math.abs(x-a)<56&&Math.abs(v-b)<33))
+    if (target===undefined) continue
+    occupied.push([x,target])
+    pin.hidden=false
+    pin.setAttribute('aria-pressed',s===shot())
+    pin.style.transform='translate('+Math.round(x-26)+'px,'+Math.round(target-16)+'px)'
+  }
+}
+function layout() {
+  const compare=mode==='compare'
+  video.hidden=!compare
+  $('stage').className=mode
+  for (const id of ['orbit','lens','compare']) $(id).setAttribute('aria-pressed',mode===id)
+  const r=$('screens').getBoundingClientRect()
+  const row=r.width/r.height>aspect
+  $('screens').style.flexDirection=row?'row':'column'
+  const width=r.width/(compare&&row?2:1), height=r.height/(compare&&!row?2:1)
+  const w=director()?width:Math.min(width,height*aspect)
+  world.style.width=w+'px'
+  world.style.height=(director()?height:w/aspect)+'px'
+  video.style.width=world.style.width
+  video.style.height=world.style.height
+  if (compare) {
+    for (const [id,target] of [['modelTag',world],['videoTag',video]]) {
+      $(id).style.left=target.offsetLeft+6+'px'
+      $(id).style.top=target.offsetTop+6+'px'
+    }
+  }
+  draw()
+}
+function setMode(id) {
+  mode=id
+  close()
+  layout()
+  syncVideo()
+}
+function thumbs() {
+  if (thumbFrame || !pending.size || playing) return
+  thumbFrame=requestAnimationFrame(()=>{
+    thumbFrame=0
+    if (playing || !pending.size) return
+    const thumb=pending.values().next().value
+    pending.delete(thumb)
+    const {s,k}=cuts[thumb.dataset.index], sc=program.scenes[s]
+    stage.thumbnail(sc,sc.shots[k],aspect,thumb)
+    draw()
+    thumbs()
+  })
+}
+const observer=new IntersectionObserver(entries=>{
+  for (const {target,isIntersecting} of entries) {
+    if (!target.isConnected) continue
+    if (isIntersecting && target.dataset.stale) {
+      delete target.dataset.stale
+      pending.add(target)
+    }
+  }
+  thumbs()
+},{root:strip})
+function refresh(sc) {
+  for (const thumb of strip.querySelectorAll('canvas')) {
+    if (program.scenes[cuts[thumb.dataset.index].s]!==sc) continue
+    thumb.dataset.stale='1'
+    observer.unobserve(thumb)
+    observer.observe(thumb)
+  }
+}
+function timeline() {
+  observer.disconnect()
+  pending.clear()
+  strip.replaceChildren()
+  $('ticks').replaceChildren()
+  $('seek').max=program.duration
+  $('duration').textContent='/ '+clock(program.duration)
+  cuts.forEach(({s,k,start,end},i)=>{
+    const item=program.scenes[s].shots[k]
+    const card=element('button','',strip)
+    card.ariaLabel='第 '+(s+1)+' 场 · 镜头 '+(k+1)+' '+item.name
+    const thumb=element('canvas','',card)
+    thumb.dataset.index=i
+    thumb.dataset.stale='1'
+    observer.observe(thumb)
+    element('b',pad(k+1),card)
+    element('span',item.name||'镜头 '+(k+1),card)
+    element('small',(end-start).toFixed(1)+'s',card)
+    card.onclick=()=>seek(start)
+    if (i) element('i','',$('ticks')).style.left=start/program.duration*100+'%'
+  })
+}
+function update(t) {
+  time=clamp(t,0,program.duration)
+  const next=cutAt(cuts,time)
+  if (next!==index) {
+    if (cuts[index]?.s!==cuts[next].s) {
+      close()
+      pins.clear()
+      $('pins').replaceChildren()
+      stage.home(program.scenes[cuts[next].s])
+    }
+    strip.children[index]?.removeAttribute('aria-current')
+    index=next
+    const card=strip.children[index]
+    card.setAttribute('aria-current','true')
+    card.scrollIntoView({inline:'nearest',block:'nearest'})
+    const sc=scene()
+    $('sceneNumber').textContent='场 '+pad(cuts[index].s+1)
+    $('sceneName').textContent=sc.name||program.title
+    $('inventory').textContent=sc.shots.length+' 个机位 · '+sc.objects.length+' 件物件'
+    icon($('inventory'),'layers')
+    $('shotNumber').textContent=pad(cuts[index].k+1)
+    $('shotName').textContent=shot().name||'当前机位'
+  }
+  $('seek').value=time
+  $('seek').style.setProperty('--done',time/program.duration*100+'%')
+  $('time').textContent=clock(time)
+  draw()
+}
+function syncVideo() {
+  if (!videoURL) return
+  if (video.hidden || !playing) video.pause()
+  if (video.hidden) return
+  if (Math.abs(video.currentTime-time)>.015) video.currentTime=time
+  if (playing) video.play().catch(error=>{
+    if (error.name!=='AbortError') { pause(); toast('原视频播放失败') }
+  })
+}
+function pause() {
+  playing=false
+  cancelAnimationFrame(playFrame)
+  video.pause()
+  icon($('play'),'play')
+  $('play').ariaLabel='播放'
+  thumbs()
+}
+function seek(t) {
+  if (!program) return
+  pause()
+  close()
+  update(t)
+  syncVideo()
+}
+function tick(now) {
+  if (!playing) return
+  const useVideo=videoURL&&!video.hidden&&!video.ended
+  update(useVideo?video.currentTime:time+(now-previous)/1000)
+  previous=now
+  if (time>=program.duration) pause()
+  else playFrame=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{
+  if (!program) return
+  if (playing) return pause()
+  close()
+  if (time>=program.duration) update(0)
+  playing=true
+  previous=performance.now()
+  icon($('play'),'pause')
+  $('play').ariaLabel='暂停'
+  syncVideo()
+  playFrame=requestAnimationFrame(tick)
+}
+document.addEventListener('visibilitychange',()=>{ if (document.hidden) pause() })
+$('seek').oninput=e=>seek(+e.target.value)
+for (const id of ['orbit','lens','compare']) $(id).onclick=()=>program&&setMode(id)
+$('home').onclick=()=>{ if (program) { stage.home(scene()); draw() } }
+$('guides').onclick=()=>{
+  show=!show
+  $('guides').setAttribute('aria-pressed',show)
+  draw()
+}
+
+function close() {
+  sheet.hidden=true
+  selected=-1
+  openPanel=null
+}
+function open(type,title) {
+  pause()
+  openPanel=type
+  panel.replaceChildren()
+  $('heading').textContent=title
+  sheet.hidden=false
+}
+function action(text,fn) {
+  const btn=element('button',text,panel)
+  btn.onclick=fn
+  return btn
+}
+$('close').onclick=()=>{ close(); draw() }
+document.addEventListener('keydown',e=>{ if (e.key==='Escape') $('close').click() })
+$('details').onclick=()=>{
+  if (!program) return
+  open('camera','机位 '+pad(cuts[index].k+1)+' · '+shot().name)
+  const key=cameraAt(shot(),time)
+  element('p',clock(shot().start)+' — '+clock(shot().end)+'　'+(key.orthoHeight?'正交投影':key.fov.toFixed(1)+'° 视野')+'　'+shot().camera.length+' 个关键帧',panel)
+  action('从本镜头回放原机位',()=>{ seek(shot().start); setMode('lens'); $('play').click() })
+  action('查看同场物件',inventory)
+}
+function inventory() {
+  if (!program) return
+  open('items','场内物件 · '+scene().objects.length)
+  scene().objects.forEach((o,i)=>{
+    const btn=action(o.name||'物件 '+(i+1),()=>inspect(i))
+    const visible=objectAt(o,time).visible
+    btn.disabled=!visible
+    element('small',!visible?'未出镜':o.keys?'动画':o.shared?'全场共享':'静物',btn)
+  })
+}
+$('inventory').onclick=inventory
+function inspect(i) {
+  if (!director()) setMode('orbit')
+  const o=scene().objects[i]
+  open('item',o.name||'物件')
+  selected=i
+  draw()
+  const count=o.sourceShots?.length
+  element('p',o.keys?'动画轨道 · 只读':(o.shared?'全场共享':'场内静物')+' · 移动会同步到本场所有机位'+(count?' · 来自 '+count+' 镜':''),panel)
+  if (!o.keys) {
+    const controls=element('div','',panel)
+    controls.className='axes'
+    ;['左右','高度','前后'].forEach((name,axis)=>{
+      const line=element('div','',controls)
+      const value=element('span',name+' '+o.position[axis].toFixed(2),line)
+      for (const step of [-.1,.1]) {
+        const button=element('button',step<0?'−':'+',line)
+        button.ariaLabel=name+(step<0?'减少':'增加')
+        button.onclick=()=>{
+          changes.push({o,position:o.position,time,sc:scene()})
+          o.position=o.position.map((v,k)=>axis===k?v+step:v)
+          value.textContent=name+' '+o.position[axis].toFixed(2)
+          dirty=true
+          $('undo').disabled=false
+          revert.disabled=false
+          draw()
+          refresh(scene())
+        }
+      }
+    })
+  }
+  const revert=action('撤销移动',undo)
+  revert.disabled=!changes.length
+  action('全部物件',inventory)
+}
+function undo() {
+  if (!changes.length) return
+  const entry=changes.pop(), reopen=openPanel==='item'
+  entry.o.position=entry.position
+  dirty=true
+  $('undo').disabled=!changes.length
+  seek(entry.sc===scene()?time:entry.time)
+  if (reopen) inspect(scene().objects.indexOf(entry.o))
+  refresh(entry.sc)
+}
+$('undo').onclick=undo
+const pointers=new Map()
+let start, dragged
+world.onpointerdown=e=>{
+  if (!program) return
+  world.setPointerCapture(e.pointerId)
+  pointers.set(e.pointerId,e)
+  start=e
+  dragged=pointers.size>1
+}
+world.onpointermove=e=>{
+  const prev=pointers.get(e.pointerId)
+  if (!prev) return
+  const dx=e.clientX-prev.clientX,dy=e.clientY-prev.clientY
+  dragged ||= Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)>5
+  pointers.set(e.pointerId,e)
+  if (!director()||!dragged) return
+  const other=[...pointers.values()].find(p=>p!==e)
+  if (other) {
+    const distance=p=>Math.max(1,Math.hypot(other.clientX-p.clientX,other.clientY-p.clientY))
+    stage.zoom(distance(prev)/distance(e),dx/2,dy/2)
+  } else stage.orbit(dx,dy)
+  draw()
+}
+world.onpointercancel=e=>pointers.delete(e.pointerId)
+world.onpointerup=e=>{
+  if (!pointers.delete(e.pointerId)||dragged) return
+  const r=world.getBoundingClientRect()
+  const i=stage.pick((e.clientX-r.left)*2/r.width-1,1-(e.clientY-r.top)*2/r.height)
+  if (i===-1) $('close').click()
+  else inspect(i)
+}
+world.onwheel=e=>{
+  if (!program||!director()) return
+  e.preventDefault()
+  stage.zoom(Math.exp(e.deltaY*.001))
+  draw()
+}
+function load(p,origin,file) {
+  check(p)
+  $('toast').hidden=true
+  pause()
+  close()
+  if (videoURL) { video.removeAttribute('src'); video.load(); URL.revokeObjectURL(videoURL) }
+  videoURL=file&&URL.createObjectURL(file)
+  if (videoURL) video.src=videoURL
+  $('compare').hidden=!videoURL
+  $('origin').textContent=origin
+  changes.length=0
+  dirty=false
+  $('undo').disabled=true
+  index=-1
+  aspect=p.width/p.height
+  program=p
+  cuts=cutsOf(p)
+  timeline()
+  mode='orbit'
+  show=true
+  $('guides').setAttribute('aria-pressed',true)
+  update(0)
+  layout()
+}
+function save() {
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(program)],{type:'application/json'}))
+  a.download=(program.title||'场景')+'.json'
+  a.click()
+  dirty=false
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  close()
+  draw()
+}
+function replaceOK() {
+  return !dirty || confirm('当前移动尚未导出，确定替换场景？')
+}
+async function example() {
+  if (!replaceOK()) return
+  controller?.abort()
+  const job=controller=new AbortController()
+  try {
+    const data=await fetch('./example.json',{signal:job.signal})
+    const p=await data.json()
+    if (controller===job) load(p,'示例')
+  } catch {
+    if (controller===job) {
+      if (!program) $('sceneName').textContent='示例加载失败'
+      toast('示例未能加载，请从菜单导入 JSON')
+    }
+  }
+}
+$('more').onclick=()=>{
+  open('menu',program?.title||'项目')
+  if (program) action('导出场景 JSON',save)
+  action('导入场景 JSON',()=>$('jsonFile').click())
+  action('打开内置示例',example)
+}
+$('add').onclick=()=>{ pause(); $('videoFile').click() }
+$('jsonFile').onchange=async e=>{
+  const file=e.target.files[0]
+  e.target.value=''
+  if (!file||!replaceOK()) return
+  controller?.abort()
+  const job=controller=new AbortController()
+  try {
+    const p=JSON.parse(await file.text())
+    if (controller===job) load(p,'JSON')
+  } catch { close(); draw(); toast('导入失败，请选择有效的 v1 场景 JSON') }
+}
+$('cancel').onclick=()=>{ controller.abort(); $('job').close() }
+$('job').oncancel=()=>controller.abort()
+$('videoFile').onchange=async e=>{
+  const file=e.target.files[0]
+  e.target.value=''
+  if (!file||!replaceOK()) return
+  controller?.abort()
+  const job=controller=new AbortController()
+  const {signal}=job
+  const onProgress=({stage,progress})=>{
+    if (signal.aborted) return
+    $('status').textContent=stage+' · '+Math.round(progress*100)+'%'
+    $('progress').value=progress
+  }
+  onProgress({stage:'读取视频',progress:0})
+  $('job').showModal()
+  try {
+    const {reconstructVideo}=await import('./reconstruct.mjs')
+    if (signal.aborted) return
+    const p=await reconstructVideo(file,{signal,onProgress})
+    if (!signal.aborted) load(p,'本机',file)
+  } catch (err) {
+    if (!signal.aborted) toast('重建失败 · '+err.message)
+  } finally {
+    if (controller===job) $('job').close()
+  }
+}
+try {
+  stage=createStage(world)
+  new ResizeObserver(layout).observe($('screens'))
+  example()
+} catch {
+  $('sceneName').textContent='请使用支持 WebGL 2 的浏览器'
+}
