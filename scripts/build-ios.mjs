@@ -11,11 +11,12 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const out = resolve(process.argv[2] || join(root,'ios/Web'))
 const read = file => readFile(join(root,'mobile',file),'utf8')
 const sample = JSON.parse(await read('example.json'))
+const policyText = await readFile(join(root,'ios/Privacy.md'),'utf8')
 if (!validateProgram(sample).ok) throw new Error('Invalid mobile example')
 const bundle = await build({
   entryPoints:[join(root,'mobile/app.mjs')], bundle:true, platform:'browser', format:'iife',
   minify:true, legalComments:'inline', target:'safari17', write:false,
-  define:{__ROOM_REPLAY__:'false',__IPHONE_EDITOR__:'true'},
+  define:{__ROOM_REPLAY__:'false',__IPHONE_EDITOR__:'true',__IPHONE_PRIVACY__:JSON.stringify(policyText)},
 })
 const js = bundle.outputFiles[0].text.replace(/\r\n?/g,'\n')
 if (/\/api\/vision|SCENE_VISION_|<\/script[\s>]/i.test(js)) throw new Error('Unexpected remote adapter or unsafe script')

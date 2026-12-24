@@ -162,6 +162,7 @@ body:has(#sheet:not([hidden])) #gesture{display:none}
 .orbit #gesture{color:#eee;bottom:17px}
 #sheet[data-panel="camera"] .axes button{font-size:15px}
 #panel .warning{color:#ffb488}
+#sheet[data-panel="privacy"] p{margin:4px 0;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
 @media(max-height:710px){
   .orbit .info{top:6px}
   .orbit #gesture{bottom:7px}

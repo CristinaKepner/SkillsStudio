@@ -540,6 +540,11 @@ $('more').onclick=()=>{
   action('导入场景 JSON',()=>$('jsonFile').click())
   if (hasReplay) action('看视觉重建样片',replay)
   action('打开内置示例',example)
+  if (iphone) action('隐私政策',()=>{
+    open('privacy','隐私政策')
+    for (const line of __IPHONE_PRIVACY__.trim().split('\n\n').slice(1)) element('p',line,panel)
+    sheet.scrollTop=0
+  })
 }
 $('add').onclick=()=>{ pause(); $('videoFile').click() }
 $('jsonFile').onchange=async e=>{

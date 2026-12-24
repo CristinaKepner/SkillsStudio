@@ -20,7 +20,11 @@ export function connectProjects(host, { current, saved, replaceOK, open, toast }
   host.studioOpenProject = json => {
     if (typeof json !== 'string' || writing) return false
     try {
-      open(JSON.parse(json))
+      const project = JSON.parse(json)
+      // The native sheet has closed. Ask only when actually replacing edits,
+      // so sharing or deleting a different snapshot never blocks the library.
+      if (!replaceOK()) return false
+      open(project)
       return true
     } catch {
       toast('无法打开，请选择有效的场景工程')
@@ -39,7 +43,6 @@ export function connectProjects(host, { current, saved, replaceOK, open, toast }
     },
     library() {
       if (writing) return toast('正在保存工程')
-      if (!replaceOK()) return
       try { bridge.postMessage({ action:'library' }) }
       catch { toast('无法打开本机工程') }
     },

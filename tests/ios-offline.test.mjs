@@ -19,6 +19,7 @@ test('iOS has a complete local editor with matching CSP and no private service a
   assert.match(html,/connect-src 'none'/)
   assert.doesNotMatch(html, /SCENE_VISION_|\/api\/vision|<script [^>]*src=|<link [^>]*href=/)
   assert.match(source,/studioOpenProject/)
+  assert.ok(source.includes('CristinaKepner/SkillsStudio'))
   const sample = JSON.parse(html.match(/id="starter" type="application\/json">(.+?)<\/script>/)[1])
   assert.ok(validateProgram(sample).ok)
   assert.equal(sample.scenes[0].shots.length,3)
@@ -48,10 +49,10 @@ test('iPhone project messages preserve edits made while a save is pending',()=>{
   host.studioDidSave(true)
   assert.equal(saved,1)
   project.library()
-  assert.equal(messages.length,3)
-  allow=true
-  project.library()
   assert.deepEqual(messages.at(-1),{action:'library'})
+  assert.equal(host.studioOpenProject(messages[0].json),false)
+  assert.equal(active.revision,2)
+  allow=true
   assert.equal(host.studioOpenProject('{'),false)
   assert.equal(host.studioOpenProject('{}'),false)
   assert.equal(active.revision,2)
