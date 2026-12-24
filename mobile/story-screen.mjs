@@ -60,6 +60,11 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
   function list(plan, sample) {
     $('aboutPlan').open = false
     $('planMeta').textContent = plan.goal + '  ·  ' + sources[plan.source]
+    const vision = current().program?.provenance?.visionStatus
+    if (vision?.status === 'enhanced' && Number.isInteger(vision.enhancedShots) && vision.enhancedShots > 0) {
+      const provider = vision.provider === 'gpt' ? 'GPT' : 'Gemini'
+      $('planMeta').textContent += '  ·  ' + provider + ' 重建 ' + vision.enhancedShots + ' 镜'
+    }
     $('planTitle').textContent = plan.source === 'local' ?
       plan.note || (sample ? '午后客厅' : current().program?.title || plan.title) : plan.title
     $('summary').textContent = sample ? '示例布景。导入自己的视频后重新匹配。' : plan.summary

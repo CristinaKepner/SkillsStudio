@@ -34,7 +34,7 @@ function waitFor(video, event, signal, action) {
   });
 }
 
-async function decode(file, signal, notify, authorize) {
+async function decode(file, signal, notify, authorize, request) {
   const video = document.createElement('video');
   video.muted = true;
   video.playsInline = true;
@@ -84,12 +84,9 @@ async function decode(file, signal, notify, authorize) {
     }
     notify('build', end + .02);
     const draft = analysis.finish();
-    // The standalone iPhone bundle runs on-device without a network adapter.
-    const { result, visionStatus } = typeof __IPHONE_EDITOR__ !== 'undefined' && __IPHONE_EDITOR__
-      ? { visionStatus: { status: 'local', shots: draft.scenes.reduce((n,s)=>n+s.shots.length,0), enhancedShots: 0 } }
-      : await tryVision(draft, {
-        authorize, signal, notify, video, canvas, context, seek, release, refine: analysis.refine,
-      });
+    const { result, visionStatus } = await tryVision(draft, {
+      authorize, request, signal, notify, video, canvas, context, seek, release, refine: analysis.refine,
+    });
     check(signal);
     const program = result ?? analysis.refine(shareSceneSpace(draft));
     program.provenance.visionStatus = visionStatus;
@@ -99,7 +96,7 @@ async function decode(file, signal, notify, authorize) {
   }
 }
 
-export async function reconstructVideo(file, { signal, onProgress, authorize } = {}) {
+export async function reconstructVideo(file, { signal, onProgress, authorize, request } = {}) {
   function notify(stage, progress, detail) {
     check(signal);
     onProgress?.({ stage, progress, ...detail });
@@ -111,7 +108,7 @@ export async function reconstructVideo(file, { signal, onProgress, authorize } =
   if (/mpegurl|dash\+xml/i.test(file.type) || /\.(m3u8?|mpd)$/i.test(file.name) ||
     /^\s*#EXTM3U/i.test(await file.slice(0, 64).text())) throw new Error('请选择本机视频文件，不能使用播放列表');
   check(signal);
-  const program = await decode(file, signal, notify, authorize);
+  const program = await decode(file, signal, notify, authorize, request);
   notify('validate', .98);
   const validation = validateProgram(program);
   if (!validation.ok) throw new Error('重建数据无效，无法生成连续的场次与相机轨迹');

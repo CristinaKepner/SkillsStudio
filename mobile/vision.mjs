@@ -3,7 +3,9 @@ import { shareSceneSpace } from '../src/main/reconstruction/shared-space.mjs';
 import { validateProgram } from '../src/main/reconstruction/validate.mjs';
 import { requestVision } from './gateway.mjs';
 
-const reasons = new Set(['offline', 'timeout', 'rate', 'auth', 'config', 'busy']);
+// WKWebView cannot fetch, even when an explicitly authorized native request fails.
+const defaultRequest = typeof __IPHONE_EDITOR__ !== 'undefined' && __IPHONE_EDITOR__ ? null : requestVision;
+const reasons = new Set(['offline', 'timeout', 'rate', 'auth', 'config', 'busy', 'model']);
 const failure = error => reasons.has(error?.code) ? error.code : 'failed';
 
 // Draw only the display-oriented pixels. A canvas encoder may add its own
@@ -75,11 +77,11 @@ async function consent(authorize, info) {
 }
 
 export async function tryVision(draft, options) {
-  const { signal, notify, authorize } = options;
+  const { signal, notify, authorize, request = defaultRequest } = options;
   const timeline = draft.scenes.flatMap(scene => scene.shots);
   const shots = timeline.length;
   const local = reason => ({ visionStatus: { status: 'local', shots, enhancedShots: 0, ...(reason && { reason }) } });
-  if (typeof authorize !== 'function') return local();
+  if (typeof authorize !== 'function' || typeof request !== 'function') return local();
   if (shots > 12 || draft.duration > 120) return local('limit');
 
   // Mirror the core planner's three-sample cap, including sub-3-frame clips.
@@ -104,7 +106,7 @@ export async function tryVision(draft, options) {
         // The core may keep earlier batches after a failure. Retain its
         // cause for the UI, and never send more images after a failed call.
         if (requestError) throw requestError;
-        try { return await requestVision(content, { signal }); }
+        try { return await request(content, { signal }); }
         catch (error) { requestError = error; throw error; }
       },
     });

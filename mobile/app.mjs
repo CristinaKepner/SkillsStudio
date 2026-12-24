@@ -1,6 +1,8 @@
 import { createStage } from './stage.mjs'
 import { validateProgram } from '../src/main/reconstruction/validate.mjs'
 import { connectProjects } from './ios-projects.mjs'
+import { configureVision, iphoneVision } from './ios-vision.mjs'
+import { openConnection } from './companion.mjs'
 import { compilePlan, moves } from './story.mjs'
 import { createStoryScreen, readStory } from './story-screen.mjs'
 const iphone=typeof __IPHONE_EDITOR__!=='undefined' && __IPHONE_EDITOR__
@@ -8,7 +10,8 @@ const hasReplay = typeof __ROOM_REPLAY__ !== 'undefined' && __ROOM_REPLAY__
 import { cameraAt, cutsOf, cutAt, clamp, objectAt } from '../src/renderer/reconstruction-model.mjs'
 
 const $ = id=>document.getElementById(id)
-const visionEnabled=!iphone && document.querySelector('meta[name=scene-vision]')?.content==='enabled'
+const nativeVision=iphone && globalThis.webkit?.messageHandlers?.studioVision
+const visionEnabled=iphone ? !!nativeVision : document.querySelector('meta[name=scene-vision]')?.content==='enabled'
 const paths = {
   xAdd:'M6 4h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V7q0-3 3-3ZM8 12h8m-4-4v8',
   xCompare:'M5 5h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V8q0-3 3-3ZM12 3v18m3-13v8m3-8v8',
@@ -784,6 +787,11 @@ $('more').onclick=()=>{
   } else if (snapshot()) action(program?'导出场景 JSON':'导出清单 JSON',save,'xExport')
   action('导入 JSON',()=>{ close(); $('jsonFile').click() },'video').ariaLabel='导入场景或清单 JSON'
   if (hasReplay) action('重建样片',replay,'xCompare')
+  if (nativeVision) action('Gemini 视觉服务',async()=>{
+    close()
+    try { await configureVision(nativeVision) }
+    catch { toast('无法打开视觉服务设置，请稍后重试') }
+  },'spark')
   action('内置示例',example,'cube')
   if (iphone) action('隐私政策',()=>{
     open('privacy','隐私政策')
@@ -822,22 +830,24 @@ $('jsonFile').onchange=async e=>{
 }
 const stages={
   probe:'读取视频',analyze:'本机分析镜头',build:'构建共享空间',validate:'检查场景',done:'重建完成',
-  'vision-frames':'提取抽样画面','vision-track':'Gemini 分析镜头','vision-repair':'Gemini 修正场景'
+  'vision-frames':'提取抽样画面','vision-track':'视觉分析','vision-repair':'修正场景'
 }
 const reasons={
   limit:'超过 120 秒或 12 个镜头',declined:'已选择仅本机',empty:'没有可用的增强结果',
-  failed:'Gemini 重建失败',partial:'部分镜头未能增强',offline:'网络不可用',timeout:'服务响应超时',
+  failed:'视觉重建失败',partial:'部分镜头未能增强',offline:'网络不可用',timeout:'服务响应超时',
+  model:'当前账号没有此视觉模型权限',
   rate:'请求过于频繁',auth:'服务授权失效',config:'服务未配置',busy:'服务繁忙'
 }
 function loadVideo(p,file) {
   const result=visionEnabled && p.provenance?.visionStatus
   if (!result) return load(p,'本机',file)
   const {shots,enhancedShots,reason}=result
+  const model=result.provider==='gpt'?'GPT':'Gemini'
   const partial=enhancedShots>0 && enhancedShots<shots
   const enhanced=result.status==='enhanced' && enhancedShots>0
-  const origin=partial?'部分增强':enhanced?'Gemini':'本机'
-  const detail=partial ? 'Gemini 增强 '+enhancedShots+'/'+shots+' 镜，其余本机重建'
-    : enhanced ? 'Gemini 已增强全部 '+shots+' 个镜头' : '已使用本机重建结果'
+  const origin=partial?'部分增强':enhanced?model:'本机'
+  const detail=partial ? model+' 增强 '+enhancedShots+'/'+shots+' 镜，其余本机重建'
+    : enhanced ? model+' 已增强全部 '+shots+' 个镜头' : '已使用本机重建结果'
   const summary=detail+(reason && !(partial && reason==='partial') ? ' · '+(reasons[reason]||'增强未完成') : '')
   load(p,origin,file,summary)
   toast(summary)
@@ -885,7 +895,7 @@ $('videoFile').onchange=async e=>{
   const {signal}=job
   const onProgress=({stage,progress,batch,batches})=>{
     if (controller!==job || signal.aborted || !$('consent').hidden) return
-    const label=visionEnabled ? stages[stage] || (stage.startsWith('vision-')?'Gemini 重建':stage) : stage
+    const label=visionEnabled ? stages[stage] || (stage.startsWith('vision-')?'视觉重建':stage) : stage
     const count=batches>1 && batch!=null ? ' '+batch+'/'+batches : ''
     $('status').textContent=label+count+' · '+Math.round(progress*100)+'%'
     $('progress').value=progress
@@ -896,16 +906,27 @@ $('videoFile').onchange=async e=>{
   onProgress({stage:'读取视频',progress:0})
   signal.addEventListener('abort',()=>dialog.close(),{once:true})
   dialog.showModal()
+  const native=nativeVision && iphoneVision(nativeVision,{
+    signal, cancel:()=>job.abort(), login:openConnection,
+    onChoice:provider=>{
+      $('jobNote').textContent='已授权本片 · '+(provider==='gpt'?'GPT 6.3 Astra':'Gemini 3.8 Flash')
+    }
+  })
   try {
     const {reconstructVideo}=await import('./reconstruct.mjs')
     if (signal.aborted) return
     const options={signal,onProgress}
-    if (visionEnabled) options.authorize=async info=>chooseVision(job,info)
+    if (native) {
+      options.authorize=native.authorize
+      options.request=native.request
+    } else if (visionEnabled) options.authorize=async info=>chooseVision(job,info)
     const p=await reconstructVideo(file,options)
+    if (native?.provider) p.provenance.visionStatus.provider=native.provider
     if (controller===job && !signal.aborted) loadVideo(p,file)
   } catch (err) {
     if (controller===job && !signal.aborted) toast('重建失败 · '+(err?.message||'请重新选择视频'))
   } finally {
+    native?.close()
     if (controller===job) {
       dialog.close()
       controller=null
