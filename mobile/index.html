@@ -55,9 +55,25 @@
     <div class="sheetHead"><h2 id="heading"></h2><button id="close" aria-label="关闭" data-icon="close"></button></div>
     <div id="panel"></div>
   </aside>
-  <dialog id="job">
-    <h2 id="status"></h2><progress id="progress" max="1"></progress>
-    <p>视频只在本机处理</p><button id="cancel">取消重建</button>
+  <dialog id="job" aria-labelledby="status">
+    <h2 id="status" tabindex="-1"></h2>
+    <div id="processing">
+      <progress id="progress" max="1" aria-labelledby="status"></progress>
+      <p id="jobNote">视频只在本机处理</p>
+    </div>
+    <div id="consent" hidden>
+      <b id="sampleCount"></b>
+      <div id="disclosure">
+        <p>授权仅限本片。抽样画面和匿名结构数据将经私有服务和 MossHub 发给 Gemini 3.8 Flash。</p>
+        <p>画面可能包含人物，不主动识别人物身份。不发送音频、原视频、文件名或路径。</p>
+        <p>限 120 秒、12 个镜头。每镜最多 3 帧，长边不超过 768 像素。最多 6 次请求、80 张次，可能产生费用。</p>
+      </div>
+      <div class="choices">
+        <button id="enhance" class="primary">用 Gemini 重建</button>
+        <button id="localOnly">仅本机</button>
+      </div>
+    </div>
+    <button id="cancel">取消重建</button>
   </dialog>
   <input id="videoFile" type="file" accept="video/*" hidden>
   <input id="jsonFile" type="file" accept=".json,application/json" hidden>

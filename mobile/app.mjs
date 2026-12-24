@@ -4,6 +4,7 @@ const hasReplay = typeof __ROOM_REPLAY__ !== 'undefined' && __ROOM_REPLAY__
 import { cameraAt, cutsOf, cutAt, clamp, objectAt } from '../src/renderer/reconstruction-model.mjs'
 
 const $ = id=>document.getElementById(id)
+const visionEnabled=document.querySelector('meta[name=scene-vision]')?.content==='enabled'
 const paths = {
   space:'M12 2 22 7.5 12 13 2 7.5Z M2 8v9l10 5 10-5V8 M12 13v9 M7 5l10 5.5v4',
   plus:'M12 4v16M4 12h16',more:'M4 12h.5m7.25 0h.5m7.25 0h.5',
@@ -437,8 +438,11 @@ world.onwheel=e=>{
   stage.zoom(Math.exp(e.deltaY*.001))
   draw()
 }
-function load(p,origin,file) {
+let visionSummary=''
+function load(p,origin,file,summary='') {
   check(p)
+  visionSummary=summary
+  $('origin').classList.toggle('hasSummary',Boolean(summary))
   $('toast').hidden=true
   pause()
   close()
@@ -513,6 +517,7 @@ async function replay() {
 }
 $('more').onclick=()=>{
   open('menu',program?.title||'项目')
+  if (visionSummary) element('p',visionSummary,panel)
   if (program) action('导出场景 JSON',save)
   action('导入场景 JSON',()=>$('jsonFile').click())
   if (hasReplay) action('看视觉重建样片',replay)
@@ -529,10 +534,66 @@ $('jsonFile').onchange=async e=>{
     if (file.size>96*1024*1024) throw new Error()
     const p=JSON.parse(await file.text())
     if (controller===job) load(p,'JSON')
-  } catch { close(); draw(); toast('导入失败，请选择有效的 v1 场景 JSON') }
+  } catch {
+    if (controller===job) { close(); draw(); toast('导入失败，请选择有效的 v1 场景 JSON') }
+  }
 }
-$('cancel').onclick=()=>{ controller.abort(); $('job').close() }
-$('job').oncancel=()=>controller.abort()
+const stages={
+  probe:'读取视频',analyze:'本机分析镜头',build:'构建共享空间',validate:'检查场景',done:'重建完成',
+  'vision-frames':'提取抽样画面','vision-track':'Gemini 分析镜头','vision-repair':'Gemini 修正场景'
+}
+const reasons={
+  limit:'超过 120 秒或 12 个镜头',declined:'已选择仅本机',empty:'没有可用的增强结果',
+  failed:'Gemini 重建失败',partial:'部分镜头未能增强',offline:'网络不可用',timeout:'服务响应超时',
+  rate:'请求过于频繁',auth:'服务授权失效',config:'服务未配置',busy:'服务繁忙'
+}
+function loadVideo(p,file) {
+  const result=visionEnabled && p.provenance?.visionStatus
+  if (!result) return load(p,'本机',file)
+  const {shots,enhancedShots,reason}=result
+  const partial=enhancedShots>0 && enhancedShots<shots
+  const enhanced=result.status==='enhanced' && enhancedShots>0
+  const origin=partial?'部分增强':enhanced?'Gemini':'本机'
+  const detail=partial ? 'Gemini 增强 '+enhancedShots+'/'+shots+' 镜，其余本机重建'
+    : enhanced ? 'Gemini 已增强全部 '+shots+' 个镜头' : '已使用本机重建结果'
+  const summary=detail+(reason && !(partial && reason==='partial') ? ' · '+(reasons[reason]||'增强未完成') : '')
+  load(p,origin,file,summary)
+  toast(summary)
+}
+const dialog=$('job')
+function chooseVision(job,{shots,frames,duration,signal}) {
+  if (job!==controller || job.signal.aborted || signal?.aborted) return false
+  if (!(Number.isFinite(duration) && duration>0 && duration<=120 && Number.isInteger(shots) && shots>0 && shots<=12 &&
+      Number.isInteger(frames) && frames>0 && frames<=3*shots)) return false
+  $('status').textContent='用 Gemini 重建共享空间？'
+  $('sampleCount').textContent=shots+' 个镜头 · '+frames+' 帧 · '+duration.toFixed(1)+' 秒'
+  $('processing').hidden=true
+  $('consent').hidden=false
+  $('status').setAttribute('aria-describedby','sampleCount disclosure')
+  $('status').focus()
+  dialog.scrollTop=0
+  return new Promise(resolve=>{
+    function abort() { finish(false) }
+    function finish(allowed) {
+      job.signal.removeEventListener('abort',abort)
+      signal?.removeEventListener('abort',abort)
+      $('enhance').onclick=$('localOnly').onclick=null
+      $('consent').hidden=true
+      $('processing').hidden=false
+      $('status').removeAttribute('aria-describedby')
+      $('status').textContent=allowed?'准备抽样画面':'本机重建'
+      $('jobNote').textContent=allowed?'已授权本片 · Gemini 3.8 Flash':'视频只在本机处理'
+      $('cancel').focus()
+      resolve(allowed)
+    }
+    job.signal.addEventListener('abort',abort)
+    signal?.addEventListener('abort',abort)
+    $('enhance').onclick=()=>finish(true)
+    $('localOnly').onclick=()=>finish(false)
+  })
+}
+$('cancel').onclick=()=>controller?.abort()
+dialog.oncancel=e=>{ e.preventDefault(); controller?.abort() }
 $('videoFile').onchange=async e=>{
   const file=e.target.files[0]
   e.target.value=''
@@ -540,22 +601,32 @@ $('videoFile').onchange=async e=>{
   controller?.abort()
   const job=controller=new AbortController()
   const {signal}=job
-  const onProgress=({stage,progress})=>{
-    if (signal.aborted) return
-    $('status').textContent=stage+' · '+Math.round(progress*100)+'%'
+  const onProgress=({stage,progress,batch,batches})=>{
+    if (controller!==job || signal.aborted || !$('consent').hidden) return
+    const label=visionEnabled ? stages[stage] || (stage.startsWith('vision-')?'Gemini 重建':stage) : stage
+    const count=batches>1 && batch!=null ? ' '+batch+'/'+batches : ''
+    $('status').textContent=label+count+' · '+Math.round(progress*100)+'%'
     $('progress').value=progress
   }
+  $('toast').hidden=true
+  $('jobNote').textContent=visionEnabled?'先在本机分析，授权后才发送抽样画面':'视频只在本机处理'
   onProgress({stage:'读取视频',progress:0})
-  $('job').showModal()
+  signal.addEventListener('abort',()=>dialog.close(),{once:true})
+  dialog.showModal()
   try {
     const {reconstructVideo}=await import('./reconstruct.mjs')
     if (signal.aborted) return
-    const p=await reconstructVideo(file,{signal,onProgress})
-    if (!signal.aborted) load(p,'本机',file)
+    const options={signal,onProgress}
+    if (visionEnabled) options.authorize=async info=>chooseVision(job,info)
+    const p=await reconstructVideo(file,options)
+    if (controller===job && !signal.aborted) loadVideo(p,file)
   } catch (err) {
-    if (!signal.aborted) toast('重建失败 · '+err.message)
+    if (controller===job && !signal.aborted) toast('重建失败 · '+(err?.message||'请重新选择视频'))
   } finally {
-    if (controller===job) $('job').close()
+    if (controller===job) {
+      dialog.close()
+      controller=null
+    }
   }
 }
 try {
