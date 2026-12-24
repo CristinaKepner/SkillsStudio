@@ -37,6 +37,7 @@ const world=$('world'), video=$('source'), strip=$('strip'), sheet=$('sheet'), p
 let stage, program, cuts, index, aspect, time, mode='orbit', show=true, selected=-1, playing=false
 let controller, videoURL, toastTimer, previous, openPanel, dirty=false, thumbFrame, playFrame
 const changes=[], pins=new Map(), pending=new Set()
+const adjusted=new WeakSet()
 const scene=()=>program.scenes[cuts[index].s]
 const shot=()=>scene().shots[cuts[index].k]
 const director=()=>mode==='orbit'
@@ -120,7 +121,13 @@ function draw() {
     }
     const x=clamp((point.x+1)*w/2,31,w-31)
     const y=clamp((1-point.y)*h/2+30,22,h-23)
-    const target=[y,y-60,y+40,y-100].find(v=>v>=22&&v<=h-22&&!occupied.some(([a,b])=>Math.abs(x-a)<56&&Math.abs(v-b)<33))
+    const target=[y,y-60,y+40,y-100].find(v=>{
+      if (v<22||v>h-22) return false
+      if (v<75 && (x<175 || x>w-190)) return false
+      if (v>h-105 && x>w-78) return false
+      if (v>h-55 && x<250) return false
+      return !occupied.some(([a,b])=>Math.abs(x-a)<56&&Math.abs(v-b)<33)
+    })
     if (target===undefined) continue
     occupied.push([x,target])
     pin.hidden=false
@@ -179,9 +186,10 @@ const observer=new IntersectionObserver(entries=>{
   }
   thumbs()
 },{root:strip})
-function refresh(sc) {
+function refresh(sc,changedShot) {
   for (const thumb of strip.querySelectorAll('canvas')) {
-    if (program.scenes[cuts[thumb.dataset.index].s]!==sc) continue
+    const cut=cuts[thumb.dataset.index]
+    if (program.scenes[cut.s]!==sc || (changedShot && sc.shots[cut.k]!==changedShot)) continue
     thumb.dataset.stale='1'
     observer.unobserve(thumb)
     observer.observe(thumb)
@@ -299,6 +307,7 @@ function close() {
 function open(type,title) {
   pause()
   openPanel=type
+  sheet.dataset.panel=type
   panel.replaceChildren()
   $('heading').textContent=title
   sheet.hidden=false
@@ -310,14 +319,73 @@ function action(text,fn) {
 }
 $('close').onclick=()=>{ close(); draw() }
 document.addEventListener('keydown',e=>{ if (e.key==='Escape') $('close').click() })
-$('details').onclick=()=>{
-  if (!program) return
-  open('camera','机位 '+pad(cuts[index].k+1)+' · '+shot().name)
-  const key=cameraAt(shot(),time)
-  element('p',clock(shot().start)+' — '+clock(shot().end)+'　'+(key.orthoHeight?'正交投影':key.fov.toFixed(1)+'° 视野')+'　'+shot().camera.length+' 个关键帧',panel)
-  action('从本镜头回放原机位',()=>{ seek(shot().start); setMode('lens'); $('play').click() })
-  action('查看同场物件',inventory)
+// Use a single rigid transform for the whole track. Translation follows the
+// opening camera's horizontal axes, yaw pivots at the opening lens position.
+function moveCamera(track,axis,sign) {
+  const pivot=track[0].position
+  const dx=track[0].target[0]-pivot[0], dz=track[0].target[2]-pivot[2]
+  const heading=Math.hypot(dx,dz)>1e-7 ? Math.atan2(dx,-dz) : 0
+  const angle=axis===2 ? sign*Math.PI/36 : 0
+  const c=Math.cos(angle), s=Math.sin(angle)
+  const lateral=axis===0 ? sign*.1 : 0
+  const forward=axis===1 ? sign*.1 : 0
+  const tx=lateral*Math.cos(heading)+forward*Math.sin(heading)
+  const tz=lateral*Math.sin(heading)-forward*Math.cos(heading)
+  const turn=([x,y,z])=>[x*c-z*s,y,x*s+z*c]
+  function transform([x,y,z]) {
+    if (!angle) return [x+tx,y,z+tz]
+    const [rx,,rz]=turn([x-pivot[0],y,z-pivot[2]])
+    return [rx+pivot[0],y,rz+pivot[2]]
+  }
+  return track.map(k=>({
+    ...k, position:transform(k.position), target:transform(k.target),
+    ...(angle && k.up && {up:turn(k.up)})
+  }))
 }
+function remember(change) {
+  changes.push({...change,time,sc:scene()})
+  dirty=true
+  $('undo').disabled=false
+}
+function cameraPanel() {
+  if (!program) return
+  const item=shot(), key=cameraAt(item,time)
+  open('camera','机位 '+pad(cuts[index].k+1)+' · '+item.name)
+  const meta=scene().space?.shots
+  const local=Array.isArray(meta)&&meta.find(k=>k?.shotId===item.id)?.method==='local'
+  const note=element('p','',panel)
+  function status() {
+    const calibrated=adjusted.has(item.camera)
+    const evidence=local?'证据不足 · '+(calibrated?'已手动调整':'待校准'):(calibrated?'已手动调整':'只调整本镜')
+    note.textContent=evidence+'　'+(key.orthoHeight?'正交投影':key.fov.toFixed(1)+'° 视野')+'　'+item.camera.length+' 个关键帧'
+    note.classList.toggle('warning',local&&!calibrated)
+  }
+  status()
+  const controls=element('div','',panel)
+  controls.className='axes'
+  const axes=[['横移 0.1','左','右'],['前后 0.1','后','前'],['旋转 5°','向左','向右']]
+  axes.forEach(([label,less,more],axis)=>{
+    const line=element('div','',controls)
+    element('span',label,line)
+    for (const sign of [-1,1]) {
+      const btn=element('button',sign<0?less:more,line)
+      btn.ariaLabel=label+' '+btn.textContent
+      btn.onclick=()=>{
+        remember({item,camera:item.camera})
+        item.camera=moveCamera(item.camera,axis,sign)
+        adjusted.add(item.camera)
+        status()
+        revert.disabled=false
+        draw()
+        refresh(scene(),item)
+      }
+    }
+  })
+  const revert=action('撤销调整',undo)
+  revert.disabled=!changes.length
+  action('回放原机位',()=>{ seek(item.start); setMode('lens'); $('play').click() })
+}
+$('details').onclick=cameraPanel
 function inventory() {
   if (!program) return
   open('items','场内物件 · '+scene().objects.length)
@@ -347,11 +415,9 @@ function inspect(i) {
         const button=element('button',step<0?'−':'+',line)
         button.ariaLabel=name+(step<0?'减少':'增加')
         button.onclick=()=>{
-          changes.push({o,position:o.position,time,sc:scene()})
+          remember({o,position:o.position})
           o.position=o.position.map((v,k)=>axis===k?v+step:v)
           value.textContent=name+' '+o.position[axis].toFixed(2)
-          dirty=true
-          $('undo').disabled=false
           revert.disabled=false
           draw()
           refresh(scene())
@@ -359,19 +425,24 @@ function inspect(i) {
       }
     })
   }
-  const revert=action('撤销移动',undo)
+  const revert=action('撤销调整',undo)
   revert.disabled=!changes.length
   action('全部物件',inventory)
 }
 function undo() {
   if (!changes.length) return
-  const entry=changes.pop(), reopen=openPanel==='item'
-  entry.o.position=entry.position
+  const entry=changes.pop(), reopen=openPanel==='item'||openPanel==='camera'
+  if (entry.item) entry.item.camera=entry.camera
+  else entry.o.position=entry.position
   dirty=true
   $('undo').disabled=!changes.length
-  seek(entry.sc===scene()?time:entry.time)
-  if (reopen) inspect(scene().objects.indexOf(entry.o))
-  refresh(entry.sc)
+  const here=entry.item ? entry.item===shot() : entry.sc===scene()
+  seek(here?time:entry.time)
+  if (reopen) {
+    if (entry.item) cameraPanel()
+    else inspect(scene().objects.indexOf(entry.o))
+  }
+  refresh(entry.sc,entry.item)
 }
 $('undo').onclick=undo
 const pointers=new Map()
