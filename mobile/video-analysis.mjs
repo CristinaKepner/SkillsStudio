@@ -1,5 +1,6 @@
 import { W, H, distance, difference, histogram, flow, fit, layout } from '../src/main/reconstruction/vision-core.mjs';
 import { cameraFromFlow, floorFor, round } from '../src/main/reconstruction/geometry.mjs';
+import { surfaces, fitSurfaces } from './video-surfaces.mjs';
 
 const pixels = W * H;
 const average = (bytes, i) => (bytes[i] + bytes[i + 4] + bytes[i + 4 * W] + bytes[i + 4 * W + 4]) / 4;
@@ -41,18 +42,25 @@ export function toRaster(rgba) {
 // black: they would create spurious walls at the edge of a pan.
 function stableLayout(views) {
   const image = new Uint8Array(pixels);
-  const values = [];
+  const values = [], cb = new Uint8Array(pixels), cr = new Uint8Array(pixels), stable = new Uint8Array(pixels);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     values.length = 0;
+    let blue = 0, red = 0;
     for (const { frame, scale, dx, dy } of views) {
       const u = Math.round((x - W / 2) * scale + W / 2 + dx);
       const v = Math.round((y - H / 2) * scale + H / 2 + dy);
-      if (u >= 0 && u < W && v >= 0 && v < H) values.push(frame[v * W + u]);
+      if (u < 0 || u >= W || v < 0 || v >= H) continue;
+      values.push(frame[v * W + u]);
+      const c = pixels + (v >> 1) * (W / 2) + (u >> 1);
+      blue += frame[c]; red += frame[c + pixels / 4];
     }
     values.sort((a, b) => a - b);
-    image[y * W + x] = values[values.length >> 1];
+    const i = y * W + x, count = values.length;
+    image[i] = values[count >> 1];
+    cb[i] = Math.round(blue / count); cr[i] = Math.round(red / count);
+    stable[i] = count >= 3 && values[Math.floor(count * .75)] - values[Math.floor(count * .25)] <= 16;
   }
-  return layout(image, { requireStructure: true });
+  return { layout: layout(image, { requireStructure: true }), regions: surfaces(image, cb, cr, stable) };
 }
 
 // Sparse patch matches are ambiguous along long plain edges. For a pan
@@ -138,7 +146,7 @@ export function createAnalysis(info) {
   function close(end) {
     if (!current) return;
     const { views, hist, samples, start, boundary } = current;
-    const shot = { start, end, hist, samples, boundary, layout: stableLayout(views) };
+    const shot = { start, end, hist, samples, boundary, ...stableLayout(views) };
     shot.similarity = shots.length ? similarity(shots.at(-1), shot) : null;
     shots.push(shot);
   }
@@ -210,5 +218,14 @@ export function createAnalysis(info) {
         '相机以 5 米参考面和 45° 初始垂直视角估算，按稳定边缘间距推算相对变焦。尺度和深度为近似值。'],
     } };
   }
-  return { push, finish };
+  function refine(program) {
+    let index = 0;
+    for (const scene of program.scenes) {
+      const { regions, layout } = shots[index];
+      fitSurfaces(scene, regions, info.width / info.height, layout);
+      index += scene.shots.length;
+    }
+    return program;
+  }
+  return { push, finish, refine };
 }

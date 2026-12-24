@@ -93,7 +93,7 @@ export async function reconstructVideo(file, { signal, onProgress } = {}) {
   check(signal);
   const analysis = await decode(file, signal, notify);
   notify('build', .9);
-  const program = shareSceneSpace(analysis.finish());
+  const program = analysis.refine(shareSceneSpace(analysis.finish()));
   notify('validate', .98);
   const validation = validateProgram(program);
   if (!validation.ok) throw new Error('重建数据无效，无法生成连续的场次与相机轨迹');
