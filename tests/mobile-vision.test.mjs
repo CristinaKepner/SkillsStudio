@@ -48,10 +48,11 @@ function browser(t, { duration = 1, cuts = false, width = 1080, height = 1920 } 
       drawImage(...args) { state.draw = args; },
       getImageData: () => images[cuts ? Math.floor(state.time) % 2 : 0],
     }),
-    toDataURL(type) {
+    toDataURL(type, quality) {
       state.encoded.push([state.time, type, ...state.draw.slice(3)]);
-      // Synthetic JPEG header with a removable APP1 segment.
-      return 'data:image/jpeg;base64,' + btoa('\xff\xd8\xff\xe1\x00\x08Exif\0\0\xff\xda\xff\xd9');
+      if (state.large && quality > .8) return 'data:image/jpeg;base64,' + 'A'.repeat(500004);
+      // Synthetic JPEG with removable APP1 and comment segments.
+      return 'data:image/jpeg;base64,' + btoa('\xff\xd8\xff\xe1\x00\x08Exif\0\0\xff\xfe\x00\x04hi\xff\xda\xff\xd9');
     },
   };
   const previous = globalThis.document;
@@ -104,6 +105,19 @@ test('only explicit per-clip approval enables JPEG extraction and same-origin re
   assert.ok(steps.some(e => e.stage === 'vision-track' && e.batch === 1 && e.batches === 1));
   assert.ok(steps.every((e, i) => !i || e.progress >= steps[i - 1].progress));
   assert.deepEqual(steps.filter(e => e.stage === 'done'), [{ stage: 'done', progress: 1 }]);
+});
+
+test('large mobile frames are compressed locally without increasing uploads or sample count', async t => {
+  const state = browser(t);
+  state.large = true;
+  const p = await reconstructVideo(clip, { authorize: () => true });
+  assert.equal(p.provenance.visionStatus.status, 'enhanced');
+  assert.equal(state.calls.length, 1);
+  assert.equal(state.encoded.length, 6);
+  assert.equal(new Set(state.encoded.map(row => row[0])).size, 3);
+  const images = JSON.parse(state.calls[0].body).content.filter(b => b.type === 'image');
+  assert.equal(images.length, 3);
+  assert.ok(images.every(b => atob(b.source.data) === '\xff\xd8\xff\xda\xff\xd9'));
 });
 
 for (const duration of [13, 120.01]) test('skip consent beyond limits for ' + duration + 's', async t => {

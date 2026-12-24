@@ -19,6 +19,8 @@ Each Lab experiment has an editable 3D stage. Open it from the experiment toolba
 
 **[Mobile scene editor](docs/RECONSTRUCTION.md#在手机上试用)** runs in a WebGL 2 browser. Use `npm run build:mobile` and serve `dist/mobile` over HTTPS. Import a clip on-device or open a desktop scene JSON, inspect all cameras in one set, move a shared prop, and calibrate a single camera. Automatic reconstruction omits people. The desktop app retains previously authored figures.
 
+The optional private build (`npm run build:mobile:service`) can use Gemini to reconstruct sets and props after per-clip consent. It supports clips up to 120 seconds and 12 shots. Configure owner-only access and the server-side model gateway before deploying. See the [deployment guide](docs/RECONSTRUCTION.md#部署选项).
+
 ## Five places
 
 | | |

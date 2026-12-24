@@ -15,5 +15,7 @@ test('browser-only bundle builds with local reconstruction, no replay data or de
   const bundle = await readFile(join(dir,'app.mjs'),'utf8')
   assert.ok(bundle.includes('edge-layout'))
   assert.doesNotMatch(bundle, /node:child_process|SKILLSLAB_VISION_KEY/)
-  assert.match(await readFile(join(dir,'index.html'),'utf8'), /manifest\.webmanifest/)
+  const html = await readFile(join(dir,'index.html'),'utf8')
+  assert.match(html, /manifest\.webmanifest/)
+  assert.doesNotMatch(html, /name="scene-vision" content="enabled"/)
 })

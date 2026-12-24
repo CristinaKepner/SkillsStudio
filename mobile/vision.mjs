@@ -7,14 +7,23 @@ const reasons = new Set(['offline', 'timeout', 'rate', 'auth', 'config', 'busy']
 const failure = error => reasons.has(error?.code) ? error.code : 'failed';
 
 // Draw only the display-oriented pixels. A canvas encoder may add its own
-// APP1 metadata, so discard these segments before the first JPEG scan.
+// APP1 metadata or comments, so discard these before the first JPEG scan.
 function jpeg(canvas) {
   const prefix = 'data:image/jpeg;base64,';
-  const url = canvas.toDataURL('image/jpeg', .86);
-  if (!url.startsWith(prefix)) throw new Error('无法编码 JPEG');
-  const data = url.slice(prefix.length);
+  // Keep even a full 14-image batch (12 targets, 2 references) below
+  // the private service's 7 MiB request limit. No extra frames are read.
+  let data;
+  for (const quality of [.86, .72, .56, .4]) {
+    const url = canvas.toDataURL('image/jpeg', quality);
+    if (!url.startsWith(prefix)) throw new Error('无法编码 JPEG');
+    if (url.length - prefix.length <= 500000) {
+      data = url.slice(prefix.length);
+      break;
+    }
+  }
+  if (!data) throw new Error('抽样画面过大');
   let bytes = atob(data);
-  if (!bytes.startsWith('\xff\xd8') || bytes.length > 1024 * 1024) throw new Error('无效的 JPEG');
+  if (!bytes.startsWith('\xff\xd8')) throw new Error('无效的 JPEG');
   let stripped = false;
   for (let i = 2; i < bytes.length;) {
     if (bytes[i] !== '\xff') throw new Error('无效的 JPEG');
@@ -23,7 +32,7 @@ function jpeg(canvas) {
     if (marker === 0xff) { i++; continue; }
     const size = bytes.charCodeAt(i + 2) * 256 + bytes.charCodeAt(i + 3);
     if (!(size >= 2 && i + 2 + size <= bytes.length)) break;
-    if (marker === 0xe1) {
+    if (marker === 0xe1 || marker === 0xfe) {
       bytes = bytes.slice(0, i) + bytes.slice(i + 2 + size);
       stripped = true;
     } else i += 2 + size;
