@@ -1,3 +1,4 @@
+import CoreFoundation
 import SwiftUI
 import WebKit
 
@@ -34,6 +35,7 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
     private let store = ProjectStore()
     private let planner = StudioPlanner()
     private lazy var vision = StudioVision(planner: planner)
+    private let movie = StudioMovie()
     private let entry = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Web")
     private let browser: WKWebView = {
         let config = WKWebViewConfiguration()
@@ -73,6 +75,8 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
             return self
         }
         browser.configuration.userContentController.addScriptMessageHandler(vision, contentWorld: .page, name: "studioVision")
+        movie.presenterForMessage = vision.presenterForMessage
+        browser.configuration.userContentController.addScriptMessageHandler(movie, contentWorld: .page, name: "studioMovie")
         browser.isOpaque = false
         browser.backgroundColor = .systemBackground
         browser.scrollView.contentInsetAdjustmentBehavior = .never
@@ -105,6 +109,8 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
         finishConfirm(false)
         saveTask?.cancel()
         browser.configuration.userContentController.removeScriptMessageHandler(forName: "studio")
+        movie.shutdown()
+        browser.configuration.userContentController.removeScriptMessageHandler(forName: "studioMovie", contentWorld: .page)
         vision.shutdown()
         browser.configuration.userContentController.removeScriptMessageHandler(forName: "studioVision", contentWorld: .page)
         planner.stop()
@@ -125,6 +131,7 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
     }
 
     private func showRetry(_ reason: String) {
+        movie.shutdown()
         vision.shutdown()
         planner.stop()
         finishConfirm(false)
@@ -147,8 +154,16 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
 
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
         let allowed = action.targetFrame?.isMainFrame == true && isEntry(action.request.url)
-        if allowed { vision.shutdown() }
+        if allowed {
+            movie.shutdown()
+            vision.shutdown()
+        }
         return allowed ? .allow : .cancel
+    }
+
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        // Drop any transfer started by the outgoing document during navigation.
+        movie.shutdown()
     }
 
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
@@ -257,5 +272,160 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
         let alert = UIAlertController(title: nil, message: message, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "好", style: .default))
         present(alert, animated: true)
+    }
+}
+
+@MainActor
+private final class StudioMovie: NSObject, WKScriptMessageHandlerWithReply {
+    var presenterForMessage: ((WKScriptMessage) -> UIViewController?)?
+    private var movie: MovieFile?
+    private var sheet: UIActivityViewController?
+    private var pendingReply: ((Any?, String?) -> Void)?
+
+    func shutdown() {
+        sheet?.completionWithItemsHandler = nil
+        sheet?.dismiss(animated: false)
+        sheet = nil
+        movie = nil
+        finishPresentation(false)
+    }
+
+    private func finishPresentation(_ ok: Bool) {
+        let reply = pendingReply
+        pendingReply = nil
+        reply?(["ok": ok], nil)
+    }
+
+    func userContentController(_ userContentController: WKUserContentController,
+                               didReceive message: WKScriptMessage,
+                               replyHandler: @escaping (Any?, String?) -> Void) {
+        guard message.name == "studioMovie", let presenter = presenterForMessage?(message),
+              let body = message.body as? [String: Any], let action = body["action"] as? String,
+              sheet == nil else {
+            replyHandler(["ok": false], nil)
+            return
+        }
+        switch action {
+        case "begin" where movie == nil && body.count == 3:
+            movie = MovieFile(body)
+            replyHandler(["ok": movie != nil], nil)
+        case "append":
+            let ok = body.count == 2 && movie?.append(body["data"]) == true
+            if !ok { movie = nil }
+            replyHandler(["ok": ok], nil)
+        case "cancel" where body.count == 1:
+            movie = nil
+            replyHandler(["ok": true], nil)
+        case "share" where body.count == 1:
+            guard presenter.presentedViewController == nil, presenter.transitionCoordinator == nil,
+                  !presenter.isBeingDismissed, let url = movie?.finish() else {
+                movie = nil
+                replyHandler(["ok": false], nil)
+                return
+            }
+            pendingReply = replyHandler
+            share(url, from: presenter)
+        default:
+            replyHandler(["ok": false], nil)
+        }
+    }
+
+    private func share(_ url: URL, from presenter: UIViewController) {
+        let activity = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+        sheet = activity
+        if let popover = activity.popoverPresentationController {
+            let bounds = presenter.view.bounds
+            popover.sourceView = presenter.view
+            popover.sourceRect = CGRect(x: bounds.midX, y: bounds.midY, width: 1, height: 1)
+            popover.permittedArrowDirections = []
+        }
+        activity.completionWithItemsHandler = { [weak self, weak activity] _, _, _, _ in
+            Task { @MainActor in
+                guard let self, let activity, self.sheet === activity else { return }
+                self.sheet = nil
+                self.movie = nil
+                self.finishPresentation(false)
+            }
+        }
+        // Reply when UIKit has presented the sheet. The file stays alive until dismissal.
+        presenter.present(activity, animated: true) { [weak self, weak activity] in
+            guard let self, let activity, self.sheet === activity else { return }
+            self.finishPresentation(true)
+        }
+        if activity.presentingViewController == nil { shutdown() }
+    }
+}
+
+// Only native code chooses the path. Keep at most one chunk and a short prefix in memory.
+private final class MovieFile {
+    private static let chunkLimit = 256 * 1024
+    private let url: URL
+    private let size: Int
+    private var writer: FileHandle?
+    private var written = 0
+    private var header = Data()
+
+    init?(_ body: [String: Any]) {
+        guard let type = body["type"] as? String, type == "video/mp4" || type == "video/webm",
+              let number = body["size"] as? NSNumber, CFGetTypeID(number) != CFBooleanGetTypeID(),
+              let size = Int(exactly: number.doubleValue), (1...128 * 1024 * 1024).contains(size) else { return nil }
+        self.size = size
+        let ext = type == "video/mp4" ? "mp4" : "webm"
+        let destination = FileManager.default.temporaryDirectory
+            .appendingPathComponent("SceneStudio-\(UUID().uuidString)").appendingPathExtension(ext)
+        do {
+            try Data().write(to: destination, options: .withoutOverwriting)
+        } catch {
+            return nil
+        }
+        do {
+            writer = try FileHandle(forWritingTo: destination)
+        } catch {
+            try? FileManager.default.removeItem(at: destination)
+            return nil
+        }
+        url = destination
+    }
+
+    deinit {
+        try? writer?.close()
+        try? FileManager.default.removeItem(at: url)
+    }
+
+    func append(_ value: Any?) -> Bool {
+        guard let writer, let text = value as? String,
+              text.utf8.count <= ((Self.chunkLimit + 2) / 3) * 4,
+              let data = Data(base64Encoded: text), !data.isEmpty, data.count <= Self.chunkLimit,
+              data.count <= size - written, data.base64EncodedString() == text else { return false }
+        do {
+            try writer.write(contentsOf: data)
+            header.append(contentsOf: data.prefix(4096 - header.count))
+            written += data.count
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    func finish() -> URL? {
+        guard let writer, written == size, validHeader else { return nil }
+        do {
+            try writer.close()
+            self.writer = nil
+            return url
+        } catch {
+            return nil
+        }
+    }
+
+    private var validHeader: Bool {
+        if url.pathExtension == "mp4" {
+            let boxSize = header.prefix(4).reduce(0) { ($0 << 8) | Int($1) }
+            return boxSize >= 16 && boxSize <= size && boxSize.isMultiple(of: 4)
+                && header.dropFirst(4).prefix(4).elementsEqual("ftyp".utf8)
+        }
+        // EBML signature and DocType "webm" (Matroska also uses EBML).
+        return header.starts(with: [0x1a, 0x45, 0xdf, 0xa3])
+            && header.range(of: Data([0x42, 0x82, 0x84, 0x77, 0x65, 0x62, 0x6d])) != nil
     }
 }
