@@ -69,6 +69,7 @@ export function atelierProgram() {
   }
 
   // A shallow miniature seascape, with narrow horizontal bands of sunset colour.
+  const backdrop = objects.length
   const sky = ['ffb46d','ffc77e','ffd493','ffdea6','ffe7ba','ffebca','ffebd5','f7e9dc',
     'ece7e1','e0e6e6','cfe3e9','bfe0ec','b2dcee','a6d9ef','9ad6ef','8cd1ec','7bcae9','72c5e9']
   sky.forEach((c,i) => box('晚霞 '+(i+1),c,[0,1.1+.205*(i+.5),-.82],[4.8,.205,.04]))
@@ -81,6 +82,8 @@ export function atelierProgram() {
     oval('碎金波光',i%3?'ffe197':'fff1c4',[.05*sin(i*4),y,-.776],
       [(.13+.36*(1-y))*(.78+.22*cos(i*3)),.018+.01*sin(i),.022])
   }
+  // Painted sky, ocean and reflections carry their own light.
+  for (const piece of objects.slice(backdrop)) piece.unlit = true
   for (let i=0;i<4;i++) {
     const x = .69+i*.37
     oval('海岬','b47a56',[x,1.08+i*.09,-.698],[.7,.32+i*.07,.15],roll(.26))
@@ -179,7 +182,7 @@ export function atelierProgram() {
   tube('落地灯 · 柔光片','fff3c0',[lx,ly-.2455,lz],[.383,.009,.383])
 
   return {
-    version:1, title:'落日海湾', width:720, height:1280, duration:12, fps:24,
+    version:1, title:'日落画室', width:720, height:1280, duration:12, fps:24,
     provenance:{mode:'example',description:'海边画室 · 原创竖屏布景与三段运镜'},
     scenes:[{id:'atelier',name:'海边画室',objects,shots:shots()}]
   }

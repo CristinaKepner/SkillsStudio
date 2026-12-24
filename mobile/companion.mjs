@@ -39,12 +39,12 @@ function icon(node,name) {
 
 const sheetStyle = `
   dialog.companion {
-    --accent:#c83615;
+    --accent:#ffa15a;
     position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     margin:auto;width:min(390px,92vw);max-width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
     max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     overflow:auto;overscroll-behavior:contain;padding:clamp(14px,4vw,20px);
-    border:1px solid #dfe0df;border-radius:24px;background:#fafaf8;color:#191c20;
+    border:1px solid #ffffff22;border-radius:24px;background:#191b21;color:#fcfbf7;
     font:inherit;font-size:1.14rem;line-height:1.45;text-align:left;overflow-wrap:anywhere;
   }
   @supports(font:-apple-system-body) { dialog.companion {font:-apple-system-body;line-height:1.45} }
@@ -52,26 +52,26 @@ const sheetStyle = `
   .companion h2 {flex:1;min-width:0;font-size:1.22em;letter-spacing:normal;white-space:normal;overflow:visible}
   .companion svg {width:1.25em;height:1.25em}
   .companion .heading>svg {color:var(--accent);width:1.5em;height:1.5em}
-  .companion p {margin:0 0 12px;font-size:.94em;line-height:1.5;color:#616665}
+  .companion p {margin:0 0 12px;font-size:.94em;line-height:1.5;color:#c4c6cd}
   .companion [role=status] {color:inherit;font-weight:550}
   .companion [role=status]:empty {margin:0}
   .companion :is(button,a) {
     display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;
     width:100%;margin-top:8px;padding:10px;border-radius:14px;font:inherit;font-weight:550;
-    text-align:center;white-space:normal;text-decoration:none;background:#eaece8;color:inherit;
+    text-align:center;white-space:normal;text-decoration:none;background:#2c2f36;color:inherit;
   }
   .companion .close {margin:0;width:44px;flex:none;background:none;padding:0}
-  .companion .close svg {box-sizing:content-box;border-radius:50%;padding:7px;width:16px;height:16px;background:#eaece8}
-  .companion .login {background:#191c20;color:white}
-  .companion .read {background:#191c20;color:white}
-  .companion .logout {color:#bd2426}
+  .companion .close svg {box-sizing:content-box;border-radius:50%;padding:7px;width:16px;height:16px;background:#2c2f36}
+  .companion .login {background:#fcfbf7;color:#111216}
+  .companion .read {background:#fcfbf7;color:#111216}
+  .companion .logout {color:#ff9996}
   .companion :is(a,.usage) {color:var(--accent);background:none}
   .companion textarea {
-    display:block;width:100%;min-height:76px;resize:vertical;border:1px solid #d9ddda;
-    background:#fff;color:inherit;padding:10px;border-radius:12px;font:inherit;font-size:max(16px,1em);
+    display:block;width:100%;min-height:76px;resize:vertical;border:1px solid #ffffff2f;
+    background:#101116;color:inherit;padding:10px;border-radius:12px;font:inherit;font-size:max(16px,1em);
     user-select:text;-webkit-user-select:text;touch-action:auto;
   }
-  .companion textarea::placeholder {color:#717674}
+  .companion textarea::placeholder {color:#a9acb5}
   .companion :focus-visible {outline:2px solid var(--accent);outline-offset:1px}
 `
 

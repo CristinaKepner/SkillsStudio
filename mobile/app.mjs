@@ -1,3 +1,5 @@
+import { optics } from './optics.mjs'
+import { livingPoster, quiet } from './living.mjs'
 import { createStage } from './stage.mjs'
 import { validateProgram } from '../src/main/reconstruction/validate.mjs'
 import { connectProjects } from './ios-projects.mjs'
@@ -49,6 +51,7 @@ const paths = {
   up:'M6 15l6-6 6 6',close:'M5 5l14 14M5 19 19 5'
 }
 function icon(node,name) {
+  if (optics(node,name))return
   const svg = document.createElementNS('http://www.w3.org/2000/svg','svg')
   svg.setAttribute('viewBox','0 0 24 24')
   svg.setAttribute('aria-hidden','true')
@@ -89,11 +92,25 @@ function check(p) {
       !validateProgram(p).ok) throw new Error('需要有效的 v1 场景 JSON 文件')
 }
 
-function draw() {
+let dissolve
+function flyIn() {
+  if(!program || !director() || trial || quiet.matches || shot().camera[0]?.orthoHeight || scene().objects.length>750)return
+  const start=performance.now()
+  const tick=now=>{
+    const p=clamp((now-start)/1250,0,1)
+    dissolve=null
+    draw(p*p*(3-2*p))
+    if(p<1)dissolve=requestAnimationFrame(tick)
+  }
+  draw(0)
+  dissolve=requestAnimationFrame(tick)
+}
+function draw(travel=1) {
+  if(dissolve!=null){ cancelAnimationFrame(dissolve); dissolve=null }
   if (!program || $('editor').hidden) return
   const item=shot()
   const lens=trial && !trial.original ? trial.tracks.get(item)?.lens ?? item : item
-  const labels=stage.draw(scene(),lens,time,aspect,director(),show,selected)
+  const labels=stage.draw(scene(),lens,time,aspect,director(),show,selected,travel)
   const w=world.clientWidth, h=world.clientHeight
   const occupied=[]
   labels.sort((a,b)=>Number(b.s===shot())-Number(a.s===shot()))
@@ -538,6 +555,7 @@ function enterStage(rehearse=false) {
   $('editor').hidden=false
   layout()
   thumbs()
+  if(!sample && !playing)flyIn()
 }
 function enterList() {
   pause()
@@ -915,7 +933,18 @@ $('videoFile').onchange=async e=>{
   try {
     const {reconstructVideo}=await import('./reconstruct.mjs')
     if (signal.aborted) return
-    const options={signal,onProgress}
+    const options={signal,onProgress,onFrame:(frame,fraction)=>{
+      if(controller!==job||signal.aborted)return
+      const strip=$('develop')
+      const slot=Math.min(2,Math.floor(fraction*3))
+      const cell=strip.children[slot]
+      const scale=164/Math.min(frame.videoWidth,frame.videoHeight)
+      const w=frame.videoWidth*scale,h=frame.videoHeight*scale
+      cell.width=cell.height=164
+      cell.getContext('2d')?.drawImage(frame,(164-w)/2,(164-h)/2,w,h)
+      cell.classList.add('filled')
+      strip.hidden=false
+    }}
     if (native) {
       options.authorize=native.authorize
       options.request=native.request
@@ -933,9 +962,18 @@ $('videoFile').onchange=async e=>{
     }
   }
 }
+$('job').addEventListener('close',()=>{
+  if ($('job').open)return
+  $('develop').hidden=true
+  for(const cell of $('develop').children){
+    cell.width=cell.height=0
+    cell.classList.remove('filled')
+  }
+})
 try {
   stage=createStage(world)
   new ResizeObserver(layout).observe($('screens'))
+  livingPoster(stage,()=>!!program,p=>{load(p,'示例'); flyIn()})
   if (hasReplay && location.hash==='#replay') replay()
 } catch {
   toast('3D 预览需要 WebGL 2，仍可使用拍摄清单')

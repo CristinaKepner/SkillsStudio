@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="theme-color" content="#101116">
   <meta name="description" content="从想法到拍摄清单，导入视频匹配镜头，在 3D 导演台预演运镜。">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <section id="planner" aria-label="Personal Agent">
     <div class="plannerWrap" data-view="brief">
       <div class="brandRow">
-        <div id="brand"><span data-glyph="aperture"></span>SkillsLab<span>Studio</span></div>
+        <div id="brand"><img id="studioIris" alt="">Studio</div>
         <button id="editBrief" data-icon="back" aria-label="修改想法" hidden></button>
         <strong id="listName" hidden>拍摄清单</strong>
         <button id="newStory" data-glyph="compose" aria-label="新建清单" hidden></button>
@@ -27,9 +27,26 @@
         <div class="viewfinder" id="feature">
           <div id="posters" aria-hidden="true"></div>
           <canvas id="coverFrame" hidden aria-hidden="true"></canvas>
+          <div id="living" aria-hidden="true">
+            <div id="sunFlares"></div>
+            <div class="readout"><span id="lensCode"></span><span>24 FPS</span></div>
+            <div id="modelPlate"><canvas id="modelFrame"></canvas></div>
+            <div id="shine"></div>
+          </div>
+          <div class="filmHud" hidden>
+            <div class="filmName"><span data-glyph="camera"></span>日落画室</div>
+            <div class="format" role="group" aria-label="示例展示">
+              <button id="photoView" aria-pressed="true">原图</button>
+              <button id="spaceView" aria-pressed="false">3D</button>
+            </div>
+            <button id="againView" data-icon="xReplay" aria-label="重播立体展开"></button>
+          </div>
           <div class="entry">
+            <button id="openIdeas" aria-expanded="false" aria-controls="ideaPanel">
+              <span data-glyph="spark"></span><span>想拍什么</span>
+            </button>
             <button id="importVideo">
-              <span data-glyph="addVideo"></span>
+              <span data-glyph="addVideo" class="apertureAction"></span>
               <span id="importLabel">导入视频</span>
             </button>
             <button id="studio" aria-label="打开 3D 导演台">
@@ -39,7 +56,9 @@
             </button>
           </div>
         </div>
-        <section class="ideas" aria-label="拍摄灵感">
+        <button id="dismissIdeas" hidden aria-label="收起拍摄灵感" tabindex="-1"></button>
+        <section id="ideaPanel" class="ideas" aria-label="拍摄灵感" hidden>
+          <button id="foldIdeas" data-glyph="down" aria-label="收起拍摄灵感"></button>
           <div class="ideaHead">
             <h1>想拍什么？</h1>
             <button id="resumeList" data-icon="list" hidden>清单</button>
@@ -153,6 +172,7 @@
   <dialog id="job" aria-labelledby="status">
     <h2 id="status" tabindex="-1"></h2>
     <div id="processing">
+      <div id="develop" hidden aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas></div>
       <progress id="progress" max="1" aria-labelledby="status"></progress>
       <p id="jobNote">视频只在本机处理</p>
     </div>

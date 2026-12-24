@@ -69,7 +69,7 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
       $('planMeta').textContent += '  ·  ' + provider + ' 重建 ' + vision.enhancedShots + ' 镜'
     }
     $('planTitle').textContent = plan.source === 'local' ?
-      plan.note || (sample ? '午后客厅' : current().program?.title || plan.title) : plan.title
+      plan.note || current().program?.title || plan.title : plan.title
     $('summary').textContent = sample ? '示例布景。导入自己的视频后重新匹配。' : plan.summary
     counts(plan, sample)
     const shots = new Map(current().program?.scenes.flatMap(scene =>
@@ -157,6 +157,7 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
   function show(edit = false) {
     const { program, story, sample } = current()
     const brief = edit || !story
+    ui.ideas(brief && edit)
     $('editor').hidden = true
     screen.hidden = false
     screen.firstElementChild.dataset.view = brief ? 'brief' : 'list'
@@ -170,6 +171,7 @@ export function createStoryScreen({ current, change, preview, enterStage, toast,
     ui.glyph($('quickStage'), program ? 'cube' : 'film')
     $('addClip').hidden = !program
     $('savePlan').setAttribute('aria-label',program ? '保存工程' : '保存清单')
+    $('feature').classList.toggle('hasProject',!!program)
     $('stageInfo').textContent = program && !sample ? program.scenes.length + ' 场' : '示例'
     if (story) restore(story)
     if (brief) ui.refresh()

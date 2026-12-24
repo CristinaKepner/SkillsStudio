@@ -8,7 +8,7 @@ struct SceneStudioApp: App {
             StudioHost()
                 .ignoresSafeArea(.container, edges: .vertical)
                 .background(Color(.systemBackground).ignoresSafeArea())
-                .preferredColorScheme(.light)
+                .preferredColorScheme(.dark)
         }
     }
 }
@@ -45,7 +45,7 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-        view.tintColor = UIColor(red: 0.85, green: 0.25, blue: 0.14, alpha: 1)
+        view.tintColor = UIColor(red: 1, green: 0.58, blue: 0.27, alpha: 1)
         browser.navigationDelegate = self
         browser.uiDelegate = self
         browser.configuration.userContentController.add(self, name: "studio")
@@ -73,7 +73,7 @@ private final class StudioController: UIViewController, WKNavigationDelegate, WK
         retryButton.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(retryButton)
 
-        // Keep the entire viewport inside the safe area, including in landscape.
+        // WebKit handles the vertical safe insets. Keep landscape controls clear of the cutout.
         let safe = view.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
             browser.leadingAnchor.constraint(equalTo: safe.leadingAnchor),

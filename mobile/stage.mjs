@@ -3,7 +3,7 @@ import { projectLens } from '../src/renderer/reconstruction-stage.mjs'
 import { createPartLibrary, unitGeometries } from '../src/renderer/reconstruction-geometry.mjs'
 import { vec, cameraAt, objectAt, clamp } from '../src/renderer/reconstruction-model.mjs'
 
-const accent = 0xf84927
+const accent = 0xff8239
 const xyz = () => new T.Vector3()
 const simple = color => new T.MeshBasicMaterial({color})
 const box = (o, t) => {
@@ -39,7 +39,7 @@ export function createStage(canvas) {
     for (const [a,b] of [[i+1,j],[i,j+1]]) {
       for (const [x,z] of [[i,j],[a,b]]) {
         coords.push(x/2,0,z/2)
-        tones.push(.14,.15,.16,.19*(1-T.MathUtils.smoothstep(Math.hypot(x,z),5,22)))
+        tones.push(.6,.48,.36,.24*(1-T.MathUtils.smoothstep(Math.hypot(x,z),5,22)))
       }
     }
   }
@@ -47,8 +47,9 @@ export function createStage(canvas) {
   lattice.setAttribute('position',new T.Float32BufferAttribute(coords,3))
   lattice.setAttribute('color',new T.Float32BufferAttribute(tones,4))
   const grid = new T.LineSegments(lattice,new T.LineBasicMaterial({vertexColors:true,transparent:true,depthWrite:false}))
-  world.fog = new T.FogExp2(0xe4e7e5, .025)
+  world.fog = new T.FogExp2(0x191b21, .025)
   const shapes = unitGeometries(), parts = createPartLibrary(shapes)
+  const painted = simple(0xffffff)
   const surface = new T.MeshStandardMaterial({roughness:.83})
   const outline = new T.LineSegments(new T.EdgesGeometry(shapes.box), new T.LineBasicMaterial({color:accent,depthTest:false,transparent:true}))
   outline.renderOrder = 3
@@ -57,7 +58,7 @@ export function createStage(canvas) {
   const cameraBody = simple(0x353537), hot = simple(accent), neutral = simple(0xfff6e5)
   const pyramid = new T.ConeGeometry(1,1,4,1,true).rotateY(Math.PI/4).scale(Math.SQRT2,1,Math.SQRT2).translate(0,-.5,0).rotateX(Math.PI/2)
   const frustum = new T.EdgesGeometry(pyramid)
-  const wires = [0x465058,accent].map((color,i)=>new T.LineBasicMaterial({color,transparent:true,opacity:i ? .98 : .55}))
+  const wires = [0x97ebf7,accent].map((color,i)=>new T.LineBasicMaterial({color,transparent:true,opacity:i ? .98 : .55}))
   const glass = new T.MeshBasicMaterial({color:accent,transparent:true,opacity:.095,side:T.DoubleSide,depthWrite:false})
   function newGuide() {
     const group = new T.Group()
@@ -91,16 +92,18 @@ export function createStage(canvas) {
       const model = parts(o) || (fallback && parts(fallback)) || [{type,matrix:new T.Matrix4(),shade:1}]
       const base = new T.Color(o.color || '#f4e8d7')
       return model.map(p=>{
-        counts[p.type] = (counts[p.type] || 0) + 1
-        return {...p, color:base.clone().multiplyScalar(p.shade)}
+        const type = o.unlit===true ? '@'+p.type : p.type
+        counts[type] = (counts[type] || 0) + 1
+        return {...p, type, color:base.clone().multiplyScalar(p.shade)}
       })
     })
     for (const [type,count] of Object.entries(counts)) {
       const previous = batches.get(type)
       if (previous && previous.instanceMatrix.count >= count) continue
       if (previous) { world.remove(previous); previous.dispose() }
-      const mesh = new T.InstancedMesh(shapes[type],surface,count)
-      mesh.receiveShadow = mesh.castShadow = true
+      const flat = type.startsWith('@')
+      const mesh = new T.InstancedMesh(shapes[flat?type.slice(1):type],flat?painted:surface,count)
+      mesh.receiveShadow = mesh.castShadow = !flat
       mesh.frustumCulled = false
       mesh.userData.ids = []
       batches.set(type,mesh)
@@ -227,7 +230,7 @@ export function createStage(canvas) {
     for (;n<guides.length;n++) guides[n].group.visible=false
     return labels
   }
-  function render(sc,shot,t,aspect,director,show,selected) {
+  function render(sc,shot,t,aspect,director,show,selected,travel=1) {
     prepare(sc)
     grid.visible = director
     rig.visible = director && show
@@ -237,6 +240,26 @@ export function createStage(canvas) {
       fit()
       if (show) labels = cameras(shot,t,aspect)
       active = free
+      if (travel < 1) {
+        // Dolly from the shot into the orbit view in world coordinates. Keep
+        // the projection centred and crop the source gate like object-fit:cover.
+        const key=cameraAt(shot,t)
+        place(perspective,key)
+        const fromFov=key.orthoHeight ? 32 : key.fov
+        const crop=Math.min(1,aspect/free.aspect)
+        const start=2*Math.atan(Math.tan(fromFov*Math.PI/360)*crop)*180/Math.PI
+        perspective.fov=start+(free.fov-start)*travel
+        perspective.aspect=free.aspect
+        perspective.far=free.far
+        perspective.position.lerp(free.position,travel)
+        perspective.quaternion.slerp(free.quaternion,travel)
+        perspective.updateProjectionMatrix()
+        perspective.updateMatrixWorld()
+        rig.visible=false
+        grid.visible=travel>.35
+        grid.material.opacity=clamp((travel-.35)/.55,0,1)
+        active=perspective
+      } else grid.material.opacity=1
     } else {
       const c = cameraAt(shot,t)
       active = c.orthoHeight ? ortho : perspective
@@ -251,6 +274,22 @@ export function createStage(canvas) {
   }
   return {
     home,
+    // Only while the editor is hidden. Share the existing GPU context with
+    // the poster and never write preview camera poses to the project.
+    poster(sc,out,travel,azimuth,elevation,seconds) {
+      prepare(sc)
+      yaw=azimuth
+      pitch=elevation
+      zoom=1.04
+      offset.set(0,-.02,-.88)
+      if (canvas.width!==out.width || canvas.height!==out.height) renderer.setSize(out.width,out.height,false)
+      renderer.setViewport(0,0,out.width,out.height)
+      const first=sc.shots[0]
+      render(sc,first,Math.min(first.end,seconds),9/16,true,false,-1,travel)
+      const ctx=out.getContext('2d')
+      ctx.clearRect(0,0,out.width,out.height)
+      ctx.drawImage(canvas,0,0)
+    },
     draw(...args) {
       const d = Math.min(devicePixelRatio,2,1700/Math.max(canvas.clientWidth,canvas.clientHeight))
       const w = Math.max(1,Math.round(canvas.clientWidth*d)), h = Math.max(1,Math.round(canvas.clientHeight*d))

@@ -1,13 +1,10 @@
-import train from './train.webp'
+import iris from './iris.webp'
+import cover from './atelier.webp'
 import moments from './moments.webp'
 
 // Decorative symbols. Names of actions live on the containing buttons.
 const marks = {
-  addVideo:'M4 12h16M12 4v16',
   shuffle:'M3 7h2c6 0 8 10 14 10h2m-3-3 3 3-3 3M3 17h2c2 0 3.3-1.3 4.6-2.9M14.4 9.9C16 8 17 7 19 7h2m-3-3 3 3-3 3',
-  aperture:'M12 1.4a10.6 10.6 0 1 0 .001 0M9.75 8.1h12.1M14.25 8.1l6.05 10.48M16.5 12l-6.05 10.48M14.25 15.9H2.15M9.75 15.9 3.7 5.42M7.5 12l6.05-10.48',
-  profile:'M12 2a10 10 0 1 0 .001 0M12 6.5a3.1 3.1 0 1 0 .001 0M5.5 19.2q1.8-4.1 6.5-4.1t6.5 4.1',
-  folder:'M2 7Q2 4 5 4h4l2.5 2.5H19q3 0 3 3V17q0 3-3 3H5q-3 0-3-3ZM2 10h20',
   film:'M3 6q0-2 2-2h9q2 0 2 2v12q0 2-2 2H5q-2 0-2-2ZM16 10l5-3v10l-5-3M6 12h7m-3.5-3.5v7',
   compose:'M12 4H6q-3 0-3 3v11q0 3 3 3h11q3 0 3-3v-6M10 10l8-8q1-1 2 0l2 2q1 1 0 2l-8 8-5 1Z',
   save:'M4 14v4q0 3 3 3h10q3 0 3-3v-4M12 3v12m-5-5 5 5 5-5',
@@ -34,9 +31,10 @@ export function plannerControls({ screen, goals, icon, element, choose }) {
     node.prepend(svg)
   }
   for (const node of screen.querySelectorAll('[data-glyph]')) glyph(node,node.dataset.glyph)
+  $('studioIris').src=iris
   const captions = ['日常','回忆','心情','分享','趣味']
   const suggestions = [
-    ['海边等一班慢车，镜头跟着车窗右移', '记录从磨豆到第一口咖啡的早晨', '晚饭出锅，慢慢推近升起的热气'],
+    ['从窗外的落日，慢慢拉远到画室', '记录从磨豆到第一口咖啡的早晨', '晚饭出锅，慢慢推近升起的热气'],
     ['翻一遍旧相册，停在最喜欢的那页', '记住搬家前，光落在墙上的样子', '奶奶包饺子时，拍一拍她手上的面粉'],
     ['拍雨滴滑过车窗，最后拉远到街灯', '下班路上的风，和天色变暗的几分钟', '用一束光拍出周末的安静'],
     ['从搭帐篷到日出，分享第一次露营', '跟着街边的香味，找到一家小店', '记录一段骑行，最后拉远到山谷'],
@@ -52,7 +50,7 @@ export function plannerControls({ screen, goals, icon, element, choose }) {
     const img = element('img','',slot)
     img.alt = ''
     img.draggable = false
-    img.src = i ? moments : train
+    img.src = i ? moments : cover
     return slot
   }
   goals.forEach((name,i) => {
@@ -78,21 +76,26 @@ export function plannerControls({ screen, goals, icon, element, choose }) {
     generated = false
     $('inspire').hidden = !!note.value.trim()
   }
-  const feature = $('feature')
-  let start
-  feature.addEventListener('touchstart', event => {
-    start = event.touches.length === 1 && !event.target.closest('button') && $('coverFrame').hidden
-      ? event.touches[0] : null
-  },{passive:true})
-  feature.addEventListener('touchend', event => {
-    if (!start || event.touches.length || note.disabled) return
-    const end = event.changedTouches[0]
-    const dx = end.clientX - start.clientX
-    const dy = end.clientY - start.clientY
-    if (Math.abs(dx) > Math.max(45,Math.abs(dy)*2)) choose(goals[(index + (dx>0?-1:1) + goals.length)%goals.length])
-    start = null
-  },{passive:true})
-
+  const panel=$('ideaPanel')
+  function ideas(open) {
+    if (!open) note.blur()
+    $('openIdeas').setAttribute('aria-expanded',String(open))
+    panel.hidden=$('dismissIdeas').hidden=!open
+    $('feature').inert=open
+    if(open && document.activeElement?.matches(':focus-visible')) $('foldIdeas').focus({preventScroll:true})
+    else if(panel.contains(document.activeElement)) $('openIdeas').focus({preventScroll:true})
+  }
+  $('openIdeas').onclick=()=>ideas(true)
+  $('dismissIdeas').onclick=$('foldIdeas').onclick=()=>ideas(false)
+  screen.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!panel.hidden&&$('busy').hidden)ideas(false)
+  })
+  let downY
+  $('foldIdeas').onpointerdown=e=>{
+    downY=e.clientY
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  $('foldIdeas').onpointerup=e=>{if(e.clientY-downY>30)ideas(false)}
   const web = !globalThis.webkit?.messageHandlers?.studioGPT
   const model = $('model')
   if (web) {
@@ -133,7 +136,7 @@ export function plannerControls({ screen, goals, icon, element, choose }) {
   source.addEventListener('emptied',resetFrame)
   source.addEventListener('loadeddata',drawFrame)
   return {
-    glyph,
+    glyph,ideas,
     select(name) {
       for (const button of $('goals').children) {
         button.setAttribute('aria-pressed',button.dataset.goal === name)

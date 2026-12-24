@@ -34,7 +34,7 @@ function waitFor(video, event, signal, action) {
   });
 }
 
-async function decode(file, signal, notify, authorize, request) {
+async function decode(file, signal, notify, authorize, request, onFrame) {
   const video = document.createElement('video');
   video.muted = true;
   video.playsInline = true;
@@ -80,6 +80,9 @@ async function decode(file, signal, notify, authorize, request) {
       check(signal);
       context.drawImage(video, 0, 0, canvas.width, canvas.height);
       analysis.push(t, toRaster(context.getImageData(0, 0, canvas.width, canvas.height).data));
+      if (onFrame && (i % Math.max(1,Math.floor(count/24))===0 || i===count-1)) {
+        onFrame(video, i / count)
+      }
       notify('analyze', .03 + (end - .03) * (i + 1) / count);
     }
     notify('build', end + .02);
@@ -96,7 +99,7 @@ async function decode(file, signal, notify, authorize, request) {
   }
 }
 
-export async function reconstructVideo(file, { signal, onProgress, authorize, request } = {}) {
+export async function reconstructVideo(file, { signal, onProgress, authorize, request, onFrame } = {}) {
   function notify(stage, progress, detail) {
     check(signal);
     onProgress?.({ stage, progress, ...detail });
@@ -108,7 +111,7 @@ export async function reconstructVideo(file, { signal, onProgress, authorize, re
   if (/mpegurl|dash\+xml/i.test(file.type) || /\.(m3u8?|mpd)$/i.test(file.name) ||
     /^\s*#EXTM3U/i.test(await file.slice(0, 64).text())) throw new Error('请选择本机视频文件，不能使用播放列表');
   check(signal);
-  const program = await decode(file, signal, notify, authorize, request);
+  const program = await decode(file, signal, notify, authorize, request, onFrame);
   notify('validate', .98);
   const validation = validateProgram(program);
   if (!validation.ok) throw new Error('重建数据无效，无法生成连续的场次与相机轨迹');
