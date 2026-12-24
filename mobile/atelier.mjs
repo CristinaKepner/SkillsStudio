@@ -27,6 +27,49 @@ function shots() {
   ]
 }
 
+const nightSky = ['a28fba','9289b9','807fb5','6e78b0','5b70ac','4669a7','3362a0','235c9c',
+  '175696','104f90','0b498a','094382','093d79','093770','0a3167','0a2b5d','0b2655','0b214e']
+const nightSea = ['063459','093c65','104470','164977','20517d','315887','49679a']
+const nightFinishes = new Map([
+  ...nightSky.map((color,i) => ['晚霞 '+(i+1), {name:'夜空 '+(i+1),color:'#'+color}]),
+  ...nightSea.map((color,i) => ['海面 '+(i+1), {color:'#'+color}]),
+  ['夕阳光晕', {name:'月晕',color:'#adb7e6'}],
+  ['落日', {name:'月亮',color:'#fffbe6'}],
+  ['海岬', {color:'#485084'}],
+  ['山城小屋', {color:'#9088ae'}],
+  ['红瓦屋顶', {color:'#704769'}],
+  ['小帆船 · 风帆', {color:'#c4d5ff'}],
+  ['星光', {visible:true}],
+  ['山城窗灯', {visible:true}],
+  ['落地灯 · 柔光片', {color:'#fff0a9',unlit:true}],
+  ['落地灯 · 罩裙', {color:'#ffb657'}]
+])
+
+export function setAtelierNight(scene, night) {
+  if (scene?.id !== 'atelier' || !!scene.night === night) return
+  for (const o of scene.objects) {
+    if (!o.id?.startsWith('atelier-')) continue
+    // Save only the finish fields we override, even across a JSON save/load.
+    // Null represents an absent property (e.g. the diffuser's unlit flag).
+    if (night) {
+      const finish = o.name === '碎金波光'
+        ? {name:'银色波光',color:o.color === '#fff1c4' ? '#edf6ff' : '#95bfe7'}
+        : nightFinishes.get(o.name)
+      if (!finish) continue
+      o.daylight = Object.fromEntries(Object.keys(finish).map(k => [k,o[k] ?? null]))
+      Object.assign(o,finish)
+    } else if (o.daylight) {
+      for (const k of ['name','color','visible','unlit']) {
+        if (o.daylight[k] === null) delete o[k]
+        else if (Object.hasOwn(o.daylight,k)) o[k] = o.daylight[k]
+      }
+      delete o.daylight
+    }
+  }
+  if (night) scene.night = true
+  else delete scene.night
+}
+
 export function atelierProgram() {
   const objects = []
   function part(kind, name, color, position, size, rotation) {
@@ -62,10 +105,27 @@ export function atelierProgram() {
     box('拱券石 '+(i+1),plaster,[1.69*cos(a),2.64+1.69*sin(a),-.208+i*.00024],
       [.25,.4,.423],roll(a-PI/2))
   }
-  for (let i=0;i<16;i++) {
-    const x = (i-7.5)*.235
-    const h = 2.64+Math.sqrt(Math.max(0,1.64**2-x*x))
-    box('拱顶墙砖',plaster,[x,(4.82+h)/2,-.21],[.235,4.82-h,.42])
+  // Wider infill at the crown leaves room for night details under 240 parts.
+  const edges = [0,.96,1.32,1.56,1.88]
+  for (let i=1;i<edges.length;i++) {
+    const a = edges[i-1], b = edges[i]
+    const h = 2.64+Math.sqrt(Math.max(0,1.54**2-a*a))
+    for (const side of [-1,1]) {
+      box('拱顶墙砖',plaster,[side*(a+b)/2,(4.82+h)/2,-.21],[b-a,4.82-h,.42])
+    }
+  }
+
+  const lights = objects.length
+  for (const [x,y,d] of [[-.82,2.52,.017],[-.49,3.59,.023],[-.22,3.24,.012],
+    [.31,3.98,.016],[.64,2.76,.022],[1.17,3.18,.014]]) {
+    oval('星光',d>.018?'fffbe2':'c5d9ff',[x,y,-.78],[d,d,d])
+  }
+  for (let i=0;i<4;i++) {
+    box('山城窗灯',i%2?'ffb352':'ffe194',[.75+i*.37,1.28+i*.135,-.602],[.037,.046,.008])
+  }
+  for (const piece of objects.slice(lights)) {
+    piece.unlit = true
+    piece.visible = false
   }
 
   // A shallow miniature seascape, with narrow horizontal bands of sunset colour.
