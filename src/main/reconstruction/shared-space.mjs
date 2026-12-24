@@ -66,22 +66,39 @@ function mass(k, aspect, p, index, id) {
     rotation: [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)] };
 }
 
-// Compare projected centres in image heights. Ignore clipped axes, for which
-// the visible rectangle is an unreliable estimate of the silhouette centre.
+// Sample the actual camera trajectory at the detection time, including zoom,
+// roll and off-axis projection. Cache these samples across pose hypotheses.
+function sample(keys, t) {
+  let lo = 0, hi = keys.length - 1;
+  if (!Number.isFinite(t) || t <= keys[lo].t) return keys[lo];
+  if (t >= keys[hi].t) return keys[hi];
+  while (hi - lo > 1) {
+    const m = (lo + hi) >> 1;
+    if (keys[m].t <= t) lo = m;
+    else hi = m;
+  }
+  const a = keys[lo], b = keys[hi], u = (t - a.t) / (b.t - a.t);
+  const mix = (x, y) => add(mul(x, 1 - u), mul(y, u));
+  return { position: mix(a.position,b.position), target: mix(a.target,b.target),
+    up: mix(a.up ?? up, b.up ?? up), fov: a.fov + u * (b.fov - a.fov),
+    gateOffset: mix(a.gateOffset ?? [0,0], b.gateOffset ?? [0,0]),
+    ...(a.orthoHeight && { orthoHeight: a.orthoHeight + u * (b.orthoHeight - a.orthoHeight) }) };
+}
+
+// Reproject in the local camera frame via the inverse similarity. Include
+// clipped detections in the reported centre discrepancy but don't reject a
+// match solely because an object extends beyond the image boundaries.
 function projection(anchor, position, fit) {
+  if (!anchor.samples?.length) return null;
+  const local = mul(rotate(sub(position, fit.translation), -fit.yaw), 1 / fit.scale);
   const errors = [];
-  for (const obs of anchor.object.observations ?? []) {
-    if (obs.box?.length !== 4 || !obs.box.every(Number.isFinite)) continue;
-    const [l,t,r,b] = obs.box;
-    const k = anchor.shot.camera.reduce((a, c) => Math.abs(c.t - obs.t) < Math.abs(a.t - obs.t) ? c : a);
-    const camera = pose(k, fit);
-    const { forward, right, vertical } = basis(camera);
-    const ray = sub(position, camera.position), depth = dot(ray, forward);
-    if (depth <= 0) return Infinity;
-    const height = span(camera, depth), [dx,dy] = k.gateOffset ?? [0,0];
+  for (const { k, forward, right, vertical, box: [l,t,r,b] } of anchor.samples) {
+    const ray = sub(local, k.position), depth = dot(ray, forward);
+    if (!(depth > 0)) return Infinity;
+    const height = span(k, depth), [dx,dy] = k.gateOffset ?? [0,0];
     const x = dot(ray, right) / height - dx - ((l + r) / 2 - .5) * anchor.aspect;
     const y = dot(ray, vertical) / height - dy - (.5 - (t + b) / 2);
-    errors.push(Math.hypot(l < .01 || r > .99 ? 0 : x, t < .01 || b > .99 ? 0 : y));
+    errors.push(Math.hypot(x, y));
   }
   return errors.length ? median(errors) : null;
 }
@@ -160,8 +177,7 @@ function evaluate(fit, pairs) {
           Math.abs(p.to[1] - p.from[1] * fit.scale) > .15 + size[1] * .4) continue;
     }
     const imageError = projection(p.a, p.to, fit);
-    if (imageError != null && (!Number.isFinite(imageError) ||
-        imageError > .23 + Math.min(.45, p.a.imageError))) continue;
+    if (imageError != null && (!Number.isFinite(imageError) || imageError > .23 + p.a.imageError)) continue;
     const weight = (p.tracked ? 4 : 1) - .45 * error / limit - .5 * p.cost - .3 * (imageError ?? 0);
     candidates.push({ ...p, weight, error, imageError });
   }
@@ -174,6 +190,26 @@ function evaluate(fit, pairs) {
   }
   const score = assigned.reduce((s,p) => s + p.weight, 0);
   return { fit, assigned, score };
+}
+
+// Two adjacent strips give three boundary displacements. Require all three
+// to agree before accepting a pan, with no free scale or heading parameters.
+function pan(p, q) {
+  if (p.a.strip.x > q.a.strip.x) return pan(q,p);
+  const shifts = [];
+  for (const side of ['a','b']) {
+    const l = p[side].strip, r = q[side].strip;
+    if (Math.abs(l.x + l.w/2 - r.x + r.w/2) > .01 || l.w + r.w < .22) return;
+    shifts.push([l.x - l.w/2, l.x + l.w/2, r.x + r.w/2]);
+  }
+  const delta = sub(...shifts);
+  if (Math.max(...delta) - Math.min(...delta) > .03) return;
+  for (const { a, b } of [p,q]) {
+    if (Math.abs(a.strip.luma - b.strip.luma) > 14 ||
+        Math.abs(a.strip.edgeY - b.strip.edgeY) > .07) return;
+  }
+  const dx = mean([p.to[0] - p.from[0], q.to[0] - q.from[0]]);
+  return { yaw: 0, scale: 1, translation: [dx,0,0] };
 }
 
 function register(frame, world) {
@@ -189,7 +225,8 @@ function register(frame, world) {
   for (const [i, p] of pairs.entries()) for (let j = 0; j < i; j++) {
     const q = pairs[j];
     if (p.a === q.a || p.b === q.b) continue;
-    const fit = estimate([p,q]);
+    const translation = frame.layout && frame.trace.similarity >= .8 && pan(p,q);
+    const fit = translation || estimate([p,q]);
     if (!fit) continue;
     const result = evaluate(fit, pairs);
     const rows = result.assigned;
@@ -197,7 +234,7 @@ function register(frame, world) {
     const tracks = rows.filter(r => r.tracked).length;
     if (frame.layout) {
       if (frame.trace.similarity != null && frame.trace.similarity < .6) continue;
-      if (rows.length < 3 && (frame.trace.similarity < .75 || rows.some(r => r.cost > .28))) continue;
+      if (rows.length < 3 && !translation) continue;
       if (rows.every(r => Math.abs(r.a.strip.luma - rows[0].a.strip.luma) < 6 &&
         Math.abs(r.a.strip.edgeY - rows[0].a.strip.edgeY) < .04)) continue;
     } else if (tracks < 2) {
@@ -219,6 +256,7 @@ function register(frame, world) {
     if (horizontal(sub(point(camera, best.fit), point(camera, alt.fit))) > .65 ||
         Math.cos(best.fit.yaw - alt.fit.yaw) < .96) return;
   }
+  if (frame.layout && best.assigned.length === 2) return { ...best, method: 'layout' };
   const fit = estimate(best.assigned);
   const refined = fit && evaluate(fit, pairs);
   const result = refined?.assigned.length === best.assigned.length &&
@@ -259,11 +297,21 @@ function prepare(scene, traces, aspect, ids) {
   for (const f of frames) {
     const { shot, trace } = f;
     const cameraSource = trace.camera ?? shot.cameraSource;
-    f.locked = cameraSource === 'provided' || shot.cameraProvided === true ||
-      (cameraSource == null && !vision && !trace.layout);
+    // When the provenance was stripped, only recognize the reconstruction
+    // pipeline's own default, level, forward-facing camera as adjustable.
+    const prior = shot.camera.every(k => k.position[2] === 5 && k.target[2] === 0 &&
+      k.position[0] === k.target[0] && k.position[1] === k.target[1] && !k.orthoHeight && !k.up);
+    f.locked = shot.cameraProvided === true || (cameraSource == null ? !prior :
+      !['flow','fixed-prior','estimated','auto'].includes(cameraSource));
     for (const object of f.objects) {
       if (!stable(object) || !reliable(object)) continue;
-      const a = { object, shot, aspect };
+      const samples = [];
+      for (const obs of object.observations ?? []) {
+        if (!Array.isArray(obs.box) || obs.box.length !== 4 || !obs.box.every(Number.isFinite)) continue;
+        const k = sample(shot.camera, obs.t);
+        samples.push({ k, ...basis(k), box: obs.box });
+      }
+      const a = { object, samples, aspect };
       a.imageError = projection(a, object.position, identity);
       if (a.imageError == null || a.imageError < .75) f.anchors.push(a);
     }
@@ -289,7 +337,8 @@ function diagnostic(frame, result) {
   const { fit, assigned, method } = result;
   const image = assigned.map(p => p.imageError).filter(Number.isFinite);
   return {
-    shotId: frame.shot.id, method,
+    shotId: frame.shot.id, method, anchorCount: frame.anchors.length,
+    ...(method === 'local' && { reason: frame.anchors.length < 2 ? 'insufficient-anchors' : 'no-consensus' }),
     matches: assigned.map(p => ({ from: p.a.object.id, to: p.b.object.id,
       evidence: p.tracked ? 'track' : p.a.strip ? 'layout' : 'geometry', error: round(p.error) })),
     rmsXZ: assigned.length ? round(Math.sqrt(mean(assigned.map(p => p.error ** 2)))) : null,
@@ -298,6 +347,26 @@ function diagnostic(frame, result) {
       yaw: round(fit.yaw), scale: round(fit.scale), translation: fit.translation.map(round),
     },
   };
+}
+
+// An unresolved cut may still repeat a landmark already in exactly the
+// right place. Absorb only corroborated repeats, never use them to derive
+// extrinsics or propagate unregistered furniture into the shared scene.
+function localRepeats(frame, world) {
+  if (frame.layout) return [];
+  const candidates = links(frame.anchors, world).filter(p => p.tracked &&
+    p.a.object.size.every((v,i) => ratio(v,p.b.object.size[i]) < 1.3) &&
+    Math.hypot(...sub(p.from,p.to)) < .08 * Math.max(...p.b.object.size) + .03);
+  return evaluate(identity, candidates).assigned;
+}
+
+function absorb(match, shot, remove, remap) {
+  const o = match.a.object, kept = match.b.object;
+  kept.sourceShots.push(shot.id);
+  if (o.observations) kept.observations = [...(kept.observations ?? []), ...o.observations]
+    .sort((a,b) => a.t - b.t);
+  remove.add(o);
+  remap.set(o.id, kept.id);
 }
 
 function share(o, shots) {
@@ -325,10 +394,18 @@ function cover(floor, scene) {
 }
 
 function solve(scene, traces, aspect, ids) {
-  if (scene.space?.solver === 'upright-v1' || !scene.shots.length) return;
+  if (!scene.shots.length) return;
+  // Visual refinement can replace a previously solved draft's proxies while
+  // retaining scene metadata. Allow that transition once. Subsequent calls
+  // must preserve edits to the registered objects and camera paths.
+  const refinement = scene.space?.basis === 'layout' && scene.objects.some(o => o.source === 'vision');
+  if (scene.space?.solver === 'upright-v1' && !refinement) return;
   const { frames, walls, edges, floors, vision } = prepare(scene, traces, aspect, ids);
   if (!frames.some(f => f.anchors.length) && !walls.length && !edges.length && !floors.length) return;
   const world = [], remove = new Set([...walls, ...floors.slice(1)]);
+  if (refinement && vision) for (const o of scene.objects) {
+    if (o.source === 'edge-layout' && o.shared && !o.manual && !o.edited) remove.add(o);
+  }
   const remap = new Map();
   const pending = new Set(frames);
   // Seed the coordinate system with calibrated shots or the most complete
@@ -352,12 +429,7 @@ function solve(scene, traces, aspect, ids) {
       const o = a.object;
       const match = assigned.find(p => p.a === a);
       if (match) {
-        const kept = match.b.object;
-        kept.sourceShots.push(shot.id);
-        if (o.observations) kept.observations = [...(kept.observations ?? []), ...o.observations]
-          .sort((a,b) => a.t - b.t);
-        remove.add(o);
-        remap.set(o.id, kept.id);
+        absorb(match, shot, remove, remap);
         continue;
       }
       if (a.strip) {
@@ -384,7 +456,19 @@ function solve(scene, traces, aspect, ids) {
     }
     if (pending.size === before) break;
   }
-  for (const f of pending) f.diagnostic = diagnostic(f, { fit: identity, assigned: [], method: 'local' });
+  for (const f of pending) {
+    const assigned = localRepeats(f, world);
+    for (const match of assigned) absorb(match, f.shot, remove, remap);
+    f.diagnostic = diagnostic(f, { fit: identity, assigned, method: 'local' });
+  }
+  // Some v1 producers only supply a shot ID or observation times. A failed
+  // alignment must not make all such local assets visible in every shot.
+  for (const f of frames) for (const o of f.objects) {
+    if (o.shared || o.keys || remove.has(o) || o.visible === false) continue;
+    const { start, end } = f.shot;
+    o.keys = [{ t: start, position: o.position, visible: true }, { t: end, position: o.position, visible: false }];
+    if (start > frames[0].shot.start) o.keys.unshift({ t: frames[0].shot.start, position: o.position, visible: false });
+  }
   const order = new Map(frames.map((f,i) => [f.shot.id, i]));
   for (const a of world) a.object.sourceShots.sort((a,b) => order.get(a) - order.get(b));
 
@@ -406,14 +490,16 @@ function solve(scene, traces, aspect, ids) {
   for (const { trace } of frames) if (Array.isArray(trace.tracks)) {
     trace.tracks = [...new Set(trace.tracks.map(id => remap.get(id) ?? id).filter(id => !removed.has(id)))];
   }
-  scene.space = { ...scene.space, solver: 'upright-v1', referenceShot: seed?.shot.id ?? null,
+  scene.space = { ...scene.space, solver: 'upright-v1', basis: vision || scene.objects.some(o => o.source === 'vision') ? 'vision' : 'layout',
+    referenceShot: seed?.shot.id ?? null,
     shots: frames.map(f => f.diagnostic) };
 }
 
 export function shareSceneSpace(program) {
   if (program?.version !== 1 || !Array.isArray(program.scenes)) throw new TypeError('Expected v1 program');
   const out = structuredClone(program);
-  const traces = new Map((out.provenance?.trace ?? []).map(row => [row.shotId, row]));
+  const trace = out.provenance?.trace;
+  const traces = new Map(Array.isArray(trace) ? trace.map(row => [row.shotId, row]) : []);
   const ids = new Set(out.scenes.flatMap(s => [s.id, ...s.shots.map(k => k.id), ...s.objects.map(o => o.id)]));
   for (const scene of out.scenes) solve(scene, traces, out.width / out.height, ids);
   return out;

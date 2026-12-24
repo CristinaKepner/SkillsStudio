@@ -164,3 +164,82 @@ test('old supplied programs are readable without generating scenery', () => {
   assert.deepEqual(solve(p), p.scenes[0]);
   assert.throws(() => shareSceneSpace({ version: 2 }), /v1/);
 });
+
+test('consistent adjacent boundaries constrain a pan, not an arbitrary free rotation', () => {
+  const p = program(3);
+  const [a,b,c] = p.provenance.trace;
+  a.layout = [
+    { x: .3, w: .2, edgeY: .3, luma: 149 },
+    { x: .46, w: .12, edgeY: .7, luma: 155 },
+  ];
+  b.layout = [
+    { x: .4, w: .2, edgeY: .31, luma: 145 },
+    { x: .56, w: .12, edgeY: .72, luma: 143 },
+  ];
+  c.layout = [b.layout[0], { ...b.layout[1], x: .65 }];
+  const { space, shots } = solve(p);
+  assert.deepEqual(space.shots.map(s => s.method),['reference','layout','local']);
+  assert.equal(space.shots[1].matches.length, 2);
+  assert.equal(space.shots[1].transform.yaw, 0);
+  assert.equal(space.shots[1].transform.scale, 1);
+  assert.ok(shots[1].camera[0].position[0] < -1);
+  assert.deepEqual(shots[2],p.scenes[0].shots[2]);
+});
+
+test('same-track duplicate already in place is absorbed without moving an underconstrained camera', () => {
+  const p = program();
+  const other = asset(1,2,'sofa',0,0);
+  delete other.keys;
+  p.scenes[0].objects.push(asset(0,1,'chair',-1,0), asset(0,3,'lamp',2,2),
+    asset(1,1,'chair',-1.01,0), other);
+  const { space, shots, objects } = solve(p);
+  assert.equal(space.shots[1].method,'local');
+  assert.equal(space.shots[1].transform,null);
+  assert.deepEqual(shots,p.scenes[0].shots);
+  assert.equal(objects.filter(o => o.role === 'chair').length,1);
+  assert.equal(visibleAt(objects.find(o => o.id === other.id), .5),false);
+});
+
+test('reprojection uses the observation time, and excludes contradictory detections', () => {
+  const p = program();
+  for (const [i,shot] of p.scenes[0].shots.entries()) {
+    shot.camera = [camera(i),camera(i+1,1)];
+    for (const [n,role] of ['lamp','chair','table'].entries()) {
+      const o = asset(i,n,role,n-.5,0);
+      const span = 10 * Math.tan(Math.PI / 8);
+      const x = .5 + (n-1) / span / (1280/720), y = .5 + .5 / span;
+      o.observations[0].box = i && n === 2 ? [.01,.1,.12,.25] : [x-.05,y-.05,x+.05,y+.05];
+      p.scenes[0].objects.push(o);
+    }
+  }
+  const { space } = solve(p);
+  assert.equal(space.shots[1].matches.length,2);
+  assert.equal(space.shots[1].meanImageError,0);
+});
+
+test('a bridge view registers a deferred shot, with no need for a common object across every cut', () => {
+  const p = program(3);
+  for (const [t,tracks] of [[1,2,5,6],[3,4],[1,2,3,4]].entries()) {
+    for (const n of tracks) p.scenes[0].objects.push(asset(t,n,'chair',n+t,0));
+  }
+  const { space, shots, objects } = solve(p);
+  assert.equal(objects.length,6);
+  assert.deepEqual(space.shots.map(s => s.method),['reference','anchors','anchors']);
+  close(shots[1].camera[0].position,[-1,1,5]);
+  close(shots[2].camera[0].position,[-2,1,5]);
+});
+
+test('vision refinement can supersede a solved draft once without overwriting later edits', () => {
+  const draft = program();
+  draft.provenance.trace[0].layout = [{ x: .4, w: .3, edgeY: .25, luma: 120 }];
+  const refined = shareSceneSpace(draft);
+  assert.equal(refined.scenes[0].space.basis, 'layout');
+  refined.scenes[0].objects.push(...reverse().scenes[0].objects);
+  const result = shareSceneSpace(refined);
+  const scene = result.scenes[0];
+  assert.equal(scene.space.basis, 'vision');
+  assert.equal(scene.objects.length, 3);
+  scene.objects[0].position[0] = 9;
+  scene.shots[1].camera[0].position[1] = 2;
+  assert.deepEqual(shareSceneSpace(result), result);
+});
