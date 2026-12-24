@@ -10,6 +10,20 @@ import { cameraAt, cutsOf, cutAt, clamp, objectAt } from '../src/renderer/recons
 const $ = id=>document.getElementById(id)
 const visionEnabled=!iphone && document.querySelector('meta[name=scene-vision]')?.content==='enabled'
 const paths = {
+  xAdd:'M6 4h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V7q0-3 3-3ZM8 12h8m-4-4v8',
+  xCompare:'M5 5h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V8q0-3 3-3ZM12 3v18m3-13v8m3-8v8',
+  xGuides:'M8 4H5q-2 0-2 2v3m13-5h3q2 0 2 2v3M3 15v3q0 2 2 2h3m8 0h3q2 0 2-2v-3M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0Z',
+  xSliders:'M3 6h3m4 0h11M3 12h11m4 0h3M3 18h4m4 0h10M6 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m8 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0m-7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+  xReplay:'M12 2 8 6l4 4M8 6h5a7.5 7.5 0 1 1-8 7',
+  xSwap:'M3 8h17l-4-4m5 12H4l4 4',
+  xExport:'M4 10v8q0 3 3 3h10q3 0 3-3v-8M12 15V2m-4 4 4-4 4 4',
+  xImport:'M4 13v5q0 3 3 3h10q3 0 3-3v-5M12 2v13m-4-4 4 4 4-4',
+  xFolder:'M3 7q0-3 3-3h4l2.5 3H18q3 0 3 3v7q0 3-3 3H6q-3 0-3-3ZM3 10h18',
+  xPrivacy:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8.5 12l2.5 2.5 5-5',
+  xLeft:'M20 12H4m7-7-7 7 7 7',xRight:'M4 12h16m-7-7 7 7-7 7',
+  xDown:'M12 4v16m-7-7 7 7 7-7',xUp:'M12 20V4m-7 7 7-7 7 7',
+  xTurnLeft:'M3 4v6h6M3 10a9 9 0 1 1 2 8',xTurnRight:'M21 4v6h-6m6 0a9 9 0 1 0-2 8',
+  xMinus:'M4 12h16',
   list:'M3 6l2 2 3-4m3 2h10M3 13l2 2 3-4m3 2h10M3 20l2 2 3-4m3 2h10',
   sun:'M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
   album:'M7 3h14v14H7zM3 7v14h14M7 14l5-5 4 4 2-2 3 3M16 7h.2',
@@ -94,18 +108,17 @@ function draw() {
     }
     const x=clamp((point.x+1)*w/2,31,w-31)
     const y=clamp((1-point.y)*h/2+30,22,h-23)
-    const target=[y,y+40,y+80,y-60,y-100].find(v=>{
+    const target=[y,y+46,y-46,y+92,y-92].find(v=>{
       if (v<22||v>h-22) return false
-      if (v<75 && (x<175 || x>w-190)) return false
-      if (v>h-105 && x>w-78) return false
-      if (v>h-55 && x<250) return false
-      return !occupied.some(([a,b])=>Math.abs(x-a)<56&&Math.abs(v-b)<33)
+      if (v<86) return false
+      if (v>h-132 && x>w-104) return false
+      return !occupied.some(([a,b])=>Math.abs(x-a)<56&&Math.abs(v-b)<45)
     })
     if (target===undefined) continue
     occupied.push([x,target])
     pin.hidden=false
     pin.setAttribute('aria-pressed',s===shot())
-    pin.style.transform='translate('+Math.round(x-26)+'px,'+Math.round(target-16)+'px)'
+    pin.style.transform='translate('+Math.round(x-26)+'px,'+Math.round(target-22)+'px)'
   }
 }
 function layout() {
@@ -175,11 +188,11 @@ function timeline() {
   strip.replaceChildren()
   $('ticks').replaceChildren()
   $('seek').max=program.duration
-  $('duration').textContent='/ '+clock(program.duration)
+  $('duration').textContent=clock(program.duration)
   cuts.forEach(({s,k,start,end},i)=>{
     const item=program.scenes[s].shots[k]
     const card=element('button','',strip)
-    card.ariaLabel='第 '+(s+1)+' 场 · 镜头 '+(k+1)+' '+item.name
+    card.ariaLabel='第 '+(s+1)+' 场 · 镜头 '+(k+1)+' '+(item.name||'')+'，'+(end-start).toFixed(1)+' 秒'
     const thumb=element('canvas','',card)
     thumb.dataset.index=i
     thumb.dataset.stale='1'
@@ -219,14 +232,15 @@ function update(t) {
     const sc=scene()
     $('sceneNumber').textContent='场 '+pad(cuts[index].s+1)
     $('sceneName').textContent=sc.name||program.title
-    $('inventory').textContent=sc.shots.length+' 个机位 · '+sc.objects.length+' 件物件'
-    icon($('inventory'),'layers')
+    $('inventory').ariaLabel='查看场内物件，'+$('sceneName').textContent+'，'+sc.shots.length+' 个机位，'+sc.objects.length+' 件物件'
     $('shotNumber').textContent=pad(cuts[index].k+1)
     $('shotName').textContent=shot().name||'当前机位'
+    $('details').ariaLabel='校准机位 '+$('shotNumber').textContent+' '+$('shotName').textContent
   }
   $('seek').value=time
   $('seek').style.setProperty('--done',time/program.duration*100+'%')
   $('time').textContent=clock(time)
+  $('seek').setAttribute('aria-valuetext',$('time').textContent+' / '+$('duration').textContent)
   draw()
 }
 function syncVideo() {
@@ -290,26 +304,43 @@ $('guides').onclick=()=>{
 }
 
 function close() {
+  if (sheet.open) sheet.close()
   sheet.hidden=true
   selected=-1
   openPanel=null
 }
 function open(type,title) {
   pause()
+  if (type==='menu' && sheet.open) close()
   openPanel=type
   sheet.dataset.panel=type
   panel.replaceChildren()
   $('heading').textContent=title
   sheet.hidden=false
+  if (!sheet.open) {
+    if (type==='menu' || type==='privacy') sheet.showModal()
+    else sheet.show()
+  } else $('close').focus({preventScroll:true})
+  sheet.scrollTop=0
 }
-function action(text,fn) {
+function action(text,fn,symbol) {
   const btn=element('button',text,panel)
+  if (symbol) icon(btn,symbol)
   btn.onclick=fn
   return btn
 }
 $('close').onclick=()=>{ close(); draw() }
+sheet.oncancel=e=>{ e.preventDefault(); $('close').click() }
+sheet.onclick=e=>{
+  if (e.target!==sheet) return
+  const r=sheet.getBoundingClientRect()
+  if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) $('close').click()
+}
 document.addEventListener('keydown',e=>{
-  if (e.key==='Escape' && !document.querySelector('dialog[open]')) $(trial?'discard':'close').click()
+  if (e.key==='Escape' && !document.querySelector('dialog[open]:not(#sheet)')) {
+    e.preventDefault()
+    $(trial?'discard':'close').click()
+  }
 })
 // Use a single rigid transform for the whole track. Translation follows the
 // opening camera's horizontal axes, yaw pivots at the opening lens position.
@@ -342,26 +373,28 @@ function remember(change) {
 function cameraPanel() {
   if (!program) return
   const item=shot(), key=cameraAt(item,time)
-  open('camera','机位 '+pad(cuts[index].k+1)+' · '+item.name)
+  open('camera','机位 '+pad(cuts[index].k+1)+(item.name?' · '+item.name:''))
   const meta=scene().space?.shots
   const local=Array.isArray(meta)&&meta.find(k=>k?.shotId===item.id)?.method==='local'
   const note=element('p','',panel)
+  note.setAttribute('role','status')
   function status() {
     const calibrated=adjusted.has(item.camera)
-    const evidence=local?'证据不足 · '+(calibrated?'已手动调整':'待校准'):(calibrated?'已手动调整':'只调整本镜')
-    note.textContent=evidence+'　'+(key.orthoHeight?'正交投影':key.fov.toFixed(1)+'° 视野')+'　'+item.camera.length+' 个关键帧'
+    const evidence=(local?'证据不足 · ':'')+(calibrated?'已调整':local?'待校准':'仅本镜')
+    note.textContent=evidence+' · '+(key.orthoHeight?'正交':key.fov.toFixed(1)+'° 视野')+' · '+item.camera.length+' 关键帧'
     note.classList.toggle('warning',local&&!calibrated)
   }
   status()
   const controls=element('div','',panel)
   controls.className='axes'
-  const axes=[['横移 0.1','左','右'],['前后 0.1','后','前'],['旋转 5°','向左','向右']]
-  axes.forEach(([label,less,more],axis)=>{
+  const axes=[['横移 0.1','向左','向右','xLeft','xRight'],['前后 0.1','向后','向前','xDown','xUp'],['旋转 5°','向左','向右','xTurnLeft','xTurnRight']]
+  axes.forEach(([label,less,more,minusIcon,plusIcon],axis)=>{
     const line=element('div','',controls)
     element('span',label,line)
     for (const sign of [-1,1]) {
-      const btn=element('button',sign<0?less:more,line)
-      btn.ariaLabel=label+' '+btn.textContent
+      const btn=element('button','',line)
+      icon(btn,sign<0?minusIcon:plusIcon)
+      btn.ariaLabel=label+' '+(sign<0?less:more)
       btn.onclick=()=>{
         remember({item,camera:item.camera})
         item.camera=moveCamera(item.camera,axis,sign)
@@ -373,9 +406,9 @@ function cameraPanel() {
       }
     }
   })
-  const revert=action('撤销调整',undo)
+  const revert=action('撤销',undo,'undo')
   revert.disabled=!changes.length
-  action('回放原机位',()=>{ seek(item.start); setMode('lens'); $('play').click() })
+  action('回放',()=>{ seek(item.start); setMode('lens'); $('play').click() },'play').ariaLabel='从本镜起点回放'
 }
 $('details').onclick=cameraPanel
 function inventory() {
@@ -403,9 +436,11 @@ function inspect(i) {
     ;['左右','高度','前后'].forEach((name,axis)=>{
       const line=element('div','',controls)
       const value=element('span',name+' '+o.position[axis].toFixed(2),line)
+      value.setAttribute('aria-live','polite')
       for (const step of [-.1,.1]) {
-        const button=element('button',step<0?'−':'+',line)
-        button.ariaLabel=name+(step<0?'减少':'增加')
+        const button=element('button','',line)
+        icon(button,step<0?'xMinus':'plus')
+        button.ariaLabel=name+(step<0?'减少':'增加')+' 0.1'
         button.onclick=()=>{
           remember({o,position:o.position})
           o.position=o.position.map((v,k)=>axis===k?v+step:v)
@@ -417,9 +452,9 @@ function inspect(i) {
       }
     })
   }
-  const revert=action('撤销调整',undo)
+  const revert=action('撤销',undo,'undo')
   revert.disabled=!changes.length
-  action('全部物件',inventory)
+  action('全部物件',inventory,'layers')
 }
 function undo() {
   if (!changes.length) return
@@ -528,11 +563,14 @@ function preview(step,i) {
     const item=step?tracks.keys().next().value:{start:0,end:program.duration}
     trial={item,tracks,move:step ? moves[step.move] : '整片',original:false}
     $('takeName').textContent=(sample?'示例 · ':'')+(step?pad(i+1)+' '+step.title:program.story.title)
-    $('apply').textContent=step?'采用运镜':'采用 '+tracks.size+' 镜'
+    $('apply').querySelector('span').textContent=step?'采用':'采用 '+tracks.size+' 镜'
+    $('apply').ariaLabel=step?'采用本镜运镜':'采用 '+tracks.size+' 个镜头的运镜'
+    $('again').ariaLabel=step?'重播本镜':'重播整片'
     $('tryout').hidden=false
     mode='lens'
     enterStage()
     playTrial()
+    $('again').focus({preventScroll:true})
   } catch (error) {
     trial=null
     $('tryout').hidden=true
@@ -541,7 +579,8 @@ function preview(step,i) {
   }
 }
 function playTrial() {
-  $('swap').textContent=trial.original?'看方案':'看原镜'
+  $('swap').querySelector('span').textContent=trial.original?'方案':'原镜'
+  $('swap').ariaLabel=trial.original?'切换到运镜方案':'切换到原镜'
   $('takeState').textContent=trial.original?'原机位':'预演 · '+trial.move
   $('apply').disabled=trial.original
   $('modelTag').textContent=trial.original?'原机位':'方案'
@@ -569,7 +608,8 @@ $('apply').onclick=()=>{
     refresh(sc,item)
   }
   layout()
-  toast('已采用 '+tracks.size+' 镜，可点 ↶ 一起撤销')
+  $('undo').focus({preventScroll:true})
+  toast('已采用 '+tracks.size+' 镜，可撤销')
 }
 
 function clearProject() {
@@ -616,7 +656,7 @@ function load(p,origin,file,summary='') {
   videoURL=file&&URL.createObjectURL(file)
   if (videoURL) video.src=videoURL
   $('compare').hidden=!videoURL
-  $('videoTag').textContent=origin==='视觉样片'?'原创样片':'本机视频'
+  $('videoTag').textContent=origin==='视觉样片'?'原创样片':'原片'
   $('origin').textContent=demo?'示例':origin
   dirty=(fromVideo||matchDraft) && !!story
   $('undo').disabled=true
@@ -734,18 +774,17 @@ $('more').onclick=()=>{
   open('menu',snapshot()?.title||'项目')
   if (visionSummary) element('p',visionSummary,panel)
   if (projects) {
-    if (snapshot()) action('存到本机工程',save)
-    action('我的工程',()=>{ close(); projects.library() })
-    element('p','清单和场景保存在本机，可在「我的工程」分享 JSON。原视频不会随工程保存。',panel)
-  } else if (snapshot()) action(program?'导出场景 JSON':'导出清单 JSON',save)
-  action('导入场景或清单 JSON',()=>$('jsonFile').click())
-  if (hasReplay) action('看视觉重建样片',replay)
-  action('打开内置示例',example)
+    if (snapshot()) action('保存到本机',save,'xImport')
+    action('我的工程',()=>{ close(); projects.library() },'xFolder')
+  } else if (snapshot()) action(program?'导出场景 JSON':'导出清单 JSON',save,'xExport')
+  action('导入 JSON',()=>{ close(); $('jsonFile').click() },'video').ariaLabel='导入场景或清单 JSON'
+  if (hasReplay) action('重建样片',replay,'xCompare')
+  action('内置示例',example,'cube')
   if (iphone) action('隐私政策',()=>{
     open('privacy','隐私政策')
     for (const line of __IPHONE_PRIVACY__.trim().split('\n\n').slice(1)) element('p',line,panel)
-    sheet.scrollTop=0
-  })
+  },'xPrivacy')
+  if (projects) element('p','清单和场景保存在本机，不含原视频。可在「我的工程」分享 JSON。',panel)
 }
 $('projectMenu').onclick=$('more').onclick
 $('savePlan').onclick=save

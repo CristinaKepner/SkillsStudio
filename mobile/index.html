@@ -85,59 +85,61 @@
   </section>
   <div id="editor" hidden>
   <header>
-    <button id="toList" data-icon="list">清单</button><h1>导演台</h1><small id="origin">示例</small>
-    <button id="add" class="primary" data-icon="plus">导入视频</button>
-    <button id="more" data-icon="more" aria-label="项目菜单"></button>
+    <button id="toList" data-icon="list" aria-label="返回拍摄清单"></button>
+    <h1>导演台</h1><small id="origin">示例</small>
+    <button id="add" data-icon="xAdd" aria-label="导入视频"></button>
+    <button id="more" data-icon="more" aria-label="项目菜单" aria-haspopup="dialog" aria-controls="sheet"></button>
   </header>
   <main id="stage">
     <div id="screens">
-      <canvas id="world" aria-label="场景模型，可旋转、缩放和点选"></canvas>
-      <video id="source" playsinline muted preload="auto" hidden></video>
+      <canvas id="world" aria-label="场景模型" aria-describedby="gesture"></canvas>
+      <video id="source" aria-label="原片" playsinline muted preload="auto" hidden></video>
       <span id="modelTag">原机位</span>
       <span id="videoTag">本机视频</span>
     </div>
-    <div id="pins"></div>
+    <div id="pins" role="group" aria-label="场内机位"></div>
     <section class="info">
-      <div><b id="sceneNumber"></b><strong id="sceneName">正在准备场景…</strong></div>
-      <button id="inventory" data-icon="layers"></button>
+      <button id="inventory" data-icon="layers" aria-haspopup="dialog" aria-controls="sheet">
+        <b id="sceneNumber"></b><strong id="sceneName">正在准备场景…</strong>
+      </button>
     </section>
-    <div id="modes">
-      <button id="orbit" aria-pressed="true" data-icon="cube">全景</button>
-      <button id="lens" aria-pressed="false" data-icon="camera">机位</button>
-      <button id="compare" aria-pressed="false" hidden>对照</button>
+    <div id="modes" role="group" aria-label="视图">
+      <button id="orbit" aria-pressed="true" data-icon="cube" aria-label="全景"></button>
+      <button id="lens" aria-pressed="false" data-icon="camera" aria-label="机位视图"></button>
+      <button id="compare" aria-pressed="false" data-icon="xCompare" aria-label="原片对照" hidden></button>
     </div>
-    <div id="tools">
-      <button id="guides" data-icon="camera" aria-label="显示机位" aria-pressed="true"></button>
+    <div id="tools" role="group" aria-label="全景工具">
+      <button id="guides" data-icon="xGuides" aria-label="显示机位标记" aria-pressed="true"></button>
       <button id="home" data-icon="home" aria-label="恢复全景"></button>
     </div>
-    <span id="gesture" data-icon="hand">单指旋转 · 双指缩放 · 点选物件</span>
+    <span id="gesture" hidden>全景中单指旋转，双指缩放，轻点物件可查看详情。</span>
   </main>
   <footer>
     <div class="transport">
       <button id="play" data-icon="play" aria-label="播放"></button>
-      <time id="time"></time><time id="duration"></time>
+      <div class="timecode" aria-hidden="true"><time id="time"></time><time id="duration"></time></div>
       <button id="undo" data-icon="undo" disabled aria-label="撤销调整"></button>
-      <button id="details"><b id="shotNumber"></b><span id="shotName"></span><span data-icon="up"></span></button>
+      <button id="details" aria-haspopup="dialog" aria-controls="sheet"><b id="shotNumber"></b><span id="shotName"></span><span data-icon="xSliders"></span></button>
     </div>
     <div class="seek"><div id="ticks"></div><input id="seek" aria-label="播放进度" type="range" min="0" step="any" value="0"></div>
-    <div id="strip" aria-label="镜头时间线"></div>
+    <div id="strip" role="group" aria-label="镜头时间线"></div>
   </footer>
   <div id="tryout" hidden>
     <div id="takeProgress" aria-hidden="true"></div>
     <div><b id="takeName"></b><span id="takeState" role="status"></span></div>
     <div>
-      <button id="discard" data-icon="back">回清单</button>
-      <button id="again" data-icon="play" aria-label="重播本镜"></button>
-      <button id="swap">看原镜</button>
-      <button id="apply" class="primary">采用运镜</button>
+      <button id="discard" data-icon="back" aria-label="返回清单，不采用运镜"></button>
+      <button id="again" data-icon="xReplay" aria-label="重播本镜"></button>
+      <button id="swap" data-icon="xSwap"><span>原镜</span></button>
+      <button id="apply" class="primary" data-icon="check"><span>采用</span></button>
     </div>
   </div>
   </div>
   <div id="toast" role="status" hidden></div>
-  <aside id="sheet" aria-label="详情" hidden>
-    <div class="sheetHead"><h2 id="heading"></h2><button id="close" aria-label="关闭" data-icon="close"></button></div>
+  <dialog id="sheet" aria-labelledby="heading" hidden>
+    <div class="sheetHead"><h2 id="heading"></h2><button id="close" aria-label="关闭" data-icon="close" autofocus></button></div>
     <div id="panel"></div>
-  </aside>
+  </dialog>
   <dialog id="job" aria-labelledby="status">
     <h2 id="status" tabindex="-1"></h2>
     <div id="processing">
