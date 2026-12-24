@@ -73,14 +73,14 @@ export function visionDialog({ provider, model, origin, shots }, en) {
   return {
     type: 'question', defaultId: 0, cancelId: 0,
     buttons: en ? ['Keep local draft', 'Send frames and refine'] : ['使用本地草稿', '发送画面并细化'],
-    message: en ? 'Refine this clip with ' + model + '?' : '用 ' + model + ' 细化本片的人物与布景？',
+    message: en ? 'Refine the environment and props in this clip with ' + model + '?' : '用 ' + model + ' 细化本片的空间和道具？',
     detail: service + '\n' + (en
-      ? 'Send up to ' + shots * 3 + ' distinct sampled frames and anonymous timing and geometry, without the video file or audio. Including references and retries, at most 80 images across 6 requests. Charges may apply.'
-      : '仅发送最多 ' + shots * 3 + ' 张不同的抽样画面及匿名时间和几何信息，不发送原片或音频。含参考帧复用和重试，最多 80 张次、6 次请求，可能计费。'),
+      ? 'Sampled frames may contain people. This clip only. Send up to ' + shots * 3 + ' distinct sampled frames and anonymous timing and geometry, without the video file or audio. Including references and retries, at most 80 images across 6 requests. Charges may apply.'
+      : '本次仅授权本片，抽帧画面可能包含人物。仅发送最多 ' + shots * 3 + ' 张不同的抽样画面及匿名时间和几何信息，不发送原片或音频。含参考帧复用和重试，最多 80 张次、6 次请求，可能计费。'),
   };
 }
 
-export async function runVision(program, { file, ffmpeg, signal, onProgress, config, authorize, send = fetch }) {
+export async function runVision(program, { file, ffmpeg, signal, onProgress, config, authorize, send = fetch, preserveProgram }) {
   const shots = program.scenes.reduce((n, scene) => n + scene.shots.length, 0);
   let httpStatus;
   const local = reason => ({ ...program, provenance: { ...program.provenance,
@@ -102,11 +102,11 @@ export async function runVision(program, { file, ffmpeg, signal, onProgress, con
       return response;
     });
     const result = checkProgram(await refineWhitebox(program, {
-      file, ffmpeg, signal, onProgress, model, client,
+      file, ffmpeg, signal, onProgress, model, client, preserveProgram,
     }));
     const existing = new Set(program.scenes.flatMap(s => s.objects.map(o => o.id)));
     const added = result.scenes.reduce((n, s) => n + s.objects.filter(o => o.source === 'vision' && !existing.has(o.id)).length, 0);
-    if (!added) return local('empty');
+    if (!added && !result.provenance.vision.regrouped) return local('empty');
     result.provenance.visionStatus = { status: 'enhanced', provider, model, added,
       shots, enhancedShots: result.provenance.vision.enhancedShots };
     return result;

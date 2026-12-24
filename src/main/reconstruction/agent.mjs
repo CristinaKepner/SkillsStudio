@@ -2,8 +2,8 @@
 import { basename } from 'node:path';
 import { findTools } from '../media/tools.mjs';
 import { W, H, inspect, analyze } from './vision.mjs';
-import { actorFromMark, cameraError, cameraFromFlow, clamp, clearFloor, coincident, environment, floorFor,
-  forward, limitVisibility, motionObjects, parallel, rolledUp, round, vec } from './geometry.mjs';
+import { actorFromMark, cameraError, cameraFromFlow, clamp, coincident, environment, floorFor,
+  forward, limitVisibility, parallel, rolledUp, round, vec } from './geometry.mjs';
 import { validateProgram } from './validate.mjs';
 export { validateProgram };
 
@@ -112,7 +112,7 @@ function metrics(samples) {
     fittedPx: matches ? round(after / matches) : null };
 }
 
-function build(info, schedule, analysis, title, repairs, notify, signal) {
+function build(info, schedule, analysis, title, repairs, notify, signal, explicitScenes) {
   const aspect = info.width / info.height;
   const scenes = [], trace = [];
   const ids = new Set();
@@ -153,10 +153,8 @@ function build(info, schedule, analysis, title, repairs, notify, signal) {
     const marks = data.actors ?? data.people ?? [];
     const explicit = group?.objects !== undefined;
     const objects = marks.map(mark => actorFromMark(mark, shot, aspect));
-    if (!explicit && !marks.length && visual) objects.push(...motionObjects(shot, samples, aspect));
     for (const obj of objects) {
       obj.id = identify(null, id + '-track-' + (scene.objects.length + 1));
-      if (obj.source === 'motion-residual') clearFloor(obj, repairs);
       scene.objects.push(limitVisibility(obj, start, end, scene.shots[0].start));
     }
     if (scene.shots.length === 1 && !explicit && visual) {
@@ -177,10 +175,11 @@ function build(info, schedule, analysis, title, repairs, notify, signal) {
     }
   }
   const provenance = {
+    sceneGrouping: explicitScenes ? 'provided' : 'automatic',
     mode: analysis ? schedule ? 'video+observations' : 'video' : 'observations',
     assumptions: [
       'Single-view size and depth are ambiguous. Flow uses a 5 m reference plane, 45 degree initial vertical FOV and optical zoom.',
-      'Edge masses, floor and motion boxes are proxies. Only supplied actor marks or objects identify people.',
+      'Edge masses and floor are estimates. Only supplied actor marks or objects represent people.',
       'Actor marks without world coordinates use an assumed height and their screen centre.',
     ],
     ...(analysis && { measurement: { raster: [W, H], frames: analysis.frames, fps: analysis.rate, motionStride: analysis.step,
@@ -203,7 +202,8 @@ export function reconstructObservations(input, { title, onProgress, signal } = {
   notify('build', .9);
   const repairs = [];
   const { info, slots } = observations(input, null, repairs);
-  return build(info, slots, null, nameOf(title ?? input.title ?? input.name, 'Reconstruction'), repairs, notify, signal);
+  return build(info, slots, null, nameOf(title ?? input.title ?? input.name, 'Reconstruction'), repairs, notify, signal,
+    Array.isArray(input.scenes));
 }
 
 export async function reconstructVideo(file, { ffmpeg, signal, onProgress, observations: input, title } = {}) {
@@ -218,5 +218,6 @@ export async function reconstructVideo(file, { ffmpeg, signal, onProgress, obser
   const slots = input == null ? null : observations(input, info, repairs).slots;
   const analysis = await analyze(ffmpeg, file, info, slots, signal, f => notify('analyze', .03 + .85 * f));
   notify('build', .9);
-  return build(info, slots, analysis, nameOf(title ?? input?.title, basename(file)), repairs, notify, signal);
+  return build(info, slots, analysis, nameOf(title ?? input?.title, basename(file)), repairs, notify, signal,
+    Array.isArray(input?.scenes));
 }

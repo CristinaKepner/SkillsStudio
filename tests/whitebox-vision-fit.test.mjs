@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { decode } from '../src/main/reconstruction/vision-observations.mjs';
 import { fit, backdrop, shiftCamera } from '../src/main/reconstruction/vision-fit.mjs';
-import { centerPortrait } from '../src/main/reconstruction/framing.mjs';
 import { lift } from '../src/main/reconstruction/geometry.mjs';
 
 const camera = { t: 0, position: [0, 1.6, 5], target: [0, 1.6, 0], fov: 45 };
@@ -11,7 +10,7 @@ function frames(n, lens = camera, auto = true) {
   return Array.from({ length: n }, (_, i) => ({ f: i + 1, t: i + .5, main: i === Math.floor(n / 2), index: 0, shot, auto }));
 }
 const row = (f, items) => ({ f, items });
-const person = { id: 1, type: 'actor', box_2d: [120, 200, 950, 400], c: .95, crop: 'full', layer: 'mid' };
+const fixture = { id: 1, type: 'chair', box_2d: [120, 200, 950, 400], c: .95, layer: 'mid' };
 const run = (rows, samples = frames(rows.length)) =>
   fit(decode(JSON.stringify({ frames: rows }), samples, new Map()), 16 / 9);
 const point = (result, id) => result.tracks.get('0/' + id)[0];
@@ -23,8 +22,7 @@ test('flow travel is calibrated at the foreground depth without altering supplie
     const shot = samples[0].shot;
     shot.camera.push({ ...camera, t: 2, position: [1, 1.6, 5], target: [1, 1.6, 0] });
     const original = structuredClone(shot.camera);
-    const actor = { ...person, action: 'sit', crop: 'waist', facing: 'left', box_2d: [120, 240, 1000, 650] };
-    const result = run([row(1, [actor]), row(2, [actor])], samples);
+    const result = run([row(1, [fixture]), row(2, [fixture])], samples);
     assert.deepEqual(shot.camera, original);
     if (!auto) {
       assert.equal(result.offsets.size, 0);
@@ -38,108 +36,70 @@ test('flow travel is calibrated at the foreground depth without altering supplie
   }
 });
 
-test('a clipped seated profile is centred on the visible torso without moving the floor or the lens', () => {
-  const subject = {
-    pose: 'sit', item: { type: 'actor', box: [.25, .08, .75, 1] }, extent: { crop: 'waist' },
-    position: [0, .625, 4.1], size: [.55, 1.25, .78], camera: { ...camera, position: [0, 1, 5], target: [0, 1, 0] },
-    depth: .9, rotation: [0, -Math.SQRT1_2, 0, Math.SQRT1_2],
-  };
-  centerPortrait(subject, 16 / 9);
-  assert.ok(subject.position[0] < -.05 && subject.position[0] >= -.4);
-  assert.deepEqual(subject.position.slice(1), [.625, 4.1]);
-  const mirrored = { ...subject, position: [0, .625, 4.1], rotation: [0, Math.SQRT1_2, 0, Math.SQRT1_2] };
-  centerPortrait(mirrored, 16 / 9);
-  assert.ok(Math.abs(mirrored.position[0] + subject.position[0]) < .02);
+test('filters people and proxies before type inference, reference reuse and geometry', () => {
+  const box = [.3, .1, .7, .9];
+  const rows = [row(1, [{ id: 1, box }, { id: 2, type: 'table', box, on: 1 }]),
+    { f: 2, location: '7', items: [
+      { id: 1, type: 'person', box }, { id: 3, type: 'prop', box },
+      { id: 4, type: 'human', box }, { id: 5, type: 'actor', box },
+      { id: 6, type: 'set', box, pose: 'sit' }, { id: 7, type: 'chair', crop: 'head', box },
+      { id: 8, type: 'prop', name: 'private-name', box },
+      { id: 9, type: 'phone', box: [.4, .4, .5, .5], on: 1 },
+      { id: 10, type: 'face', box }, { id: 11, type: 'dog', box },
+    ] }, { f: 3, location: 8, items: [{ id: 1, type: 'table', box }, { id: 3, box }] }];
+  const result = decode(JSON.stringify(rows), frames(3), new Map([[1, 'chair'], [20, 'actor']]));
+  assert.deepEqual([...result.known], [[2, 'table'], [9, 'phone']]);
+  assert.deepEqual(result.observations.map(o => o.location), [undefined, 7, undefined]);
+  assert.deepEqual(result.observations.map(o => o.items.map(i => i.id)), [[2], [9], []]);
+  assert.doesNotMatch(JSON.stringify(result), /private-name|"on"|pose|crop|actor/);
 });
 
 test('normalizes Gemini ordering and optional types, strips unknown text, recovers completed rows', () => {
   const samples = frames(3);
   const prior = { id: '1', bbox: ['0.2', '.12', .4, .95], confidence: 90 };
-  const reply = JSON.stringify({ frames: [row(1, [prior]), row(2, [{ ...person, private: 'ignored' },
-    { ...person, id: 3 }, { ...person, id: 4, box_2d: [12, 1234, 69, 1000] }]), row(3, [person])] });
+  const reply = JSON.stringify({ frames: [row(1, [prior]), { ...row(2, [fixture,
+    { ...fixture, id: 3 }, { ...fixture, id: 4, box_2d: [12, 1234, 69, 1000] }]), note: 'ignored' }, row(3, [fixture])] });
   const result = decode(reply.slice(0, -20), samples, new Map());
   assert.equal(result.observations.length, 2);
   assert.deepEqual(result.observations[1].items[0].box, [.2, .12, .4, .95]);
   assert.deepEqual(result.observations[0].items[0].box, result.observations[1].items[0].box);
   assert.equal(result.observations[1].items.length, 1);
   assert.equal(result.observations[0].items[0].confidence, .9);
-  assert.equal(result.observations[0].items[0].type, 'actor');
+  assert.equal(result.observations[0].items[0].type, 'chair');
   assert.doesNotMatch(JSON.stringify(result), /ignored/);
   assert.deepEqual(result.issues.map(i => i.code), ['invalid-box', 'missing-frame-or-excess-items']);
 });
 
-test('a cropped head retains a body below the frame, with a grounded automatic camera', () => {
-  const full = run([row(1, [person])]);
-  const closeup = run([row(1, [{ ...person, crop: 'head' }])]);
-  const a = point(closeup, 1), b = point(full, 1);
-  assert.ok(a.depth < b.depth * .2);
-  assert.ok(a.y > 1);
-  close(a.position[1], a.size[1] / 2);
-  close(b.position[1], b.size[1] / 2);
-  close(a.error, 0);
-  close(b.error, 0);
-  assert.ok(a.camera.position[1] > b.camera.position[1]);
-});
-
-test('uses the actual shifted orthographic camera and maps local +Z to screen-right', () => {
+test('uses the actual shifted orthographic camera without adjusting it', () => {
   const lens = { ...camera, target: [-5, 1.6, 5], orthoHeight: 3, gateOffset: [.2, -.1] };
-  const result = run([row(1, [{ ...person, facing: 'right', action: 'jump' }])], frames(1, lens, false));
+  const result = run([row(1, [{ ...fixture, type: 'phone', layer: undefined }])], frames(1, lens, false));
   const p = point(result, 1);
   assert.deepEqual(p.position, lift(lens, 16/9, .3, .535, 5));
-  close(Math.abs(p.rotation[1]), 1);
+  close(Math.abs(p.rotation[1]), Math.SQRT1_2);
   assert.equal(result.offsets.size, 0);
 });
 
-test('resolves sitting, handheld support and occlusion order against the background', () => {
+test('places supported props and orders furnishings in front of the background', () => {
   const result = run([row(1, [
-    { ...person, action: 'sit', on: 2, facing: 'left' },
-    { id: 2, type: 'chair', layer: 'mid', box_2d: [600, 310, 900, 390] },
-    { id: 3, type: 'phone', on: 1, box_2d: [510, 200, 570, 230] },
+    { id: 1, type: 'table', layer: 'mid', box_2d: [550, 0, 900, 700] },
+    { id: 3, type: 'cup', on: 1, box_2d: [510, 200, 570, 230] },
     { id: 4, type: 'wall', layer: 'back', box_2d: [0, 0, 850, 980] },
     { id: 5, type: 'window', layer: 'back', box_2d: [300, 450, 400, 900] },
-    { id: 6, type: 'table', layer: 'near', box_2d: [550, 0, 1000, 700] },
     { id: 7, type: 'rug', box_2d: [570, 50, 980, 930] },
   ])]);
-  const p = point(result, 1), chair = point(result, 2);
-  assert.equal(p.pose, 'sit');
-  assert.ok(p.size[1] < 1.4);
-  assert.deepEqual(chair.rotation, p.rotation);
-  close(chair.position[0], p.position[0] + .175);
-  for (const id of [1, 2, 6, 7]) close(point(result, id).position[1], point(result, id).size[1] / 2);
-  assert.ok(point(result, 3).depth < p.depth);
-  assert.ok(point(result, 6).depth < p.depth);
-  assert.ok(p.depth < chair.depth && chair.depth < point(result, 5).depth);
+  const table = point(result, 1), cup = point(result, 3);
+  close(table.position[1], table.size[1] / 2);
+  close(cup.position[1] - cup.size[1] / 2, table.size[1]);
+  assert.ok(table.depth < point(result, 5).depth);
   assert.ok(point(result, 5).depth < point(result, 4).depth);
 });
 
-test('reconnects drift to the main frame, while keeping two nearby actors distinct', () => {
-  const second = { ...person, id: 7, box_2d: [120, 260, 970, 490] };
-  const result = run([row(1, [{ ...person, id: 3 }, second]), row(2, [{ ...person, action: 'sit' }, second]),
-    row(3, [{ ...person, id: 5 }, second])]);
+test('reconnects drift to the main frame while keeping two nearby chairs distinct', () => {
+  const second = { ...fixture, id: 7, box_2d: [120, 260, 970, 490] };
+  const result = run([row(1, [{ ...fixture, id: 3 }, second]), row(2, [fixture, second]),
+    row(3, [{ ...fixture, id: 5 }, second])]);
   assert.equal(result.tracks.size, 2);
   assert.equal(result.tracks.get('0/1').length, 3);
-  assert.equal(point(result, 1).pose, 'sit');
-});
-
-test('uses full animal dimensions and sustains grounded side-facing pets', () => {
-  const result = run([row(1, [
-    { id: 1, type: 'dog', box_2d: [400, 200, 790, 550], action: 'sit', facing: 'left' },
-    { id: 2, type: 'cat', box_2d: [570, 650, 800, 860], action: 'lie', facing: 'right' },
-  ])]);
-  assert.deepEqual(point(result, 1).size, [.32, .72, .7875]);
-  assert.deepEqual(point(result, 2).size, [.2, .216, .68]);
-  assert.ok(point(result, 1).rotation[1] < 0 && point(result, 2).rotation[1] > 0);
-});
-
-test('wide waist crops use shoulder scale and retain foot contact alongside distant vehicles', () => {
-  const result = run([row(1, [
-    { ...person, box_2d: [150, 0, 950, 480], crop: 'waist' },
-    { id: 2, type: 'vehicle', layer: 'far', box_2d: [350, 620, 620, 980] },
-  ])]);
-  const actor = point(result, 1), vehicle = point(result, 2);
-  assert.ok(actor.depth < 1 && vehicle.depth > actor.depth + 1);
-  close(actor.position[1], actor.size[1] / 2);
-  close(vehicle.position[1], vehicle.size[1] / 2);
 });
 
 test('a supported interior can gain a rear wall while exteriors and measured walls are untouched', () => {

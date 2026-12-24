@@ -2,15 +2,13 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { fileURLToPath } from 'node:url';
-import { addLocalActors } from '../src/main/reconstruction/actors.mjs';
 import { findTools } from '../src/main/media/tools.mjs';
 import { readProgram, checkProgram } from '../src/main/whitebox.mjs';
 import { reconstructVideo, reconstructObservations } from '../src/main/reconstruction/agent.mjs';
 
 const usage = `4D reconstruction (local by default)
 
-  node scripts/reconstruct.mjs video.mp4 [-o program.json] [--report trace.json] [--actors]
+  node scripts/reconstruct.mjs video.mp4 [-o program.json] [--report trace.json]
   node scripts/reconstruct.mjs video.mp4 --observations shots.json --ffmpeg ffmpeg
   node scripts/reconstruct.mjs video.mp4 --vision --vision-provider openai --vision-base-url https://host/v1 --vision-model MODEL -o program.json
   node scripts/reconstruct.mjs shots.json -o program.json
@@ -26,8 +24,8 @@ Use HTTPS or local loopback HTTP. Up to 12 shots / 120 seconds. Sends up to
 3 sampled frames per shot and anonymous timing and geometry, never the source
 file or audio. Including references and retries: up to 80 images / 6 requests.
 Charges may apply. A local fallback still writes output and exits successfully.
-Check stderr or --report visionStatus.status (enhanced or local). With both
---actors and --vision, local actors run only when vision falls back.
+Check stderr or --report visionStatus.status (enhanced or local).
+Sampled frames may show people. Only environment and props are requested.
 
 Without -o/--out the program goes to stdout. --report also saves provenance.
 Use --title TEXT to override the title. Input JSON is data only.
@@ -39,9 +37,8 @@ width, height and fps (defaults 1280x720 at 24 fps). Supply a v1 program or
 Y-up metres, FOV is vertical in degrees. DirectorX startUs/endUs/cameraKeys
 (timeUs), caption_v3.shots (start_time/end_time), and frame timing sheets
 (fps and inclusive local_in_1based/local_out_1based) are also accepted.
-Shots must cover the entire timeline. Use --actors for optional local YuNet
-mannequins on videos up to 120s (requires npm run build:directorx). Without
---actors or --vision only supplied actors become people. Depth and scale are estimates.
+Shots must cover the entire timeline.
+People are only included from explicit input. Depth and scale are estimates.
 Optional --plan accepts a JSON array of search_asset, edit_scene, render_and_diff,
 optimize_params and verify_4d calls. Only the command line may supply paths.
 See docs/RECONSTRUCTION.md for the inputs, outputs and examples.
@@ -53,7 +50,7 @@ async function main() {
   delete process.env.SKILLSLAB_VISION_KEY;
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     input: { type: 'string', short: 'i' }, out: { type: 'string', short: 'o' },
-    actors: { type: 'boolean' }, vision: { type: 'boolean' },
+    vision: { type: 'boolean' },
     'vision-model': { type: 'string' }, 'vision-provider': { type: 'string' }, 'vision-base-url': { type: 'string' },
     plan: { type: 'string' }, diagnostics: { type: 'string' },
     observations: { type: 'string' }, report: { type: 'string' }, title: { type: 'string' },
@@ -77,14 +74,14 @@ async function main() {
   const loadData = path => /\.br$/i.test(path) ? readProgram(path, true) : json(path);
   if (isProgramInput) {
     if (values.vision) throw new Error('--vision needs a video input');
-    if (values.actors) throw new Error('--actors needs a video input');
     if (values.observations) throw new Error('--observations needs a video input');
     const data = await loadData(file);
     program = data?.version === 1 && Array.isArray(data.scenes) ? checkProgram(data) : reconstructObservations(data, options);
   } else {
     if (values.observations) options.observations = await loadData(values.observations);
     const data = options.observations;
-    program = data?.version === 1 && Array.isArray(data.scenes) ? checkProgram(data) : await reconstructVideo(file, options);
+    const preserveProgram = data?.version === 1 && Array.isArray(data.scenes);
+    program = preserveProgram ? checkProgram(data) : await reconstructVideo(file, options);
     if (values.vision) {
       const { runVision, visionReason } = await import('../src/main/vision-route.mjs');
       const { PROVIDERS } = await import('../src/main/llm.mjs');
@@ -93,7 +90,7 @@ async function main() {
         file: resolve(file), ffmpeg: options.ffmpeg ?? findTools().ffmpeg, signal: options.signal,
         config: { provider, apiKey: visionKey, baseURL: values['vision-base-url'],
           model: values['vision-model'] ?? PROVIDERS[provider]?.model },
-        authorize: () => values.vision,
+        authorize: () => values.vision, preserveProgram,
       });
       const { status, added, reason, httpStatus } = program.provenance.visionStatus;
       const { enhancedShots, shots } = program.provenance.visionStatus;
@@ -101,11 +98,6 @@ async function main() {
         : reason === 'config' ? 'Check SKILLSLAB_VISION_KEY, --vision-provider, --vision-base-url and --vision-model'
         : visionReason(reason, true, httpStatus);
       console.error('vision: ' + status + ' · ' + detail);
-    }
-    if (values.actors && !(values.vision && program.provenance.visionStatus.status === 'enhanced')) {
-      const worker = fileURLToPath(new URL('../vendor/directorx/apps/desktop/out/reference-inference-worker.cjs', import.meta.url));
-      program = await addLocalActors(program, { file, worker, signal: controller.signal, ffmpeg: options.ffmpeg ?? findTools().ffmpeg });
-      if (!program.provenance?.actors) console.error('Local actor pass unavailable or skipped. Kept original tracks.');
     }
   }
   if (values.title) program.title = values.title;

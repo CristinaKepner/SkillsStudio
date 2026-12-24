@@ -12,7 +12,6 @@ import { makeClient, MODELS, PROVIDERS } from './llm.mjs';
 import { createDirectorXRuntime } from './lab/directorx-runtime.mjs';
 import { reconstructVideo, reconstructObservations } from './reconstruction/agent.mjs';
 import { desktopVisionConfig, runVision, visionDialog, visionReason } from './vision-route.mjs';
-import { addLocalActors } from './reconstruction/actors.mjs';
 import { whiteboxFiles } from './whitebox.mjs';
 import { registerLab } from './lab/ipc.mjs';
 import { findTools, ensureFfmpeg, setToolsDir } from './media/tools.mjs';
@@ -59,15 +58,9 @@ async function enhanceWhitebox(program, options) {
     await dialog.showMessageBox(win, { type: 'warning', message: visionReason(reason, en, httpStatus),
       detail: en ? 'Opening the local draft.' : '将打开本地草稿。' });
   }
-  const root = app.isPackaged ? path.join(process.resourcesPath, 'directorx')
-    : path.join(ROOT, 'vendor', 'directorx', 'apps', 'desktop', 'out');
-  const draft = await addLocalActors(result, {
-    ...options, worker: path.join(root, 'reference-inference-worker.cjs'),
-  });
-  const actors = draft.provenance.actors?.tracks;
-  draft.provenance.label = (actors ? '本地草稿含估算人偶' : '本地草稿') + ' · ' + visionReason(reason, false, httpStatus);
-  draft.provenance.labelEn = (actors ? 'Local draft with estimated actors' : 'Local draft') + ' · ' + visionReason(reason, true, httpStatus);
-  return draft;
+  result.provenance.label = '本地草稿 · ' + visionReason(reason, false, httpStatus);
+  result.provenance.labelEn = 'Local draft · ' + visionReason(reason, true, httpStatus);
+  return result;
 }
 
 // Developer/test switches. Normal users rely on the macOS system proxy, which Chromium reads.

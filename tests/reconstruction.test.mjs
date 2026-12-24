@@ -119,7 +119,7 @@ function synthetic(t) {
   return file;
 }
 
-test('measured cuts, global flow, independent foreground and missing evidence', { skip: !ffmpeg }, async t => {
+test('measured cuts, global flow and missing evidence without motion proxies', { skip: !ffmpeg }, async t => {
   const progress = [];
   const out = await reconstructVideo(synthetic(t), { ffmpeg, onProgress: p => progress.push(p) });
   const shots = out.scenes.flatMap(s => s.shots);
@@ -134,9 +134,9 @@ test('measured cuts, global flow, independent foreground and missing evidence', 
   assert.equal(c.heldOut.programPx, null);
   const objects = out.scenes.flatMap(s => s.objects);
   assert.equal(objects.some(o => o.kind === 'person'), false);
-  assert.ok(objects.some(o => o.source === 'motion-residual' && o.imageTrack.at(-1).x - o.imageTrack[0].x > .2));
-  assert.ok(objects.filter(o => o.source === 'motion-residual').every(o =>
-    o.keys.every(k => k.position[1] >= k.size[1] / 2)));
+  assert.ok(objects.every(o => ['assumed', 'edge-layout'].includes(o.source)));
+  assert.equal(out.provenance.sceneGrouping, 'automatic');
+  assert.ok(out.provenance.trace.every(row => !row.tracks.length));
   assert.ok(progress.every((p, i) => !i || p.progress >= progress[i - 1].progress));
   assert.deepEqual(progress.at(-1), { stage: 'done', progress: 1 });
   assert.equal(validateProgram(out).ok, true);
