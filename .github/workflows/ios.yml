@@ -1,0 +1,72 @@
+name: iOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: &ios-paths
+      - '.github/workflows/ios.yml'
+      - 'ios/**'
+      - 'mobile/**'
+      - 'scripts/build-ios*.mjs'
+      - 'scripts/build-mobile.mjs'
+      - 'src/main/reconstruction/**'
+      - 'src/renderer/reconstruction-*.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+  pull_request:
+    paths: *ios-paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Select the latest installed Xcode 26
+        run: |
+          developer=$(python3 - <<'PY'
+          from pathlib import Path
+          import re
+          choices = [p for p in Path('/Applications').glob('Xcode_26*.app')
+                     if re.fullmatch(r'Xcode_26(\.\d+)*\.app', p.name)]
+          if not choices:
+              raise SystemExit('Xcode 26 is missing from the runner')
+          print(max(choices, key=lambda p: tuple(map(int, re.findall(r'\d+', p.stem)))) / 'Contents/Developer')
+          PY
+          )
+          echo "DEVELOPER_DIR=$developer" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="$developer" xcodebuild -version
+      - name: Prepare the offline editor
+        run: |
+          npm ci --ignore-scripts
+          npm run build:ios
+      - name: Build both platforms and launch on an iPhone simulator
+        run: bash ios/verify.sh
+      - name: Upload launch screenshot
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/SceneStudio.png
+          archive: false
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload simulator app
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/SceneStudio-simulator.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 7
