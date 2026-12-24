@@ -1,5 +1,5 @@
 import * as THREE from '../../node_modules/three/build/three.module.js'
-import { cameraAt, objectAt, cutsOf, cutAt, replaceTrack, transferMove, setKey, vec, clamp, animateObject, visibleAt, frameTime, editablePose, changePose } from './reconstruction-model.mjs'
+import { cameraAt, objectAt, cutsOf, cutAt, replaceTrack, transferMove, setKey, vec, clamp, animateObject, visibleAt, frameTime, editablePose, changePose, sharedProp, updateObjectPose } from './reconstruction-model.mjs'
 import { makeStage } from './reconstruction-stage.mjs'
 import { renderVideo } from './reconstruction-video.mjs'
 import { whiteboxAssets } from '../whitebox-assets.mjs'
@@ -322,7 +322,18 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
         .toArray().slice(0,3).map(THREE.MathUtils.radToDeg)
       el.color.value = object().color || '#fafafa'
     }
-    const note = isCam ? tr('修改会写入当前时间的关键帧。','Edits set a keyframe at this time.')
+    const shared = sharedProp(object())
+    if (!isCam) {
+      const btn = act('key')
+      const label = shared ? tr('转为动画并插帧','Animate and insert key') : tr('插入关键帧','Insert keyframe')
+      if (btn.title !== label) {
+        btn.querySelector('span').textContent = btn.title = label
+        btn.setAttribute('aria-label', label)
+      }
+    }
+    const count = scene().shots.length
+    const note = isCam ? tr('修改只影响当前镜头的机位。','Edits affect this shot’s camera only.')
+      : shared ? tr('全场共享 · 修改布景会同步到本场 '+count+' 个镜头。','Shared set · Edits apply across all '+count+' shots in this scene.')
       : tr('移动、旋转或缩放会在当前时间自动插帧。颜色应用于全场。','Transforms set a keyframe here. Color applies to the whole scene.')
     if (el.note.textContent !== note) el.note.textContent = note
     for (const input of root.querySelectorAll('[data-field]')) {
@@ -425,8 +436,9 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
     time = clamp(t,0,duration)
     const next = cutAt(cuts,time)
     if (next !== index) {
+      if (cuts[next].s !== cut().s || !sharedProp(object())) selected = -1
+      else didChange = true
       index = next
-      selected = -1
       updateCut()
     }
   }
@@ -511,12 +523,12 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
     writePose(p)
   }
 
-  function writePose(p) {
-    const updated = animateObject(object(),scene().shots[0].start,time,p)
+  function writePose(p, animate = false) {
+    const updated = (animate ? animateObject : updateObjectPose)(object(),scene().shots[0].start,time,p)
     change(replaceTrack(program,cut().s,'objects',selected,updated))
   }
   act('key').onclick = () => {
-    writePose(objectAt(object(),time))
+    writePose(objectAt(object(),time),true)
     toast(tr('已插入关键帧','Keyframe inserted')+' · '+clock(time))
   }
   const assetTitle = a => tr(a.name, a.id[0].toUpperCase()+a.id.slice(1))
@@ -550,6 +562,7 @@ export function openReconstruction({ program, videoUrl, startTime = 0, videoOffs
     const yaw = Math.atan2(c.position[0]-position.x,c.position[2]-position.z)
     const added = {
       id:asset.id+'-'+crypto.randomUUID(), kind:asset.kind,
+      ...(asset.kind === 'person' ? {} : { shared:true }),
       name:assetTitle(asset)+' '+(items.filter(o => o.kind === asset.kind).length+1),
       size:asset.size.slice(), position:position.toArray(), color:'#f6f4ee',
       rotation:new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),yaw).toArray()

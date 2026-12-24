@@ -128,6 +128,7 @@ export function edit_scene(program, args) {
         !['__proto__', 'prototype', 'constructor'].includes(objectId), 'Invalid asset or id');
       const { name, kind, size, color } = asset;
       scene.objects.push({ id: objectId, name, kind, size: [...size], color,
+        ...(kind !== 'person' && scene.space ? { shared:true } : {}),
         position: [0, (patch.size ?? size)[1] / 2, 0], ...patch });
     } else if (op === 'update') {
       fields(edit, ['op', 'objectId', 'patch']);
@@ -137,6 +138,7 @@ export function edit_scene(program, args) {
       const { item, scene } = lookup(out, objectId, 'objects');
       requireValue(scene.shots.some(s => inside(s, t)) || t === scene.shots.at(-1).end, 'Invalid object time');
       const k = objectAt(item, t);
+      delete item.shared;
       put(item.keys ??= [], { ...k, ...patch });
     } else if (op === 'camera') {
       fields(edit, ['op', 'shotId', 't', 'patch']);
@@ -179,12 +181,76 @@ function fit(camera, aspect, origin, x, y, maxStep) {
   return { position, before, after: history.at(-1), history };
 }
 
+// Use one position for all observations of a shared prop. Each camera's
+// normalized image coordinates are evaluated at the proposed depth. Bound
+// the total displacement from the original position, even across iterations.
+function fitSet(rows, aspect, maxStep) {
+  const origin = rows[0].original.position;
+  const views = rows.map(({ shot, t, entry }) => {
+    const c = cameraAt(shot.camera, t), dir = forward(c);
+    const target = diff(lift(c, aspect, entry.x, entry.y, 1), c.position);
+    const axes = [[1,0],[0,1]].map(([x,y]) => {
+      const axis = diff(lift(c, aspect, x, y, 1), lift(c, aspect, 0, 0, 1));
+      return axis.map(v => v / dot(axis, axis));
+    });
+    return p => {
+      const ray = diff(p, c.position), depth = dot(ray, dir);
+      if (!(depth > 1e-5)) return null;
+      const divisor = c.orthoHeight ? 1 : depth;
+      return axes.map(axis => {
+        const uv = dot(ray, axis) / divisor;
+        const gradient = c.orthoHeight ? axis : axis.map((v,i) => (v - uv * dir[i]) / depth);
+        return { residual:uv - dot(target, axis), gradient };
+      });
+    };
+  });
+  function evaluate(p) {
+    const errors = [], grad = [0,0,0];
+    let total = 0, norm = 0;
+    for (const view of views) {
+      const projected = view(p);
+      if (!projected) return null;
+      let sq = 0;
+      for (const { residual, gradient } of projected) {
+        sq += residual ** 2;
+        norm += dot(gradient, gradient);
+        for (let i = 0; i < 3; i++) grad[i] += residual * gradient[i];
+      }
+      total += sq;
+      errors.push(Math.sqrt(sq));
+    }
+    return { errors, grad, norm, total };
+  }
+  let p = origin, result = evaluate(p);
+  requireValue(Number.isFinite(result?.total), 'Invalid shared projection');
+  const history = result.errors.map(v => [v]);
+  for (let i = 0; i < 48 && result.total > 1e-12; i++) {
+    let step = 1 / result.norm;
+    let proposal = p, next;
+    for (let j = 0; j < 10; j++, step /= 2) {
+      const q = p.map((v,k) => v - step * result.grad[k]);
+      const length = Math.hypot(...diff(q, origin));
+      proposal = length > maxStep ? mix(origin, q, maxStep / length) : q;
+      next = evaluate(proposal);
+      if (next && next.total < result.total) break;
+    }
+    if (!next || !(next.total < result.total - 1e-14)) break;
+    p = proposal;
+    result = next;
+    next.errors.forEach((e,k) => history[k].push(e));
+  }
+  rows.forEach(({ entry }, i) => Object.assign(entry,
+    { before:history[i][0], after:history[i].at(-1), history:history[i], to:[...p] }));
+  return [...p];
+}
+
 export function optimize_params(program, args) {
   fields(args, ['observations', 'maxStep']);
   const { observations, maxStep = 1 } = args;
   requireValue(Number.isFinite(maxStep) && maxStep > 0 && maxStep <= 5, 'Invalid maxStep');
   requireValue(Array.isArray(observations) && observations.length > 0 && observations.length <= 512, 'Expected 1–512 observations');
   const out = structuredClone(checked(program)), trace = [], seen = new Set(), fits = [], changed = new Set();
+  const shared = new Map();
   for (const obs of observations) {
     fields(obs, ['shotId', 'objectId', 't', 'x', 'y']);
     const { shotId, objectId, t, x, y } = obs;
@@ -199,8 +265,17 @@ export function optimize_params(program, args) {
     const fitResult = fit(cameraAt(shot.camera, t), program.width / program.height, original.position, x, y, maxStep);
     const { position, before, after, history } = fitResult;
     trace.push({ shotId, objectId, t, x, y, before, after, history, from: [...original.position], to: [...position] });
+    if (object.shared && !object.keys?.length) {
+      if (!shared.has(objectId)) shared.set(objectId, []);
+      shared.get(objectId).push({ shot, t, original, entry:trace.at(-1) });
+      continue;
+    }
     fits.push({ object, shot, t, original, position, before, after });
     if (before !== after) changed.add(objectId);
+  }
+  for (const [id, rows] of shared) {
+    lookup(out, id, 'objects').item.position = rows.length === 1 ? rows[0].entry.to.slice()
+      : fitSet(rows, program.width / program.height, maxStep);
   }
   // Even a zero-error mark needs a key when a neighbouring correction
   // could otherwise move it through interpolation.

@@ -30,14 +30,14 @@
     const off = api.onEvent((e) => {
       if (cancelled || e.type !== 'reconstruction') return;
       const p = e.progress;
-      note.textContent = p?.stage === 'actors'
-        ? tr('正在本机估算人物走位…', 'Estimating actor movement locally…')
+      note.textContent = p?.stage === 'space'
+        ? tr('正在对齐同场机位与布景…', 'Aligning cameras and sets by scene…')
         : p?.stage === 'vision-frames'
         ? tr('正在本机提取分镜画面…', 'Sampling frames on this device…')
         : p?.batch
         ? (p.stage === 'vision-repair'
           ? tr('正在复核轨迹', 'Rechecking tracks')
-          : tr('正在识别人物、道具和布景', 'Recognising people, props and scenery'))
+          : tr('正在分析空间、道具和布景', 'Analysing spaces, props and scenery'))
           + ' · ' + p.batch + '/' + p.batches
         : tr('正在分析镜头、运动和空间…', 'Analysing shots, movement and space…');
       if (Number.isFinite(p?.progress)) progress.value = p.progress;

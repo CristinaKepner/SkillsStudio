@@ -149,7 +149,9 @@ export function makeStage(canvas, aspect) {
   const grid = new THREE.LineSegments(lattice,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,depthWrite:false}))
   const outline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry()), new THREE.LineBasicMaterial({ color: 0x007fa5 }))
   const g = buildGuide()
-  world.add(floor, grid, g.group, outline)
+  const otherViews = new THREE.LineSegments(new THREE.BufferGeometry(),
+    new THREE.LineBasicMaterial({ color:0x176394, transparent:true, opacity:.82, depthWrite:false }))
+  world.add(floor, grid, g.group, outline, otherViews)
   const geometries = unitGeometries()
   const partsFor = createPartLibrary(geometries)
   const surface = new THREE.MeshStandardMaterial({ roughness: .71, metalness: .045 })
@@ -196,6 +198,29 @@ export function makeStage(canvas, aspect) {
     mesh.setColorAt(mesh.count, color)
     mesh.userData.ids[mesh.count++] = index
   }
+  // One line batch for the other cameras, independent of preview resolution.
+  // Only the active shot gets a full-length frustum and motion path.
+  function showSetup(shot) {
+    const points = []
+    if (sceneRef.space || sceneRef.objects?.some(o => o.shared)) {
+      for (const other of sceneRef.shots) {
+        if (other === shot) continue
+        const c = cameraAt(other, other.start)
+        const eye = vec(c.position)
+        const basis = new THREE.Matrix4().lookAt(eye, vec(c.target), vec(c.up))
+        const depth = Math.min(extent*.16, Math.max(.12, eye.distanceTo(vec(c.target))*.25))
+        const half = depth * .32
+        const width = half * Math.min(2, Math.max(.6, aspect))
+        const corners = [[-1,1],[1,1],[1,-1],[-1,-1]].map(([x,y]) =>
+          new THREE.Vector3(x*width, y*half, -depth).applyMatrix4(basis).add(eye))
+        corners.forEach((a,i) => points.push(eye,a,a,corners[(i+1)%4]))
+        const top = new THREE.Vector3(0,half*1.65,-depth).applyMatrix4(basis).add(eye)
+        points.push(corners[0],top,top,corners[1])
+      }
+    }
+    otherViews.geometry.dispose()
+    otherViews.geometry = new THREE.BufferGeometry().setFromPoints(points)
+  }
   function setShot(shot, preserve) {
     const start = cameraAt(shot, shot.start)
     const anchor = vec(start.target)
@@ -234,6 +259,7 @@ export function makeStage(canvas, aspect) {
         trail.filter((_, i) => i % Math.max(1, Math.ceil(trail.length / 20)) === 0 || i === trail.length - 1))
     }
     lengths = trail.length
+    showSetup(shot)
     shotRef = shot
     if (!preserve || !focus) home()
   }
@@ -271,6 +297,7 @@ export function makeStage(canvas, aspect) {
     floor.visible = true
     grid.visible = director && guides
     g.group.visible = director && guides && fly > .01
+    otherViews.visible = g.group.visible && intro > .74 && otherViews.geometry.attributes.position.count > 0
     if (g.group.visible) {
       const d = Math.max(.1, shotCam.position.distanceTo(target))
       const depth = Math.min(d*.82, extent*.91) * ramp(intro,.18,.59)

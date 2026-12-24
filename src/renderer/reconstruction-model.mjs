@@ -101,7 +101,18 @@ export function transferMove(src, dest) {
 
 export function animateObject(obj, start, time, pose) {
   const keys = obj.keys?.length ? obj.keys : [{ t:start, ...objectAt(obj,start) }]
-  return { ...obj, keys:setKey(keys,{ ...pose,t:time }) }
+  const { shared, ...track } = obj
+  return { ...track, keys:setKey(keys,{ ...pose,t:time }) }
+}
+
+export const sharedProp = obj => obj?.shared === true && !obj.keys?.length
+
+// A static prop has one transform per set. Switching lenses must not implicitly
+// insert a key, otherwise preceding shots still show the original layout.
+export function updateObjectPose(obj, start, time, pose) {
+  if (!sharedProp(obj)) return animateObject(obj, start, time, pose)
+  const { position, size, rotation } = pose
+  return { ...obj, position, size, rotation }
 }
 
 // Full local extents used by the vision fit. Only ratios are applied, so
